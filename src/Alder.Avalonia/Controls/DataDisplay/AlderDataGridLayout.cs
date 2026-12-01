@@ -185,9 +185,15 @@ internal sealed class AlderDataGridHeadersPresenter : TableViewColumnHeadersPres
 
     protected override Size MeasureOverride(Size availableSize)
     {
-        if (grid is not null)
-            foreach (var header in Children)
+        bool hasVisibleHeader = false;
+        for (int i = Children.Count - 1; i >= 0; i--)
+        {
+            var header = Children[i];
+            header.Classes.Set("last-visible-header", header.IsVisible && !hasVisibleHeader);
+            hasVisibleHeader |= header.IsVisible;
+            if (grid is not null)
                 header.Classes.Set("data-grid-header", true);
+        }
         var measured = base.MeasureOverride(availableSize);
         return grid is not null ? measured.WithHeight(Math.Max(grid.HeadingHeight, measured.Height)) : measured;
     }

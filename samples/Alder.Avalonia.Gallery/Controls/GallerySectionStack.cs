@@ -1,46 +1,45 @@
 using Avalonia;
 using Avalonia.Controls;
-using Avalonia.Threading;
-using Avalonia.VisualTree;
+using Avalonia.Layout;
 
 namespace Alder.Avalonia.Gallery.Controls;
 
-/// <summary>Mounts sections one frame at a time on the browser, where views share the input thread.</summary>
+/// <summary>Reserves scroll space for home sections and builds each one as it approaches the viewport.</summary>
 internal sealed class GallerySectionStack : StackPanel
 {
-    private readonly Queue<Func<Control>> pendingSections = new();
-    private bool scheduled;
-
     protected override Type StyleKeyOverride => typeof(StackPanel);
 
-    public void AddSections(IEnumerable<Func<Control>> sections)
+    public void AddSection(Func<Control> build, double wideHeight, double singleColumnHeight) =>
+        Children.Add(new DeferredSection(build, wideHeight, singleColumnHeight));
+
+    private sealed class DeferredSection : Decorator
     {
-        foreach (var build in sections)
+        private Func<Control>? build;
+        private readonly double wideHeight;
+        private readonly double singleColumnHeight;
+
+        public DeferredSection(Func<Control> build, double wideHeight, double singleColumnHeight)
         {
-            if (OperatingSystem.IsBrowser())
-                pendingSections.Enqueue(build);
-            else
-                Children.Add(build());
+            this.build = build;
+            this.wideHeight = wideHeight;
+            this.singleColumnHeight = singleColumnHeight;
+            EffectiveViewportChanged += OnViewportChanged;
         }
-        Schedule();
-    }
 
-    protected override void OnAttachedToVisualTree(VisualTreeAttachmentEventArgs e)
-    {
-        base.OnAttachedToVisualTree(e);
-        Schedule();
-    }
+        protected override Size MeasureOverride(Size availableSize) => Child is null
+            ? new Size(0, availableSize.Width < 610 ? singleColumnHeight : wideHeight)
+            : base.MeasureOverride(availableSize);
 
-    private void Schedule()
-    {
-        if (scheduled || pendingSections.Count == 0 || TopLevel.GetTopLevel(this) is not { } top) return;
-        scheduled = true;
-        top.RequestAnimationFrame(_ => Dispatcher.UIThread.Post(() =>
+        private void OnViewportChanged(object? sender, EffectiveViewportChangedEventArgs e)
         {
-            scheduled = false;
-            if (!this.IsAttachedToVisualTree() || !pendingSections.TryDequeue(out var build)) return;
-            Children.Add(build());
-            Schedule();
-        }, DispatcherPriority.Background));
+            var viewport = e.EffectiveViewport;
+            if (build is null || viewport.Height <= 0 || !double.IsFinite(viewport.Height)) return;
+            double ahead = viewport.Height / 3;
+            if (viewport.Bottom < -ahead || viewport.Top > Bounds.Height + ahead) return;
+
+            EffectiveViewportChanged -= OnViewportChanged;
+            Child = build();
+            build = null;
+        }
     }
 }

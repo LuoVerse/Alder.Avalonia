@@ -19,6 +19,26 @@ public sealed class AgendaInteractions
     private static readonly DateOnly Monday = new(2030, 6, 3);
 
     [AvaloniaFact]
+    public void RangeAppendHandlesDuplicateIdsAndAllDayEventsAcrossTheViewportBoundary()
+    {
+        var events = new global::Avalonia.Collections.AvaloniaList<AlderAgendaEvent>();
+        var agenda = new AlderAgenda { Events = events, DisplayDate = Monday, View = AlderCalendarView.Week,
+            FirstDayOfWeek = DayOfWeek.Monday };
+        using var preview = new AgendaWindow(agenda);
+        var meeting = new AlderAgendaEvent("meeting", "Meeting", At(Monday, 10), At(Monday, 11));
+        var trip = new AlderAgendaEvent("trip", "Trip", At(Monday.AddDays(-1), 0), At(Monday.AddDays(1), 0)) { IsAllDay = true };
+        var later = new AlderAgendaEvent("later", "Later", At(Monday.AddDays(70), 10), At(Monday.AddDays(70), 11));
+        events.AddRange([meeting, trip, later, meeting with { Title = "Duplicate" }]);
+        preview.Pump();
+        Assert.NotNull(EventButton(agenda, meeting.Title));
+        Assert.NotNull(EventButton(agenda, trip.Title));
+        Assert.DoesNotContain(agenda.GetVisualDescendants().OfType<Button>(), button => AutomationProperties.GetName(button) == "Duplicate");
+        agenda.DisplayDate = Monday.AddDays(70);
+        preview.Pump();
+        Assert.NotNull(EventButton(agenda, later.Title));
+    }
+
+    [AvaloniaFact]
     public void AgendaDisplayFormatUpdatesEventTimesAndFallsBackToHourCycle()
     {
         var item = new AlderAgendaEvent("release", "Release", At(Monday, 13, 20), At(Monday, 14, 20));

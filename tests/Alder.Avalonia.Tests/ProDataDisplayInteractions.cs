@@ -1,3 +1,4 @@
+using System.Collections;
 using System.Collections.Immutable;
 using System.Collections.ObjectModel;
 using System.Globalization;
@@ -465,6 +466,26 @@ public sealed class ProDataDisplayInteractions
     }
 
     [AvaloniaFact]
+    public void ScrollingALongKanbanColumnOnlyReadsCardsNearTheViewport()
+    {
+        var cards = new CountingCardList();
+        for (int i = 0; i < 2_000; i++) cards.Add($"Card {i}");
+        var column = new AlderKanbanColumn { ItemsSource = cards };
+        var window = Show(new AlderKanban { Items = { column }, Height = 260 });
+        try
+        {
+            var scroll = column.GetVisualDescendants().OfType<ScrollViewer>().Single(s => s.Name == "PART_CardsScroll");
+            cards.Reads = 0;
+            scroll.Offset = new Vector(0, 24);
+            Pump(window);
+            Assert.Equal(24, scroll.Offset.Y);
+            Assert.InRange(cards.Reads, 0, 100);
+            Assert.InRange(column.GetRealizedContainers().Count(), 1, 14);
+        }
+        finally { window.Close(); }
+    }
+
+    [AvaloniaFact]
     public void KanbanDropsIntoAnEmptyColumnAndCancelsWithoutMutation()
     {
         var requests = new List<KanbanMoveRequest>();
@@ -717,6 +738,16 @@ public sealed class ProDataDisplayInteractions
         window.UpdateLayout();
         AvaloniaHeadlessPlatform.ForceRenderTimerTick();
         Dispatcher.UIThread.RunJobs();
+    }
+
+    private sealed class CountingCardList : ArrayList
+    {
+        public int Reads { get; set; }
+        public override object? this[int index]
+        {
+            get { Reads++; return base[index]; }
+            set => base[index] = value;
+        }
     }
 
     private sealed class TestCommand(Action<object?> action) : ICommand

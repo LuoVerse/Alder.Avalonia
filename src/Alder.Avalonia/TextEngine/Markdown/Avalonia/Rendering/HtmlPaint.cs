@@ -1,6 +1,5 @@
 #pragma warning disable CS1591 // Imported Markdown engine.
 using Avalonia.Media;
-using Avalonia.Media.Immutable;
 using Alder.NativeMarkdown.UI.Extensions;
 using Alder.NativeMarkdown.Core.Model;
 
@@ -9,20 +8,8 @@ namespace Alder.NativeMarkdown.UI.Rendering;
 /// <summary>HTML 作者颜色到画刷的转换（按 <see cref="MarkdownServices.HtmlColors"/> 处理可读性）。</summary>
 internal static class HtmlPaint
 {
-    private static readonly Dictionary<CssColor, IBrush> s_brushes = [];
-
-    public static IBrush Brush(CssColor color)
-    {
-        lock (s_brushes)
-        {
-            if (!s_brushes.TryGetValue(color, out var brush))
-            {
-                brush = new ImmutableSolidColorBrush(Color.FromArgb(color.A, color.R, color.G, color.B));
-                s_brushes[color] = brush;
-            }
-            return brush;
-        }
-    }
+    public static IBrush Brush(CssColor color) =>
+        BrushCache.Get(Color.FromArgb(color.A, color.R, color.G, color.B).ToUInt32());
 
     /// <summary>文字颜色：Ignore 模式或对比度不足（Readable 模式）时返回 null，表示用主题颜色。</summary>
     public static IBrush? Foreground(RenderContext context, CssColor? color, CssColor? background = null)

@@ -1,11 +1,13 @@
 using System.Buffers;
 using System.Collections;
+using System.Collections.Specialized;
 using System.Globalization;
 using System.Windows.Input;
 using Avalonia;
 using Avalonia.Automation;
 using Avalonia.Automation.Peers;
 using Avalonia.Automation.Provider;
+using Avalonia.Collections;
 using Avalonia.Controls;
 using Avalonia.Controls.Primitives;
 using Avalonia.Controls.Presenters;
@@ -199,8 +201,12 @@ public abstract class AlderPicker : SelectingItemsControl
     private StackPanel? panel;
     private TextBlock? status;
     private AlderPopover? flyout;
-    private List<PickerEntry> rows = [];
+    private AvaloniaList<PickerEntry> rows = [];
+    private int indexedItemCount;
+    private bool rowsHaveSections;
+    private string? lastGroup;
     private string rowsQuery = string.Empty;
+    private CompareInfo? rowsCompare;
     private bool settingText;
     private bool changingFocus;
     private bool closing;
@@ -229,7 +235,7 @@ public abstract class AlderPicker : SelectingItemsControl
                     if (container is ListBoxItem { Content: PickerRow { IsOption: true } row })
                         row.IsCommitted = Selection.IsSelected(row.SourceIndex);
         };
-        ItemsView.CollectionChanged += (_, _) => { if (IsDropDownOpen) RefreshRows(); };
+        ItemsView.CollectionChanged += (_, change) => { if (IsDropDownOpen) RefreshRows(change); };
         AddHandler(KeyDownEvent, HandleKey, RoutingStrategies.Tunnel);
         if (this is AlderSelect) AddHandler(TextInputEvent, HandleTypeAhead, RoutingStrategies.Tunnel);
     }
@@ -636,7 +642,7 @@ public abstract class AlderPicker : SelectingItemsControl
                 {
                     if ((IsEditable ? (Control?)editor : trigger)?.IsFocused != true) FocusField();
                     if (list.SelectedIndex < 0 && Selection.Count > 0)
-                        list.SelectedIndex = rows.FindIndex(entry => IsEnabledOption(entry) && Selection.IsSelected(entry.SourceIndex));
+                        list.SelectedIndex = FindRow(entry => IsEnabledOption(entry) && Selection.IsSelected(entry.SourceIndex));
                     if (list.SelectedIndex >= 0) list.ScrollIntoView(list.SelectedIndex);
                     TryLoadMore();
                 }
@@ -854,7 +860,7 @@ public abstract class AlderPicker : SelectingItemsControl
         finally { changingFocus = false; }
     }
 
-    private void RefreshRows()
+    private void RefreshRows(NotifyCollectionChangedEventArgs? change = null)
     {
         if (list is null || status is null) return;
         int activeItem = list.SelectedItem is PickerEntry active ? active.SourceIndex : -1;
@@ -863,14 +869,18 @@ public abstract class AlderPicker : SelectingItemsControl
             query = string.Empty;
         bool queryChanged = rowsQuery != query;
         bool shouldFilter = query.Length > 0 || this is AlderComboBox { LoadMoreCommand: not null };
-        var result = new List<PickerEntry>(shouldFilter ? 0 : ItemsView.Count);
         var compare = CultureInfo.CurrentCulture.CompareInfo;
+        bool append = !queryChanged && Equals(rowsCompare, compare) && change is { Action: NotifyCollectionChangedAction.Add, NewItems: { } added }
+            && change.NewStartingIndex == indexedItemCount && indexedItemCount + added.Count == ItemsView.Count
+            && ReferenceEquals(list.ItemsSource, rows) && Filter is null;
+        int start = append ? indexedItemCount : 0;
+        var result = new AvaloniaList<PickerEntry>(shouldFilter ? 0 : ItemsView.Count - start);
         var filter = Filter;
-        var matches = filter is null && query.Length != 0 && SearchWork.CanPartition(ItemsView.Count)
+        var matches = !append && filter is null && query.Length != 0 && SearchWork.CanPartition(ItemsView.Count)
             ? MatchOptions(query, compare) : null;
-        string? group = null;
-        bool hasSection = false;
-        for (int index = 0; index < ItemsView.Count; index++)
+        string? group = append ? lastGroup : null;
+        bool hasSection = append && rowsHaveSections;
+        for (int index = start; index < ItemsView.Count; index++)
         {
             var item = ItemsView[index];
             if (shouldFilter && !(matches?[index] ?? filter?.Invoke(query, item) ?? Matches(query, item, compare))) continue;
@@ -884,19 +894,31 @@ public abstract class AlderPicker : SelectingItemsControl
             group = nextGroup;
             result.Add(new PickerEntry(index, item));
         }
-        if (IsEditable && IsDropDownOpen && result.Count == 0 && !AllowsEmptyCollection && !IsLoading)
+        if (IsEditable && IsDropDownOpen && result.Count == 0 && (!append || rows.Count == 0) && !AllowsEmptyCollection && !IsLoading)
         {
             keepDraftOnClose = true;
             SetCurrentValue(IsDropDownOpenProperty, false);
             return;
         }
-        rows = result;
+        indexedItemCount = ItemsView.Count;
+        lastGroup = group;
+        rowsHaveSections = hasSection;
+        if (append)
+        {
+            rows.AddRange(result);
+            result = rows;
+        }
+        else rows = result;
         rowsQuery = query;
+        rowsCompare = compare;
         if (UsesListBoxPopup) list.Classes.Set("sections", hasSection);
         SizePopup();
         var offset = !queryChanged && UsesListBoxPopup && query.Length == 0 ? list.ScrollHost?.Offset : null;
-        list.ItemsSource = result;
-        list.SelectedIndex = activeItem < 0 ? -1 : result.FindIndex(entry => entry.SourceIndex == activeItem && IsEnabledOption(entry));
+        if (!append)
+        {
+            list.ItemsSource = result;
+            list.SelectedIndex = activeItem < 0 ? -1 : FindRow(entry => entry.SourceIndex == activeItem && IsEnabledOption(entry));
+        }
         list.IsVisible = result.Count > 0;
         status.IsVisible = IsLoading || result.Count == 0;
         status.Text = IsLoading ? LoadingText : EmptyText;
@@ -913,13 +935,20 @@ public abstract class AlderPicker : SelectingItemsControl
                         if (IsDropDownOpen && ReferenceEquals(rows, result)) list.ScrollIntoView(list.SelectedIndex);
                     }, DispatcherPriority.Loaded);
             }
-            else if (offset is { Y: > 0 } savedOffset)
+            else if (!append && offset is { Y: > 0 } savedOffset)
                 Dispatcher.UIThread.Post(() =>
                 {
                     if (IsDropDownOpen && ReferenceEquals(rows, result)) scroll.Offset = savedOffset;
                 }, DispatcherPriority.Loaded);
         }
         if (search is not null) search.ShowClearButton = !IsLoading;
+    }
+
+    private int FindRow(Predicate<PickerEntry> match)
+    {
+        for (int i = 0; i < rows.Count; i++)
+            if (match(rows[i])) return i;
+        return -1;
     }
 
     private const CompareOptions PickerSearchOptions = CompareOptions.IgnoreCase | CompareOptions.IgnoreNonSpace;
@@ -1040,6 +1069,10 @@ public abstract class AlderPicker : SelectingItemsControl
                 else if (IsEditable && AllowsCustomValue) Dismiss(restoreFocus: true);
                 e.Handled = true;
                 break;
+            case Key.Escape when IsDropDownOpen && this is AlderAutocomplete && e.KeyModifiers == KeyModifiers.None &&
+                                 search is { IsFocused: true, Text.Length: > 0 }:
+                // Let the search field clear its query before a second Escape dismisses the popup.
+                return;
             case Key.Escape when IsDropDownOpen:
                 if (IsEditable) RestoreEditorText();
                 Dismiss(restoreFocus: true);

@@ -23,24 +23,26 @@
         <Setter Property="RailToolTip" Value="{Binding Title}" />
         <Setter Property="SearchKeywords" Value="{Binding PageKey}" />
         <Setter Property="AutomationProperties.Name" Value="{Binding Title}" />
-        <Setter Property="Tag" Value="{CompiledBinding RowKind}" />
-        <Style Selector="^[Tag=heading]">
-          <Setter Property="Focusable" Value="False" />
-          <Setter Property="IsHitTestVisible" Value="False" />
-          <Setter Property="SelectOnInvoke" Value="False" />
-          <Setter Property="AutomationProperties.HeadingLevel" Value="2" />
-          <Setter Property="Margin" Value="{CompiledBinding HeadingMargin}" />
-          <Setter Property="Template">
-            <ControlTemplate>
-              <ContentPresenter Content="{TemplateBinding Header}" ContentTemplate="{TemplateBinding HeaderTemplate}"
-                                Foreground="{DynamicResource AlderMuted}" FontSize="12" />
-            </ControlTemplate>
-          </Setter>
-        </Style>
-        <Style Selector="^[Tag=heading][(alder|AlderSidebar.Rail)=True]">
+      </ControlTheme>
+      <ControlTheme x:Key="GalleryNavigationHeading" TargetType="alder:AlderSidebarItem" x:DataType="vm:GalleryNavigationItem"
+                    BasedOn="{StaticResource GalleryNavigationRow}">
+        <Setter Property="Focusable" Value="False" />
+        <Setter Property="IsHitTestVisible" Value="False" />
+        <Setter Property="SelectOnInvoke" Value="False" />
+        <Setter Property="AutomationProperties.HeadingLevel" Value="2" />
+        <Setter Property="Margin" Value="{CompiledBinding HeadingMargin}" />
+        <Setter Property="Template">
+          <ControlTemplate>
+            <ContentPresenter Content="{TemplateBinding Header}" ContentTemplate="{TemplateBinding HeaderTemplate}"
+                              Foreground="{DynamicResource AlderMuted}" FontSize="12" />
+          </ControlTemplate>
+        </Setter>
+        <Style Selector="^[(alder|AlderSidebar.Rail)=True]">
           <Setter Property="IsVisible" Value="False" />
         </Style>
       </ControlTheme>
+      <gallery:GalleryNavigationRows x:Key="GalleryNavigationRows" HeadingTheme="{StaticResource GalleryNavigationHeading}"
+                                     LabelTemplate="{StaticResource GalleryNavigationLabel}" />
       <ControlTheme x:Key="GalleryLanguageMenu" TargetType="MenuFlyoutPresenter"
                     BasedOn="{StaticResource AlderNavbarDropdownTheme}">
         <Setter Property="Width" Value="164" />
@@ -132,7 +134,7 @@
             </StackPanel>
           </DataTemplate>
         </alder:AlderSidebar.HeaderTemplate>
-        <alder:AlderSidebarMenu x:Name="Navigation" ItemsSource="{CompiledBinding NavigationItems}"
+        <alder:AlderSidebarMenu x:Name="Navigation" ItemsSource="{CompiledBinding NavigationItems, Converter={StaticResource GalleryNavigationRows}}"
                                 SearchTextSelector="{CompiledBinding NavigationSearchText}"
                                 ItemTemplate="{StaticResource GalleryNavigationLabel}"
                                 ItemContainerTheme="{StaticResource GalleryNavigationRow}"

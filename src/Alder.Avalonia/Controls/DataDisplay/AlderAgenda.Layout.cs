@@ -1,3 +1,4 @@
+using System.Collections.Specialized;
 using Avalonia;
 using Avalonia.Animation;
 using Avalonia.Automation;
@@ -28,7 +29,7 @@ public sealed partial class AlderAgenda
     private AgendaDayStrip? allDayStrip;
     private Grid? allDayColumns;
     private int[] allDayLanes = [];
-    private ILookup<DateOnly, AlderAgendaEvent>? timedEvents;
+    private Dictionary<DateOnly, List<AlderAgendaEvent>>? timedEvents;
     private AgendaTimeline? timeline;
     private Grid? timeGrid;
     private ScrollViewer? timeScroll;
@@ -101,9 +102,36 @@ public sealed partial class AlderAgenda
             }, DispatcherPriority.Loaded);
     }
 
-    private AlderAgendaEvent[] ReadEvents() => Events?
-        .Where(item => item is not null && !string.IsNullOrWhiteSpace(item.Id) && item.End >= item.Start)
-        .DistinctBy(item => item.Id).ToArray() ?? [];
+    private List<AlderAgendaEvent> ReadEvents()
+    {
+        eventIds.Clear();
+        sourceEventCount = 0;
+        var snapshot = new List<AlderAgendaEvent>();
+        if (Events is null) return snapshot;
+        foreach (var item in Events)
+        {
+            sourceEventCount++;
+            if (AcceptEvent(item)) snapshot.Add(item);
+        }
+        return snapshot;
+    }
+
+    private bool AcceptEvent(AlderAgendaEvent? item) => item is not null && !string.IsNullOrWhiteSpace(item.Id) &&
+        item.End >= item.Start && eventIds.Add(item.Id);
+
+    private Dictionary<DateOnly, List<AlderAgendaEvent>> IndexTimedEvents()
+    {
+        var index = new Dictionary<DateOnly, List<AlderAgendaEvent>>();
+        foreach (var item in events)
+            if (!item.IsAllDay) IndexTimedEvent(index, DateOnly.FromDateTime(item.Start), item);
+        return index;
+    }
+
+    private static void IndexTimedEvent(Dictionary<DateOnly, List<AlderAgendaEvent>> index, DateOnly day, AlderAgendaEvent item)
+    {
+        if (!index.TryGetValue(day, out var bucket)) index[day] = bucket = [];
+        bucket.Add(item);
+    }
 
     private string? TakeCreatedEventFocus(IReadOnlyList<AlderAgendaEvent> previous)
     {
@@ -115,7 +143,7 @@ public sealed partial class AlderAgenda
         return created.Id;
     }
 
-    private void UpdateAgendaEvents()
+    private void UpdateAgendaEvents(NotifyCollectionChangedEventArgs? change = null)
     {
         if (body is null || visibleDays.Length == 0 || (timeline is null && monthWeeks is null) || renderedToday != Today)
         {
@@ -123,21 +151,47 @@ public sealed partial class AlderAgenda
             return;
         }
         var previous = events;
-        events = ReadEvents();
+        var oldTimed = timedEvents;
+        List<AlderAgendaEvent>? addedInView = null;
+        if (change is { Action: NotifyCollectionChangedAction.Add, NewItems: { } added } &&
+            change.NewStartingIndex == sourceEventCount && pendingKeyboardCreate is null && restoreFocusId is null)
+        {
+            var displayed = timeline is null ? visibleDays : scheduleDays;
+            foreach (var value in added)
+            {
+                if (value is not AlderAgendaEvent item || !AcceptEvent(item)) continue;
+                events.Add(item);
+                var day = DateOnly.FromDateTime(item.Start);
+                if (!item.IsAllDay && timedEvents is not null)
+                    IndexTimedEvent(timedEvents, day, item);
+                if (day <= displayed[^1] && (item.IsAllDay ? LastDay(item) : day) >= displayed[0])
+                    (addedInView ??= []).Add(item);
+            }
+            sourceEventCount += added.Count;
+            // Swiping into a buffered day reads the updated index even when no visible cell changed.
+            if (addedInView is null) return;
+        }
+        else
+        {
+            events = ReadEvents();
+            if (timeline is not null) timedEvents = IndexTimedEvents();
+        }
+
         var focusId = TakeCreatedEventFocus(previous) ?? restoreFocusId;
         restoreFocusId = null;
         var focused = eventButtons.FirstOrDefault(button => button.IsFocused);
         if (timeline is { } track)
         {
-            var oldTimed = timedEvents!;
-            timedEvents = events.Where(item => !item.IsAllDay).ToLookup(item => DateOnly.FromDateTime(item.Start));
             var changedColumns = new List<int>();
             for (int i = 0; i < scheduleDays.Length; i++)
             {
                 var day = scheduleDays[i];
-                if (!oldTimed[day].SequenceEqual(timedEvents[day], ReferenceEqualityComparer.Instance)) changedColumns.Add(i);
+                bool changed = addedInView is not null
+                    ? addedInView.Any(item => !item.IsAllDay && DateOnly.FromDateTime(item.Start) == day)
+                    : !(oldTimed!.GetValueOrDefault(day) ?? []).SequenceEqual(timedEvents!.GetValueOrDefault(day) ?? [], ReferenceEqualityComparer.Instance);
+                if (changed) changedColumns.Add(i);
             }
-            bool ribbonChanged = !EventsInRange(previous, scheduleDays[0], scheduleDays[^1], allDayOnly: true)
+            bool ribbonChanged = addedInView?.Any(item => item.IsAllDay) ?? !EventsInRange(previous, scheduleDays[0], scheduleDays[^1], allDayOnly: true)
                 .SequenceEqual(EventsInRange(events, scheduleDays[0], scheduleDays[^1], allDayOnly: true), ReferenceEqualityComparer.Instance);
             if (changedColumns.Count == 0 && !ribbonChanged)
             {
@@ -159,8 +213,10 @@ public sealed partial class AlderAgenda
                 int start = i * 7;
                 var first = visibleDays[start];
                 var last = visibleDays[start + 6];
-                if (EventsInRange(previous, first, last).SequenceEqual(EventsInRange(events, first, last), ReferenceEqualityComparer.Instance))
-                    continue;
+                bool changed = addedInView is not null
+                    ? EventsInRange(addedInView, first, last).Any()
+                    : !EventsInRange(previous, first, last).SequenceEqual(EventsInRange(events, first, last), ReferenceEqualityComparer.Instance);
+                if (!changed) continue;
                 eventButtons.RemoveAll(button => button.Day >= first && button.Day <= last);
                 monthCells.RemoveAll(cell => cell.Date >= first && cell.Date <= last);
                 var replacement = BuildMonthWeek(visibleDays.AsSpan(start, 7).ToArray());
@@ -198,7 +254,7 @@ public sealed partial class AlderAgenda
         scheduleDays = BufferedDays(first, DayCount);
         daysBefore = first.DayNumber - scheduleDays[0].DayNumber;
         visibleDays = scheduleDays.AsSpan(daysBefore, DayCount).ToArray();
-        timedEvents = events.Where(item => !item.IsAllDay).ToLookup(item => DateOnly.FromDateTime(item.Start));
+        timedEvents = IndexTimedEvents();
 
         var layout = new Grid { RowDefinitions = new RowDefinitions("Auto,Auto,*") };
         layout.Children.Add(BuildWeekHeader());
@@ -562,7 +618,7 @@ public sealed partial class AlderAgenda
 
     private void AddTimedEvents(AgendaTimeline track, DateOnly day, int column, bool insertBeforeLaterDates = false, bool reuse = false)
     {
-        var appointments = timedEvents![day]
+        var appointments = (timedEvents!.GetValueOrDefault(day) ?? [])
             .Select(item => new TimedPlacement(item,
                 Math.Max(StartMinute, item.Start.TimeOfDay.TotalMinutes),
                 Math.Min(EndMinute, Math.Max(item.Start.TimeOfDay.TotalMinutes + Math.Max(SnapMinutes, 21 / PixelsPerMinute),

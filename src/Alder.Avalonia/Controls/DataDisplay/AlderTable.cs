@@ -177,12 +177,14 @@ public partial class AlderTable : TemplatedControl
     private TableView? view;
     private bool applyingSelection;
     private bool refreshPending;
+    private int pendingAppendEnd = -1;
     private bool loadPending;
     private int requestedRowCount = -1;
 
     internal event EventHandler? RowsChanged;
     private protected TableView? NativeView => view;
     private protected virtual bool ApplyLocalSort => true;
+    private protected virtual bool CanAppendRows => true;
     private protected virtual bool CanRequestMoreRows => true;
     private protected virtual double GetVerticalExtent(ScrollViewer scroll) => scroll.Extent.Height;
     private protected virtual TableColumnPin SelectionColumnPin => TableColumnPin.None;
@@ -360,6 +362,7 @@ public partial class AlderTable : TemplatedControl
     private protected void RebuildRows()
     {
         if (view is null) return;
+        pendingAppendEnd = -1;
         StopObservingCollections();
         rows.Clear();
         disabledKeys = DisabledKeys?.ToHashSet() ?? [];
@@ -461,13 +464,60 @@ public partial class AlderTable : TemplatedControl
 
     private void OnSourceCollectionChanged(object? sender, NotifyCollectionChangedEventArgs e)
     {
+        if (!Dispatcher.UIThread.CheckAccess())
+        {
+            Dispatcher.UIThread.Post(() =>
+            {
+                if (sender is INotifyCollectionChanged source && observedCollections.Contains(source))
+                    QueueRowsRefresh(-1);
+            });
+            return;
+        }
+
+        int appendEnd = -1;
+        if (ReferenceEquals(sender, ItemsSource) &&
+            e is { Action: NotifyCollectionChangedAction.Add, NewItems: { } added } &&
+            e.NewStartingIndex >= 0 && e.NewStartingIndex == (refreshPending ? pendingAppendEnd : visibleItems.Count))
+            appendEnd = e.NewStartingIndex + added.Count;
+        QueueRowsRefresh(appendEnd);
+    }
+
+    private void QueueRowsRefresh(int appendEnd)
+    {
+        pendingAppendEnd = appendEnd;
         if (refreshPending) return;
         refreshPending = true;
         Dispatcher.UIThread.Post(() =>
         {
             refreshPending = false;
-            if (((ILogical)this).IsAttachedToLogicalTree) RebuildRows();
+            int end = pendingAppendEnd;
+            pendingAppendEnd = -1;
+            if (!((ILogical)this).IsAttachedToLogicalTree) return;
+            if (end <= visibleItems.Count || ItemsSource is not IList source || source.Count != end ||
+                ChildrenSelector is not null || SortDescriptor is not null || !CanAppendRows)
+                RebuildRows();
+            else AppendFlatRows(source, end);
         });
+    }
+
+    private void AppendFlatRows(IList source, int end)
+    {
+        var added = new List<object>(end - visibleItems.Count);
+        for (int i = visibleItems.Count; i < end; i++)
+        {
+            if (source[i] is not { } item) continue;
+            var key = GetRowKey(item);
+            if (!rows.TryAdd(key, (visibleItems.Count + added.Count, 0, false, null))) continue;
+            added.Add(item);
+            if (!disabledKeys.Contains(key)) selectableRowCount++;
+        }
+        applyingSelection = true;
+        try { visibleItems.AddRange(added); }
+        finally { applyingSelection = false; }
+        VisibleRowCount = visibleItems.Count;
+        PseudoClasses.Set(":empty", VisibleRowCount == 0);
+        ApplySelection();
+        QueueLoadCheck();
     }
 
     internal object? GetRowParentKey(object key) => rows.TryGetValue(key, out var row) ? row.ParentKey : null;

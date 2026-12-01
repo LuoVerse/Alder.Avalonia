@@ -1622,7 +1622,9 @@ public sealed class CodeTextView : Control, ISelectableSegment
 /// <summary>按 ARGB 复用画刷。</summary>
 internal static class BrushCache
 {
+    private const int Capacity = 256;
     private static readonly Dictionary<uint, IBrush> Brushes = [];
+    private static readonly Queue<uint> insertionOrder = new(Capacity);
 
     public static IBrush Get(uint argb)
     {
@@ -1631,7 +1633,9 @@ internal static class BrushCache
             if (!Brushes.TryGetValue(argb, out var brush))
             {
                 brush = new ImmutableSolidColorBrush(Color.FromUInt32(argb));
+                if (Brushes.Count == Capacity) Brushes.Remove(insertionOrder.Dequeue());
                 Brushes[argb] = brush;
+                insertionOrder.Enqueue(argb);
             }
             return brush;
         }

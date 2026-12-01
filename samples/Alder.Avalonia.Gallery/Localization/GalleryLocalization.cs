@@ -125,7 +125,17 @@ internal sealed class GalleryLocalization
             if (reference.TryGetTarget(out var model)) model.RefreshLanguage();
     }
 
-    internal void Register(GalleryViewModel model) => models.Add(new(model));
+    private int registrationsUntilSweep = 64;
+
+    internal void Register(GalleryViewModel model)
+    {
+        if (--registrationsUntilSweep == 0)
+        {
+            models.RemoveAll(reference => !reference.TryGetTarget(out _));
+            registrationsUntilSweep = Math.Max(64, models.Count);
+        }
+        models.Add(new(model));
+    }
 
     public string Text(string key)
     {

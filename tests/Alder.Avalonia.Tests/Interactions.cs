@@ -832,6 +832,48 @@ public class Interactions
     }
 
     [AvaloniaFact]
+    public void AppendingFilteredOptionsKeepsTheHighlightedContainerAndSourceIndexes()
+    {
+        var items = new global::Avalonia.Collections.AvaloniaList<string> { "Alpha", "Blue" };
+        var picker = new AlderAutocomplete { ItemsSource = items };
+        AlderMotion.SetReduced(picker, true);
+        var window = Show(picker);
+        try
+        {
+            picker.IsDropDownOpen = true;
+            Dispatcher.UIThread.RunJobs();
+            window.UpdateLayout();
+            var list = window.GetVisualDescendants().OfType<ListBox>().Single();
+            var search = window.GetVisualDescendants().OfType<AlderSearchField>().Single();
+            search.SetCurrentValue(TextBox.TextProperty, "al");
+            Dispatcher.UIThread.RunJobs();
+            window.UpdateLayout();
+            Assert.Single(list.ItemsView);
+            list.SelectedIndex = 0;
+            var highlighted = list.ContainerFromIndex(0);
+            Assert.NotNull(highlighted);
+            items.AddRange(["Ice", "Almond", "Teal"]);
+            window.UpdateLayout();
+            Assert.Equal(new[] { 0, 3, 4 }, list.ItemsView.Cast<PickerEntry>().Select(row => row.SourceIndex));
+            Assert.Equal(0, list.SelectedIndex);
+            Assert.Same(highlighted, list.ContainerFromIndex(0));
+
+            items.RemoveAt(0);
+            Assert.Equal(new[] { 2, 3 }, list.ItemsView.Cast<PickerEntry>().Select(row => row.SourceIndex));
+            search.Focus();
+            Press(window, PhysicalKey.Escape);
+            Dispatcher.UIThread.RunJobs();
+            Assert.True(picker.IsDropDownOpen);
+            Assert.True(search.IsFocused);
+            Assert.Equal(string.Empty, search.Text);
+            Assert.Equal(items.Count, list.ItemCount);
+            Press(window, PhysicalKey.Escape);
+            Assert.False(picker.IsDropDownOpen);
+        }
+        finally { window.Close(); }
+    }
+
+    [AvaloniaFact]
     public void AutocompleteLetsTagsWrapAndRemoveOnlyTheirOwnSelectedItem()
     {
         var autocomplete = new AlderAutocomplete

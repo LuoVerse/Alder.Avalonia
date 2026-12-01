@@ -431,7 +431,7 @@
     <Style Selector="^.column-resizing /template/ alder|AlderTableSortButton">
       <Setter Property="Foreground" Value="{DynamicResource AlderInk}" />
     </Style>
-    <Style Selector="^:nth-last-child(1) /template/ Border#Separator"><Setter Property="IsVisible" Value="False" /></Style>
+    <Style Selector="^.last-visible-header /template/ Border#Separator"><Setter Property="IsVisible" Value="False" /></Style>
     <Style Selector="^.grid-pin-start-edge /template/ Border#PinEdge">
       <Setter Property="IsVisible" Value="True" /><Setter Property="HorizontalAlignment" Value="Right" />
     </Style>

@@ -26,6 +26,50 @@
     <AdditionalFiles Include="Views/*Example.axaml;Views/*Example.axaml.cs;Views/GalleryView.axaml.cs;Views/NavigationPreview*.axaml;Views/NavigationPreview*.axaml.cs;Views/SalashPreviewWindow.axaml;Views/SalashPreviewWindow.axaml.cs" />
     <AdditionalFiles Include="ViewModels/*ViewModel.cs;ViewModels/NavigationPreview.cs;ViewModels/NavigationPreviewCatalog.cs;ViewModels/LayoutSamples.cs;ViewModels/AiExampleViewModel.Chain.cs;Controls/AiLivePreview.cs" />
   </ItemGroup>
+  <!-- Compile the home cards from the same AXAML as their full pages, including local resources and styles. -->
+  <ItemGroup>
+    <HomePreview Include="Views/ColorAreaExample.axaml" Card="SampleUsage" />
+    <HomePreview Include="Views/ColorPickerExample.axaml" Card="SampleColorPickerFields" />
+    <HomePreview Include="Views/TabsExample.axaml" Card="SampleUsage" />
+    <HomePreview Include="Views/AutocompleteExample.axaml" Card="SampleUsage" />
+    <HomePreview Include="Views/ActionBarExample.axaml" Card="DataGridExample" />
+    <HomePreview Include="Views/FileTreeExample.axaml" Card="Icons" />
+    <HomePreview Include="Views/AreaChartExample.axaml" Card="SampleUsage" />
+    <HomePreview Include="Views/BarChartExample.axaml" Card="SampleUsage" />
+    <HomePreview Include="Views/EmptyStateExample.axaml" Card="Minimal" />
+    <HomePreview Include="Views/HoloCardExample.axaml" Card="Usage" />
+    <HomePreview Include="Views/HoverCardExample.axaml" Card="Usage" />
+    <HomePreview Include="Views/CarouselExample.axaml" Card="ProductExample" />
+    <HomePreview Include="Views/FloatingTocExample.axaml" Card="InPage" />
+  </ItemGroup>
+  <Target Name="GenerateHomePreviewMarkup" BeforeTargets="AddAvaloniaResources;_GenerateAvaloniaResourcesDependencyCache"
+          Inputs="%(HomePreview.FullPath);Controls/HomePreview.xslt;$(MSBuildProjectFullPath)"
+          Outputs="$(IntermediateOutputPath)HomePreviews/%(HomePreview.Filename).home.axaml">
+    <MakeDir Directories="$(IntermediateOutputPath)HomePreviews" />
+    <XslTransformation XmlInputPaths="%(HomePreview.FullPath)" XslInputPath="Controls/HomePreview.xslt"
+                       Parameters="&lt;Parameter Name='card' Value='%(HomePreview.Card)' /&gt;"
+                       OutputPaths="$(IntermediateOutputPath)HomePreviews/%(HomePreview.Filename).home.axaml" />
+  </Target>
+  <Target Name="IncludeHomePreviewMarkup" BeforeTargets="_GenerateAvaloniaResourcesDependencyCache" DependsOnTargets="GenerateHomePreviewMarkup">
+    <ItemGroup>
+      <FileWrites Include="@(HomePreview->'$(IntermediateOutputPath)HomePreviews/%(Filename).home.axaml')" />
+      <AvaloniaResource Include="@(HomePreview->'$(IntermediateOutputPath)HomePreviews/%(Filename).home.axaml')">
+        <Link>HomePreviews/%(Filename).axaml</Link>
+      </AvaloniaResource>
+    </ItemGroup>
+  </Target>
+  <Target Name="GenerateHomePreviewTypes" BeforeTargets="CoreCompile">
+    <PropertyGroup>
+      <_HomePreviewTypes>$(IntermediateOutputPath)HomePreviews/Views.g.cs</_HomePreviewTypes>
+    </PropertyGroup>
+    <MakeDir Directories="$(IntermediateOutputPath)HomePreviews" />
+    <WriteLinesToFile File="$(_HomePreviewTypes)" Overwrite="true" WriteOnlyWhenDifferent="true"
+                      Lines="namespace Alder.Avalonia.Gallery.Views.HomePreviews%3B;@(HomePreview->'internal sealed partial class %(Filename) : global::Avalonia.Controls.UserControl { public %(Filename)() => global::Avalonia.Markup.Xaml.AvaloniaXamlLoader.Load(this)%3B }')" />
+    <ItemGroup>
+      <Compile Include="$(_HomePreviewTypes)" />
+      <FileWrites Include="$(_HomePreviewTypes)" />
+    </ItemGroup>
+  </Target>
   <ItemGroup Condition="'$(GalleryNativeAot)' == 'true'">
     <None Include="../../LICENSE" Link="LICENSE" CopyToPublishDirectory="PreserveNewest" />
     <None Include="../../docs/NuGet.LICENSE.txt" Link="LICENSES.txt" CopyToPublishDirectory="PreserveNewest" />

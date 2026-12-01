@@ -1125,6 +1125,10 @@ void VerifyPickers()
     Check(autocomplete.IsDropDownOpen && model.PickerSelections.Count == 1 &&
           ReferenceEquals(model.PickerSelections[0], model.PickerChoices[2]), "compiled multiple selection after filtering");
     Press(search, PhysicalKey.Escape);
+    Check(autocomplete.IsDropDownOpen && search.IsFocused && string.IsNullOrEmpty(search.Text) &&
+          Part<WrapPanel>(autocomplete, "PART_SelectionTags").Children.Count == 1,
+        "Escape clears the autocomplete query and keeps the selected tag");
+    Press(search, PhysicalKey.Escape);
     Check(!autocomplete.IsDropDownOpen && Part<WrapPanel>(autocomplete, "PART_SelectionTags").Children.Count == 1,
         "escape dismisses the autocomplete and preserves its selected tag");
 

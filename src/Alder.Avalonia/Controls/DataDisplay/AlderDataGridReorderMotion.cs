@@ -42,6 +42,8 @@ public sealed partial class AlderDataGrid
         }, DispatcherPriority.Background);
     }
 
+    private protected override bool CanAppendRows => pendingDrop is null;
+
     private protected override void OnVisibleRowsChanging(IReadOnlyList<object> nextRows)
     {
         var drop = pendingDrop;

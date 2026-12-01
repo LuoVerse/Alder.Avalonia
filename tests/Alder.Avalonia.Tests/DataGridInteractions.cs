@@ -1,4 +1,5 @@
 using System.Collections.ObjectModel;
+using System.Runtime.CompilerServices;
 using System.Reflection;
 using System.Windows.Input;
 using Alder.Avalonia.Controls;
@@ -20,6 +21,85 @@ namespace Alder.Avalonia.Tests;
 
 public sealed class DataGridInteractions
 {
+    [AvaloniaFact]
+    public void FlatAppendHandlesDuplicateKeysAndSubsequentReordering()
+    {
+        var items = new ObservableCollection<string> { "one", "two" };
+        var grid = CreateGrid(0, Column("Name", 100));
+        grid.ItemsSource = items;
+        var window = Show(grid);
+        try
+        {
+            var view = View(grid);
+            var first = view.ContainerFromIndex(0);
+            items.Add("two");
+            items.Add("three");
+            Pump(window);
+            Assert.Equal(new[] { "one", "two", "three" }, view.ItemsView.Cast<string>());
+            Assert.Same(first, view.ContainerFromIndex(0));
+            items.Add("four");
+            items.Move(4, 0);
+            Pump(window);
+            Assert.Equal(new[] { "four", "one", "two", "three" }, view.ItemsView.Cast<string>());
+            Assert.Equal(4, grid.VisibleRowCount);
+        }
+        finally { window.Close(); }
+    }
+
+    [AvaloniaFact]
+    public void LastVisibleHeaderHasNoSeparatorAfterColumnChanges()
+    {
+        var first = Column("First", 100);
+        var middle = Column("Middle", 100);
+        var last = Column("Last", 100);
+        var grid = CreateGrid(1, first, middle, last);
+        var window = Show(grid);
+        try
+        {
+            var view = View(grid);
+            bool HasSeparator(TableViewColumn column) => Header(view, column)
+                .GetVisualDescendants().OfType<Border>().Single(border => border.Name == "Separator").IsVisible;
+            Assert.True(HasSeparator(middle));
+            Assert.False(HasSeparator(last));
+            last.IsVisible = false;
+            Pump(window);
+            Assert.True(HasSeparator(first));
+            Assert.False(HasSeparator(middle));
+            last.IsVisible = true;
+            grid.Columns.Remove(middle);
+            grid.Columns.Add(middle);
+            Pump(window);
+            Assert.True(HasSeparator(last));
+            Assert.False(HasSeparator(middle));
+        }
+        finally { window.Close(); }
+    }
+
+    [AvaloniaFact]
+    public void ReattachingGridReleasesOldColumnHeader()
+    {
+        var column = Column("Name", 100);
+        var grid = CreateGrid(1, column);
+        var window = Show(grid);
+        try
+        {
+            var oldHeader = TrackHeader(grid, column);
+            window.Content = null;
+            Pump(window);
+            window.Content = grid;
+            Pump(window);
+            GC.Collect();
+            GC.WaitForPendingFinalizers();
+            GC.Collect();
+            Assert.False(oldHeader.IsAlive);
+        }
+        finally { window.Close(); }
+    }
+
+    [MethodImpl(MethodImplOptions.NoInlining)]
+    private static WeakReference TrackHeader(AlderDataGrid grid, TableViewColumn column) =>
+        new(Header(View(grid), column));
+
     [AvaloniaFact]
     public void PinnedHeaderAndBodyStayAlignedDuringScrollAndColumnChanges()
     {

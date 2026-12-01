@@ -178,7 +178,9 @@ public sealed partial class AlderAgenda : TemplatedControl
     private DateOnly renderedToday;
     private readonly DispatcherTimer clock;
     private INotifyCollectionChanged? observedEvents;
-    private IReadOnlyList<AlderAgendaEvent> events = [];
+    private List<AlderAgendaEvent> events = [];
+    private readonly HashSet<string> eventIds = new(StringComparer.Ordinal);
+    private int sourceEventCount;
 
     private ContentControl? body;
     private TextBlock? heading;
@@ -296,7 +298,7 @@ public sealed partial class AlderAgenda : TemplatedControl
 
     private void EventsChanged(object? sender, NotifyCollectionChangedEventArgs e)
     {
-        if (Dispatcher.UIThread.CheckAccess()) UpdateAgendaEvents();
+        if (Dispatcher.UIThread.CheckAccess()) UpdateAgendaEvents(e);
         else Dispatcher.UIThread.Post(() => { if (ReferenceEquals(sender, observedEvents)) UpdateAgendaEvents(); });
     }
 

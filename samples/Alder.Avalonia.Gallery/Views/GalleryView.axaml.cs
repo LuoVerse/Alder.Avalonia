@@ -19,166 +19,165 @@ public partial class GalleryView : UserControl
     private const double InitialCalendarCardHeight = 430;
     private const double InitialFieldCardHeight = 215;
 
-    private ScrollViewer? homePage;
-    private readonly Dictionary<string, Lazy<ScrollViewer>> pages = new(StringComparer.Ordinal)
+    private static readonly Dictionary<string, Func<ScrollViewer>> PageFactories = new(StringComparer.Ordinal)
     {
-        ["Button"] = new(() => CreateGroupedPage(
+        ["Button"] = () => CreateGroupedPage(
             () => CreateExamples(new ButtonExample(), new ButtonViewModel(), "Button"),
-            () => CreateExamples(new ButtonGroupExample(), new ButtonGroupViewModel(), "ButtonGroup"))),
-        ["ToggleButton"] = new(() => CreatePage(CreateExamples(new ToggleButtonExample(), new ToggleButtonViewModel()))),
-        ["NumberValue"] = new(() => CreatePage(new NumberValueExample())),
-        ["PressableFeedback"] = new(() => CreatePage(new PressableFeedbackExample())),
-        ["Rating"] = new(() => CreatePage(new RatingExample())),
-        ["TrendChip"] = new(() => CreatePage(new TrendChipExample())),
-        ["EmojiReactionButton"] = new(() => CreatePage(CreateExamples(new EmojiReactionButtonExample(), new EmojiReactionButtonViewModel()))),
-        ["ApprovalCard"] = new(() => CreatePage(CreateExamples(new ApprovalCardExample(), new AiExampleViewModel()))),
-        ["ChainOfThought"] = new(() => CreatePage(CreateExamples(new ChainOfThoughtExample(), new AiExampleViewModel()))),
-        ["ChatAttachment"] = new(() => CreatePage(CreateExamples(new ChatAttachmentExample(), new ChatAttachmentViewModel()))),
-        ["ChatConversation"] = new(() => CreatePage(CreateExamples(new ChatConversationExample(), new AiExampleViewModel()))),
-        ["ChatListView"] = new(() => CreatePage(CreateExamples(new ChatListViewExample(), new AiExampleViewModel()))),
-        ["ChatLoader"] = new(() => CreatePage(CreateExamples(new ChatLoaderExample(), new AiExampleViewModel()))),
-        ["ChatMessage"] = new(() => CreatePage(CreateExamples(new ChatMessageExample(), new AiExampleViewModel()))),
-        ["ChatMessageActions"] = new(() => CreatePage(CreateExamples(new ChatMessageActionsExample(), new AiExampleViewModel()))),
-        ["ChatSource"] = new(() => CreatePage(CreateExamples(new ChatSourceExample(), new AiExampleViewModel()))),
-        ["ChatTool"] = new(() => CreatePage(CreateExamples(new ChatToolExample(), new AiExampleViewModel()))),
-        ["CodeBlock"] = new(() => CreatePage(CreateExamples(new CodeBlockExample(), new AiExampleViewModel()))),
-        ["Loader"] = new(() => CreatePage(CreateExamples(new LoaderExample(), new AiExampleViewModel()))),
-        ["Markdown"] = new(() => CreatePage(CreateExamples(new MarkdownExample(), new AiExampleViewModel()))),
-        ["ModelSelector"] = new(() => CreatePage(CreateExamples(new ModelSelectorExample(), new AiExampleViewModel()))),
-        ["PromptInput"] = new(() => CreatePage(CreateExamples(new PromptInputExample(), new AiExampleViewModel()))),
-        ["PromptSuggestion"] = new(() => CreatePage(CreateExamples(new PromptSuggestionExample(), new AiExampleViewModel()))),
-        ["Reasoning"] = new(() => CreatePage(CreateExamples(new ReasoningExample(), new AiExampleViewModel()))),
-        ["TextShimmer"] = new(() => CreatePage(CreateExamples(new TextShimmerExample(), new AiExampleViewModel()))),
-        ["EmojiPicker"] = new(() => CreatePage(CreateExamples(new EmojiPickerExample(), new EmojiPickerViewModel()))),
-        ["Checkbox"] = new(() => CreatePage(CreateExamples(new CheckBoxExample(), new CheckBoxViewModel()))),
-        ["RadioButtonGroup"] = new(() => CreatePage(CreateExamples(new RadioButtonGroupExample(), new RadioButtonGroupViewModel()))),
-        ["SalashWindow"] = new(() => CreatePage(new SalashWindowExample())),
-        ["DropZone"] = new(() => CreatePage(CreateExamples(new DropZoneExample(), new DropZoneViewModel()))),
-        ["NumberStepper"] = new(() => CreatePage(CreateExamples(new NumberStepperExample(), new NumberStepperViewModel()))),
-        ["InlineSelect"] = new(() => CreatePage(new InlineSelectExample())),
-        ["NativeSelect"] = new(() => CreatePage(CreateExamples(new NativeSelectExample(), new FormSelectViewModel()))),
-        ["TextField"] = new(() => CreatePage(CreateExamples(new TextFieldExample(), new FormDemoViewModel()))),
-        ["Fieldset"] = new(() => CreatePage(CreateExamples(new FieldsetExample(), new FormDemoViewModel()))),
-        ["Form"] = new(() => CreatePage(CreateExamples(new FormExample(), new FormDemoViewModel()))),
-        ["FieldMessages"] = new(() => CreatePage(CreateExamples(new FieldMessagesExample(), new FormDemoViewModel()))),
-        ["RichTextEditor"] = new(() => CreatePage(CreateExamples(new RichTextEditorExample(), new RichTextEditorViewModel()))),
-        ["CheckboxButtonGroup"] = new(() => CreatePage(CreateExamples(new CheckboxButtonGroupExample(), new CheckboxButtonGroupViewModel()))),
-        ["Input"] = new(() => CreateGroupedPage(
+            () => CreateExamples(new ButtonGroupExample(), new ButtonGroupViewModel(), "ButtonGroup")),
+        ["ToggleButton"] = () => CreatePage(CreateExamples(new ToggleButtonExample(), new ToggleButtonViewModel())),
+        ["NumberValue"] = () => CreatePage(new NumberValueExample()),
+        ["PressableFeedback"] = () => CreatePage(new PressableFeedbackExample()),
+        ["Rating"] = () => CreatePage(new RatingExample()),
+        ["TrendChip"] = () => CreatePage(new TrendChipExample()),
+        ["EmojiReactionButton"] = () => CreatePage(CreateExamples(new EmojiReactionButtonExample(), new EmojiReactionButtonViewModel())),
+        ["ApprovalCard"] = () => CreatePage(CreateExamples(new ApprovalCardExample(), new AiExampleViewModel())),
+        ["ChainOfThought"] = () => CreatePage(CreateExamples(new ChainOfThoughtExample(), new AiExampleViewModel())),
+        ["ChatAttachment"] = () => CreatePage(CreateExamples(new ChatAttachmentExample(), new ChatAttachmentViewModel())),
+        ["ChatConversation"] = () => CreatePage(CreateExamples(new ChatConversationExample(), new AiExampleViewModel())),
+        ["ChatListView"] = () => CreatePage(CreateExamples(new ChatListViewExample(), new AiExampleViewModel())),
+        ["ChatLoader"] = () => CreatePage(CreateExamples(new ChatLoaderExample(), new AiExampleViewModel())),
+        ["ChatMessage"] = () => CreatePage(CreateExamples(new ChatMessageExample(), new AiExampleViewModel())),
+        ["ChatMessageActions"] = () => CreatePage(CreateExamples(new ChatMessageActionsExample(), new AiExampleViewModel())),
+        ["ChatSource"] = () => CreatePage(CreateExamples(new ChatSourceExample(), new AiExampleViewModel())),
+        ["ChatTool"] = () => CreatePage(CreateExamples(new ChatToolExample(), new AiExampleViewModel())),
+        ["CodeBlock"] = () => CreatePage(CreateExamples(new CodeBlockExample(), new AiExampleViewModel())),
+        ["Loader"] = () => CreatePage(CreateExamples(new LoaderExample(), new AiExampleViewModel())),
+        ["Markdown"] = () => CreatePage(CreateExamples(new MarkdownExample(), new AiExampleViewModel())),
+        ["ModelSelector"] = () => CreatePage(CreateExamples(new ModelSelectorExample(), new AiExampleViewModel())),
+        ["PromptInput"] = () => CreatePage(CreateExamples(new PromptInputExample(), new AiExampleViewModel())),
+        ["PromptSuggestion"] = () => CreatePage(CreateExamples(new PromptSuggestionExample(), new AiExampleViewModel())),
+        ["Reasoning"] = () => CreatePage(CreateExamples(new ReasoningExample(), new AiExampleViewModel())),
+        ["TextShimmer"] = () => CreatePage(CreateExamples(new TextShimmerExample(), new AiExampleViewModel())),
+        ["EmojiPicker"] = () => CreatePage(CreateExamples(new EmojiPickerExample(), new EmojiPickerViewModel())),
+        ["Checkbox"] = () => CreatePage(CreateExamples(new CheckBoxExample(), new CheckBoxViewModel())),
+        ["RadioButtonGroup"] = () => CreatePage(CreateExamples(new RadioButtonGroupExample(), new RadioButtonGroupViewModel())),
+        ["SalashWindow"] = () => CreatePage(new SalashWindowExample()),
+        ["DropZone"] = () => CreatePage(CreateExamples(new DropZoneExample(), new DropZoneViewModel())),
+        ["NumberStepper"] = () => CreatePage(CreateExamples(new NumberStepperExample(), new NumberStepperViewModel())),
+        ["InlineSelect"] = () => CreatePage(new InlineSelectExample()),
+        ["NativeSelect"] = () => CreatePage(CreateExamples(new NativeSelectExample(), new FormSelectViewModel())),
+        ["TextField"] = () => CreatePage(CreateExamples(new TextFieldExample(), new FormDemoViewModel())),
+        ["Fieldset"] = () => CreatePage(CreateExamples(new FieldsetExample(), new FormDemoViewModel())),
+        ["Form"] = () => CreatePage(CreateExamples(new FormExample(), new FormDemoViewModel())),
+        ["FieldMessages"] = () => CreatePage(CreateExamples(new FieldMessagesExample(), new FormDemoViewModel())),
+        ["RichTextEditor"] = () => CreatePage(CreateExamples(new RichTextEditorExample(), new RichTextEditorViewModel())),
+        ["CheckboxButtonGroup"] = () => CreatePage(CreateExamples(new CheckboxButtonGroupExample(), new CheckboxButtonGroupViewModel())),
+        ["Input"] = () => CreateGroupedPage(
             () => CreateExamples(new InputExample(), new InputViewModel(), "Input"),
             () => CreateExamples(new InputGroupExample(), new InputGroupViewModel(), "InputGroup"),
             () => CreateExamples(new InputOtpExample(), new InputOtpViewModel(), "InputOTP"),
             () => CreateExamples(new NumberFieldExample(), new NumberFieldViewModel(), "NumberField"),
             () => CreateExamples(new SearchFieldExample(), new SearchFieldViewModel(), "SearchField"),
-            () => CreateExamples(new TextAreaExample(), new TextAreaViewModel(), "TextArea"))),
-        ["Selection"] = new(() => CreateGroupedPage(
+            () => CreateExamples(new TextAreaExample(), new TextAreaViewModel(), "TextArea")),
+        ["Selection"] = () => CreateGroupedPage(
             () => CreateExamples(new ChoiceExample(), new ChoiceViewModel(), "Selection"),
-            () => CreateExamples(new RadioGroupExample(), new RadioGroupViewModel(), "RadioGroup"))),
-        ["Switch"] = new(() => CreatePage(CreateExamples(new NotificationExample(), new NotificationViewModel()))),
-        ["CellSwitch"] = new(() => CreatePage(new CellSwitchExample())),
-        ["Resizable"] = new(() => CreatePage(new ResizableExample())),
-        ["Toolbar"] = new(() => CreatePage(CreateExamples(new ToolbarExample(), new ToolbarViewModel()))),
-        ["Slider"] = new(() => CreatePage(CreateExamples(new SliderExample(), new SliderViewModel()))),
-        ["CellSlider"] = new(() => CreatePage(new CellSliderExample())),
-        ["ActionBar"] = new(() => CreatePage(new ActionBarExample())),
-        ["ExpandableActionBar"] = new(() => CreatePage(CreateExamples(new ExpandableActionBarExample(), new ExpandableActionBarViewModel()))),
-        ["OverflowActions"] = new(() => CreatePage(CreateExamples(new OverflowActionsExample(), new OverflowActionsViewModel()))),
-        ["EmptyState"] = new(() => CreatePage(new EmptyStateExample())),
-        ["FileTree"] = new(() => CreatePage(new FileTreeExample())),
-        ["FloatingToc"] = new(() => CreatePage(new FloatingTocExample())),
-        ["HoloCard"] = new(() => CreatePage(CreateExamples(new HoloCardExample(), new HoloCardViewModel()))),
-        ["HoverCard"] = new(() => CreatePage(CreateExamples(new HoverCardExample(), new HoverCardViewModel()))),
-        ["ImageView"] = new(() => CreatePage(new ImageViewExample())),
-        ["Kanban"] = new(() => CreatePage(CreateExamples(new KanbanExample(), new KanbanViewModel()))),
-        ["ItemCard"] = new(() => CreatePage(CreateExamples(new ItemCardExample(), new ProDataDisplayViewModel()))),
-        ["Kpi"] = new(() => CreatePage(CreateExamples(new KpiExample(), new ProDataDisplayViewModel()))),
-        ["ListView"] = new(() => CreatePage(CreateExamples(new ListViewExample(), new ProDataDisplayViewModel()))),
-        ["Map"] = new(() => CreatePage(CreateExamples(new MapExample(), new MapViewModel()))),
-        ["Timeline"] = new(() => CreatePage(new TimelineExample())),
-        ["Widget"] = new(() => CreatePage(CreateExamples(new WidgetExample(), new ProDataDisplayViewModel()))),
-        ["Agenda"] = new(() => CreatePage(new AgendaExample())),
-        ["Carousel"] = new(() => CreatePage(new CarouselExample())),
-        ["DateAndTime"] = new(() => CreateSectionPage(
+            () => CreateExamples(new RadioGroupExample(), new RadioGroupViewModel(), "RadioGroup")),
+        ["Switch"] = () => CreatePage(CreateExamples(new NotificationExample(), new NotificationViewModel())),
+        ["CellSwitch"] = () => CreatePage(new CellSwitchExample()),
+        ["Resizable"] = () => CreatePage(new ResizableExample()),
+        ["Toolbar"] = () => CreatePage(CreateExamples(new ToolbarExample(), new ToolbarViewModel())),
+        ["Slider"] = () => CreatePage(CreateExamples(new SliderExample(), new SliderViewModel())),
+        ["CellSlider"] = () => CreatePage(new CellSliderExample()),
+        ["ActionBar"] = () => CreatePage(new ActionBarExample()),
+        ["ExpandableActionBar"] = () => CreatePage(CreateExamples(new ExpandableActionBarExample(), new ExpandableActionBarViewModel())),
+        ["OverflowActions"] = () => CreatePage(CreateExamples(new OverflowActionsExample(), new OverflowActionsViewModel())),
+        ["EmptyState"] = () => CreatePage(new EmptyStateExample()),
+        ["FileTree"] = () => CreatePage(new FileTreeExample()),
+        ["FloatingToc"] = () => CreatePage(new FloatingTocExample()),
+        ["HoloCard"] = () => CreatePage(CreateExamples(new HoloCardExample(), new HoloCardViewModel())),
+        ["HoverCard"] = () => CreatePage(CreateExamples(new HoverCardExample(), new HoverCardViewModel())),
+        ["ImageView"] = () => CreatePage(new ImageViewExample()),
+        ["Kanban"] = () => CreatePage(CreateExamples(new KanbanExample(), new KanbanViewModel())),
+        ["ItemCard"] = () => CreatePage(CreateExamples(new ItemCardExample(), new ProDataDisplayViewModel())),
+        ["Kpi"] = () => CreatePage(CreateExamples(new KpiExample(), new ProDataDisplayViewModel())),
+        ["ListView"] = () => CreatePage(CreateExamples(new ListViewExample(), new ProDataDisplayViewModel())),
+        ["Map"] = () => CreatePage(CreateExamples(new MapExample(), new MapViewModel())),
+        ["Timeline"] = () => CreatePage(new TimelineExample()),
+        ["Widget"] = () => CreatePage(CreateExamples(new WidgetExample(), new ProDataDisplayViewModel())),
+        ["Agenda"] = () => CreatePage(new AgendaExample()),
+        ["Carousel"] = () => CreatePage(new CarouselExample()),
+        ["DateAndTime"] = () => CreateSectionPage(
             ("Calendar", new CalendarExample(), new CalendarViewModel(), InitialCalendarCardHeight),
             ("DateField", new DateFieldExample(), new DateFieldViewModel(), InitialFieldCardHeight),
             ("DatePicker", new DatePickerExample(), new DatePickerViewModel(), InitialFieldCardHeight),
             ("DateRangePicker", new DateRangePickerExample(), new DateRangePickerViewModel(), InitialFieldCardHeight),
             ("RangeCalendar", new RangeCalendarExample(), new RangeCalendarViewModel(), InitialCalendarCardHeight),
-            ("TimeField", new TimeFieldExample(), new TimeFieldViewModel(), InitialFieldCardHeight))),
-        ["Accordion"] = new(() => CreatePage(CreateExamples(new AccordionExample(), new AccordionViewModel()))),
-        ["AppLayout"] = new(() => CreateDeferredPage(() => [CreateExamples(new AppLayoutExample(), new AppLayoutViewModel(), completeNavigationSources: true)])),
-        ["Breadcrumbs"] = new(() => CreatePage(CreateExamples(new BreadcrumbsExample(), new BreadcrumbsViewModel()))),
-        ["Command"] = new(() => CreatePage(CreateExamples(new CommandExample(), new CommandViewModel()))),
-        ["ContextMenu"] = new(() => CreatePage(CreateExamples(new ContextMenuExample(), new ContextMenuViewModel()))),
-        ["Menu"] = new(() => CreatePage(CreateExamples(new MenuExample(), new MenuViewModel()))),
-        ["TreeView"] = new(() => CreatePage(CreateExamples(new TreeViewExample(), new TreeViewExampleViewModel()))),
-        ["TimePicker"] = new(() => CreatePage(CreateExamples(new TimePickerExample(), new TimePickerViewModel()))),
-        ["DateTimePicker"] = new(() => CreatePage(new DateTimePickerExample())),
-        ["Disclosure"] = new(() => CreateGroupedPage(
+            ("TimeField", new TimeFieldExample(), new TimeFieldViewModel(), InitialFieldCardHeight)),
+        ["Accordion"] = () => CreatePage(CreateExamples(new AccordionExample(), new AccordionViewModel())),
+        ["AppLayout"] = () => CreateDeferredPage(() => [CreateExamples(new AppLayoutExample(), new AppLayoutViewModel(), completeNavigationSources: true)]),
+        ["Breadcrumbs"] = () => CreatePage(CreateExamples(new BreadcrumbsExample(), new BreadcrumbsViewModel())),
+        ["Command"] = () => CreatePage(CreateExamples(new CommandExample(), new CommandViewModel())),
+        ["ContextMenu"] = () => CreatePage(CreateExamples(new ContextMenuExample(), new ContextMenuViewModel())),
+        ["Menu"] = () => CreatePage(CreateExamples(new MenuExample(), new MenuViewModel())),
+        ["TreeView"] = () => CreatePage(CreateExamples(new TreeViewExample(), new TreeViewExampleViewModel())),
+        ["TimePicker"] = () => CreatePage(CreateExamples(new TimePickerExample(), new TimePickerViewModel())),
+        ["DateTimePicker"] = () => CreatePage(new DateTimePickerExample()),
+        ["Disclosure"] = () => CreateGroupedPage(
             () => CreateExamples(new DisclosureExample(), new DisclosureViewModel(), "Disclosure"),
-            () => CreateExamples(new DisclosureGroupExample(), new DisclosureGroupViewModel(), "DisclosureGroup"))),
-        ["Link"] = new(() => CreatePage(CreateExamples(new LinkExample(), new LinkViewModel()))),
-        ["Segment"] = new(() => CreatePage(CreateExamples(new SegmentExample(), new SegmentViewModel()))),
-        ["Navbar"] = new(() => CreatePage(CreateExamples(new NavbarExample(), new NavbarViewModel()))),
-        ["Stepper"] = new(() => CreatePage(CreateExamples(new StepperExample(), new StepperViewModel()))),
-        ["Sidebar"] = new(() => CreateDeferredPage(() => [CreateExamples(new SidebarExample(), new SidebarViewModel(), completeNavigationSources: true)])),
-        ["Pagination"] = new(() => CreatePage(CreateExamples(new PaginationExample(), new PaginationViewModel()))),
-        ["Tabs"] = new(() => CreateGroupedPage(
+            () => CreateExamples(new DisclosureGroupExample(), new DisclosureGroupViewModel(), "DisclosureGroup")),
+        ["Link"] = () => CreatePage(CreateExamples(new LinkExample(), new LinkViewModel())),
+        ["Segment"] = () => CreatePage(CreateExamples(new SegmentExample(), new SegmentViewModel())),
+        ["Navbar"] = () => CreatePage(CreateExamples(new NavbarExample(), new NavbarViewModel())),
+        ["Stepper"] = () => CreatePage(CreateExamples(new StepperExample(), new StepperViewModel())),
+        ["Sidebar"] = () => CreateDeferredPage(() => [CreateExamples(new SidebarExample(), new SidebarViewModel(), completeNavigationSources: true)]),
+        ["Pagination"] = () => CreatePage(CreateExamples(new PaginationExample(), new PaginationViewModel())),
+        ["Tabs"] = () => CreateGroupedPage(
             () => CreateExamples(new ExpandableTabsExample(), new ExpandableTabsViewModel()),
             () => CreateExamples(new MorphingTabsExample(), new MorphingTabsViewModel()),
-            () => CreateExamples(new TabsExample(), new TabsViewModel(), "Tabs"))),
-        ["Dialog"] = new(() => CreatePage(CreateExamples(new DialogExample(), new DialogViewModel()))),
-        ["Drawer"] = new(() => CreatePage(CreateExamples(new DrawerExample(), new DrawerViewModel()))),
-        ["MessageBox"] = new(() => CreatePage(CreateExamples(new MessageBoxExample(), new MessageBoxViewModel()))),
-        ["Popover"] = new(() => CreatePage(CreateExamples(new PopoverExample(), new PopoverViewModel()))),
-        ["BloomMenu"] = new(() => CreatePage(CreateExamples(new BloomMenuExample(), new BloomMenuViewModel()))),
-        ["Sheet"] = new(() => CreatePage(CreateExamples(new SheetExample(), new SheetViewModel()))),
-        ["Toast"] = new(() => CreatePage(CreateExamples(new ToastExample(), new ToastViewModel()))),
-        ["ToolTip"] = new(() => CreatePage(CreateExamples(new ToolTipExample(), new ToolTipViewModel()))),
-        ["Alert"] = new(() => CreatePage(CreateExamples(new AlertExample(), new FeedbackViewModel()))),
-        ["Meter"] = new(() => CreatePage(CreateExamples(new MeterExample(), new FeedbackViewModel()))),
-        ["Progress"] = new(() => CreateGroupedPage(
+            () => CreateExamples(new TabsExample(), new TabsViewModel(), "Tabs")),
+        ["Dialog"] = () => CreatePage(CreateExamples(new DialogExample(), new DialogViewModel())),
+        ["Drawer"] = () => CreatePage(CreateExamples(new DrawerExample(), new DrawerViewModel())),
+        ["MessageBox"] = () => CreatePage(CreateExamples(new MessageBoxExample(), new MessageBoxViewModel())),
+        ["Popover"] = () => CreatePage(CreateExamples(new PopoverExample(), new PopoverViewModel())),
+        ["BloomMenu"] = () => CreatePage(CreateExamples(new BloomMenuExample(), new BloomMenuViewModel())),
+        ["Sheet"] = () => CreatePage(CreateExamples(new SheetExample(), new SheetViewModel())),
+        ["Toast"] = () => CreatePage(CreateExamples(new ToastExample(), new ToastViewModel())),
+        ["ToolTip"] = () => CreatePage(CreateExamples(new ToolTipExample(), new ToolTipViewModel())),
+        ["Alert"] = () => CreatePage(CreateExamples(new AlertExample(), new FeedbackViewModel())),
+        ["Meter"] = () => CreatePage(CreateExamples(new MeterExample(), new FeedbackViewModel())),
+        ["Progress"] = () => CreateGroupedPage(
             () => CreateExamples(new ProgressBarExample(), new FeedbackViewModel(), "ProgressBar"),
-            () => CreateExamples(new ProgressCircleExample(), new FeedbackViewModel(), "ProgressCircle"))),
-        ["Skeleton"] = new(() => CreatePage(CreateExamples(new SkeletonExample(), new FeedbackViewModel()))),
-        ["Spinner"] = new(() => CreatePage(CreateExamples(new SpinnerExample(), new FeedbackViewModel()))),
-        ["Card"] = new(() => CreatePage(CreateExamples(new CardExample(), new CardViewModel()))),
-        ["Separator"] = new(() => CreatePage(CreateExamples(new SeparatorExample(), new LayoutViewModel()))),
-        ["Surface"] = new(() => CreatePage(CreateExamples(new SurfaceExample(), new LayoutViewModel()))),
-        ["TransitioningContent"] = new(() => CreatePage(CreateExamples(new TransitioningContentExample(), new TransitioningContentViewModel()))),
-        ["Avatar"] = new(() =>
+            () => CreateExamples(new ProgressCircleExample(), new FeedbackViewModel(), "ProgressCircle")),
+        ["Skeleton"] = () => CreatePage(CreateExamples(new SkeletonExample(), new FeedbackViewModel())),
+        ["Spinner"] = () => CreatePage(CreateExamples(new SpinnerExample(), new FeedbackViewModel())),
+        ["Card"] = () => CreatePage(CreateExamples(new CardExample(), new CardViewModel())),
+        ["Separator"] = () => CreatePage(CreateExamples(new SeparatorExample(), new LayoutViewModel())),
+        ["Surface"] = () => CreatePage(CreateExamples(new SurfaceExample(), new LayoutViewModel())),
+        ["TransitioningContent"] = () => CreatePage(CreateExamples(new TransitioningContentExample(), new TransitioningContentViewModel())),
+        ["Avatar"] = () =>
         {
             var viewModel = new AvatarViewModel();
             return CreateGroupedPage(() => CreateExamples(new AvatarExample(), viewModel, "Avatar"),
                 () => CreateExamples(new AvatarGroupExample(), viewModel, "AvatarGroup"));
-        }),
-        ["Autocomplete"] = new(() => CreatePage(CreateExamples(new AutocompleteExample(), new AutocompleteViewModel()))),
-        ["ComboBox"] = new(() => CreatePage(CreateExamples(new ComboBoxExample(), new ComboBoxViewModel()))),
-        ["Select"] = new(() => CreatePage(CreateExamples(new SelectExample(), new SelectViewModel()))),
-        ["CellSelect"] = new(() => CreatePage(new CellSelectExample())),
-        ["Kbd"] = new(() => CreatePage(CreateExamples(new KbdExample(), new KbdViewModel()))),
-        ["Typography"] = new(() => CreatePage(CreateExamples(new TypographyExample(), new TypographyViewModel()))),
-        ["ColorArea"] = new(() => CreatePage(CreateExamples(new ColorAreaExample(), new ColorsViewModel()))),
-        ["ColorField"] = new(() => CreatePage(CreateExamples(new ColorFieldExample(), new ColorsViewModel()))),
-        ["ColorPicker"] = new(() => CreatePage(CreateExamples(new ColorPickerExample(), new ColorsViewModel()))),
-        ["CellColorPicker"] = new(() => CreatePage(new CellColorPickerExample())),
-        ["ColorSlider"] = new(() => CreatePage(CreateExamples(new ColorSliderExample(), new ColorsViewModel()))),
-        ["ColorSwatch"] = new(() => CreatePage(CreateExamples(new ColorSwatchExample(), new ColorsViewModel()))),
-        ["ColorSwatchPicker"] = new(() => CreatePage(CreateExamples(new ColorSwatchPickerExample(), new ColorsViewModel()))),
-        ["Badge"] = new(() => CreatePage(CreateExamples(new BadgeExample(), new StatusIndicatorViewModel()))),
-        ["Chip"] = new(() => CreatePage(CreateExamples(new ChipExample(), new StatusIndicatorViewModel()))),
-        ["TagGroup"] = new(() => CreatePage(CreateExamples(new TagExample(), new TagViewModel()))),
-        ["AreaChart"] = new(() => CreatePage(CreateExamples(new AreaChartExample(), new ChartViewModel()))),
-        ["BarChart"] = new(() => CreatePage(CreateExamples(new BarChartExample(), new ChartViewModel()))),
-        ["ChartTooltip"] = new(() => CreatePage(CreateExamples(new ChartTooltipExample(), new ChartsViewModel()))),
-        ["ComposedChart"] = new(() => CreatePage(CreateExamples(new ComposedChartExample(), new ChartsViewModel()))),
-        ["LineChart"] = new(() => CreatePage(CreateExamples(new LineChartExample(), new ChartsViewModel()))),
-        ["PieChart"] = new(() => CreatePage(CreateExamples(new PieChartExample(), new ChartsViewModel()))),
-        ["RadarChart"] = new(() => CreatePage(CreateExamples(new RadarChartExample(), new ChartsViewModel()))),
-        ["RadialChart"] = new(() => CreatePage(CreateExamples(new RadialChartExample(), new ChartsViewModel()))),
-        ["DataGrid"] = new(() => CreatePage(CreateExamples(new DataGridExample(), new DataGridViewModel()))),
-        ["Table"] = new(() => CreatePage(CreateExamples(new TableExample(), new TableViewModel()))),
-        ["ScrollShadow"] = new(() => CreatePage(CreateExamples(new ScrollShadowExample(), new ScrollShadowViewModel()))),
-        ["WorkflowEditor"] = new(() => CreatePage(CreateExamples(new WorkflowEditorExample(), new WorkflowEditorViewModel())))
+        },
+        ["Autocomplete"] = () => CreatePage(CreateExamples(new AutocompleteExample(), new AutocompleteViewModel())),
+        ["ComboBox"] = () => CreatePage(CreateExamples(new ComboBoxExample(), new ComboBoxViewModel())),
+        ["Select"] = () => CreatePage(CreateExamples(new SelectExample(), new SelectViewModel())),
+        ["CellSelect"] = () => CreatePage(new CellSelectExample()),
+        ["Kbd"] = () => CreatePage(CreateExamples(new KbdExample(), new KbdViewModel())),
+        ["Typography"] = () => CreatePage(CreateExamples(new TypographyExample(), new TypographyViewModel())),
+        ["ColorArea"] = () => CreatePage(CreateExamples(new ColorAreaExample(), new ColorsViewModel())),
+        ["ColorField"] = () => CreatePage(CreateExamples(new ColorFieldExample(), new ColorsViewModel())),
+        ["ColorPicker"] = () => CreatePage(CreateExamples(new ColorPickerExample(), new ColorsViewModel())),
+        ["CellColorPicker"] = () => CreatePage(new CellColorPickerExample()),
+        ["ColorSlider"] = () => CreatePage(CreateExamples(new ColorSliderExample(), new ColorsViewModel())),
+        ["ColorSwatch"] = () => CreatePage(CreateExamples(new ColorSwatchExample(), new ColorsViewModel())),
+        ["ColorSwatchPicker"] = () => CreatePage(CreateExamples(new ColorSwatchPickerExample(), new ColorsViewModel())),
+        ["Badge"] = () => CreatePage(CreateExamples(new BadgeExample(), new StatusIndicatorViewModel())),
+        ["Chip"] = () => CreatePage(CreateExamples(new ChipExample(), new StatusIndicatorViewModel())),
+        ["TagGroup"] = () => CreatePage(CreateExamples(new TagExample(), new TagViewModel())),
+        ["AreaChart"] = () => CreatePage(CreateExamples(new AreaChartExample(), new ChartViewModel())),
+        ["BarChart"] = () => CreatePage(CreateExamples(new BarChartExample(), new ChartViewModel())),
+        ["ChartTooltip"] = () => CreatePage(CreateExamples(new ChartTooltipExample(), new ChartsViewModel())),
+        ["ComposedChart"] = () => CreatePage(CreateExamples(new ComposedChartExample(), new ChartsViewModel())),
+        ["LineChart"] = () => CreatePage(CreateExamples(new LineChartExample(), new ChartsViewModel())),
+        ["PieChart"] = () => CreatePage(CreateExamples(new PieChartExample(), new ChartsViewModel())),
+        ["RadarChart"] = () => CreatePage(CreateExamples(new RadarChartExample(), new ChartsViewModel())),
+        ["RadialChart"] = () => CreatePage(CreateExamples(new RadialChartExample(), new ChartsViewModel())),
+        ["DataGrid"] = () => CreatePage(CreateExamples(new DataGridExample(), new DataGridViewModel())),
+        ["Table"] = () => CreatePage(CreateExamples(new TableExample(), new TableViewModel())),
+        ["ScrollShadow"] = () => CreatePage(CreateExamples(new ScrollShadowExample(), new ScrollShadowViewModel())),
+        ["WorkflowEditor"] = () => CreatePage(CreateExamples(new WorkflowEditorExample(), new WorkflowEditorViewModel()))
     };
 
     public GalleryView()
@@ -196,55 +195,35 @@ public partial class GalleryView : UserControl
     {
         if (item?.PageKey == "Home")
         {
-            homePage ??= new GalleryPageScrollViewer
+            return new GalleryPageScrollViewer
             {
                 Content = new GalleryHomeView(OpenHomeExample),
                 HorizontalScrollBarVisibility = ScrollBarVisibility.Disabled
             };
-            return OpenPageAtTop(homePage);
         }
 
-        if (item?.PageKey is not string key || !pages.TryGetValue(key, out var page))
+        if (item?.PageKey is not string key || !PageFactories.TryGetValue(key, out var createPage))
             return null;
 
-        bool firstVisit = !page.IsValueCreated;
-        var scrollViewer = page.Value;
-        if (firstVisit)
-        {
-            var stack = (StackPanel)scrollViewer.Content!;
-            var title = new AlderTextBlock { FontSize = 30, FontWeight = FontWeight.SemiBold, DataContext = item };
-            title[!TextBlock.TextProperty] = CompiledBinding.Create((GalleryNavigationItem selected) => selected.Title);
-            title[!TextBlock.ForegroundProperty] = new DynamicResourceExtension("AlderInk");
-            stack.Children.Insert(0, title);
-        }
-
-        return OpenPageAtTop(scrollViewer);
-    }
-
-    private ScrollViewer OpenPageAtTop(ScrollViewer page)
-    {
-        page.Offset = default;
-        // A cached scroll presenter can restore its old offset while it is reattached and laid out.
-        Dispatcher.UIThread.Post(() =>
-        {
-            if (ReferenceEquals(PageContent.Presenter?.Child, page))
-                page.Offset = default;
-        }, DispatcherPriority.Loaded);
-        return page;
+        var scrollViewer = createPage();
+        var stack = (StackPanel)scrollViewer.Content!;
+        var title = new AlderTextBlock { FontSize = 30, FontWeight = FontWeight.SemiBold, DataContext = item };
+        title[!TextBlock.TextProperty] = CompiledBinding.Create((GalleryNavigationItem selected) => selected.Title);
+        title[!TextBlock.ForegroundProperty] = new DynamicResourceExtension("AlderInk");
+        stack.Children.Insert(0, title);
+        return scrollViewer;
     }
 
     private void OpenHomeExample(GalleryHomeLink link)
     {
         if (DataContext is not GalleryWindowViewModel model ||
-            model.NavigationItems.FirstOrDefault(item => item.PageKey == link.PageKey) is not { } item ||
-            !pages.TryGetValue(link.PageKey, out var page)) return;
+            model.NavigationItems.FirstOrDefault(item => item.PageKey == link.PageKey) is not { } item) return;
 
         model.SelectedItem = item;
         // Resolve the link after the destination page has been built and laid out.
         Dispatcher.UIThread.Post(() =>
         {
-            if (!ReferenceEquals(model.SelectedItem, item)) return;
-            var root = page.Value;
+            if (!ReferenceEquals(model.SelectedItem, item) || PageContent.Presenter?.Child is not ScrollViewer root) return;
 
             if (link.SectionName is { } name && ((StackPanel)root.Content!).Children.OfType<GalleryExampleList>()
                 .FirstOrDefault()?.RevealSection(name, link.ExampleName, link.ShowCode) == true)

@@ -41,6 +41,8 @@ internal sealed class KanbanCardPanel : VirtualizingPanel
     private double estimate = 64;
     private double measuredWidth = double.NaN;
     private bool hasEstimate;
+    private bool positionsCurrent;
+    private double cachedExtent;
 
     private sealed record Entry(Control Card, bool IsGenerated);
 
@@ -63,6 +65,7 @@ internal sealed class KanbanCardPanel : VirtualizingPanel
     protected override void OnPropertyChanged(AvaloniaPropertyChangedEventArgs change)
     {
         base.OnPropertyChanged(change);
+        if (change.Property == SpacingProperty) positionsCurrent = false;
         if (change.Property == SlotBrushProperty)
             slot?.InvalidateVisual();
     }
@@ -70,6 +73,7 @@ internal sealed class KanbanCardPanel : VirtualizingPanel
     public void SetDropSlot(int index, double height)
     {
         if (index < 0 ? targetSlot is null : targetSlot?.Index == index && targetSlot.FullHeight == height) return;
+        positionsCurrent = false;
         targetSlot = null;
         if (index >= 0)
         {
@@ -114,6 +118,7 @@ internal sealed class KanbanCardPanel : VirtualizingPanel
 
     private void ResetSlots()
     {
+        positionsCurrent = false;
         targetSlot = null;
         slots.Clear();
         transitioning = false;
@@ -164,6 +169,7 @@ internal sealed class KanbanCardPanel : VirtualizingPanel
         var constraint = new Size(availableSize.Width, double.PositiveInfinity);
         if (heights.Length != count || measuredWidth != availableSize.Width)
         {
+            positionsCurrent = false;
             heights = new double[count];
             positions = new double[count];
             Array.Fill(heights, double.NaN);
@@ -176,6 +182,10 @@ internal sealed class KanbanCardPanel : VirtualizingPanel
             TopLevel.GetTopLevel(this)?.ClientSize.Height ?? estimate;
         double min = Math.Max(0, offset - estimate);
         double max = offset + viewport + estimate;
+        if (positionsCurrent && slots.Count == 0 && TryMeasureViewport(min, max, constraint, out double cachedWidth))
+            return new Size(cachedWidth, cachedExtent);
+
+        bool dataItemsOnly = true;
         double width = 0;
         double top = 0;
         int nextGap = 0;
@@ -183,7 +193,9 @@ internal sealed class KanbanCardPanel : VirtualizingPanel
         {
             top = PlaceGaps(index, top, ref nextGap, count != 0);
             positions[index] = top;
-            double height = HeightAt(index);
+            var item = Items[index];
+            if (item is Control) dataItemsOnly = false;
+            double height = item is Control { IsVisible: false } ? 0 : CachedHeight(index);
             if ((top + height >= min && top <= max) || realized.TryGetValue(index, out var entry) && IsInUse(entry.Card))
             {
                 var card = Realize(index);
@@ -205,7 +217,37 @@ internal sealed class KanbanCardPanel : VirtualizingPanel
                 (positions[index] + HeightAt(index) < min || positions[index] > max))
                 Release(index, entry);
         }
-        return new Size(width, Math.Max(0, top - (count > 0 ? Spacing : 0)));
+        cachedExtent = Math.Max(0, top - (count > 0 ? Spacing : 0));
+        positionsCurrent = dataItemsOnly && slots.Count == 0 && Spacing >= 0;
+        return new Size(width, cachedExtent);
+    }
+
+    private bool TryMeasureViewport(double min, double max, Size constraint, out double width)
+    {
+        width = 0;
+        int first = Array.BinarySearch(positions, min);
+        first = first < 0 ? Math.Max(0, ~first - 1) : first;
+        while (first > 0 && positions[first - 1] + CachedHeight(first - 1) >= min) first--;
+
+        for (int i = first; i < positions.Length && positions[i] <= max; i++)
+            if (positions[i] + CachedHeight(i) >= min) Realize(i);
+
+        foreach (var (index, entry) in realized.ToArray())
+        {
+            var card = entry.Card;
+            if ((positions[index] + CachedHeight(index) < min || positions[index] > max) && !IsInUse(card))
+            {
+                Release(index, entry);
+                continue;
+            }
+            card.Measure(constraint);
+            double height = card.IsVisible ? card.DesiredSize.Height : 0;
+            // A change to a measured height shifts every following card. Rebuild those positions this pass.
+            if (height != CachedHeight(index)) return false;
+            heights[index] = height;
+            width = Math.Max(width, card.DesiredSize.Width);
+        }
+        return true;
     }
 
     protected override Size ArrangeOverride(Size finalSize)
@@ -243,9 +285,8 @@ internal sealed class KanbanCardPanel : VirtualizingPanel
     private static bool IsInUse(Control card) =>
         card.IsKeyboardFocusWithin || card.Classes.Contains("kanban-drag-source");
 
-    private double HeightAt(int index) =>
-        Items[index] is Control { IsVisible: false } ? 0 :
-        double.IsNaN(heights[index]) ? estimate : heights[index];
+    private double HeightAt(int index) => Items[index] is Control { IsVisible: false } ? 0 : CachedHeight(index);
+    private double CachedHeight(int index) => double.IsNaN(heights[index]) ? estimate : heights[index];
 
     private Control Realize(int index)
     {
@@ -293,6 +334,7 @@ internal sealed class KanbanCardPanel : VirtualizingPanel
             visualIndex++;
         }
         heights = [];
+        positionsCurrent = false;
         InvalidateMeasure();
     }
 
