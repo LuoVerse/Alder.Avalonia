@@ -22,7 +22,7 @@ Add AlderTheme to the application styles to use the default template. The defaul
 
 ## Gallery examples / Gallery 示例
 
-- [AppLayout AXAML](../../../samples/Alder.Avalonia.Gallery/Views/AppLayoutExample.axaml) · [ViewModel · AppLayoutViewModel.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/AppLayoutViewModel.cs) · [Sample data / 示例依赖 · LayoutSamples.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/LayoutSamples.cs) · [Sample data / 示例依赖 · NavigationPreview.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/NavigationPreview.cs) · [Sample data / 示例依赖 · NavigationPreviewCatalog.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/NavigationPreviewCatalog.cs) · [Code-behind / 视图代码 · AppLayoutExample.axaml.cs](../../../samples/Alder.Avalonia.Gallery/Views/AppLayoutExample.axaml.cs) (related example / 相关示例)
+- [AppLayout AXAML](../../../samples/Alder.Avalonia.Gallery/Views/AppLayoutExample.axaml) · [ViewModel · AppLayoutViewModel.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/AppLayoutViewModel.cs) · [Sample data / 示例依赖 · LayoutSamples.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/LayoutSamples.cs) · [Sample data / 示例依赖 · NavigationPreview.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/NavigationPreview.cs) · [Sample data / 示例依赖 · NavigationPreviewCatalog.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/NavigationPreviewCatalog.cs) · [Code-behind / 视图代码 · AppLayoutExample.axaml.cs](../../../samples/Alder.Avalonia.Gallery/Views/AppLayoutExample.axaml.cs) · [Supporting files / 示例依赖](../examples/app-layout.md) (related example / 相关示例)
 
 [Theme](../../guides/theming.md) · [Motion](../../guides/motion.md) · [Feedback](../../guides/feedback.md) · [MVVM](../../guides/mvvm-integration.md)
 

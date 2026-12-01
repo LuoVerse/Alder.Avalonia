@@ -42,6 +42,16 @@ jobs:
           cp "$RUNNER_TEMP/alder-docs/"*.zip dist/
       - name: Pack NuGet package
         run: dotnet pack src/Alder.Avalonia -c Release -p:ContinuousIntegrationBuild=true -o dist
+      - name: Compile the two consumer apps from the offline ZIP
+        env:
+          VERSION: ${{ steps.version.outputs.version }}
+        run: |
+          unpack="$RUNNER_TEMP/alder-consumer"
+          unzip -q "dist/Alder.Avalonia.Docs-$VERSION.zip" -d "$unpack"
+          for project in Alder.Avalonia.Gallery Alder.Avalonia.Scenarios; do
+            dotnet build "$unpack/samples/$project" -c Release -p:AlderPackageVersion="$VERSION" \
+              --source "$PWD/dist" --source https://api.nuget.org/v3/index.json
+          done
       - uses: actions/upload-artifact@v6
         with:
           name: nuget

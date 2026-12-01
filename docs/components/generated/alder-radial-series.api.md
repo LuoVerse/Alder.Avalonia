@@ -22,7 +22,7 @@ Related scenarios
 
 ## Gallery examples / Gallery 示例
 
-- [RadialChart AXAML](../../../samples/Alder.Avalonia.Gallery/Views/RadialChartExample.axaml) · [ViewModel · ChartsViewModel.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/ChartsViewModel.cs) · [Code-behind / 视图代码 · RadialChartExample.axaml.cs](../../../samples/Alder.Avalonia.Gallery/Views/RadialChartExample.axaml.cs) (related example / 相关示例)
+- [RadialChart AXAML](../../../samples/Alder.Avalonia.Gallery/Views/RadialChartExample.axaml) · [ViewModel · ChartsViewModel.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/ChartsViewModel.cs) · [Code-behind / 视图代码 · RadialChartExample.axaml.cs](../../../samples/Alder.Avalonia.Gallery/Views/RadialChartExample.axaml.cs) · [Supporting files / 示例依赖](../examples/radial-chart.md) (related example / 相关示例)
 
 [Theme](../../guides/theming.md) · [Motion](../../guides/motion.md) · [Feedback](../../guides/feedback.md) · [MVVM](../../guides/mvvm-integration.md)
 
@@ -45,7 +45,7 @@ Defaults and binding modes come from Avalonia registration, before theme or styl
 
 | Signature / 签名 | Notes / 说明 |
 | --- | --- |
-| `AlderRadialSeries <Clone>$()` | — |
-| `bool Equals(AlderRadialSeries? other)` | — |
+| [`AlderRadialSeries <Clone>$()`](alder-radial-series.api.md) | — |
+| [`bool Equals(AlderRadialSeries? other)`](alder-radial-series.api.md) | — |
 | `new AlderRadialSeries(string Name, double Value, double Maximum = 100, IBrush? Brush = null, string? BrushResourceKey = null)` | — |
 | `void Deconstruct(out string Name, out double Value, out double Maximum, out IBrush? Brush, out string? BrushResourceKey)` | — |

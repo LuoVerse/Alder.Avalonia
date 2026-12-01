@@ -20,7 +20,7 @@ Presents an optional illustration, a message and actions when content is unavail
 
 ## Gallery examples / Gallery 示例
 
-- [EmptyState AXAML](../../../samples/Alder.Avalonia.Gallery/Views/EmptyStateExample.axaml) · [ViewModel · EmptyStateViewModel.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/EmptyStateViewModel.cs) · [Code-behind / 视图代码 · EmptyStateExample.axaml.cs](../../../samples/Alder.Avalonia.Gallery/Views/EmptyStateExample.axaml.cs)
+- [EmptyState AXAML](../../../samples/Alder.Avalonia.Gallery/Views/EmptyStateExample.axaml) · [ViewModel · EmptyStateViewModel.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/EmptyStateViewModel.cs) · [Code-behind / 视图代码 · EmptyStateExample.axaml.cs](../../../samples/Alder.Avalonia.Gallery/Views/EmptyStateExample.axaml.cs) · [Supporting files / 示例依赖](../examples/empty-state.md)
 
 [Theme](../../guides/theming.md) · [Motion](../../guides/motion.md) · [Feedback](../../guides/feedback.md) · [MVVM](../../guides/mvvm-integration.md)
 

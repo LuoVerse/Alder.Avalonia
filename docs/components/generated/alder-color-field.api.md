@@ -6,7 +6,7 @@
 
 Edits a hexadecimal color or an individual color channel.
 
-**Base type / 基类** `AlderInputGroup`
+**Base type / 基类** [`AlderInputGroup`](alder-input-group.api.md)
 
 ## Choose and integrate / 选型与接入
 
@@ -20,7 +20,7 @@ Edits a hexadecimal color or an individual color channel.
 
 ## Gallery examples / Gallery 示例
 
-- [ColorField AXAML](../../../samples/Alder.Avalonia.Gallery/Views/ColorFieldExample.axaml) · [ViewModel · ColorsViewModel.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/ColorsViewModel.cs) · [Code-behind / 视图代码 · ColorFieldExample.axaml.cs](../../../samples/Alder.Avalonia.Gallery/Views/ColorFieldExample.axaml.cs)
+- [ColorField AXAML](../../../samples/Alder.Avalonia.Gallery/Views/ColorFieldExample.axaml) · [ViewModel · ColorsViewModel.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/ColorsViewModel.cs) · [Code-behind / 视图代码 · ColorFieldExample.axaml.cs](../../../samples/Alder.Avalonia.Gallery/Views/ColorFieldExample.axaml.cs) · [Supporting files / 示例依赖](../examples/color-field.md)
 
 [Theme](../../guides/theming.md) · [Motion](../../guides/motion.md) · [Feedback](../../guides/feedback.md) · [MVVM](../../guides/mvvm-integration.md)
 
@@ -49,7 +49,7 @@ Defaults and binding modes come from Avalonia registration, before theme or styl
 | `Text` | `string?` | Read/write | `null` | `TwoWay` | — |
 | `Type` | [`InputType`](../enums.md#inputtype) | Read/write | `Text` | `OneWay` | The expected input kind and the corresponding password masking behavior. Values / 取值 `Text`, `Email`, `Password`. |
 | `ValidationMessage` | `string?` | Read/write | `null` | `OneWay` | The validation text displayed for an invalid color entry. |
-| `Value` | `AlderColorValue` | Read/write | — | `TwoWay` | The color last committed by the editor. |
+| `Value` | [`AlderColorValue`](alder-color-value.api.md) | Read/write | — | `TwoWay` | The color last committed by the editor. |
 | `Variant` | [`InputVariant`](../enums.md#inputvariant) | Read/write | `Primary` | `OneWay` | The visual treatment applied to the control. Values / 取值 `Primary`, `Secondary`. |
 
 ## Events / 事件

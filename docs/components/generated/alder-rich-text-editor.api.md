@@ -22,7 +22,7 @@ A native rich text editor with a two-way JSON document value and composable comm
 
 ## Gallery examples / Gallery 示例
 
-- [Gallery AXAML](../../../samples/Alder.Avalonia.Gallery/Views/RichTextEditorExample.axaml) · [ViewModel · RichTextEditorViewModel.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/RichTextEditorViewModel.cs) · [Code-behind / 视图代码 · RichTextEditorExample.axaml.cs](../../../samples/Alder.Avalonia.Gallery/Views/RichTextEditorExample.axaml.cs)
+- [Gallery AXAML](../../../samples/Alder.Avalonia.Gallery/Views/RichTextEditorExample.axaml) · [ViewModel · RichTextEditorViewModel.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/RichTextEditorViewModel.cs) · [Code-behind / 视图代码 · RichTextEditorExample.axaml.cs](../../../samples/Alder.Avalonia.Gallery/Views/RichTextEditorExample.axaml.cs) · [Supporting files / 示例依赖](../examples/rich-text-editor.md)
 
 [Theme](../../guides/theming.md) · [Motion](../../guides/motion.md) · [Feedback](../../guides/feedback.md) · [MVVM](../../guides/mvvm-integration.md)
 
@@ -37,7 +37,7 @@ Defaults and binding modes come from Avalonia registration, before theme or styl
 | `AdditionalToolbarContent` | `object?` | Read/write | `null` | `OneWay` | — |
 | `CharacterCount` | `int` | Read-only | — | — | — |
 | `EmptyParagraphPlaceholder` | `string?` | Read/write | `null` | `OneWay` | — |
-| `FloatingCommands` | `IReadOnlyList<RichTextSuggestion>?` | Read/write | `null` | `OneWay` | — |
+| `FloatingCommands` | [`IReadOnlyList<RichTextSuggestion>?`](rich-text-suggestion.api.md) | Read/write | `null` | `OneWay` | — |
 | `Footer` | `string?` | Read/write | `null` | `OneWay` | — |
 | `IsReadOnly` | `bool` | Read/write | `false` | `OneWay` | — |
 | `MaxLength` | `int` | Read/write | `0` | `OneWay` | — |
@@ -48,9 +48,9 @@ Defaults and binding modes come from Avalonia registration, before theme or styl
 | `ShowFloatingMenu` | `bool` | Read/write | `false` | `OneWay` | — |
 | `ShowSlashMenu` | `bool` | Read/write | `false` | `OneWay` | — |
 | `ShowWordCount` | `bool` | Read/write | `true` | `OneWay` | — |
-| `Suggestions` | `IReadOnlyList<RichTextSuggestion>?` | Read/write | `null` | `OneWay` | — |
+| `Suggestions` | [`IReadOnlyList<RichTextSuggestion>?`](rich-text-suggestion.api.md) | Read/write | `null` | `OneWay` | — |
 | `ToolbarAtBottom` | `bool` | Read/write | `false` | `OneWay` | — |
-| `ToolbarCommands` | `IReadOnlyList<RichTextCommand>?` | Read/write | `null` | `OneWay` | — |
+| `ToolbarCommands` | [`IReadOnlyList<RichTextCommand>?`](../enums.md#richtextcommand) | Read/write | `null` | `OneWay` | — |
 | `Value` | `string` | Read/write | `"{\u0022type\u0022:\u0022doc\u0022,\u0022content\u0022:[{\u0022type\u0022:\u0022paragraph\u0022}]}"` | `TwoWay` | — |
 | `Variant` | [`RichTextEditorVariant`](../enums.md#richtexteditorvariant) | Read/write | `Primary` | `OneWay` | Values / 取值 `Primary`, `Secondary`. |
 | `WordCount` | `int` | Read-only | — | — | — |
@@ -59,15 +59,11 @@ Defaults and binding modes come from Avalonia registration, before theme or styl
 
 | Signature / 签名 | Notes / 说明 |
 | --- | --- |
-| `Task<Alder.Editor.Lsp.EditorLanguageSession> ConnectLanguageServerAsync(Stream input, Stream output, Uri documentUri, string languageId = "plaintext", CancellationToken cancellationToken = null)` | Synchronizes this editor's plain-text projection with the server. Dispose to close the document. |
-| `bool IsActive(RichTextCommand command)` | — |
-| `void Execute(RichTextCommand command)` | — |
+| [`Task<Alder.Editor.Lsp.EditorLanguageSession> ConnectLanguageServerAsync(Stream input, Stream output, Uri documentUri, string languageId = "plaintext", CancellationToken cancellationToken = null)`](../related/Alder.Editor.Lsp.EditorLanguageSession.md) | Synchronizes this editor's plain-text projection with the server. Dispose to close the document. |
+| [`bool IsActive(RichTextCommand command)`](../enums.md#richtextcommand) | — |
+| [`void Execute(RichTextCommand command)`](../enums.md#richtextcommand) | — |
 | `void FocusContent()` | — |
 | `void InsertBlocks(string value)` | Replaces the selection with the blocks of a JSON document as a single undoable edit. |
 | `void InsertText(string text)` | — |
 | `void Select(int start, int length)` | — |
 | `void SetLink(string? address)` | — |
-
-## Related API types / 关联类型
-
-- [`Alder.Editor.Lsp.EditorLanguageSession`](../related-types.md#aldereditorlspeditorlanguagesession)

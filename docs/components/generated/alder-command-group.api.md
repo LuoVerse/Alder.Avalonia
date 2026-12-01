@@ -22,7 +22,7 @@ Related scenarios
 
 ## Gallery examples / Gallery 示例
 
-- [Command AXAML](../../../samples/Alder.Avalonia.Gallery/Views/CommandExample.axaml) · [ViewModel · CommandViewModel.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/CommandViewModel.cs) · [Code-behind / 视图代码 · CommandExample.axaml.cs](../../../samples/Alder.Avalonia.Gallery/Views/CommandExample.axaml.cs)
+- [Command AXAML](../../../samples/Alder.Avalonia.Gallery/Views/CommandExample.axaml) · [ViewModel · CommandViewModel.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/CommandViewModel.cs) · [Code-behind / 视图代码 · CommandExample.axaml.cs](../../../samples/Alder.Avalonia.Gallery/Views/CommandExample.axaml.cs) · [Supporting files / 示例依赖](../examples/command.md)
 
 [Theme](../../guides/theming.md) · [Motion](../../guides/motion.md) · [Feedback](../../guides/feedback.md) · [MVVM](../../guides/mvvm-integration.md)
 
@@ -35,4 +35,4 @@ Defaults and binding modes come from Avalonia registration, before theme or styl
 | Property / 属性 | Type / 类型 | Access / 访问 | Default / 默认值 | Binding / 绑定 | Notes / 说明 |
 | --- | --- | --- | --- | --- | --- |
 | `Heading` | `string?` | Init | — | — | The optional label identifying this group in the palette. |
-| `Items` | `IReadOnlyList<AlderCommandItem>` | Init | — | — | The entries offered by this group. |
+| `Items` | [`IReadOnlyList<AlderCommandItem>`](alder-command-item.api.md) | Init | — | — | The entries offered by this group. |

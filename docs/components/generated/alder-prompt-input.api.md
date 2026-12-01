@@ -20,7 +20,7 @@ A multiline chat composer with draft, attachment and toolbar slots and send/stop
 
 ## Gallery examples / Gallery 示例
 
-- [PromptInput AXAML](../../../samples/Alder.Avalonia.Gallery/Views/PromptInputExample.axaml) · [ViewModel · AiExampleViewModel.Chain.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/AiExampleViewModel.Chain.cs) · [ViewModel · AiExampleViewModel.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/AiExampleViewModel.cs) · [Sample data / 示例依赖 · AiCitation.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/AiCitation.cs) · [Code-behind / 视图代码 · PromptInputExample.axaml.cs](../../../samples/Alder.Avalonia.Gallery/Views/PromptInputExample.axaml.cs)
+- [PromptInput AXAML](../../../samples/Alder.Avalonia.Gallery/Views/PromptInputExample.axaml) · [ViewModel · AiExampleViewModel.Chain.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/AiExampleViewModel.Chain.cs) · [ViewModel · AiExampleViewModel.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/AiExampleViewModel.cs) · [Sample data / 示例依赖 · AiCitation.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/AiCitation.cs) · [Code-behind / 视图代码 · PromptInputExample.axaml.cs](../../../samples/Alder.Avalonia.Gallery/Views/PromptInputExample.axaml.cs) · [Supporting files / 示例依赖](../examples/prompt-input.md)
 
 [Theme](../../guides/theming.md) · [Motion](../../guides/motion.md) · [Feedback](../../guides/feedback.md) · [MVVM](../../guides/mvvm-integration.md)
 
@@ -33,18 +33,18 @@ Defaults and binding modes come from Avalonia registration, before theme or styl
 | Property / 属性 | Type / 类型 | Access / 访问 | Default / 默认值 | Binding / 绑定 | Notes / 说明 |
 | --- | --- | --- | --- | --- | --- |
 | `AllowEmpty` | `bool` | Read/write | `false` | `OneWay` | Allows attachment-only prompts. |
-| `AttachCommand` | `ICommand?` | Read/write | `null` | `OneWay` | Opens an application-owned attachment picker. |
+| `AttachCommand` | `ICommand?` | Read/write | `null` | `OneWay` | Opens an application-owned attachment picker. Command argument / 命令参数 `null`. |
 | `Attachments` | `object?` | Read/write | `null` | `OneWay` | Optional attachments, queued prompts or review context. |
 | `EmptyAction` | `object?` | Read/write | `null` | `OneWay` | Optional action, such as voice input, in place of send when the draft is empty. |
-| `FileDropCommand` | `ICommand?` | Read/write | `null` | `OneWay` | Receives an IReadOnlyList<IStorageFile> when files are dropped on the composer. |
+| `FileDropCommand` | `ICommand?` | Read/write | `null` | `OneWay` | Receives an IReadOnlyList<IStorageFile> when files are dropped on the composer. Command argument / 命令参数 `Avalonia.Platform.Storage.IStorageFile[]`. |
 | `IsRunning` | `bool` | Read/write | `false` | `OneWay` | Shows the stop action for an active reply. |
 | `IsSubmitting` | `bool` | Read/write | `false` | `OneWay` | Shows a pending indicator while the submitted draft is being accepted. |
 | `LeadingTools` | `object?` | Read/write | `null` | `OneWay` | Optional leading toolbar next to the attachment action in a multiline composer. |
 | `LockInputOnRun` | `bool` | Read/write | `true` | `OneWay` | Prevents editing while the composer is submitting or generating. |
 | `MaxEditorHeight` | `double` | Read/write | `240` | `OneWay` | Caps the height of the editable area before it scrolls. |
 | `Placeholder` | `string?` | Read/write | `null` | `OneWay` | Hint shown when the draft is empty. |
-| `SendCommand` | `ICommand?` | Read/write | `null` | `OneWay` | Receives the draft when the user submits it. |
-| `StopCommand` | `ICommand?` | Read/write | `null` | `OneWay` | Stops the active response. |
+| `SendCommand` | `ICommand?` | Read/write | `null` | `OneWay` | Receives the draft when the user submits it. Command argument / 命令参数 `Text (string?)`. |
+| `StopCommand` | `ICommand?` | Read/write | `null` | `OneWay` | Stops the active response. Command argument / 命令参数 `null`. |
 | `Text` | `string?` | Read/write | `null` | `TwoWay` | Current draft. |
 | `TokenItemTemplate` | `IDataTemplate?` | Read/write | `null` | `OneWay` | Optional presentation for each string in the token suggestion menu. |
 | `Tokens` | `IReadOnlyList<string>?` | Read/write | `null` | `OneWay` | Optional mention and slash-command candidates, including their @ or / prefix. |

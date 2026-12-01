@@ -20,7 +20,7 @@ A single-selection group with a sliding selection indicator.
 
 ## Gallery examples / Gallery 示例
 
-- [Segment AXAML](../../../samples/Alder.Avalonia.Gallery/Views/SegmentExample.axaml) · [ViewModel · SegmentViewModel.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/SegmentViewModel.cs) · [Code-behind / 视图代码 · SegmentExample.axaml.cs](../../../samples/Alder.Avalonia.Gallery/Views/SegmentExample.axaml.cs)
+- [Segment AXAML](../../../samples/Alder.Avalonia.Gallery/Views/SegmentExample.axaml) · [ViewModel · SegmentViewModel.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/SegmentViewModel.cs) · [Code-behind / 视图代码 · SegmentExample.axaml.cs](../../../samples/Alder.Avalonia.Gallery/Views/SegmentExample.axaml.cs) · [Supporting files / 示例依赖](../examples/segment.md)
 
 [Theme](../../guides/theming.md) · [Motion](../../guides/motion.md) · [Feedback](../../guides/feedback.md) · [MVVM](../../guides/mvvm-integration.md)
 
@@ -59,7 +59,7 @@ Defaults and binding modes come from Avalonia registration, before theme or styl
 
 | Signature / 签名 | Notes / 说明 |
 | --- | --- |
-| `static AlderSegmentSize GetSize(StyledElement control)` | Gets the size preset used for the control. |
-| `static AlderSegmentVariant GetVariant(StyledElement control)` | Gets the visual treatment applied to the control. |
-| `static void SetSize(StyledElement control, AlderSegmentSize value)` | Sets the size preset used for the control. |
-| `static void SetVariant(StyledElement control, AlderSegmentVariant value)` | Sets the visual treatment applied to the control. |
+| [`static AlderSegmentSize GetSize(StyledElement control)`](../enums.md#aldersegmentsize) | Gets the size preset used for the control. |
+| [`static AlderSegmentVariant GetVariant(StyledElement control)`](../enums.md#aldersegmentvariant) | Gets the visual treatment applied to the control. |
+| [`static void SetSize(StyledElement control, AlderSegmentSize value)`](../enums.md#aldersegmentsize) | Sets the size preset used for the control. |
+| [`static void SetVariant(StyledElement control, AlderSegmentVariant value)`](../enums.md#aldersegmentvariant) | Sets the visual treatment applied to the control. |

@@ -20,7 +20,7 @@ Inline status message with optional custom content, indicator and actions.
 
 ## Gallery examples / Gallery 示例
 
-- [Alert AXAML](../../../samples/Alder.Avalonia.Gallery/Views/AlertExample.axaml) · [ViewModel · FeedbackViewModel.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/FeedbackViewModel.cs) · [Code-behind / 视图代码 · AlertExample.axaml.cs](../../../samples/Alder.Avalonia.Gallery/Views/AlertExample.axaml.cs)
+- [Alert AXAML](../../../samples/Alder.Avalonia.Gallery/Views/AlertExample.axaml) · [ViewModel · FeedbackViewModel.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/FeedbackViewModel.cs) · [Code-behind / 视图代码 · AlertExample.axaml.cs](../../../samples/Alder.Avalonia.Gallery/Views/AlertExample.axaml.cs) · [Supporting files / 示例依赖](../examples/alert.md)
 
 [Theme](../../guides/theming.md) · [Motion](../../guides/motion.md) · [Feedback](../../guides/feedback.md) · [MVVM](../../guides/mvvm-integration.md)
 

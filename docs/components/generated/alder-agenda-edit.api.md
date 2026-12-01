@@ -22,7 +22,7 @@ Related scenarios
 
 ## Gallery examples / Gallery 示例
 
-- [Agenda AXAML](../../../samples/Alder.Avalonia.Gallery/Views/AgendaExample.axaml) · [ViewModel · AgendaViewModel.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/AgendaViewModel.cs) · [Code-behind / 视图代码 · AgendaExample.axaml.cs](../../../samples/Alder.Avalonia.Gallery/Views/AgendaExample.axaml.cs) (related example / 相关示例)
+- [Agenda AXAML](../../../samples/Alder.Avalonia.Gallery/Views/AgendaExample.axaml) · [ViewModel · AgendaViewModel.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/AgendaViewModel.cs) · [Code-behind / 视图代码 · AgendaExample.axaml.cs](../../../samples/Alder.Avalonia.Gallery/Views/AgendaExample.axaml.cs) · [Supporting files / 示例依赖](../examples/agenda.md) (related example / 相关示例)
 
 [Theme](../../guides/theming.md) · [Motion](../../guides/motion.md) · [Feedback](../../guides/feedback.md) · [MVVM](../../guides/mvvm-integration.md)
 
@@ -35,7 +35,7 @@ Defaults and binding modes come from Avalonia registration, before theme or styl
 | Property / 属性 | Type / 类型 | Access / 访问 | Default / 默认值 | Binding / 绑定 | Notes / 说明 |
 | --- | --- | --- | --- | --- | --- |
 | `End` | `DateTime` | Init | — | — | — |
-| `Event` | `AlderAgendaEvent?` | Init | — | — | — |
+| `Event` | [`AlderAgendaEvent?`](alder-agenda-event.api.md) | Init | — | — | — |
 | `Kind` | [`AlderAgendaEditKind`](../enums.md#alderagendaeditkind) | Init | — | — | Values / 取值 `Create`, `Move`, `Resize`, `Delete`. |
 | `Start` | `DateTime` | Init | — | — | — |
 
@@ -43,7 +43,7 @@ Defaults and binding modes come from Avalonia registration, before theme or styl
 
 | Signature / 签名 | Notes / 说明 |
 | --- | --- |
-| `AlderAgendaEdit <Clone>$()` | — |
-| `bool Equals(AlderAgendaEdit? other)` | — |
-| `new AlderAgendaEdit(AlderAgendaEditKind Kind, AlderAgendaEvent? Event, DateTime Start, DateTime End)` | — |
-| `void Deconstruct(out AlderAgendaEditKind Kind, out AlderAgendaEvent? Event, out DateTime Start, out DateTime End)` | — |
+| [`AlderAgendaEdit <Clone>$()`](alder-agenda-edit.api.md) | — |
+| [`bool Equals(AlderAgendaEdit? other)`](alder-agenda-edit.api.md) | — |
+| `new AlderAgendaEdit(AlderAgendaEditKind Kind, AlderAgendaEvent? Event, DateTime Start, DateTime End)` · [`AlderAgendaEditKind`](../enums.md#alderagendaeditkind) · [`AlderAgendaEvent`](alder-agenda-event.api.md) | — |
+| `void Deconstruct(out AlderAgendaEditKind Kind, out AlderAgendaEvent? Event, out DateTime Start, out DateTime End)` · [`AlderAgendaEditKind`](../enums.md#alderagendaeditkind) · [`AlderAgendaEvent`](alder-agenda-event.api.md) | — |

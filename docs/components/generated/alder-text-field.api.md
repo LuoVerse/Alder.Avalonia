@@ -20,7 +20,7 @@ A text editor with a label, supporting description, and inline validation.
 
 ## Gallery examples / Gallery 示例
 
-- [TextField AXAML](../../../samples/Alder.Avalonia.Gallery/Views/TextFieldExample.axaml) · [ViewModel · FormDemoViewModel.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/FormDemoViewModel.cs) · [Code-behind / 视图代码 · TextFieldExample.axaml.cs](../../../samples/Alder.Avalonia.Gallery/Views/TextFieldExample.axaml.cs)
+- [TextField AXAML](../../../samples/Alder.Avalonia.Gallery/Views/TextFieldExample.axaml) · [ViewModel · FormDemoViewModel.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/FormDemoViewModel.cs) · [Code-behind / 视图代码 · TextFieldExample.axaml.cs](../../../samples/Alder.Avalonia.Gallery/Views/TextFieldExample.axaml.cs) · [Supporting files / 示例依赖](../examples/text-field.md)
 
 [Theme](../../guides/theming.md) · [Motion](../../guides/motion.md) · [Feedback](../../guides/feedback.md) · [MVVM](../../guides/mvvm-integration.md)
 

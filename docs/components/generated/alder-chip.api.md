@@ -20,7 +20,7 @@ A compact label for a status or category with optional icon and templated conten
 
 ## Gallery examples / Gallery 示例
 
-- [Chip AXAML](../../../samples/Alder.Avalonia.Gallery/Views/ChipExample.axaml) · [ViewModel · StatusIndicatorViewModel.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/StatusIndicatorViewModel.cs) · [Code-behind / 视图代码 · ChipExample.axaml.cs](../../../samples/Alder.Avalonia.Gallery/Views/ChipExample.axaml.cs)
+- [Chip AXAML](../../../samples/Alder.Avalonia.Gallery/Views/ChipExample.axaml) · [ViewModel · StatusIndicatorViewModel.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/StatusIndicatorViewModel.cs) · [Code-behind / 视图代码 · ChipExample.axaml.cs](../../../samples/Alder.Avalonia.Gallery/Views/ChipExample.axaml.cs) · [Supporting files / 示例依赖](../examples/chip.md)
 
 [Theme](../../guides/theming.md) · [Motion](../../guides/motion.md) · [Feedback](../../guides/feedback.md) · [MVVM](../../guides/mvvm-integration.md)
 

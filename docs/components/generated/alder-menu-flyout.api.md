@@ -20,7 +20,7 @@ An anchored menu flyout with Alder styling and entrance and exit motion.
 
 ## Gallery examples / Gallery 示例
 
-- [Menu AXAML](../../../samples/Alder.Avalonia.Gallery/Views/MenuExample.axaml) · [ViewModel · MenuViewModel.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/MenuViewModel.cs) · [Code-behind / 视图代码 · MenuExample.axaml.cs](../../../samples/Alder.Avalonia.Gallery/Views/MenuExample.axaml.cs) (related example / 相关示例)
+- [Menu AXAML](../../../samples/Alder.Avalonia.Gallery/Views/MenuExample.axaml) · [ViewModel · MenuViewModel.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/MenuViewModel.cs) · [Code-behind / 视图代码 · MenuExample.axaml.cs](../../../samples/Alder.Avalonia.Gallery/Views/MenuExample.axaml.cs) · [Supporting files / 示例依赖](../examples/menu.md) (related example / 相关示例)
 
 [Theme](../../guides/theming.md) · [Motion](../../guides/motion.md) · [Feedback](../../guides/feedback.md) · [MVVM](../../guides/mvvm-integration.md)
 

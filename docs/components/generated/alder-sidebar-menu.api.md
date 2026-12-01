@@ -24,7 +24,7 @@ Related scenarios
 
 ## Gallery examples / Gallery 示例
 
-- [Sidebar AXAML](../../../samples/Alder.Avalonia.Gallery/Views/SidebarExample.axaml) · [ViewModel · SidebarViewModel.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/SidebarViewModel.cs) · [Sample data / 示例依赖 · NavigationPreview.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/NavigationPreview.cs) · [Sample data / 示例依赖 · NavigationPreviewCatalog.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/NavigationPreviewCatalog.cs) · [Code-behind / 视图代码 · SidebarExample.axaml.cs](../../../samples/Alder.Avalonia.Gallery/Views/SidebarExample.axaml.cs) (related example / 相关示例)
+- [Sidebar AXAML](../../../samples/Alder.Avalonia.Gallery/Views/SidebarExample.axaml) · [ViewModel · SidebarViewModel.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/SidebarViewModel.cs) · [Sample data / 示例依赖 · NavigationPreview.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/NavigationPreview.cs) · [Sample data / 示例依赖 · NavigationPreviewCatalog.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/NavigationPreviewCatalog.cs) · [Code-behind / 视图代码 · SidebarExample.axaml.cs](../../../samples/Alder.Avalonia.Gallery/Views/SidebarExample.axaml.cs) · [Supporting files / 示例依赖](../examples/sidebar.md) (related example / 相关示例)
 
 [Theme](../../guides/theming.md) · [Motion](../../guides/motion.md) · [Feedback](../../guides/feedback.md) · [MVVM](../../guides/mvvm-integration.md)
 
@@ -57,5 +57,5 @@ Defaults and binding modes come from Avalonia registration, before theme or styl
 
 | Signature / 签名 | Notes / 说明 |
 | --- | --- |
-| `static AlderSidebarGuideLines GetGuideLines(StyledElement control)` | Gets the attached setting for the target. |
-| `static void SetGuideLines(StyledElement control, AlderSidebarGuideLines value)` | Sets the attached setting for the target. |
+| [`static AlderSidebarGuideLines GetGuideLines(StyledElement control)`](../enums.md#aldersidebarguidelines) | Gets the attached setting for the target. |
+| [`static void SetGuideLines(StyledElement control, AlderSidebarGuideLines value)`](../enums.md#aldersidebarguidelines) | Sets the attached setting for the target. |

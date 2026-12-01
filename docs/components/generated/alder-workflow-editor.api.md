@@ -24,7 +24,7 @@ Edits a workflow graph and sends immutable workflow snapshots to the host's save
 
 ## Gallery examples / Gallery 示例
 
-- [Workflow Editor / WorkflowEditor AXAML](../../../samples/Alder.Avalonia.Gallery/Views/WorkflowEditorExample.axaml) · [ViewModel · WorkflowEditorViewModel.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/WorkflowEditorViewModel.cs) · [Sample data / 示例依赖 · WorkflowExampleData.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/WorkflowExampleData.cs) · [Code-behind / 视图代码 · WorkflowEditorExample.axaml.cs](../../../samples/Alder.Avalonia.Gallery/Views/WorkflowEditorExample.axaml.cs)
+- [Workflow Editor / WorkflowEditor AXAML](../../../samples/Alder.Avalonia.Gallery/Views/WorkflowEditorExample.axaml) · [ViewModel · WorkflowEditorViewModel.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/WorkflowEditorViewModel.cs) · [Sample data / 示例依赖 · WorkflowExampleData.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/WorkflowExampleData.cs) · [Code-behind / 视图代码 · WorkflowEditorExample.axaml.cs](../../../samples/Alder.Avalonia.Gallery/Views/WorkflowEditorExample.axaml.cs) · [Supporting files / 示例依赖](../examples/workflow-editor.md)
 
 [Theme](../../guides/theming.md) · [Motion](../../guides/motion.md) · [Feedback](../../guides/feedback.md) · [MVVM](../../guides/mvvm-integration.md)
 
@@ -46,16 +46,16 @@ Defaults and binding modes come from Avalonia registration, before theme or styl
 | `RoleDisplayMemberPath` | `string` | Read/write | `"DisplayName"` | `OneWay` | Gets or sets the property path for the role's display name. |
 | `RoleItems` | `IEnumerable?` | Read/write | `null` | `OneWay` | Supplies the role items shared by approval and copy nodes. |
 | `RoleKey` | `string` | Read/write | `"Id"` | `OneWay` | Gets or sets the property path for the stable role ID to store in JSON. |
-| `SaveCommand` | `ICommand?` | Read/write | `null` | `OneWay` | Invoked by the Save button with the current AlderWorkflowDefinition as its parameter. |
+| `SaveCommand` | `ICommand?` | Read/write | `null` | `OneWay` | Invoked by the Save button with the current AlderWorkflowDefinition as its parameter. Command argument / 命令参数 [`AlderWorkflowDefinition`](alder-workflow-definition.api.md). |
 | `UserDisplayMemberBinding` | `BindingBase?` | Read/write | `null` | `OneWay` | Binds the display label against each person item. Takes precedence over UserDisplayMemberPath. |
 | `UserDisplayMemberPath` | `string` | Read/write | `"DisplayName"` | `OneWay` | Gets or sets the property path for the person's display name. |
 | `UserItems` | `IEnumerable?` | Read/write | `null` | `OneWay` | Supplies the person items shared by approval and copy nodes. |
 | `UserKey` | `string` | Read/write | `"Id"` | `OneWay` | Gets or sets the property path for the stable person ID to store in JSON. |
-| `Workflow` | `AlderWorkflowDefinition?` | Read/write | `null` | `TwoWay` | Gets or sets the loaded definition. Two-way bindings receive edits and completed node drags. |
+| `Workflow` | [`AlderWorkflowDefinition?`](alder-workflow-definition.api.md) | Read/write | `null` | `TwoWay` | Gets or sets the loaded definition. Two-way bindings receive edits and completed node drags. |
 
 ## Declared methods and constructors / 声明的方法与构造器
 
 | Signature / 签名 | Notes / 说明 |
 | --- | --- |
-| `AlderWorkflowDefinition GetWorkflow()` | Returns the current draft with the latest display labels from the bound catalogs. |
+| [`AlderWorkflowDefinition GetWorkflow()`](alder-workflow-definition.api.md) | Returns the current draft with the latest display labels from the bound catalogs. |
 | `IReadOnlyList<string> ValidateWorkflow()` | Checks graph completeness against the catalogs currently supplied by the host. |

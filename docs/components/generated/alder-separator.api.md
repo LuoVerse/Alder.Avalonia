@@ -20,7 +20,7 @@ A horizontal or vertical divider with optional decorative semantics.
 
 ## Gallery examples / Gallery 示例
 
-- [Separator AXAML](../../../samples/Alder.Avalonia.Gallery/Views/SeparatorExample.axaml) · [ViewModel · LayoutViewModel.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/LayoutViewModel.cs) · [Code-behind / 视图代码 · SeparatorExample.axaml.cs](../../../samples/Alder.Avalonia.Gallery/Views/SeparatorExample.axaml.cs)
+- [Separator AXAML](../../../samples/Alder.Avalonia.Gallery/Views/SeparatorExample.axaml) · [ViewModel · LayoutViewModel.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/LayoutViewModel.cs) · [Code-behind / 视图代码 · SeparatorExample.axaml.cs](../../../samples/Alder.Avalonia.Gallery/Views/SeparatorExample.axaml.cs) · [Supporting files / 示例依赖](../examples/separator.md)
 
 [Theme](../../guides/theming.md) · [Motion](../../guides/motion.md) · [Feedback](../../guides/feedback.md) · [MVVM](../../guides/mvvm-integration.md)
 

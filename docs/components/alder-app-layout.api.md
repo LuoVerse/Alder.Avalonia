@@ -42,3 +42,5 @@ Defaults are the registered values before themes, styles, or bindings override t
 Test the rail, drawer at narrow widths, Escape and focus return. Verify the effective reduced-motion preference in the overlay. Give any nested grid a finite viewport.
 
 [AXAML](../../samples/Alder.Avalonia.Scenarios/Views/WorkspaceWindow.axaml) · [ViewModel](../../samples/Alder.Avalonia.Scenarios/ViewModels/WorkspaceViewModel.cs) · [Gallery](../../samples/Alder.Avalonia.Gallery/Views/AppLayoutExample.axaml) · [API source](../../src/Alder.Avalonia/Controls/Layout/AlderAppLayout.cs)
+
+[Complete properties, events and command arguments](generated/alder-app-layout.api.md)

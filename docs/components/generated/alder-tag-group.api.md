@@ -20,7 +20,7 @@ A wrapping collection of tags with optional selection and removal.
 
 ## Gallery examples / Gallery 示例
 
-- [Tag AXAML](../../../samples/Alder.Avalonia.Gallery/Views/TagExample.axaml) · [ViewModel · TagViewModel.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/TagViewModel.cs) · [Code-behind / 视图代码 · TagExample.axaml.cs](../../../samples/Alder.Avalonia.Gallery/Views/TagExample.axaml.cs)
+- [Tag AXAML](../../../samples/Alder.Avalonia.Gallery/Views/TagExample.axaml) · [ViewModel · TagViewModel.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/TagViewModel.cs) · [Code-behind / 视图代码 · TagExample.axaml.cs](../../../samples/Alder.Avalonia.Gallery/Views/TagExample.axaml.cs) · [Supporting files / 示例依赖](../examples/tag.md)
 
 [Theme](../../guides/theming.md) · [Motion](../../guides/motion.md) · [Feedback](../../guides/feedback.md) · [MVVM](../../guides/mvvm-integration.md)
 
@@ -41,7 +41,7 @@ Defaults and binding modes come from Avalonia registration, before theme or styl
 | `ItemsSource` | `IEnumerable?` | Read/write | `null` | `OneWay` | — |
 | `Label` | `string?` | Read/write | `null` | `OneWay` | Gets or sets the text displayed above the tags. |
 | `RemoveButtonLabel` | `string?` | Read/write | `"Remove tag"` | `OneWay` | Gets or sets the accessible name inherited by the remove buttons. |
-| `RemoveCommand` | `ICommand?` | Read/write | `null` | `OneWay` | Gets or sets the command that receives the source item when removal is requested. |
+| `RemoveCommand` | `ICommand?` | Read/write | `null` | `OneWay` | Gets or sets the command that receives the source item when removal is requested. Command argument / 命令参数 `removed item / 被移除的数据项`. |
 | `SelectedIndex` | `int` | Read/write | — | `TwoWay` | — |
 | `SelectedItem` | `object?` | Read/write | — | `TwoWay` | — |
 | `SelectedItems` | `IList?` | Read/write | — | `OneWay` | — |
@@ -54,7 +54,7 @@ Defaults and binding modes come from Avalonia registration, before theme or styl
 
 | Signature / 签名 | Notes / 说明 |
 | --- | --- |
-| `RemoveRequested (EventHandler<TagRemoveRequestedEventArgs>)` | Occurs before the remove command. Mark the event handled when it takes care of the request. |
+| [`RemoveRequested (EventHandler<TagRemoveRequestedEventArgs>)`](tag-remove-requested-event-args.api.md) | Occurs before the remove command. Mark the event handled when it takes care of the request. |
 | `SelectionChanged (EventHandler<SelectionChangedEventArgs>)` | — |
 
 ## Declared methods and constructors / 声明的方法与构造器

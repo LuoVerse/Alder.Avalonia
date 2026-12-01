@@ -20,7 +20,7 @@ Represents one selectable segment with a key and optional icon.
 
 ## Gallery examples / Gallery 示例
 
-- [Segment AXAML](../../../samples/Alder.Avalonia.Gallery/Views/SegmentExample.axaml) · [ViewModel · SegmentViewModel.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/SegmentViewModel.cs) · [Code-behind / 视图代码 · SegmentExample.axaml.cs](../../../samples/Alder.Avalonia.Gallery/Views/SegmentExample.axaml.cs)
+- [Segment AXAML](../../../samples/Alder.Avalonia.Gallery/Views/SegmentExample.axaml) · [ViewModel · SegmentViewModel.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/SegmentViewModel.cs) · [Code-behind / 视图代码 · SegmentExample.axaml.cs](../../../samples/Alder.Avalonia.Gallery/Views/SegmentExample.axaml.cs) · [Supporting files / 示例依赖](../examples/segment.md)
 
 [Theme](../../guides/theming.md) · [Motion](../../guides/motion.md) · [Feedback](../../guides/feedback.md) · [MVVM](../../guides/mvvm-integration.md)
 

@@ -28,7 +28,7 @@ Related scenarios
 
 ## Gallery examples / Gallery 示例
 
-- [Resizable AXAML](../../../samples/Alder.Avalonia.Gallery/Views/ResizableExample.axaml) · [ViewModel · ResizableViewModel.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/ResizableViewModel.cs) · [Code-behind / 视图代码 · ResizableExample.axaml.cs](../../../samples/Alder.Avalonia.Gallery/Views/ResizableExample.axaml.cs) (related example / 相关示例)
+- [Resizable AXAML](../../../samples/Alder.Avalonia.Gallery/Views/ResizableExample.axaml) · [ViewModel · ResizableViewModel.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/ResizableViewModel.cs) · [Code-behind / 视图代码 · ResizableExample.axaml.cs](../../../samples/Alder.Avalonia.Gallery/Views/ResizableExample.axaml.cs) · [Supporting files / 示例依赖](../examples/resizable.md) (related example / 相关示例)
 
 [Theme](../../guides/theming.md) · [Motion](../../guides/motion.md) · [Feedback](../../guides/feedback.md) · [MVVM](../../guides/mvvm-integration.md)
 

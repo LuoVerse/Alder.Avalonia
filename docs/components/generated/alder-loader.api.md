@@ -20,7 +20,7 @@ Draws a compact animated status indicator on one visual.
 
 ## Gallery examples / Gallery 示例
 
-- [Loader AXAML](../../../samples/Alder.Avalonia.Gallery/Views/LoaderExample.axaml) · [ViewModel · AiExampleViewModel.Chain.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/AiExampleViewModel.Chain.cs) · [ViewModel · AiExampleViewModel.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/AiExampleViewModel.cs) · [Sample data / 示例依赖 · AiCitation.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/AiCitation.cs) · [Code-behind / 视图代码 · LoaderExample.axaml.cs](../../../samples/Alder.Avalonia.Gallery/Views/LoaderExample.axaml.cs)
+- [Loader AXAML](../../../samples/Alder.Avalonia.Gallery/Views/LoaderExample.axaml) · [ViewModel · AiExampleViewModel.Chain.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/AiExampleViewModel.Chain.cs) · [ViewModel · AiExampleViewModel.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/AiExampleViewModel.cs) · [Sample data / 示例依赖 · AiCitation.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/AiCitation.cs) · [Code-behind / 视图代码 · LoaderExample.axaml.cs](../../../samples/Alder.Avalonia.Gallery/Views/LoaderExample.axaml.cs) · [Supporting files / 示例依赖](../examples/loader.md)
 
 [Theme](../../guides/theming.md) · [Motion](../../guides/motion.md) · [Feedback](../../guides/feedback.md) · [MVVM](../../guides/mvvm-integration.md)
 

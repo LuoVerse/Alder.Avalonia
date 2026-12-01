@@ -22,7 +22,7 @@ Related scenarios
 
 ## Gallery examples / Gallery 示例
 
-- [Toast AXAML](../../../samples/Alder.Avalonia.Gallery/Views/ToastExample.axaml) · [ViewModel · ToastViewModel.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/ToastViewModel.cs) · [Code-behind / 视图代码 · ToastExample.axaml.cs](../../../samples/Alder.Avalonia.Gallery/Views/ToastExample.axaml.cs)
+- [Toast AXAML](../../../samples/Alder.Avalonia.Gallery/Views/ToastExample.axaml) · [ViewModel · ToastViewModel.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/ToastViewModel.cs) · [Code-behind / 视图代码 · ToastExample.axaml.cs](../../../samples/Alder.Avalonia.Gallery/Views/ToastExample.axaml.cs) · [Supporting files / 示例依赖](../examples/toast.md)
 
 [Theme](../../guides/theming.md) · [Motion](../../guides/motion.md) · [Feedback](../../guides/feedback.md) · [MVVM](../../guides/mvvm-integration.md)
 
@@ -34,7 +34,7 @@ Defaults and binding modes come from Avalonia registration, before theme or styl
 
 | Property / 属性 | Type / 类型 | Access / 访问 | Default / 默认值 | Binding / 绑定 | Notes / 说明 |
 | --- | --- | --- | --- | --- | --- |
-| `Action` | `ICommand?` | Init | — | — | The command executed when the toast action is invoked. |
+| `Action` | `ICommand?` | Init | — | — | The command executed when the toast action is invoked. Command argument / 命令参数 `ActionParameter (object?)`. |
 | `ActionParameter` | `object?` | Init | — | — | The argument passed to the toast action command. |
 | `ActionText` | `string?` | Init | — | — | The label for the optional notification action. |
 | `Content` | `object?` | Init | — | — | Replaces the default icon and message area, with the action and close buttons kept alongside it. |
@@ -52,7 +52,7 @@ Defaults and binding modes come from Avalonia registration, before theme or styl
 
 | Signature / 签名 | Notes / 说明 |
 | --- | --- |
-| `ToastOptions <Clone>$()` | — |
-| `bool Equals(ToastOptions? other)` | — |
+| [`ToastOptions <Clone>$()`](toast-options.api.md) | — |
+| [`bool Equals(ToastOptions? other)`](toast-options.api.md) | — |
 | `new ToastOptions(string Title)` | — |
 | `void Deconstruct(out string Title)` | — |

@@ -20,7 +20,7 @@ A count, label, icon or dot placed over an element in a AlderBadgeAnchor.
 
 ## Gallery examples / Gallery 示例
 
-- [Badge AXAML](../../../samples/Alder.Avalonia.Gallery/Views/BadgeExample.axaml) · [ViewModel · StatusIndicatorViewModel.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/StatusIndicatorViewModel.cs) · [Code-behind / 视图代码 · BadgeExample.axaml.cs](../../../samples/Alder.Avalonia.Gallery/Views/BadgeExample.axaml.cs)
+- [Badge AXAML](../../../samples/Alder.Avalonia.Gallery/Views/BadgeExample.axaml) · [ViewModel · StatusIndicatorViewModel.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/StatusIndicatorViewModel.cs) · [Code-behind / 视图代码 · BadgeExample.axaml.cs](../../../samples/Alder.Avalonia.Gallery/Views/BadgeExample.axaml.cs) · [Supporting files / 示例依赖](../examples/badge.md)
 
 [Theme](../../guides/theming.md) · [Motion](../../guides/motion.md) · [Feedback](../../guides/feedback.md) · [MVVM](../../guides/mvvm-integration.md)
 

@@ -6,7 +6,7 @@
 
 Edits a nullable date through culture-aware day, month, and year segments.
 
-**Base type / 基类** `AlderTemporalField`
+**Base type / 基类** [`AlderTemporalField`](alder-temporal-field.api.md)
 
 ## Choose and integrate / 选型与接入
 
@@ -20,7 +20,7 @@ Edits a nullable date through culture-aware day, month, and year segments.
 
 ## Gallery examples / Gallery 示例
 
-- [DateField AXAML](../../../samples/Alder.Avalonia.Gallery/Views/DateFieldExample.axaml) · [ViewModel · DateFieldViewModel.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/DateFieldViewModel.cs) · [Code-behind / 视图代码 · DateFieldExample.axaml.cs](../../../samples/Alder.Avalonia.Gallery/Views/DateFieldExample.axaml.cs)
+- [DateField AXAML](../../../samples/Alder.Avalonia.Gallery/Views/DateFieldExample.axaml) · [ViewModel · DateFieldViewModel.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/DateFieldViewModel.cs) · [Code-behind / 视图代码 · DateFieldExample.axaml.cs](../../../samples/Alder.Avalonia.Gallery/Views/DateFieldExample.axaml.cs) · [Supporting files / 示例依赖](../examples/date-field.md)
 
 [Theme](../../guides/theming.md) · [Motion](../../guides/motion.md) · [Feedback](../../guides/feedback.md) · [MVVM](../../guides/mvvm-integration.md)
 

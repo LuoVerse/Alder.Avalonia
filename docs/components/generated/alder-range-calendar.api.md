@@ -6,7 +6,7 @@
 
 Selects a date range and can preview its end before the selection is committed.
 
-**Base type / 基类** `AlderCalendarBase`
+**Base type / 基类** [`AlderCalendarBase`](alder-calendar-base.api.md)
 
 ## Choose and integrate / 选型与接入
 
@@ -20,7 +20,7 @@ Selects a date range and can preview its end before the selection is committed.
 
 ## Gallery examples / Gallery 示例
 
-- [RangeCalendar AXAML](../../../samples/Alder.Avalonia.Gallery/Views/RangeCalendarExample.axaml) · [ViewModel · RangeCalendarViewModel.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/RangeCalendarViewModel.cs) · [Code-behind / 视图代码 · RangeCalendarExample.axaml.cs](../../../samples/Alder.Avalonia.Gallery/Views/RangeCalendarExample.axaml.cs)
+- [RangeCalendar AXAML](../../../samples/Alder.Avalonia.Gallery/Views/RangeCalendarExample.axaml) · [ViewModel · RangeCalendarViewModel.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/RangeCalendarViewModel.cs) · [Code-behind / 视图代码 · RangeCalendarExample.axaml.cs](../../../samples/Alder.Avalonia.Gallery/Views/RangeCalendarExample.axaml.cs) · [Supporting files / 示例依赖](../examples/range-calendar.md)
 
 [Theme](../../guides/theming.md) · [Motion](../../guides/motion.md) · [Feedback](../../guides/feedback.md) · [MVVM](../../guides/mvvm-integration.md)
 
@@ -50,7 +50,7 @@ Defaults and binding modes come from Avalonia registration, before theme or styl
 | `PreviousIcon` | `Geometry?` | Read/write | `null` | `OneWay` | The geometry for moving to the previous period. |
 | `ShowYearPicker` | `bool` | Read/write | `true` | `OneWay` | Whether the calendar header offers a year picker. |
 | `Today` | `DateOnly?` | Read/write | `null` | `OneWay` | The date marked as today. Set it to provide an application-specific reference date. |
-| `Value` | `AlderDateRange?` | Read/write | `null` | `TwoWay` | The committed inclusive date interval. A range being previewed is kept separately. |
+| `Value` | [`AlderDateRange?`](alder-date-range.api.md) | Read/write | `null` | `TwoWay` | The committed inclusive date interval. A range being previewed is kept separately. |
 | `View` | [`AlderCalendarView`](../enums.md#aldercalendarview) | Read/write | `Month` | `OneWay` | The visible month, week, or day layout. Values / 取值 `Month`, `Week`, `Day`. |
 | `VisibleMonths` | `int` | Read/write | `1` | `OneWay` | The number of months in month view, coerced to the range from one to three. |
 

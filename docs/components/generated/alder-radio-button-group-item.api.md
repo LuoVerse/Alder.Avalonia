@@ -24,7 +24,7 @@ Related scenarios
 
 ## Gallery examples / Gallery 示例
 
-- [RadioButtonGroup AXAML](../../../samples/Alder.Avalonia.Gallery/Views/RadioButtonGroupExample.axaml) · [ViewModel · RadioButtonGroupViewModel.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/RadioButtonGroupViewModel.cs) · [Code-behind / 视图代码 · RadioButtonGroupExample.axaml.cs](../../../samples/Alder.Avalonia.Gallery/Views/RadioButtonGroupExample.axaml.cs)
+- [RadioButtonGroup AXAML](../../../samples/Alder.Avalonia.Gallery/Views/RadioButtonGroupExample.axaml) · [ViewModel · RadioButtonGroupViewModel.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/RadioButtonGroupViewModel.cs) · [Code-behind / 视图代码 · RadioButtonGroupExample.axaml.cs](../../../samples/Alder.Avalonia.Gallery/Views/RadioButtonGroupExample.axaml.cs) · [Supporting files / 示例依赖](../examples/radio-button-group.md)
 
 [Theme](../../guides/theming.md) · [Motion](../../guides/motion.md) · [Feedback](../../guides/feedback.md) · [MVVM](../../guides/mvvm-integration.md)
 
@@ -36,13 +36,13 @@ Defaults and binding modes come from Avalonia registration, before theme or styl
 
 | Property / 属性 | Type / 类型 | Access / 访问 | Default / 默认值 | Binding / 绑定 | Notes / 说明 |
 | --- | --- | --- | --- | --- | --- |
-| `Command` | `ICommand?` | Read/write | `null` | `OneWay` | — |
+| `Command` | `ICommand?` | Read/write | `null` | `OneWay` | Command argument / 命令参数 `CommandParameter (object?)`. |
 | `CommandParameter` | `object?` | Read/write | `null` | `OneWay` | — |
 | `Content` | `object?` | Read/write | `null` | `OneWay` | — |
 | `ContentTemplate` | `IDataTemplate?` | Read/write | `null` | `OneWay` | — |
 | `Description` | `string?` | Read/write | `null` | `OneWay` | The optional description displayed below the radio card label. |
 | `Details` | `object?` | Read/write | `null` | `OneWay` | Optional content shown below the card description. |
-| `Feedback` | `AlderPressableFeedback?` | Read/write | `null` | `OneWay` | Optional motion settings for this control's press and hover feedback. |
+| `Feedback` | [`AlderPressableFeedback?`](alder-pressable-feedback.api.md) | Read/write | `null` | `OneWay` | Optional motion settings for this control's press and hover feedback. |
 | `Icon` | `object?` | Read/write | `null` | `OneWay` | The optional content displayed before the card label. |
 | `Indicator` | `object?` | Read/write | `null` | `OneWay` | The custom content shown at the top end of the card while selected. |
 | `IndicatorVerticalAlignment` | `VerticalAlignment` | Read/write | `Top` | `OneWay` | Aligns the selection indicator along the trailing edge of the card. Values / 取值 `Stretch`, `Top`, `Center`, `Bottom`. |

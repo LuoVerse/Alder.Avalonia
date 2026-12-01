@@ -20,7 +20,7 @@ A single-selection palette. Items can be colors or explicit swatch picker items.
 
 ## Gallery examples / Gallery 示例
 
-- [ColorSwatchPicker AXAML](../../../samples/Alder.Avalonia.Gallery/Views/ColorSwatchPickerExample.axaml) · [ViewModel · ColorsViewModel.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/ColorsViewModel.cs) · [Code-behind / 视图代码 · ColorSwatchPickerExample.axaml.cs](../../../samples/Alder.Avalonia.Gallery/Views/ColorSwatchPickerExample.axaml.cs)
+- [ColorSwatchPicker AXAML](../../../samples/Alder.Avalonia.Gallery/Views/ColorSwatchPickerExample.axaml) · [ViewModel · ColorsViewModel.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/ColorsViewModel.cs) · [Code-behind / 视图代码 · ColorSwatchPickerExample.axaml.cs](../../../samples/Alder.Avalonia.Gallery/Views/ColorSwatchPickerExample.axaml.cs) · [Supporting files / 示例依赖](../examples/color-swatch-picker.md)
 
 [Theme](../../guides/theming.md) · [Motion](../../guides/motion.md) · [Feedback](../../guides/feedback.md) · [MVVM](../../guides/mvvm-integration.md)
 

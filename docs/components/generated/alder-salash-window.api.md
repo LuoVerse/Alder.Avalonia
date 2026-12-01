@@ -8,7 +8,7 @@ A desktop transition window that can show a replacement window before closing.
 
 The inherited AlderWindow template provides local message box and toast hosts. When this is the desktop application's main window, a successful handoff assigns the replacement as its new main window.
 
-**Base type / 基类** `AlderWindow`
+**Base type / 基类** [`AlderWindow`](alder-window.api.md)
 
 **Role / 用途** Abstract base type / 抽象基类
 
@@ -24,7 +24,7 @@ The inherited AlderWindow template provides local message box and toast hosts. W
 
 ## Gallery examples / Gallery 示例
 
-- [SalashWindow AXAML](../../../samples/Alder.Avalonia.Gallery/Views/SalashWindowExample.axaml) · [ViewModel · SalashWindowViewModel.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/SalashWindowViewModel.cs) · [Code-behind / 视图代码 · SalashWindowExample.axaml.cs](../../../samples/Alder.Avalonia.Gallery/Views/SalashWindowExample.axaml.cs)
+- [SalashWindow AXAML](../../../samples/Alder.Avalonia.Gallery/Views/SalashWindowExample.axaml) · [ViewModel · SalashWindowViewModel.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/SalashWindowViewModel.cs) · [Code-behind / 视图代码 · SalashWindowExample.axaml.cs](../../../samples/Alder.Avalonia.Gallery/Views/SalashWindowExample.axaml.cs) · [Supporting files / 示例依赖](../examples/salash-window.md)
 
 [Theme](../../guides/theming.md) · [Motion](../../guides/motion.md) · [Feedback](../../guides/feedback.md) · [MVVM](../../guides/mvvm-integration.md)
 

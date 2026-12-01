@@ -6,7 +6,7 @@
 
 Edits a nullable date range through two date fields or a shared calendar flyout.
 
-**Base type / 基类** `AlderTemporalInput`
+**Base type / 基类** [`AlderTemporalInput`](alder-temporal-input.api.md)
 
 ## Choose and integrate / 选型与接入
 
@@ -20,7 +20,7 @@ Edits a nullable date range through two date fields or a shared calendar flyout.
 
 ## Gallery examples / Gallery 示例
 
-- [DateRangePicker AXAML](../../../samples/Alder.Avalonia.Gallery/Views/DateRangePickerExample.axaml) · [ViewModel · DateRangePickerViewModel.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/DateRangePickerViewModel.cs) · [Code-behind / 视图代码 · DateRangePickerExample.axaml.cs](../../../samples/Alder.Avalonia.Gallery/Views/DateRangePickerExample.axaml.cs)
+- [DateRangePicker AXAML](../../../samples/Alder.Avalonia.Gallery/Views/DateRangePickerExample.axaml) · [ViewModel · DateRangePickerViewModel.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/DateRangePickerViewModel.cs) · [Code-behind / 视图代码 · DateRangePickerExample.axaml.cs](../../../samples/Alder.Avalonia.Gallery/Views/DateRangePickerExample.axaml.cs) · [Supporting files / 示例依赖](../examples/date-range-picker.md)
 
 [Theme](../../guides/theming.md) · [Motion](../../guides/motion.md) · [Feedback](../../guides/feedback.md) · [MVVM](../../guides/mvvm-integration.md)
 
@@ -50,7 +50,7 @@ Defaults and binding modes come from Avalonia registration, before theme or styl
 | `Prefix` | `object?` | Read/write | `null` | `OneWay` | Optional leading content. |
 | `ShowYearPicker` | `bool` | Read/write | `true` | `OneWay` | Whether to show the year picker. |
 | `Suffix` | `object?` | Read/write | `null` | `OneWay` | Optional trailing content. |
-| `Value` | `AlderDateRange?` | Read/write | `null` | `TwoWay` | The committed inclusive date interval. Partial input is held in the editor until a valid interval is available. |
+| `Value` | [`AlderDateRange?`](alder-date-range.api.md) | Read/write | `null` | `TwoWay` | The committed inclusive date interval. Partial input is held in the editor until a valid interval is available. |
 | `Variant` | [`InputVariant`](../enums.md#inputvariant) | Read/write | `Primary` | `OneWay` | The visual treatment applied to the control. Values / 取值 `Primary`, `Secondary`. |
 | `VisibleMonths` | `int` | Read/write | `1` | `OneWay` | The number of months shown in the popup calendar, from one to three. |
 

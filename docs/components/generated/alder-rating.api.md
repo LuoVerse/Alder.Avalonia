@@ -20,7 +20,7 @@ A selectable rating with icon customization and fractional read-only display.
 
 ## Gallery examples / Gallery 示例
 
-- [Rating AXAML](../../../samples/Alder.Avalonia.Gallery/Views/RatingExample.axaml) · [ViewModel · RatingViewModel.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/RatingViewModel.cs) · [Code-behind / 视图代码 · RatingExample.axaml.cs](../../../samples/Alder.Avalonia.Gallery/Views/RatingExample.axaml.cs)
+- [Rating AXAML](../../../samples/Alder.Avalonia.Gallery/Views/RatingExample.axaml) · [ViewModel · RatingViewModel.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/RatingViewModel.cs) · [Code-behind / 视图代码 · RatingExample.axaml.cs](../../../samples/Alder.Avalonia.Gallery/Views/RatingExample.axaml.cs) · [Supporting files / 示例依赖](../examples/rating.md)
 
 [Theme](../../guides/theming.md) · [Motion](../../guides/motion.md) · [Feedback](../../guides/feedback.md) · [MVVM](../../guides/mvvm-integration.md)
 
@@ -39,11 +39,11 @@ Defaults and binding modes come from Avalonia registration, before theme or styl
 | `InactiveBrush` | `IBrush?` | Read/write | `null` | `OneWay` | The foreground applied to inactive portions of rating items. |
 | `IsReadOnly` | `bool` | Read/write | `false` | `OneWay` | Displays the rating without accepting user edits. |
 | `ItemTemplate` | `IDataTemplate?` | Read/write | `null` | `OneWay` | An optional template applied to all items, receiving their RatingItemState. |
-| `Items` | `AvaloniaList<AlderRatingItem>` | Read-only | — | — | Custom items. When empty, items from one to Count are generated. |
+| `Items` | [`AvaloniaList<AlderRatingItem>`](alder-rating-item.api.md) | Read-only | — | — | Custom items. When empty, items from one to Count are generated. |
 | `Label` | `object?` | Read/write | `null` | `OneWay` | An optional label displayed above the rating. |
 | `Size` | [`AlderSize`](../enums.md#aldersize) | Read/write | `Medium` | `OneWay` | The size of each icon and its spacing. Values / 取值 `Small`, `Medium`, `Large`. |
 | `Value` | `double` | Read/write | `0` | `TwoWay` | The committed rating. Zero is unrated, and fractional values support display ratings. |
-| `ValueChangedCommand` | `ICommand?` | Read/write | `null` | `OneWay` | A command receiving the committed value after an interaction. |
+| `ValueChangedCommand` | `ICommand?` | Read/write | `null` | `OneWay` | A command receiving the committed value after an interaction. Command argument / 命令参数 `double`. |
 
 ## Events / 事件
 

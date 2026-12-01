@@ -6,7 +6,7 @@
 
 Combines line, area, and bar series with optional secondary-axis values.
 
-**Base type / 基类** `AlderCartesianChart`
+**Base type / 基类** [`AlderCartesianChart`](alder-cartesian-chart.api.md)
 
 ## Choose and integrate / 选型与接入
 
@@ -20,7 +20,7 @@ Combines line, area, and bar series with optional secondary-axis values.
 
 ## Gallery examples / Gallery 示例
 
-- [ComposedChart AXAML](../../../samples/Alder.Avalonia.Gallery/Views/ComposedChartExample.axaml) · [ViewModel · ChartsViewModel.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/ChartsViewModel.cs) · [Code-behind / 视图代码 · ComposedChartExample.axaml.cs](../../../samples/Alder.Avalonia.Gallery/Views/ComposedChartExample.axaml.cs)
+- [ComposedChart AXAML](../../../samples/Alder.Avalonia.Gallery/Views/ComposedChartExample.axaml) · [ViewModel · ChartsViewModel.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/ChartsViewModel.cs) · [Code-behind / 视图代码 · ComposedChartExample.axaml.cs](../../../samples/Alder.Avalonia.Gallery/Views/ComposedChartExample.axaml.cs) · [Supporting files / 示例依赖](../examples/composed-chart.md)
 
 [Theme](../../guides/theming.md) · [Motion](../../guides/motion.md) · [Feedback](../../guides/feedback.md) · [MVVM](../../guides/mvvm-integration.md)
 
@@ -32,7 +32,7 @@ Defaults and binding modes come from Avalonia registration, before theme or styl
 
 | Property / 属性 | Type / 类型 | Access / 访问 | Default / 默认值 | Binding / 绑定 | Notes / 说明 |
 | --- | --- | --- | --- | --- | --- |
-| `ActiveData` | `AlderChartTooltipData?` | Read-only | — | — | The current tooltip data under the pointer, or null when there is no hit. |
+| `ActiveData` | [`AlderChartTooltipData?`](alder-chart-tooltip-data.api.md) | Read-only | — | — | The current tooltip data under the pointer, or null when there is no hit. |
 | `AnimateDataChanges` | `bool` | Read/write | `false` | `OneWay` | Whether replacing the data animates the chart update. |
 | `AxisValueFormat` | `string?` | Read/write | `null` | `OneWay` | The numeric format string used on the primary value axis. |
 | `Categories` | `IReadOnlyList<string>` | Read/write | — | `OneWay` | The category labels indexed by each series' values. |
@@ -47,7 +47,7 @@ Defaults and binding modes come from Avalonia registration, before theme or styl
 | `MaxBarWidth` | `double` | Read/write | `PositiveInfinity` | `OneWay` | The max bar width in device-independent pixels. |
 | `SecondaryAxisMaximum` | `double?` | Read/write | `null` | `OneWay` | Includes this value in the right axis domain even when the data falls below it. |
 | `SecondaryAxisValueFormat` | `string?` | Read/write | `null` | `OneWay` | The numeric format string used on the secondary value axis. |
-| `Series` | `IReadOnlyList<AlderChartSeries>` | Read/write | — | `OneWay` | The series to draw against the category and value axes. |
+| `Series` | [`IReadOnlyList<AlderChartSeries>`](alder-chart-series.api.md) | Read/write | — | `OneWay` | The series to draw against the category and value axes. |
 | `ShowGrid` | `bool` | Read/write | `true` | `OneWay` | Whether to show the grid. |
 | `ShowHoverMarker` | `bool` | Read/write | `true` | `OneWay` | Highlights the nearest line or area data points independently of tooltip visibility. |
 | `ShowTooltip` | `bool` | Read/write | `true` | `OneWay` | Whether to show the tooltip. |

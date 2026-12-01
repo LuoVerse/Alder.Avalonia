@@ -20,7 +20,7 @@ A searchable emoji selection control that opens a popover or renders inline.
 
 ## Gallery examples / Gallery 示例
 
-- [EmojiPicker AXAML](../../../samples/Alder.Avalonia.Gallery/Views/EmojiPickerExample.axaml) · [ViewModel · EmojiPickerViewModel.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/EmojiPickerViewModel.cs) · [Code-behind / 视图代码 · EmojiPickerExample.axaml.cs](../../../samples/Alder.Avalonia.Gallery/Views/EmojiPickerExample.axaml.cs)
+- [EmojiPicker AXAML](../../../samples/Alder.Avalonia.Gallery/Views/EmojiPickerExample.axaml) · [ViewModel · EmojiPickerViewModel.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/EmojiPickerViewModel.cs) · [Code-behind / 视图代码 · EmojiPickerExample.axaml.cs](../../../samples/Alder.Avalonia.Gallery/Views/EmojiPickerExample.axaml.cs) · [Supporting files / 示例依赖](../examples/emoji-picker.md)
 
 [Theme](../../guides/theming.md) · [Motion](../../guides/motion.md) · [Feedback](../../guides/feedback.md) · [MVVM](../../guides/mvvm-integration.md)
 
@@ -32,10 +32,10 @@ Defaults and binding modes come from Avalonia registration, before theme or styl
 
 | Property / 属性 | Type / 类型 | Access / 访问 | Default / 默认值 | Binding / 绑定 | Notes / 说明 |
 | --- | --- | --- | --- | --- | --- |
-| `Categories` | `IReadOnlyList<AlderEmojiCategory>?` | Read/write | `null` | `OneWay` | Replaces the built-in categories when provided. |
-| `DefaultCategories` | `IReadOnlyList<AlderEmojiCategory>` | Static; Read-only | — | — | The catalog shipped with the control, grouped in navigation order. |
+| `Categories` | [`IReadOnlyList<AlderEmojiCategory>?`](alder-emoji-category.api.md) | Read/write | `null` | `OneWay` | Replaces the built-in categories when provided. |
+| `DefaultCategories` | [`IReadOnlyList<AlderEmojiCategory>`](alder-emoji-category.api.md) | Static; Read-only | — | — | The catalog shipped with the control, grouped in navigation order. |
 | `DropDownOffset` | `double` | Read/write | `4` | `OneWay` | The gap between the popover and its trigger, in device-independent pixels. |
-| `Filter` | `Func<AlderEmoji, string, bool>?` | Read/write | `null` | `OneWay` | Optional search predicate receiving the entry and the trimmed query. |
+| `Filter` | [`Func<AlderEmoji, string, bool>?`](alder-emoji.api.md) | Read/write | `null` | `OneWay` | Optional search predicate receiving the entry and the trimmed query. |
 | `IsDropDownOpen` | `bool` | Read/write | `false` | `TwoWay` | Whether the picker popover is open. |
 | `IsInline` | `bool` | Read/write | `false` | `OneWay` | Whether the picker is presented directly in the layout. |
 | `PlaceholderEmoji` | `string` | Read/write | `"\uD83D\uDE00"` | `OneWay` | The glyph displayed until an emoji is chosen. |
@@ -51,4 +51,4 @@ Defaults and binding modes come from Avalonia registration, before theme or styl
 
 | Signature / 签名 | Notes / 说明 |
 | --- | --- |
-| `EmojiPicked (EventHandler<AlderEmojiPickedEventArgs>)` | Raised each time a user commits an emoji, including repeated picks of the same entry. |
+| [`EmojiPicked (EventHandler<AlderEmojiPickedEventArgs>)`](alder-emoji-picked-event-args.api.md) | Raised each time a user commits an emoji, including repeated picks of the same entry. |

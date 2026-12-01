@@ -6,7 +6,7 @@
 
 Coordinates accordion items and supplies the accordion's surface and separators.
 
-**Base type / 基类** `AlderDisclosureGroup`
+**Base type / 基类** [`AlderDisclosureGroup`](alder-disclosure-group.api.md)
 
 ## Choose and integrate / 选型与接入
 
@@ -20,7 +20,7 @@ Coordinates accordion items and supplies the accordion's surface and separators.
 
 ## Gallery examples / Gallery 示例
 
-- [Accordion AXAML](../../../samples/Alder.Avalonia.Gallery/Views/AccordionExample.axaml) · [ViewModel · AccordionViewModel.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/AccordionViewModel.cs) · [Code-behind / 视图代码 · AccordionExample.axaml.cs](../../../samples/Alder.Avalonia.Gallery/Views/AccordionExample.axaml.cs)
+- [Accordion AXAML](../../../samples/Alder.Avalonia.Gallery/Views/AccordionExample.axaml) · [ViewModel · AccordionViewModel.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/AccordionViewModel.cs) · [Code-behind / 视图代码 · AccordionExample.axaml.cs](../../../samples/Alder.Avalonia.Gallery/Views/AccordionExample.axaml.cs) · [Supporting files / 示例依赖](../examples/accordion.md)
 
 [Theme](../../guides/theming.md) · [Motion](../../guides/motion.md) · [Feedback](../../guides/feedback.md) · [MVVM](../../guides/mvvm-integration.md)
 

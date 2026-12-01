@@ -22,7 +22,7 @@ Related scenarios
 
 ## Gallery examples / Gallery 示例
 
-- [ChartTooltip AXAML](../../../samples/Alder.Avalonia.Gallery/Views/ChartTooltipExample.axaml) · [ViewModel · ChartsViewModel.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/ChartsViewModel.cs) · [Code-behind / 视图代码 · ChartTooltipExample.axaml.cs](../../../samples/Alder.Avalonia.Gallery/Views/ChartTooltipExample.axaml.cs) (related example / 相关示例)
+- [ChartTooltip AXAML](../../../samples/Alder.Avalonia.Gallery/Views/ChartTooltipExample.axaml) · [ViewModel · ChartsViewModel.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/ChartsViewModel.cs) · [Code-behind / 视图代码 · ChartTooltipExample.axaml.cs](../../../samples/Alder.Avalonia.Gallery/Views/ChartTooltipExample.axaml.cs) · [Supporting files / 示例依赖](../examples/chart-tooltip.md) (related example / 相关示例)
 
 [Theme](../../guides/theming.md) · [Motion](../../guides/motion.md) · [Feedback](../../guides/feedback.md) · [MVVM](../../guides/mvvm-integration.md)
 
@@ -34,7 +34,7 @@ Defaults and binding modes come from Avalonia registration, before theme or styl
 
 | Property / 属性 | Type / 类型 | Access / 访问 | Default / 默认值 | Binding / 绑定 | Notes / 说明 |
 | --- | --- | --- | --- | --- | --- |
-| `Entry` | `AlderChartTooltipEntry` | Init | — | — | The formatted data and indicator brush. |
+| `Entry` | [`AlderChartTooltipEntry`](alder-chart-tooltip-entry.api.md) | Init | — | — | The formatted data and indicator brush. |
 | `MarkerHeight` | `double` | Init | — | — | The height of the marker. |
 | `MarkerWidth` | `double` | Init | — | — | The width of the marker. |
 
@@ -42,7 +42,7 @@ Defaults and binding modes come from Avalonia registration, before theme or styl
 
 | Signature / 签名 | Notes / 说明 |
 | --- | --- |
-| `AlderChartTooltipRow <Clone>$()` | — |
-| `bool Equals(AlderChartTooltipRow? other)` | — |
-| `new AlderChartTooltipRow(AlderChartTooltipEntry Entry, double MarkerWidth, double MarkerHeight)` | — |
-| `void Deconstruct(out AlderChartTooltipEntry Entry, out double MarkerWidth, out double MarkerHeight)` | — |
+| [`AlderChartTooltipRow <Clone>$()`](alder-chart-tooltip-row.api.md) | — |
+| [`bool Equals(AlderChartTooltipRow? other)`](alder-chart-tooltip-row.api.md) | — |
+| [`new AlderChartTooltipRow(AlderChartTooltipEntry Entry, double MarkerWidth, double MarkerHeight)`](alder-chart-tooltip-entry.api.md) | — |
+| [`void Deconstruct(out AlderChartTooltipEntry Entry, out double MarkerWidth, out double MarkerHeight)`](alder-chart-tooltip-entry.api.md) | — |

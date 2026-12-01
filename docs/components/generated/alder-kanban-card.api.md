@@ -24,7 +24,7 @@ Related scenarios
 
 ## Gallery examples / Gallery 示例
 
-- [Kanban AXAML](../../../samples/Alder.Avalonia.Gallery/Views/KanbanExample.axaml) · [ViewModel · KanbanViewModel.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/KanbanViewModel.cs) · [Code-behind / 视图代码 · KanbanExample.axaml.cs](../../../samples/Alder.Avalonia.Gallery/Views/KanbanExample.axaml.cs)
+- [Kanban AXAML](../../../samples/Alder.Avalonia.Gallery/Views/KanbanExample.axaml) · [ViewModel · KanbanViewModel.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/KanbanViewModel.cs) · [Code-behind / 视图代码 · KanbanExample.axaml.cs](../../../samples/Alder.Avalonia.Gallery/Views/KanbanExample.axaml.cs) · [Supporting files / 示例依赖](../examples/kanban.md)
 
 [Theme](../../guides/theming.md) · [Motion](../../guides/motion.md) · [Feedback](../../guides/feedback.md) · [MVVM](../../guides/mvvm-integration.md)
 

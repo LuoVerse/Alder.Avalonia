@@ -20,7 +20,7 @@ A Slider with an Alder control theme and bindable appearance properties.
 
 ## Gallery examples / Gallery 示例
 
-- [Slider AXAML](../../../samples/Alder.Avalonia.Gallery/Views/SliderExample.axaml) · [ViewModel · SliderViewModel.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/SliderViewModel.cs) · [Code-behind / 视图代码 · SliderExample.axaml.cs](../../../samples/Alder.Avalonia.Gallery/Views/SliderExample.axaml.cs)
+- [Slider AXAML](../../../samples/Alder.Avalonia.Gallery/Views/SliderExample.axaml) · [ViewModel · SliderViewModel.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/SliderViewModel.cs) · [Code-behind / 视图代码 · SliderExample.axaml.cs](../../../samples/Alder.Avalonia.Gallery/Views/SliderExample.axaml.cs) · [Supporting files / 示例依赖](../examples/slider.md)
 
 [Theme](../../guides/theming.md) · [Motion](../../guides/motion.md) · [Feedback](../../guides/feedback.md) · [MVVM](../../guides/mvvm-integration.md)
 
@@ -37,7 +37,7 @@ Defaults and binding modes come from Avalonia registration, before theme or styl
 | `LargeChange` | `double` | Read/write | `10` | `OneWay` | — |
 | `MarkCulture` | `CultureInfo?` | Read/write | `null` | `OneWay` | Gets or sets the MarkCulture appearance setting. |
 | `MarkFormat` | `string?` | Read/write | `null` | `OneWay` | Gets or sets the MarkFormat appearance setting. |
-| `Marks` | `IEnumerable<SliderMark>?` | Read/write | `null` | `OneWay` | Gets or sets the Marks appearance setting. |
+| `Marks` | [`IEnumerable<SliderMark>?`](slider-mark.api.md) | Read/write | `null` | `OneWay` | Gets or sets the Marks appearance setting. |
 | `Maximum` | `double` | Read/write | `100` | `OneWay` | — |
 | `Minimum` | `double` | Read/write | `0` | `OneWay` | — |
 | `Orientation` | `Orientation` | Read/write | `Horizontal` | `OneWay` | Values / 取值 `Horizontal`, `Vertical`. |

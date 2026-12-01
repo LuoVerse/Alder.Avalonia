@@ -20,7 +20,7 @@ A ToggleSwitch with an Alder control theme and bindable appearance properties.
 
 ## Gallery examples / Gallery 示例
 
-- [Notification AXAML](../../../samples/Alder.Avalonia.Gallery/Views/NotificationExample.axaml) · [ViewModel · NotificationViewModel.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/NotificationViewModel.cs) · [Code-behind / 视图代码 · NotificationExample.axaml.cs](../../../samples/Alder.Avalonia.Gallery/Views/NotificationExample.axaml.cs)
+- [Notification AXAML](../../../samples/Alder.Avalonia.Gallery/Views/NotificationExample.axaml) · [ViewModel · NotificationViewModel.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/NotificationViewModel.cs) · [Code-behind / 视图代码 · NotificationExample.axaml.cs](../../../samples/Alder.Avalonia.Gallery/Views/NotificationExample.axaml.cs) · [Supporting files / 示例依赖](../examples/notification.md)
 
 [Theme](../../guides/theming.md) · [Motion](../../guides/motion.md) · [Feedback](../../guides/feedback.md) · [MVVM](../../guides/mvvm-integration.md)
 
@@ -34,7 +34,7 @@ Defaults and binding modes come from Avalonia registration, before theme or styl
 | --- | --- | --- | --- | --- | --- |
 | `CheckedHoverBrush` | `IBrush?` | Read/write | `null` | `OneWay` | Gets or sets the CheckedHoverBrush appearance setting. |
 | `CheckedTrackBrush` | `IBrush?` | Read/write | `null` | `OneWay` | Gets or sets the CheckedTrackBrush appearance setting. |
-| `Command` | `ICommand?` | Read/write | `null` | `OneWay` | — |
+| `Command` | `ICommand?` | Read/write | `null` | `OneWay` | Command argument / 命令参数 `CommandParameter (object?)`. |
 | `CommandParameter` | `object?` | Read/write | `null` | `OneWay` | — |
 | `Content` | `object?` | Read/write | `null` | `OneWay` | — |
 | `ContentTemplate` | `IDataTemplate?` | Read/write | `null` | `OneWay` | — |

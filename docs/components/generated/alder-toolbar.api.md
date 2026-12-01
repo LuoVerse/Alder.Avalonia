@@ -20,7 +20,7 @@ Lays out related actions using the Alder toolbar style.
 
 ## Gallery examples / Gallery 示例
 
-- [Toolbar AXAML](../../../samples/Alder.Avalonia.Gallery/Views/ToolbarExample.axaml) · [ViewModel · ToolbarViewModel.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/ToolbarViewModel.cs) · [Code-behind / 视图代码 · ToolbarExample.axaml.cs](../../../samples/Alder.Avalonia.Gallery/Views/ToolbarExample.axaml.cs)
+- [Toolbar AXAML](../../../samples/Alder.Avalonia.Gallery/Views/ToolbarExample.axaml) · [ViewModel · ToolbarViewModel.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/ToolbarViewModel.cs) · [Code-behind / 视图代码 · ToolbarExample.axaml.cs](../../../samples/Alder.Avalonia.Gallery/Views/ToolbarExample.axaml.cs) · [Supporting files / 示例依赖](../examples/toolbar.md)
 
 [Theme](../../guides/theming.md) · [Motion](../../guides/motion.md) · [Feedback](../../guides/feedback.md) · [MVVM](../../guides/mvvm-integration.md)
 

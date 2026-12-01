@@ -28,7 +28,7 @@ Related scenarios
 
 ## Gallery examples / Gallery 示例
 
-- [Gallery AXAML](../../../samples/Alder.Avalonia.Gallery/Views/RichTextEditorExample.axaml) · [ViewModel · RichTextEditorViewModel.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/RichTextEditorViewModel.cs) · [Code-behind / 视图代码 · RichTextEditorExample.axaml.cs](../../../samples/Alder.Avalonia.Gallery/Views/RichTextEditorExample.axaml.cs) (related example / 相关示例)
+- [Gallery AXAML](../../../samples/Alder.Avalonia.Gallery/Views/RichTextEditorExample.axaml) · [ViewModel · RichTextEditorViewModel.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/RichTextEditorViewModel.cs) · [Code-behind / 视图代码 · RichTextEditorExample.axaml.cs](../../../samples/Alder.Avalonia.Gallery/Views/RichTextEditorExample.axaml.cs) · [Supporting files / 示例依赖](../examples/rich-text-editor.md) (related example / 相关示例)
 
 [Theme](../../guides/theming.md) · [Motion](../../guides/motion.md) · [Feedback](../../guides/feedback.md) · [MVVM](../../guides/mvvm-integration.md)
 

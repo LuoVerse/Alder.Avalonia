@@ -6,7 +6,7 @@
 
 An account button with an anchored, command-bindable menu and optional account actions.
 
-**Base type / 基类** `AlderButton`
+**Base type / 基类** [`AlderButton`](alder-button.api.md)
 
 ## Choose and integrate / 选型与接入
 
@@ -24,7 +24,7 @@ Related scenarios
 
 ## Gallery examples / Gallery 示例
 
-- [Sidebar AXAML](../../../samples/Alder.Avalonia.Gallery/Views/SidebarExample.axaml) · [ViewModel · SidebarViewModel.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/SidebarViewModel.cs) · [Sample data / 示例依赖 · NavigationPreview.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/NavigationPreview.cs) · [Sample data / 示例依赖 · NavigationPreviewCatalog.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/NavigationPreviewCatalog.cs) · [Code-behind / 视图代码 · SidebarExample.axaml.cs](../../../samples/Alder.Avalonia.Gallery/Views/SidebarExample.axaml.cs) (related example / 相关示例)
+- [Sidebar AXAML](../../../samples/Alder.Avalonia.Gallery/Views/SidebarExample.axaml) · [ViewModel · SidebarViewModel.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/SidebarViewModel.cs) · [Sample data / 示例依赖 · NavigationPreview.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/NavigationPreview.cs) · [Sample data / 示例依赖 · NavigationPreviewCatalog.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/NavigationPreviewCatalog.cs) · [Code-behind / 视图代码 · SidebarExample.axaml.cs](../../../samples/Alder.Avalonia.Gallery/Views/SidebarExample.axaml.cs) · [Supporting files / 示例依赖](../examples/sidebar.md) (related example / 相关示例)
 
 [Theme](../../guides/theming.md) · [Motion](../../guides/motion.md) · [Feedback](../../guides/feedback.md) · [MVVM](../../guides/mvvm-integration.md)
 
@@ -39,12 +39,12 @@ Defaults and binding modes come from Avalonia registration, before theme or styl
 | `AutoApplyTheme` | `bool` | Read/write | `true` | `OneWay` | Applies the chosen theme to the application and current window. Disable to handle ThemeModeChanged yourself. |
 | `AvatarData` | `object?` | Read/write | `null` | `OneWay` | Data passed to AvatarTemplate each time an avatar is presented. |
 | `AvatarTemplate` | `IDataTemplate?` | Read/write | `null` | `OneWay` | An optional template used to present the avatar. |
-| `Command` | `ICommand?` | Read/write | `null` | `OneWay` | — |
+| `Command` | `ICommand?` | Read/write | `null` | `OneWay` | Command argument / 命令参数 `CommandParameter (object?)`. |
 | `CommandParameter` | `object?` | Read/write | `null` | `OneWay` | — |
 | `Content` | `object?` | Read/write | `null` | `OneWay` | — |
 | `ContentTemplate` | `IDataTemplate?` | Read/write | `null` | `OneWay` | — |
 | `Description` | `string?` | Read/write | `null` | `OneWay` | The optional supporting text displayed with the content. |
-| `Feedback` | `AlderPressableFeedback?` | Read/write | `null` | `OneWay` | Optional motion settings for this control's press and hover feedback. |
+| `Feedback` | [`AlderPressableFeedback?`](alder-pressable-feedback.api.md) | Read/write | `null` | `OneWay` | Optional motion settings for this control's press and hover feedback. |
 | `FullWidth` | `bool` | Read/write | `false` | `OneWay` | Whether the control stretches to fill the available width. |
 | `Icon` | `object?` | Read/write | `null` | `OneWay` | An optional geometry or icon control displayed with the content. |
 | `Initials` | `string?` | Read/write | `null` | `OneWay` | The fallback initials displayed when there is no avatar image. |
@@ -55,7 +55,7 @@ Defaults and binding modes come from Avalonia registration, before theme or styl
 | `ItemTemplate` | `IDataTemplate?` | Read/write | `null` | `OneWay` | The data template used to present the item. |
 | `Items` | `AvaloniaList<object?>` | Read-only | — | — | Inline menu entries. MenuItem entries support the standard Command binding. |
 | `ItemsSource` | `IEnumerable?` | Read/write | `null` | `OneWay` | The custom entries to display in the user menu. |
-| `LogOutCommand` | `ICommand?` | Read/write | `null` | `OneWay` | The command executed when logout is requested. |
+| `LogOutCommand` | `ICommand?` | Read/write | `null` | `OneWay` | The command executed when logout is requested. Command argument / 命令参数 `LogOutCommandParameter (object?)`. |
 | `LogOutCommandParameter` | `object?` | Read/write | `null` | `OneWay` | The argument passed to the log out command. |
 | `LogOutIcon` | `Geometry?` | Read/write | `null` | `OneWay` | The geometry displayed beside the logout label. |
 | `LogOutIsDestructive` | `bool` | Read/write | `true` | `OneWay` | Whether the logout action uses destructive styling. |
@@ -82,7 +82,7 @@ Defaults and binding modes come from Avalonia registration, before theme or styl
 | --- | --- |
 | `Click (EventHandler<RoutedEventArgs>)` | — |
 | `LogOutRequested (EventHandler<RoutedEventArgs>)` | Raised when the built-in logout action is invoked. |
-| `ThemeModeChanged (EventHandler<AlderUserThemeChangedEventArgs>)` | Raised when the selected theme mode changes. |
+| [`ThemeModeChanged (EventHandler<AlderUserThemeChangedEventArgs>)`](alder-user-theme-changed-event-args.api.md) | Raised when the selected theme mode changes. |
 
 ## Declared methods and constructors / 声明的方法与构造器
 

@@ -24,7 +24,7 @@ Related scenarios
 
 ## Gallery examples / Gallery 示例
 
-- [Typography AXAML](../../../samples/Alder.Avalonia.Gallery/Views/TypographyExample.axaml) · [ViewModel · TypographyViewModel.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/TypographyViewModel.cs) · [Code-behind / 视图代码 · TypographyExample.axaml.cs](../../../samples/Alder.Avalonia.Gallery/Views/TypographyExample.axaml.cs)
+- [Typography AXAML](../../../samples/Alder.Avalonia.Gallery/Views/TypographyExample.axaml) · [ViewModel · TypographyViewModel.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/TypographyViewModel.cs) · [Code-behind / 视图代码 · TypographyExample.axaml.cs](../../../samples/Alder.Avalonia.Gallery/Views/TypographyExample.axaml.cs) · [Supporting files / 示例依赖](../examples/typography.md)
 
 [Theme](../../guides/theming.md) · [Motion](../../guides/motion.md) · [Feedback](../../guides/feedback.md) · [MVVM](../../guides/mvvm-integration.md)
 

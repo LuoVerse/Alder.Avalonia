@@ -22,7 +22,7 @@ Related scenarios
 
 ## Gallery examples / Gallery 示例
 
-- [FileTree AXAML](../../../samples/Alder.Avalonia.Gallery/Views/FileTreeExample.axaml) · [ViewModel · FileTreeViewModel.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/FileTreeViewModel.cs) · [Code-behind / 视图代码 · FileTreeExample.axaml.cs](../../../samples/Alder.Avalonia.Gallery/Views/FileTreeExample.axaml.cs) (related example / 相关示例)
+- [FileTree AXAML](../../../samples/Alder.Avalonia.Gallery/Views/FileTreeExample.axaml) · [ViewModel · FileTreeViewModel.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/FileTreeViewModel.cs) · [Code-behind / 视图代码 · FileTreeExample.axaml.cs](../../../samples/Alder.Avalonia.Gallery/Views/FileTreeExample.axaml.cs) · [Supporting files / 示例依赖](../examples/file-tree.md) (related example / 相关示例)
 
 [Theme](../../guides/theming.md) · [Motion](../../guides/motion.md) · [Feedback](../../guides/feedback.md) · [MVVM](../../guides/mvvm-integration.md)
 
@@ -43,7 +43,7 @@ Defaults and binding modes come from Avalonia registration, before theme or styl
 
 | Signature / 签名 | Notes / 说明 |
 | --- | --- |
-| `AlderFileTreeMove <Clone>$()` | — |
-| `bool Equals(AlderFileTreeMove? other)` | — |
-| `new AlderFileTreeMove(object Item, object Target, FileTreeDropPosition Position)` | — |
-| `void Deconstruct(out object Item, out object Target, out FileTreeDropPosition Position)` | — |
+| [`AlderFileTreeMove <Clone>$()`](alder-file-tree-move.api.md) | — |
+| [`bool Equals(AlderFileTreeMove? other)`](alder-file-tree-move.api.md) | — |
+| [`new AlderFileTreeMove(object Item, object Target, FileTreeDropPosition Position)`](../enums.md#filetreedropposition) | — |
+| [`void Deconstruct(out object Item, out object Target, out FileTreeDropPosition Position)`](../enums.md#filetreedropposition) | — |

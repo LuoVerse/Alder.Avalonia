@@ -10,6 +10,14 @@
 
 离线使用时从同一版本目录或 GitHub Release 下载 `Alder.Avalonia.Docs-<版本>.zip`，解压到业务项目的 `.alder-docs/<版本>/`，从其中的 `llms.txt` 开始。包内包含独立场景项目、Gallery 视图、ViewModel、示例数据和引用的 API 源码。运行随附项目时传入 `-p:AlderPackageVersion=<版本>`，依赖从已准备的包源或缓存还原。尚无快照的历史版本可按下表读取标签文档。
 
+要离线查看完整展示效果，可在解压目录运行以下命令。把版本参数换成 `docs/source.json` 中的 `packageVersion`。Gallery 使用包内的示例、图片、地图数据、语言目录和 C# 源码生成器。断网前请先还原所需 NuGet 依赖。
+
+~~~sh
+dotnet run --project samples/Alder.Avalonia.Gallery -p:AlderPackageVersion=2.0.1
+~~~
+
+按[示例依赖索引](components/examples.md)定位视图、数据和辅助类型。组件 API 中的命令行会说明传给 `ICommand.Execute` 的参数，类型链接可继续查构造器和返回值。
+
 从解压后的 ZIP 或源码根目录运行以下命令，新桌面项目会自带项目指令和可运行页面。
 
 ~~~sh

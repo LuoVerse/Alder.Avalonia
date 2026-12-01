@@ -20,7 +20,7 @@ A standalone disclosure with a customizable trigger and an animated content pane
 
 ## Gallery examples / Gallery 示例
 
-- [Disclosure AXAML](../../../samples/Alder.Avalonia.Gallery/Views/DisclosureExample.axaml) · [ViewModel · DisclosureViewModel.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/DisclosureViewModel.cs) · [Code-behind / 视图代码 · DisclosureExample.axaml.cs](../../../samples/Alder.Avalonia.Gallery/Views/DisclosureExample.axaml.cs)
+- [Disclosure AXAML](../../../samples/Alder.Avalonia.Gallery/Views/DisclosureExample.axaml) · [ViewModel · DisclosureViewModel.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/DisclosureViewModel.cs) · [Code-behind / 视图代码 · DisclosureExample.axaml.cs](../../../samples/Alder.Avalonia.Gallery/Views/DisclosureExample.axaml.cs) · [Supporting files / 示例依赖](../examples/disclosure.md)
 
 [Theme](../../guides/theming.md) · [Motion](../../guides/motion.md) · [Feedback](../../guides/feedback.md) · [MVVM](../../guides/mvvm-integration.md)
 

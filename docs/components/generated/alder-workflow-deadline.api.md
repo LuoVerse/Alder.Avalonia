@@ -22,7 +22,7 @@ Related scenarios
 
 ## Gallery examples / Gallery 示例
 
-- [Workflow Editor / WorkflowEditor AXAML](../../../samples/Alder.Avalonia.Gallery/Views/WorkflowEditorExample.axaml) · [ViewModel · WorkflowEditorViewModel.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/WorkflowEditorViewModel.cs) · [Sample data / 示例依赖 · WorkflowExampleData.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/WorkflowExampleData.cs) · [Code-behind / 视图代码 · WorkflowEditorExample.axaml.cs](../../../samples/Alder.Avalonia.Gallery/Views/WorkflowEditorExample.axaml.cs) (related example / 相关示例)
+- [Workflow Editor / WorkflowEditor AXAML](../../../samples/Alder.Avalonia.Gallery/Views/WorkflowEditorExample.axaml) · [ViewModel · WorkflowEditorViewModel.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/WorkflowEditorViewModel.cs) · [Sample data / 示例依赖 · WorkflowExampleData.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/WorkflowExampleData.cs) · [Code-behind / 视图代码 · WorkflowEditorExample.axaml.cs](../../../samples/Alder.Avalonia.Gallery/Views/WorkflowEditorExample.axaml.cs) · [Supporting files / 示例依赖](../examples/workflow-editor.md) (related example / 相关示例)
 
 [Theme](../../guides/theming.md) · [Motion](../../guides/motion.md) · [Feedback](../../guides/feedback.md) · [MVVM](../../guides/mvvm-integration.md)
 
@@ -36,14 +36,14 @@ Defaults and binding modes come from Avalonia registration, before theme or styl
 | --- | --- | --- | --- | --- | --- |
 | `Action` | [`WorkflowTimeoutAction`](../enums.md#workflowtimeoutaction) | Init | — | — | What happens when the deadline passes. Values / 取值 `Remind`, `Escalate`, `Return`. |
 | `Enabled` | `bool` | Init | — | — | Whether the deadline applies. |
-| `Escalation` | `AlderWorkflowAssignee?` | Init | — | — | The recipient when the timeout action escalates. |
+| `Escalation` | [`AlderWorkflowAssignee?`](alder-workflow-assignee.api.md) | Init | — | — | The recipient when the timeout action escalates. |
 | `Hours` | `int` | Init | — | — | The deadline in hours. |
 
 ## Declared methods and constructors / 声明的方法与构造器
 
 | Signature / 签名 | Notes / 说明 |
 | --- | --- |
-| `AlderWorkflowDeadline <Clone>$()` | — |
-| `bool Equals(AlderWorkflowDeadline? other)` | — |
-| `new AlderWorkflowDeadline(bool Enabled, int Hours, WorkflowTimeoutAction Action, AlderWorkflowAssignee? Escalation = null)` | — |
-| `void Deconstruct(out bool Enabled, out int Hours, out WorkflowTimeoutAction Action, out AlderWorkflowAssignee? Escalation)` | — |
+| [`AlderWorkflowDeadline <Clone>$()`](alder-workflow-deadline.api.md) | — |
+| [`bool Equals(AlderWorkflowDeadline? other)`](alder-workflow-deadline.api.md) | — |
+| `new AlderWorkflowDeadline(bool Enabled, int Hours, WorkflowTimeoutAction Action, AlderWorkflowAssignee? Escalation = null)` · [`WorkflowTimeoutAction`](../enums.md#workflowtimeoutaction) · [`AlderWorkflowAssignee`](alder-workflow-assignee.api.md) | — |
+| `void Deconstruct(out bool Enabled, out int Hours, out WorkflowTimeoutAction Action, out AlderWorkflowAssignee? Escalation)` · [`WorkflowTimeoutAction`](../enums.md#workflowtimeoutaction) · [`AlderWorkflowAssignee`](alder-workflow-assignee.api.md) | — |

@@ -24,7 +24,7 @@ Related scenarios
 
 ## Gallery examples / Gallery 示例
 
-- [DropZone AXAML](../../../samples/Alder.Avalonia.Gallery/Views/DropZoneExample.axaml) · [ViewModel · DropZoneViewModel.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/DropZoneViewModel.cs) · [Code-behind / 视图代码 · DropZoneExample.axaml.cs](../../../samples/Alder.Avalonia.Gallery/Views/DropZoneExample.axaml.cs) (related example / 相关示例)
+- [DropZone AXAML](../../../samples/Alder.Avalonia.Gallery/Views/DropZoneExample.axaml) · [ViewModel · DropZoneViewModel.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/DropZoneViewModel.cs) · [Code-behind / 视图代码 · DropZoneExample.axaml.cs](../../../samples/Alder.Avalonia.Gallery/Views/DropZoneExample.axaml.cs) · [Supporting files / 示例依赖](../examples/drop-zone.md) (related example / 相关示例)
 
 [Theme](../../guides/theming.md) · [Motion](../../guides/motion.md) · [Feedback](../../guides/feedback.md) · [MVVM](../../guides/mvvm-integration.md)
 
@@ -36,11 +36,11 @@ Defaults and binding modes come from Avalonia registration, before theme or styl
 
 | Property / 属性 | Type / 类型 | Access / 访问 | Default / 默认值 | Binding / 绑定 | Notes / 说明 |
 | --- | --- | --- | --- | --- | --- |
-| `Added` | `IReadOnlyList<AlderDropZoneFile>` | Read-only | — | — | Files added in this operation. |
-| `Rejected` | `IReadOnlyList<DropZoneRejectedFile>` | Read-only | — | — | Items rejected in this operation. |
+| `Added` | [`IReadOnlyList<AlderDropZoneFile>`](alder-drop-zone-file.api.md) | Read-only | — | — | Files added in this operation. |
+| `Rejected` | [`IReadOnlyList<DropZoneRejectedFile>`](drop-zone-rejected-file.api.md) | Read-only | — | — | Items rejected in this operation. |
 
 ## Declared methods and constructors / 声明的方法与构造器
 
 | Signature / 签名 | Notes / 说明 |
 | --- | --- |
-| `new DropZoneFilesChangedEventArgs(IReadOnlyList<AlderDropZoneFile> added, IReadOnlyList<DropZoneRejectedFile> rejected)` | — |
+| `new DropZoneFilesChangedEventArgs(IReadOnlyList<AlderDropZoneFile> added, IReadOnlyList<DropZoneRejectedFile> rejected)` · [`AlderDropZoneFile`](alder-drop-zone-file.api.md) · [`DropZoneRejectedFile`](drop-zone-rejected-file.api.md) | — |

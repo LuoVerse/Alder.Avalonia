@@ -22,7 +22,7 @@ Related scenarios
 
 ## Gallery examples / Gallery 示例
 
-- [Map AXAML](../../../samples/Alder.Avalonia.Gallery/Views/MapExample.axaml) · [ViewModel · MapViewModel.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/MapViewModel.cs) · [Code-behind / 视图代码 · MapExample.axaml.cs](../../../samples/Alder.Avalonia.Gallery/Views/MapExample.axaml.cs) (related example / 相关示例)
+- [Map AXAML](../../../samples/Alder.Avalonia.Gallery/Views/MapExample.axaml) · [ViewModel · MapViewModel.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/MapViewModel.cs) · [Code-behind / 视图代码 · MapExample.axaml.cs](../../../samples/Alder.Avalonia.Gallery/Views/MapExample.axaml.cs) · [Supporting files / 示例依赖](../examples/map.md) (related example / 相关示例)
 
 [Theme](../../guides/theming.md) · [Motion](../../guides/motion.md) · [Feedback](../../guides/feedback.md) · [MVVM](../../guides/mvvm-integration.md)
 
@@ -38,7 +38,7 @@ Defaults and binding modes come from Avalonia registration, before theme or styl
 | `Fill` | `IBrush?` | Init | — | — | — |
 | `IsClosed` | `bool` | Init | — | — | — |
 | `IsWater` | `bool` | Init | — | — | Fills the closed feature with the map's water color. |
-| `Points` | `IReadOnlyList<MapCoordinate>` | Init | — | — | — |
+| `Points` | [`IReadOnlyList<MapCoordinate>`](map-coordinate.api.md) | Init | — | — | — |
 | `Stroke` | `IBrush?` | Init | — | — | — |
 | `Thickness` | `double` | Init | — | — | — |
 
@@ -46,7 +46,7 @@ Defaults and binding modes come from Avalonia registration, before theme or styl
 
 | Signature / 签名 | Notes / 说明 |
 | --- | --- |
-| `AlderMapPath <Clone>$()` | — |
-| `bool Equals(AlderMapPath? other)` | — |
-| `new AlderMapPath(IReadOnlyList<MapCoordinate> Points, bool IsClosed = false, IBrush? Stroke = null, IBrush? Fill = null, double Thickness = 2, bool Curved = false)` | — |
-| `void Deconstruct(out IReadOnlyList<MapCoordinate> Points, out bool IsClosed, out IBrush? Stroke, out IBrush? Fill, out double Thickness, out bool Curved)` | — |
+| [`AlderMapPath <Clone>$()`](alder-map-path.api.md) | — |
+| [`bool Equals(AlderMapPath? other)`](alder-map-path.api.md) | — |
+| [`new AlderMapPath(IReadOnlyList<MapCoordinate> Points, bool IsClosed = false, IBrush? Stroke = null, IBrush? Fill = null, double Thickness = 2, bool Curved = false)`](map-coordinate.api.md) | — |
+| [`void Deconstruct(out IReadOnlyList<MapCoordinate> Points, out bool IsClosed, out IBrush? Stroke, out IBrush? Fill, out double Thickness, out bool Curved)`](map-coordinate.api.md) | — |

@@ -24,7 +24,7 @@ Related scenarios
 
 ## Gallery examples / Gallery 示例
 
-- [Popover AXAML](../../../samples/Alder.Avalonia.Gallery/Views/PopoverExample.axaml) · [ViewModel · PopoverViewModel.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/PopoverViewModel.cs) · [Code-behind / 视图代码 · PopoverExample.axaml.cs](../../../samples/Alder.Avalonia.Gallery/Views/PopoverExample.axaml.cs) (related example / 相关示例)
+- [Popover AXAML](../../../samples/Alder.Avalonia.Gallery/Views/PopoverExample.axaml) · [ViewModel · PopoverViewModel.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/PopoverViewModel.cs) · [Code-behind / 视图代码 · PopoverExample.axaml.cs](../../../samples/Alder.Avalonia.Gallery/Views/PopoverExample.axaml.cs) · [Supporting files / 示例依赖](../examples/popover.md) (related example / 相关示例)
 
 [Theme](../../guides/theming.md) · [Motion](../../guides/motion.md) · [Feedback](../../guides/feedback.md) · [MVVM](../../guides/mvvm-integration.md)
 

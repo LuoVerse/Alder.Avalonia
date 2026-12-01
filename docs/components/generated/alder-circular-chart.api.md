@@ -6,7 +6,7 @@
 
 Provides the center content and sweep shared by Alder circular charts.
 
-**Base type / 基类** `AlderPlotChart`
+**Base type / 基类** [`AlderPlotChart`](alder-plot-chart.api.md)
 
 **Role / 用途** Abstract base type / 抽象基类
 
@@ -26,7 +26,7 @@ Related scenarios
 
 ## Gallery examples / Gallery 示例
 
-- [PieChart AXAML](../../../samples/Alder.Avalonia.Gallery/Views/PieChartExample.axaml) · [ViewModel · ChartsViewModel.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/ChartsViewModel.cs) · [Code-behind / 视图代码 · PieChartExample.axaml.cs](../../../samples/Alder.Avalonia.Gallery/Views/PieChartExample.axaml.cs) (related example / 相关示例)
+- [PieChart AXAML](../../../samples/Alder.Avalonia.Gallery/Views/PieChartExample.axaml) · [ViewModel · ChartsViewModel.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/ChartsViewModel.cs) · [Code-behind / 视图代码 · PieChartExample.axaml.cs](../../../samples/Alder.Avalonia.Gallery/Views/PieChartExample.axaml.cs) · [Supporting files / 示例依赖](../examples/pie-chart.md) (related example / 相关示例)
 
 [Theme](../../guides/theming.md) · [Motion](../../guides/motion.md) · [Feedback](../../guides/feedback.md) · [MVVM](../../guides/mvvm-integration.md)
 
@@ -38,7 +38,7 @@ Defaults and binding modes come from Avalonia registration, before theme or styl
 
 | Property / 属性 | Type / 类型 | Access / 访问 | Default / 默认值 | Binding / 绑定 | Notes / 说明 |
 | --- | --- | --- | --- | --- | --- |
-| `ActiveData` | `AlderChartTooltipData?` | Read-only | — | — | The current tooltip data under the pointer, or null when there is no hit. |
+| `ActiveData` | [`AlderChartTooltipData?`](alder-chart-tooltip-data.api.md) | Read-only | — | — | The current tooltip data under the pointer, or null when there is no hit. |
 | `CenterContent` | `object?` | Read/write | `null` | `OneWay` | The content to display in the open center of the plot. |
 | `CenterContentTemplate` | `IDataTemplate?` | Read/write | `null` | `OneWay` | The data template for rendering the plot's center content. |
 | `CursorBrush` | `IBrush?` | Read/write | `null` | `OneWay` | The brush used to draw the cursor. |

@@ -38,3 +38,5 @@ Defaults are the registered values before themes, styles, or bindings override t
 Test focus, Escape, command eligibility, and selection changes at a narrow width. The reduced-motion preference skips optional bar animation.
 
 [AXAML](../../samples/Alder.Avalonia.Scenarios/Views/WorkItemsView.axaml) · [ViewModel](../../samples/Alder.Avalonia.Scenarios/ViewModels/WorkItemsViewModel.cs) · [Gallery](../../samples/Alder.Avalonia.Gallery/Views/ActionBarExample.axaml) · [API source](../../src/Alder.Avalonia/Controls/DataDisplay/AlderActionBar.cs)
+
+[Complete properties, events and command arguments](generated/alder-action-bar.api.md)

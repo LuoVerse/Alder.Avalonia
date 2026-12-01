@@ -6,7 +6,7 @@
 
 A native scroll viewer that fades content at the edges where more content is available.
 
-**Base type / 基类** `AlderScrollViewer`
+**Base type / 基类** [`AlderScrollViewer`](alder-scroll-viewer.api.md)
 
 ## Choose and integrate / 选型与接入
 
@@ -20,7 +20,7 @@ A native scroll viewer that fades content at the edges where more content is ava
 
 ## Gallery examples / Gallery 示例
 
-- [ScrollShadow AXAML](../../../samples/Alder.Avalonia.Gallery/Views/ScrollShadowExample.axaml) · [ViewModel · ScrollShadowViewModel.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/ScrollShadowViewModel.cs) · [Code-behind / 视图代码 · ScrollShadowExample.axaml.cs](../../../samples/Alder.Avalonia.Gallery/Views/ScrollShadowExample.axaml.cs)
+- [ScrollShadow AXAML](../../../samples/Alder.Avalonia.Gallery/Views/ScrollShadowExample.axaml) · [ViewModel · ScrollShadowViewModel.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/ScrollShadowViewModel.cs) · [Code-behind / 视图代码 · ScrollShadowExample.axaml.cs](../../../samples/Alder.Avalonia.Gallery/Views/ScrollShadowExample.axaml.cs) · [Supporting files / 示例依赖](../examples/scroll-shadow.md)
 
 [Theme](../../guides/theming.md) · [Motion](../../guides/motion.md) · [Feedback](../../guides/feedback.md) · [MVVM](../../guides/mvvm-integration.md)
 
@@ -50,4 +50,4 @@ Defaults and binding modes come from Avalonia registration, before theme or styl
 
 | Signature / 签名 | Notes / 说明 |
 | --- | --- |
-| `ShadowVisibilityChanged (EventHandler<ScrollShadowVisibility>)` | Raised when the currently visible scroll shadows change. |
+| [`ShadowVisibilityChanged (EventHandler<ScrollShadowVisibility>)`](../enums.md#scrollshadowvisibility) | Raised when the currently visible scroll shadows change. |

@@ -24,7 +24,7 @@ Related scenarios
 
 ## Gallery examples / Gallery 示例
 
-- [Field messages AXAML](../../../samples/Alder.Avalonia.Gallery/Views/FieldMessagesExample.axaml) · [ViewModel · FormDemoViewModel.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/FormDemoViewModel.cs) · [Code-behind / 视图代码 · FieldMessagesExample.axaml.cs](../../../samples/Alder.Avalonia.Gallery/Views/FieldMessagesExample.axaml.cs)
+- [Field messages AXAML](../../../samples/Alder.Avalonia.Gallery/Views/FieldMessagesExample.axaml) · [ViewModel · FormDemoViewModel.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/FormDemoViewModel.cs) · [Code-behind / 视图代码 · FieldMessagesExample.axaml.cs](../../../samples/Alder.Avalonia.Gallery/Views/FieldMessagesExample.axaml.cs) · [Supporting files / 示例依赖](../examples/field-messages.md)
 
 [Theme](../../guides/theming.md) · [Motion](../../guides/motion.md) · [Feedback](../../guides/feedback.md) · [MVVM](../../guides/mvvm-integration.md)
 

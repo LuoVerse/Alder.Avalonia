@@ -24,7 +24,7 @@ Related scenarios
 
 ## Gallery examples / Gallery 示例
 
-- [OverflowActions AXAML](../../../samples/Alder.Avalonia.Gallery/Views/OverflowActionsExample.axaml) · [ViewModel · OverflowActionsViewModel.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/OverflowActionsViewModel.cs) · [Code-behind / 视图代码 · OverflowActionsExample.axaml.cs](../../../samples/Alder.Avalonia.Gallery/Views/OverflowActionsExample.axaml.cs) (related example / 相关示例)
+- [OverflowActions AXAML](../../../samples/Alder.Avalonia.Gallery/Views/OverflowActionsExample.axaml) · [ViewModel · OverflowActionsViewModel.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/OverflowActionsViewModel.cs) · [Code-behind / 视图代码 · OverflowActionsExample.axaml.cs](../../../samples/Alder.Avalonia.Gallery/Views/OverflowActionsExample.axaml.cs) · [Supporting files / 示例依赖](../examples/overflow-actions.md) (related example / 相关示例)
 
 [Theme](../../guides/theming.md) · [Motion](../../guides/motion.md) · [Feedback](../../guides/feedback.md) · [MVVM](../../guides/mvvm-integration.md)
 
@@ -36,10 +36,10 @@ Defaults and binding modes come from Avalonia registration, before theme or styl
 
 | Property / 属性 | Type / 类型 | Access / 访问 | Default / 默认值 | Binding / 绑定 | Notes / 说明 |
 | --- | --- | --- | --- | --- | --- |
-| `Action` | `AlderOverflowAction` | Read-only | — | — | Gets the native button that ran the action. |
+| `Action` | [`AlderOverflowAction`](alder-overflow-action.api.md) | Read-only | — | — | Gets the native button that ran the action. |
 
 ## Declared methods and constructors / 声明的方法与构造器
 
 | Signature / 签名 | Notes / 说明 |
 | --- | --- |
-| `new AlderOverflowActionInvokedEventArgs(AlderOverflowAction action)` | — |
+| [`new AlderOverflowActionInvokedEventArgs(AlderOverflowAction action)`](alder-overflow-action.api.md) | — |

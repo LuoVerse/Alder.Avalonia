@@ -24,7 +24,7 @@ Related scenarios
 
 ## Gallery examples / Gallery 示例
 
-- [Timeline AXAML](../../../samples/Alder.Avalonia.Gallery/Views/TimelineExample.axaml) · [ViewModel · TimelineViewModel.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/TimelineViewModel.cs) · [Code-behind / 视图代码 · TimelineExample.axaml.cs](../../../samples/Alder.Avalonia.Gallery/Views/TimelineExample.axaml.cs)
+- [Timeline AXAML](../../../samples/Alder.Avalonia.Gallery/Views/TimelineExample.axaml) · [ViewModel · TimelineViewModel.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/TimelineViewModel.cs) · [Code-behind / 视图代码 · TimelineExample.axaml.cs](../../../samples/Alder.Avalonia.Gallery/Views/TimelineExample.axaml.cs) · [Supporting files / 示例依赖](../examples/timeline.md)
 
 [Theme](../../guides/theming.md) · [Motion](../../guides/motion.md) · [Feedback](../../guides/feedback.md) · [MVVM](../../guides/mvvm-integration.md)
 

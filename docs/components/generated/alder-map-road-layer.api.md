@@ -22,7 +22,7 @@ Related scenarios
 
 ## Gallery examples / Gallery 示例
 
-- [Map AXAML](../../../samples/Alder.Avalonia.Gallery/Views/MapExample.axaml) · [ViewModel · MapViewModel.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/MapViewModel.cs) · [Code-behind / 视图代码 · MapExample.axaml.cs](../../../samples/Alder.Avalonia.Gallery/Views/MapExample.axaml.cs) (related example / 相关示例)
+- [Map AXAML](../../../samples/Alder.Avalonia.Gallery/Views/MapExample.axaml) · [ViewModel · MapViewModel.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/MapViewModel.cs) · [Code-behind / 视图代码 · MapExample.axaml.cs](../../../samples/Alder.Avalonia.Gallery/Views/MapExample.axaml.cs) · [Supporting files / 示例依赖](../examples/map.md) (related example / 相关示例)
 
 [Theme](../../guides/theming.md) · [Motion](../../guides/motion.md) · [Feedback](../../guides/feedback.md) · [MVVM](../../guides/mvvm-integration.md)
 
@@ -34,7 +34,7 @@ Defaults and binding modes come from Avalonia registration, before theme or styl
 
 | Property / 属性 | Type / 类型 | Access / 访问 | Default / 默认值 | Binding / 绑定 | Notes / 说明 |
 | --- | --- | --- | --- | --- | --- |
-| `Lines` | `IReadOnlyList<IReadOnlyList<MapCoordinate>>` | Init | — | — | — |
+| `Lines` | [`IReadOnlyList<IReadOnlyList<MapCoordinate>>`](map-coordinate.api.md) | Init | — | — | — |
 | `MinimumZoom` | `double` | Init | — | — | — |
 | `Width` | `double` | Init | — | — | — |
 
@@ -42,7 +42,7 @@ Defaults and binding modes come from Avalonia registration, before theme or styl
 
 | Signature / 签名 | Notes / 说明 |
 | --- | --- |
-| `AlderMapRoadLayer <Clone>$()` | — |
-| `bool Equals(AlderMapRoadLayer? other)` | — |
-| `new AlderMapRoadLayer(IReadOnlyList<IReadOnlyList<MapCoordinate>> Lines, double Width = 1, double MinimumZoom = 9)` | — |
-| `void Deconstruct(out IReadOnlyList<IReadOnlyList<MapCoordinate>> Lines, out double Width, out double MinimumZoom)` | — |
+| [`AlderMapRoadLayer <Clone>$()`](alder-map-road-layer.api.md) | — |
+| [`bool Equals(AlderMapRoadLayer? other)`](alder-map-road-layer.api.md) | — |
+| [`new AlderMapRoadLayer(IReadOnlyList<IReadOnlyList<MapCoordinate>> Lines, double Width = 1, double MinimumZoom = 9)`](map-coordinate.api.md) | — |
+| [`void Deconstruct(out IReadOnlyList<IReadOnlyList<MapCoordinate>> Lines, out double Width, out double MinimumZoom)`](map-coordinate.api.md) | — |

@@ -20,7 +20,7 @@ An anchored color editor with live updates and an optional explicit commit.
 
 ## Gallery examples / Gallery 示例
 
-- [ColorPicker AXAML](../../../samples/Alder.Avalonia.Gallery/Views/ColorPickerExample.axaml) · [ViewModel · ColorsViewModel.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/ColorsViewModel.cs) · [Code-behind / 视图代码 · ColorPickerExample.axaml.cs](../../../samples/Alder.Avalonia.Gallery/Views/ColorPickerExample.axaml.cs)
+- [ColorPicker AXAML](../../../samples/Alder.Avalonia.Gallery/Views/ColorPickerExample.axaml) · [ViewModel · ColorsViewModel.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/ColorsViewModel.cs) · [Code-behind / 视图代码 · ColorPickerExample.axaml.cs](../../../samples/Alder.Avalonia.Gallery/Views/ColorPickerExample.axaml.cs) · [Supporting files / 示例依赖](../examples/color-picker.md)
 
 [Theme](../../guides/theming.md) · [Motion](../../guides/motion.md) · [Feedback](../../guides/feedback.md) · [MVVM](../../guides/mvvm-integration.md)
 
@@ -33,7 +33,7 @@ Defaults and binding modes come from Avalonia registration, before theme or styl
 | Property / 属性 | Type / 类型 | Access / 访问 | Default / 默认值 | Binding / 绑定 | Notes / 说明 |
 | --- | --- | --- | --- | --- | --- |
 | `CommitOnApply` | `bool` | Read/write | `false` | `OneWay` | Publishes editor changes only when Apply is invoked. |
-| `DraftValue` | `AlderColorValue` | Read/write | — | `TwoWay` | The color currently being edited in the open picker. |
+| `DraftValue` | [`AlderColorValue`](alder-color-value.api.md) | Read/write | — | `TwoWay` | The color currently being edited in the open picker. |
 | `IsOpen` | `bool` | Read-only | — | — | Whether the surface is open. |
 | `IsReadOnly` | `bool` | Read/write | `false` | `OneWay` | Whether the value is protected from user edits. |
 | `Label` | `string?` | Read/write | `null` | `OneWay` | The text that identifies the control or value. |
@@ -42,7 +42,7 @@ Defaults and binding modes come from Avalonia registration, before theme or styl
 | `PopupTemplate` | `IDataTemplate?` | Read/write | `null` | `OneWay` | A template with the picker as its data context. Bind editors to DraftValue. |
 | `ShowAlpha` | `bool` | Read/write | `false` | `OneWay` | Whether the picker exposes opacity editing. |
 | `ShowField` | `bool` | Read/write | `false` | `OneWay` | Whether a color text editor is visible in the picker. |
-| `Value` | `AlderColorValue` | Read/write | — | `TwoWay` | The committed color shared with the caller. |
+| `Value` | [`AlderColorValue`](alder-color-value.api.md) | Read/write | — | `TwoWay` | The committed color shared with the caller. |
 
 ## Declared methods and constructors / 声明的方法与构造器
 

@@ -20,7 +20,7 @@ Coordinates standalone disclosures using item state, initial keys or a two-way b
 
 ## Gallery examples / Gallery 示例
 
-- [DisclosureGroup AXAML](../../../samples/Alder.Avalonia.Gallery/Views/DisclosureGroupExample.axaml) · [ViewModel · DisclosureGroupViewModel.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/DisclosureGroupViewModel.cs) · [Code-behind / 视图代码 · DisclosureGroupExample.axaml.cs](../../../samples/Alder.Avalonia.Gallery/Views/DisclosureGroupExample.axaml.cs)
+- [DisclosureGroup AXAML](../../../samples/Alder.Avalonia.Gallery/Views/DisclosureGroupExample.axaml) · [ViewModel · DisclosureGroupViewModel.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/DisclosureGroupViewModel.cs) · [Code-behind / 视图代码 · DisclosureGroupExample.axaml.cs](../../../samples/Alder.Avalonia.Gallery/Views/DisclosureGroupExample.axaml.cs) · [Supporting files / 示例依赖](../examples/disclosure-group.md)
 
 [Theme](../../guides/theming.md) · [Motion](../../guides/motion.md) · [Feedback](../../guides/feedback.md) · [MVVM](../../guides/mvvm-integration.md)
 

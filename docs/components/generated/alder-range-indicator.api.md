@@ -28,7 +28,7 @@ Related scenarios
 
 ## Gallery examples / Gallery 示例
 
-- [ProgressBar AXAML](../../../samples/Alder.Avalonia.Gallery/Views/ProgressBarExample.axaml) · [ViewModel · FeedbackViewModel.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/FeedbackViewModel.cs) · [Code-behind / 视图代码 · ProgressBarExample.axaml.cs](../../../samples/Alder.Avalonia.Gallery/Views/ProgressBarExample.axaml.cs)
+- [ProgressBar AXAML](../../../samples/Alder.Avalonia.Gallery/Views/ProgressBarExample.axaml) · [ViewModel · FeedbackViewModel.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/FeedbackViewModel.cs) · [Code-behind / 视图代码 · ProgressBarExample.axaml.cs](../../../samples/Alder.Avalonia.Gallery/Views/ProgressBarExample.axaml.cs) · [Supporting files / 示例依赖](../examples/progress-bar.md)
 
 [Theme](../../guides/theming.md) · [Motion](../../guides/motion.md) · [Feedback](../../guides/feedback.md) · [MVVM](../../guides/mvvm-integration.md)
 

@@ -20,7 +20,7 @@ Shows a message and optional response buttons in an overlay or owned window.
 
 ## Gallery examples / Gallery 示例
 
-- [MessageBox AXAML](../../../samples/Alder.Avalonia.Gallery/Views/MessageBoxExample.axaml) · [ViewModel · MessageBoxViewModel.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/MessageBoxViewModel.cs) · [Code-behind / 视图代码 · MessageBoxExample.axaml.cs](../../../samples/Alder.Avalonia.Gallery/Views/MessageBoxExample.axaml.cs)
+- [MessageBox AXAML](../../../samples/Alder.Avalonia.Gallery/Views/MessageBoxExample.axaml) · [ViewModel · MessageBoxViewModel.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/MessageBoxViewModel.cs) · [Code-behind / 视图代码 · MessageBoxExample.axaml.cs](../../../samples/Alder.Avalonia.Gallery/Views/MessageBoxExample.axaml.cs) · [Supporting files / 示例依赖](../examples/message-box.md)
 
 [Theme](../../guides/theming.md) · [Motion](../../guides/motion.md) · [Feedback](../../guides/feedback.md) · [MVVM](../../guides/mvvm-integration.md)
 
@@ -30,5 +30,5 @@ Shows a message and optional response buttons in an overlay or owned window.
 
 | Signature / 签名 | Notes / 说明 |
 | --- | --- |
-| `static Task<DialogResult> ShowAsync(string message, MessageBoxOptions? options = null, Control? owner = null, string? hostId = null)` | Shows a message box in the resolved overlay host and completes when it closes. |
-| `static Task<DialogResult> ShowWindowAsync(Window owner, string message, MessageBoxOptions? options = null)` | Opens an owned native message box and completes when it closes. |
+| `static Task<DialogResult> ShowAsync(string message, MessageBoxOptions? options = null, Control? owner = null, string? hostId = null)` · [`DialogResult`](../enums.md#dialogresult) · [`MessageBoxOptions`](message-box-options.api.md) | Shows a message box in the resolved overlay host and completes when it closes. |
+| `static Task<DialogResult> ShowWindowAsync(Window owner, string message, MessageBoxOptions? options = null)` · [`DialogResult`](../enums.md#dialogresult) · [`MessageBoxOptions`](message-box-options.api.md) | Opens an owned native message box and completes when it closes. |

@@ -22,7 +22,7 @@ Related scenarios
 
 ## Gallery examples / Gallery 示例
 
-- [EmojiPicker AXAML](../../../samples/Alder.Avalonia.Gallery/Views/EmojiPickerExample.axaml) · [ViewModel · EmojiPickerViewModel.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/EmojiPickerViewModel.cs) · [Code-behind / 视图代码 · EmojiPickerExample.axaml.cs](../../../samples/Alder.Avalonia.Gallery/Views/EmojiPickerExample.axaml.cs) (related example / 相关示例)
+- [EmojiPicker AXAML](../../../samples/Alder.Avalonia.Gallery/Views/EmojiPickerExample.axaml) · [ViewModel · EmojiPickerViewModel.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/EmojiPickerViewModel.cs) · [Code-behind / 视图代码 · EmojiPickerExample.axaml.cs](../../../samples/Alder.Avalonia.Gallery/Views/EmojiPickerExample.axaml.cs) · [Supporting files / 示例依赖](../examples/emoji-picker.md) (related example / 相关示例)
 
 [Theme](../../guides/theming.md) · [Motion](../../guides/motion.md) · [Feedback](../../guides/feedback.md) · [MVVM](../../guides/mvvm-integration.md)
 
@@ -36,7 +36,7 @@ Defaults and binding modes come from Avalonia registration, before theme or styl
 | --- | --- | --- | --- | --- | --- |
 | `Icon` | `object?` | Init | — | — | The emoji, geometry, or icon control shown in the category selector. |
 | `IconData` | `Geometry?` | Init | — | — | Optional outline geometry displayed in place of the emoji icon. |
-| `Items` | `IReadOnlyList<AlderEmoji>` | Init | — | — | The emoji in their display order. |
+| `Items` | [`IReadOnlyList<AlderEmoji>`](alder-emoji.api.md) | Init | — | — | The emoji in their display order. |
 | `Key` | `string` | Init | — | — | A stable, unique key used for category navigation. |
 | `Title` | `string` | Init | — | — | The accessible category label. |
 
@@ -44,7 +44,7 @@ Defaults and binding modes come from Avalonia registration, before theme or styl
 
 | Signature / 签名 | Notes / 说明 |
 | --- | --- |
-| `AlderEmojiCategory <Clone>$()` | — |
-| `bool Equals(AlderEmojiCategory? other)` | — |
-| `new AlderEmojiCategory(string Key, string Title, object? Icon, IReadOnlyList<AlderEmoji> Items)` | — |
-| `void Deconstruct(out string Key, out string Title, out object? Icon, out IReadOnlyList<AlderEmoji> Items)` | — |
+| [`AlderEmojiCategory <Clone>$()`](alder-emoji-category.api.md) | — |
+| [`bool Equals(AlderEmojiCategory? other)`](alder-emoji-category.api.md) | — |
+| [`new AlderEmojiCategory(string Key, string Title, object? Icon, IReadOnlyList<AlderEmoji> Items)`](alder-emoji.api.md) | — |
+| [`void Deconstruct(out string Key, out string Title, out object? Icon, out IReadOnlyList<AlderEmoji> Items)`](alder-emoji.api.md) | — |

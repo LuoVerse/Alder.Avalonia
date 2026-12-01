@@ -6,7 +6,7 @@
 
 A multiline AlderInput with an optional native pointer resize handle.
 
-**Base type / 基类** `AlderInput`
+**Base type / 基类** [`AlderInput`](alder-input.api.md)
 
 ## Choose and integrate / 选型与接入
 
@@ -20,7 +20,7 @@ A multiline AlderInput with an optional native pointer resize handle.
 
 ## Gallery examples / Gallery 示例
 
-- [TextArea AXAML](../../../samples/Alder.Avalonia.Gallery/Views/TextAreaExample.axaml) · [ViewModel · TextAreaViewModel.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/TextAreaViewModel.cs) · [Code-behind / 视图代码 · TextAreaExample.axaml.cs](../../../samples/Alder.Avalonia.Gallery/Views/TextAreaExample.axaml.cs)
+- [TextArea AXAML](../../../samples/Alder.Avalonia.Gallery/Views/TextAreaExample.axaml) · [ViewModel · TextAreaViewModel.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/TextAreaViewModel.cs) · [Code-behind / 视图代码 · TextAreaExample.axaml.cs](../../../samples/Alder.Avalonia.Gallery/Views/TextAreaExample.axaml.cs) · [Supporting files / 示例依赖](../examples/text-area.md)
 
 [Theme](../../guides/theming.md) · [Motion](../../guides/motion.md) · [Feedback](../../guides/feedback.md) · [MVVM](../../guides/mvvm-integration.md)
 

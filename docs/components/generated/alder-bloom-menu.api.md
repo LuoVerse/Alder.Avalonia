@@ -20,7 +20,7 @@ An action button that expands from its center into a three-column menu.
 
 ## Gallery examples / Gallery 示例
 
-- [BloomMenu AXAML](../../../samples/Alder.Avalonia.Gallery/Views/BloomMenuExample.axaml) · [ViewModel · BloomMenuViewModel.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/BloomMenuViewModel.cs) · [Code-behind / 视图代码 · BloomMenuExample.axaml.cs](../../../samples/Alder.Avalonia.Gallery/Views/BloomMenuExample.axaml.cs)
+- [BloomMenu AXAML](../../../samples/Alder.Avalonia.Gallery/Views/BloomMenuExample.axaml) · [ViewModel · BloomMenuViewModel.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/BloomMenuViewModel.cs) · [Code-behind / 视图代码 · BloomMenuExample.axaml.cs](../../../samples/Alder.Avalonia.Gallery/Views/BloomMenuExample.axaml.cs) · [Supporting files / 示例依赖](../examples/bloom-menu.md)
 
 [Theme](../../guides/theming.md) · [Motion](../../guides/motion.md) · [Feedback](../../guides/feedback.md) · [MVVM](../../guides/mvvm-integration.md)
 

@@ -22,7 +22,7 @@ Related scenarios
 
 ## Gallery examples / Gallery 示例
 
-- [ChartTooltip AXAML](../../../samples/Alder.Avalonia.Gallery/Views/ChartTooltipExample.axaml) · [ViewModel · ChartsViewModel.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/ChartsViewModel.cs) · [Code-behind / 视图代码 · ChartTooltipExample.axaml.cs](../../../samples/Alder.Avalonia.Gallery/Views/ChartTooltipExample.axaml.cs) (related example / 相关示例)
+- [ChartTooltip AXAML](../../../samples/Alder.Avalonia.Gallery/Views/ChartTooltipExample.axaml) · [ViewModel · ChartsViewModel.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/ChartsViewModel.cs) · [Code-behind / 视图代码 · ChartTooltipExample.axaml.cs](../../../samples/Alder.Avalonia.Gallery/Views/ChartTooltipExample.axaml.cs) · [Supporting files / 示例依赖](../examples/chart-tooltip.md) (related example / 相关示例)
 
 [Theme](../../guides/theming.md) · [Motion](../../guides/motion.md) · [Feedback](../../guides/feedback.md) · [MVVM](../../guides/mvvm-integration.md)
 
@@ -34,7 +34,7 @@ Defaults and binding modes come from Avalonia registration, before theme or styl
 
 | Property / 属性 | Type / 类型 | Access / 访问 | Default / 默认值 | Binding / 绑定 | Notes / 说明 |
 | --- | --- | --- | --- | --- | --- |
-| `Entries` | `IReadOnlyList<AlderChartTooltipEntry>` | Init | — | — | — |
+| `Entries` | [`IReadOnlyList<AlderChartTooltipEntry>`](alder-chart-tooltip-entry.api.md) | Init | — | — | — |
 | `Label` | `string` | Init | — | — | — |
 | `Total` | `string` | Init | — | — | — |
 
@@ -42,7 +42,7 @@ Defaults and binding modes come from Avalonia registration, before theme or styl
 
 | Signature / 签名 | Notes / 说明 |
 | --- | --- |
-| `AlderChartTooltipData <Clone>$()` | — |
-| `bool Equals(AlderChartTooltipData? other)` | — |
-| `new AlderChartTooltipData(string Label, IReadOnlyList<AlderChartTooltipEntry> Entries, string Total)` | — |
-| `void Deconstruct(out string Label, out IReadOnlyList<AlderChartTooltipEntry> Entries, out string Total)` | — |
+| [`AlderChartTooltipData <Clone>$()`](alder-chart-tooltip-data.api.md) | — |
+| [`bool Equals(AlderChartTooltipData? other)`](alder-chart-tooltip-data.api.md) | — |
+| [`new AlderChartTooltipData(string Label, IReadOnlyList<AlderChartTooltipEntry> Entries, string Total)`](alder-chart-tooltip-entry.api.md) | — |
+| [`void Deconstruct(out string Label, out IReadOnlyList<AlderChartTooltipEntry> Entries, out string Total)`](alder-chart-tooltip-entry.api.md) | — |

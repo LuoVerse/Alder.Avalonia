@@ -26,7 +26,7 @@ Related scenarios
 
 ## Gallery examples / Gallery 示例
 
-- [ComposedChart AXAML](../../../samples/Alder.Avalonia.Gallery/Views/ComposedChartExample.axaml) · [ViewModel · ChartsViewModel.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/ChartsViewModel.cs) · [Code-behind / 视图代码 · ComposedChartExample.axaml.cs](../../../samples/Alder.Avalonia.Gallery/Views/ComposedChartExample.axaml.cs) (related example / 相关示例)
+- [ComposedChart AXAML](../../../samples/Alder.Avalonia.Gallery/Views/ComposedChartExample.axaml) · [ViewModel · ChartsViewModel.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/ChartsViewModel.cs) · [Code-behind / 视图代码 · ComposedChartExample.axaml.cs](../../../samples/Alder.Avalonia.Gallery/Views/ComposedChartExample.axaml.cs) · [Supporting files / 示例依赖](../examples/composed-chart.md) (related example / 相关示例)
 
 [Theme](../../guides/theming.md) · [Motion](../../guides/motion.md) · [Feedback](../../guides/feedback.md) · [MVVM](../../guides/mvvm-integration.md)
 
@@ -38,7 +38,7 @@ Defaults and binding modes come from Avalonia registration, before theme or styl
 
 | Property / 属性 | Type / 类型 | Access / 访问 | Default / 默认值 | Binding / 绑定 | Notes / 说明 |
 | --- | --- | --- | --- | --- | --- |
-| `ActiveData` | `AlderChartTooltipData?` | Read-only | — | — | The current tooltip data under the pointer, or null when there is no hit. |
+| `ActiveData` | [`AlderChartTooltipData?`](alder-chart-tooltip-data.api.md) | Read-only | — | — | The current tooltip data under the pointer, or null when there is no hit. |
 | `CursorBrush` | `IBrush?` | Read/write | `null` | `OneWay` | The brush used to draw the cursor. |
 | `GridBrush` | `IBrush?` | Read/write | `null` | `OneWay` | The brush used to draw the grid. |
 | `IsAnimationEnabled` | `bool` | Read/write | `true` | `OneWay` | Whether the plot animates when first shown, subject to the reduced-motion preference. |

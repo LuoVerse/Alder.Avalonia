@@ -6,7 +6,7 @@
 
 Adds search submission and optional clearing affordances to a text field.
 
-**Base type / 基类** `AlderInput`
+**Base type / 基类** [`AlderInput`](alder-input.api.md)
 
 ## Choose and integrate / 选型与接入
 
@@ -20,7 +20,7 @@ Adds search submission and optional clearing affordances to a text field.
 
 ## Gallery examples / Gallery 示例
 
-- [SearchField AXAML](../../../samples/Alder.Avalonia.Gallery/Views/SearchFieldExample.axaml) · [ViewModel · SearchFieldViewModel.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/SearchFieldViewModel.cs) · [Code-behind / 视图代码 · SearchFieldExample.axaml.cs](../../../samples/Alder.Avalonia.Gallery/Views/SearchFieldExample.axaml.cs)
+- [SearchField AXAML](../../../samples/Alder.Avalonia.Gallery/Views/SearchFieldExample.axaml) · [ViewModel · SearchFieldViewModel.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/SearchFieldViewModel.cs) · [Code-behind / 视图代码 · SearchFieldExample.axaml.cs](../../../samples/Alder.Avalonia.Gallery/Views/SearchFieldExample.axaml.cs) · [Supporting files / 示例依赖](../examples/search-field.md)
 
 [Theme](../../guides/theming.md) · [Motion](../../guides/motion.md) · [Feedback](../../guides/feedback.md) · [MVVM](../../guides/mvvm-integration.md)
 
@@ -40,7 +40,7 @@ Defaults and binding modes come from Avalonia registration, before theme or styl
 | `PlaceholderText` | `string?` | Read/write | `null` | `OneWay` | — |
 | `SearchIcon` | `Geometry?` | Read/write | `null` | `OneWay` | The geometry used for the search icon. |
 | `ShowClearButton` | `bool` | Read/write | `true` | `OneWay` | Shows a clear button when the editable input contains text. |
-| `SubmitCommand` | `ICommand?` | Read/write | `null` | `OneWay` | The command executed when the current search text is submitted. |
+| `SubmitCommand` | `ICommand?` | Read/write | `null` | `OneWay` | The command executed when the current search text is submitted. Command argument / 命令参数 `Text ?? "" (string)`. |
 | `Text` | `string?` | Read/write | `null` | `TwoWay` | — |
 | `Type` | [`InputType`](../enums.md#inputtype) | Read/write | `Text` | `OneWay` | The expected input kind and the corresponding password masking behavior. Values / 取值 `Text`, `Email`, `Password`. |
 | `Variant` | [`InputVariant`](../enums.md#inputvariant) | Read/write | `Primary` | `OneWay` | The visual treatment applied to the control. Values / 取值 `Primary`, `Secondary`. |

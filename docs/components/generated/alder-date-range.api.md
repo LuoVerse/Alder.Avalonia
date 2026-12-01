@@ -22,7 +22,7 @@ Related scenarios
 
 ## Gallery examples / Gallery 示例
 
-- [DateRangePicker AXAML](../../../samples/Alder.Avalonia.Gallery/Views/DateRangePickerExample.axaml) · [ViewModel · DateRangePickerViewModel.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/DateRangePickerViewModel.cs) · [Code-behind / 视图代码 · DateRangePickerExample.axaml.cs](../../../samples/Alder.Avalonia.Gallery/Views/DateRangePickerExample.axaml.cs) (related example / 相关示例)
+- [DateRangePicker AXAML](../../../samples/Alder.Avalonia.Gallery/Views/DateRangePickerExample.axaml) · [ViewModel · DateRangePickerViewModel.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/DateRangePickerViewModel.cs) · [Code-behind / 视图代码 · DateRangePickerExample.axaml.cs](../../../samples/Alder.Avalonia.Gallery/Views/DateRangePickerExample.axaml.cs) · [Supporting files / 示例依赖](../examples/date-range-picker.md) (related example / 相关示例)
 
 [Theme](../../guides/theming.md) · [Motion](../../guides/motion.md) · [Feedback](../../guides/feedback.md) · [MVVM](../../guides/mvvm-integration.md)
 
@@ -42,5 +42,5 @@ Defaults and binding modes come from Avalonia registration, before theme or styl
 | Signature / 签名 | Notes / 说明 |
 | --- | --- |
 | `bool Contains(DateOnly date)` | Determines whether the specified date is within the inclusive interval. |
-| `bool Equals(AlderDateRange other)` | — |
+| [`bool Equals(AlderDateRange other)`](alder-date-range.api.md) | — |
 | `new AlderDateRange(DateOnly start, DateOnly end)` | — |

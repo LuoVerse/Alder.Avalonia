@@ -2,6 +2,7 @@
 """Stage browsable documentation and build the same tree as an offline ZIP."""
 import argparse
 import json
+import posixpath
 from pathlib import Path
 import re
 import subprocess
@@ -13,12 +14,19 @@ from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 ROOT = Path(__file__).resolve().parent.parent
 REPOSITORY = "https://github.com/LuoVerse/Alder.Avalonia"
 MARKDOWN_LINK = re.compile(r"\]\((?P<destination>[^()\s<>]+)\)")
+GALLERY = "samples/Alder.Avalonia.Gallery"
 SCENARIOS = "samples/Alder.Avalonia.Scenarios"
 DOC_FILES = (
     "llms.txt", "README*.md", "DESIGN*.md", "LICENSE",
     "docs/AI-USAGE*.md", "docs/COMPONENTS*.md", "docs/SCENARIOS*.md",
     "docs/NuGet*.md", "docs/guides/*.md", "docs/scenarios/*.md",
     "docs/releases/*.md", "docs/components/*.md", "docs/components/generated/*.md",
+    "docs/components/related/*.md", "docs/components/examples/*.md", "docs/NuGet.LICENSE.txt", "src/Alder.Avalonia/Assets/*.LICENSE*",
+    GALLERY + "/*.csproj", GALLERY + "/*.cs", GALLERY + "/*.axaml",
+    GALLERY + "/Views/*.cs", GALLERY + "/Views/*.axaml", GALLERY + "/ViewModels/*.cs",
+    GALLERY + "/Controls/*.cs", GALLERY + "/Controls/*.axaml", GALLERY + "/Platform/*.cs",
+    GALLERY + "/Localization/*.cs", GALLERY + "/Localization/*.json", GALLERY + "/Assets/*/*",
+    GALLERY + ".SourceGenerator/*.cs", GALLERY + ".SourceGenerator/*.csproj",
     "skills/alder-avalonia-consumer/SKILL.md", SCENARIOS + "/*.*",
     SCENARIOS + "/.template.config/template.json", SCENARIOS + "/ViewModels/*.cs", SCENARIOS + "/Views/*.*",
 )
@@ -51,6 +59,10 @@ def publish(root, destination, revision, package_version=None, archive=None):
             target = (source.parent / unquote(link.path)).resolve()
             if not target.is_relative_to(root) or not target.exists():
                 raise ValueError(f"{relative}: broken local link {original}")
+            if target == root / GALLERY:
+                index = root / "docs/components/examples.md"
+                if index in files:
+                    return f"]({posixpath.relpath(index, source.parent)})"
             if target.is_dir():
                 path = quote(target.relative_to(root).as_posix(), safe="/")
                 return f"]({REPOSITORY}/tree/{revision}/{path})"

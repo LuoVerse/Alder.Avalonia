@@ -24,7 +24,7 @@ Related scenarios
 
 ## Gallery examples / Gallery 示例
 
-- [Kbd AXAML](../../../samples/Alder.Avalonia.Gallery/Views/KbdExample.axaml) · [ViewModel · KbdViewModel.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/KbdViewModel.cs) · [Code-behind / 视图代码 · KbdExample.axaml.cs](../../../samples/Alder.Avalonia.Gallery/Views/KbdExample.axaml.cs)
+- [Kbd AXAML](../../../samples/Alder.Avalonia.Gallery/Views/KbdExample.axaml) · [ViewModel · KbdViewModel.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/KbdViewModel.cs) · [Code-behind / 视图代码 · KbdExample.axaml.cs](../../../samples/Alder.Avalonia.Gallery/Views/KbdExample.axaml.cs) · [Supporting files / 示例依赖](../examples/kbd.md)
 
 [Theme](../../guides/theming.md) · [Motion](../../guides/motion.md) · [Feedback](../../guides/feedback.md) · [MVVM](../../guides/mvvm-integration.md)
 

@@ -6,7 +6,7 @@
 
 Displays a calendar for selecting one date or a set of independent dates.
 
-**Base type / 基类** `AlderCalendarBase`
+**Base type / 基类** [`AlderCalendarBase`](alder-calendar-base.api.md)
 
 ## Choose and integrate / 选型与接入
 
@@ -20,7 +20,7 @@ Displays a calendar for selecting one date or a set of independent dates.
 
 ## Gallery examples / Gallery 示例
 
-- [Calendar AXAML](../../../samples/Alder.Avalonia.Gallery/Views/CalendarExample.axaml) · [ViewModel · CalendarViewModel.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/CalendarViewModel.cs) · [Code-behind / 视图代码 · CalendarExample.axaml.cs](../../../samples/Alder.Avalonia.Gallery/Views/CalendarExample.axaml.cs)
+- [Calendar AXAML](../../../samples/Alder.Avalonia.Gallery/Views/CalendarExample.axaml) · [ViewModel · CalendarViewModel.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/CalendarViewModel.cs) · [Code-behind / 视图代码 · CalendarExample.axaml.cs](../../../samples/Alder.Avalonia.Gallery/Views/CalendarExample.axaml.cs) · [Supporting files / 示例依赖](../examples/calendar.md)
 
 [Theme](../../guides/theming.md) · [Motion](../../guides/motion.md) · [Feedback](../../guides/feedback.md) · [MVVM](../../guides/mvvm-integration.md)
 

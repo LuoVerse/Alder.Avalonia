@@ -20,7 +20,7 @@ A portrait with a fallback that is available before an image is assigned.
 
 ## Gallery examples / Gallery 示例
 
-- [Avatar AXAML](../../../samples/Alder.Avalonia.Gallery/Views/AvatarExample.axaml) · [ViewModel · AvatarViewModel.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/AvatarViewModel.cs) · [Code-behind / 视图代码 · AvatarExample.axaml.cs](../../../samples/Alder.Avalonia.Gallery/Views/AvatarExample.axaml.cs)
+- [Avatar AXAML](../../../samples/Alder.Avalonia.Gallery/Views/AvatarExample.axaml) · [ViewModel · AvatarViewModel.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/AvatarViewModel.cs) · [Code-behind / 视图代码 · AvatarExample.axaml.cs](../../../samples/Alder.Avalonia.Gallery/Views/AvatarExample.axaml.cs) · [Supporting files / 示例依赖](../examples/avatar.md)
 
 [Theme](../../guides/theming.md) · [Motion](../../guides/motion.md) · [Feedback](../../guides/feedback.md) · [MVVM](../../guides/mvvm-integration.md)
 

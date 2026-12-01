@@ -20,7 +20,7 @@ A day, week, and month schedule with selectable events and optional command-driv
 
 ## Gallery examples / Gallery 示例
 
-- [Agenda AXAML](../../../samples/Alder.Avalonia.Gallery/Views/AgendaExample.axaml) · [ViewModel · AgendaViewModel.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/AgendaViewModel.cs) · [Code-behind / 视图代码 · AgendaExample.axaml.cs](../../../samples/Alder.Avalonia.Gallery/Views/AgendaExample.axaml.cs)
+- [Agenda AXAML](../../../samples/Alder.Avalonia.Gallery/Views/AgendaExample.axaml) · [ViewModel · AgendaViewModel.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/AgendaViewModel.cs) · [Code-behind / 视图代码 · AgendaExample.axaml.cs](../../../samples/Alder.Avalonia.Gallery/Views/AgendaExample.axaml.cs) · [Supporting files / 示例依赖](../examples/agenda.md)
 
 [Theme](../../guides/theming.md) · [Motion](../../guides/motion.md) · [Feedback](../../guides/feedback.md) · [MVVM](../../guides/mvvm-integration.md)
 
@@ -37,9 +37,9 @@ Defaults and binding modes come from Avalonia registration, before theme or styl
 | `DefaultEventDuration` | `int` | Read/write | `60` | `OneWay` | The initial duration, in minutes, of a newly requested event. |
 | `DisplayDate` | `DateOnly?` | Read/write | `null` | `TwoWay` | The date that anchors the visible day, week, or month. |
 | `DisplayFormat` | `string?` | Read/write | `null` | `OneWay` | The format of time labels and event times. Null or whitespace uses HourCycle. |
-| `EditCommand` | `ICommand?` | Read/write | `null` | `OneWay` | The command that receives an edit request to create, move, resize, or delete an event. |
+| `EditCommand` | `ICommand?` | Read/write | `null` | `OneWay` | The command that receives an edit request to create, move, resize, or delete an event. Command argument / 命令参数 [`AlderAgendaEdit`](alder-agenda-edit.api.md). |
 | `EndHour` | `int` | Read/write | `24` | `OneWay` | The exclusive last hour of the time grid, from one to 24. |
-| `Events` | `IEnumerable<AlderAgendaEvent>?` | Read/write | `null` | `OneWay` | The events to place on the agenda. The caller retains ownership of the collection. |
+| `Events` | [`IEnumerable<AlderAgendaEvent>?`](alder-agenda-event.api.md) | Read/write | `null` | `OneWay` | The events to place on the agenda. The caller retains ownership of the collection. |
 | `FirstDayOfWeek` | `DayOfWeek?` | Read/write | `null` | `OneWay` | The first day in a week, or null to use the active culture's convention. Values / 取值 `Sunday`, `Monday`, `Tuesday`, `Wednesday`, `Thursday`, `Friday`, `Saturday`. |
 | `HourCycle` | [`AlderAgendaHourCycle`](../enums.md#alderagendahourcycle) | Read/write | `Locale` | `OneWay` | The clock format used for the time axis. Values / 取值 `Locale`, `TwelveHour`, `TwentyFourHour`. |
 | `IsAllDayExpanded` | `bool` | Read/write | `true` | `TwoWay` | Whether additional all-day events in the header are exposed. |

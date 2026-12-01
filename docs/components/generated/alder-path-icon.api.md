@@ -24,7 +24,7 @@ Related scenarios
 
 ## Gallery examples / Gallery 示例
 
-- [Button AXAML](../../../samples/Alder.Avalonia.Gallery/Views/ButtonExample.axaml) · [ViewModel · ButtonViewModel.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/ButtonViewModel.cs) · [Code-behind / 视图代码 · ButtonExample.axaml.cs](../../../samples/Alder.Avalonia.Gallery/Views/ButtonExample.axaml.cs)
+- [Button AXAML](../../../samples/Alder.Avalonia.Gallery/Views/ButtonExample.axaml) · [ViewModel · ButtonViewModel.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/ButtonViewModel.cs) · [Code-behind / 视图代码 · ButtonExample.axaml.cs](../../../samples/Alder.Avalonia.Gallery/Views/ButtonExample.axaml.cs) · [Supporting files / 示例依赖](../examples/button.md)
 
 [Theme](../../guides/theming.md) · [Motion](../../guides/motion.md) · [Feedback](../../guides/feedback.md) · [MVVM](../../guides/mvvm-integration.md)
 

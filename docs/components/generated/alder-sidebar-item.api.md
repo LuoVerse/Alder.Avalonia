@@ -24,7 +24,7 @@ Related scenarios
 
 ## Gallery examples / Gallery 示例
 
-- [Sidebar AXAML](../../../samples/Alder.Avalonia.Gallery/Views/SidebarExample.axaml) · [ViewModel · SidebarViewModel.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/SidebarViewModel.cs) · [Sample data / 示例依赖 · NavigationPreview.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/NavigationPreview.cs) · [Sample data / 示例依赖 · NavigationPreviewCatalog.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/NavigationPreviewCatalog.cs) · [Code-behind / 视图代码 · SidebarExample.axaml.cs](../../../samples/Alder.Avalonia.Gallery/Views/SidebarExample.axaml.cs) (related example / 相关示例)
+- [Sidebar AXAML](../../../samples/Alder.Avalonia.Gallery/Views/SidebarExample.axaml) · [ViewModel · SidebarViewModel.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/SidebarViewModel.cs) · [Sample data / 示例依赖 · NavigationPreview.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/NavigationPreview.cs) · [Sample data / 示例依赖 · NavigationPreviewCatalog.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/NavigationPreviewCatalog.cs) · [Code-behind / 视图代码 · SidebarExample.axaml.cs](../../../samples/Alder.Avalonia.Gallery/Views/SidebarExample.axaml.cs) · [Supporting files / 示例依赖](../examples/sidebar.md) (related example / 相关示例)
 
 [Theme](../../guides/theming.md) · [Motion](../../guides/motion.md) · [Feedback](../../guides/feedback.md) · [MVVM](../../guides/mvvm-integration.md)
 
@@ -39,7 +39,7 @@ Defaults and binding modes come from Avalonia registration, before theme or styl
 | `Actions` | `object?` | Read/write | `null` | `OneWay` | Optional controls displayed in the row's action area. |
 | `Badge` | `object?` | Read/write | `null` | `OneWay` | Optional supplementary content displayed beside the navigation label. |
 | `BadgeTemplate` | `IDataTemplate?` | Read/write | `null` | `OneWay` | The data template used to present the badge. |
-| `Command` | `ICommand?` | Read/write | `null` | `OneWay` | The command run when the item or action is invoked. |
+| `Command` | `ICommand?` | Read/write | `null` | `OneWay` | The command run when the item or action is invoked. Command argument / 命令参数 `CommandParameter (object?)`. |
 | `CommandParameter` | `object?` | Read/write | `null` | `OneWay` | The argument passed to the command when it is invoked. |
 | `Header` | `object?` | Read/write | `null` | `OneWay` | — |
 | `HeaderTemplate` | `IDataTemplate?` | Read/write | `null` | `OneWay` | — |

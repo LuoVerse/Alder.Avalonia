@@ -24,7 +24,7 @@ Related scenarios
 
 ## Gallery examples / Gallery 示例
 
-- [ScrollShadow AXAML](../../../samples/Alder.Avalonia.Gallery/Views/ScrollShadowExample.axaml) · [ViewModel · ScrollShadowViewModel.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/ScrollShadowViewModel.cs) · [Code-behind / 视图代码 · ScrollShadowExample.axaml.cs](../../../samples/Alder.Avalonia.Gallery/Views/ScrollShadowExample.axaml.cs) (related example / 相关示例)
+- [ScrollShadow AXAML](../../../samples/Alder.Avalonia.Gallery/Views/ScrollShadowExample.axaml) · [ViewModel · ScrollShadowViewModel.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/ScrollShadowViewModel.cs) · [Code-behind / 视图代码 · ScrollShadowExample.axaml.cs](../../../samples/Alder.Avalonia.Gallery/Views/ScrollShadowExample.axaml.cs) · [Supporting files / 示例依赖](../examples/scroll-shadow.md) (related example / 相关示例)
 
 [Theme](../../guides/theming.md) · [Motion](../../guides/motion.md) · [Feedback](../../guides/feedback.md) · [MVVM](../../guides/mvvm-integration.md)
 

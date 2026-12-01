@@ -22,7 +22,7 @@ Related scenarios
 
 ## Gallery examples / Gallery 示例
 
-- [Kanban AXAML](../../../samples/Alder.Avalonia.Gallery/Views/KanbanExample.axaml) · [ViewModel · KanbanViewModel.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/KanbanViewModel.cs) · [Code-behind / 视图代码 · KanbanExample.axaml.cs](../../../samples/Alder.Avalonia.Gallery/Views/KanbanExample.axaml.cs) (related example / 相关示例)
+- [Kanban AXAML](../../../samples/Alder.Avalonia.Gallery/Views/KanbanExample.axaml) · [ViewModel · KanbanViewModel.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/KanbanViewModel.cs) · [Code-behind / 视图代码 · KanbanExample.axaml.cs](../../../samples/Alder.Avalonia.Gallery/Views/KanbanExample.axaml.cs) · [Supporting files / 示例依赖](../examples/kanban.md) (related example / 相关示例)
 
 [Theme](../../guides/theming.md) · [Motion](../../guides/motion.md) · [Feedback](../../guides/feedback.md) · [MVVM](../../guides/mvvm-integration.md)
 
@@ -44,7 +44,7 @@ Defaults and binding modes come from Avalonia registration, before theme or styl
 
 | Signature / 签名 | Notes / 说明 |
 | --- | --- |
-| `KanbanMoveRequest <Clone>$()` | — |
-| `bool Equals(KanbanMoveRequest? other)` | — |
+| [`KanbanMoveRequest <Clone>$()`](kanban-move-request.api.md) | — |
+| [`bool Equals(KanbanMoveRequest? other)`](kanban-move-request.api.md) | — |
 | `new KanbanMoveRequest(object Item, object SourceColumn, object TargetColumn, int SourceIndex, int TargetIndex)` | — |
 | `void Deconstruct(out object Item, out object SourceColumn, out object TargetColumn, out int SourceIndex, out int TargetIndex)` | — |

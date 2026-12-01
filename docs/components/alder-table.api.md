@@ -40,3 +40,5 @@ For a review checklist, keep completion on each business record. In the column�
 Give the table finite height. Test scrolling, hidden or removed selections, sorting, and policy for filtered-out keys before exposing bulk actions.
 
 [AXAML](../../samples/Alder.Avalonia.Scenarios/Views/WorkItemsView.axaml) · [ViewModel](../../samples/Alder.Avalonia.Scenarios/ViewModels/WorkItemsViewModel.cs) · [Gallery](../../samples/Alder.Avalonia.Gallery/Views/TableExample.axaml) · [API source](../../src/Alder.Avalonia/Controls/DataDisplay/AlderTable.cs)
+
+[Complete properties, events and command arguments](generated/alder-table.api.md)

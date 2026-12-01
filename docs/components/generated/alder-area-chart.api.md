@@ -6,7 +6,7 @@
 
 Plots Cartesian series as filled areas with optional curve smoothing.
 
-**Base type / 基类** `AlderCartesianChart`
+**Base type / 基类** [`AlderCartesianChart`](alder-cartesian-chart.api.md)
 
 ## Choose and integrate / 选型与接入
 
@@ -20,7 +20,7 @@ Plots Cartesian series as filled areas with optional curve smoothing.
 
 ## Gallery examples / Gallery 示例
 
-- [AreaChart AXAML](../../../samples/Alder.Avalonia.Gallery/Views/AreaChartExample.axaml) · [ViewModel · ChartViewModel.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/ChartViewModel.cs) · [Code-behind / 视图代码 · AreaChartExample.axaml.cs](../../../samples/Alder.Avalonia.Gallery/Views/AreaChartExample.axaml.cs)
+- [AreaChart AXAML](../../../samples/Alder.Avalonia.Gallery/Views/AreaChartExample.axaml) · [ViewModel · ChartViewModel.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/ChartViewModel.cs) · [Code-behind / 视图代码 · AreaChartExample.axaml.cs](../../../samples/Alder.Avalonia.Gallery/Views/AreaChartExample.axaml.cs) · [Supporting files / 示例依赖](../examples/area-chart.md)
 
 [Theme](../../guides/theming.md) · [Motion](../../guides/motion.md) · [Feedback](../../guides/feedback.md) · [MVVM](../../guides/mvvm-integration.md)
 
@@ -32,7 +32,7 @@ Defaults and binding modes come from Avalonia registration, before theme or styl
 
 | Property / 属性 | Type / 类型 | Access / 访问 | Default / 默认值 | Binding / 绑定 | Notes / 说明 |
 | --- | --- | --- | --- | --- | --- |
-| `ActiveData` | `AlderChartTooltipData?` | Read-only | — | — | The current tooltip data under the pointer, or null when there is no hit. |
+| `ActiveData` | [`AlderChartTooltipData?`](alder-chart-tooltip-data.api.md) | Read-only | — | — | The current tooltip data under the pointer, or null when there is no hit. |
 | `AnimateDataChanges` | `bool` | Read/write | `false` | `OneWay` | Whether replacing the data animates the chart update. |
 | `AxisValueFormat` | `string?` | Read/write | `null` | `OneWay` | The numeric format string used on the primary value axis. |
 | `Categories` | `IReadOnlyList<string>` | Read/write | — | `OneWay` | The category labels indexed by each series' values. |
@@ -44,7 +44,7 @@ Defaults and binding modes come from Avalonia registration, before theme or styl
 | `IsSmooth` | `bool` | Read/write | `true` | `OneWay` | Whether adjacent data points are connected with curves. |
 | `IsStacked` | `bool` | Read/write | `false` | `OneWay` | Whether compatible series accumulate at each category. |
 | `IsTooltipPinnedToTop` | `bool` | Read/write | `false` | `OneWay` | Whether the tooltip stays at the top of the plot while the pointer moves. |
-| `Series` | `IReadOnlyList<AlderChartSeries>` | Read/write | — | `OneWay` | The series to draw against the category and value axes. |
+| `Series` | [`IReadOnlyList<AlderChartSeries>`](alder-chart-series.api.md) | Read/write | — | `OneWay` | The series to draw against the category and value axes. |
 | `ShowGrid` | `bool` | Read/write | `true` | `OneWay` | Whether to show the grid. |
 | `ShowHoverMarker` | `bool` | Read/write | `true` | `OneWay` | Highlights the nearest line or area data points independently of tooltip visibility. |
 | `ShowTooltip` | `bool` | Read/write | `true` | `OneWay` | Whether to show the tooltip. |

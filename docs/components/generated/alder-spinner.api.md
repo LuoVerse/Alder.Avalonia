@@ -20,7 +20,7 @@ Displays an indeterminate loading indicator with a configurable size and spin pe
 
 ## Gallery examples / Gallery 示例
 
-- [Spinner AXAML](../../../samples/Alder.Avalonia.Gallery/Views/SpinnerExample.axaml) · [ViewModel · FeedbackViewModel.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/FeedbackViewModel.cs) · [Code-behind / 视图代码 · SpinnerExample.axaml.cs](../../../samples/Alder.Avalonia.Gallery/Views/SpinnerExample.axaml.cs)
+- [Spinner AXAML](../../../samples/Alder.Avalonia.Gallery/Views/SpinnerExample.axaml) · [ViewModel · FeedbackViewModel.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/FeedbackViewModel.cs) · [Code-behind / 视图代码 · SpinnerExample.axaml.cs](../../../samples/Alder.Avalonia.Gallery/Views/SpinnerExample.axaml.cs) · [Supporting files / 示例依赖](../examples/spinner.md)
 
 [Theme](../../guides/theming.md) · [Motion](../../guides/motion.md) · [Feedback](../../guides/feedback.md) · [MVVM](../../guides/mvvm-integration.md)
 

@@ -22,7 +22,7 @@ Related scenarios
 
 ## Gallery examples / Gallery 示例
 
-- [Rating AXAML](../../../samples/Alder.Avalonia.Gallery/Views/RatingExample.axaml) · [ViewModel · RatingViewModel.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/RatingViewModel.cs) · [Code-behind / 视图代码 · RatingExample.axaml.cs](../../../samples/Alder.Avalonia.Gallery/Views/RatingExample.axaml.cs)
+- [Rating AXAML](../../../samples/Alder.Avalonia.Gallery/Views/RatingExample.axaml) · [ViewModel · RatingViewModel.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/RatingViewModel.cs) · [Code-behind / 视图代码 · RatingExample.axaml.cs](../../../samples/Alder.Avalonia.Gallery/Views/RatingExample.axaml.cs) · [Supporting files / 示例依赖](../examples/rating.md)
 
 [Theme](../../guides/theming.md) · [Motion](../../guides/motion.md) · [Feedback](../../guides/feedback.md) · [MVVM](../../guides/mvvm-integration.md)
 

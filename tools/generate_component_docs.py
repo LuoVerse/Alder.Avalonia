@@ -17,6 +17,8 @@ GENERATED = DOCS / "generated"
 INDEX = DOCS / "index.md"
 ENUMS = DOCS / "enums.md"
 RELATED = DOCS / "related-types.md"
+EXAMPLES = DOCS / "examples.md"
+GALLERY = ROOT / "samples/Alder.Avalonia.Gallery"
 EXPORTER = "Alder.Avalonia.ComponentDocs"
 MANUAL = {"AlderActionBar", "AlderAppLayout", "AlderDataGrid", "AlderForm", "AlderSelect", "AlderTable"}
 EXAMPLE_LINK = re.compile(r"\[([^]]+)\]\(\.{2}(?:/\.{2})?/([^()\s]+/Views/([\w]+)Example\.axaml)\)")
@@ -224,7 +226,145 @@ def gallery_sources(source):
     return files
 
 
-def component_page(api, examples, scenarios, enum_names, related):
+@lru_cache(maxsize=1)
+def gallery_symbols():
+    symbols = defaultdict(set)
+    paths = list((GALLERY / "ViewModels").glob("*.cs"))
+    paths += list((GALLERY / "Views").glob("*Preview*.axaml.cs"))
+    paths += list((GALLERY / "Controls").glob("*.cs"))
+    for path in paths:
+        source = path.read_text(encoding="utf-8")
+        for name in re.findall(r"^(?:public |internal |partial |static |abstract |sealed |readonly )+"
+                               r"(?:class|record(?: struct| class)?|struct|enum|interface) (\w+)", source, re.M):
+            symbols[name].add(path)
+            if path.name.endswith(".axaml.cs"):
+                symbols[name].add(path.with_suffix(""))
+    return symbols
+
+
+def example_dependencies(source):
+    view = ROOT / source
+    files = {view, *(path for _, path in gallery_sources(source))}
+    pending = list(files)
+    symbols = gallery_symbols()
+    assets = set()
+    while pending:
+        contents = pending.pop().read_text(encoding="utf-8")
+        tokens = set(re.findall(r"\b\w+\b", contents))
+        for name in tokens & symbols.keys():
+            for path in symbols[name] - files:
+                files.add(path)
+                pending.append(path)
+        for directory, filename in re.findall(r"avares://Alder\.Avalonia\.Gallery/(Assets/\w+)/([\w.-]*)", contents):
+            folder = GALLERY / directory
+            if filename and (folder / filename).is_file():
+                assets.add(folder / filename)
+            elif folder.is_dir():
+                assets.update(p for p in folder.iterdir() if p.is_file() and not p.name.startswith("."))
+    return files, assets
+
+
+def render_examples(examples):
+    lines = ["# Gallery example sources / Gallery 示例依赖", "",
+             "Each entry links the view to its model, supporting source and local assets. "
+             "Every versioned ZIP includes the desktop Gallery project, its source generator and its language catalogs. "
+             "/ 每个条目列出视图、模型、辅助源码和本地资源。版本 ZIP 包含桌面 Gallery 项目、源码生成器和语言资源。", "",
+             "[Gallery.csproj](../../samples/Alder.Avalonia.Gallery/Alder.Avalonia.Gallery.csproj) · "
+             "[Offline instructions](../AI-USAGE.md) · [离线运行](../AI-USAGE.zh-CN.md)", ""]
+    pages = {}
+    for stem, (label, chinese, source, _) in sorted(examples.items()):
+        page = DOCS / "examples" / (slug(stem) + ".md")
+        title = label if label == chinese else f"{label} / {chinese}"
+        lines.append(f"- [{title}]({page.relative_to(DOCS).as_posix()})")
+        details = [f"# {title}", "", "[Example sources / Gallery 示例依赖](../examples.md)", ""]
+        files, assets = example_dependencies(source)
+        direct = [(role, p) for role, p in gallery_sources(source) if role == "ViewModel"]
+        behind = (ROOT / source).with_suffix(".axaml.cs")
+        direct = [("AXAML", ROOT / source)] + direct
+        if behind.is_file():
+            direct.append(("Code-behind / 视图代码", behind))
+        rest = files - {p for _, p in direct}
+        for role, paths in [(role, [p]) for role, p in direct] + [
+                ("Supporting source / 辅助源码", sorted(rest)), ("Assets / 示例资源", sorted(assets))]:
+            if paths:
+                links = [f"[{p.name}]({link(p.relative_to(ROOT).as_posix(), page.parent)})" for p in paths]
+                details.append(f"- {role} · " + " · ".join(links))
+        pages[page] = "\n".join(details) + "\n"
+    pages[EXAMPLES] = "\n".join(lines) + "\n"
+    return pages
+
+
+# ICommand erases its argument type. These contracts follow the control invocation or theme binding.
+COMMAND_ARGUMENTS = {
+    "EditCommand": "AlderAgendaEdit",
+    "MoveCommand": "AlderFileTreeMove",
+    "SortChangedCommand": "AlderTableSort",
+    "ReorderTabCommand": "AlderTabReorderRequest",
+    "FilesChangedCommand": "DropZoneFilesChangedEventArgs",
+    "FileRemovedCommand": "AlderDropZoneFile",
+    "RemoveFileCommand": "AlderDropZoneFile",
+    "RetryFileCommand": "AlderDropZoneFile",
+    "RetryRequestedCommand": "AlderDropZoneFile",
+    "FileDropCommand": "Avalonia.Platform.Storage.IStorageFile[]",
+    "MarkerCommand": "AlderMapMarker",
+    "SaveCommand": "AlderWorkflowDefinition",
+    "ValueChangedCommand": "double",
+    "CompletedCommand": "string",
+    "SendCommand": "Text (string?)",
+    "NavigateCommand": "string",
+    "ActivateCommand": "activated item / 激活的数据项",
+    "CloseTabCommand": "tab item / 页签数据项",
+    "Submit": "ignored; uses SubmitCommandParameter / 忽略传入值，读取 SubmitCommandParameter",
+    "LoadMoreCommand": "null", "AddCommand": "null", "BrowseCommand": "null",
+    "AttachCommand": "null", "StopCommand": "null", "LocateCommand": "null", "FullscreenCommand": "null",
+}
+COMMAND_OVERRIDES = {
+    ("AlderDataGrid", "ReorderCommand"): "DataGridReorderRequest",
+    ("AlderKanban", "ReorderCommand"): "KanbanMoveRequest",
+    ("AlderSearchField", "SubmitCommand"): 'Text ?? "" (string)',
+    ("AlderTagGroup", "RemoveCommand"): "removed item / 被移除的数据项",
+    ("AlderApprovalCard", "DismissCommand"): "null",
+}
+
+
+def command_argument(api, prop):
+    name = prop["name"]
+    override = COMMAND_OVERRIDES.get((api["name"], name))
+    if override:
+        return override
+    if name in COMMAND_ARGUMENTS:
+        return COMMAND_ARGUMENTS[name]
+    fields = {p["name"]: p["type"] for p in api["properties"]}
+    if name in {"ApproveCommand", "RejectCommand"} and "ApprovalCommandParameter" in fields:
+        return "ApprovalCommandParameter (object?)"
+    for parameter in [name + "Parameter", "CommandParameter"]:
+        if parameter in fields:
+            return f"{parameter} ({fields[parameter]})"
+    return None
+
+
+def related_path(name):
+    return DOCS / "related" / (name + ".md")
+
+
+def member_targets(type_names, targets, base):
+    found = []
+    for name in re.findall(r"[A-Za-z_]\w*(?:\.[A-Za-z_]\w*)*", " ".join(type_names)):
+        if name in targets and name not in found:
+            found.append(name)
+    return [(name, link(targets[name][0].relative_to(ROOT).as_posix(), base) + targets[name][1])
+            for name in found]
+
+
+def type_cell(signature, type_names, targets, base):
+    links = member_targets(type_names, targets, base)
+    if len(links) == 1:
+        return f"[{code(signature)}]({links[0][1]})"
+    refs = " · ".join(f"[{code(name.split('.')[-1])}]({url})" for name, url in links)
+    return code(signature) + (" · " + refs if refs else "")
+
+
+def component_page(api, examples, scenarios, targets):
     name = api["name"]
     lines = [f"# {name}", "", "<!-- Generated by tools/generate_component_docs.py. -->", "",
              "**Namespace / 命名空间** `Alder.Avalonia.Controls`", ""]
@@ -233,7 +373,7 @@ def component_page(api, examples, scenarios, enum_names, related):
     if api["remarks"]:
         lines += [api["remarks"], ""]
     if api["baseType"]:
-        lines += [f"**Base type / 基类** `{api['baseType']}`", ""]
+        lines += ["**Base type / 基类** " + type_cell(api["baseType"], [api["baseType"]], targets, GENERATED), ""]
     role = {
         "static": "Static API / 静态 API",
         "abstract": "Abstract base type / 抽象基类",
@@ -271,12 +411,13 @@ def component_page(api, examples, scenarios, enum_names, related):
                   f"[ViewModel]({base}/ViewModels/{standalone}ViewModel.cs) · [Run / 运行]({base}/README.md)", ""]
     if examples:
         lines += ["## Gallery examples / Gallery 示例", ""]
-        for en, zh, source, source_types in examples.values():
+        for stem, (en, zh, source, source_types) in examples.items():
             label = en if en == zh else f"{en} / {zh}"
             relation = "" if name in source_types else " (related example / 相关示例)"
             links = [f"[{label} AXAML]({link(source, GENERATED)})"]
             for role, path in gallery_sources(source):
                 links.append(f"[{role} · {path.name}]({link(path.relative_to(ROOT).as_posix(), GENERATED)})")
+            links.append(f"[Supporting files / 示例依赖](../examples/{slug(stem)}.md)")
             lines.append("- " + " · ".join(links) + relation)
         lines.append("")
     lines += ["[Theme](../../guides/theming.md) · [Motion](../../guides/motion.md) · "
@@ -293,13 +434,15 @@ def component_page(api, examples, scenarios, enum_names, related):
                   "| --- | --- | --- | --- | --- | --- |"]
         for prop in api["properties"]:
             notes = cell(prop["summary"])
-            property_type = code(prop["type"])
+            property_type = type_cell(prop["type"], [prop["type"]], targets, GENERATED)
             if prop["enumValues"]:
                 values = ", ".join(code(value) for value in prop["enumValues"])
                 notes = f"{notes} Values / 取值 {values}." if notes != "—" else f"Values / 取值 {values}."
-                enum_name = prop["type"].rstrip("?")
-                if enum_name in enum_names:
-                    property_type = f"[{property_type}](../enums.md#{enum_name.lower()})"
+            if prop["type"].rstrip("?") == "ICommand":
+                argument = command_argument(api, prop)
+                if argument:
+                    label = type_cell(argument, [argument], targets, GENERATED)
+                    notes = (notes + " " if notes != "—" else "") + f"Command argument / 命令参数 {label}."
             lines.append(f"| {code(prop['name'])} | {property_type} | {prop['access']} | "
                          f"{code(prop['default'])} | {code(prop['binding'])} | {notes} |")
         lines.append("")
@@ -309,14 +452,8 @@ def component_page(api, examples, scenarios, enum_names, related):
             lines += [f"## {title}", "", "| Signature / 签名 | Notes / 说明 |", "| --- | --- |"]
             for action in api[key]:
                 signature = f"{action['name']} ({action['signature']})" if key == "events" else action["signature"]
-                lines.append(f"| {code(signature)} | {cell(action['summary'])} |")
+                lines.append(f"| {type_cell(signature, action['types'], targets, GENERATED)} | {cell(action['summary'])} |")
             lines.append("")
-    matches = related.keys() & set(re.findall(r"\bAlder\.(?:\w+\.)+\w+", "\n".join(lines)))
-    if matches:
-        lines += ["## Related API types / 关联类型", ""]
-        for full_name in sorted(matches):
-            lines.append(f"- [`{full_name}`](../related-types.md#{full_name.lower().replace('.', '')})")
-        lines.append("")
     return "\n".join(lines)
 
 
@@ -326,7 +463,7 @@ def render_index(groups, examples):
              "Find a control by class or Gallery example. References include usage from the scenario guides "
              "and API metadata from the built assembly. / 可按类名或 Gallery 示例查找。参考页复用场景指南，"
              "API 来自实际构建的程序集。", "",
-             "[Scenario selection](../SCENARIOS.md) · [Gallery catalog](../COMPONENTS.md) · "
+             "[Scenario selection](../SCENARIOS.md) · [Gallery catalog](../COMPONENTS.md) · [Example sources / 示例依赖](examples.md) · "
              "[Enum values / 枚举取值](enums.md) · [Related API types / 关联类型](related-types.md)", "",
              "[场景选型](../SCENARIOS.zh-CN.md) · [组件目录](../COMPONENTS.zh-CN.md)", ""]
     for (en, zh), group in groups.items():
@@ -360,19 +497,37 @@ def render_enums(enums):
 
 def render_related(types):
     lines = ["# Related API types / 关联 API 类型", "",
-             "Public types used in component signatures. Use the namespace in each heading for C# imports. "
-             "/ 控件签名引用的库内类型，标题包含 C# 所需命名空间。", ""]
-    for full_name, entry in sorted(types.items()):
-        lines += [f"## {full_name}", ""]
-        if entry["summary"]:
-            lines += [entry["summary"], ""]
-        for prop in entry["properties"]:
-            lines.append(f"- {code(prop['type'] + ' ' + prop['name'])} {prop['summary'] or ''}".rstrip())
-        for method in entry["methods"]:
-            lines.append(f"- {code(method['signature'])} {method['summary'] or ''}".rstrip())
-        for value in entry["enumValues"]:
-            lines.append(f"- {code(value['name'])} {value['summary'] or ''}".rstrip())
-        lines.append("")
+             "Types reached through public signatures, including concrete implementations. "
+             "/ 公开签名引用的关联类型及具体实现。", ""]
+    for name, api in sorted(types.items()):
+        label = api["summary"] or "API"
+        lines += [f"## {name}", "", f"[`{name}`](related/{name}.md) · {label}", ""]
+    return "\n".join(lines)
+
+
+def related_page(name, entry, targets, derived):
+    base = related_path(name).parent
+    lines = [f"# {name}", "", f"**Namespace / 命名空间** `{entry['namespace']}`", ""]
+    for description in (entry["summary"], entry["remarks"]):
+        if description:
+            lines += [description, ""]
+    if entry["baseType"]:
+        parent = entry["baseType"]
+        lines += ["**Base type / 基类** " + type_cell(parent, [parent], targets, base), ""]
+    if entry["interfaces"]:
+        lines += ["**Interfaces / 接口** " + " · ".join(type_cell(n, [n], targets, base) for n in entry["interfaces"]), ""]
+    if derived:
+        lines += ["**Derived or implementing types / 派生或实现类型** " + " · ".join(type_cell(n, [n], targets, base) for n in sorted(derived)), ""]
+    for title, rows in (
+        ("Properties / 属性", [(p["type"] + " " + p["name"], [p["type"]], p["summary"]) for p in entry["properties"]]),
+        ("Events / 事件", [(e["name"] + " (" + e["signature"] + ")", e["types"], e["summary"]) for e in entry["events"]]),
+        ("Methods and constructors / 方法与构造器", [(m["signature"], m["types"], m["summary"]) for m in entry["methods"]]),
+        ("Values / 取值", [(v["name"], [], v["summary"]) for v in entry["enumValues"]]),
+    ):
+        if rows:
+            lines += [f"## {title}", ""]
+            lines.extend(f"- {type_cell(sig, names, targets, base)} {notes or ''}".rstrip() for sig, names, notes in rows)
+            lines.append("")
     return "\n".join(lines)
 
 
@@ -409,13 +564,22 @@ def generate(api, related):
             examples[name] = {}
     scenarios = {locale: scenario_entries(locale) for locale in ("", ".zh-CN")}
     output = {}
+    targets = {name: (references(name)[0], "") for name in examples}
+    targets.update({name: (ENUMS, "#" + name.lower()) for name in enums})
+    targets.update({name: (related_path(name), "") for name in related})
+    derived = defaultdict(list)
+    for name, entry in related.items():
+        for parent in [entry["baseType"], *entry["interfaces"]]:
+            derived[parent].append(name)
+    for name, entry in related.items():
+        output[related_path(name)] = related_page(name, entry, targets, derived[name])
     for name in sorted(examples):
         paths = references(name)
         if name in MANUAL:
             if not all(path.is_file() for path in paths):
                 raise SystemExit(f"Missing hand-written reference for {name}")
-            continue
-        output[paths[0]] = component_page(api[name], examples[name], scenarios, enums.keys(), related)
+        output[GENERATED / f"{slug(name)}.api.md"] = component_page(api[name], examples[name], scenarios, targets)
+    output.update(render_examples({stem: value for group in examples.values() for stem, value in group.items()}))
     output[INDEX] = render_index(groups, examples)
     output[ENUMS] = render_enums(enums)
     output[RELATED] = render_related(related)
@@ -445,7 +609,10 @@ def main():
                    if e["namespace"] != "Alder.Avalonia.Controls"}
         pages, enum_count, gallery_count = generate(api, related)
 
-    extra = set(GENERATED.glob("*.api.md")) - pages.keys()
+    generated_files = set(GENERATED.glob("*.api.md"))
+    for folder in ("related", "examples"):
+        generated_files.update((DOCS / folder).glob("*.md"))
+    extra = generated_files - pages.keys()
     changed = [path for path, contents in pages.items() if not path.is_file() or
                path.read_text(encoding="utf-8") != contents]
     if args.check and (changed or extra):
@@ -455,11 +622,12 @@ def main():
     if not args.check:
         GENERATED.mkdir(parents=True, exist_ok=True)
         for path in changed:
+            path.parent.mkdir(parents=True, exist_ok=True)
             path.write_text(pages[path], encoding="utf-8")
         for path in extra:
             path.unlink()
-    print(f"{len(pages) - 3} generated and {len(MANUAL)} hand-written references cover "
-          f"{gallery_count} Gallery examples. Listed {enum_count} enums.")
+    print(f"{len(api) - enum_count} component references, {len(related)} related types and "
+          f"{enum_count} enums cover {gallery_count} Gallery examples.")
 
 
 if __name__ == "__main__":

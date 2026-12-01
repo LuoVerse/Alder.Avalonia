@@ -20,7 +20,7 @@ A menu attached to a control's ContextMenu property.
 
 ## Gallery examples / Gallery 示例
 
-- [ContextMenu AXAML](../../../samples/Alder.Avalonia.Gallery/Views/ContextMenuExample.axaml) · [ViewModel · ContextMenuViewModel.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/ContextMenuViewModel.cs) · [Code-behind / 视图代码 · ContextMenuExample.axaml.cs](../../../samples/Alder.Avalonia.Gallery/Views/ContextMenuExample.axaml.cs)
+- [ContextMenu AXAML](../../../samples/Alder.Avalonia.Gallery/Views/ContextMenuExample.axaml) · [ViewModel · ContextMenuViewModel.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/ContextMenuViewModel.cs) · [Code-behind / 视图代码 · ContextMenuExample.axaml.cs](../../../samples/Alder.Avalonia.Gallery/Views/ContextMenuExample.axaml.cs) · [Supporting files / 示例依赖](../examples/context-menu.md)
 
 [Theme](../../guides/theming.md) · [Motion](../../guides/motion.md) · [Feedback](../../guides/feedback.md) · [MVVM](../../guides/mvvm-integration.md)
 

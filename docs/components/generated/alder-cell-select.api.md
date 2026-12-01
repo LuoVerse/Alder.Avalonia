@@ -6,7 +6,7 @@
 
 Presents a selection list as a settings row with a leading label and trailing value.
 
-**Base type / 基类** `AlderSelect`
+**Base type / 基类** [`AlderSelect`](../alder-select.api.md)
 
 ## Choose and integrate / 选型与接入
 
@@ -20,7 +20,7 @@ Presents a selection list as a settings row with a leading label and trailing va
 
 ## Gallery examples / Gallery 示例
 
-- [CellSelect AXAML](../../../samples/Alder.Avalonia.Gallery/Views/CellSelectExample.axaml) · [ViewModel · CellSelectViewModel.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/CellSelectViewModel.cs) · [Code-behind / 视图代码 · CellSelectExample.axaml.cs](../../../samples/Alder.Avalonia.Gallery/Views/CellSelectExample.axaml.cs)
+- [CellSelect AXAML](../../../samples/Alder.Avalonia.Gallery/Views/CellSelectExample.axaml) · [ViewModel · CellSelectViewModel.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/CellSelectViewModel.cs) · [Code-behind / 视图代码 · CellSelectExample.axaml.cs](../../../samples/Alder.Avalonia.Gallery/Views/CellSelectExample.axaml.cs) · [Supporting files / 示例依赖](../examples/cell-select.md)
 
 [Theme](../../guides/theming.md) · [Motion](../../guides/motion.md) · [Feedback](../../guides/feedback.md) · [MVVM](../../guides/mvvm-integration.md)
 
@@ -60,7 +60,7 @@ Defaults and binding modes come from Avalonia registration, before theme or styl
 | `ItemsPanel` | `ITemplate<Panel?>` | Read/write | — | `OneWay` | — |
 | `ItemsSource` | `IEnumerable?` | Read/write | `null` | `OneWay` | — |
 | `Label` | `string?` | Read/write | `null` | `OneWay` | The text that identifies the control or value. |
-| `LoadMoreCommand` | `ICommand?` | Read/write | `null` | `OneWay` | Requests another page when the open list reaches the end of its loaded items. |
+| `LoadMoreCommand` | `ICommand?` | Read/write | `null` | `OneWay` | Requests another page when the open list reaches the end of its loaded items. Command argument / 命令参数 `null`. |
 | `LoadingText` | `string?` | Read/write | `null` | `OneWay` | The message displayed while options are loading. |
 | `MaxDropDownHeight` | `double` | Read/write | `PositiveInfinity` | `OneWay` | The maximum height of the options popup in device-independent pixels. |
 | `MenuTrigger` | [`PickerMenuTrigger`](../enums.md#pickermenutrigger) | Read/write | `Focus` | `OneWay` | The interaction that automatically opens the options popup. Values / 取值 `Focus`, `Input`, `Manual`. |

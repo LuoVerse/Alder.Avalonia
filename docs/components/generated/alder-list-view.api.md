@@ -20,7 +20,7 @@ A virtualized list with native selection, row activation and independent embedde
 
 ## Gallery examples / Gallery 示例
 
-- [ListView AXAML](../../../samples/Alder.Avalonia.Gallery/Views/ListViewExample.axaml) · [ViewModel · ProDataDisplayViewModel.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/ProDataDisplayViewModel.cs) · [Code-behind / 视图代码 · ListViewExample.axaml.cs](../../../samples/Alder.Avalonia.Gallery/Views/ListViewExample.axaml.cs)
+- [ListView AXAML](../../../samples/Alder.Avalonia.Gallery/Views/ListViewExample.axaml) · [ViewModel · ProDataDisplayViewModel.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/ProDataDisplayViewModel.cs) · [Code-behind / 视图代码 · ListViewExample.axaml.cs](../../../samples/Alder.Avalonia.Gallery/Views/ListViewExample.axaml.cs) · [Supporting files / 示例依赖](../examples/list-view.md)
 
 [Theme](../../guides/theming.md) · [Motion](../../guides/motion.md) · [Feedback](../../guides/feedback.md) · [MVVM](../../guides/mvvm-integration.md)
 
@@ -32,7 +32,7 @@ Defaults and binding modes come from Avalonia registration, before theme or styl
 
 | Property / 属性 | Type / 类型 | Access / 访问 | Default / 默认值 | Binding / 绑定 | Notes / 说明 |
 | --- | --- | --- | --- | --- | --- |
-| `ActivateCommand` | `ICommand?` | Read/write | `null` | `OneWay` | Gets or sets the activate command. |
+| `ActivateCommand` | `ICommand?` | Read/write | `null` | `OneWay` | Gets or sets the activate command. Command argument / 命令参数 `activated item / 激活的数据项`. |
 | `IsItemEnabled` | `Func<object, bool>?` | Read/write | `null` | `OneWay` | Gets or sets the is item enabled. |
 | `ItemTemplate` | `IDataTemplate?` | Read/write | `null` | `OneWay` | — |
 | `Items` | `ItemCollection` | Read-only | — | — | — |

@@ -22,7 +22,7 @@ Related scenarios
 
 ## Gallery examples / Gallery 示例
 
-- [Workflow Editor / WorkflowEditor AXAML](../../../samples/Alder.Avalonia.Gallery/Views/WorkflowEditorExample.axaml) · [ViewModel · WorkflowEditorViewModel.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/WorkflowEditorViewModel.cs) · [Sample data / 示例依赖 · WorkflowExampleData.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/WorkflowExampleData.cs) · [Code-behind / 视图代码 · WorkflowEditorExample.axaml.cs](../../../samples/Alder.Avalonia.Gallery/Views/WorkflowEditorExample.axaml.cs) (related example / 相关示例)
+- [Workflow Editor / WorkflowEditor AXAML](../../../samples/Alder.Avalonia.Gallery/Views/WorkflowEditorExample.axaml) · [ViewModel · WorkflowEditorViewModel.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/WorkflowEditorViewModel.cs) · [Sample data / 示例依赖 · WorkflowExampleData.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/WorkflowExampleData.cs) · [Code-behind / 视图代码 · WorkflowEditorExample.axaml.cs](../../../samples/Alder.Avalonia.Gallery/Views/WorkflowEditorExample.axaml.cs) · [Supporting files / 示例依赖](../examples/workflow-editor.md) (related example / 相关示例)
 
 [Theme](../../guides/theming.md) · [Motion](../../guides/motion.md) · [Feedback](../../guides/feedback.md) · [MVVM](../../guides/mvvm-integration.md)
 
@@ -42,6 +42,6 @@ Defaults and binding modes come from Avalonia registration, before theme or styl
 
 | Signature / 签名 | Notes / 说明 |
 | --- | --- |
-| `bool Equals(AlderWorkflowEdge other)` | — |
-| `new AlderWorkflowEdge(Guid From, WorkflowRoute Route, Guid To)` | — |
-| `void Deconstruct(out Guid From, out WorkflowRoute Route, out Guid To)` | — |
+| [`bool Equals(AlderWorkflowEdge other)`](alder-workflow-edge.api.md) | — |
+| [`new AlderWorkflowEdge(Guid From, WorkflowRoute Route, Guid To)`](../enums.md#workflowroute) | — |
+| [`void Deconstruct(out Guid From, out WorkflowRoute Route, out Guid To)`](../enums.md#workflowroute) | — |

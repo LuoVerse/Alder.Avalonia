@@ -20,7 +20,7 @@ Edits a date and time together using Alder's date and time pickers.
 
 ## Gallery examples / Gallery 示例
 
-- [DateTimePicker AXAML](../../../samples/Alder.Avalonia.Gallery/Views/DateTimePickerExample.axaml) · [ViewModel · DateTimePickerViewModel.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/DateTimePickerViewModel.cs) · [Code-behind / 视图代码 · DateTimePickerExample.axaml.cs](../../../samples/Alder.Avalonia.Gallery/Views/DateTimePickerExample.axaml.cs)
+- [DateTimePicker AXAML](../../../samples/Alder.Avalonia.Gallery/Views/DateTimePickerExample.axaml) · [ViewModel · DateTimePickerViewModel.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/DateTimePickerViewModel.cs) · [Code-behind / 视图代码 · DateTimePickerExample.axaml.cs](../../../samples/Alder.Avalonia.Gallery/Views/DateTimePickerExample.axaml.cs) · [Supporting files / 示例依赖](../examples/date-time-picker.md)
 
 [Theme](../../guides/theming.md) · [Motion](../../guides/motion.md) · [Feedback](../../guides/feedback.md) · [MVVM](../../guides/mvvm-integration.md)
 

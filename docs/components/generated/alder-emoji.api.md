@@ -22,7 +22,7 @@ Related scenarios
 
 ## Gallery examples / Gallery 示例
 
-- [EmojiPicker AXAML](../../../samples/Alder.Avalonia.Gallery/Views/EmojiPickerExample.axaml) · [ViewModel · EmojiPickerViewModel.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/EmojiPickerViewModel.cs) · [Code-behind / 视图代码 · EmojiPickerExample.axaml.cs](../../../samples/Alder.Avalonia.Gallery/Views/EmojiPickerExample.axaml.cs) (related example / 相关示例)
+- [EmojiPicker AXAML](../../../samples/Alder.Avalonia.Gallery/Views/EmojiPickerExample.axaml) · [ViewModel · EmojiPickerViewModel.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/EmojiPickerViewModel.cs) · [Code-behind / 视图代码 · EmojiPickerExample.axaml.cs](../../../samples/Alder.Avalonia.Gallery/Views/EmojiPickerExample.axaml.cs) · [Supporting files / 示例依赖](../examples/emoji-picker.md) (related example / 相关示例)
 
 [Theme](../../guides/theming.md) · [Motion](../../guides/motion.md) · [Feedback](../../guides/feedback.md) · [MVVM](../../guides/mvvm-integration.md)
 
@@ -44,4 +44,4 @@ Defaults and binding modes come from Avalonia registration, before theme or styl
 | --- | --- |
 | `new AlderEmoji(string glyph, string name, string? keywords = null)` | — |
 | `string GetDisplayName()` | Gets the display name for the current UI culture. |
-| `string GetGlyph(AlderEmojiSkinTone tone)` | Gets the matching Unicode variant or the original emoji when no variant exists. |
+| [`string GetGlyph(AlderEmojiSkinTone tone)`](../enums.md#alderemojiskintone) | Gets the matching Unicode variant or the original emoji when no variant exists. |

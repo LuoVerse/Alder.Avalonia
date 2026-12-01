@@ -24,7 +24,7 @@ Related scenarios
 
 ## Gallery examples / Gallery 示例
 
-- [ListView AXAML](../../../samples/Alder.Avalonia.Gallery/Views/ListViewExample.axaml) · [ViewModel · ProDataDisplayViewModel.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/ProDataDisplayViewModel.cs) · [Code-behind / 视图代码 · ListViewExample.axaml.cs](../../../samples/Alder.Avalonia.Gallery/Views/ListViewExample.axaml.cs) (related example / 相关示例)
+- [ListView AXAML](../../../samples/Alder.Avalonia.Gallery/Views/ListViewExample.axaml) · [ViewModel · ProDataDisplayViewModel.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/ProDataDisplayViewModel.cs) · [Code-behind / 视图代码 · ListViewExample.axaml.cs](../../../samples/Alder.Avalonia.Gallery/Views/ListViewExample.axaml.cs) · [Supporting files / 示例依赖](../examples/list-view.md) (related example / 相关示例)
 
 [Theme](../../guides/theming.md) · [Motion](../../guides/motion.md) · [Feedback](../../guides/feedback.md) · [MVVM](../../guides/mvvm-integration.md)
 

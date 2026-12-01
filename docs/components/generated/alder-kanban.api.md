@@ -20,7 +20,7 @@ A horizontally scrolling task board. The host commits requested card moves throu
 
 ## Gallery examples / Gallery 示例
 
-- [Kanban AXAML](../../../samples/Alder.Avalonia.Gallery/Views/KanbanExample.axaml) · [ViewModel · KanbanViewModel.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/KanbanViewModel.cs) · [Code-behind / 视图代码 · KanbanExample.axaml.cs](../../../samples/Alder.Avalonia.Gallery/Views/KanbanExample.axaml.cs)
+- [Kanban AXAML](../../../samples/Alder.Avalonia.Gallery/Views/KanbanExample.axaml) · [ViewModel · KanbanViewModel.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/KanbanViewModel.cs) · [Code-behind / 视图代码 · KanbanExample.axaml.cs](../../../samples/Alder.Avalonia.Gallery/Views/KanbanExample.axaml.cs) · [Supporting files / 示例依赖](../examples/kanban.md)
 
 [Theme](../../guides/theming.md) · [Motion](../../guides/motion.md) · [Feedback](../../guides/feedback.md) · [MVVM](../../guides/mvvm-integration.md)
 
@@ -36,5 +36,5 @@ Defaults and binding modes come from Avalonia registration, before theme or styl
 | `Items` | `ItemCollection` | Read-only | — | — | — |
 | `ItemsPanel` | `ITemplate<Panel?>` | Read/write | — | `OneWay` | — |
 | `ItemsSource` | `IEnumerable?` | Read/write | `null` | `OneWay` | — |
-| `ReorderCommand` | `ICommand?` | Read/write | `null` | `OneWay` | Gets or sets the reorder command. |
+| `ReorderCommand` | `ICommand?` | Read/write | `null` | `OneWay` | Gets or sets the reorder command. Command argument / 命令参数 [`KanbanMoveRequest`](kanban-move-request.api.md). |
 | `Size` | [`AlderSize`](../enums.md#aldersize) | Read/write | `Medium` | `OneWay` | Gets or sets the size. Values / 取值 `Small`, `Medium`, `Large`. |

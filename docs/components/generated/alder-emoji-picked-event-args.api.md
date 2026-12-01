@@ -24,7 +24,7 @@ Related scenarios
 
 ## Gallery examples / Gallery 示例
 
-- [EmojiPicker AXAML](../../../samples/Alder.Avalonia.Gallery/Views/EmojiPickerExample.axaml) · [ViewModel · EmojiPickerViewModel.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/EmojiPickerViewModel.cs) · [Code-behind / 视图代码 · EmojiPickerExample.axaml.cs](../../../samples/Alder.Avalonia.Gallery/Views/EmojiPickerExample.axaml.cs) (related example / 相关示例)
+- [EmojiPicker AXAML](../../../samples/Alder.Avalonia.Gallery/Views/EmojiPickerExample.axaml) · [ViewModel · EmojiPickerViewModel.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/EmojiPickerViewModel.cs) · [Code-behind / 视图代码 · EmojiPickerExample.axaml.cs](../../../samples/Alder.Avalonia.Gallery/Views/EmojiPickerExample.axaml.cs) · [Supporting files / 示例依赖](../examples/emoji-picker.md) (related example / 相关示例)
 
 [Theme](../../guides/theming.md) · [Motion](../../guides/motion.md) · [Feedback](../../guides/feedback.md) · [MVVM](../../guides/mvvm-integration.md)
 
@@ -37,10 +37,10 @@ Defaults and binding modes come from Avalonia registration, before theme or styl
 | Property / 属性 | Type / 类型 | Access / 访问 | Default / 默认值 | Binding / 绑定 | Notes / 说明 |
 | --- | --- | --- | --- | --- | --- |
 | `Emoji` | `string` | Read-only | — | — | The exact emoji sequence chosen by the user. |
-| `Item` | `AlderEmoji` | Read-only | — | — | The entry selected from the catalog. |
+| `Item` | [`AlderEmoji`](alder-emoji.api.md) | Read-only | — | — | The entry selected from the catalog. |
 
 ## Declared methods and constructors / 声明的方法与构造器
 
 | Signature / 签名 | Notes / 说明 |
 | --- | --- |
-| `new AlderEmojiPickedEventArgs(AlderEmoji item, string emoji)` | — |
+| [`new AlderEmojiPickedEventArgs(AlderEmoji item, string emoji)`](alder-emoji.api.md) | — |

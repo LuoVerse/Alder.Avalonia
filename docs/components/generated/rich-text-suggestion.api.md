@@ -24,7 +24,7 @@ Related scenarios
 
 ## Gallery examples / Gallery 示例
 
-- [Gallery AXAML](../../../samples/Alder.Avalonia.Gallery/Views/RichTextEditorExample.axaml) · [ViewModel · RichTextEditorViewModel.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/RichTextEditorViewModel.cs) · [Code-behind / 视图代码 · RichTextEditorExample.axaml.cs](../../../samples/Alder.Avalonia.Gallery/Views/RichTextEditorExample.axaml.cs) (related example / 相关示例)
+- [Gallery AXAML](../../../samples/Alder.Avalonia.Gallery/Views/RichTextEditorExample.axaml) · [ViewModel · RichTextEditorViewModel.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/RichTextEditorViewModel.cs) · [Code-behind / 视图代码 · RichTextEditorExample.axaml.cs](../../../samples/Alder.Avalonia.Gallery/Views/RichTextEditorExample.axaml.cs) · [Supporting files / 示例依赖](../examples/rich-text-editor.md) (related example / 相关示例)
 
 [Theme](../../guides/theming.md) · [Motion](../../guides/motion.md) · [Feedback](../../guides/feedback.md) · [MVVM](../../guides/mvvm-integration.md)
 
@@ -37,7 +37,7 @@ Defaults and binding modes come from Avalonia registration, before theme or styl
 | Property / 属性 | Type / 类型 | Access / 访问 | Default / 默认值 | Binding / 绑定 | Notes / 说明 |
 | --- | --- | --- | --- | --- | --- |
 | `Description` | `string?` | Init | — | — | — |
-| `Execute` | `Action<AlderRichTextEditor>` | Init | — | — | — |
+| `Execute` | [`Action<AlderRichTextEditor>`](alder-rich-text-editor.api.md) | Init | — | — | — |
 | `IconResourceKey` | `string?` | Init | — | — | — |
 | `Keywords` | `string?` | Init | — | — | — |
 | `Title` | `string` | Init | — | — | — |
@@ -46,7 +46,7 @@ Defaults and binding modes come from Avalonia registration, before theme or styl
 
 | Signature / 签名 | Notes / 说明 |
 | --- | --- |
-| `RichTextSuggestion <Clone>$()` | — |
-| `bool Equals(RichTextSuggestion? other)` | — |
-| `new RichTextSuggestion(string Title, Action<AlderRichTextEditor> Execute)` | — |
-| `void Deconstruct(out string Title, out Action<AlderRichTextEditor> Execute)` | — |
+| [`RichTextSuggestion <Clone>$()`](rich-text-suggestion.api.md) | — |
+| [`bool Equals(RichTextSuggestion? other)`](rich-text-suggestion.api.md) | — |
+| [`new RichTextSuggestion(string Title, Action<AlderRichTextEditor> Execute)`](alder-rich-text-editor.api.md) | — |
+| [`void Deconstruct(out string Title, out Action<AlderRichTextEditor> Execute)`](alder-rich-text-editor.api.md) | — |

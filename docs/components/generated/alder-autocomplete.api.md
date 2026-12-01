@@ -6,7 +6,7 @@
 
 Presents filtered suggestions while the user edits a text value.
 
-**Base type / 基类** `AlderPicker`
+**Base type / 基类** [`AlderPicker`](alder-picker.api.md)
 
 ## Choose and integrate / 选型与接入
 
@@ -20,7 +20,7 @@ Presents filtered suggestions while the user edits a text value.
 
 ## Gallery examples / Gallery 示例
 
-- [Autocomplete AXAML](../../../samples/Alder.Avalonia.Gallery/Views/AutocompleteExample.axaml) · [ViewModel · AutocompleteViewModel.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/AutocompleteViewModel.cs) · [Code-behind / 视图代码 · AutocompleteExample.axaml.cs](../../../samples/Alder.Avalonia.Gallery/Views/AutocompleteExample.axaml.cs)
+- [Autocomplete AXAML](../../../samples/Alder.Avalonia.Gallery/Views/AutocompleteExample.axaml) · [ViewModel · AutocompleteViewModel.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/AutocompleteViewModel.cs) · [Code-behind / 视图代码 · AutocompleteExample.axaml.cs](../../../samples/Alder.Avalonia.Gallery/Views/AutocompleteExample.axaml.cs) · [Supporting files / 示例依赖](../examples/autocomplete.md)
 
 [Theme](../../guides/theming.md) · [Motion](../../guides/motion.md) · [Feedback](../../guides/feedback.md) · [MVVM](../../guides/mvvm-integration.md)
 

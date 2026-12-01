@@ -20,7 +20,7 @@ An interactive anchored preview that can open on hover, keyboard focus or a touc
 
 ## Gallery examples / Gallery 示例
 
-- [HoverCard AXAML](../../../samples/Alder.Avalonia.Gallery/Views/HoverCardExample.axaml) · [ViewModel · HoverCardViewModel.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/HoverCardViewModel.cs) · [Code-behind / 视图代码 · HoverCardExample.axaml.cs](../../../samples/Alder.Avalonia.Gallery/Views/HoverCardExample.axaml.cs)
+- [HoverCard AXAML](../../../samples/Alder.Avalonia.Gallery/Views/HoverCardExample.axaml) · [ViewModel · HoverCardViewModel.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/HoverCardViewModel.cs) · [Code-behind / 视图代码 · HoverCardExample.axaml.cs](../../../samples/Alder.Avalonia.Gallery/Views/HoverCardExample.axaml.cs) · [Supporting files / 示例依赖](../examples/hover-card.md)
 
 [Theme](../../guides/theming.md) · [Motion](../../guides/motion.md) · [Feedback](../../guides/feedback.md) · [MVVM](../../guides/mvvm-integration.md)
 

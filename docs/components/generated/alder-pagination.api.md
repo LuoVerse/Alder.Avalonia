@@ -20,7 +20,7 @@ One-based page navigation. CurrentPage is zero when PageCount is zero.
 
 ## Gallery examples / Gallery 示例
 
-- [Pagination AXAML](../../../samples/Alder.Avalonia.Gallery/Views/PaginationExample.axaml) · [ViewModel · PaginationViewModel.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/PaginationViewModel.cs) · [Code-behind / 视图代码 · PaginationExample.axaml.cs](../../../samples/Alder.Avalonia.Gallery/Views/PaginationExample.axaml.cs)
+- [Pagination AXAML](../../../samples/Alder.Avalonia.Gallery/Views/PaginationExample.axaml) · [ViewModel · PaginationViewModel.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/PaginationViewModel.cs) · [Code-behind / 视图代码 · PaginationExample.axaml.cs](../../../samples/Alder.Avalonia.Gallery/Views/PaginationExample.axaml.cs) · [Supporting files / 示例依赖](../examples/pagination.md)
 
 [Theme](../../guides/theming.md) · [Motion](../../guides/motion.md) · [Feedback](../../guides/feedback.md) · [MVVM](../../guides/mvvm-integration.md)
 
@@ -43,7 +43,7 @@ Defaults and binding modes come from Avalonia registration, before theme or styl
 | `NextIcon` | `Geometry?` | Read/write | `null` | `OneWay` | The geometry used for the next icon. |
 | `NextText` | `string` | Read/write | `"Next"` | `OneWay` | The label for navigating to the next page. |
 | `PageCount` | `int` | Read/write | `1` | `OneWay` | The number of available pages. |
-| `PageItems` | `IReadOnlyList<AlderPaginationItem>?` | Read/write | `null` | `OneWay` | The generated pagination entries, including ellipses where pages are collapsed. |
+| `PageItems` | [`IReadOnlyList<AlderPaginationItem>?`](alder-pagination-item.api.md) | Read/write | `null` | `OneWay` | The generated pagination entries, including ellipses where pages are collapsed. |
 | `PageNameFormat` | `string` | Read/write | `"Page {0}"` | `OneWay` | The format string used for a page button's accessible name. |
 | `PreviousIcon` | `Geometry?` | Read/write | `null` | `OneWay` | The geometry used for the previous icon. |
 | `PreviousText` | `string` | Read/write | `"Previous"` | `OneWay` | The label for navigating to the previous page. |

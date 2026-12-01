@@ -20,7 +20,7 @@ A responsive navigation bar that can track a separate scroll surface.
 
 ## Gallery examples / Gallery 示例
 
-- [Navbar AXAML](../../../samples/Alder.Avalonia.Gallery/Views/NavbarExample.axaml) · [ViewModel · NavbarViewModel.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/NavbarViewModel.cs) · [Code-behind / 视图代码 · NavbarExample.axaml.cs](../../../samples/Alder.Avalonia.Gallery/Views/NavbarExample.axaml.cs)
+- [Navbar AXAML](../../../samples/Alder.Avalonia.Gallery/Views/NavbarExample.axaml) · [ViewModel · NavbarViewModel.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/NavbarViewModel.cs) · [Code-behind / 视图代码 · NavbarExample.axaml.cs](../../../samples/Alder.Avalonia.Gallery/Views/NavbarExample.axaml.cs) · [Supporting files / 示例依赖](../examples/navbar.md)
 
 [Theme](../../guides/theming.md) · [Motion](../../guides/motion.md) · [Feedback](../../guides/feedback.md) · [MVVM](../../guides/mvvm-integration.md)
 
@@ -46,7 +46,7 @@ Defaults and binding modes come from Avalonia registration, before theme or styl
 | `IsMenuOpen` | `bool` | Read/write | `false` | `TwoWay` | Whether the navigation menu is requested open. |
 | `IsScrollHidden` | `bool` | Read-only | — | — | Whether the header is currently hidden because of scrolling. |
 | `Menu` | `object?` | Read/write | `null` | `OneWay` | The content shown when the compact menu is open. |
-| `NavigateCommand` | `ICommand?` | Read/write | `null` | `OneWay` | The command notified of navigation from a navbar item. |
+| `NavigateCommand` | `ICommand?` | Read/write | `null` | `OneWay` | The command notified of navigation from a navbar item. Command argument / 命令参数 `string`. |
 | `Navigation` | `object?` | Read/write | `null` | `OneWay` | The primary navigation content presented at full header width. |
 | `Position` | [`AlderNavbarPosition`](../enums.md#aldernavbarposition) | Read/write | `Sticky` | `OneWay` | Sticky and floating bars stay at the top of an enclosing scroll viewer. Floating adds inset chrome. Values / 取值 `Sticky`, `Static`, `Floating`. |
 | `ScrollHost` | `ScrollViewer?` | Read/write | `null` | `OneWay` | The scroll viewer monitored for header visibility changes. |

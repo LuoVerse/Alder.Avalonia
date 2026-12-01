@@ -6,7 +6,7 @@
 
 Coordinates the checked keys of a group of checkboxes.
 
-**Base type / 基类** `AlderChoiceGroup`
+**Base type / 基类** [`AlderChoiceGroup`](alder-choice-group.api.md)
 
 ## Choose and integrate / 选型与接入
 
@@ -20,7 +20,7 @@ Coordinates the checked keys of a group of checkboxes.
 
 ## Gallery examples / Gallery 示例
 
-- [CheckBox AXAML](../../../samples/Alder.Avalonia.Gallery/Views/CheckBoxExample.axaml) · [ViewModel · CheckBoxViewModel.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/CheckBoxViewModel.cs) · [Code-behind / 视图代码 · CheckBoxExample.axaml.cs](../../../samples/Alder.Avalonia.Gallery/Views/CheckBoxExample.axaml.cs)
+- [CheckBox AXAML](../../../samples/Alder.Avalonia.Gallery/Views/CheckBoxExample.axaml) · [ViewModel · CheckBoxViewModel.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/CheckBoxViewModel.cs) · [Code-behind / 视图代码 · CheckBoxExample.axaml.cs](../../../samples/Alder.Avalonia.Gallery/Views/CheckBoxExample.axaml.cs) · [Supporting files / 示例依赖](../examples/check-box.md)
 
 [Theme](../../guides/theming.md) · [Motion](../../guides/motion.md) · [Feedback](../../guides/feedback.md) · [MVVM](../../guides/mvvm-integration.md)
 

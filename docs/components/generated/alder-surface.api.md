@@ -20,7 +20,7 @@ A themed container whose surface variant is available to descendant controls.
 
 ## Gallery examples / Gallery 示例
 
-- [Surface AXAML](../../../samples/Alder.Avalonia.Gallery/Views/SurfaceExample.axaml) · [ViewModel · LayoutViewModel.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/LayoutViewModel.cs) · [Code-behind / 视图代码 · SurfaceExample.axaml.cs](../../../samples/Alder.Avalonia.Gallery/Views/SurfaceExample.axaml.cs)
+- [Surface AXAML](../../../samples/Alder.Avalonia.Gallery/Views/SurfaceExample.axaml) · [ViewModel · LayoutViewModel.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/LayoutViewModel.cs) · [Code-behind / 视图代码 · SurfaceExample.axaml.cs](../../../samples/Alder.Avalonia.Gallery/Views/SurfaceExample.axaml.cs) · [Supporting files / 示例依赖](../examples/surface.md)
 
 [Theme](../../guides/theming.md) · [Motion](../../guides/motion.md) · [Feedback](../../guides/feedback.md) · [MVVM](../../guides/mvvm-integration.md)
 
@@ -42,4 +42,4 @@ Defaults and binding modes come from Avalonia registration, before theme or styl
 
 | Signature / 签名 | Notes / 说明 |
 | --- | --- |
-| `static SurfaceVariant GetContextVariant(StyledElement element)` | Gets the effective surface variant inherited by a descendant. |
+| [`static SurfaceVariant GetContextVariant(StyledElement element)`](../enums.md#surfacevariant) | Gets the effective surface variant inherited by a descendant. |

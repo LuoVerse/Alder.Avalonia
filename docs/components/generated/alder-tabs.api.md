@@ -20,8 +20,8 @@ A TabControl with a scrollable tab strip and a shared selection indicator.
 
 ## Gallery examples / Gallery 示例
 
-- [MorphingTabs AXAML](../../../samples/Alder.Avalonia.Gallery/Views/MorphingTabsExample.axaml) · [ViewModel · MorphingTabsViewModel.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/MorphingTabsViewModel.cs) · [Code-behind / 视图代码 · MorphingTabsExample.axaml.cs](../../../samples/Alder.Avalonia.Gallery/Views/MorphingTabsExample.axaml.cs)
-- [Tabs AXAML](../../../samples/Alder.Avalonia.Gallery/Views/TabsExample.axaml) · [ViewModel · TabsViewModel.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/TabsViewModel.cs) · [Code-behind / 视图代码 · TabsExample.axaml.cs](../../../samples/Alder.Avalonia.Gallery/Views/TabsExample.axaml.cs)
+- [MorphingTabs AXAML](../../../samples/Alder.Avalonia.Gallery/Views/MorphingTabsExample.axaml) · [ViewModel · MorphingTabsViewModel.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/MorphingTabsViewModel.cs) · [Code-behind / 视图代码 · MorphingTabsExample.axaml.cs](../../../samples/Alder.Avalonia.Gallery/Views/MorphingTabsExample.axaml.cs) · [Supporting files / 示例依赖](../examples/morphing-tabs.md)
+- [Tabs AXAML](../../../samples/Alder.Avalonia.Gallery/Views/TabsExample.axaml) · [ViewModel · TabsViewModel.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/TabsViewModel.cs) · [Code-behind / 视图代码 · TabsExample.axaml.cs](../../../samples/Alder.Avalonia.Gallery/Views/TabsExample.axaml.cs) · [Supporting files / 示例依赖](../examples/tabs.md)
 
 [Theme](../../guides/theming.md) · [Motion](../../guides/motion.md) · [Feedback](../../guides/feedback.md) · [MVVM](../../guides/mvvm-integration.md)
 
@@ -33,7 +33,7 @@ Defaults and binding modes come from Avalonia registration, before theme or styl
 
 | Property / 属性 | Type / 类型 | Access / 访问 | Default / 默认值 | Binding / 绑定 | Notes / 说明 |
 | --- | --- | --- | --- | --- | --- |
-| `CloseTabCommand` | `ICommand?` | Read/write | `null` | `OneWay` | Closes a tab. The command receives the corresponding item from the source collection. |
+| `CloseTabCommand` | `ICommand?` | Read/write | `null` | `OneWay` | Closes a tab. The command receives the corresponding item from the source collection. Command argument / 命令参数 `tab item / 页签数据项`. |
 | `ContentTemplate` | `IDataTemplate?` | Read/write | `null` | `OneWay` | — |
 | `FillTabStrip` | `bool` | Read/write | `true` | `OneWay` | Whether the headers share the available tab strip width. |
 | `HeaderAlignment` | [`AlderTabAlignment`](../enums.md#aldertabalignment) | Read/write | `Center` | `OneWay` | The placement of headers within the tab strip. Values / 取值 `Start`, `Center`, `End`. |
@@ -42,7 +42,7 @@ Defaults and binding modes come from Avalonia registration, before theme or styl
 | `Items` | `ItemCollection` | Read-only | — | — | — |
 | `ItemsPanel` | `ITemplate<Panel?>` | Read/write | — | `OneWay` | — |
 | `ItemsSource` | `IEnumerable?` | Read/write | `null` | `OneWay` | — |
-| `ReorderTabCommand` | `ICommand?` | Read/write | `null` | `OneWay` | Reorders the source collection using a AlderTabReorderRequest. |
+| `ReorderTabCommand` | `ICommand?` | Read/write | `null` | `OneWay` | Reorders the source collection using a AlderTabReorderRequest. Command argument / 命令参数 [`AlderTabReorderRequest`](alder-tab-reorder-request.api.md). |
 | `SelectedIndex` | `int` | Read/write | — | `TwoWay` | — |
 | `SelectedItem` | `object?` | Read/write | — | `TwoWay` | — |
 | `SelectedValue` | `object?` | Read/write | `null` | `TwoWay` | — |

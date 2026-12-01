@@ -24,7 +24,7 @@ Related scenarios
 
 ## Gallery examples / Gallery 示例
 
-- [Tag AXAML](../../../samples/Alder.Avalonia.Gallery/Views/TagExample.axaml) · [ViewModel · TagViewModel.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/TagViewModel.cs) · [Code-behind / 视图代码 · TagExample.axaml.cs](../../../samples/Alder.Avalonia.Gallery/Views/TagExample.axaml.cs) (related example / 相关示例)
+- [Tag AXAML](../../../samples/Alder.Avalonia.Gallery/Views/TagExample.axaml) · [ViewModel · TagViewModel.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/TagViewModel.cs) · [Code-behind / 视图代码 · TagExample.axaml.cs](../../../samples/Alder.Avalonia.Gallery/Views/TagExample.axaml.cs) · [Supporting files / 示例依赖](../examples/tag.md) (related example / 相关示例)
 
 [Theme](../../guides/theming.md) · [Motion](../../guides/motion.md) · [Feedback](../../guides/feedback.md) · [MVVM](../../guides/mvvm-integration.md)
 
@@ -39,4 +39,4 @@ Defaults and binding modes come from Avalonia registration, before theme or styl
 | `Index` | `int` | Read-only | — | — | Gets the index at the time of the request, or -1 for a standalone tag. |
 | `Item` | `object?` | Read-only | — | — | Gets the source item, or the tag itself for standalone and inline tags. |
 | `Source` | `object?` | Read/write | — | — | — |
-| `Tag` | `AlderTag` | Read-only | — | — | Gets the tag that initiated the request. |
+| `Tag` | [`AlderTag`](alder-tag.api.md) | Read-only | — | — | Gets the tag that initiated the request. |

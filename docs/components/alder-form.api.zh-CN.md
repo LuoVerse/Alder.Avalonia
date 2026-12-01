@@ -39,3 +39,5 @@
 验证空值提交、第一个错误的焦点、等待期间防重复提交，以及保留草稿的重试。业务校验由 ViewModel 暴露，可使用 INotifyDataErrorInfo。
 
 [完整 AXAML 和 ViewModel](../../docs/guides/mvvm-integration.zh-CN.md#复制带校验的保存表单) · [Gallery 示例](../../samples/Alder.Avalonia.Gallery/Views/FormExample.axaml) · [API 源码](../../src/Alder.Avalonia/Controls/Forms/AlderForm.cs)
+
+[完整属性、事件和命令参数](generated/alder-form.api.md)

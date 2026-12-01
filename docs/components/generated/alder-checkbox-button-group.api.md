@@ -6,7 +6,7 @@
 
 Arranges checkbox cards and keeps their checked state synchronized with the selected keys.
 
-**Base type / 基类** `AlderChoiceGroup`
+**Base type / 基类** [`AlderChoiceGroup`](alder-choice-group.api.md)
 
 ## Choose and integrate / 选型与接入
 
@@ -20,7 +20,7 @@ Arranges checkbox cards and keeps their checked state synchronized with the sele
 
 ## Gallery examples / Gallery 示例
 
-- [CheckboxButtonGroup AXAML](../../../samples/Alder.Avalonia.Gallery/Views/CheckboxButtonGroupExample.axaml) · [ViewModel · CheckboxButtonGroupViewModel.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/CheckboxButtonGroupViewModel.cs) · [Code-behind / 视图代码 · CheckboxButtonGroupExample.axaml.cs](../../../samples/Alder.Avalonia.Gallery/Views/CheckboxButtonGroupExample.axaml.cs)
+- [CheckboxButtonGroup AXAML](../../../samples/Alder.Avalonia.Gallery/Views/CheckboxButtonGroupExample.axaml) · [ViewModel · CheckboxButtonGroupViewModel.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/CheckboxButtonGroupViewModel.cs) · [Code-behind / 视图代码 · CheckboxButtonGroupExample.axaml.cs](../../../samples/Alder.Avalonia.Gallery/Views/CheckboxButtonGroupExample.axaml.cs) · [Supporting files / 示例依赖](../examples/checkbox-button-group.md)
 
 [Theme](../../guides/theming.md) · [Motion](../../guides/motion.md) · [Feedback](../../guides/feedback.md) · [MVVM](../../guides/mvvm-integration.md)
 

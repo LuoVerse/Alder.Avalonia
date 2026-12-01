@@ -24,7 +24,7 @@ Related scenarios
 
 ## Gallery examples / Gallery 示例
 
-- [Notification AXAML](../../../samples/Alder.Avalonia.Gallery/Views/NotificationExample.axaml) · [ViewModel · NotificationViewModel.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/NotificationViewModel.cs) · [Code-behind / 视图代码 · NotificationExample.axaml.cs](../../../samples/Alder.Avalonia.Gallery/Views/NotificationExample.axaml.cs)
+- [Notification AXAML](../../../samples/Alder.Avalonia.Gallery/Views/NotificationExample.axaml) · [ViewModel · NotificationViewModel.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/NotificationViewModel.cs) · [Code-behind / 视图代码 · NotificationExample.axaml.cs](../../../samples/Alder.Avalonia.Gallery/Views/NotificationExample.axaml.cs) · [Supporting files / 示例依赖](../examples/notification.md)
 
 [Theme](../../guides/theming.md) · [Motion](../../guides/motion.md) · [Feedback](../../guides/feedback.md) · [MVVM](../../guides/mvvm-integration.md)
 

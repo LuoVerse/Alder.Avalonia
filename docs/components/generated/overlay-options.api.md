@@ -24,7 +24,7 @@ Related scenarios
 
 ## Gallery examples / Gallery 示例
 
-- [Sheet AXAML](../../../samples/Alder.Avalonia.Gallery/Views/SheetExample.axaml) · [ViewModel · SheetViewModel.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/SheetViewModel.cs) · [Code-behind / 视图代码 · SheetExample.axaml.cs](../../../samples/Alder.Avalonia.Gallery/Views/SheetExample.axaml.cs) (related example / 相关示例)
+- [Sheet AXAML](../../../samples/Alder.Avalonia.Gallery/Views/SheetExample.axaml) · [ViewModel · SheetViewModel.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/SheetViewModel.cs) · [Code-behind / 视图代码 · SheetExample.axaml.cs](../../../samples/Alder.Avalonia.Gallery/Views/SheetExample.axaml.cs) · [Supporting files / 示例依赖](../examples/sheet.md) (related example / 相关示例)
 
 [Theme](../../guides/theming.md) · [Motion](../../guides/motion.md) · [Feedback](../../guides/feedback.md) · [MVVM](../../guides/mvvm-integration.md)
 
@@ -36,7 +36,7 @@ Defaults and binding modes come from Avalonia registration, before theme or styl
 
 | Property / 属性 | Type / 类型 | Access / 访问 | Default / 默认值 | Binding / 绑定 | Notes / 说明 |
 | --- | --- | --- | --- | --- | --- |
-| `Animation` | `DialogAnimation?` | Init | — | — | Custom opening and closing motion. Null uses the presentation's default. |
+| `Animation` | [`DialogAnimation?`](dialog-animation.api.md) | Init | — | — | Custom opening and closing motion. Null uses the presentation's default. |
 | `Backdrop` | [`DialogBackdrop`](../enums.md#dialogbackdrop) | Init | — | — | The treatment applied to the host behind the overlay. Values / 取值 `Opaque`, `Blur`, `Transparent`. |
 | `BackdropBrush` | `IBrush?` | Init | — | — | Overrides the tint drawn above the optional background blur. |
 | `Buttons` | [`DialogButtons`](../enums.md#dialogbuttons) | Init | — | — | The predefined response buttons available in the footer. Values / 取值 `None`, `OK`, `OKCancel`, `YesNo`, `YesNoCancel`. |
@@ -56,5 +56,5 @@ Defaults and binding modes come from Avalonia registration, before theme or styl
 
 | Signature / 签名 | Notes / 说明 |
 | --- | --- |
-| `OverlayOptions <Clone>$()` | — |
-| `bool Equals(OverlayOptions? other)` | — |
+| [`OverlayOptions <Clone>$()`](overlay-options.api.md) | — |
+| [`bool Equals(OverlayOptions? other)`](overlay-options.api.md) | — |

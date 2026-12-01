@@ -20,7 +20,7 @@ A compact section navigator. Attach AnchorKey to headings in its ScrollHost, or 
 
 ## Gallery examples / Gallery 示例
 
-- [FloatingToc AXAML](../../../samples/Alder.Avalonia.Gallery/Views/FloatingTocExample.axaml) · [ViewModel · FloatingTocViewModel.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/FloatingTocViewModel.cs) · [Code-behind / 视图代码 · FloatingTocExample.axaml.cs](../../../samples/Alder.Avalonia.Gallery/Views/FloatingTocExample.axaml.cs)
+- [FloatingToc AXAML](../../../samples/Alder.Avalonia.Gallery/Views/FloatingTocExample.axaml) · [ViewModel · FloatingTocViewModel.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/FloatingTocViewModel.cs) · [Code-behind / 视图代码 · FloatingTocExample.axaml.cs](../../../samples/Alder.Avalonia.Gallery/Views/FloatingTocExample.axaml.cs) · [Supporting files / 示例依赖](../examples/floating-toc.md)
 
 [Theme](../../guides/theming.md) · [Motion](../../guides/motion.md) · [Feedback](../../guides/feedback.md) · [MVVM](../../guides/mvvm-integration.md)
 
@@ -39,9 +39,9 @@ Defaults and binding modes come from Avalonia registration, before theme or styl
 | `Header` | `string?` | Read/write | `null` | `OneWay` | The optional content displayed in the header. |
 | `IsLightDismissEnabled` | `bool` | Read/write | `true` | `OneWay` | Whether an interaction outside the surface may dismiss it. |
 | `IsOpen` | `bool` | Read/write | `false` | `TwoWay` | Whether the surface is open. |
-| `Items` | `AvaloniaList<AlderTocEntry>` | Read-only | — | — | The inline collection of heading entries. |
-| `ItemsSource` | `IEnumerable<AlderTocEntry>?` | Read/write | `null` | `OneWay` | The external source of heading entries used in place of the inline collection. |
-| `NavigateCommand` | `ICommand?` | Read/write | `null` | `OneWay` | The optional command used to navigate to a heading. |
+| `Items` | [`AvaloniaList<AlderTocEntry>`](alder-toc-entry.api.md) | Read-only | — | — | The inline collection of heading entries. |
+| `ItemsSource` | [`IEnumerable<AlderTocEntry>?`](alder-toc-entry.api.md) | Read/write | `null` | `OneWay` | The external source of heading entries used in place of the inline collection. |
+| `NavigateCommand` | `ICommand?` | Read/write | `null` | `OneWay` | The optional command used to navigate to a heading. Command argument / 命令参数 `string`. |
 | `OpenDelay` | `TimeSpan` | Read/write | `00:00:00.2000000` | `OneWay` | The delay before the hover trigger opens the surface. |
 | `Placement` | [`FloatingTocPlacement`](../enums.md#floatingtocplacement) | Read/write | `Right` | `OneWay` | The left or right viewport edge used for the table of contents. Values / 取值 `Left`, `Right`. |
 | `ScrollHost` | `ScrollViewer?` | Read/write | `null` | `OneWay` | The scroll viewer that contains the tracked anchors. |

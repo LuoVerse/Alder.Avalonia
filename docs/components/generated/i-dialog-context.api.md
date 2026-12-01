@@ -24,7 +24,7 @@ Related scenarios
 
 ## Gallery examples / Gallery 示例
 
-- [Dialog AXAML](../../../samples/Alder.Avalonia.Gallery/Views/DialogExample.axaml) · [ViewModel · DialogViewModel.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/DialogViewModel.cs) · [Code-behind / 视图代码 · DialogExample.axaml.cs](../../../samples/Alder.Avalonia.Gallery/Views/DialogExample.axaml.cs) (related example / 相关示例)
+- [Dialog AXAML](../../../samples/Alder.Avalonia.Gallery/Views/DialogExample.axaml) · [ViewModel · DialogViewModel.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/DialogViewModel.cs) · [Code-behind / 视图代码 · DialogExample.axaml.cs](../../../samples/Alder.Avalonia.Gallery/Views/DialogExample.axaml.cs) · [Supporting files / 示例依赖](../examples/dialog.md) (related example / 相关示例)
 
 [Theme](../../guides/theming.md) · [Motion](../../guides/motion.md) · [Feedback](../../guides/feedback.md) · [MVVM](../../guides/mvvm-integration.md)
 
@@ -34,4 +34,4 @@ Related scenarios
 
 | Signature / 签名 | Notes / 说明 |
 | --- | --- |
-| `RequestClose (EventHandler<DialogResult>)` | Raised by the dialog content to request dismissal with a result. |
+| [`RequestClose (EventHandler<DialogResult>)`](../enums.md#dialogresult) | Raised by the dialog content to request dismissal with a result. |

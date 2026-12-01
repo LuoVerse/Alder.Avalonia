@@ -6,7 +6,7 @@
 
 Coordinates the selected keys of a group of toggle buttons.
 
-**Base type / 基类** `AlderChoiceGroup`
+**Base type / 基类** [`AlderChoiceGroup`](alder-choice-group.api.md)
 
 ## Choose and integrate / 选型与接入
 
@@ -24,7 +24,7 @@ Related scenarios
 
 ## Gallery examples / Gallery 示例
 
-- [ToggleButton AXAML](../../../samples/Alder.Avalonia.Gallery/Views/ToggleButtonExample.axaml) · [ViewModel · ToggleButtonViewModel.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/ToggleButtonViewModel.cs) · [Code-behind / 视图代码 · ToggleButtonExample.axaml.cs](../../../samples/Alder.Avalonia.Gallery/Views/ToggleButtonExample.axaml.cs)
+- [ToggleButton AXAML](../../../samples/Alder.Avalonia.Gallery/Views/ToggleButtonExample.axaml) · [ViewModel · ToggleButtonViewModel.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/ToggleButtonViewModel.cs) · [Code-behind / 视图代码 · ToggleButtonExample.axaml.cs](../../../samples/Alder.Avalonia.Gallery/Views/ToggleButtonExample.axaml.cs) · [Supporting files / 示例依赖](../examples/toggle-button.md)
 
 [Theme](../../guides/theming.md) · [Motion](../../guides/motion.md) · [Feedback](../../guides/feedback.md) · [MVVM](../../guides/mvvm-integration.md)
 

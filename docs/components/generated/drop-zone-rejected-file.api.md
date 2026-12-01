@@ -22,7 +22,7 @@ Related scenarios
 
 ## Gallery examples / Gallery 示例
 
-- [DropZone AXAML](../../../samples/Alder.Avalonia.Gallery/Views/DropZoneExample.axaml) · [ViewModel · DropZoneViewModel.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/DropZoneViewModel.cs) · [Code-behind / 视图代码 · DropZoneExample.axaml.cs](../../../samples/Alder.Avalonia.Gallery/Views/DropZoneExample.axaml.cs) (related example / 相关示例)
+- [DropZone AXAML](../../../samples/Alder.Avalonia.Gallery/Views/DropZoneExample.axaml) · [ViewModel · DropZoneViewModel.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/DropZoneViewModel.cs) · [Code-behind / 视图代码 · DropZoneExample.axaml.cs](../../../samples/Alder.Avalonia.Gallery/Views/DropZoneExample.axaml.cs) · [Supporting files / 示例依赖](../examples/drop-zone.md) (related example / 相关示例)
 
 [Theme](../../guides/theming.md) · [Motion](../../guides/motion.md) · [Feedback](../../guides/feedback.md) · [MVVM](../../guides/mvvm-integration.md)
 
@@ -41,7 +41,7 @@ Defaults and binding modes come from Avalonia registration, before theme or styl
 
 | Signature / 签名 | Notes / 说明 |
 | --- | --- |
-| `DropZoneRejectedFile <Clone>$()` | — |
-| `bool Equals(DropZoneRejectedFile? other)` | — |
-| `new DropZoneRejectedFile(IStorageItem? Item, DropZoneFileError Error)` | — |
-| `void Deconstruct(out IStorageItem? Item, out DropZoneFileError Error)` | — |
+| [`DropZoneRejectedFile <Clone>$()`](drop-zone-rejected-file.api.md) | — |
+| [`bool Equals(DropZoneRejectedFile? other)`](drop-zone-rejected-file.api.md) | — |
+| [`new DropZoneRejectedFile(IStorageItem? Item, DropZoneFileError Error)`](../enums.md#dropzonefileerror) | — |
+| [`void Deconstruct(out IStorageItem? Item, out DropZoneFileError Error)`](../enums.md#dropzonefileerror) | — |

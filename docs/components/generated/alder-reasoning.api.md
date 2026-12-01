@@ -6,7 +6,7 @@
 
 An expandable summary of an explicitly supplied reasoning trace.
 
-**Base type / 基类** `AlderDisclosure`
+**Base type / 基类** [`AlderDisclosure`](alder-disclosure.api.md)
 
 ## Choose and integrate / 选型与接入
 
@@ -20,7 +20,7 @@ An expandable summary of an explicitly supplied reasoning trace.
 
 ## Gallery examples / Gallery 示例
 
-- [Reasoning AXAML](../../../samples/Alder.Avalonia.Gallery/Views/ReasoningExample.axaml) · [ViewModel · AiExampleViewModel.Chain.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/AiExampleViewModel.Chain.cs) · [ViewModel · AiExampleViewModel.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/AiExampleViewModel.cs) · [Sample data / 示例依赖 · AiCitation.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/AiCitation.cs) · [Code-behind / 视图代码 · ReasoningExample.axaml.cs](../../../samples/Alder.Avalonia.Gallery/Views/ReasoningExample.axaml.cs)
+- [Reasoning AXAML](../../../samples/Alder.Avalonia.Gallery/Views/ReasoningExample.axaml) · [ViewModel · AiExampleViewModel.Chain.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/AiExampleViewModel.Chain.cs) · [ViewModel · AiExampleViewModel.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/AiExampleViewModel.cs) · [Sample data / 示例依赖 · AiCitation.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/AiCitation.cs) · [Code-behind / 视图代码 · ReasoningExample.axaml.cs](../../../samples/Alder.Avalonia.Gallery/Views/ReasoningExample.axaml.cs) · [Supporting files / 示例依赖](../examples/reasoning.md)
 
 [Theme](../../guides/theming.md) · [Motion](../../guides/motion.md) · [Feedback](../../guides/feedback.md) · [MVVM](../../guides/mvvm-integration.md)
 

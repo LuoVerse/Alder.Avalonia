@@ -20,7 +20,7 @@ A shared card that wraps its metrics into fewer columns as the available width d
 
 ## Gallery examples / Gallery 示例
 
-- [Kpi AXAML](../../../samples/Alder.Avalonia.Gallery/Views/KpiExample.axaml) · [ViewModel · ProDataDisplayViewModel.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/ProDataDisplayViewModel.cs) · [Code-behind / 视图代码 · KpiExample.axaml.cs](../../../samples/Alder.Avalonia.Gallery/Views/KpiExample.axaml.cs)
+- [Kpi AXAML](../../../samples/Alder.Avalonia.Gallery/Views/KpiExample.axaml) · [ViewModel · ProDataDisplayViewModel.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/ProDataDisplayViewModel.cs) · [Code-behind / 视图代码 · KpiExample.axaml.cs](../../../samples/Alder.Avalonia.Gallery/Views/KpiExample.axaml.cs) · [Supporting files / 示例依赖](../examples/kpi.md)
 
 [Theme](../../guides/theming.md) · [Motion](../../guides/motion.md) · [Feedback](../../guides/feedback.md) · [MVVM](../../guides/mvvm-integration.md)
 

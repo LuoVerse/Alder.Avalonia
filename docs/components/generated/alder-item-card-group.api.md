@@ -20,7 +20,7 @@ A set of item cards with a shared surface and a responsive list or grid layout.
 
 ## Gallery examples / Gallery 示例
 
-- [ItemCard AXAML](../../../samples/Alder.Avalonia.Gallery/Views/ItemCardExample.axaml) · [ViewModel · ProDataDisplayViewModel.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/ProDataDisplayViewModel.cs) · [Code-behind / 视图代码 · ItemCardExample.axaml.cs](../../../samples/Alder.Avalonia.Gallery/Views/ItemCardExample.axaml.cs)
+- [ItemCard AXAML](../../../samples/Alder.Avalonia.Gallery/Views/ItemCardExample.axaml) · [ViewModel · ProDataDisplayViewModel.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/ProDataDisplayViewModel.cs) · [Code-behind / 视图代码 · ItemCardExample.axaml.cs](../../../samples/Alder.Avalonia.Gallery/Views/ItemCardExample.axaml.cs) · [Supporting files / 示例依赖](../examples/item-card.md)
 
 [Theme](../../guides/theming.md) · [Motion](../../guides/motion.md) · [Feedback](../../guides/feedback.md) · [MVVM](../../guides/mvvm-integration.md)
 

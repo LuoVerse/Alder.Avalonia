@@ -22,7 +22,7 @@ Related scenarios
 
 ## Gallery examples / Gallery 示例
 
-- [Workflow Editor / WorkflowEditor AXAML](../../../samples/Alder.Avalonia.Gallery/Views/WorkflowEditorExample.axaml) · [ViewModel · WorkflowEditorViewModel.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/WorkflowEditorViewModel.cs) · [Sample data / 示例依赖 · WorkflowExampleData.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/WorkflowExampleData.cs) · [Code-behind / 视图代码 · WorkflowEditorExample.axaml.cs](../../../samples/Alder.Avalonia.Gallery/Views/WorkflowEditorExample.axaml.cs) (related example / 相关示例)
+- [Workflow Editor / WorkflowEditor AXAML](../../../samples/Alder.Avalonia.Gallery/Views/WorkflowEditorExample.axaml) · [ViewModel · WorkflowEditorViewModel.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/WorkflowEditorViewModel.cs) · [Sample data / 示例依赖 · WorkflowExampleData.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/WorkflowExampleData.cs) · [Code-behind / 视图代码 · WorkflowEditorExample.axaml.cs](../../../samples/Alder.Avalonia.Gallery/Views/WorkflowEditorExample.axaml.cs) · [Supporting files / 示例依赖](../examples/workflow-editor.md) (related example / 相关示例)
 
 [Theme](../../guides/theming.md) · [Motion](../../guides/motion.md) · [Feedback](../../guides/feedback.md) · [MVVM](../../guides/mvvm-integration.md)
 
@@ -34,16 +34,16 @@ Defaults and binding modes come from Avalonia registration, before theme or styl
 
 | Property / 属性 | Type / 类型 | Access / 访问 | Default / 默认值 | Binding / 绑定 | Notes / 说明 |
 | --- | --- | --- | --- | --- | --- |
-| `Assignee` | `AlderWorkflowAssignee?` | Init | — | — | The selection for a single approval node. |
-| `Condition` | `AlderWorkflowCondition?` | Init | — | — | The rule for a condition node. |
+| `Assignee` | [`AlderWorkflowAssignee?`](alder-workflow-assignee.api.md) | Init | — | — | The selection for a single approval node. |
+| `Condition` | [`AlderWorkflowCondition?`](alder-workflow-condition.api.md) | Init | — | — | The rule for a condition node. |
 | `CopyRecipientKind` | [`WorkflowAssigneeKind?`](../enums.md#workflowassigneekind) | Init | — | — | The directory used by a copy node. Values / 取值 `Role`, `Person`. |
-| `CopyRecipients` | `ImmutableArray<AlderWorkflowAssignee>` | Init | — | — | Recipients selected for a copy node. |
-| `Deadline` | `AlderWorkflowDeadline?` | Init | — | — | The deadline settings for an approval node. |
+| `CopyRecipients` | [`ImmutableArray<AlderWorkflowAssignee>`](alder-workflow-assignee.api.md) | Init | — | — | Recipients selected for a copy node. |
+| `Deadline` | [`AlderWorkflowDeadline?`](alder-workflow-deadline.api.md) | Init | — | — | The deadline settings for an approval node. |
 | `Id` | `Guid` | Init | — | — | The stable node identifier used by edges. |
 | `Kind` | [`WorkflowNodeKind`](../enums.md#workflownodekind) | Init | — | — | The node's role in the graph. Values / 取值 `Start`, `SingleApproval`, `Countersign`, `Condition`, `Copy`, `End`. |
 | `LegacyRecipients` | `string?` | Init | — | — | An unresolved free-text recipient list from an older definition. |
 | `Name` | `string` | Init | — | — | The node's display name. |
-| `Signers` | `ImmutableArray<AlderWorkflowAssignee>` | Init | — | — | The individual signers of a countersign node. |
+| `Signers` | [`ImmutableArray<AlderWorkflowAssignee>`](alder-workflow-assignee.api.md) | Init | — | — | The individual signers of a countersign node. |
 | `X` | `double` | Init | — | — | The horizontal canvas position in DIPs. |
 | `Y` | `double` | Init | — | — | The vertical canvas position in DIPs. |
 
@@ -51,7 +51,7 @@ Defaults and binding modes come from Avalonia registration, before theme or styl
 
 | Signature / 签名 | Notes / 说明 |
 | --- | --- |
-| `AlderWorkflowNode <Clone>$()` | — |
-| `bool Equals(AlderWorkflowNode? other)` | — |
-| `new AlderWorkflowNode(Guid Id, WorkflowNodeKind Kind, string Name, double X, double Y, AlderWorkflowCondition? Condition = null, AlderWorkflowAssignee? Assignee = null, AlderWorkflowDeadline? Deadline = null, ImmutableArray<AlderWorkflowAssignee> Signers = null, ImmutableArray<AlderWorkflowAssignee> CopyRecipients = null, WorkflowAssigneeKind? CopyRecipientKind = null, string? LegacyRecipients = null)` | — |
-| `void Deconstruct(out Guid Id, out WorkflowNodeKind Kind, out string Name, out double X, out double Y, out AlderWorkflowCondition? Condition, out AlderWorkflowAssignee? Assignee, out AlderWorkflowDeadline? Deadline, out ImmutableArray<AlderWorkflowAssignee> Signers, out ImmutableArray<AlderWorkflowAssignee> CopyRecipients, out WorkflowAssigneeKind? CopyRecipientKind, out string? LegacyRecipients)` | — |
+| [`AlderWorkflowNode <Clone>$()`](alder-workflow-node.api.md) | — |
+| [`bool Equals(AlderWorkflowNode? other)`](alder-workflow-node.api.md) | — |
+| `new AlderWorkflowNode(Guid Id, WorkflowNodeKind Kind, string Name, double X, double Y, AlderWorkflowCondition? Condition = null, AlderWorkflowAssignee? Assignee = null, AlderWorkflowDeadline? Deadline = null, ImmutableArray<AlderWorkflowAssignee> Signers = null, ImmutableArray<AlderWorkflowAssignee> CopyRecipients = null, WorkflowAssigneeKind? CopyRecipientKind = null, string? LegacyRecipients = null)` · [`WorkflowNodeKind`](../enums.md#workflownodekind) · [`AlderWorkflowCondition`](alder-workflow-condition.api.md) · [`AlderWorkflowAssignee`](alder-workflow-assignee.api.md) · [`AlderWorkflowDeadline`](alder-workflow-deadline.api.md) · [`WorkflowAssigneeKind`](../enums.md#workflowassigneekind) | — |
+| `void Deconstruct(out Guid Id, out WorkflowNodeKind Kind, out string Name, out double X, out double Y, out AlderWorkflowCondition? Condition, out AlderWorkflowAssignee? Assignee, out AlderWorkflowDeadline? Deadline, out ImmutableArray<AlderWorkflowAssignee> Signers, out ImmutableArray<AlderWorkflowAssignee> CopyRecipients, out WorkflowAssigneeKind? CopyRecipientKind, out string? LegacyRecipients)` · [`WorkflowNodeKind`](../enums.md#workflownodekind) · [`AlderWorkflowCondition`](alder-workflow-condition.api.md) · [`AlderWorkflowAssignee`](alder-workflow-assignee.api.md) · [`AlderWorkflowDeadline`](alder-workflow-deadline.api.md) · [`WorkflowAssigneeKind`](../enums.md#workflowassigneekind) | — |

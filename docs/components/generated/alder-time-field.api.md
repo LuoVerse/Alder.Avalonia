@@ -6,7 +6,7 @@
 
 Edits a nullable time through culture-aware time segments.
 
-**Base type / 基类** `AlderTemporalField`
+**Base type / 基类** [`AlderTemporalField`](alder-temporal-field.api.md)
 
 ## Choose and integrate / 选型与接入
 
@@ -20,7 +20,7 @@ Edits a nullable time through culture-aware time segments.
 
 ## Gallery examples / Gallery 示例
 
-- [TimeField AXAML](../../../samples/Alder.Avalonia.Gallery/Views/TimeFieldExample.axaml) · [ViewModel · TimeFieldViewModel.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/TimeFieldViewModel.cs) · [Code-behind / 视图代码 · TimeFieldExample.axaml.cs](../../../samples/Alder.Avalonia.Gallery/Views/TimeFieldExample.axaml.cs)
+- [TimeField AXAML](../../../samples/Alder.Avalonia.Gallery/Views/TimeFieldExample.axaml) · [ViewModel · TimeFieldViewModel.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/TimeFieldViewModel.cs) · [Code-behind / 视图代码 · TimeFieldExample.axaml.cs](../../../samples/Alder.Avalonia.Gallery/Views/TimeFieldExample.axaml.cs) · [Supporting files / 示例依赖](../examples/time-field.md)
 
 [Theme](../../guides/theming.md) · [Motion](../../guides/motion.md) · [Feedback](../../guides/feedback.md) · [MVVM](../../guides/mvvm-integration.md)
 

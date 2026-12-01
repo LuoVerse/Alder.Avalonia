@@ -20,7 +20,7 @@ Formats and presents raw chart data as labeled rows with optional markers.
 
 ## Gallery examples / Gallery 示例
 
-- [ChartTooltip AXAML](../../../samples/Alder.Avalonia.Gallery/Views/ChartTooltipExample.axaml) · [ViewModel · ChartsViewModel.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/ChartsViewModel.cs) · [Code-behind / 视图代码 · ChartTooltipExample.axaml.cs](../../../samples/Alder.Avalonia.Gallery/Views/ChartTooltipExample.axaml.cs)
+- [ChartTooltip AXAML](../../../samples/Alder.Avalonia.Gallery/Views/ChartTooltipExample.axaml) · [ViewModel · ChartsViewModel.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/ChartsViewModel.cs) · [Code-behind / 视图代码 · ChartTooltipExample.axaml.cs](../../../samples/Alder.Avalonia.Gallery/Views/ChartTooltipExample.axaml.cs) · [Supporting files / 示例依赖](../examples/chart-tooltip.md)
 
 [Theme](../../guides/theming.md) · [Motion](../../guides/motion.md) · [Feedback](../../guides/feedback.md) · [MVVM](../../guides/mvvm-integration.md)
 
@@ -32,14 +32,14 @@ Defaults and binding modes come from Avalonia registration, before theme or styl
 
 | Property / 属性 | Type / 类型 | Access / 访问 | Default / 默认值 | Binding / 绑定 | Notes / 说明 |
 | --- | --- | --- | --- | --- | --- |
-| `Data` | `AlderChartTooltipData?` | Read/write | `null` | `OneWay` | Preformatted tooltip data, as supplied by a chart. Use ItemsSource for numeric values. |
+| `Data` | [`AlderChartTooltipData?`](alder-chart-tooltip-data.api.md) | Read/write | `null` | `OneWay` | Preformatted tooltip data, as supplied by a chart. Use ItemsSource for numeric values. |
 | `HasContent` | `bool` | Read-only | — | — | Whether formatted tooltip rows are available. |
 | `Header` | `string?` | Read-only | — | — | The formatted text displayed above the rows. |
 | `Indicator` | [`AlderChartTooltipIndicator`](../enums.md#aldercharttooltipindicator) | Read/write | `Dot` | `OneWay` | The optional indicator displayed alongside the main content. Values / 取值 `Dot`, `Line`. |
 | `IsActive` | `bool` | Read/write | `true` | `OneWay` | Whether the tooltip is currently active and can be shown. |
-| `ItemsSource` | `IReadOnlyList<AlderChartTooltipItem>` | Read/write | — | `OneWay` | The raw values presented as rows in the tooltip. |
+| `ItemsSource` | [`IReadOnlyList<AlderChartTooltipItem>`](alder-chart-tooltip-item.api.md) | Read/write | — | `OneWay` | The raw values presented as rows in the tooltip. |
 | `Label` | `string?` | Read/write | `null` | `OneWay` | The text that identifies the control or value. |
 | `LabelFormatter` | `Func<string, string>?` | Read/write | `null` | `OneWay` | A function that formats the tooltip's category label. |
-| `Rows` | `IReadOnlyList<AlderChartTooltipRow>` | Read-only | — | — | The formatted entries and marker dimensions for the tooltip template. |
+| `Rows` | [`IReadOnlyList<AlderChartTooltipRow>`](alder-chart-tooltip-row.api.md) | Read-only | — | — | The formatted entries and marker dimensions for the tooltip template. |
 | `ShowHeader` | `bool` | Read/write | `true` | `OneWay` | Whether to display the formatted category header. |
 | `ValueFormatter` | `Func<double, string>?` | Read/write | `null` | `OneWay` | A function that formats the row's numeric value. |

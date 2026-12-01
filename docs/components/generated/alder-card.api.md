@@ -6,7 +6,7 @@
 
 A surface with optional header, title, description and footer slots.
 
-**Base type / 基类** `AlderSurface`
+**Base type / 基类** [`AlderSurface`](alder-surface.api.md)
 
 ## Choose and integrate / 选型与接入
 
@@ -20,7 +20,7 @@ A surface with optional header, title, description and footer slots.
 
 ## Gallery examples / Gallery 示例
 
-- [Card AXAML](../../../samples/Alder.Avalonia.Gallery/Views/CardExample.axaml) · [ViewModel · CardViewModel.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/CardViewModel.cs) · [Code-behind / 视图代码 · CardExample.axaml.cs](../../../samples/Alder.Avalonia.Gallery/Views/CardExample.axaml.cs)
+- [Card AXAML](../../../samples/Alder.Avalonia.Gallery/Views/CardExample.axaml) · [ViewModel · CardViewModel.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/CardViewModel.cs) · [Code-behind / 视图代码 · CardExample.axaml.cs](../../../samples/Alder.Avalonia.Gallery/Views/CardExample.axaml.cs) · [Supporting files / 示例依赖](../examples/card.md)
 
 [Theme](../../guides/theming.md) · [Motion](../../guides/motion.md) · [Feedback](../../guides/feedback.md) · [MVVM](../../guides/mvvm-integration.md)
 

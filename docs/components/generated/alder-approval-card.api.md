@@ -20,7 +20,7 @@ Presents an approval decision and dispatches at most one response per pending re
 
 ## Gallery examples / Gallery 示例
 
-- [ApprovalCard AXAML](../../../samples/Alder.Avalonia.Gallery/Views/ApprovalCardExample.axaml) · [ViewModel · AiExampleViewModel.Chain.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/AiExampleViewModel.Chain.cs) · [ViewModel · AiExampleViewModel.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/AiExampleViewModel.cs) · [Sample data / 示例依赖 · AiCitation.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/AiCitation.cs) · [Code-behind / 视图代码 · ApprovalCardExample.axaml.cs](../../../samples/Alder.Avalonia.Gallery/Views/ApprovalCardExample.axaml.cs)
+- [ApprovalCard AXAML](../../../samples/Alder.Avalonia.Gallery/Views/ApprovalCardExample.axaml) · [ViewModel · AiExampleViewModel.Chain.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/AiExampleViewModel.Chain.cs) · [ViewModel · AiExampleViewModel.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/AiExampleViewModel.cs) · [Sample data / 示例依赖 · AiCitation.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/AiCitation.cs) · [Code-behind / 视图代码 · ApprovalCardExample.axaml.cs](../../../samples/Alder.Avalonia.Gallery/Views/ApprovalCardExample.axaml.cs) · [Supporting files / 示例依赖](../examples/approval-card.md)
 
 [Theme](../../guides/theming.md) · [Motion](../../guides/motion.md) · [Feedback](../../guides/feedback.md) · [MVVM](../../guides/mvvm-integration.md)
 
@@ -32,7 +32,7 @@ Defaults and binding modes come from Avalonia registration, before theme or styl
 
 | Property / 属性 | Type / 类型 | Access / 访问 | Default / 默认值 | Binding / 绑定 | Notes / 说明 |
 | --- | --- | --- | --- | --- | --- |
-| `ApproveCommand` | `ICommand?` | Read/write | `null` | `OneWay` | Receives the approved request. |
+| `ApproveCommand` | `ICommand?` | Read/write | `null` | `OneWay` | Receives the approved request. Command argument / 命令参数 `CommandParameter (object?)`. |
 | `ApproveLabel` | `string?` | Read/write | `null` | `OneWay` | Label for the positive action. |
 | `BoxShadow` | `BoxShadows` | Read/write | — | `OneWay` | The shadow painted outside the approval card. |
 | `CanApprove` | `bool` | Read/write | `true` | `OneWay` | Whether the current step has enough information to confirm. |
@@ -40,10 +40,10 @@ Defaults and binding modes come from Avalonia registration, before theme or styl
 | `Content` | `object?` | Read/write | `null` | `OneWay` | — |
 | `ContentTemplate` | `IDataTemplate?` | Read/write | `null` | `OneWay` | — |
 | `Decision` | [`AiDecision`](../enums.md#aidecision) | Read/write | `Pending` | `TwoWay` | Current decision. Set Pending when presenting a new request. Values / 取值 `Pending`, `Approved`, `Rejected`. |
-| `DismissCommand` | `ICommand?` | Read/write | `null` | `OneWay` | Optional dismissal action, independent of the decision. |
+| `DismissCommand` | `ICommand?` | Read/write | `null` | `OneWay` | Optional dismissal action, independent of the decision. Command argument / 命令参数 `null`. |
 | `Footer` | `object?` | Read/write | `null` | `OneWay` | Optional step counter or persistent choice at the leading edge of the footer. |
 | `Header` | `object?` | Read/write | `null` | `OneWay` | — |
 | `HeaderTemplate` | `IDataTemplate?` | Read/write | `null` | `OneWay` | — |
-| `RejectCommand` | `ICommand?` | Read/write | `null` | `OneWay` | Receives the rejected request. |
+| `RejectCommand` | `ICommand?` | Read/write | `null` | `OneWay` | Receives the rejected request. Command argument / 命令参数 `CommandParameter (object?)`. |
 | `RejectLabel` | `string?` | Read/write | `null` | `OneWay` | Label for the negative action. |
 | `RejectVariant` | [`ButtonVariant`](../enums.md#buttonvariant) | Read/write | `Ghost` | `OneWay` | The visual emphasis of the negative action. Values / 取值 `Primary`, `Secondary`, `Tertiary`, `Outline`, `Ghost`, `Danger`, `DangerSoft`. |

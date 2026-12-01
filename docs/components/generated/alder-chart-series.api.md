@@ -22,7 +22,7 @@ Related scenarios
 
 ## Gallery examples / Gallery 示例
 
-- [ComposedChart AXAML](../../../samples/Alder.Avalonia.Gallery/Views/ComposedChartExample.axaml) · [ViewModel · ChartsViewModel.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/ChartsViewModel.cs) · [Code-behind / 视图代码 · ComposedChartExample.axaml.cs](../../../samples/Alder.Avalonia.Gallery/Views/ComposedChartExample.axaml.cs) (related example / 相关示例)
+- [ComposedChart AXAML](../../../samples/Alder.Avalonia.Gallery/Views/ComposedChartExample.axaml) · [ViewModel · ChartsViewModel.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/ChartsViewModel.cs) · [Code-behind / 视图代码 · ComposedChartExample.axaml.cs](../../../samples/Alder.Avalonia.Gallery/Views/ComposedChartExample.axaml.cs) · [Supporting files / 示例依赖](../examples/composed-chart.md) (related example / 相关示例)
 
 [Theme](../../guides/theming.md) · [Motion](../../guides/motion.md) · [Feedback](../../guides/feedback.md) · [MVVM](../../guides/mvvm-integration.md)
 
@@ -49,7 +49,7 @@ Defaults and binding modes come from Avalonia registration, before theme or styl
 
 | Signature / 签名 | Notes / 说明 |
 | --- | --- |
-| `AlderChartSeries <Clone>$()` | — |
-| `bool Equals(AlderChartSeries? other)` | — |
+| [`AlderChartSeries <Clone>$()`](alder-chart-series.api.md) | — |
+| [`bool Equals(AlderChartSeries? other)`](alder-chart-series.api.md) | — |
 | `new AlderChartSeries(string Name, IReadOnlyList<double?> Values, IBrush? Brush = null, string? BrushResourceKey = null)` | — |
 | `void Deconstruct(out string Name, out IReadOnlyList<double?> Values, out IBrush? Brush, out string? BrushResourceKey)` | — |

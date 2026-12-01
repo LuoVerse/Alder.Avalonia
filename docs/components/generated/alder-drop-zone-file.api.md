@@ -24,7 +24,7 @@ Related scenarios
 
 ## Gallery examples / Gallery 示例
 
-- [DropZone AXAML](../../../samples/Alder.Avalonia.Gallery/Views/DropZoneExample.axaml) · [ViewModel · DropZoneViewModel.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/DropZoneViewModel.cs) · [Code-behind / 视图代码 · DropZoneExample.axaml.cs](../../../samples/Alder.Avalonia.Gallery/Views/DropZoneExample.axaml.cs) (related example / 相关示例)
+- [DropZone AXAML](../../../samples/Alder.Avalonia.Gallery/Views/DropZoneExample.axaml) · [ViewModel · DropZoneViewModel.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/DropZoneViewModel.cs) · [Code-behind / 视图代码 · DropZoneExample.axaml.cs](../../../samples/Alder.Avalonia.Gallery/Views/DropZoneExample.axaml.cs) · [Supporting files / 示例依赖](../examples/drop-zone.md) (related example / 相关示例)
 
 [Theme](../../guides/theming.md) · [Motion](../../guides/motion.md) · [Feedback](../../guides/feedback.md) · [MVVM](../../guides/mvvm-integration.md)
 

@@ -6,7 +6,7 @@
 
 Coordinates single selection and arrow-key navigation among radio cards.
 
-**Base type / 基类** `AlderRadioGroup`
+**Base type / 基类** [`AlderRadioGroup`](alder-radio-group.api.md)
 
 ## Choose and integrate / 选型与接入
 
@@ -20,7 +20,7 @@ Coordinates single selection and arrow-key navigation among radio cards.
 
 ## Gallery examples / Gallery 示例
 
-- [RadioButtonGroup AXAML](../../../samples/Alder.Avalonia.Gallery/Views/RadioButtonGroupExample.axaml) · [ViewModel · RadioButtonGroupViewModel.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/RadioButtonGroupViewModel.cs) · [Code-behind / 视图代码 · RadioButtonGroupExample.axaml.cs](../../../samples/Alder.Avalonia.Gallery/Views/RadioButtonGroupExample.axaml.cs)
+- [RadioButtonGroup AXAML](../../../samples/Alder.Avalonia.Gallery/Views/RadioButtonGroupExample.axaml) · [ViewModel · RadioButtonGroupViewModel.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/RadioButtonGroupViewModel.cs) · [Code-behind / 视图代码 · RadioButtonGroupExample.axaml.cs](../../../samples/Alder.Avalonia.Gallery/Views/RadioButtonGroupExample.axaml.cs) · [Supporting files / 示例依赖](../examples/radio-button-group.md)
 
 [Theme](../../guides/theming.md) · [Motion](../../guides/motion.md) · [Feedback](../../guides/feedback.md) · [MVVM](../../guides/mvvm-integration.md)
 

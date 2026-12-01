@@ -24,7 +24,7 @@ Related scenarios
 
 ## Gallery examples / Gallery 示例
 
-- [Carousel AXAML](../../../samples/Alder.Avalonia.Gallery/Views/CarouselExample.axaml) · [ViewModel · CarouselViewModel.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/CarouselViewModel.cs) · [Code-behind / 视图代码 · CarouselExample.axaml.cs](../../../samples/Alder.Avalonia.Gallery/Views/CarouselExample.axaml.cs) (related example / 相关示例)
+- [Carousel AXAML](../../../samples/Alder.Avalonia.Gallery/Views/CarouselExample.axaml) · [ViewModel · CarouselViewModel.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/CarouselViewModel.cs) · [Code-behind / 视图代码 · CarouselExample.axaml.cs](../../../samples/Alder.Avalonia.Gallery/Views/CarouselExample.axaml.cs) · [Supporting files / 示例依赖](../examples/carousel.md) (related example / 相关示例)
 
 [Theme](../../guides/theming.md) · [Motion](../../guides/motion.md) · [Feedback](../../guides/feedback.md) · [MVVM](../../guides/mvvm-integration.md)
 

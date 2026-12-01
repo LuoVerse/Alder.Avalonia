@@ -20,7 +20,7 @@ Extends the native text box with Alder field styling and validation states.
 
 ## Gallery examples / Gallery 示例
 
-- [Input AXAML](../../../samples/Alder.Avalonia.Gallery/Views/InputExample.axaml) · [ViewModel · InputViewModel.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/InputViewModel.cs) · [Code-behind / 视图代码 · InputExample.axaml.cs](../../../samples/Alder.Avalonia.Gallery/Views/InputExample.axaml.cs)
+- [Input AXAML](../../../samples/Alder.Avalonia.Gallery/Views/InputExample.axaml) · [ViewModel · InputViewModel.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/InputViewModel.cs) · [Code-behind / 视图代码 · InputExample.axaml.cs](../../../samples/Alder.Avalonia.Gallery/Views/InputExample.axaml.cs) · [Supporting files / 示例依赖](../examples/input.md)
 
 [Theme](../../guides/theming.md) · [Motion](../../guides/motion.md) · [Feedback](../../guides/feedback.md) · [MVVM](../../guides/mvvm-integration.md)
 

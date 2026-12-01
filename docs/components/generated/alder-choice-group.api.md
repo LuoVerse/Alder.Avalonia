@@ -6,7 +6,7 @@
 
 Direct toggle children use Key as their stable, binding-independent identity.
 
-**Base type / 基类** `AlderButtonGroup`
+**Base type / 基类** [`AlderButtonGroup`](alder-button-group.api.md)
 
 ## Choose and integrate / 选型与接入
 
@@ -24,7 +24,7 @@ Related scenarios
 
 ## Gallery examples / Gallery 示例
 
-- [Choice AXAML](../../../samples/Alder.Avalonia.Gallery/Views/ChoiceExample.axaml) · [ViewModel · ChoiceViewModel.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/ChoiceViewModel.cs) · [Code-behind / 视图代码 · ChoiceExample.axaml.cs](../../../samples/Alder.Avalonia.Gallery/Views/ChoiceExample.axaml.cs)
+- [Choice AXAML](../../../samples/Alder.Avalonia.Gallery/Views/ChoiceExample.axaml) · [ViewModel · ChoiceViewModel.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/ChoiceViewModel.cs) · [Code-behind / 视图代码 · ChoiceExample.axaml.cs](../../../samples/Alder.Avalonia.Gallery/Views/ChoiceExample.axaml.cs) · [Supporting files / 示例依赖](../examples/choice.md)
 
 [Theme](../../guides/theming.md) · [Motion](../../guides/motion.md) · [Feedback](../../guides/feedback.md) · [MVVM](../../guides/mvvm-integration.md)
 

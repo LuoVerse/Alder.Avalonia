@@ -20,7 +20,7 @@ A compact label with optional icon and removal, selectable when hosted in a tag 
 
 ## Gallery examples / Gallery 示例
 
-- [Tag AXAML](../../../samples/Alder.Avalonia.Gallery/Views/TagExample.axaml) · [ViewModel · TagViewModel.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/TagViewModel.cs) · [Code-behind / 视图代码 · TagExample.axaml.cs](../../../samples/Alder.Avalonia.Gallery/Views/TagExample.axaml.cs)
+- [Tag AXAML](../../../samples/Alder.Avalonia.Gallery/Views/TagExample.axaml) · [ViewModel · TagViewModel.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/TagViewModel.cs) · [Code-behind / 视图代码 · TagExample.axaml.cs](../../../samples/Alder.Avalonia.Gallery/Views/TagExample.axaml.cs) · [Supporting files / 示例依赖](../examples/tag.md)
 
 [Theme](../../guides/theming.md) · [Motion](../../guides/motion.md) · [Feedback](../../guides/feedback.md) · [MVVM](../../guides/mvvm-integration.md)
 
@@ -44,4 +44,4 @@ Defaults and binding modes come from Avalonia registration, before theme or styl
 
 | Signature / 签名 | Notes / 说明 |
 | --- | --- |
-| `RemoveRequested (EventHandler<TagRemoveRequestedEventArgs>)` | Occurs when the user requests removal. Handle this event to update the source collection. |
+| [`RemoveRequested (EventHandler<TagRemoveRequestedEventArgs>)`](tag-remove-requested-event-args.api.md) | Occurs when the user requests removal. Handle this event to update the source collection. |

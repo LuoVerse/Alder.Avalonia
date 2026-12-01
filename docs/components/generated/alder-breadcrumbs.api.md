@@ -20,7 +20,7 @@ A path of links whose last visible item represents the current page.
 
 ## Gallery examples / Gallery 示例
 
-- [Breadcrumbs AXAML](../../../samples/Alder.Avalonia.Gallery/Views/BreadcrumbsExample.axaml) · [ViewModel · BreadcrumbsViewModel.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/BreadcrumbsViewModel.cs) · [Code-behind / 视图代码 · BreadcrumbsExample.axaml.cs](../../../samples/Alder.Avalonia.Gallery/Views/BreadcrumbsExample.axaml.cs)
+- [Breadcrumbs AXAML](../../../samples/Alder.Avalonia.Gallery/Views/BreadcrumbsExample.axaml) · [ViewModel · BreadcrumbsViewModel.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/BreadcrumbsViewModel.cs) · [Code-behind / 视图代码 · BreadcrumbsExample.axaml.cs](../../../samples/Alder.Avalonia.Gallery/Views/BreadcrumbsExample.axaml.cs) · [Supporting files / 示例依赖](../examples/breadcrumbs.md)
 
 [Theme](../../guides/theming.md) · [Motion](../../guides/motion.md) · [Feedback](../../guides/feedback.md) · [MVVM](../../guides/mvvm-integration.md)
 

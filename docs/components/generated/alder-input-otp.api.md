@@ -20,7 +20,7 @@ A single native code editor presented as groups of character slots.
 
 ## Gallery examples / Gallery 示例
 
-- [InputOtp AXAML](../../../samples/Alder.Avalonia.Gallery/Views/InputOtpExample.axaml) · [ViewModel · InputOtpViewModel.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/InputOtpViewModel.cs) · [Code-behind / 视图代码 · InputOtpExample.axaml.cs](../../../samples/Alder.Avalonia.Gallery/Views/InputOtpExample.axaml.cs)
+- [InputOtp AXAML](../../../samples/Alder.Avalonia.Gallery/Views/InputOtpExample.axaml) · [ViewModel · InputOtpViewModel.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/InputOtpViewModel.cs) · [Code-behind / 视图代码 · InputOtpExample.axaml.cs](../../../samples/Alder.Avalonia.Gallery/Views/InputOtpExample.axaml.cs) · [Supporting files / 示例依赖](../examples/input-otp.md)
 
 [Theme](../../guides/theming.md) · [Motion](../../guides/motion.md) · [Feedback](../../guides/feedback.md) · [MVVM](../../guides/mvvm-integration.md)
 
@@ -32,7 +32,7 @@ Defaults and binding modes come from Avalonia registration, before theme or styl
 
 | Property / 属性 | Type / 类型 | Access / 访问 | Default / 默认值 | Binding / 绑定 | Notes / 说明 |
 | --- | --- | --- | --- | --- | --- |
-| `CompletedCommand` | `ICommand?` | Read/write | `null` | `OneWay` | Receives the code when the value first reaches MaxLength. |
+| `CompletedCommand` | `ICommand?` | Read/write | `null` | `OneWay` | Receives the code when the value first reaches MaxLength. Command argument / 命令参数 `string`. |
 | `GroupSize` | `int` | Read/write | `3` | `OneWay` | The number of slots between visual group separators. |
 | `IsInvalid` | `bool` | Read/write | `false` | `OneWay` | Whether the control presents its invalid state. |
 | `IsReadOnly` | `bool` | Read/write | `false` | `OneWay` | — |

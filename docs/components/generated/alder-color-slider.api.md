@@ -20,7 +20,7 @@ A native slider with a color gradient. ColorValue binds the color and Value repo
 
 ## Gallery examples / Gallery 示例
 
-- [ColorSlider AXAML](../../../samples/Alder.Avalonia.Gallery/Views/ColorSliderExample.axaml) · [ViewModel · ColorsViewModel.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/ColorsViewModel.cs) · [Code-behind / 视图代码 · ColorSliderExample.axaml.cs](../../../samples/Alder.Avalonia.Gallery/Views/ColorSliderExample.axaml.cs)
+- [ColorSlider AXAML](../../../samples/Alder.Avalonia.Gallery/Views/ColorSliderExample.axaml) · [ViewModel · ColorsViewModel.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/ColorsViewModel.cs) · [Code-behind / 视图代码 · ColorSliderExample.axaml.cs](../../../samples/Alder.Avalonia.Gallery/Views/ColorSliderExample.axaml.cs) · [Supporting files / 示例依赖](../examples/color-slider.md)
 
 [Theme](../../guides/theming.md) · [Motion](../../guides/motion.md) · [Feedback](../../guides/feedback.md) · [MVVM](../../guides/mvvm-integration.md)
 
@@ -35,7 +35,7 @@ Defaults and binding modes come from Avalonia registration, before theme or styl
 | `Channel` | [`ColorChannel`](../enums.md#colorchannel) | Read/write | `Hue` | `OneWay` | The color component edited by the slider. Values / 取值 `Red`, `Green`, `Blue`, `Hue`, `Saturation`, `Lightness`, `Brightness`, `Alpha`. |
 | `ChannelText` | `string` | Read-only | — | — | The formatted text for the currently selected channel value. |
 | `ColorSpace` | [`ColorSpace`](../enums.md#colorspace) | Read/write | `Hsb` | `OneWay` | The color model used to interpret the editable components. Values / 取值 `Rgb`, `Hsl`, `Hsb`. |
-| `ColorValue` | `AlderColorValue` | Read/write | — | `TwoWay` | The color whose specified channel is changed by the slider. |
+| `ColorValue` | [`AlderColorValue`](alder-color-value.api.md) | Read/write | — | `TwoWay` | The color whose specified channel is changed by the slider. |
 | `Gradient` | `IBrush?` | Read-only | — | — | The gradient showing available values of that channel. |
 | `LargeChange` | `double` | Read/write | `10` | `OneWay` | — |
 | `Maximum` | `double` | Read/write | `100` | `OneWay` | — |

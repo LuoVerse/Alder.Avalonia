@@ -6,7 +6,7 @@
 
 Displays a single literal code block using the Markdown fence renderer and indexed piece tree.
 
-**Base type / 基类** `Alder.NativeMarkdown.UI.MarkdownView`
+**Base type / 基类** [`Alder.NativeMarkdown.UI.MarkdownView`](../related/Alder.NativeMarkdown.UI.MarkdownView.md)
 
 ## Choose and integrate / 选型与接入
 
@@ -22,7 +22,7 @@ Displays a single literal code block using the Markdown fence renderer and index
 
 ## Gallery examples / Gallery 示例
 
-- [CodeBlock AXAML](../../../samples/Alder.Avalonia.Gallery/Views/CodeBlockExample.axaml) · [ViewModel · AiExampleViewModel.Chain.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/AiExampleViewModel.Chain.cs) · [ViewModel · AiExampleViewModel.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/AiExampleViewModel.cs) · [Sample data / 示例依赖 · AiCitation.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/AiCitation.cs) · [Code-behind / 视图代码 · CodeBlockExample.axaml.cs](../../../samples/Alder.Avalonia.Gallery/Views/CodeBlockExample.axaml.cs)
+- [CodeBlock AXAML](../../../samples/Alder.Avalonia.Gallery/Views/CodeBlockExample.axaml) · [ViewModel · AiExampleViewModel.Chain.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/AiExampleViewModel.Chain.cs) · [ViewModel · AiExampleViewModel.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/AiExampleViewModel.cs) · [Sample data / 示例依赖 · AiCitation.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/AiCitation.cs) · [Code-behind / 视图代码 · CodeBlockExample.axaml.cs](../../../samples/Alder.Avalonia.Gallery/Views/CodeBlockExample.axaml.cs) · [Supporting files / 示例依赖](../examples/code-block.md)
 
 [Theme](../../guides/theming.md) · [Motion](../../guides/motion.md) · [Feedback](../../guides/feedback.md) · [MVVM](../../guides/mvvm-integration.md)
 
@@ -35,32 +35,20 @@ Defaults and binding modes come from Avalonia registration, before theme or styl
 | Property / 属性 | Type / 类型 | Access / 访问 | Default / 默认值 | Binding / 绑定 | Notes / 说明 |
 | --- | --- | --- | --- | --- | --- |
 | `Code` | `string` | Read/write | `""` | `OneWay` | The exact source, including indentation and line endings. |
-| `Document` | `Alder.NativeMarkdown.Core.Streaming.StreamingDocument?` | Read/write | `null` | `OneWay` | — |
+| `Document` | [`Alder.NativeMarkdown.Core.Streaming.StreamingDocument?`](../related/Alder.NativeMarkdown.Core.Streaming.StreamingDocument.md) | Read/write | `null` | `OneWay` | — |
 | `DocumentId` | `int` | Read-only | — | — | 视图里文档的标识：每次设置 Markdown、Document 或 Stream 都会递增 （这些赋值会清空选区与块状态，相当于换了一个文档）。源码位置与 ReadingAnchor 只在同一个标识内有意义。 外部直接对已绑定的 StreamingDocument 调用 Reset 不会改变它，需要宿主重新赋值。 |
 | `IsTaskInteractionEnabled` | `bool` | Read/write | `false` | `OneWay` | 任务列表的复选框是否可以点击（或聚焦后按空格 / 回车）。默认关闭，复选框只读； 启用后用户操作只会触发 TaskToggleRequested，由宿主决定是否修改原文。 |
 | `Language` | `string` | Read/write | `"text"` | `OneWay` | The grammar identifier displayed in the block header. |
 | `Markdown` | `string?` | Read/write | `null` | `OneWay` | — |
-| `Search` | `Alder.NativeMarkdown.UI.Selection.SearchModel` | Read-only | — | — | 文档内查找。 |
-| `Selection` | `Alder.NativeMarkdown.UI.Selection.SelectionModel` | Read-only | — | — | — |
-| `SelectionController` | `Alder.NativeMarkdown.UI.Selection.SelectionController` | Read-only | — | — | — |
-| `Snapshot` | `Alder.NativeMarkdown.Core.Streaming.DocumentSnapshot?` | Read-only | — | — | 当前显示的快照。 |
-| `Stream` | `Alder.NativeMarkdown.UI.MarkdownStream?` | Read/write | `null` | `OneWay` | — |
+| `Search` | [`Alder.NativeMarkdown.UI.Selection.SearchModel`](../related/Alder.NativeMarkdown.UI.Selection.SearchModel.md) | Read-only | — | — | 文档内查找。 |
+| `Selection` | [`Alder.NativeMarkdown.UI.Selection.SelectionModel`](../related/Alder.NativeMarkdown.UI.Selection.SelectionModel.md) | Read-only | — | — | — |
+| `SelectionController` | [`Alder.NativeMarkdown.UI.Selection.SelectionController`](../related/Alder.NativeMarkdown.UI.Selection.SelectionController.md) | Read-only | — | — | — |
+| `Snapshot` | [`Alder.NativeMarkdown.Core.Streaming.DocumentSnapshot?`](../related/Alder.NativeMarkdown.Core.Streaming.DocumentSnapshot.md) | Read-only | — | — | 当前显示的快照。 |
+| `Stream` | [`Alder.NativeMarkdown.UI.MarkdownStream?`](../related/Alder.NativeMarkdown.UI.MarkdownStream.md) | Read/write | `null` | `OneWay` | — |
 
 ## Events / 事件
 
 | Signature / 签名 | Notes / 说明 |
 | --- | --- |
-| `LinkClicked (EventHandler<Alder.NativeMarkdown.UI.Rendering.LinkClickedEventArgs>)` | — |
-| `TaskToggleRequested (EventHandler<Alder.NativeMarkdown.UI.TaskToggleRequestedEventArgs>)` | 用户请求切换某个任务复选框（需要 IsTaskInteractionEnabled）；宿主接受时自行修改原文。 |
-
-## Related API types / 关联类型
-
-- [`Alder.NativeMarkdown.Core.Streaming.DocumentSnapshot`](../related-types.md#aldernativemarkdowncorestreamingdocumentsnapshot)
-- [`Alder.NativeMarkdown.Core.Streaming.StreamingDocument`](../related-types.md#aldernativemarkdowncorestreamingstreamingdocument)
-- [`Alder.NativeMarkdown.UI.MarkdownStream`](../related-types.md#aldernativemarkdownuimarkdownstream)
-- [`Alder.NativeMarkdown.UI.MarkdownView`](../related-types.md#aldernativemarkdownuimarkdownview)
-- [`Alder.NativeMarkdown.UI.Rendering.LinkClickedEventArgs`](../related-types.md#aldernativemarkdownuirenderinglinkclickedeventargs)
-- [`Alder.NativeMarkdown.UI.Selection.SearchModel`](../related-types.md#aldernativemarkdownuiselectionsearchmodel)
-- [`Alder.NativeMarkdown.UI.Selection.SelectionController`](../related-types.md#aldernativemarkdownuiselectionselectioncontroller)
-- [`Alder.NativeMarkdown.UI.Selection.SelectionModel`](../related-types.md#aldernativemarkdownuiselectionselectionmodel)
-- [`Alder.NativeMarkdown.UI.TaskToggleRequestedEventArgs`](../related-types.md#aldernativemarkdownuitasktogglerequestedeventargs)
+| [`LinkClicked (EventHandler<Alder.NativeMarkdown.UI.Rendering.LinkClickedEventArgs>)`](../related/Alder.NativeMarkdown.UI.Rendering.LinkClickedEventArgs.md) | — |
+| [`TaskToggleRequested (EventHandler<Alder.NativeMarkdown.UI.TaskToggleRequestedEventArgs>)`](../related/Alder.NativeMarkdown.UI.TaskToggleRequestedEventArgs.md) | 用户请求切换某个任务复选框（需要 IsTaskInteractionEnabled）；宿主接受时自行修改原文。 |

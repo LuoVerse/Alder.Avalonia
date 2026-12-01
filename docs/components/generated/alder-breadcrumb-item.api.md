@@ -24,7 +24,7 @@ Related scenarios
 
 ## Gallery examples / Gallery 示例
 
-- [Breadcrumbs AXAML](../../../samples/Alder.Avalonia.Gallery/Views/BreadcrumbsExample.axaml) · [ViewModel · BreadcrumbsViewModel.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/BreadcrumbsViewModel.cs) · [Code-behind / 视图代码 · BreadcrumbsExample.axaml.cs](../../../samples/Alder.Avalonia.Gallery/Views/BreadcrumbsExample.axaml.cs)
+- [Breadcrumbs AXAML](../../../samples/Alder.Avalonia.Gallery/Views/BreadcrumbsExample.axaml) · [ViewModel · BreadcrumbsViewModel.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/BreadcrumbsViewModel.cs) · [Code-behind / 视图代码 · BreadcrumbsExample.axaml.cs](../../../samples/Alder.Avalonia.Gallery/Views/BreadcrumbsExample.axaml.cs) · [Supporting files / 示例依赖](../examples/breadcrumbs.md)
 
 [Theme](../../guides/theming.md) · [Motion](../../guides/motion.md) · [Feedback](../../guides/feedback.md) · [MVVM](../../guides/mvvm-integration.md)
 
@@ -36,7 +36,7 @@ Defaults and binding modes come from Avalonia registration, before theme or styl
 
 | Property / 属性 | Type / 类型 | Access / 访问 | Default / 默认值 | Binding / 绑定 | Notes / 说明 |
 | --- | --- | --- | --- | --- | --- |
-| `Command` | `ICommand?` | Read/write | `null` | `OneWay` | — |
+| `Command` | `ICommand?` | Read/write | `null` | `OneWay` | Command argument / 命令参数 `CommandParameter (object?)`. |
 | `CommandParameter` | `object?` | Read/write | `null` | `OneWay` | — |
 | `Content` | `object?` | Read/write | `null` | `OneWay` | — |
 | `ContentTemplate` | `IDataTemplate?` | Read/write | `null` | `OneWay` | — |

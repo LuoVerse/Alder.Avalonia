@@ -20,7 +20,7 @@ Displays a culture-aware formatted number with optional inline content.
 
 ## Gallery examples / Gallery 示例
 
-- [NumberValue AXAML](../../../samples/Alder.Avalonia.Gallery/Views/NumberValueExample.axaml) · [ViewModel · NumberValueViewModel.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/NumberValueViewModel.cs) · [Code-behind / 视图代码 · NumberValueExample.axaml.cs](../../../samples/Alder.Avalonia.Gallery/Views/NumberValueExample.axaml.cs)
+- [NumberValue AXAML](../../../samples/Alder.Avalonia.Gallery/Views/NumberValueExample.axaml) · [ViewModel · NumberValueViewModel.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/NumberValueViewModel.cs) · [Code-behind / 视图代码 · NumberValueExample.axaml.cs](../../../samples/Alder.Avalonia.Gallery/Views/NumberValueExample.axaml.cs) · [Supporting files / 示例依赖](../examples/number-value.md)
 
 [Theme](../../guides/theming.md) · [Motion](../../guides/motion.md) · [Feedback](../../guides/feedback.md) · [MVVM](../../guides/mvvm-integration.md)
 
@@ -34,7 +34,7 @@ Defaults and binding modes come from Avalonia registration, before theme or styl
 | --- | --- | --- | --- | --- | --- |
 | `Culture` | `CultureInfo?` | Read/write | `null` | `OneWay` | The formatting culture. Null uses CurrentCulture. |
 | `Currency` | `string?` | Read/write | `null` | `OneWay` | The ISO 4217 currency code. |
-| `FormatOptions` | `NumberValueFormatOptions?` | Read/write | `null` | `OneWay` | Overrides individual formatting properties. |
+| `FormatOptions` | [`NumberValueFormatOptions?`](number-value-format-options.api.md) | Read/write | `null` | `OneWay` | Overrides individual formatting properties. |
 | `FormattedValue` | `string` | Read-only | — | — | The current formatted value without prefix or suffix content. |
 | `Formatter` | `Func<double, CultureInfo, string>?` | Read/write | `null` | `OneWay` | An optional host-supplied formatter for specialized formats or units. |
 | `MaximumFractionDigits` | `int?` | Read/write | `null` | `OneWay` | The maximum fraction digits, or null to use the style default. |

@@ -22,7 +22,7 @@ Related scenarios
 
 ## Gallery examples / Gallery 示例
 
-- [Map AXAML](../../../samples/Alder.Avalonia.Gallery/Views/MapExample.axaml) · [ViewModel · MapViewModel.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/MapViewModel.cs) · [Code-behind / 视图代码 · MapExample.axaml.cs](../../../samples/Alder.Avalonia.Gallery/Views/MapExample.axaml.cs) (related example / 相关示例)
+- [Map AXAML](../../../samples/Alder.Avalonia.Gallery/Views/MapExample.axaml) · [ViewModel · MapViewModel.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/MapViewModel.cs) · [Code-behind / 视图代码 · MapExample.axaml.cs](../../../samples/Alder.Avalonia.Gallery/Views/MapExample.axaml.cs) · [Supporting files / 示例依赖](../examples/map.md) (related example / 相关示例)
 
 [Theme](../../guides/theming.md) · [Motion](../../guides/motion.md) · [Feedback](../../guides/feedback.md) · [MVVM](../../guides/mvvm-integration.md)
 
@@ -37,7 +37,7 @@ Defaults and binding modes come from Avalonia registration, before theme or styl
 | `Badge` | `string?` | Init | — | — | Displays a short value in a pill at the location, for example a listing price. |
 | `Brush` | `IBrush?` | Init | — | — | — |
 | `Detail` | `object?` | Init | — | — | — |
-| `Location` | `MapCoordinate` | Init | — | — | — |
+| `Location` | [`MapCoordinate`](map-coordinate.api.md) | Init | — | — | — |
 | `Title` | `string?` | Init | — | — | — |
 | `Weight` | `double` | Init | — | — | — |
 
@@ -45,7 +45,7 @@ Defaults and binding modes come from Avalonia registration, before theme or styl
 
 | Signature / 签名 | Notes / 说明 |
 | --- | --- |
-| `AlderMapMarker <Clone>$()` | — |
-| `bool Equals(AlderMapMarker? other)` | — |
-| `new AlderMapMarker(MapCoordinate Location, string? Title = null, object? Detail = null, IBrush? Brush = null, double Weight = 1)` | — |
-| `void Deconstruct(out MapCoordinate Location, out string? Title, out object? Detail, out IBrush? Brush, out double Weight)` | — |
+| [`AlderMapMarker <Clone>$()`](alder-map-marker.api.md) | — |
+| [`bool Equals(AlderMapMarker? other)`](alder-map-marker.api.md) | — |
+| [`new AlderMapMarker(MapCoordinate Location, string? Title = null, object? Detail = null, IBrush? Brush = null, double Weight = 1)`](map-coordinate.api.md) | — |
+| [`void Deconstruct(out MapCoordinate Location, out string? Title, out object? Detail, out IBrush? Brush, out double Weight)`](map-coordinate.api.md) | — |

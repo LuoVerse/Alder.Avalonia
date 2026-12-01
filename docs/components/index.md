@@ -4,7 +4,7 @@
 
 Find a control by class or Gallery example. References include usage from the scenario guides and API metadata from the built assembly. / 可按类名或 Gallery 示例查找。参考页复用场景指南，API 来自实际构建的程序集。
 
-[Scenario selection](../SCENARIOS.md) · [Gallery catalog](../COMPONENTS.md) · [Enum values / 枚举取值](enums.md) · [Related API types / 关联类型](related-types.md)
+[Scenario selection](../SCENARIOS.md) · [Gallery catalog](../COMPONENTS.md) · [Example sources / 示例依赖](examples.md) · [Enum values / 枚举取值](enums.md) · [Related API types / 关联类型](related-types.md)
 
 [场景选型](../SCENARIOS.zh-CN.md) · [组件目录](../COMPONENTS.zh-CN.md)
 

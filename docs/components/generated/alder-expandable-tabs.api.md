@@ -20,7 +20,7 @@ A compact icon tab strip that opens a panel above the selected tab and permits a
 
 ## Gallery examples / Gallery 示例
 
-- [ExpandableTabs AXAML](../../../samples/Alder.Avalonia.Gallery/Views/ExpandableTabsExample.axaml) · [ViewModel · ExpandableTabsViewModel.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/ExpandableTabsViewModel.cs) · [Code-behind / 视图代码 · ExpandableTabsExample.axaml.cs](../../../samples/Alder.Avalonia.Gallery/Views/ExpandableTabsExample.axaml.cs)
+- [ExpandableTabs AXAML](../../../samples/Alder.Avalonia.Gallery/Views/ExpandableTabsExample.axaml) · [ViewModel · ExpandableTabsViewModel.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/ExpandableTabsViewModel.cs) · [Code-behind / 视图代码 · ExpandableTabsExample.axaml.cs](../../../samples/Alder.Avalonia.Gallery/Views/ExpandableTabsExample.axaml.cs) · [Supporting files / 示例依赖](../examples/expandable-tabs.md)
 
 [Theme](../../guides/theming.md) · [Motion](../../guides/motion.md) · [Feedback](../../guides/feedback.md) · [MVVM](../../guides/mvvm-integration.md)
 

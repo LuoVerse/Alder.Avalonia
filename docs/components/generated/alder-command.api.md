@@ -20,7 +20,7 @@ A searchable command palette that can be embedded or shown in a DialogHost.
 
 ## Gallery examples / Gallery 示例
 
-- [Command AXAML](../../../samples/Alder.Avalonia.Gallery/Views/CommandExample.axaml) · [ViewModel · CommandViewModel.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/CommandViewModel.cs) · [Code-behind / 视图代码 · CommandExample.axaml.cs](../../../samples/Alder.Avalonia.Gallery/Views/CommandExample.axaml.cs)
+- [Command AXAML](../../../samples/Alder.Avalonia.Gallery/Views/CommandExample.axaml) · [ViewModel · CommandViewModel.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/CommandViewModel.cs) · [Code-behind / 视图代码 · CommandExample.axaml.cs](../../../samples/Alder.Avalonia.Gallery/Views/CommandExample.axaml.cs) · [Supporting files / 示例依赖](../examples/command.md)
 
 [Theme](../../guides/theming.md) · [Motion](../../guides/motion.md) · [Feedback](../../guides/feedback.md) · [MVVM](../../guides/mvvm-integration.md)
 
@@ -32,11 +32,11 @@ Defaults and binding modes come from Avalonia registration, before theme or styl
 
 | Property / 属性 | Type / 类型 | Access / 访问 | Default / 默认值 | Binding / 绑定 | Notes / 说明 |
 | --- | --- | --- | --- | --- | --- |
-| `ActiveItem` | `AlderCommandItem?` | Read-only | — | — | The enabled item targeted by keyboard navigation. |
+| `ActiveItem` | [`AlderCommandItem?`](alder-command-item.api.md) | Read-only | — | — | The enabled item targeted by keyboard navigation. |
 | `EmptyContent` | `object?` | Read/write | `null` | `OneWay` | The content displayed when no command matches the current query. |
-| `Filter` | `Func<AlderCommandItem, string, bool>?` | Read/write | `null` | `OneWay` | A predicate that decides whether a command item matches the current query. |
+| `Filter` | [`Func<AlderCommandItem, string, bool>?`](alder-command-item.api.md) | Read/write | `null` | `OneWay` | A predicate that decides whether a command item matches the current query. |
 | `Footer` | `object?` | Read/write | `null` | `OneWay` | The optional content displayed in the footer. |
-| `Groups` | `IReadOnlyList<AlderCommandGroup>` | Read/write | — | `OneWay` | The root groups and items shown by the command palette. |
+| `Groups` | [`IReadOnlyList<AlderCommandGroup>`](alder-command-group.api.md) | Read/write | — | `OneWay` | The root groups and items shown by the command palette. |
 | `Header` | `object?` | Read/write | `null` | `OneWay` | The optional content displayed in the header. |
 | `Placeholder` | `string?` | Read/write | `null` | `OneWay` | The text displayed when no user input has been entered. |
 | `PreviewTemplate` | `IDataTemplate?` | Read/write | `null` | `OneWay` | Displays a preview of the active action next to the results. |
@@ -49,10 +49,10 @@ Defaults and binding modes come from Avalonia registration, before theme or styl
 
 | Signature / 签名 | Notes / 说明 |
 | --- | --- |
-| `ItemInvoked (EventHandler<AlderCommandItem>)` | Raised when a command item is invoked. |
+| [`ItemInvoked (EventHandler<AlderCommandItem>)`](alder-command-item.api.md) | Raised when a command item is invoked. |
 
 ## Declared methods and constructors / 声明的方法与构造器
 
 | Signature / 签名 | Notes / 说明 |
 | --- | --- |
-| `Task<DialogResult> ShowAsync(Control owner, DialogBackdrop backdrop = Opaque, bool canLightDismiss = true)` | Shows an unattached palette and invokes the chosen action after the modal closes. |
+| `Task<DialogResult> ShowAsync(Control owner, DialogBackdrop backdrop = Opaque, bool canLightDismiss = true)` · [`DialogResult`](../enums.md#dialogresult) · [`DialogBackdrop`](../enums.md#dialogbackdrop) | Shows an unattached palette and invokes the chosen action after the modal closes. |

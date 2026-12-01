@@ -20,7 +20,7 @@ Displays an sRGB color, with a checkerboard behind transparent colors.
 
 ## Gallery examples / Gallery 示例
 
-- [ColorSwatch AXAML](../../../samples/Alder.Avalonia.Gallery/Views/ColorSwatchExample.axaml) · [ViewModel · ColorsViewModel.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/ColorsViewModel.cs) · [Code-behind / 视图代码 · ColorSwatchExample.axaml.cs](../../../samples/Alder.Avalonia.Gallery/Views/ColorSwatchExample.axaml.cs)
+- [ColorSwatch AXAML](../../../samples/Alder.Avalonia.Gallery/Views/ColorSwatchExample.axaml) · [ViewModel · ColorsViewModel.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/ColorsViewModel.cs) · [Code-behind / 视图代码 · ColorSwatchExample.axaml.cs](../../../samples/Alder.Avalonia.Gallery/Views/ColorSwatchExample.axaml.cs) · [Supporting files / 示例依赖](../examples/color-swatch.md)
 
 [Theme](../../guides/theming.md) · [Motion](../../guides/motion.md) · [Feedback](../../guides/feedback.md) · [MVVM](../../guides/mvvm-integration.md)
 

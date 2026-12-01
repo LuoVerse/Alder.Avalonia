@@ -22,7 +22,7 @@ Related scenarios
 
 ## Gallery examples / Gallery 示例
 
-- [Toast AXAML](../../../samples/Alder.Avalonia.Gallery/Views/ToastExample.axaml) · [ViewModel · ToastViewModel.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/ToastViewModel.cs) · [Code-behind / 视图代码 · ToastExample.axaml.cs](../../../samples/Alder.Avalonia.Gallery/Views/ToastExample.axaml.cs)
+- [Toast AXAML](../../../samples/Alder.Avalonia.Gallery/Views/ToastExample.axaml) · [ViewModel · ToastViewModel.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/ToastViewModel.cs) · [Code-behind / 视图代码 · ToastExample.axaml.cs](../../../samples/Alder.Avalonia.Gallery/Views/ToastExample.axaml.cs) · [Supporting files / 示例依赖](../examples/toast.md)
 
 [Theme](../../guides/theming.md) · [Motion](../../guides/motion.md) · [Feedback](../../guides/feedback.md) · [MVVM](../../guides/mvvm-integration.md)
 
@@ -34,11 +34,11 @@ Defaults and binding modes come from Avalonia registration, before theme or styl
 
 | Property / 属性 | Type / 类型 | Access / 访问 | Default / 默认值 | Binding / 绑定 | Notes / 说明 |
 | --- | --- | --- | --- | --- | --- |
-| `Completion` | `Task<ToastCloseReason>` | Read-only | — | — | A task that completes with the reason the toast closed. |
+| `Completion` | [`Task<ToastCloseReason>`](../enums.md#toastclosereason) | Read-only | — | — | A task that completes with the reason the toast closed. |
 
 ## Declared methods and constructors / 声明的方法与构造器
 
 | Signature / 签名 | Notes / 说明 |
 | --- | --- |
-| `bool TryUpdate(ToastOptions options)` | Replaces the content in the same stack position and restarts its duration. |
+| [`bool TryUpdate(ToastOptions options)`](toast-options.api.md) | Replaces the content in the same stack position and restarts its duration. |
 | `void Close()` | Dismisses the notification if it is still active. Call this on the UI thread. |

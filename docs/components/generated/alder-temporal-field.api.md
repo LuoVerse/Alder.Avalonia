@@ -6,7 +6,7 @@
 
 Segment editing shared by numeric dates and localized clock times.
 
-**Base type / 基类** `AlderTemporalInput`
+**Base type / 基类** [`AlderTemporalInput`](alder-temporal-input.api.md)
 
 **Role / 用途** Abstract base type / 抽象基类
 
@@ -26,7 +26,7 @@ Related scenarios
 
 ## Gallery examples / Gallery 示例
 
-- [DateField AXAML](../../../samples/Alder.Avalonia.Gallery/Views/DateFieldExample.axaml) · [ViewModel · DateFieldViewModel.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/DateFieldViewModel.cs) · [Code-behind / 视图代码 · DateFieldExample.axaml.cs](../../../samples/Alder.Avalonia.Gallery/Views/DateFieldExample.axaml.cs) (related example / 相关示例)
+- [DateField AXAML](../../../samples/Alder.Avalonia.Gallery/Views/DateFieldExample.axaml) · [ViewModel · DateFieldViewModel.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/DateFieldViewModel.cs) · [Code-behind / 视图代码 · DateFieldExample.axaml.cs](../../../samples/Alder.Avalonia.Gallery/Views/DateFieldExample.axaml.cs) · [Supporting files / 示例依赖](../examples/date-field.md) (related example / 相关示例)
 
 [Theme](../../guides/theming.md) · [Motion](../../guides/motion.md) · [Feedback](../../guides/feedback.md) · [MVVM](../../guides/mvvm-integration.md)
 

@@ -20,7 +20,7 @@ A native decimal editor with the Alder inline stepper layouts.
 
 ## Gallery examples / Gallery 示例
 
-- [NumberField AXAML](../../../samples/Alder.Avalonia.Gallery/Views/NumberFieldExample.axaml) · [ViewModel · NumberFieldViewModel.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/NumberFieldViewModel.cs) · [Code-behind / 视图代码 · NumberFieldExample.axaml.cs](../../../samples/Alder.Avalonia.Gallery/Views/NumberFieldExample.axaml.cs)
+- [NumberField AXAML](../../../samples/Alder.Avalonia.Gallery/Views/NumberFieldExample.axaml) · [ViewModel · NumberFieldViewModel.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/NumberFieldViewModel.cs) · [Code-behind / 视图代码 · NumberFieldExample.axaml.cs](../../../samples/Alder.Avalonia.Gallery/Views/NumberFieldExample.axaml.cs) · [Supporting files / 示例依赖](../examples/number-field.md)
 
 [Theme](../../guides/theming.md) · [Motion](../../guides/motion.md) · [Feedback](../../guides/feedback.md) · [MVVM](../../guides/mvvm-integration.md)
 

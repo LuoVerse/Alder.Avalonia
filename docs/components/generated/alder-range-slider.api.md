@@ -20,7 +20,7 @@ Two independently focusable native range-value controls on one shared axis.
 
 ## Gallery examples / Gallery 示例
 
-- [Slider AXAML](../../../samples/Alder.Avalonia.Gallery/Views/SliderExample.axaml) · [ViewModel · SliderViewModel.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/SliderViewModel.cs) · [Code-behind / 视图代码 · SliderExample.axaml.cs](../../../samples/Alder.Avalonia.Gallery/Views/SliderExample.axaml.cs)
+- [Slider AXAML](../../../samples/Alder.Avalonia.Gallery/Views/SliderExample.axaml) · [ViewModel · SliderViewModel.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/SliderViewModel.cs) · [Code-behind / 视图代码 · SliderExample.axaml.cs](../../../samples/Alder.Avalonia.Gallery/Views/SliderExample.axaml.cs) · [Supporting files / 示例依赖](../examples/slider.md)
 
 [Theme](../../guides/theming.md) · [Motion](../../guides/motion.md) · [Feedback](../../guides/feedback.md) · [MVVM](../../guides/mvvm-integration.md)
 
@@ -38,7 +38,7 @@ Defaults and binding modes come from Avalonia registration, before theme or styl
 | `LowerValue` | `double` | Read/write | `0` | `TwoWay` | The value of the lower thumb, constrained by the upper thumb and minimum. |
 | `MarkCulture` | `CultureInfo?` | Read/write | `null` | `OneWay` | Gets or sets the MarkCulture appearance setting. |
 | `MarkFormat` | `string?` | Read/write | `null` | `OneWay` | Gets or sets the MarkFormat appearance setting. |
-| `Marks` | `IEnumerable<SliderMark>?` | Read/write | `null` | `OneWay` | Gets or sets the Marks appearance setting. |
+| `Marks` | [`IEnumerable<SliderMark>?`](slider-mark.api.md) | Read/write | `null` | `OneWay` | Gets or sets the Marks appearance setting. |
 | `Maximum` | `double` | Read/write | `100` | `OneWay` | The upper bound of the supported value range. |
 | `Minimum` | `double` | Read/write | `0` | `OneWay` | The lower bound of the supported value range. |
 | `Orientation` | `Orientation` | Read/write | `Horizontal` | `OneWay` | Whether the control is laid out horizontally or vertically. Values / 取值 `Horizontal`, `Vertical`. |

@@ -20,7 +20,7 @@ Accepts files from the platform file picker or a drop, with shared validation an
 
 ## Gallery examples / Gallery 示例
 
-- [DropZone AXAML](../../../samples/Alder.Avalonia.Gallery/Views/DropZoneExample.axaml) · [ViewModel · DropZoneViewModel.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/DropZoneViewModel.cs) · [Code-behind / 视图代码 · DropZoneExample.axaml.cs](../../../samples/Alder.Avalonia.Gallery/Views/DropZoneExample.axaml.cs)
+- [DropZone AXAML](../../../samples/Alder.Avalonia.Gallery/Views/DropZoneExample.axaml) · [ViewModel · DropZoneViewModel.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/DropZoneViewModel.cs) · [Code-behind / 视图代码 · DropZoneExample.axaml.cs](../../../samples/Alder.Avalonia.Gallery/Views/DropZoneExample.axaml.cs) · [Supporting files / 示例依赖](../examples/drop-zone.md)
 
 [Theme](../../guides/theming.md) · [Motion](../../guides/motion.md) · [Feedback](../../guides/feedback.md) · [MVVM](../../guides/mvvm-integration.md)
 
@@ -34,21 +34,21 @@ Defaults and binding modes come from Avalonia registration, before theme or styl
 | --- | --- | --- | --- | --- | --- |
 | `Actions` | `object?` | Read/write | `null` | `OneWay` | Optional controls displayed after the standard browse button. |
 | `AllowMultiple` | `bool` | Read/write | `false` | `OneWay` | Allows multiple files to be added. Single-file mode replaces the previous file on success. |
-| `BrowseCommand` | `ICommand` | Read-only | — | — | Opens the system file picker. |
+| `BrowseCommand` | `ICommand` | Read-only | — | — | Opens the system file picker. Command argument / 命令参数 `null`. |
 | `BrowseContent` | `object?` | Read/write | `null` | `OneWay` | Optional content of the button that opens the file picker. |
 | `Description` | `string?` | Read/write | `null` | `OneWay` | The supporting instructions shown below the title. |
-| `FileRemovedCommand` | `ICommand?` | Read/write | `null` | `OneWay` | Receives the AlderDropZoneFile removed from the list or replaced in single-file mode. |
+| `FileRemovedCommand` | `ICommand?` | Read/write | `null` | `OneWay` | Receives the AlderDropZoneFile removed from the list or replaced in single-file mode. Command argument / 命令参数 [`AlderDropZoneFile`](alder-drop-zone-file.api.md). |
 | `FileTypeFilter` | `IReadOnlyList<FilePickerFileType>?` | Read/write | `null` | `OneWay` | File-picker filters. Each filter's file name patterns also validate dropped files. |
-| `Files` | `ReadOnlyObservableCollection<AlderDropZoneFile>` | Read-only | — | — | The selected files and their current processing states. The application owns their storage handles. |
-| `FilesChangedCommand` | `ICommand?` | Read/write | `null` | `OneWay` | Receives DropZoneFilesChangedEventArgs after a selection or drop has been validated. |
+| `Files` | [`ReadOnlyObservableCollection<AlderDropZoneFile>`](alder-drop-zone-file.api.md) | Read-only | — | — | The selected files and their current processing states. The application owns their storage handles. |
+| `FilesChangedCommand` | `ICommand?` | Read/write | `null` | `OneWay` | Receives DropZoneFilesChangedEventArgs after a selection or drop has been validated. Command argument / 命令参数 [`DropZoneFilesChangedEventArgs`](drop-zone-files-changed-event-args.api.md). |
 | `Icon` | `object?` | Read/write | `null` | `OneWay` | Optional artwork or icon above the title. |
 | `IsFileListCompact` | `bool` | Read/write | `false` | `OneWay` | Uses the more compact spacing for file rows. |
 | `LastError` | [`DropZoneFileError`](../enums.md#dropzonefileerror) | Read-only | — | — | The first error from the most recent selection or drop. Values / 取值 `None`, `Type`, `Size`, `Count`, `Unavailable`. |
 | `MaxFileSize` | `UInt64?` | Read/write | `null` | `OneWay` | The maximum individual file size in bytes. Null leaves the size unrestricted. |
 | `MaxFiles` | `int` | Read/write | `0` | `OneWay` | The maximum number of selected files. Zero leaves the number unrestricted in multiple-file mode. |
-| `RemoveFileCommand` | `ICommand` | Read-only | — | — | Removes the file record supplied as the command parameter. |
-| `RetryFileCommand` | `ICommand` | Read-only | — | — | Requests a retry for the file record supplied as the command parameter. |
-| `RetryRequestedCommand` | `ICommand?` | Read/write | `null` | `OneWay` | Receives the failed AlderDropZoneFile when the user requests a retry. |
+| `RemoveFileCommand` | `ICommand` | Read-only | — | — | Removes the file record supplied as the command parameter. Command argument / 命令参数 [`AlderDropZoneFile`](alder-drop-zone-file.api.md). |
+| `RetryFileCommand` | `ICommand` | Read-only | — | — | Requests a retry for the file record supplied as the command parameter. Command argument / 命令参数 [`AlderDropZoneFile`](alder-drop-zone-file.api.md). |
+| `RetryRequestedCommand` | `ICommand?` | Read/write | `null` | `OneWay` | Receives the failed AlderDropZoneFile when the user requests a retry. Command argument / 命令参数 [`AlderDropZoneFile`](alder-drop-zone-file.api.md). |
 | `ShowBrowseButton` | `bool` | Read/write | `true` | `OneWay` | Shows the standard browse button. Custom actions can use BrowseCommand. |
 | `ShowDropArea` | `bool` | Read/write | `true` | `OneWay` | Shows the drop surface. Hide it to display and manage the file list by itself. |
 | `ShowFileList` | `bool` | Read/write | `true` | `OneWay` | Displays the selected files below the drop area. |
@@ -58,9 +58,9 @@ Defaults and binding modes come from Avalonia registration, before theme or styl
 
 | Signature / 签名 | Notes / 说明 |
 | --- | --- |
-| `FileRemoved (EventHandler<AlderDropZoneFile>)` | Raised when a file is removed from the displayed collection. |
-| `FilesChanged (EventHandler<DropZoneFilesChangedEventArgs>)` | Raised after a selection or drop has been validated. |
-| `RetryRequested (EventHandler<AlderDropZoneFile>)` | Raised when the user requests another attempt to process a failed file. |
+| [`FileRemoved (EventHandler<AlderDropZoneFile>)`](alder-drop-zone-file.api.md) | Raised when a file is removed from the displayed collection. |
+| [`FilesChanged (EventHandler<DropZoneFilesChangedEventArgs>)`](drop-zone-files-changed-event-args.api.md) | Raised after a selection or drop has been validated. |
+| [`RetryRequested (EventHandler<AlderDropZoneFile>)`](alder-drop-zone-file.api.md) | Raised when the user requests another attempt to process a failed file. |
 
 ## Declared methods and constructors / 声明的方法与构造器
 
@@ -68,4 +68,4 @@ Defaults and binding modes come from Avalonia registration, before theme or styl
 | --- | --- |
 | `Task AddFilesAsync(IEnumerable<IStorageItem> candidates, CancellationToken cancellationToken = null)` | Adds storage items using the same limits and type filters as pointer-driven selection. |
 | `Task BrowseAsync()` | Opens the native picker and processes the chosen files through the drop zone's validation. |
-| `bool RemoveFile(AlderDropZoneFile file)` | Removes a file record from the drop zone. |
+| [`bool RemoveFile(AlderDropZoneFile file)`](alder-drop-zone-file.api.md) | Removes a file record from the drop zone. |

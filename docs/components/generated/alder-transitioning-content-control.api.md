@@ -22,7 +22,7 @@ The first content is displayed immediately. Set IsTransitionReversed before repl
 
 ## Gallery examples / Gallery 示例
 
-- [Six transition examples / 六种过渡示例 AXAML](../../../samples/Alder.Avalonia.Gallery/Views/TransitioningContentExample.axaml) · [ViewModel · TransitioningContentViewModel.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/TransitioningContentViewModel.cs) · [Code-behind / 视图代码 · TransitioningContentExample.axaml.cs](../../../samples/Alder.Avalonia.Gallery/Views/TransitioningContentExample.axaml.cs)
+- [Six transition examples / 六种过渡示例 AXAML](../../../samples/Alder.Avalonia.Gallery/Views/TransitioningContentExample.axaml) · [ViewModel · TransitioningContentViewModel.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/TransitioningContentViewModel.cs) · [Code-behind / 视图代码 · TransitioningContentExample.axaml.cs](../../../samples/Alder.Avalonia.Gallery/Views/TransitioningContentExample.axaml.cs) · [Supporting files / 示例依赖](../examples/transitioning-content.md)
 
 [Theme](../../guides/theming.md) · [Motion](../../guides/motion.md) · [Feedback](../../guides/feedback.md) · [MVVM](../../guides/mvvm-integration.md)
 

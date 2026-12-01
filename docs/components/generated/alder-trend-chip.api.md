@@ -20,7 +20,7 @@ A compact chip combining a trend symbol, value, and optional affixes.
 
 ## Gallery examples / Gallery 示例
 
-- [TrendChip AXAML](../../../samples/Alder.Avalonia.Gallery/Views/TrendChipExample.axaml) · [ViewModel · TrendChipViewModel.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/TrendChipViewModel.cs) · [Code-behind / 视图代码 · TrendChipExample.axaml.cs](../../../samples/Alder.Avalonia.Gallery/Views/TrendChipExample.axaml.cs)
+- [TrendChip AXAML](../../../samples/Alder.Avalonia.Gallery/Views/TrendChipExample.axaml) · [ViewModel · TrendChipViewModel.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/TrendChipViewModel.cs) · [Code-behind / 视图代码 · TrendChipExample.axaml.cs](../../../samples/Alder.Avalonia.Gallery/Views/TrendChipExample.axaml.cs) · [Supporting files / 示例依赖](../examples/trend-chip.md)
 
 [Theme](../../guides/theming.md) · [Motion](../../guides/motion.md) · [Feedback](../../guides/feedback.md) · [MVVM](../../guides/mvvm-integration.md)
 

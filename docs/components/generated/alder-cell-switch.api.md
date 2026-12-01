@@ -20,7 +20,7 @@ A switch whose entire settings row toggles the value. Content supplies the label
 
 ## Gallery examples / Gallery 示例
 
-- [CellSwitch AXAML](../../../samples/Alder.Avalonia.Gallery/Views/CellSwitchExample.axaml) · [ViewModel · CellSwitchViewModel.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/CellSwitchViewModel.cs) · [Code-behind / 视图代码 · CellSwitchExample.axaml.cs](../../../samples/Alder.Avalonia.Gallery/Views/CellSwitchExample.axaml.cs)
+- [CellSwitch AXAML](../../../samples/Alder.Avalonia.Gallery/Views/CellSwitchExample.axaml) · [ViewModel · CellSwitchViewModel.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/CellSwitchViewModel.cs) · [Code-behind / 视图代码 · CellSwitchExample.axaml.cs](../../../samples/Alder.Avalonia.Gallery/Views/CellSwitchExample.axaml.cs) · [Supporting files / 示例依赖](../examples/cell-switch.md)
 
 [Theme](../../guides/theming.md) · [Motion](../../guides/motion.md) · [Feedback](../../guides/feedback.md) · [MVVM](../../guides/mvvm-integration.md)
 
@@ -33,7 +33,7 @@ Defaults and binding modes come from Avalonia registration, before theme or styl
 | Property / 属性 | Type / 类型 | Access / 访问 | Default / 默认值 | Binding / 绑定 | Notes / 说明 |
 | --- | --- | --- | --- | --- | --- |
 | `BoxShadow` | `BoxShadows` | Read/write | — | `OneWay` | The shadow drawn outside the settings row. |
-| `Command` | `ICommand?` | Read/write | `null` | `OneWay` | — |
+| `Command` | `ICommand?` | Read/write | `null` | `OneWay` | Command argument / 命令参数 `CommandParameter (object?)`. |
 | `CommandParameter` | `object?` | Read/write | `null` | `OneWay` | — |
 | `Content` | `object?` | Read/write | `null` | `OneWay` | — |
 | `ContentTemplate` | `IDataTemplate?` | Read/write | `null` | `OneWay` | — |

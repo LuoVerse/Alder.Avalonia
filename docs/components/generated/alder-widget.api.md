@@ -6,7 +6,7 @@
 
 A dashboard surface with a title, actions, content, legend, and footer slots.
 
-**Base type / 基类** `AlderSurface`
+**Base type / 基类** [`AlderSurface`](alder-surface.api.md)
 
 ## Choose and integrate / 选型与接入
 
@@ -20,7 +20,7 @@ A dashboard surface with a title, actions, content, legend, and footer slots.
 
 ## Gallery examples / Gallery 示例
 
-- [Widget AXAML](../../../samples/Alder.Avalonia.Gallery/Views/WidgetExample.axaml) · [ViewModel · ProDataDisplayViewModel.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/ProDataDisplayViewModel.cs) · [Code-behind / 视图代码 · WidgetExample.axaml.cs](../../../samples/Alder.Avalonia.Gallery/Views/WidgetExample.axaml.cs)
+- [Widget AXAML](../../../samples/Alder.Avalonia.Gallery/Views/WidgetExample.axaml) · [ViewModel · ProDataDisplayViewModel.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/ProDataDisplayViewModel.cs) · [Code-behind / 视图代码 · WidgetExample.axaml.cs](../../../samples/Alder.Avalonia.Gallery/Views/WidgetExample.axaml.cs) · [Supporting files / 示例依赖](../examples/widget.md)
 
 [Theme](../../guides/theming.md) · [Motion](../../guides/motion.md) · [Feedback](../../guides/feedback.md) · [MVVM](../../guides/mvvm-integration.md)
 

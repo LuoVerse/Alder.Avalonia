@@ -6,7 +6,7 @@
 
 Provides the sidebar, optional compact sidebar, and the adjacent content area.
 
-**Base type / 基类** `AlderAppLayout`
+**Base type / 基类** [`AlderAppLayout`](../alder-app-layout.api.md)
 
 ## Choose and integrate / 选型与接入
 
@@ -24,7 +24,7 @@ Related scenarios
 
 ## Gallery examples / Gallery 示例
 
-- [Sidebar AXAML](../../../samples/Alder.Avalonia.Gallery/Views/SidebarExample.axaml) · [ViewModel · SidebarViewModel.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/SidebarViewModel.cs) · [Sample data / 示例依赖 · NavigationPreview.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/NavigationPreview.cs) · [Sample data / 示例依赖 · NavigationPreviewCatalog.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/NavigationPreviewCatalog.cs) · [Code-behind / 视图代码 · SidebarExample.axaml.cs](../../../samples/Alder.Avalonia.Gallery/Views/SidebarExample.axaml.cs)
+- [Sidebar AXAML](../../../samples/Alder.Avalonia.Gallery/Views/SidebarExample.axaml) · [ViewModel · SidebarViewModel.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/SidebarViewModel.cs) · [Sample data / 示例依赖 · NavigationPreview.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/NavigationPreview.cs) · [Sample data / 示例依赖 · NavigationPreviewCatalog.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/NavigationPreviewCatalog.cs) · [Code-behind / 视图代码 · SidebarExample.axaml.cs](../../../samples/Alder.Avalonia.Gallery/Views/SidebarExample.axaml.cs) · [Supporting files / 示例依赖](../examples/sidebar.md)
 
 [Theme](../../guides/theming.md) · [Motion](../../guides/motion.md) · [Feedback](../../guides/feedback.md) · [MVVM](../../guides/mvvm-integration.md)
 

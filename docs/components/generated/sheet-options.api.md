@@ -6,7 +6,7 @@
 
 Extends drawer options with snap points and sheet-specific dismissal and drag behavior.
 
-**Base type / 基类** `DrawerOptions`
+**Base type / 基类** [`DrawerOptions`](drawer-options.api.md)
 
 ## Choose and integrate / 选型与接入
 
@@ -20,7 +20,7 @@ Extends drawer options with snap points and sheet-specific dismissal and drag be
 
 ## Gallery examples / Gallery 示例
 
-- [Sheet AXAML](../../../samples/Alder.Avalonia.Gallery/Views/SheetExample.axaml) · [ViewModel · SheetViewModel.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/SheetViewModel.cs) · [Code-behind / 视图代码 · SheetExample.axaml.cs](../../../samples/Alder.Avalonia.Gallery/Views/SheetExample.axaml.cs)
+- [Sheet AXAML](../../../samples/Alder.Avalonia.Gallery/Views/SheetExample.axaml) · [ViewModel · SheetViewModel.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/SheetViewModel.cs) · [Code-behind / 视图代码 · SheetExample.axaml.cs](../../../samples/Alder.Avalonia.Gallery/Views/SheetExample.axaml.cs) · [Supporting files / 示例依赖](../examples/sheet.md)
 
 [Theme](../../guides/theming.md) · [Motion](../../guides/motion.md) · [Feedback](../../guides/feedback.md) · [MVVM](../../guides/mvvm-integration.md)
 
@@ -32,7 +32,7 @@ Defaults and binding modes come from Avalonia registration, before theme or styl
 
 | Property / 属性 | Type / 类型 | Access / 访问 | Default / 默认值 | Binding / 绑定 | Notes / 说明 |
 | --- | --- | --- | --- | --- | --- |
-| `Animation` | `DialogAnimation?` | Init | — | — | Custom opening and closing motion. Null uses the presentation's default. |
+| `Animation` | [`DialogAnimation?`](dialog-animation.api.md) | Init | — | — | Custom opening and closing motion. Null uses the presentation's default. |
 | `Backdrop` | [`DialogBackdrop`](../enums.md#dialogbackdrop) | Init | — | — | The treatment applied to the host behind the overlay. Values / 取值 `Opaque`, `Blur`, `Transparent`. |
 | `BackdropBrush` | `IBrush?` | Init | — | — | Overrides the tint drawn above the optional background blur. |
 | `Buttons` | [`DialogButtons`](../enums.md#dialogbuttons) | Init | — | — | The predefined response buttons available in the footer. Values / 取值 `None`, `OK`, `OKCancel`, `YesNo`, `YesNoCancel`. |
@@ -61,6 +61,6 @@ Defaults and binding modes come from Avalonia registration, before theme or styl
 
 | Signature / 签名 | Notes / 说明 |
 | --- | --- |
-| `SheetOptions <Clone>$()` | — |
-| `bool Equals(DrawerOptions? other)` | — |
-| `bool Equals(SheetOptions? other)` | — |
+| [`SheetOptions <Clone>$()`](sheet-options.api.md) | — |
+| [`bool Equals(DrawerOptions? other)`](drawer-options.api.md) | — |
+| [`bool Equals(SheetOptions? other)`](sheet-options.api.md) | — |

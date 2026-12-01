@@ -20,7 +20,7 @@ A connected toolbar with always-visible actions and an inline expandable group.
 
 ## Gallery examples / Gallery 示例
 
-- [OverflowActions AXAML](../../../samples/Alder.Avalonia.Gallery/Views/OverflowActionsExample.axaml) · [ViewModel · OverflowActionsViewModel.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/OverflowActionsViewModel.cs) · [Code-behind / 视图代码 · OverflowActionsExample.axaml.cs](../../../samples/Alder.Avalonia.Gallery/Views/OverflowActionsExample.axaml.cs)
+- [OverflowActions AXAML](../../../samples/Alder.Avalonia.Gallery/Views/OverflowActionsExample.axaml) · [ViewModel · OverflowActionsViewModel.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/OverflowActionsViewModel.cs) · [Code-behind / 视图代码 · OverflowActionsExample.axaml.cs](../../../samples/Alder.Avalonia.Gallery/Views/OverflowActionsExample.axaml.cs) · [Supporting files / 示例依赖](../examples/overflow-actions.md)
 
 [Theme](../../guides/theming.md) · [Motion](../../guides/motion.md) · [Feedback](../../guides/feedback.md) · [MVVM](../../guides/mvvm-integration.md)
 
@@ -36,8 +36,8 @@ Defaults and binding modes come from Avalonia registration, before theme or styl
 | `CollapseOnAction` | `bool` | Read/write | `false` | `OneWay` | Gets or sets whether the bar collapses after a primary or overflow action runs. |
 | `ExpandLabel` | `string?` | Read/write | `null` | `OneWay` | Gets or sets the text read by assistive technology when the toggle opens the rail. |
 | `IsExpanded` | `bool` | Read/write | `false` | `TwoWay` | Gets or sets whether overflow actions are revealed. The default binding mode is two-way. |
-| `OverflowActions` | `AvaloniaList<AlderOverflowAction>` | Read-only | — | — | Gets the buttons revealed inline when the bar expands. |
-| `PrimaryActions` | `AvaloniaList<AlderOverflowAction>` | Read-only | — | — | Gets the buttons that are always shown. |
+| `OverflowActions` | [`AvaloniaList<AlderOverflowAction>`](alder-overflow-action.api.md) | Read-only | — | — | Gets the buttons revealed inline when the bar expands. |
+| `PrimaryActions` | [`AvaloniaList<AlderOverflowAction>`](alder-overflow-action.api.md) | Read-only | — | — | Gets the buttons that are always shown. |
 | `Size` | [`AlderSize`](../enums.md#aldersize) | Read/write | `Medium` | `OneWay` | Gets or sets the action density. Small uses the compact rail. Values / 取值 `Small`, `Medium`, `Large`. |
 | `Size` | [`AlderSize`](../enums.md#aldersize) | Attached | `Medium` | `OneWay` | Gets the inherited overflow action density on an element. Values / 取值 `Small`, `Medium`, `Large`. |
 | `SurfaceBackdropBlurRadius` | `double` | Read/write | `0` | `OneWay` | The blur radius in DIPs behind the toolbar surface. Zero disables the effect. |
@@ -46,11 +46,11 @@ Defaults and binding modes come from Avalonia registration, before theme or styl
 
 | Signature / 签名 | Notes / 说明 |
 | --- | --- |
-| `ActionInvoked (EventHandler<AlderOverflowActionInvokedEventArgs>)` | Occurs after an action's click and command have run. |
+| [`ActionInvoked (EventHandler<AlderOverflowActionInvokedEventArgs>)`](alder-overflow-action-invoked-event-args.api.md) | Occurs after an action's click and command have run. |
 
 ## Declared methods and constructors / 声明的方法与构造器
 
 | Signature / 签名 | Notes / 说明 |
 | --- | --- |
-| `static AlderSize GetSize(StyledElement element)` | Gets the inherited overflow action density on an element. |
-| `static void SetSize(StyledElement element, AlderSize value)` | Sets the overflow action density on an element. |
+| [`static AlderSize GetSize(StyledElement element)`](../enums.md#aldersize) | Gets the inherited overflow action density on an element. |
+| [`static void SetSize(StyledElement element, AlderSize value)`](../enums.md#aldersize) | Sets the overflow action density on an element. |

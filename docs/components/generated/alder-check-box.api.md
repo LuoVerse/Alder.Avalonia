@@ -20,7 +20,7 @@ Provides a checkable input with optional field description, validation, and a cu
 
 ## Gallery examples / Gallery 示例
 
-- [CheckBox AXAML](../../../samples/Alder.Avalonia.Gallery/Views/CheckBoxExample.axaml) · [ViewModel · CheckBoxViewModel.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/CheckBoxViewModel.cs) · [Code-behind / 视图代码 · CheckBoxExample.axaml.cs](../../../samples/Alder.Avalonia.Gallery/Views/CheckBoxExample.axaml.cs)
+- [CheckBox AXAML](../../../samples/Alder.Avalonia.Gallery/Views/CheckBoxExample.axaml) · [ViewModel · CheckBoxViewModel.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/CheckBoxViewModel.cs) · [Code-behind / 视图代码 · CheckBoxExample.axaml.cs](../../../samples/Alder.Avalonia.Gallery/Views/CheckBoxExample.axaml.cs) · [Supporting files / 示例依赖](../examples/check-box.md)
 
 [Theme](../../guides/theming.md) · [Motion](../../guides/motion.md) · [Feedback](../../guides/feedback.md) · [MVVM](../../guides/mvvm-integration.md)
 
@@ -33,13 +33,13 @@ Defaults and binding modes come from Avalonia registration, before theme or styl
 | Property / 属性 | Type / 类型 | Access / 访问 | Default / 默认值 | Binding / 绑定 | Notes / 说明 |
 | --- | --- | --- | --- | --- | --- |
 | `CheckedIcon` | `Geometry?` | Read/write | `null` | `OneWay` | Overrides the built-in animated checkmark when supplied. |
-| `Command` | `ICommand?` | Read/write | `null` | `OneWay` | — |
+| `Command` | `ICommand?` | Read/write | `null` | `OneWay` | Command argument / 命令参数 `CommandParameter (object?)`. |
 | `CommandParameter` | `object?` | Read/write | `null` | `OneWay` | — |
 | `Content` | `object?` | Read/write | `null` | `OneWay` | — |
 | `ContentTemplate` | `IDataTemplate?` | Read/write | `null` | `OneWay` | — |
 | `Description` | `string?` | Read/write | `null` | `OneWay` | Supporting text displayed beside the checkbox label. |
 | `ErrorMessage` | `string?` | Read/write | `null` | `OneWay` | The error text visible in the invalid state. |
-| `Feedback` | `AlderPressableFeedback?` | Read/write | `null` | `OneWay` | Optional motion settings for this control's press and hover feedback. |
+| `Feedback` | [`AlderPressableFeedback?`](alder-pressable-feedback.api.md) | Read/write | `null` | `OneWay` | Optional motion settings for this control's press and hover feedback. |
 | `IndeterminateIcon` | `Geometry?` | Read/write | `null` | `OneWay` | The geometry displayed when the checkbox state is indeterminate. |
 | `IndicatorCornerRadius` | `CornerRadius` | Read/write | — | `OneWay` | The corner radius of the checkbox mark container. |
 | `IndicatorSize` | `double` | Read/write | `16` | `OneWay` | The size of the checkbox mark container in device-independent pixels. |

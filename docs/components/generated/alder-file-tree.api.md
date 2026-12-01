@@ -20,7 +20,7 @@ A selectable tree with folder indicators, optional indentation guides and comman
 
 ## Gallery examples / Gallery 示例
 
-- [FileTree AXAML](../../../samples/Alder.Avalonia.Gallery/Views/FileTreeExample.axaml) · [ViewModel · FileTreeViewModel.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/FileTreeViewModel.cs) · [Code-behind / 视图代码 · FileTreeExample.axaml.cs](../../../samples/Alder.Avalonia.Gallery/Views/FileTreeExample.axaml.cs)
+- [FileTree AXAML](../../../samples/Alder.Avalonia.Gallery/Views/FileTreeExample.axaml) · [ViewModel · FileTreeViewModel.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/FileTreeViewModel.cs) · [Code-behind / 视图代码 · FileTreeExample.axaml.cs](../../../samples/Alder.Avalonia.Gallery/Views/FileTreeExample.axaml.cs) · [Supporting files / 示例依赖](../examples/file-tree.md)
 
 [Theme](../../guides/theming.md) · [Motion](../../guides/motion.md) · [Feedback](../../guides/feedback.md) · [MVVM](../../guides/mvvm-integration.md)
 
@@ -38,7 +38,7 @@ Defaults and binding modes come from Avalonia registration, before theme or styl
 | `Items` | `ItemCollection` | Read-only | — | — | — |
 | `ItemsPanel` | `ITemplate<Panel?>` | Read/write | — | `OneWay` | — |
 | `ItemsSource` | `IEnumerable?` | Read/write | `null` | `OneWay` | — |
-| `MoveCommand` | `ICommand?` | Read/write | `null` | `OneWay` | The command that receives a node move request. |
+| `MoveCommand` | `ICommand?` | Read/write | `null` | `OneWay` | The command that receives a node move request. Command argument / 命令参数 [`AlderFileTreeMove`](alder-file-tree-move.api.md). |
 | `MoveSelectionTogether` | `bool` | Read/write | `false` | `OneWay` | Pass all selected nodes to MoveCommand when a selected node is dragged. |
 | `SelectedItem` | `object?` | Read/write | — | `TwoWay` | — |
 | `SelectedItems` | `IList` | Read/write | — | `OneWay` | — |

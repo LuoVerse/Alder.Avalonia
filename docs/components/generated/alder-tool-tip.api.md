@@ -20,7 +20,7 @@ Shows a Alder tooltip on pointer hover or keyboard focus without moving focus.
 
 ## Gallery examples / Gallery 示例
 
-- [ToolTip AXAML](../../../samples/Alder.Avalonia.Gallery/Views/ToolTipExample.axaml) · [ViewModel · ToolTipViewModel.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/ToolTipViewModel.cs) · [Code-behind / 视图代码 · ToolTipExample.axaml.cs](../../../samples/Alder.Avalonia.Gallery/Views/ToolTipExample.axaml.cs)
+- [ToolTip AXAML](../../../samples/Alder.Avalonia.Gallery/Views/ToolTipExample.axaml) · [ViewModel · ToolTipViewModel.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/ToolTipViewModel.cs) · [Code-behind / 视图代码 · ToolTipExample.axaml.cs](../../../samples/Alder.Avalonia.Gallery/Views/ToolTipExample.axaml.cs) · [Supporting files / 示例依赖](../examples/tool-tip.md)
 
 [Theme](../../guides/theming.md) · [Motion](../../guides/motion.md) · [Feedback](../../guides/feedback.md) · [MVVM](../../guides/mvvm-integration.md)
 
@@ -60,7 +60,7 @@ Defaults and binding modes come from Avalonia registration, before theme or styl
 | `static PlacementMode GetPlacement(Control owner)` | Gets the preferred tooltip position relative to the owner. |
 | `static Thickness GetContentPadding(Control owner)` | Gets the space between the anchored surface and its content. |
 | `static Thickness GetSurfaceBorderThickness(Control owner)` | Gets the thickness of the border around the anchored surface. |
-| `static ToolTipTrigger GetTrigger(Control owner)` | Gets the interaction that opens the attached tooltip. |
+| [`static ToolTipTrigger GetTrigger(Control owner)`](../enums.md#tooltiptrigger) | Gets the interaction that opens the attached tooltip. |
 | `static bool GetAnimateWhenWarm(Control owner)` | Gets whether the entrance animation plays when switching between recently used tooltips. |
 | `static bool GetShowArrow(Control owner)` | Gets the attached setting for the target. |
 | `static double GetOffset(Control owner)` | Gets the gap, in device-independent pixels, between the owner and tooltip surface. |
@@ -81,4 +81,4 @@ Defaults and binding modes come from Avalonia registration, before theme or styl
 | `static void SetSurfaceCornerRadius(Control owner, CornerRadius radius)` | Sets the corner radius of the anchored surface. |
 | `static void SetSurfaceShadow(Control owner, BoxShadows? shadow)` | Sets the shadow drawn around the anchored surface. |
 | `static void SetTip(Control owner, object? tip)` | Sets the content displayed by the tooltip attached to the owner. |
-| `static void SetTrigger(Control owner, ToolTipTrigger trigger)` | Sets the interaction that opens the attached tooltip. |
+| [`static void SetTrigger(Control owner, ToolTipTrigger trigger)`](../enums.md#tooltiptrigger) | Sets the interaction that opens the attached tooltip. |

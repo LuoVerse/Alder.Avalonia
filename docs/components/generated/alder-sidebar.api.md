@@ -20,7 +20,7 @@ A sidebar surface with pinned header and footer around independently scrolling n
 
 ## Gallery examples / Gallery 示例
 
-- [Sidebar AXAML](../../../samples/Alder.Avalonia.Gallery/Views/SidebarExample.axaml) · [ViewModel · SidebarViewModel.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/SidebarViewModel.cs) · [Sample data / 示例依赖 · NavigationPreview.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/NavigationPreview.cs) · [Sample data / 示例依赖 · NavigationPreviewCatalog.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/NavigationPreviewCatalog.cs) · [Code-behind / 视图代码 · SidebarExample.axaml.cs](../../../samples/Alder.Avalonia.Gallery/Views/SidebarExample.axaml.cs) (related example / 相关示例)
+- [Sidebar AXAML](../../../samples/Alder.Avalonia.Gallery/Views/SidebarExample.axaml) · [ViewModel · SidebarViewModel.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/SidebarViewModel.cs) · [Sample data / 示例依赖 · NavigationPreview.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/NavigationPreview.cs) · [Sample data / 示例依赖 · NavigationPreviewCatalog.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/NavigationPreviewCatalog.cs) · [Code-behind / 视图代码 · SidebarExample.axaml.cs](../../../samples/Alder.Avalonia.Gallery/Views/SidebarExample.axaml.cs) · [Supporting files / 示例依赖](../examples/sidebar.md) (related example / 相关示例)
 
 [Theme](../../guides/theming.md) · [Motion](../../guides/motion.md) · [Feedback](../../guides/feedback.md) · [MVVM](../../guides/mvvm-integration.md)
 
@@ -49,7 +49,7 @@ Defaults and binding modes come from Avalonia registration, before theme or styl
 | `Placement` | [`AppLayoutSidebarPlacement`](../enums.md#applayoutsidebarplacement) | Read/write | `Start` | `OneWay` | The edge used when presenting the sidebar as a mobile overlay. Values / 取值 `Start`, `End`. |
 | `Rail` | `bool` | Attached | `false` | `OneWay` | Gets the inherited rail state used by descendant sidebar controls. |
 | `SearchGesture` | `KeyGesture?` | Read/write | — | `OneWay` | The shortcut to open navigation search when focus is within the sidebar or its layout. |
-| `SearchGroups` | `IReadOnlyList<AlderCommandGroup>?` | Read/write | `null` | `OneWay` | Optional command groups to search in place of the rendered navigation items. |
+| `SearchGroups` | [`IReadOnlyList<AlderCommandGroup>?`](alder-command-group.api.md) | Read/write | `null` | `OneWay` | Optional command groups to search in place of the rendered navigation items. |
 | `SearchPlaceholder` | `string?` | Read/write | `null` | `OneWay` | The placeholder shown for sidebar search. |
 | `SelectedItem` | `object?` | Read/write | `null` | `TwoWay` | The selected navigation item across all menus in this sidebar. |
 | `ShowRail` | `bool` | Read/write | `false` | `OneWay` | Whether to expose the affordance for switching to the sidebar rail. |

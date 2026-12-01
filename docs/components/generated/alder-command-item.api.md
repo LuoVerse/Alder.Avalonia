@@ -22,7 +22,7 @@ Related scenarios
 
 ## Gallery examples / Gallery 示例
 
-- [Command AXAML](../../../samples/Alder.Avalonia.Gallery/Views/CommandExample.axaml) · [ViewModel · CommandViewModel.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/CommandViewModel.cs) · [Code-behind / 视图代码 · CommandExample.axaml.cs](../../../samples/Alder.Avalonia.Gallery/Views/CommandExample.axaml.cs)
+- [Command AXAML](../../../samples/Alder.Avalonia.Gallery/Views/CommandExample.axaml) · [ViewModel · CommandViewModel.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/CommandViewModel.cs) · [Code-behind / 视图代码 · CommandExample.axaml.cs](../../../samples/Alder.Avalonia.Gallery/Views/CommandExample.axaml.cs) · [Supporting files / 示例依赖](../examples/command.md)
 
 [Theme](../../guides/theming.md) · [Motion](../../guides/motion.md) · [Feedback](../../guides/feedback.md) · [MVVM](../../guides/mvvm-integration.md)
 
@@ -34,10 +34,10 @@ Defaults and binding modes come from Avalonia registration, before theme or styl
 
 | Property / 属性 | Type / 类型 | Access / 访问 | Default / 默认值 | Binding / 绑定 | Notes / 说明 |
 | --- | --- | --- | --- | --- | --- |
-| `Command` | `ICommand?` | Init | — | — | The command run when the item or action is invoked. |
+| `Command` | `ICommand?` | Init | — | — | The command run when the item or action is invoked. Command argument / 命令参数 `CommandParameter (object?)`. |
 | `CommandParameter` | `object?` | Init | — | — | The argument passed to the command when it is invoked. |
 | `Description` | `string?` | Init | — | — | The optional supporting text displayed with the content. |
-| `Groups` | `IReadOnlyList<AlderCommandGroup>?` | Init | — | — | The optional subgroups opened by invoking this item. |
+| `Groups` | [`IReadOnlyList<AlderCommandGroup>?`](alder-command-group.api.md) | Init | — | — | The optional subgroups opened by invoking this item. |
 | `Icon` | `object?` | Init | — | — | The optional geometry displayed with the content. |
 | `IsEnabled` | `bool` | Init | — | — | Whether the item or action is available for interaction. |
 | `Keywords` | `string?` | Init | — | — | Additional search terms used to match the item. |

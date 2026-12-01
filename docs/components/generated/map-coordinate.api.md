@@ -22,7 +22,7 @@ Related scenarios
 
 ## Gallery examples / Gallery 示例
 
-- [Map AXAML](../../../samples/Alder.Avalonia.Gallery/Views/MapExample.axaml) · [ViewModel · MapViewModel.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/MapViewModel.cs) · [Code-behind / 视图代码 · MapExample.axaml.cs](../../../samples/Alder.Avalonia.Gallery/Views/MapExample.axaml.cs) (related example / 相关示例)
+- [Map AXAML](../../../samples/Alder.Avalonia.Gallery/Views/MapExample.axaml) · [ViewModel · MapViewModel.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/MapViewModel.cs) · [Code-behind / 视图代码 · MapExample.axaml.cs](../../../samples/Alder.Avalonia.Gallery/Views/MapExample.axaml.cs) · [Supporting files / 示例依赖](../examples/map.md) (related example / 相关示例)
 
 [Theme](../../guides/theming.md) · [Motion](../../guides/motion.md) · [Feedback](../../guides/feedback.md) · [MVVM](../../guides/mvvm-integration.md)
 
@@ -41,6 +41,6 @@ Defaults and binding modes come from Avalonia registration, before theme or styl
 
 | Signature / 签名 | Notes / 说明 |
 | --- | --- |
-| `bool Equals(MapCoordinate other)` | — |
+| [`bool Equals(MapCoordinate other)`](map-coordinate.api.md) | — |
 | `new MapCoordinate(double Latitude, double Longitude)` | — |
 | `void Deconstruct(out double Latitude, out double Longitude)` | — |

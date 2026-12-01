@@ -6,7 +6,7 @@
 
 A chat typing indicator with dots, pulse and spinner variants.
 
-**Base type / 基类** `AlderLoader`
+**Base type / 基类** [`AlderLoader`](alder-loader.api.md)
 
 ## Choose and integrate / 选型与接入
 
@@ -20,7 +20,7 @@ A chat typing indicator with dots, pulse and spinner variants.
 
 ## Gallery examples / Gallery 示例
 
-- [ChatLoader AXAML](../../../samples/Alder.Avalonia.Gallery/Views/ChatLoaderExample.axaml) · [ViewModel · AiExampleViewModel.Chain.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/AiExampleViewModel.Chain.cs) · [ViewModel · AiExampleViewModel.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/AiExampleViewModel.cs) · [Sample data / 示例依赖 · AiCitation.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/AiCitation.cs) · [Code-behind / 视图代码 · ChatLoaderExample.axaml.cs](../../../samples/Alder.Avalonia.Gallery/Views/ChatLoaderExample.axaml.cs)
+- [ChatLoader AXAML](../../../samples/Alder.Avalonia.Gallery/Views/ChatLoaderExample.axaml) · [ViewModel · AiExampleViewModel.Chain.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/AiExampleViewModel.Chain.cs) · [ViewModel · AiExampleViewModel.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/AiExampleViewModel.cs) · [Sample data / 示例依赖 · AiCitation.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/AiCitation.cs) · [Code-behind / 视图代码 · ChatLoaderExample.axaml.cs](../../../samples/Alder.Avalonia.Gallery/Views/ChatLoaderExample.axaml.cs) · [Supporting files / 示例依赖](../examples/chat-loader.md)
 
 [Theme](../../guides/theming.md) · [Motion](../../guides/motion.md) · [Feedback](../../guides/feedback.md) · [MVVM](../../guides/mvvm-integration.md)
 

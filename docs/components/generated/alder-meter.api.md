@@ -6,7 +6,7 @@
 
 Shows a determinate measurement within a specified range.
 
-**Base type / 基类** `AlderRangeIndicator`
+**Base type / 基类** [`AlderRangeIndicator`](alder-range-indicator.api.md)
 
 ## Choose and integrate / 选型与接入
 
@@ -20,7 +20,7 @@ Shows a determinate measurement within a specified range.
 
 ## Gallery examples / Gallery 示例
 
-- [Meter AXAML](../../../samples/Alder.Avalonia.Gallery/Views/MeterExample.axaml) · [ViewModel · FeedbackViewModel.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/FeedbackViewModel.cs) · [Code-behind / 视图代码 · MeterExample.axaml.cs](../../../samples/Alder.Avalonia.Gallery/Views/MeterExample.axaml.cs)
+- [Meter AXAML](../../../samples/Alder.Avalonia.Gallery/Views/MeterExample.axaml) · [ViewModel · FeedbackViewModel.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/FeedbackViewModel.cs) · [Code-behind / 视图代码 · MeterExample.axaml.cs](../../../samples/Alder.Avalonia.Gallery/Views/MeterExample.axaml.cs) · [Supporting files / 示例依赖](../examples/meter.md)
 
 [Theme](../../guides/theming.md) · [Motion](../../guides/motion.md) · [Feedback](../../guides/feedback.md) · [MVVM](../../guides/mvvm-integration.md)
 

@@ -20,7 +20,7 @@ A keyboard-navigable toolbar of host-provided message actions.
 
 ## Gallery examples / Gallery 示例
 
-- [ChatMessageActions AXAML](../../../samples/Alder.Avalonia.Gallery/Views/ChatMessageActionsExample.axaml) · [ViewModel · AiExampleViewModel.Chain.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/AiExampleViewModel.Chain.cs) · [ViewModel · AiExampleViewModel.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/AiExampleViewModel.cs) · [Sample data / 示例依赖 · AiCitation.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/AiCitation.cs) · [Code-behind / 视图代码 · ChatMessageActionsExample.axaml.cs](../../../samples/Alder.Avalonia.Gallery/Views/ChatMessageActionsExample.axaml.cs)
+- [ChatMessageActions AXAML](../../../samples/Alder.Avalonia.Gallery/Views/ChatMessageActionsExample.axaml) · [ViewModel · AiExampleViewModel.Chain.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/AiExampleViewModel.Chain.cs) · [ViewModel · AiExampleViewModel.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/AiExampleViewModel.cs) · [Sample data / 示例依赖 · AiCitation.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/AiCitation.cs) · [Code-behind / 视图代码 · ChatMessageActionsExample.axaml.cs](../../../samples/Alder.Avalonia.Gallery/Views/ChatMessageActionsExample.axaml.cs) · [Supporting files / 示例依赖](../examples/chat-message-actions.md)
 
 [Theme](../../guides/theming.md) · [Motion](../../guides/motion.md) · [Feedback](../../guides/feedback.md) · [MVVM](../../guides/mvvm-integration.md)
 
@@ -35,10 +35,10 @@ Defaults and binding modes come from Avalonia registration, before theme or styl
 | `CommandParameter` | `object?` | Read/write | `null` | `OneWay` | The message passed to each action. |
 | `Content` | `object?` | Read/write | `null` | `OneWay` | — |
 | `ContentTemplate` | `IDataTemplate?` | Read/write | `null` | `OneWay` | — |
-| `CopyCommand` | `ICommand?` | Read/write | `null` | `OneWay` | Copies the message. |
+| `CopyCommand` | `ICommand?` | Read/write | `null` | `OneWay` | Copies the message. Command argument / 命令参数 `CommandParameter (object?)`. |
 | `CopyIcon` | `Geometry?` | Read/write | `null` | `OneWay` | Optional replacement for the copy glyph. |
-| `DislikeCommand` | `ICommand?` | Read/write | `null` | `OneWay` | Marks the response as unhelpful. |
+| `DislikeCommand` | `ICommand?` | Read/write | `null` | `OneWay` | Marks the response as unhelpful. Command argument / 命令参数 `CommandParameter (object?)`. |
 | `IsHelpful` | `bool?` | Read/write | `null` | `TwoWay` | Positive, negative, or no rating on this response. |
-| `LikeCommand` | `ICommand?` | Read/write | `null` | `OneWay` | Marks the response as helpful. |
+| `LikeCommand` | `ICommand?` | Read/write | `null` | `OneWay` | Marks the response as helpful. Command argument / 命令参数 `CommandParameter (object?)`. |
 | `LikeIcon` | `Geometry?` | Read/write | `null` | `OneWay` | Optional replacement for the helpful-response glyph. |
-| `RetryCommand` | `ICommand?` | Read/write | `null` | `OneWay` | Requests a new response. |
+| `RetryCommand` | `ICommand?` | Read/write | `null` | `OneWay` | Requests a new response. Command argument / 命令参数 `CommandParameter (object?)`. |

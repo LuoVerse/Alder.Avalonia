@@ -20,7 +20,7 @@ A decorative loading placeholder sized by its surrounding layout.
 
 ## Gallery examples / Gallery 示例
 
-- [Skeleton AXAML](../../../samples/Alder.Avalonia.Gallery/Views/SkeletonExample.axaml) · [ViewModel · FeedbackViewModel.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/FeedbackViewModel.cs) · [Code-behind / 视图代码 · SkeletonExample.axaml.cs](../../../samples/Alder.Avalonia.Gallery/Views/SkeletonExample.axaml.cs)
+- [Skeleton AXAML](../../../samples/Alder.Avalonia.Gallery/Views/SkeletonExample.axaml) · [ViewModel · FeedbackViewModel.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/FeedbackViewModel.cs) · [Code-behind / 视图代码 · SkeletonExample.axaml.cs](../../../samples/Alder.Avalonia.Gallery/Views/SkeletonExample.axaml.cs) · [Supporting files / 示例依赖](../examples/skeleton.md)
 
 [Theme](../../guides/theming.md) · [Motion](../../guides/motion.md) · [Feedback](../../guides/feedback.md) · [MVVM](../../guides/mvvm-integration.md)
 

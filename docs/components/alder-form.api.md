@@ -39,3 +39,5 @@ Defaults are the registered values before themes, styles, or bindings override t
 Test empty submit, first-invalid focus, pending duplicate prevention, and retry with the draft intact. Keep domain errors in the ViewModel, for example through INotifyDataErrorInfo.
 
 [Full AXAML and ViewModel](../../docs/guides/mvvm-integration.md#copy-a-validated-save-form) · [Gallery](../../samples/Alder.Avalonia.Gallery/Views/FormExample.axaml) · [API source](../../src/Alder.Avalonia/Controls/Forms/AlderForm.cs)
+
+[Complete properties, events and command arguments](generated/alder-form.api.md)

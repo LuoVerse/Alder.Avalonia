@@ -22,7 +22,7 @@ Related scenarios
 
 ## Gallery examples / Gallery 示例
 
-- [Workflow Editor / WorkflowEditor AXAML](../../../samples/Alder.Avalonia.Gallery/Views/WorkflowEditorExample.axaml) · [ViewModel · WorkflowEditorViewModel.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/WorkflowEditorViewModel.cs) · [Sample data / 示例依赖 · WorkflowExampleData.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/WorkflowExampleData.cs) · [Code-behind / 视图代码 · WorkflowEditorExample.axaml.cs](../../../samples/Alder.Avalonia.Gallery/Views/WorkflowEditorExample.axaml.cs) (related example / 相关示例)
+- [Workflow Editor / WorkflowEditor AXAML](../../../samples/Alder.Avalonia.Gallery/Views/WorkflowEditorExample.axaml) · [ViewModel · WorkflowEditorViewModel.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/WorkflowEditorViewModel.cs) · [Sample data / 示例依赖 · WorkflowExampleData.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/WorkflowExampleData.cs) · [Code-behind / 视图代码 · WorkflowEditorExample.axaml.cs](../../../samples/Alder.Avalonia.Gallery/Views/WorkflowEditorExample.axaml.cs) · [Supporting files / 示例依赖](../examples/workflow-editor.md) (related example / 相关示例)
 
 [Theme](../../guides/theming.md) · [Motion](../../guides/motion.md) · [Feedback](../../guides/feedback.md) · [MVVM](../../guides/mvvm-integration.md)
 
@@ -43,8 +43,8 @@ Defaults and binding modes come from Avalonia registration, before theme or styl
 
 | Signature / 签名 | Notes / 说明 |
 | --- | --- |
-| `AlderWorkflowCondition <Clone>$()` | — |
-| `bool Equals(AlderWorkflowCondition? other)` | — |
+| [`AlderWorkflowCondition <Clone>$()`](alder-workflow-condition.api.md) | — |
+| [`bool Equals(AlderWorkflowCondition? other)`](alder-workflow-condition.api.md) | — |
 | `bool TryMatch(string? actual, out bool matches)` | Evaluates the comparison. Returns false when either value cannot be interpreted for the requested operation. |
-| `new AlderWorkflowCondition(WorkflowConditionOperator Operator, string? FieldKey, WorkflowConditionValueKind ValueKind, string Value)` | — |
-| `void Deconstruct(out WorkflowConditionOperator Operator, out string? FieldKey, out WorkflowConditionValueKind ValueKind, out string Value)` | — |
+| `new AlderWorkflowCondition(WorkflowConditionOperator Operator, string? FieldKey, WorkflowConditionValueKind ValueKind, string Value)` · [`WorkflowConditionOperator`](../enums.md#workflowconditionoperator) · [`WorkflowConditionValueKind`](../enums.md#workflowconditionvaluekind) | — |
+| `void Deconstruct(out WorkflowConditionOperator Operator, out string? FieldKey, out WorkflowConditionValueKind ValueKind, out string Value)` · [`WorkflowConditionOperator`](../enums.md#workflowconditionoperator) · [`WorkflowConditionValueKind`](../enums.md#workflowconditionvaluekind) | — |

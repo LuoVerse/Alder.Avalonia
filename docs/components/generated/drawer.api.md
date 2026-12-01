@@ -20,7 +20,7 @@ Shows content in an edge-aligned overlay and returns the result when it closes.
 
 ## Gallery examples / Gallery 示例
 
-- [Drawer AXAML](../../../samples/Alder.Avalonia.Gallery/Views/DrawerExample.axaml) · [ViewModel · DrawerViewModel.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/DrawerViewModel.cs) · [Code-behind / 视图代码 · DrawerExample.axaml.cs](../../../samples/Alder.Avalonia.Gallery/Views/DrawerExample.axaml.cs)
+- [Drawer AXAML](../../../samples/Alder.Avalonia.Gallery/Views/DrawerExample.axaml) · [ViewModel · DrawerViewModel.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/DrawerViewModel.cs) · [Code-behind / 视图代码 · DrawerExample.axaml.cs](../../../samples/Alder.Avalonia.Gallery/Views/DrawerExample.axaml.cs) · [Supporting files / 示例依赖](../examples/drawer.md)
 
 [Theme](../../guides/theming.md) · [Motion](../../guides/motion.md) · [Feedback](../../guides/feedback.md) · [MVVM](../../guides/mvvm-integration.md)
 
@@ -30,5 +30,5 @@ Shows content in an edge-aligned overlay and returns the result when it closes.
 
 | Signature / 签名 | Notes / 说明 |
 | --- | --- |
-| `static Task<DialogResult> ShowAsync(object? content, DrawerOptions? options = null, Control? owner = null, string? hostId = null)` | Shows a drawer in the resolved host and completes when the drawer closes. |
-| `static Task<DialogResult> ShowAsync<TView>(object viewModel, DrawerOptions? options = null, Control? owner = null, string? hostId = null)` | Creates a view for the supplied model and shows a drawer in the resolved host and completes when the drawer closes. |
+| `static Task<DialogResult> ShowAsync(object? content, DrawerOptions? options = null, Control? owner = null, string? hostId = null)` · [`DialogResult`](../enums.md#dialogresult) · [`DrawerOptions`](drawer-options.api.md) | Shows a drawer in the resolved host and completes when the drawer closes. |
+| `static Task<DialogResult> ShowAsync<TView>(object viewModel, DrawerOptions? options = null, Control? owner = null, string? hostId = null)` · [`DialogResult`](../enums.md#dialogresult) · [`DrawerOptions`](drawer-options.api.md) | Creates a view for the supplied model and shows a drawer in the resolved host and completes when the drawer closes. |

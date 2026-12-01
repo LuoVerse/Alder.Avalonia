@@ -22,7 +22,7 @@ Related scenarios
 
 ## Gallery examples / Gallery 示例
 
-- [Agenda AXAML](../../../samples/Alder.Avalonia.Gallery/Views/AgendaExample.axaml) · [ViewModel · AgendaViewModel.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/AgendaViewModel.cs) · [Code-behind / 视图代码 · AgendaExample.axaml.cs](../../../samples/Alder.Avalonia.Gallery/Views/AgendaExample.axaml.cs) (related example / 相关示例)
+- [Agenda AXAML](../../../samples/Alder.Avalonia.Gallery/Views/AgendaExample.axaml) · [ViewModel · AgendaViewModel.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/AgendaViewModel.cs) · [Code-behind / 视图代码 · AgendaExample.axaml.cs](../../../samples/Alder.Avalonia.Gallery/Views/AgendaExample.axaml.cs) · [Supporting files / 示例依赖](../examples/agenda.md) (related example / 相关示例)
 
 [Theme](../../guides/theming.md) · [Motion](../../guides/motion.md) · [Feedback](../../guides/feedback.md) · [MVVM](../../guides/mvvm-integration.md)
 
@@ -47,7 +47,7 @@ Defaults and binding modes come from Avalonia registration, before theme or styl
 
 | Signature / 签名 | Notes / 说明 |
 | --- | --- |
-| `AlderAgendaEvent <Clone>$()` | — |
-| `bool Equals(AlderAgendaEvent? other)` | — |
+| [`AlderAgendaEvent <Clone>$()`](alder-agenda-event.api.md) | — |
+| [`bool Equals(AlderAgendaEvent? other)`](alder-agenda-event.api.md) | — |
 | `new AlderAgendaEvent(string Id, string Title, DateTime Start, DateTime End)` | — |
 | `void Deconstruct(out string Id, out string Title, out DateTime Start, out DateTime End)` | — |

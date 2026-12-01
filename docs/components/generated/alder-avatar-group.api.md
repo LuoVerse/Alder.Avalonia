@@ -20,7 +20,7 @@ Displays inline avatars or an item source as a stack or a wrapping grid.
 
 ## Gallery examples / Gallery 示例
 
-- [AvatarGroup AXAML](../../../samples/Alder.Avalonia.Gallery/Views/AvatarGroupExample.axaml) · [ViewModel · AvatarViewModel.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/AvatarViewModel.cs) · [Code-behind / 视图代码 · AvatarGroupExample.axaml.cs](../../../samples/Alder.Avalonia.Gallery/Views/AvatarGroupExample.axaml.cs)
+- [AvatarGroup AXAML](../../../samples/Alder.Avalonia.Gallery/Views/AvatarGroupExample.axaml) · [ViewModel · AvatarViewModel.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/AvatarViewModel.cs) · [Code-behind / 视图代码 · AvatarGroupExample.axaml.cs](../../../samples/Alder.Avalonia.Gallery/Views/AvatarGroupExample.axaml.cs) · [Supporting files / 示例依赖](../examples/avatar-group.md)
 
 [Theme](../../guides/theming.md) · [Motion](../../guides/motion.md) · [Feedback](../../guides/feedback.md) · [MVVM](../../guides/mvvm-integration.md)
 

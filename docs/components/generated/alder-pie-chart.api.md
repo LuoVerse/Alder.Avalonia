@@ -6,7 +6,7 @@
 
 Draws one or two rings of proportional segments and exposes segment tooltip data.
 
-**Base type / 基类** `AlderCircularChart`
+**Base type / 基类** [`AlderCircularChart`](alder-circular-chart.api.md)
 
 ## Choose and integrate / 选型与接入
 
@@ -20,7 +20,7 @@ Draws one or two rings of proportional segments and exposes segment tooltip data
 
 ## Gallery examples / Gallery 示例
 
-- [PieChart AXAML](../../../samples/Alder.Avalonia.Gallery/Views/PieChartExample.axaml) · [ViewModel · ChartsViewModel.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/ChartsViewModel.cs) · [Code-behind / 视图代码 · PieChartExample.axaml.cs](../../../samples/Alder.Avalonia.Gallery/Views/PieChartExample.axaml.cs)
+- [PieChart AXAML](../../../samples/Alder.Avalonia.Gallery/Views/PieChartExample.axaml) · [ViewModel · ChartsViewModel.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/ChartsViewModel.cs) · [Code-behind / 视图代码 · PieChartExample.axaml.cs](../../../samples/Alder.Avalonia.Gallery/Views/PieChartExample.axaml.cs) · [Supporting files / 示例依赖](../examples/pie-chart.md)
 
 [Theme](../../guides/theming.md) · [Motion](../../guides/motion.md) · [Feedback](../../guides/feedback.md) · [MVVM](../../guides/mvvm-integration.md)
 
@@ -32,19 +32,19 @@ Defaults and binding modes come from Avalonia registration, before theme or styl
 
 | Property / 属性 | Type / 类型 | Access / 访问 | Default / 默认值 | Binding / 绑定 | Notes / 说明 |
 | --- | --- | --- | --- | --- | --- |
-| `ActiveData` | `AlderChartTooltipData?` | Read-only | — | — | The current tooltip data under the pointer, or null when there is no hit. |
+| `ActiveData` | [`AlderChartTooltipData?`](alder-chart-tooltip-data.api.md) | Read-only | — | — | The current tooltip data under the pointer, or null when there is no hit. |
 | `CenterContent` | `object?` | Read/write | `null` | `OneWay` | The content to display in the open center of the plot. |
 | `CenterContentTemplate` | `IDataTemplate?` | Read/write | `null` | `OneWay` | The data template for rendering the plot's center content. |
 | `CursorBrush` | `IBrush?` | Read/write | `null` | `OneWay` | The brush used to draw the cursor. |
 | `GapAngle` | `double` | Read/write | `0` | `OneWay` | The angular gap between adjacent segments, in degrees. |
 | `GridBrush` | `IBrush?` | Read/write | `null` | `OneWay` | The brush used to draw the grid. |
 | `InnerRadius` | `double` | Read/write | `0` | `OneWay` | The radius of the donut opening as a fraction of the outer radius. |
-| `InnerSlices` | `IReadOnlyList<AlderChartSlice>` | Read/write | — | `OneWay` | The source values for the optional inner ring. |
+| `InnerSlices` | [`IReadOnlyList<AlderChartSlice>`](alder-chart-slice.api.md) | Read/write | — | `OneWay` | The source values for the optional inner ring. |
 | `IsAnimationEnabled` | `bool` | Read/write | `true` | `OneWay` | Whether the plot animates when first shown, subject to the reduced-motion preference. |
 | `IsTooltipPinnedToTop` | `bool` | Read/write | `false` | `OneWay` | Whether the tooltip stays at the top of the plot while the pointer moves. |
 | `RoundCaps` | `bool` | Read/write | `false` | `OneWay` | Whether ring segments use rounded ends. |
 | `ShowTooltip` | `bool` | Read/write | `true` | `OneWay` | Whether to show the tooltip. |
-| `Slices` | `IReadOnlyList<AlderChartSlice>` | Read/write | — | `OneWay` | The source values for the outer ring. |
+| `Slices` | [`IReadOnlyList<AlderChartSlice>`](alder-chart-slice.api.md) | Read/write | — | `OneWay` | The source values for the outer ring. |
 | `StartAngle` | `double` | Read/write | `0` | `OneWay` | Start angle in degrees, with zero at the right edge. Positive sweeps are clockwise. |
 | `SweepAngle` | `double` | Read/write | `-360` | `OneWay` | The angular extent available to the chart, measured in degrees. |
 | `TooltipTemplate` | `IDataTemplate?` | Read/write | `null` | `OneWay` | The optional data template for the active tooltip data. |

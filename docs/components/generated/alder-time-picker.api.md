@@ -6,7 +6,7 @@
 
 A segmented time field with a flyout for choosing and confirming a time.
 
-**Base type / 基类** `AlderTimeField`
+**Base type / 基类** [`AlderTimeField`](alder-time-field.api.md)
 
 ## Choose and integrate / 选型与接入
 
@@ -20,7 +20,7 @@ A segmented time field with a flyout for choosing and confirming a time.
 
 ## Gallery examples / Gallery 示例
 
-- [TimePicker AXAML](../../../samples/Alder.Avalonia.Gallery/Views/TimePickerExample.axaml) · [ViewModel · TimePickerViewModel.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/TimePickerViewModel.cs) · [Code-behind / 视图代码 · TimePickerExample.axaml.cs](../../../samples/Alder.Avalonia.Gallery/Views/TimePickerExample.axaml.cs)
+- [TimePicker AXAML](../../../samples/Alder.Avalonia.Gallery/Views/TimePickerExample.axaml) · [ViewModel · TimePickerViewModel.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/TimePickerViewModel.cs) · [Code-behind / 视图代码 · TimePickerExample.axaml.cs](../../../samples/Alder.Avalonia.Gallery/Views/TimePickerExample.axaml.cs) · [Supporting files / 示例依赖](../examples/time-picker.md)
 
 [Theme](../../guides/theming.md) · [Motion](../../guides/motion.md) · [Feedback](../../guides/feedback.md) · [MVVM](../../guides/mvvm-integration.md)
 

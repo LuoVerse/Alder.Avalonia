@@ -20,7 +20,7 @@ Edits two channels. Arrow keys adjust the axes and Shift increases the step size
 
 ## Gallery examples / Gallery 示例
 
-- [ColorArea AXAML](../../../samples/Alder.Avalonia.Gallery/Views/ColorAreaExample.axaml) · [ViewModel · ColorsViewModel.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/ColorsViewModel.cs) · [Code-behind / 视图代码 · ColorAreaExample.axaml.cs](../../../samples/Alder.Avalonia.Gallery/Views/ColorAreaExample.axaml.cs)
+- [ColorArea AXAML](../../../samples/Alder.Avalonia.Gallery/Views/ColorAreaExample.axaml) · [ViewModel · ColorsViewModel.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/ColorsViewModel.cs) · [Code-behind / 视图代码 · ColorAreaExample.axaml.cs](../../../samples/Alder.Avalonia.Gallery/Views/ColorAreaExample.axaml.cs) · [Supporting files / 示例依赖](../examples/color-area.md)
 
 [Theme](../../guides/theming.md) · [Motion](../../guides/motion.md) · [Feedback](../../guides/feedback.md) · [MVVM](../../guides/mvvm-integration.md)
 
@@ -34,7 +34,7 @@ Defaults and binding modes come from Avalonia registration, before theme or styl
 | --- | --- | --- | --- | --- | --- |
 | `ColorSpace` | [`ColorSpace`](../enums.md#colorspace) | Read/write | `Hsb` | `OneWay` | The color model used to interpret the editable channels. Values / 取值 `Rgb`, `Hsl`, `Hsb`. |
 | `ShowDots` | `bool` | Read/write | `false` | `OneWay` | Whether to draw dots over the color area. |
-| `Value` | `AlderColorValue` | Read/write | — | `TwoWay` | The color updated by moving in the two-dimensional channel area. |
+| `Value` | [`AlderColorValue`](alder-color-value.api.md) | Read/write | — | `TwoWay` | The color updated by moving in the two-dimensional channel area. |
 | `XChannel` | [`ColorChannel?`](../enums.md#colorchannel) | Read/write | `null` | `OneWay` | The channel varied along the horizontal axis. Values / 取值 `Red`, `Green`, `Blue`, `Hue`, `Saturation`, `Lightness`, `Brightness`, `Alpha`. |
 | `YChannel` | [`ColorChannel?`](../enums.md#colorchannel) | Read/write | `null` | `OneWay` | The channel varied along the vertical axis. Values / 取值 `Red`, `Green`, `Blue`, `Hue`, `Saturation`, `Lightness`, `Brightness`, `Alpha`. |
 

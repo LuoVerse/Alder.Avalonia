@@ -6,7 +6,7 @@
 
 A disclosure for a group of consecutive tool calls.
 
-**Base type / 基类** `AlderChatTool`
+**Base type / 基类** [`AlderChatTool`](alder-chat-tool.api.md)
 
 ## Choose and integrate / 选型与接入
 
@@ -24,7 +24,7 @@ Related scenarios
 
 ## Gallery examples / Gallery 示例
 
-- [ChatTool AXAML](../../../samples/Alder.Avalonia.Gallery/Views/ChatToolExample.axaml) · [ViewModel · AiExampleViewModel.Chain.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/AiExampleViewModel.Chain.cs) · [ViewModel · AiExampleViewModel.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/AiExampleViewModel.cs) · [Sample data / 示例依赖 · AiCitation.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/AiCitation.cs) · [Code-behind / 视图代码 · ChatToolExample.axaml.cs](../../../samples/Alder.Avalonia.Gallery/Views/ChatToolExample.axaml.cs)
+- [ChatTool AXAML](../../../samples/Alder.Avalonia.Gallery/Views/ChatToolExample.axaml) · [ViewModel · AiExampleViewModel.Chain.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/AiExampleViewModel.Chain.cs) · [ViewModel · AiExampleViewModel.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/AiExampleViewModel.cs) · [Sample data / 示例依赖 · AiCitation.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/AiCitation.cs) · [Code-behind / 视图代码 · ChatToolExample.axaml.cs](../../../samples/Alder.Avalonia.Gallery/Views/ChatToolExample.axaml.cs) · [Supporting files / 示例依赖](../examples/chat-tool.md)
 
 [Theme](../../guides/theming.md) · [Motion](../../guides/motion.md) · [Feedback](../../guides/feedback.md) · [MVVM](../../guides/mvvm-integration.md)
 
@@ -38,7 +38,7 @@ Defaults and binding modes come from Avalonia registration, before theme or styl
 | --- | --- | --- | --- | --- | --- |
 | `Approval` | `object?` | Read/write | `null` | `OneWay` | Optional approval card for this invocation. |
 | `ApprovalCommandParameter` | `object?` | Read/write | `null` | `OneWay` | Parameter supplied to the default approval commands. |
-| `ApproveCommand` | `ICommand?` | Read/write | `null` | `OneWay` | Optional command shown in the default approval actions while the tool is pending. |
+| `ApproveCommand` | `ICommand?` | Read/write | `null` | `OneWay` | Optional command shown in the default approval actions while the tool is pending. Command argument / 命令参数 `ApprovalCommandParameter (object?)`. |
 | `Arguments` | `string?` | Read/write | `null` | `OneWay` | Literal input payload. |
 | `ArgumentsLabel` | `string?` | Read/write | `null` | `OneWay` | Optional caption above the input payload. |
 | `Content` | `object?` | Read/write | `null` | `OneWay` | — |
@@ -51,7 +51,7 @@ Defaults and binding modes come from Avalonia registration, before theme or styl
 | `IndicatorIcon` | `Geometry?` | Read/write | `null` | `OneWay` | The geometry shown in the collapsed state. |
 | `IndicatorRotation` | `double` | Read/write | `-180` | `OneWay` | The current rotation applied to the disclosure indicator. |
 | `Key` | `string?` | Read/write | `null` | `OneWay` | The identifier used when a containing group tracks expanded items. |
-| `RejectCommand` | `ICommand?` | Read/write | `null` | `OneWay` | Optional rejection command shown in the default approval actions while the tool is pending. |
+| `RejectCommand` | `ICommand?` | Read/write | `null` | `OneWay` | Optional rejection command shown in the default approval actions while the tool is pending. Command argument / 命令参数 `ApprovalCommandParameter (object?)`. |
 | `Result` | `string?` | Read/write | `null` | `OneWay` | Literal result or error text. |
 | `ResultLabel` | `string?` | Read/write | `null` | `OneWay` | Optional caption above the successful output. |
 | `Status` | [`AiRunStatus`](../enums.md#airunstatus) | Read/write | `Pending` | `OneWay` | Lifecycle state of this tool call. Values / 取值 `Pending`, `Running`, `Completed`, `Failed`, `Stopped`. |

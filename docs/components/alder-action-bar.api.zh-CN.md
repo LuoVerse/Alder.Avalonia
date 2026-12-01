@@ -38,3 +38,5 @@
 在窄窗测试焦点、Escape、命令可用性和选择变化。减少动效会跳过操作栏的可选动画。
 
 [AXAML](../../samples/Alder.Avalonia.Scenarios/Views/WorkItemsView.axaml) · [ViewModel](../../samples/Alder.Avalonia.Scenarios/ViewModels/WorkItemsViewModel.cs) · [Gallery 示例](../../samples/Alder.Avalonia.Gallery/Views/ActionBarExample.axaml) · [API 源码](../../src/Alder.Avalonia/Controls/DataDisplay/AlderActionBar.cs)
+
+[完整属性、事件和命令参数](generated/alder-action-bar.api.md)

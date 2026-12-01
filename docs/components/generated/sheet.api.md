@@ -20,7 +20,7 @@ A resizable edge sheet hosted in the application window.
 
 ## Gallery examples / Gallery 示例
 
-- [Sheet AXAML](../../../samples/Alder.Avalonia.Gallery/Views/SheetExample.axaml) · [ViewModel · SheetViewModel.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/SheetViewModel.cs) · [Code-behind / 视图代码 · SheetExample.axaml.cs](../../../samples/Alder.Avalonia.Gallery/Views/SheetExample.axaml.cs)
+- [Sheet AXAML](../../../samples/Alder.Avalonia.Gallery/Views/SheetExample.axaml) · [ViewModel · SheetViewModel.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/SheetViewModel.cs) · [Code-behind / 视图代码 · SheetExample.axaml.cs](../../../samples/Alder.Avalonia.Gallery/Views/SheetExample.axaml.cs) · [Supporting files / 示例依赖](../examples/sheet.md)
 
 [Theme](../../guides/theming.md) · [Motion](../../guides/motion.md) · [Feedback](../../guides/feedback.md) · [MVVM](../../guides/mvvm-integration.md)
 
@@ -30,5 +30,5 @@ A resizable edge sheet hosted in the application window.
 
 | Signature / 签名 | Notes / 说明 |
 | --- | --- |
-| `static Task<DialogResult> ShowAsync(object? content, SheetOptions? options = null, Control? owner = null, string? hostId = null)` | Shows an edge sheet in the resolved host and completes when the sheet closes. |
-| `static Task<DialogResult> ShowAsync<TView>(object viewModel, SheetOptions? options = null, Control? owner = null, string? hostId = null)` | Creates a view for the supplied model and shows an edge sheet in the resolved host and completes when the sheet closes. |
+| `static Task<DialogResult> ShowAsync(object? content, SheetOptions? options = null, Control? owner = null, string? hostId = null)` · [`DialogResult`](../enums.md#dialogresult) · [`SheetOptions`](sheet-options.api.md) | Shows an edge sheet in the resolved host and completes when the sheet closes. |
+| `static Task<DialogResult> ShowAsync<TView>(object viewModel, SheetOptions? options = null, Control? owner = null, string? hostId = null)` · [`DialogResult`](../enums.md#dialogresult) · [`SheetOptions`](sheet-options.api.md) | Creates a view for the supplied model and shows an edge sheet in the resolved host and completes when the sheet closes. |

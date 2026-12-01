@@ -20,7 +20,7 @@ Sweeps a highlight in the current foreground color across a readable label.
 
 ## Gallery examples / Gallery 示例
 
-- [TextShimmer AXAML](../../../samples/Alder.Avalonia.Gallery/Views/TextShimmerExample.axaml) · [ViewModel · AiExampleViewModel.Chain.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/AiExampleViewModel.Chain.cs) · [ViewModel · AiExampleViewModel.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/AiExampleViewModel.cs) · [Sample data / 示例依赖 · AiCitation.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/AiCitation.cs) · [Code-behind / 视图代码 · TextShimmerExample.axaml.cs](../../../samples/Alder.Avalonia.Gallery/Views/TextShimmerExample.axaml.cs)
+- [TextShimmer AXAML](../../../samples/Alder.Avalonia.Gallery/Views/TextShimmerExample.axaml) · [ViewModel · AiExampleViewModel.Chain.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/AiExampleViewModel.Chain.cs) · [ViewModel · AiExampleViewModel.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/AiExampleViewModel.cs) · [Sample data / 示例依赖 · AiCitation.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/AiCitation.cs) · [Code-behind / 视图代码 · TextShimmerExample.axaml.cs](../../../samples/Alder.Avalonia.Gallery/Views/TextShimmerExample.axaml.cs) · [Supporting files / 示例依赖](../examples/text-shimmer.md)
 
 [Theme](../../guides/theming.md) · [Motion](../../guides/motion.md) · [Feedback](../../guides/feedback.md) · [MVVM](../../guides/mvvm-integration.md)
 

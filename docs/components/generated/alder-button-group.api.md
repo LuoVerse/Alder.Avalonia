@@ -20,7 +20,7 @@ Lays out buttons and lets them share sizes, variants, and joined borders.
 
 ## Gallery examples / Gallery 示例
 
-- [ButtonGroup AXAML](../../../samples/Alder.Avalonia.Gallery/Views/ButtonGroupExample.axaml) · [ViewModel · ButtonGroupViewModel.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/ButtonGroupViewModel.cs) · [Code-behind / 视图代码 · ButtonGroupExample.axaml.cs](../../../samples/Alder.Avalonia.Gallery/Views/ButtonGroupExample.axaml.cs)
+- [ButtonGroup AXAML](../../../samples/Alder.Avalonia.Gallery/Views/ButtonGroupExample.axaml) · [ViewModel · ButtonGroupViewModel.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/ButtonGroupViewModel.cs) · [Code-behind / 视图代码 · ButtonGroupExample.axaml.cs](../../../samples/Alder.Avalonia.Gallery/Views/ButtonGroupExample.axaml.cs) · [Supporting files / 示例依赖](../examples/button-group.md)
 
 [Theme](../../guides/theming.md) · [Motion](../../guides/motion.md) · [Feedback](../../guides/feedback.md) · [MVVM](../../guides/mvvm-integration.md)
 

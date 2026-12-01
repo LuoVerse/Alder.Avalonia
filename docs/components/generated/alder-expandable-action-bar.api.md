@@ -20,7 +20,7 @@ An inline toolbar that reveals action labels on hover, focus or an initial touch
 
 ## Gallery examples / Gallery 示例
 
-- [ExpandableActionBar AXAML](../../../samples/Alder.Avalonia.Gallery/Views/ExpandableActionBarExample.axaml) · [ViewModel · ExpandableActionBarViewModel.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/ExpandableActionBarViewModel.cs) · [Code-behind / 视图代码 · ExpandableActionBarExample.axaml.cs](../../../samples/Alder.Avalonia.Gallery/Views/ExpandableActionBarExample.axaml.cs)
+- [ExpandableActionBar AXAML](../../../samples/Alder.Avalonia.Gallery/Views/ExpandableActionBarExample.axaml) · [ViewModel · ExpandableActionBarViewModel.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/ExpandableActionBarViewModel.cs) · [Code-behind / 视图代码 · ExpandableActionBarExample.axaml.cs](../../../samples/Alder.Avalonia.Gallery/Views/ExpandableActionBarExample.axaml.cs) · [Supporting files / 示例依赖](../examples/expandable-action-bar.md)
 
 [Theme](../../guides/theming.md) · [Motion](../../guides/motion.md) · [Feedback](../../guides/feedback.md) · [MVVM](../../guides/mvvm-integration.md)
 

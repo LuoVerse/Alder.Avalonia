@@ -24,8 +24,8 @@ Related scenarios
 
 ## Gallery examples / Gallery 示例
 
-- [MorphingTabs AXAML](../../../samples/Alder.Avalonia.Gallery/Views/MorphingTabsExample.axaml) · [ViewModel · MorphingTabsViewModel.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/MorphingTabsViewModel.cs) · [Code-behind / 视图代码 · MorphingTabsExample.axaml.cs](../../../samples/Alder.Avalonia.Gallery/Views/MorphingTabsExample.axaml.cs) (related example / 相关示例)
-- [Tabs AXAML](../../../samples/Alder.Avalonia.Gallery/Views/TabsExample.axaml) · [ViewModel · TabsViewModel.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/TabsViewModel.cs) · [Code-behind / 视图代码 · TabsExample.axaml.cs](../../../samples/Alder.Avalonia.Gallery/Views/TabsExample.axaml.cs)
+- [MorphingTabs AXAML](../../../samples/Alder.Avalonia.Gallery/Views/MorphingTabsExample.axaml) · [ViewModel · MorphingTabsViewModel.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/MorphingTabsViewModel.cs) · [Code-behind / 视图代码 · MorphingTabsExample.axaml.cs](../../../samples/Alder.Avalonia.Gallery/Views/MorphingTabsExample.axaml.cs) · [Supporting files / 示例依赖](../examples/morphing-tabs.md) (related example / 相关示例)
+- [Tabs AXAML](../../../samples/Alder.Avalonia.Gallery/Views/TabsExample.axaml) · [ViewModel · TabsViewModel.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/TabsViewModel.cs) · [Code-behind / 视图代码 · TabsExample.axaml.cs](../../../samples/Alder.Avalonia.Gallery/Views/TabsExample.axaml.cs) · [Supporting files / 示例依赖](../examples/tabs.md)
 
 [Theme](../../guides/theming.md) · [Motion](../../guides/motion.md) · [Feedback](../../guides/feedback.md) · [MVVM](../../guides/mvvm-integration.md)
 

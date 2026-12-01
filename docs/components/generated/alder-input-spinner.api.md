@@ -26,7 +26,7 @@ Related scenarios
 
 ## Gallery examples / Gallery 示例
 
-- [NumberStepper AXAML](../../../samples/Alder.Avalonia.Gallery/Views/NumberStepperExample.axaml) · [ViewModel · NumberStepperViewModel.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/NumberStepperViewModel.cs) · [Code-behind / 视图代码 · NumberStepperExample.axaml.cs](../../../samples/Alder.Avalonia.Gallery/Views/NumberStepperExample.axaml.cs)
+- [NumberStepper AXAML](../../../samples/Alder.Avalonia.Gallery/Views/NumberStepperExample.axaml) · [ViewModel · NumberStepperViewModel.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/NumberStepperViewModel.cs) · [Code-behind / 视图代码 · NumberStepperExample.axaml.cs](../../../samples/Alder.Avalonia.Gallery/Views/NumberStepperExample.axaml.cs) · [Supporting files / 示例依赖](../examples/number-stepper.md)
 
 [Theme](../../guides/theming.md) · [Motion](../../guides/motion.md) · [Feedback](../../guides/feedback.md) · [MVVM](../../guides/mvvm-integration.md)
 

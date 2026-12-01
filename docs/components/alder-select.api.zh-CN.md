@@ -33,3 +33,5 @@
 检查鼠标和键盘选中、关闭、焦点回归、长选项标签，以及浅深色下关闭后的选项模板。
 
 [AXAML](../../samples/Alder.Avalonia.Scenarios/Views/WorkItemsView.axaml) · [ViewModel](../../samples/Alder.Avalonia.Scenarios/ViewModels/WorkItemsViewModel.cs) · [Gallery 示例](../../samples/Alder.Avalonia.Gallery/Views/SelectExample.axaml) · [API 源码](../../src/Alder.Avalonia/Controls/Pickers/AlderPicker.cs)
+
+[完整属性、事件和命令参数](generated/alder-select.api.md)

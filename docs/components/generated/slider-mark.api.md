@@ -24,7 +24,7 @@ Related scenarios
 
 ## Gallery examples / Gallery 示例
 
-- [Slider AXAML](../../../samples/Alder.Avalonia.Gallery/Views/SliderExample.axaml) · [ViewModel · SliderViewModel.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/SliderViewModel.cs) · [Code-behind / 视图代码 · SliderExample.axaml.cs](../../../samples/Alder.Avalonia.Gallery/Views/SliderExample.axaml.cs)
+- [Slider AXAML](../../../samples/Alder.Avalonia.Gallery/Views/SliderExample.axaml) · [ViewModel · SliderViewModel.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/SliderViewModel.cs) · [Code-behind / 视图代码 · SliderExample.axaml.cs](../../../samples/Alder.Avalonia.Gallery/Views/SliderExample.axaml.cs) · [Supporting files / 示例依赖](../examples/slider.md)
 
 [Theme](../../guides/theming.md) · [Motion](../../guides/motion.md) · [Feedback](../../guides/feedback.md) · [MVVM](../../guides/mvvm-integration.md)
 

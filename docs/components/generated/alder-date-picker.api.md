@@ -6,7 +6,7 @@
 
 Combines a segmented date field with a calendar flyout for choosing the same value.
 
-**Base type / 基类** `AlderDateField`
+**Base type / 基类** [`AlderDateField`](alder-date-field.api.md)
 
 ## Choose and integrate / 选型与接入
 
@@ -20,7 +20,7 @@ Combines a segmented date field with a calendar flyout for choosing the same val
 
 ## Gallery examples / Gallery 示例
 
-- [DatePicker AXAML](../../../samples/Alder.Avalonia.Gallery/Views/DatePickerExample.axaml) · [ViewModel · DatePickerViewModel.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/DatePickerViewModel.cs) · [Code-behind / 视图代码 · DatePickerExample.axaml.cs](../../../samples/Alder.Avalonia.Gallery/Views/DatePickerExample.axaml.cs)
+- [DatePicker AXAML](../../../samples/Alder.Avalonia.Gallery/Views/DatePickerExample.axaml) · [ViewModel · DatePickerViewModel.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/DatePickerViewModel.cs) · [Code-behind / 视图代码 · DatePickerExample.axaml.cs](../../../samples/Alder.Avalonia.Gallery/Views/DatePickerExample.axaml.cs) · [Supporting files / 示例依赖](../examples/date-picker.md)
 
 [Theme](../../guides/theming.md) · [Motion](../../guides/motion.md) · [Feedback](../../guides/feedback.md) · [MVVM](../../guides/mvvm-integration.md)
 

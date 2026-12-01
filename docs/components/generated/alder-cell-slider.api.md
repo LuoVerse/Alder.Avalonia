@@ -20,7 +20,7 @@ A horizontal slider displayed as a settings row with a live numeric value.
 
 ## Gallery examples / Gallery 示例
 
-- [CellSlider AXAML](../../../samples/Alder.Avalonia.Gallery/Views/CellSliderExample.axaml) · [ViewModel · CellSliderViewModel.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/CellSliderViewModel.cs) · [Code-behind / 视图代码 · CellSliderExample.axaml.cs](../../../samples/Alder.Avalonia.Gallery/Views/CellSliderExample.axaml.cs)
+- [CellSlider AXAML](../../../samples/Alder.Avalonia.Gallery/Views/CellSliderExample.axaml) · [ViewModel · CellSliderViewModel.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/CellSliderViewModel.cs) · [Code-behind / 视图代码 · CellSliderExample.axaml.cs](../../../samples/Alder.Avalonia.Gallery/Views/CellSliderExample.axaml.cs) · [Supporting files / 示例依赖](../examples/cell-slider.md)
 
 [Theme](../../guides/theming.md) · [Motion](../../guides/motion.md) · [Feedback](../../guides/feedback.md) · [MVVM](../../guides/mvvm-integration.md)
 

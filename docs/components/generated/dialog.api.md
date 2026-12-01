@@ -20,7 +20,7 @@ Opens a modal overlay or a separate owned window and returns its dismissal resul
 
 ## Gallery examples / Gallery 示例
 
-- [Dialog AXAML](../../../samples/Alder.Avalonia.Gallery/Views/DialogExample.axaml) · [ViewModel · DialogViewModel.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/DialogViewModel.cs) · [Code-behind / 视图代码 · DialogExample.axaml.cs](../../../samples/Alder.Avalonia.Gallery/Views/DialogExample.axaml.cs)
+- [Dialog AXAML](../../../samples/Alder.Avalonia.Gallery/Views/DialogExample.axaml) · [ViewModel · DialogViewModel.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/DialogViewModel.cs) · [Code-behind / 视图代码 · DialogExample.axaml.cs](../../../samples/Alder.Avalonia.Gallery/Views/DialogExample.axaml.cs) · [Supporting files / 示例依赖](../examples/dialog.md)
 
 [Theme](../../guides/theming.md) · [Motion](../../guides/motion.md) · [Feedback](../../guides/feedback.md) · [MVVM](../../guides/mvvm-integration.md)
 
@@ -30,8 +30,8 @@ Opens a modal overlay or a separate owned window and returns its dismissal resul
 
 | Signature / 签名 | Notes / 说明 |
 | --- | --- |
-| `static Task<DialogResult> ShowModalAsync(object? content, DialogOptions? options = null, Control? owner = null, string? hostId = null)` | Shows an overlay in the selected host and waits until it closes. |
-| `static Task<DialogResult> ShowModalAsync<TView>(object viewModel, DialogOptions? options = null, Control? owner = null, string? hostId = null)` | Creates a view for the supplied model and shows it in a dialog host. |
-| `static Task<DialogResult> ShowWindowAsync(Window owner, object? content, DialogOptions? options = null)` | Opens a separate native window owned by owner. |
-| `static Task<DialogResult> ShowWindowAsync<TView>(object viewModel, DialogOptions? options = null, Window? owner = null)` | Creates a view for the supplied model and opens it in a native window. |
-| `static bool Close(Control source, DialogResult result = Cancel)` | Closes the dialog, drawer or message box enclosing a custom content or footer control. |
+| `static Task<DialogResult> ShowModalAsync(object? content, DialogOptions? options = null, Control? owner = null, string? hostId = null)` · [`DialogResult`](../enums.md#dialogresult) · [`DialogOptions`](dialog-options.api.md) | Shows an overlay in the selected host and waits until it closes. |
+| `static Task<DialogResult> ShowModalAsync<TView>(object viewModel, DialogOptions? options = null, Control? owner = null, string? hostId = null)` · [`DialogResult`](../enums.md#dialogresult) · [`DialogOptions`](dialog-options.api.md) | Creates a view for the supplied model and shows it in a dialog host. |
+| `static Task<DialogResult> ShowWindowAsync(Window owner, object? content, DialogOptions? options = null)` · [`DialogResult`](../enums.md#dialogresult) · [`DialogOptions`](dialog-options.api.md) | Opens a separate native window owned by owner. |
+| `static Task<DialogResult> ShowWindowAsync<TView>(object viewModel, DialogOptions? options = null, Window? owner = null)` · [`DialogResult`](../enums.md#dialogresult) · [`DialogOptions`](dialog-options.api.md) | Creates a view for the supplied model and opens it in a native window. |
+| [`static bool Close(Control source, DialogResult result = Cancel)`](../enums.md#dialogresult) | Closes the dialog, drawer or message box enclosing a custom content or footer control. |

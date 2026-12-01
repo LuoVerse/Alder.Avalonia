@@ -22,7 +22,7 @@ Related scenarios
 
 ## Gallery examples / Gallery 示例
 
-- [FloatingToc AXAML](../../../samples/Alder.Avalonia.Gallery/Views/FloatingTocExample.axaml) · [ViewModel · FloatingTocViewModel.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/FloatingTocViewModel.cs) · [Code-behind / 视图代码 · FloatingTocExample.axaml.cs](../../../samples/Alder.Avalonia.Gallery/Views/FloatingTocExample.axaml.cs) (related example / 相关示例)
+- [FloatingToc AXAML](../../../samples/Alder.Avalonia.Gallery/Views/FloatingTocExample.axaml) · [ViewModel · FloatingTocViewModel.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/FloatingTocViewModel.cs) · [Code-behind / 视图代码 · FloatingTocExample.axaml.cs](../../../samples/Alder.Avalonia.Gallery/Views/FloatingTocExample.axaml.cs) · [Supporting files / 示例依赖](../examples/floating-toc.md) (related example / 相关示例)
 
 [Theme](../../guides/theming.md) · [Motion](../../guides/motion.md) · [Feedback](../../guides/feedback.md) · [MVVM](../../guides/mvvm-integration.md)
 
@@ -42,6 +42,6 @@ Defaults and binding modes come from Avalonia registration, before theme or styl
 
 | Signature / 签名 | Notes / 说明 |
 | --- | --- |
-| `AlderTocEntry <Clone>$()` | — |
-| `bool Equals(AlderTocEntry? other)` | — |
+| [`AlderTocEntry <Clone>$()`](alder-toc-entry.api.md) | — |
+| [`bool Equals(AlderTocEntry? other)`](alder-toc-entry.api.md) | — |
 | `new AlderTocEntry(string key, string title, int level = 1)` | — |

@@ -22,7 +22,7 @@ Related scenarios
 
 ## Gallery examples / Gallery 示例
 
-- [ChartTooltip AXAML](../../../samples/Alder.Avalonia.Gallery/Views/ChartTooltipExample.axaml) · [ViewModel · ChartsViewModel.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/ChartsViewModel.cs) · [Code-behind / 视图代码 · ChartTooltipExample.axaml.cs](../../../samples/Alder.Avalonia.Gallery/Views/ChartTooltipExample.axaml.cs) (related example / 相关示例)
+- [ChartTooltip AXAML](../../../samples/Alder.Avalonia.Gallery/Views/ChartTooltipExample.axaml) · [ViewModel · ChartsViewModel.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/ChartsViewModel.cs) · [Code-behind / 视图代码 · ChartTooltipExample.axaml.cs](../../../samples/Alder.Avalonia.Gallery/Views/ChartTooltipExample.axaml.cs) · [Supporting files / 示例依赖](../examples/chart-tooltip.md) (related example / 相关示例)
 
 [Theme](../../guides/theming.md) · [Motion](../../guides/motion.md) · [Feedback](../../guides/feedback.md) · [MVVM](../../guides/mvvm-integration.md)
 
@@ -43,7 +43,7 @@ Defaults and binding modes come from Avalonia registration, before theme or styl
 
 | Signature / 签名 | Notes / 说明 |
 | --- | --- |
-| `AlderChartTooltipItem <Clone>$()` | — |
-| `bool Equals(AlderChartTooltipItem? other)` | — |
+| [`AlderChartTooltipItem <Clone>$()`](alder-chart-tooltip-item.api.md) | — |
+| [`bool Equals(AlderChartTooltipItem? other)`](alder-chart-tooltip-item.api.md) | — |
 | `new AlderChartTooltipItem(string Name, double Value, IBrush? Brush = null, string? BrushResourceKey = null)` | — |
 | `void Deconstruct(out string Name, out double Value, out IBrush? Brush, out string? BrushResourceKey)` | — |

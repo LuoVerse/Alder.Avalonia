@@ -24,7 +24,7 @@ Related scenarios
 
 ## Gallery examples / Gallery 示例
 
-- [Kanban AXAML](../../../samples/Alder.Avalonia.Gallery/Views/KanbanExample.axaml) · [ViewModel · KanbanViewModel.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/KanbanViewModel.cs) · [Code-behind / 视图代码 · KanbanExample.axaml.cs](../../../samples/Alder.Avalonia.Gallery/Views/KanbanExample.axaml.cs)
+- [Kanban AXAML](../../../samples/Alder.Avalonia.Gallery/Views/KanbanExample.axaml) · [ViewModel · KanbanViewModel.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/KanbanViewModel.cs) · [Code-behind / 视图代码 · KanbanExample.axaml.cs](../../../samples/Alder.Avalonia.Gallery/Views/KanbanExample.axaml.cs) · [Supporting files / 示例依赖](../examples/kanban.md)
 
 [Theme](../../guides/theming.md) · [Motion](../../guides/motion.md) · [Feedback](../../guides/feedback.md) · [MVVM](../../guides/mvvm-integration.md)
 
@@ -36,7 +36,7 @@ Defaults and binding modes come from Avalonia registration, before theme or styl
 
 | Property / 属性 | Type / 类型 | Access / 访问 | Default / 默认值 | Binding / 绑定 | Notes / 说明 |
 | --- | --- | --- | --- | --- | --- |
-| `AddCommand` | `ICommand?` | Read/write | `null` | `OneWay` | Gets or sets the add command. |
+| `AddCommand` | `ICommand?` | Read/write | `null` | `OneWay` | Gets or sets the add command. Command argument / 命令参数 `null`. |
 | `AddLabel` | `string?` | Read/write | `null` | `OneWay` | Gets or sets the add label. |
 | `EmptyContent` | `object?` | Read/write | `null` | `OneWay` | Gets or sets the empty content. |
 | `Header` | `object?` | Read/write | `null` | `OneWay` | — |

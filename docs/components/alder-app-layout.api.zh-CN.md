@@ -42,3 +42,5 @@
 检查桌面图标栏、窄窗抽屉、Escape 和关闭后的焦点。确认浮层读取到减少动效偏好。内嵌表格需有有限视口。
 
 [AXAML](../../samples/Alder.Avalonia.Scenarios/Views/WorkspaceWindow.axaml) · [ViewModel](../../samples/Alder.Avalonia.Scenarios/ViewModels/WorkspaceViewModel.cs) · [Gallery 示例](../../samples/Alder.Avalonia.Gallery/Views/AppLayoutExample.axaml) · [API 源码](../../src/Alder.Avalonia/Controls/Layout/AlderAppLayout.cs)
+
+[完整属性、事件和命令参数](generated/alder-app-layout.api.md)

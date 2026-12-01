@@ -16,7 +16,8 @@
     <PackageReference Include="ReactiveUI.Avalonia" Version="12.1.6" />
     <ProjectReference Include="../Alder.Avalonia.Gallery.SourceGenerator/Alder.Avalonia.Gallery.SourceGenerator.csproj"
                       OutputItemType="Analyzer" ReferenceOutputAssembly="false" PrivateAssets="all" />
-    <ProjectReference Include="../../src/Alder.Avalonia/Alder.Avalonia.csproj" />
+    <ProjectReference Include="../../src/Alder.Avalonia/Alder.Avalonia.csproj" Condition="'$(AlderPackageVersion)' == ''" />
+    <PackageReference Include="Alder.Avalonia" Version="$(AlderPackageVersion)" Condition="'$(AlderPackageVersion)' != ''" />
     <AvaloniaResource Include="Assets/Card/*.jpg;Assets/Card/*.jpeg;Assets/Card/ai-*.png;Assets/Carousel/*.png" />
     <AvaloniaResource Include="Assets/Separator/*.png;Assets/Window/*.jpg" />
     <AvaloniaResource Include="Assets/Avatar/*.jpg" />

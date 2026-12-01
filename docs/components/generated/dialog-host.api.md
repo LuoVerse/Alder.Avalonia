@@ -20,7 +20,7 @@ Wraps the area that owns modal dialogs, drawers and message boxes.
 
 ## Gallery examples / Gallery 示例
 
-- [Dialog AXAML](../../../samples/Alder.Avalonia.Gallery/Views/DialogExample.axaml) · [ViewModel · DialogViewModel.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/DialogViewModel.cs) · [Code-behind / 视图代码 · DialogExample.axaml.cs](../../../samples/Alder.Avalonia.Gallery/Views/DialogExample.axaml.cs)
+- [Dialog AXAML](../../../samples/Alder.Avalonia.Gallery/Views/DialogExample.axaml) · [ViewModel · DialogViewModel.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/DialogViewModel.cs) · [Code-behind / 视图代码 · DialogExample.axaml.cs](../../../samples/Alder.Avalonia.Gallery/Views/DialogExample.axaml.cs) · [Supporting files / 示例依赖](../examples/dialog.md)
 
 [Theme](../../guides/theming.md) · [Motion](../../guides/motion.md) · [Feedback](../../guides/feedback.md) · [MVVM](../../guides/mvvm-integration.md)
 

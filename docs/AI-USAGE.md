@@ -10,6 +10,14 @@ Copy the [consumer AGENTS.md](../samples/Alder.Avalonia.Scenarios/AGENTS.md) int
 
 For offline use, download `Alder.Avalonia.Docs-<version>.zip` from the same version directory or the GitHub release and extract it to `.alder-docs/<version>/` in the consumer. Start at the extracted `llms.txt`. The bundle includes the scenario project, Gallery views, ViewModels, sample data and referenced API sources. To run the scenarios from the bundle, pass `-p:AlderPackageVersion=<version>` and restore from a feed or package cache containing the dependencies. Older releases without snapshots use the tagged index below.
 
+To run the desktop Gallery from the extracted archive, use the command below with the `packageVersion` recorded in `docs/source.json`. The ZIP includes the examples, images, map data, language catalogs and C# source generator. Restore NuGet dependencies before disconnecting.
+
+~~~sh
+dotnet run --project samples/Alder.Avalonia.Gallery -p:AlderPackageVersion=2.0.1
+~~~
+
+The [example source index](components/examples.md) lists the view, sample data and supporting types. Command property rows identify the argument passed to `ICommand.Execute`. Follow the linked types for constructors and return values.
+
 From the extracted ZIP or checkout root, create a desktop project with the instructions and runnable pages already present.
 
 ~~~sh

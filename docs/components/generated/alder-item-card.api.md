@@ -20,7 +20,7 @@ A templated settings or information row with optional media, trailing controls, 
 
 ## Gallery examples / Gallery 示例
 
-- [ItemCard AXAML](../../../samples/Alder.Avalonia.Gallery/Views/ItemCardExample.axaml) · [ViewModel · ProDataDisplayViewModel.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/ProDataDisplayViewModel.cs) · [Code-behind / 视图代码 · ItemCardExample.axaml.cs](../../../samples/Alder.Avalonia.Gallery/Views/ItemCardExample.axaml.cs)
+- [ItemCard AXAML](../../../samples/Alder.Avalonia.Gallery/Views/ItemCardExample.axaml) · [ViewModel · ProDataDisplayViewModel.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/ProDataDisplayViewModel.cs) · [Code-behind / 视图代码 · ItemCardExample.axaml.cs](../../../samples/Alder.Avalonia.Gallery/Views/ItemCardExample.axaml.cs) · [Supporting files / 示例依赖](../examples/item-card.md)
 
 [Theme](../../guides/theming.md) · [Motion](../../guides/motion.md) · [Feedback](../../guides/feedback.md) · [MVVM](../../guides/mvvm-integration.md)
 
@@ -34,12 +34,12 @@ Defaults and binding modes come from Avalonia registration, before theme or styl
 | --- | --- | --- | --- | --- | --- |
 | `Action` | `object?` | Read/write | `null` | `OneWay` | Gets or sets the action. |
 | `ActionTemplate` | `IDataTemplate?` | Read/write | `null` | `OneWay` | Gets or sets the action template. |
-| `Command` | `ICommand?` | Read/write | `null` | `OneWay` | Gets or sets the command. |
+| `Command` | `ICommand?` | Read/write | `null` | `OneWay` | Gets or sets the command. Command argument / 命令参数 `CommandParameter (object?)`. |
 | `CommandParameter` | `object?` | Read/write | `null` | `OneWay` | Gets or sets the command parameter. |
 | `Content` | `object?` | Read/write | `null` | `OneWay` | — |
 | `ContentTemplate` | `IDataTemplate?` | Read/write | `null` | `OneWay` | — |
 | `Description` | `string?` | Read/write | `null` | `OneWay` | Gets or sets the description. |
-| `Feedback` | `AlderPressableFeedback?` | Read/write | `null` | `OneWay` | Optional motion settings for this control's press and hover feedback. |
+| `Feedback` | [`AlderPressableFeedback?`](alder-pressable-feedback.api.md) | Read/write | `null` | `OneWay` | Optional motion settings for this control's press and hover feedback. |
 | `Icon` | `object?` | Read/write | `null` | `OneWay` | Gets or sets the icon. |
 | `IconTemplate` | `IDataTemplate?` | Read/write | `null` | `OneWay` | Gets or sets the icon template. |
 | `Orientation` | `Orientation` | Read/write | `Horizontal` | `OneWay` | Gets or sets the orientation. Values / 取值 `Horizontal`, `Vertical`. |

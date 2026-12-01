@@ -24,7 +24,7 @@ Related scenarios
 
 ## Gallery examples / Gallery 示例
 
-- [TreeView AXAML](../../../samples/Alder.Avalonia.Gallery/Views/TreeViewExample.axaml) · [ViewModel · TreeViewExampleViewModel.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/TreeViewExampleViewModel.cs) · [Code-behind / 视图代码 · TreeViewExample.axaml.cs](../../../samples/Alder.Avalonia.Gallery/Views/TreeViewExample.axaml.cs)
+- [TreeView AXAML](../../../samples/Alder.Avalonia.Gallery/Views/TreeViewExample.axaml) · [ViewModel · TreeViewExampleViewModel.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/TreeViewExampleViewModel.cs) · [Code-behind / 视图代码 · TreeViewExample.axaml.cs](../../../samples/Alder.Avalonia.Gallery/Views/TreeViewExample.axaml.cs) · [Supporting files / 示例依赖](../examples/tree-view.md)
 
 [Theme](../../guides/theming.md) · [Motion](../../guides/motion.md) · [Feedback](../../guides/feedback.md) · [MVVM](../../guides/mvvm-integration.md)
 

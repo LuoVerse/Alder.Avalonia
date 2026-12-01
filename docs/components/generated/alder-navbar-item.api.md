@@ -24,7 +24,7 @@ Related scenarios
 
 ## Gallery examples / Gallery 示例
 
-- [Navbar AXAML](../../../samples/Alder.Avalonia.Gallery/Views/NavbarExample.axaml) · [ViewModel · NavbarViewModel.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/NavbarViewModel.cs) · [Code-behind / 视图代码 · NavbarExample.axaml.cs](../../../samples/Alder.Avalonia.Gallery/Views/NavbarExample.axaml.cs)
+- [Navbar AXAML](../../../samples/Alder.Avalonia.Gallery/Views/NavbarExample.axaml) · [ViewModel · NavbarViewModel.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/NavbarViewModel.cs) · [Code-behind / 视图代码 · NavbarExample.axaml.cs](../../../samples/Alder.Avalonia.Gallery/Views/NavbarExample.axaml.cs) · [Supporting files / 示例依赖](../examples/navbar.md)
 
 [Theme](../../guides/theming.md) · [Motion](../../guides/motion.md) · [Feedback](../../guides/feedback.md) · [MVVM](../../guides/mvvm-integration.md)
 
@@ -36,7 +36,7 @@ Defaults and binding modes come from Avalonia registration, before theme or styl
 
 | Property / 属性 | Type / 类型 | Access / 访问 | Default / 默认值 | Binding / 绑定 | Notes / 说明 |
 | --- | --- | --- | --- | --- | --- |
-| `Command` | `ICommand?` | Read/write | `null` | `OneWay` | — |
+| `Command` | `ICommand?` | Read/write | `null` | `OneWay` | Command argument / 命令参数 `CommandParameter (object?)`. |
 | `CommandParameter` | `object?` | Read/write | `null` | `OneWay` | — |
 | `Content` | `object?` | Read/write | `null` | `OneWay` | — |
 | `ContentTemplate` | `IDataTemplate?` | Read/write | `null` | `OneWay` | — |

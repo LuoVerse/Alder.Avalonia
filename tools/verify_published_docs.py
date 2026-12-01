@@ -3,10 +3,11 @@
 import argparse
 from io import BytesIO
 import json
+import posixpath
 import re
 import time
 from urllib.error import HTTPError, URLError
-from urllib.parse import urljoin
+from urllib.parse import unquote, urljoin, urlsplit
 from urllib.request import urlopen
 from zipfile import ZipFile
 
@@ -36,10 +37,32 @@ def verify(base, version):
         component, usage = follow(api, listing, "alder-workflow-editor.api.md")
         for source in ("WorkflowEditorExample.axaml", "WorkflowEditorViewModel.cs", "WorkflowExampleData.cs"):
             follow(component, usage, source)
+        follow(component, usage, "alder-workflow-definition.api.md")
+        markdown, usage = follow(api, listing, "alder-markdown.api.md")
+        document, contract = follow(markdown, usage, "Alder.NativeMarkdown.Core.Streaming.StreamingDocument.md")
+        follow(document, contract, "Alder.NativeMarkdown.Core.Parsing.MarkdownProfile.md")
+        examples, names = follow(api, listing, "examples.md")
+        map_example, sources = follow(examples, names, "examples/map.md")
+        follow(map_example, sources, "TigerCityMaps.json")
     archive = urljoin(base, f"versions/{version}/Alder.Avalonia.Docs-{version}.zip")
     with ZipFile(BytesIO(fetch(archive))) as bundle:
-        if json.loads(bundle.read("docs/source.json"))["packageVersion"] != version:
-            raise ValueError(f"Wrong package version in {archive}")
+        if json.loads(bundle.read("docs/source.json")) != json.loads(metadata):
+            raise ValueError(f"ZIP and versioned site have different source metadata: {archive}")
+        verify_bundle(bundle)
+
+
+def verify_bundle(bundle):
+    members = set(bundle.namelist())
+    for page in members:
+        if not page.endswith(".md") and page != "llms.txt":
+            continue
+        for href in re.findall(r"\]\(([^()\s]+)\)", bundle.read(page).decode()):
+            target = urlsplit(href)
+            if target.scheme or target.netloc or not target.path:
+                continue
+            path = posixpath.normpath(posixpath.join(posixpath.dirname(page), unquote(target.path)))
+            if path not in members:
+                raise ValueError(f"Broken offline link in {page}: {href}")
 
 
 if __name__ == "__main__":

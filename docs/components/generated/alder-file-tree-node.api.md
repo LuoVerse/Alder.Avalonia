@@ -22,7 +22,7 @@ Related scenarios
 
 ## Gallery examples / Gallery 示例
 
-- [FileTree AXAML](../../../samples/Alder.Avalonia.Gallery/Views/FileTreeExample.axaml) · [ViewModel · FileTreeViewModel.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/FileTreeViewModel.cs) · [Code-behind / 视图代码 · FileTreeExample.axaml.cs](../../../samples/Alder.Avalonia.Gallery/Views/FileTreeExample.axaml.cs) (related example / 相关示例)
+- [FileTree AXAML](../../../samples/Alder.Avalonia.Gallery/Views/FileTreeExample.axaml) · [ViewModel · FileTreeViewModel.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/FileTreeViewModel.cs) · [Code-behind / 视图代码 · FileTreeExample.axaml.cs](../../../samples/Alder.Avalonia.Gallery/Views/FileTreeExample.axaml.cs) · [Supporting files / 示例依赖](../examples/file-tree.md) (related example / 相关示例)
 
 [Theme](../../guides/theming.md) · [Motion](../../guides/motion.md) · [Feedback](../../guides/feedback.md) · [MVVM](../../guides/mvvm-integration.md)
 
@@ -35,7 +35,7 @@ Defaults and binding modes come from Avalonia registration, before theme or styl
 | Property / 属性 | Type / 类型 | Access / 访问 | Default / 默认值 | Binding / 绑定 | Notes / 说明 |
 | --- | --- | --- | --- | --- | --- |
 | `Badge` | `object?` | Init | — | — | Optional supporting information rendered beside the node title. |
-| `Children` | `AvaloniaList<AlderFileTreeNode>` | Read-only | — | — | The observable collection of child nodes. |
+| `Children` | [`AvaloniaList<AlderFileTreeNode>`](alder-file-tree-node.api.md) | Read-only | — | — | The observable collection of child nodes. |
 | `ExpandedIcon` | `Geometry?` | Init | — | — | The optional icon shown when this node is expanded. |
 | `Icon` | `object?` | Init | — | — | The optional geometry displayed with the content. |
 | `IsExpanded` | `bool` | Read/write | — | — | Whether the node's children are expanded. |

@@ -6,7 +6,7 @@
 
 A virtualized conversation history supporting selection, activation and per-row actions.
 
-**Base type / 基类** `AlderListView`
+**Base type / 基类** [`AlderListView`](alder-list-view.api.md)
 
 ## Choose and integrate / 选型与接入
 
@@ -20,7 +20,7 @@ A virtualized conversation history supporting selection, activation and per-row 
 
 ## Gallery examples / Gallery 示例
 
-- [ChatListView AXAML](../../../samples/Alder.Avalonia.Gallery/Views/ChatListViewExample.axaml) · [ViewModel · AiExampleViewModel.Chain.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/AiExampleViewModel.Chain.cs) · [ViewModel · AiExampleViewModel.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/AiExampleViewModel.cs) · [Sample data / 示例依赖 · AiCitation.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/AiCitation.cs) · [Code-behind / 视图代码 · ChatListViewExample.axaml.cs](../../../samples/Alder.Avalonia.Gallery/Views/ChatListViewExample.axaml.cs)
+- [ChatListView AXAML](../../../samples/Alder.Avalonia.Gallery/Views/ChatListViewExample.axaml) · [ViewModel · AiExampleViewModel.Chain.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/AiExampleViewModel.Chain.cs) · [ViewModel · AiExampleViewModel.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/AiExampleViewModel.cs) · [Sample data / 示例依赖 · AiCitation.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/AiCitation.cs) · [Code-behind / 视图代码 · ChatListViewExample.axaml.cs](../../../samples/Alder.Avalonia.Gallery/Views/ChatListViewExample.axaml.cs) · [Supporting files / 示例依赖](../examples/chat-list-view.md)
 
 [Theme](../../guides/theming.md) · [Motion](../../guides/motion.md) · [Feedback](../../guides/feedback.md) · [MVVM](../../guides/mvvm-integration.md)
 
@@ -32,7 +32,7 @@ Defaults and binding modes come from Avalonia registration, before theme or styl
 
 | Property / 属性 | Type / 类型 | Access / 访问 | Default / 默认值 | Binding / 绑定 | Notes / 说明 |
 | --- | --- | --- | --- | --- | --- |
-| `ActivateCommand` | `ICommand?` | Read/write | `null` | `OneWay` | Gets or sets the activate command. |
+| `ActivateCommand` | `ICommand?` | Read/write | `null` | `OneWay` | Gets or sets the activate command. Command argument / 命令参数 `activated item / 激活的数据项`. |
 | `Density` | [`ChatListDensity`](../enums.md#chatlistdensity) | Read/write | `Comfortable` | `OneWay` | Changes the density of existing and newly realized rows. Values / 取值 `Comfortable`, `Compact`. |
 | `IsItemEnabled` | `Func<object, bool>?` | Read/write | `null` | `OneWay` | Gets or sets the is item enabled. |
 | `ItemTemplate` | `IDataTemplate?` | Read/write | `null` | `OneWay` | — |

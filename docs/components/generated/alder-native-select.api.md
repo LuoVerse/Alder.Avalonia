@@ -6,7 +6,7 @@
 
 Presents a simple single-choice field with an Avalonia popup that follows the field's theme.
 
-**Base type / 基类** `AlderSelect`
+**Base type / 基类** [`AlderSelect`](../alder-select.api.md)
 
 ## Choose and integrate / 选型与接入
 
@@ -20,7 +20,7 @@ Presents a simple single-choice field with an Avalonia popup that follows the fi
 
 ## Gallery examples / Gallery 示例
 
-- [NativeSelect AXAML](../../../samples/Alder.Avalonia.Gallery/Views/NativeSelectExample.axaml) · [ViewModel · FormSelectViewModel.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/FormSelectViewModel.cs) · [Code-behind / 视图代码 · NativeSelectExample.axaml.cs](../../../samples/Alder.Avalonia.Gallery/Views/NativeSelectExample.axaml.cs)
+- [NativeSelect AXAML](../../../samples/Alder.Avalonia.Gallery/Views/NativeSelectExample.axaml) · [ViewModel · FormSelectViewModel.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/FormSelectViewModel.cs) · [Code-behind / 视图代码 · NativeSelectExample.axaml.cs](../../../samples/Alder.Avalonia.Gallery/Views/NativeSelectExample.axaml.cs) · [Supporting files / 示例依赖](../examples/native-select.md)
 
 [Theme](../../guides/theming.md) · [Motion](../../guides/motion.md) · [Feedback](../../guides/feedback.md) · [MVVM](../../guides/mvvm-integration.md)
 
@@ -60,7 +60,7 @@ Defaults and binding modes come from Avalonia registration, before theme or styl
 | `ItemsPanel` | `ITemplate<Panel?>` | Read/write | — | `OneWay` | — |
 | `ItemsSource` | `IEnumerable?` | Read/write | `null` | `OneWay` | — |
 | `Label` | `string?` | Read/write | `null` | `OneWay` | The text that identifies the control or value. |
-| `LoadMoreCommand` | `ICommand?` | Read/write | `null` | `OneWay` | Requests another page when the open list reaches the end of its loaded items. |
+| `LoadMoreCommand` | `ICommand?` | Read/write | `null` | `OneWay` | Requests another page when the open list reaches the end of its loaded items. Command argument / 命令参数 `null`. |
 | `LoadingText` | `string?` | Read/write | `null` | `OneWay` | The message displayed while options are loading. |
 | `MaxDropDownHeight` | `double` | Read/write | `PositiveInfinity` | `OneWay` | The maximum height of the options popup in device-independent pixels. |
 | `MenuTrigger` | [`PickerMenuTrigger`](../enums.md#pickermenutrigger) | Read/write | `Focus` | `OneWay` | The interaction that automatically opens the options popup. Values / 取值 `Focus`, `Input`, `Manual`. |

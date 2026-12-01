@@ -33,3 +33,5 @@ Defaults are the registered values before themes, styles, or bindings override t
 Test pointer and keyboard selection, dismissal, focus restoration, long option labels, and the closed selection template in both themes.
 
 [AXAML](../../samples/Alder.Avalonia.Scenarios/Views/WorkItemsView.axaml) · [ViewModel](../../samples/Alder.Avalonia.Scenarios/ViewModels/WorkItemsViewModel.cs) · [Gallery](../../samples/Alder.Avalonia.Gallery/Views/SelectExample.axaml) · [API source](../../src/Alder.Avalonia/Controls/Pickers/AlderPicker.cs)
+
+[Complete properties, events and command arguments](generated/alder-select.api.md)

@@ -20,7 +20,7 @@ Groups related fields with an accessible legend, supporting text, and optional a
 
 ## Gallery examples / Gallery 示例
 
-- [Fieldset AXAML](../../../samples/Alder.Avalonia.Gallery/Views/FieldsetExample.axaml) · [ViewModel · FormDemoViewModel.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/FormDemoViewModel.cs) · [Code-behind / 视图代码 · FieldsetExample.axaml.cs](../../../samples/Alder.Avalonia.Gallery/Views/FieldsetExample.axaml.cs)
+- [Fieldset AXAML](../../../samples/Alder.Avalonia.Gallery/Views/FieldsetExample.axaml) · [ViewModel · FormDemoViewModel.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/FormDemoViewModel.cs) · [Code-behind / 视图代码 · FieldsetExample.axaml.cs](../../../samples/Alder.Avalonia.Gallery/Views/FieldsetExample.axaml.cs) · [Supporting files / 示例依赖](../examples/fieldset.md)
 
 [Theme](../../guides/theming.md) · [Motion](../../guides/motion.md) · [Feedback](../../guides/feedback.md) · [MVVM](../../guides/mvvm-integration.md)
 

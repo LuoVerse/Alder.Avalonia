@@ -6,7 +6,7 @@
 
 Presents values as concentric progress rings with optional shared center content.
 
-**Base type / 基类** `AlderCircularChart`
+**Base type / 基类** [`AlderCircularChart`](alder-circular-chart.api.md)
 
 ## Choose and integrate / 选型与接入
 
@@ -20,7 +20,7 @@ Presents values as concentric progress rings with optional shared center content
 
 ## Gallery examples / Gallery 示例
 
-- [RadialChart AXAML](../../../samples/Alder.Avalonia.Gallery/Views/RadialChartExample.axaml) · [ViewModel · ChartsViewModel.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/ChartsViewModel.cs) · [Code-behind / 视图代码 · RadialChartExample.axaml.cs](../../../samples/Alder.Avalonia.Gallery/Views/RadialChartExample.axaml.cs)
+- [RadialChart AXAML](../../../samples/Alder.Avalonia.Gallery/Views/RadialChartExample.axaml) · [ViewModel · ChartsViewModel.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/ChartsViewModel.cs) · [Code-behind / 视图代码 · RadialChartExample.axaml.cs](../../../samples/Alder.Avalonia.Gallery/Views/RadialChartExample.axaml.cs) · [Supporting files / 示例依赖](../examples/radial-chart.md)
 
 [Theme](../../guides/theming.md) · [Motion](../../guides/motion.md) · [Feedback](../../guides/feedback.md) · [MVVM](../../guides/mvvm-integration.md)
 
@@ -32,7 +32,7 @@ Defaults and binding modes come from Avalonia registration, before theme or styl
 
 | Property / 属性 | Type / 类型 | Access / 访问 | Default / 默认值 | Binding / 绑定 | Notes / 说明 |
 | --- | --- | --- | --- | --- | --- |
-| `ActiveData` | `AlderChartTooltipData?` | Read-only | — | — | The current tooltip data under the pointer, or null when there is no hit. |
+| `ActiveData` | [`AlderChartTooltipData?`](alder-chart-tooltip-data.api.md) | Read-only | — | — | The current tooltip data under the pointer, or null when there is no hit. |
 | `CenterContent` | `object?` | Read/write | `null` | `OneWay` | The content to display in the open center of the plot. |
 | `CenterContentTemplate` | `IDataTemplate?` | Read/write | `null` | `OneWay` | The data template for rendering the plot's center content. |
 | `CursorBrush` | `IBrush?` | Read/write | `null` | `OneWay` | The brush used to draw the cursor. |
@@ -41,7 +41,7 @@ Defaults and binding modes come from Avalonia registration, before theme or styl
 | `IsTooltipPinnedToTop` | `bool` | Read/write | `false` | `OneWay` | Whether the tooltip stays at the top of the plot while the pointer moves. |
 | `RingSpacing` | `double` | Read/write | `6` | `OneWay` | The gap between adjacent rings in device-independent pixels. |
 | `RingThickness` | `double` | Read/write | `10` | `OneWay` | The thickness of each ring in device-independent pixels. |
-| `Rings` | `IReadOnlyList<AlderRadialSeries>` | Read/write | — | `OneWay` | The series drawn as concentric rings. |
+| `Rings` | [`IReadOnlyList<AlderRadialSeries>`](alder-radial-series.api.md) | Read/write | — | `OneWay` | The series drawn as concentric rings. |
 | `RoundCaps` | `bool` | Read/write | `true` | `OneWay` | Whether each ring's stroke ends are rounded. |
 | `ShowTooltip` | `bool` | Read/write | `true` | `OneWay` | Whether to show the tooltip. |
 | `StartAngle` | `double` | Read/write | `-90` | `OneWay` | Start angle in degrees, with zero at the right edge. Positive sweeps are clockwise. |

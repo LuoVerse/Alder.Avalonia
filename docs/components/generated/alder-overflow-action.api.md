@@ -6,7 +6,7 @@
 
 A native command button used in either group of an overflow actions toolbar.
 
-**Base type / 基类** `AlderButton`
+**Base type / 基类** [`AlderButton`](alder-button.api.md)
 
 ## Choose and integrate / 选型与接入
 
@@ -24,7 +24,7 @@ Related scenarios
 
 ## Gallery examples / Gallery 示例
 
-- [OverflowActions AXAML](../../../samples/Alder.Avalonia.Gallery/Views/OverflowActionsExample.axaml) · [ViewModel · OverflowActionsViewModel.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/OverflowActionsViewModel.cs) · [Code-behind / 视图代码 · OverflowActionsExample.axaml.cs](../../../samples/Alder.Avalonia.Gallery/Views/OverflowActionsExample.axaml.cs)
+- [OverflowActions AXAML](../../../samples/Alder.Avalonia.Gallery/Views/OverflowActionsExample.axaml) · [ViewModel · OverflowActionsViewModel.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/OverflowActionsViewModel.cs) · [Code-behind / 视图代码 · OverflowActionsExample.axaml.cs](../../../samples/Alder.Avalonia.Gallery/Views/OverflowActionsExample.axaml.cs) · [Supporting files / 示例依赖](../examples/overflow-actions.md)
 
 [Theme](../../guides/theming.md) · [Motion](../../guides/motion.md) · [Feedback](../../guides/feedback.md) · [MVVM](../../guides/mvvm-integration.md)
 
@@ -36,11 +36,11 @@ Defaults and binding modes come from Avalonia registration, before theme or styl
 
 | Property / 属性 | Type / 类型 | Access / 访问 | Default / 默认值 | Binding / 绑定 | Notes / 说明 |
 | --- | --- | --- | --- | --- | --- |
-| `Command` | `ICommand?` | Read/write | `null` | `OneWay` | — |
+| `Command` | `ICommand?` | Read/write | `null` | `OneWay` | Command argument / 命令参数 `CommandParameter (object?)`. |
 | `CommandParameter` | `object?` | Read/write | `null` | `OneWay` | — |
 | `Content` | `object?` | Read/write | `null` | `OneWay` | — |
 | `ContentTemplate` | `IDataTemplate?` | Read/write | `null` | `OneWay` | — |
-| `Feedback` | `AlderPressableFeedback?` | Read/write | `null` | `OneWay` | Optional motion settings for this control's press and hover feedback. |
+| `Feedback` | [`AlderPressableFeedback?`](alder-pressable-feedback.api.md) | Read/write | `null` | `OneWay` | Optional motion settings for this control's press and hover feedback. |
 | `FullWidth` | `bool` | Read/write | `false` | `OneWay` | Whether the control stretches to fill the available width. |
 | `Icon` | `object?` | Read/write | `null` | `OneWay` | An optional geometry or icon control displayed with the content. |
 | `IsIconOnly` | `bool` | Read/write | `false` | `OneWay` | Whether the template uses the icon-only sizing and spacing. |

@@ -40,3 +40,5 @@
 给表格有限高度。检查滚动、隐藏或删除的选中项、排序，以及启用批量操作前如何处理过滤掉的键。
 
 [AXAML](../../samples/Alder.Avalonia.Scenarios/Views/WorkItemsView.axaml) · [ViewModel](../../samples/Alder.Avalonia.Scenarios/ViewModels/WorkItemsViewModel.cs) · [Gallery 示例](../../samples/Alder.Avalonia.Gallery/Views/TableExample.axaml) · [API 源码](../../src/Alder.Avalonia/Controls/DataDisplay/AlderTable.cs)
+
+[完整属性、事件和命令参数](generated/alder-table.api.md)

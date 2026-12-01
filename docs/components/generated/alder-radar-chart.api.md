@@ -6,7 +6,7 @@
 
 Plots series on category spokes around a shared radial value scale.
 
-**Base type / 基类** `AlderPlotChart`
+**Base type / 基类** [`AlderPlotChart`](alder-plot-chart.api.md)
 
 ## Choose and integrate / 选型与接入
 
@@ -20,7 +20,7 @@ Plots series on category spokes around a shared radial value scale.
 
 ## Gallery examples / Gallery 示例
 
-- [RadarChart AXAML](../../../samples/Alder.Avalonia.Gallery/Views/RadarChartExample.axaml) · [ViewModel · ChartsViewModel.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/ChartsViewModel.cs) · [Code-behind / 视图代码 · RadarChartExample.axaml.cs](../../../samples/Alder.Avalonia.Gallery/Views/RadarChartExample.axaml.cs)
+- [RadarChart AXAML](../../../samples/Alder.Avalonia.Gallery/Views/RadarChartExample.axaml) · [ViewModel · ChartsViewModel.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/ChartsViewModel.cs) · [Code-behind / 视图代码 · RadarChartExample.axaml.cs](../../../samples/Alder.Avalonia.Gallery/Views/RadarChartExample.axaml.cs) · [Supporting files / 示例依赖](../examples/radar-chart.md)
 
 [Theme](../../guides/theming.md) · [Motion](../../guides/motion.md) · [Feedback](../../guides/feedback.md) · [MVVM](../../guides/mvvm-integration.md)
 
@@ -32,7 +32,7 @@ Defaults and binding modes come from Avalonia registration, before theme or styl
 
 | Property / 属性 | Type / 类型 | Access / 访问 | Default / 默认值 | Binding / 绑定 | Notes / 说明 |
 | --- | --- | --- | --- | --- | --- |
-| `ActiveData` | `AlderChartTooltipData?` | Read-only | — | — | The current tooltip data under the pointer, or null when there is no hit. |
+| `ActiveData` | [`AlderChartTooltipData?`](alder-chart-tooltip-data.api.md) | Read-only | — | — | The current tooltip data under the pointer, or null when there is no hit. |
 | `Categories` | `IReadOnlyList<string>` | Read/write | — | `OneWay` | The labels of the spokes around the radar chart. |
 | `CursorBrush` | `IBrush?` | Read/write | `null` | `OneWay` | The brush used to draw the cursor. |
 | `FillOpacity` | `double` | Read/write | `0.2` | `OneWay` | The opacity of the filled area inside each series outline. |
@@ -40,7 +40,7 @@ Defaults and binding modes come from Avalonia registration, before theme or styl
 | `IsAnimationEnabled` | `bool` | Read/write | `true` | `OneWay` | Whether the plot animates when first shown, subject to the reduced-motion preference. |
 | `IsTooltipPinnedToTop` | `bool` | Read/write | `false` | `OneWay` | Whether the tooltip stays at the top of the plot while the pointer moves. |
 | `Maximum` | `double` | Read/write | `100` | `OneWay` | The upper bound of the radial scale. |
-| `Series` | `IReadOnlyList<AlderChartSeries>` | Read/write | — | `OneWay` | The data series indexed by the chart's categories. |
+| `Series` | [`IReadOnlyList<AlderChartSeries>`](alder-chart-series.api.md) | Read/write | — | `OneWay` | The data series indexed by the chart's categories. |
 | `ShowRadiusAxis` | `bool` | Read/write | `false` | `OneWay` | Whether to show the radial value axis. |
 | `ShowTooltip` | `bool` | Read/write | `true` | `OneWay` | Whether to show the tooltip. |
 | `TooltipTemplate` | `IDataTemplate?` | Read/write | `null` | `OneWay` | The optional data template for the active tooltip data. |

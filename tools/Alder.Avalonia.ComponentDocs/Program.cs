@@ -30,13 +30,21 @@ var inheritedEvents = new HashSet<string>(StringComparer.Ordinal)
 };
 
 var related = new HashSet<Type>();
-var types = assembly.GetExportedTypes()
+var pending = new Queue<Type>();
+var exported = assembly.GetExportedTypes();
+var types = exported
     .Where(type => type.Namespace == typeof(AlderButton).Namespace)
     .OrderBy(type => type.Name, StringComparer.Ordinal)
     .Select(type => DescribeType(type) with { Namespace = type.Namespace! })
     .ToList();
-foreach (var type in related.OrderBy(type => type.FullName, StringComparer.Ordinal).ToArray())
+// Include signatures of referenced library types as well as concrete entries a caller can construct.
+while (pending.TryDequeue(out var type))
+{
     types.Add(DescribeType(type) with { Namespace = type.Namespace! });
+    if (type.IsInterface || type.IsAbstract && !type.IsSealed)
+        foreach (var candidate in exported.Where(candidate => !candidate.IsAbstract && type.IsAssignableFrom(candidate)))
+            RememberRelated(candidate);
+}
 File.WriteAllText(args[0], JsonSerializer.Serialize(types, new JsonSerializerOptions
 {
     PropertyNamingPolicy = JsonNamingPolicy.CamelCase,
@@ -71,7 +79,7 @@ ApiType DescribeType(Type type)
         .Where(eventInfo => eventInfo.DeclaringType!.Assembly == assembly || inheritedEvents.Contains(eventInfo.Name))
         .OrderBy(eventInfo => eventInfo.Name, StringComparer.Ordinal)
         .Select(eventInfo => new ApiAction(eventInfo.Name, Friendly(eventInfo.EventHandlerType!),
-            Summary($"E:{eventInfo.DeclaringType!.FullName}.{eventInfo.Name}")))
+            Summary($"E:{eventInfo.DeclaringType!.FullName}.{eventInfo.Name}"), [Friendly(eventInfo.EventHandlerType!)]))
         .ToArray();
     var methods = type.GetMethods(propertyFlags | BindingFlags.DeclaredOnly)
         .Where(method => !method.IsSpecialName && method.GetBaseDefinition().DeclaringType != typeof(object))
@@ -81,12 +89,14 @@ ApiType DescribeType(Type type)
             var generic = method.IsGenericMethod ? $"<{string.Join(", ", method.GetGenericArguments().Select(t => t.Name))}>" : "";
             var arguments = string.Join(", ", parameters.Select(ParameterSignature));
             var signature = $"{(method.IsStatic ? "static " : "")}{Friendly(method.ReturnType, nullability.Create(method.ReturnParameter))} {method.Name}{generic}({arguments})";
-            return new ApiAction(method.Name, signature, Summary(MethodId(method)));
+            return new ApiAction(method.Name, signature, Summary(MethodId(method)),
+                [Friendly(method.ReturnType), .. parameters.Select(p => Friendly(p.ParameterType))]);
         })
         .Concat(type.GetConstructors()
             .Where(constructor => constructor.GetParameters().Length > 0)
             .Select(constructor => new ApiAction(type.Name,
-                $"new {type.Name}({string.Join(", ", constructor.GetParameters().Select(ParameterSignature))})", null)))
+                $"new {type.Name}({string.Join(", ", constructor.GetParameters().Select(ParameterSignature))})", null,
+                constructor.GetParameters().Select(p => Friendly(p.ParameterType)).ToArray())))
         .OrderBy(method => method.Signature, StringComparer.Ordinal)
         .ToArray();
     var kind = type.IsInterface ? "interface" :
@@ -95,7 +105,11 @@ ApiType DescribeType(Type type)
         ? Friendly(parent)
         : null;
     return new ApiType(type.Name, baseType, kind,
-        Summary($"T:{type.FullName}"), DocText($"T:{type.FullName}", "remarks"), members, events, methods, []);
+        Summary($"T:{type.FullName}"), DocText($"T:{type.FullName}", "remarks"), members, events, methods, [])
+    {
+        Interfaces = type.GetInterfaces().Where(contract => contract.Assembly == assembly && contract.IsVisible)
+            .Select(contract => Friendly(contract)).Order(StringComparer.Ordinal).ToArray()
+    };
 }
 
 ApiProperty DescribeProperty(Type type, PropertyInfo property)
@@ -186,6 +200,14 @@ static string ReferenceName(string id)
     return text.Split('(', 2)[0].Split('.').Last().Split('`', 2)[0];
 }
 
+void RememberRelated(Type type)
+{
+    if (type.IsGenericType)
+        type = type.GetGenericTypeDefinition();
+    if (type.Namespace != typeof(AlderButton).Namespace && related.Add(type))
+        pending.Enqueue(type);
+}
+
 string Friendly(Type type, NullabilityInfo? info = null)
 {
     if (type.IsByRef)
@@ -198,7 +220,7 @@ string Friendly(Type type, NullabilityInfo? info = null)
     var prefix = "";
     if (type.Assembly == assembly && type.Namespace != typeof(AlderButton).Namespace && type.IsVisible && !type.IsGenericParameter)
     {
-        related.Add(type.IsGenericType ? type.GetGenericTypeDefinition() : type);
+        RememberRelated(type);
         prefix = type.Namespace + ".";
     }
     if (type.IsGenericType)
@@ -240,8 +262,9 @@ internal sealed record ApiType(string Name, string? BaseType, string Kind, strin
     ApiProperty[] Properties, ApiAction[] Events, ApiAction[] Methods, ApiEnumValue[] EnumValues)
 {
     public string Namespace { get; init; } = "";
+    public string[] Interfaces { get; init; } = [];
 }
 internal sealed record ApiProperty(string Name, string Type, string Access, string? Binding, string? Default,
     string? Summary, string[] EnumValues);
-internal sealed record ApiAction(string Name, string Signature, string? Summary);
+internal sealed record ApiAction(string Name, string Signature, string? Summary, string[] Types);
 internal sealed record ApiEnumValue(string Name, string? Summary);

@@ -6,7 +6,7 @@
 
 Extends dialog options with the semantic status shown for a message.
 
-**Base type / 基类** `DialogOptions`
+**Base type / 基类** [`DialogOptions`](dialog-options.api.md)
 
 ## Choose and integrate / 选型与接入
 
@@ -24,7 +24,7 @@ Related scenarios
 
 ## Gallery examples / Gallery 示例
 
-- [MessageBox AXAML](../../../samples/Alder.Avalonia.Gallery/Views/MessageBoxExample.axaml) · [ViewModel · MessageBoxViewModel.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/MessageBoxViewModel.cs) · [Code-behind / 视图代码 · MessageBoxExample.axaml.cs](../../../samples/Alder.Avalonia.Gallery/Views/MessageBoxExample.axaml.cs)
+- [MessageBox AXAML](../../../samples/Alder.Avalonia.Gallery/Views/MessageBoxExample.axaml) · [ViewModel · MessageBoxViewModel.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/MessageBoxViewModel.cs) · [Code-behind / 视图代码 · MessageBoxExample.axaml.cs](../../../samples/Alder.Avalonia.Gallery/Views/MessageBoxExample.axaml.cs) · [Supporting files / 示例依赖](../examples/message-box.md)
 
 [Theme](../../guides/theming.md) · [Motion](../../guides/motion.md) · [Feedback](../../guides/feedback.md) · [MVVM](../../guides/mvvm-integration.md)
 
@@ -36,7 +36,7 @@ Defaults and binding modes come from Avalonia registration, before theme or styl
 
 | Property / 属性 | Type / 类型 | Access / 访问 | Default / 默认值 | Binding / 绑定 | Notes / 说明 |
 | --- | --- | --- | --- | --- | --- |
-| `Animation` | `DialogAnimation?` | Init | — | — | Custom opening and closing motion. Null uses the presentation's default. |
+| `Animation` | [`DialogAnimation?`](dialog-animation.api.md) | Init | — | — | Custom opening and closing motion. Null uses the presentation's default. |
 | `Backdrop` | [`DialogBackdrop`](../enums.md#dialogbackdrop) | Init | — | — | The treatment applied to the host behind the overlay. Values / 取值 `Opaque`, `Blur`, `Transparent`. |
 | `BackdropBrush` | `IBrush?` | Init | — | — | Overrides the tint drawn above the optional background blur. |
 | `Buttons` | [`DialogButtons`](../enums.md#dialogbuttons) | Init | — | — | The predefined response buttons available in the footer. Values / 取值 `None`, `OK`, `OKCancel`, `YesNo`, `YesNoCancel`. |
@@ -62,6 +62,6 @@ Defaults and binding modes come from Avalonia registration, before theme or styl
 
 | Signature / 签名 | Notes / 说明 |
 | --- | --- |
-| `MessageBoxOptions <Clone>$()` | — |
-| `bool Equals(DialogOptions? other)` | — |
-| `bool Equals(MessageBoxOptions? other)` | — |
+| [`MessageBoxOptions <Clone>$()`](message-box-options.api.md) | — |
+| [`bool Equals(DialogOptions? other)`](dialog-options.api.md) | — |
+| [`bool Equals(MessageBoxOptions? other)`](message-box-options.api.md) | — |

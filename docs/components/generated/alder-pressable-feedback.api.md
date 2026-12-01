@@ -20,7 +20,7 @@ Provides hover, ripple, hold-confirm and click-to-progress feedback for Alder co
 
 ## Gallery examples / Gallery 示例
 
-- [PressableFeedback AXAML](../../../samples/Alder.Avalonia.Gallery/Views/PressableFeedbackExample.axaml) · [ViewModel · PressableFeedbackViewModel.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/PressableFeedbackViewModel.cs) · [Code-behind / 视图代码 · PressableFeedbackExample.axaml.cs](../../../samples/Alder.Avalonia.Gallery/Views/PressableFeedbackExample.axaml.cs)
+- [PressableFeedback AXAML](../../../samples/Alder.Avalonia.Gallery/Views/PressableFeedbackExample.axaml) · [ViewModel · PressableFeedbackViewModel.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/PressableFeedbackViewModel.cs) · [Code-behind / 视图代码 · PressableFeedbackExample.axaml.cs](../../../samples/Alder.Avalonia.Gallery/Views/PressableFeedbackExample.axaml.cs) · [Supporting files / 示例依赖](../examples/pressable-feedback.md)
 
 [Theme](../../guides/theming.md) · [Motion](../../guides/motion.md) · [Feedback](../../guides/feedback.md) · [MVVM](../../guides/mvvm-integration.md)
 
@@ -33,7 +33,7 @@ Defaults and binding modes come from Avalonia registration, before theme or styl
 | Property / 属性 | Type / 类型 | Access / 访问 | Default / 默认值 | Binding / 绑定 | Notes / 说明 |
 | --- | --- | --- | --- | --- | --- |
 | `AutoReset` | `bool` | Read/write | `true` | `OneWay` | Whether a completed sweep returns automatically. |
-| `CompletionCommand` | `ICommand?` | Read/write | `null` | `OneWay` | A command executed once when a sweep completes. |
+| `CompletionCommand` | `ICommand?` | Read/write | `null` | `OneWay` | A command executed once when a sweep completes. Command argument / 命令参数 `CompletionCommandParameter (object?)`. |
 | `CompletionCommandParameter` | `object?` | Read/write | `null` | `OneWay` | The parameter supplied to the completion command. |
 | `Duration` | `TimeSpan?` | Read/write | `null` | `OneWay` | The duration of a hold or a click-to-progress sweep. |
 | `Effects` | [`PressableFeedbackEffects`](../enums.md#pressablefeedbackeffects) | Read/write | `Ripple` | `OneWay` | Controls the enabled feedback layers. Hold confirmation takes priority over click-to-progress. Values / 取值 `None`, `Highlight`, `Ripple`, `HoldConfirm`, `ProgressFeedback`, `SpringScale`. |

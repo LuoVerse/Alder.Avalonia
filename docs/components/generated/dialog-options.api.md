@@ -6,7 +6,7 @@
 
 Configures the placement, size, scrolling, and shared presentation of a dialog.
 
-**Base type / 基类** `OverlayOptions`
+**Base type / 基类** [`OverlayOptions`](overlay-options.api.md)
 
 ## Choose and integrate / 选型与接入
 
@@ -24,7 +24,7 @@ Related scenarios
 
 ## Gallery examples / Gallery 示例
 
-- [Dialog AXAML](../../../samples/Alder.Avalonia.Gallery/Views/DialogExample.axaml) · [ViewModel · DialogViewModel.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/DialogViewModel.cs) · [Code-behind / 视图代码 · DialogExample.axaml.cs](../../../samples/Alder.Avalonia.Gallery/Views/DialogExample.axaml.cs)
+- [Dialog AXAML](../../../samples/Alder.Avalonia.Gallery/Views/DialogExample.axaml) · [ViewModel · DialogViewModel.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/DialogViewModel.cs) · [Code-behind / 视图代码 · DialogExample.axaml.cs](../../../samples/Alder.Avalonia.Gallery/Views/DialogExample.axaml.cs) · [Supporting files / 示例依赖](../examples/dialog.md)
 
 [Theme](../../guides/theming.md) · [Motion](../../guides/motion.md) · [Feedback](../../guides/feedback.md) · [MVVM](../../guides/mvvm-integration.md)
 
@@ -36,7 +36,7 @@ Defaults and binding modes come from Avalonia registration, before theme or styl
 
 | Property / 属性 | Type / 类型 | Access / 访问 | Default / 默认值 | Binding / 绑定 | Notes / 说明 |
 | --- | --- | --- | --- | --- | --- |
-| `Animation` | `DialogAnimation?` | Init | — | — | Custom opening and closing motion. Null uses the presentation's default. |
+| `Animation` | [`DialogAnimation?`](dialog-animation.api.md) | Init | — | — | Custom opening and closing motion. Null uses the presentation's default. |
 | `Backdrop` | [`DialogBackdrop`](../enums.md#dialogbackdrop) | Init | — | — | The treatment applied to the host behind the overlay. Values / 取值 `Opaque`, `Blur`, `Transparent`. |
 | `BackdropBrush` | `IBrush?` | Init | — | — | Overrides the tint drawn above the optional background blur. |
 | `Buttons` | [`DialogButtons`](../enums.md#dialogbuttons) | Init | — | — | The predefined response buttons available in the footer. Values / 取值 `None`, `OK`, `OKCancel`, `YesNo`, `YesNoCancel`. |
@@ -61,6 +61,6 @@ Defaults and binding modes come from Avalonia registration, before theme or styl
 
 | Signature / 签名 | Notes / 说明 |
 | --- | --- |
-| `DialogOptions <Clone>$()` | — |
-| `bool Equals(DialogOptions? other)` | — |
-| `bool Equals(OverlayOptions? other)` | — |
+| [`DialogOptions <Clone>$()`](dialog-options.api.md) | — |
+| [`bool Equals(DialogOptions? other)`](dialog-options.api.md) | — |
+| [`bool Equals(OverlayOptions? other)`](overlay-options.api.md) | — |

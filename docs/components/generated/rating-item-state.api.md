@@ -22,7 +22,7 @@ Related scenarios
 
 ## Gallery examples / Gallery 示例
 
-- [Rating AXAML](../../../samples/Alder.Avalonia.Gallery/Views/RatingExample.axaml) · [ViewModel · RatingViewModel.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/RatingViewModel.cs) · [Code-behind / 视图代码 · RatingExample.axaml.cs](../../../samples/Alder.Avalonia.Gallery/Views/RatingExample.axaml.cs)
+- [Rating AXAML](../../../samples/Alder.Avalonia.Gallery/Views/RatingExample.axaml) · [ViewModel · RatingViewModel.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/RatingViewModel.cs) · [Code-behind / 视图代码 · RatingExample.axaml.cs](../../../samples/Alder.Avalonia.Gallery/Views/RatingExample.axaml.cs) · [Supporting files / 示例依赖](../examples/rating.md)
 
 [Theme](../../guides/theming.md) · [Motion](../../guides/motion.md) · [Feedback](../../guides/feedback.md) · [MVVM](../../guides/mvvm-integration.md)
 
@@ -44,7 +44,7 @@ Defaults and binding modes come from Avalonia registration, before theme or styl
 
 | Signature / 签名 | Notes / 说明 |
 | --- | --- |
-| `RatingItemState <Clone>$()` | — |
-| `bool Equals(RatingItemState? other)` | — |
+| [`RatingItemState <Clone>$()`](rating-item-state.api.md) | — |
+| [`bool Equals(RatingItemState? other)`](rating-item-state.api.md) | — |
 | `new RatingItemState(double Value, bool IsActive, bool IsPartial, double PartialPercent, bool IsPreview)` | — |
 | `void Deconstruct(out double Value, out bool IsActive, out bool IsPartial, out double PartialPercent, out bool IsPreview)` | — |

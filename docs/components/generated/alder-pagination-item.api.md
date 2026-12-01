@@ -22,7 +22,7 @@ Related scenarios
 
 ## Gallery examples / Gallery 示例
 
-- [Pagination AXAML](../../../samples/Alder.Avalonia.Gallery/Views/PaginationExample.axaml) · [ViewModel · PaginationViewModel.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/PaginationViewModel.cs) · [Code-behind / 视图代码 · PaginationExample.axaml.cs](../../../samples/Alder.Avalonia.Gallery/Views/PaginationExample.axaml.cs) (related example / 相关示例)
+- [Pagination AXAML](../../../samples/Alder.Avalonia.Gallery/Views/PaginationExample.axaml) · [ViewModel · PaginationViewModel.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/PaginationViewModel.cs) · [Code-behind / 视图代码 · PaginationExample.axaml.cs](../../../samples/Alder.Avalonia.Gallery/Views/PaginationExample.axaml.cs) · [Supporting files / 示例依赖](../examples/pagination.md) (related example / 相关示例)
 
 [Theme](../../guides/theming.md) · [Motion](../../guides/motion.md) · [Feedback](../../guides/feedback.md) · [MVVM](../../guides/mvvm-integration.md)
 
@@ -42,6 +42,6 @@ Defaults and binding modes come from Avalonia registration, before theme or styl
 
 | Signature / 签名 | Notes / 说明 |
 | --- | --- |
-| `bool Equals(AlderPaginationItem other)` | — |
+| [`bool Equals(AlderPaginationItem other)`](alder-pagination-item.api.md) | — |
 | `new AlderPaginationItem(int? PageNumber, string? Label = null, bool IsEnabled = true)` | — |
 | `void Deconstruct(out int? PageNumber, out string? Label, out bool IsEnabled)` | — |

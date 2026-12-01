@@ -47,3 +47,5 @@ Use bounded widths for pinned columns and count the pinned selection column in t
 [Table API](../../docs/components/alder-table.api.md) · [Gallery](../../samples/Alder.Avalonia.Gallery/Views/DataGridExample.axaml) · [ViewModel](../../samples/Alder.Avalonia.Gallery/ViewModels/DataGridViewModel.cs) · [API source](../../src/Alder.Avalonia/Controls/DataDisplay/AlderDataGrid.cs)
 
 [Editable grid / 可编辑表格 AXAML](../../samples/Alder.Avalonia.Scenarios/Views/EditableGridView.axaml) · [ViewModel](../../samples/Alder.Avalonia.Scenarios/ViewModels/EditableGridViewModel.cs) · [Run / 运行](../../samples/Alder.Avalonia.Scenarios/README.md)
+
+[Complete properties, events and command arguments](generated/alder-data-grid.api.md)

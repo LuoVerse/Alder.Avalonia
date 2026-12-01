@@ -22,7 +22,7 @@ Related scenarios
 
 ## Gallery examples / Gallery 示例
 
-- [NumberValue AXAML](../../../samples/Alder.Avalonia.Gallery/Views/NumberValueExample.axaml) · [ViewModel · NumberValueViewModel.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/NumberValueViewModel.cs) · [Code-behind / 视图代码 · NumberValueExample.axaml.cs](../../../samples/Alder.Avalonia.Gallery/Views/NumberValueExample.axaml.cs)
+- [NumberValue AXAML](../../../samples/Alder.Avalonia.Gallery/Views/NumberValueExample.axaml) · [ViewModel · NumberValueViewModel.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/NumberValueViewModel.cs) · [Code-behind / 视图代码 · NumberValueExample.axaml.cs](../../../samples/Alder.Avalonia.Gallery/Views/NumberValueExample.axaml.cs) · [Supporting files / 示例依赖](../examples/number-value.md)
 
 [Theme](../../guides/theming.md) · [Motion](../../guides/motion.md) · [Feedback](../../guides/feedback.md) · [MVVM](../../guides/mvvm-integration.md)
 
@@ -53,5 +53,5 @@ Defaults and binding modes come from Avalonia registration, before theme or styl
 
 | Signature / 签名 | Notes / 说明 |
 | --- | --- |
-| `NumberValueFormatOptions <Clone>$()` | — |
-| `bool Equals(NumberValueFormatOptions? other)` | — |
+| [`NumberValueFormatOptions <Clone>$()`](number-value-format-options.api.md) | — |
+| [`bool Equals(NumberValueFormatOptions? other)`](number-value-format-options.api.md) | — |

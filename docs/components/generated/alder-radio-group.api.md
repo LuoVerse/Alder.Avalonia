@@ -6,7 +6,7 @@
 
 Coordinates the selected key and validation state of a radio group.
 
-**Base type / 基类** `AlderChoiceGroup`
+**Base type / 基类** [`AlderChoiceGroup`](alder-choice-group.api.md)
 
 ## Choose and integrate / 选型与接入
 
@@ -20,8 +20,8 @@ Coordinates the selected key and validation state of a radio group.
 
 ## Gallery examples / Gallery 示例
 
-- [Choice AXAML](../../../samples/Alder.Avalonia.Gallery/Views/ChoiceExample.axaml) · [ViewModel · ChoiceViewModel.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/ChoiceViewModel.cs) · [Code-behind / 视图代码 · ChoiceExample.axaml.cs](../../../samples/Alder.Avalonia.Gallery/Views/ChoiceExample.axaml.cs)
-- [RadioGroup AXAML](../../../samples/Alder.Avalonia.Gallery/Views/RadioGroupExample.axaml) · [ViewModel · RadioGroupViewModel.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/RadioGroupViewModel.cs) · [Code-behind / 视图代码 · RadioGroupExample.axaml.cs](../../../samples/Alder.Avalonia.Gallery/Views/RadioGroupExample.axaml.cs)
+- [Choice AXAML](../../../samples/Alder.Avalonia.Gallery/Views/ChoiceExample.axaml) · [ViewModel · ChoiceViewModel.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/ChoiceViewModel.cs) · [Code-behind / 视图代码 · ChoiceExample.axaml.cs](../../../samples/Alder.Avalonia.Gallery/Views/ChoiceExample.axaml.cs) · [Supporting files / 示例依赖](../examples/choice.md)
+- [RadioGroup AXAML](../../../samples/Alder.Avalonia.Gallery/Views/RadioGroupExample.axaml) · [ViewModel · RadioGroupViewModel.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/RadioGroupViewModel.cs) · [Code-behind / 视图代码 · RadioGroupExample.axaml.cs](../../../samples/Alder.Avalonia.Gallery/Views/RadioGroupExample.axaml.cs) · [Supporting files / 示例依赖](../examples/radio-group.md)
 
 [Theme](../../guides/theming.md) · [Motion](../../guides/motion.md) · [Feedback](../../guides/feedback.md) · [MVVM](../../guides/mvvm-integration.md)
 

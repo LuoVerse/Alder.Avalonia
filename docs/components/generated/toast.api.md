@@ -20,7 +20,7 @@ Displays notifications through a registered toast host.
 
 ## Gallery examples / Gallery 示例
 
-- [Toast AXAML](../../../samples/Alder.Avalonia.Gallery/Views/ToastExample.axaml) · [ViewModel · ToastViewModel.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/ToastViewModel.cs) · [Code-behind / 视图代码 · ToastExample.axaml.cs](../../../samples/Alder.Avalonia.Gallery/Views/ToastExample.axaml.cs)
+- [Toast AXAML](../../../samples/Alder.Avalonia.Gallery/Views/ToastExample.axaml) · [ViewModel · ToastViewModel.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/ToastViewModel.cs) · [Code-behind / 视图代码 · ToastExample.axaml.cs](../../../samples/Alder.Avalonia.Gallery/Views/ToastExample.axaml.cs) · [Supporting files / 示例依赖](../examples/toast.md)
 
 [Theme](../../guides/theming.md) · [Motion](../../guides/motion.md) · [Feedback](../../guides/feedback.md) · [MVVM](../../guides/mvvm-integration.md)
 
@@ -30,5 +30,5 @@ Displays notifications through a registered toast host.
 
 | Signature / 签名 | Notes / 说明 |
 | --- | --- |
-| `static ToastHandle Show(ToastOptions options, Control? owner = null, string? hostId = null)` | Displays a notification through the resolved host and returns a handle to its lifetime. |
-| `static ToastHost Register(TopLevel owner, string? hostId = null)` | Registers a named or default host in the top level's overlay layer. |
+| `static ToastHandle Show(ToastOptions options, Control? owner = null, string? hostId = null)` · [`ToastHandle`](toast-handle.api.md) · [`ToastOptions`](toast-options.api.md) | Displays a notification through the resolved host and returns a handle to its lifetime. |
+| [`static ToastHost Register(TopLevel owner, string? hostId = null)`](toast-host.api.md) | Registers a named or default host in the top level's overlay layer. |

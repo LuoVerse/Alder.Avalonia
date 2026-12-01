@@ -22,7 +22,7 @@ Related scenarios
 
 ## Gallery examples / Gallery 示例
 
-- [PieChart AXAML](../../../samples/Alder.Avalonia.Gallery/Views/PieChartExample.axaml) · [ViewModel · ChartsViewModel.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/ChartsViewModel.cs) · [Code-behind / 视图代码 · PieChartExample.axaml.cs](../../../samples/Alder.Avalonia.Gallery/Views/PieChartExample.axaml.cs) (related example / 相关示例)
+- [PieChart AXAML](../../../samples/Alder.Avalonia.Gallery/Views/PieChartExample.axaml) · [ViewModel · ChartsViewModel.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/ChartsViewModel.cs) · [Code-behind / 视图代码 · PieChartExample.axaml.cs](../../../samples/Alder.Avalonia.Gallery/Views/PieChartExample.axaml.cs) · [Supporting files / 示例依赖](../examples/pie-chart.md) (related example / 相关示例)
 
 [Theme](../../guides/theming.md) · [Motion](../../guides/motion.md) · [Feedback](../../guides/feedback.md) · [MVVM](../../guides/mvvm-integration.md)
 
@@ -43,7 +43,7 @@ Defaults and binding modes come from Avalonia registration, before theme or styl
 
 | Signature / 签名 | Notes / 说明 |
 | --- | --- |
-| `AlderChartSlice <Clone>$()` | — |
-| `bool Equals(AlderChartSlice? other)` | — |
+| [`AlderChartSlice <Clone>$()`](alder-chart-slice.api.md) | — |
+| [`bool Equals(AlderChartSlice? other)`](alder-chart-slice.api.md) | — |
 | `new AlderChartSlice(string Name, double Value, IBrush? Brush = null, string? BrushResourceKey = null)` | — |
 | `void Deconstruct(out string Name, out double Value, out IBrush? Brush, out string? BrushResourceKey)` | — |

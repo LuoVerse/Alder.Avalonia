@@ -20,7 +20,7 @@ A layered card with pointer-driven perspective, content parallax and holographic
 
 ## Gallery examples / Gallery 示例
 
-- [HoloCard AXAML](../../../samples/Alder.Avalonia.Gallery/Views/HoloCardExample.axaml) · [ViewModel · HoloCardViewModel.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/HoloCardViewModel.cs) · [Code-behind / 视图代码 · HoloCardExample.axaml.cs](../../../samples/Alder.Avalonia.Gallery/Views/HoloCardExample.axaml.cs)
+- [HoloCard AXAML](../../../samples/Alder.Avalonia.Gallery/Views/HoloCardExample.axaml) · [ViewModel · HoloCardViewModel.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/HoloCardViewModel.cs) · [Code-behind / 视图代码 · HoloCardExample.axaml.cs](../../../samples/Alder.Avalonia.Gallery/Views/HoloCardExample.axaml.cs) · [Supporting files / 示例依赖](../examples/holo-card.md)
 
 [Theme](../../guides/theming.md) · [Motion](../../guides/motion.md) · [Feedback](../../guides/feedback.md) · [MVVM](../../guides/mvvm-integration.md)
 

@@ -22,7 +22,7 @@ Related scenarios
 
 ## Gallery examples / Gallery 示例
 
-- [Workflow Editor / WorkflowEditor AXAML](../../../samples/Alder.Avalonia.Gallery/Views/WorkflowEditorExample.axaml) · [ViewModel · WorkflowEditorViewModel.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/WorkflowEditorViewModel.cs) · [Sample data / 示例依赖 · WorkflowExampleData.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/WorkflowExampleData.cs) · [Code-behind / 视图代码 · WorkflowEditorExample.axaml.cs](../../../samples/Alder.Avalonia.Gallery/Views/WorkflowEditorExample.axaml.cs)
+- [Workflow Editor / WorkflowEditor AXAML](../../../samples/Alder.Avalonia.Gallery/Views/WorkflowEditorExample.axaml) · [ViewModel · WorkflowEditorViewModel.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/WorkflowEditorViewModel.cs) · [Sample data / 示例依赖 · WorkflowExampleData.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/WorkflowExampleData.cs) · [Code-behind / 视图代码 · WorkflowEditorExample.axaml.cs](../../../samples/Alder.Avalonia.Gallery/Views/WorkflowEditorExample.axaml.cs) · [Supporting files / 示例依赖](../examples/workflow-editor.md)
 
 [Theme](../../guides/theming.md) · [Motion](../../guides/motion.md) · [Feedback](../../guides/feedback.md) · [MVVM](../../guides/mvvm-integration.md)
 
@@ -34,17 +34,17 @@ Defaults and binding modes come from Avalonia registration, before theme or styl
 
 | Property / 属性 | Type / 类型 | Access / 访问 | Default / 默认值 | Binding / 绑定 | Notes / 说明 |
 | --- | --- | --- | --- | --- | --- |
-| `Edges` | `ImmutableArray<AlderWorkflowEdge>` | Init | — | — | The connections between nodes. |
+| `Edges` | [`ImmutableArray<AlderWorkflowEdge>`](alder-workflow-edge.api.md) | Init | — | — | The connections between nodes. |
 | `Id` | `Guid` | Init | — | — | The stable workflow identifier. |
 | `Name` | `string` | Init | — | — | The workflow name. |
-| `Nodes` | `ImmutableArray<AlderWorkflowNode>` | Init | — | — | The node definitions. |
+| `Nodes` | [`ImmutableArray<AlderWorkflowNode>`](alder-workflow-node.api.md) | Init | — | — | The node definitions. |
 
 ## Declared methods and constructors / 声明的方法与构造器
 
 | Signature / 签名 | Notes / 说明 |
 | --- | --- |
-| `bool Equals(AlderWorkflowDefinition other)` | — |
-| `new AlderWorkflowDefinition(Guid Id, string Name, ImmutableArray<AlderWorkflowNode> Nodes, ImmutableArray<AlderWorkflowEdge> Edges)` | — |
-| `static AlderWorkflowDefinition FromJson(string json)` | Reads a workflow definition from JSON and upgrades supported older formats. |
+| [`bool Equals(AlderWorkflowDefinition other)`](alder-workflow-definition.api.md) | — |
+| `new AlderWorkflowDefinition(Guid Id, string Name, ImmutableArray<AlderWorkflowNode> Nodes, ImmutableArray<AlderWorkflowEdge> Edges)` · [`AlderWorkflowNode`](alder-workflow-node.api.md) · [`AlderWorkflowEdge`](alder-workflow-edge.api.md) | — |
+| [`static AlderWorkflowDefinition FromJson(string json)`](alder-workflow-definition.api.md) | Reads a workflow definition from JSON and upgrades supported older formats. |
 | `string ToJson()` | Writes the definition in Alder's versioned JSON format. |
-| `void Deconstruct(out Guid Id, out string Name, out ImmutableArray<AlderWorkflowNode> Nodes, out ImmutableArray<AlderWorkflowEdge> Edges)` | — |
+| `void Deconstruct(out Guid Id, out string Name, out ImmutableArray<AlderWorkflowNode> Nodes, out ImmutableArray<AlderWorkflowEdge> Edges)` · [`AlderWorkflowNode`](alder-workflow-node.api.md) · [`AlderWorkflowEdge`](alder-workflow-edge.api.md) | — |

@@ -24,7 +24,7 @@ Related scenarios
 
 ## Gallery examples / Gallery 示例
 
-- [DataGrid AXAML](../../../samples/Alder.Avalonia.Gallery/Views/DataGridExample.axaml) · [ViewModel · DataGridViewModel.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/DataGridViewModel.cs) · [Code-behind / 视图代码 · DataGridExample.axaml.cs](../../../samples/Alder.Avalonia.Gallery/Views/DataGridExample.axaml.cs) (related example / 相关示例)
+- [DataGrid AXAML](../../../samples/Alder.Avalonia.Gallery/Views/DataGridExample.axaml) · [ViewModel · DataGridViewModel.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/DataGridViewModel.cs) · [Code-behind / 视图代码 · DataGridExample.axaml.cs](../../../samples/Alder.Avalonia.Gallery/Views/DataGridExample.axaml.cs) · [Supporting files / 示例依赖](../examples/data-grid.md) (related example / 相关示例)
 
 [Theme](../../guides/theming.md) · [Motion](../../guides/motion.md) · [Feedback](../../guides/feedback.md) · [MVVM](../../guides/mvvm-integration.md)
 
@@ -45,7 +45,7 @@ Defaults and binding modes come from Avalonia registration, before theme or styl
 
 | Signature / 签名 | Notes / 说明 |
 | --- | --- |
-| `DataGridReorderRequest <Clone>$()` | — |
-| `bool Equals(DataGridReorderRequest? other)` | — |
-| `new DataGridReorderRequest(object RowKey, object TargetKey, DataGridDropPosition Position, object? ParentKey)` | — |
-| `void Deconstruct(out object RowKey, out object TargetKey, out DataGridDropPosition Position, out object? ParentKey)` | — |
+| [`DataGridReorderRequest <Clone>$()`](data-grid-reorder-request.api.md) | — |
+| [`bool Equals(DataGridReorderRequest? other)`](data-grid-reorder-request.api.md) | — |
+| [`new DataGridReorderRequest(object RowKey, object TargetKey, DataGridDropPosition Position, object? ParentKey)`](../enums.md#datagriddropposition) | — |
+| [`void Deconstruct(out object RowKey, out object TargetKey, out DataGridDropPosition Position, out object? ParentKey)`](../enums.md#datagriddropposition) | — |

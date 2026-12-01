@@ -20,7 +20,7 @@ An attachment with optional preview, metadata and independent open and remove ac
 
 ## Gallery examples / Gallery 示例
 
-- [ChatAttachment AXAML](../../../samples/Alder.Avalonia.Gallery/Views/ChatAttachmentExample.axaml) · [ViewModel · ChatAttachmentViewModel.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/ChatAttachmentViewModel.cs) · [Code-behind / 视图代码 · ChatAttachmentExample.axaml.cs](../../../samples/Alder.Avalonia.Gallery/Views/ChatAttachmentExample.axaml.cs)
+- [ChatAttachment AXAML](../../../samples/Alder.Avalonia.Gallery/Views/ChatAttachmentExample.axaml) · [ViewModel · ChatAttachmentViewModel.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/ChatAttachmentViewModel.cs) · [Code-behind / 视图代码 · ChatAttachmentExample.axaml.cs](../../../samples/Alder.Avalonia.Gallery/Views/ChatAttachmentExample.axaml.cs) · [Supporting files / 示例依赖](../examples/chat-attachment.md)
 
 [Theme](../../guides/theming.md) · [Motion](../../guides/motion.md) · [Feedback](../../guides/feedback.md) · [MVVM](../../guides/mvvm-integration.md)
 
@@ -41,12 +41,12 @@ Defaults and binding modes come from Avalonia registration, before theme or styl
 | `FileName` | `string?` | Read/write | `null` | `OneWay` | The file name shown to the reader. |
 | `FileSize` | `UInt64?` | Read/write | `null` | `OneWay` | File size in bytes, if available. |
 | `MimeType` | `string?` | Read/write | `null` | `OneWay` | Optional MIME type used to choose the file icon. |
-| `OpenCommand` | `ICommand?` | Read/write | `null` | `OneWay` | Opens the represented attachment, overriding the default image preview. |
+| `OpenCommand` | `ICommand?` | Read/write | `null` | `OneWay` | Opens the represented attachment, overriding the default image preview. Command argument / 命令参数 `CommandParameter (object?)`. |
 | `Preview` | `IImage?` | Read/write | `null` | `OneWay` | Image shown as a thumbnail and opened in the preview overlay unless OpenCommand is supplied. |
-| `RemoveCommand` | `ICommand?` | Read/write | `null` | `OneWay` | Removes the represented attachment. |
+| `RemoveCommand` | `ICommand?` | Read/write | `null` | `OneWay` | Removes the represented attachment. Command argument / 命令参数 `CommandParameter (object?)`. |
 
 ## Declared methods and constructors / 声明的方法与构造器
 
 | Signature / 签名 | Notes / 说明 |
 | --- | --- |
-| `static ChatAttachmentFileKind InferFileKind(string? mimeType, string? fileName)` | Resolves a file icon category from a MIME type or file extension. |
+| [`static ChatAttachmentFileKind InferFileKind(string? mimeType, string? fileName)`](../enums.md#chatattachmentfilekind) | Resolves a file icon category from a MIME type or file extension. |

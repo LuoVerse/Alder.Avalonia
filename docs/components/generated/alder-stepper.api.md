@@ -20,7 +20,7 @@ An ordered progress indicator with optional step navigation.
 
 ## Gallery examples / Gallery 示例
 
-- [Stepper AXAML](../../../samples/Alder.Avalonia.Gallery/Views/StepperExample.axaml) · [ViewModel · StepperViewModel.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/StepperViewModel.cs) · [Code-behind / 视图代码 · StepperExample.axaml.cs](../../../samples/Alder.Avalonia.Gallery/Views/StepperExample.axaml.cs)
+- [Stepper AXAML](../../../samples/Alder.Avalonia.Gallery/Views/StepperExample.axaml) · [ViewModel · StepperViewModel.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/StepperViewModel.cs) · [Code-behind / 视图代码 · StepperExample.axaml.cs](../../../samples/Alder.Avalonia.Gallery/Views/StepperExample.axaml.cs) · [Supporting files / 示例依赖](../examples/stepper.md)
 
 [Theme](../../guides/theming.md) · [Motion](../../guides/motion.md) · [Feedback](../../guides/feedback.md) · [MVVM](../../guides/mvvm-integration.md)
 

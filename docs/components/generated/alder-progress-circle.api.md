@@ -6,7 +6,7 @@
 
 Presents a value or an indeterminate operation around a circular track.
 
-**Base type / 基类** `AlderProgressIndicator`
+**Base type / 基类** [`AlderProgressIndicator`](alder-progress-indicator.api.md)
 
 ## Choose and integrate / 选型与接入
 
@@ -20,7 +20,7 @@ Presents a value or an indeterminate operation around a circular track.
 
 ## Gallery examples / Gallery 示例
 
-- [ProgressCircle AXAML](../../../samples/Alder.Avalonia.Gallery/Views/ProgressCircleExample.axaml) · [ViewModel · FeedbackViewModel.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/FeedbackViewModel.cs) · [Code-behind / 视图代码 · ProgressCircleExample.axaml.cs](../../../samples/Alder.Avalonia.Gallery/Views/ProgressCircleExample.axaml.cs)
+- [ProgressCircle AXAML](../../../samples/Alder.Avalonia.Gallery/Views/ProgressCircleExample.axaml) · [ViewModel · FeedbackViewModel.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/FeedbackViewModel.cs) · [Code-behind / 视图代码 · ProgressCircleExample.axaml.cs](../../../samples/Alder.Avalonia.Gallery/Views/ProgressCircleExample.axaml.cs) · [Supporting files / 示例依赖](../examples/progress-circle.md)
 
 [Theme](../../guides/theming.md) · [Motion](../../guides/motion.md) · [Feedback](../../guides/feedback.md) · [MVVM](../../guides/mvvm-integration.md)
 

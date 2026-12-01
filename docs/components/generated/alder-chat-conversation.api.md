@@ -6,7 +6,7 @@
 
 Virtualizes chat entries and follows replies while the reader stays at the bottom.
 
-**Base type / 基类** `Alder.NativeMarkdown.UI.Transcript.TranscriptView`
+**Base type / 基类** [`Alder.NativeMarkdown.UI.Transcript.TranscriptView`](../related/Alder.NativeMarkdown.UI.Transcript.TranscriptView.md)
 
 ## Choose and integrate / 选型与接入
 
@@ -24,7 +24,7 @@ Virtualizes chat entries and follows replies while the reader stays at the botto
 
 ## Gallery examples / Gallery 示例
 
-- [ChatConversation AXAML](../../../samples/Alder.Avalonia.Gallery/Views/ChatConversationExample.axaml) · [ViewModel · AiExampleViewModel.Chain.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/AiExampleViewModel.Chain.cs) · [ViewModel · AiExampleViewModel.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/AiExampleViewModel.cs) · [Sample data / 示例依赖 · AiCitation.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/AiCitation.cs) · [Code-behind / 视图代码 · ChatConversationExample.axaml.cs](../../../samples/Alder.Avalonia.Gallery/Views/ChatConversationExample.axaml.cs)
+- [ChatConversation AXAML](../../../samples/Alder.Avalonia.Gallery/Views/ChatConversationExample.axaml) · [ViewModel · AiExampleViewModel.Chain.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/AiExampleViewModel.Chain.cs) · [ViewModel · AiExampleViewModel.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/AiExampleViewModel.cs) · [Sample data / 示例依赖 · AiCitation.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/AiCitation.cs) · [Code-behind / 视图代码 · ChatConversationExample.axaml.cs](../../../samples/Alder.Avalonia.Gallery/Views/ChatConversationExample.axaml.cs) · [Supporting files / 示例依赖](../examples/chat-conversation.md)
 
 [Theme](../../guides/theming.md) · [Motion](../../guides/motion.md) · [Feedback](../../guides/feedback.md) · [MVVM](../../guides/mvvm-integration.md)
 
@@ -38,19 +38,19 @@ Defaults and binding modes come from Avalonia registration, before theme or styl
 | --- | --- | --- | --- | --- | --- |
 | `Content` | `object?` | Read/write | `null` | `OneWay` | — |
 | `ContentTemplate` | `IDataTemplate?` | Read/write | `null` | `OneWay` | — |
-| `Entries` | `ObservableCollection<Alder.NativeMarkdown.UI.Transcript.TranscriptEntry>` | Read-only | — | — | — |
+| `Entries` | [`ObservableCollection<Alder.NativeMarkdown.UI.Transcript.TranscriptEntry>`](../related/Alder.NativeMarkdown.UI.Transcript.TranscriptEntry.md) | Read-only | — | — | — |
 | `EntrySpacing` | `double` | Read/write | — | — | — |
 | `HorizontalScrollBarVisibility` | `ScrollBarVisibility` | Read/write | `Disabled` | `OneWay` | Values / 取值 `Disabled`, `Auto`, `Hidden`, `Visible`. |
 | `IsPinnedToBottom` | `bool` | Read-only | — | — | — |
 | `IsSmoothScrollingEnabled` | `bool` | Read/write | `true` | `OneWay` | Animates scrolling to the latest message and follows growing replies smoothly. |
-| `ItemsSource` | `IReadOnlyList<Alder.NativeMarkdown.UI.Transcript.TranscriptEntry>?` | Read/write | `null` | `OneWay` | Optional observable entry collection owned by the application. |
+| `ItemsSource` | [`IReadOnlyList<Alder.NativeMarkdown.UI.Transcript.TranscriptEntry>?`](../related/Alder.NativeMarkdown.UI.Transcript.TranscriptEntry.md) | Read/write | `null` | `OneWay` | Optional observable entry collection owned by the application. |
 | `LargeChange` | `Size` | Read-only | — | — | — |
 | `MaxContentWidth` | `double` | Read/write | — | — | 内容列的最大宽度（居中）。 |
-| `Panel` | `Alder.NativeMarkdown.UI.Transcript.TranscriptPanel` | Read-only | — | — | — |
+| `Panel` | [`Alder.NativeMarkdown.UI.Transcript.TranscriptPanel`](../related/Alder.NativeMarkdown.UI.Transcript.TranscriptPanel.md) | Read-only | — | — | — |
 | `ScrollOnUserMessage` | `bool` | Read/write | `false` | `OneWay` | Returns to the latest message when an appended entry is a user message. |
-| `Search` | `Alder.NativeMarkdown.UI.Selection.SearchModel` | Read-only | — | — | 会话内查找（高亮全部结果，Next / Previous 跳转）。 |
-| `Selection` | `Alder.NativeMarkdown.UI.Selection.SelectionModel` | Read-only | — | — | — |
-| `SelectionController` | `Alder.NativeMarkdown.UI.Selection.SelectionController` | Read-only | — | — | — |
+| `Search` | [`Alder.NativeMarkdown.UI.Selection.SearchModel`](../related/Alder.NativeMarkdown.UI.Selection.SearchModel.md) | Read-only | — | — | 会话内查找（高亮全部结果，Next / Previous 跳转）。 |
+| `Selection` | [`Alder.NativeMarkdown.UI.Selection.SelectionModel`](../related/Alder.NativeMarkdown.UI.Selection.SelectionModel.md) | Read-only | — | — | — |
+| `SelectionController` | [`Alder.NativeMarkdown.UI.Selection.SelectionController`](../related/Alder.NativeMarkdown.UI.Selection.SelectionController.md) | Read-only | — | — | — |
 | `ShowScrollButton` | `bool` | Read/write | `false` | `OneWay` | Shows a floating scroll-to-bottom button when the reader moves away from the end. |
 | `SmallChange` | `Size` | Read-only | — | — | — |
 | `VerticalScrollBarVisibility` | `ScrollBarVisibility` | Read/write | `Auto` | `OneWay` | Values / 取值 `Disabled`, `Auto`, `Hidden`, `Visible`. |
@@ -60,12 +60,3 @@ Defaults and binding modes come from Avalonia registration, before theme or styl
 | Signature / 签名 | Notes / 说明 |
 | --- | --- |
 | `void ScrollToBottom(bool animated = true)` | Scrolls to the latest message and resumes following incoming content. |
-
-## Related API types / 关联类型
-
-- [`Alder.NativeMarkdown.UI.Selection.SearchModel`](../related-types.md#aldernativemarkdownuiselectionsearchmodel)
-- [`Alder.NativeMarkdown.UI.Selection.SelectionController`](../related-types.md#aldernativemarkdownuiselectionselectioncontroller)
-- [`Alder.NativeMarkdown.UI.Selection.SelectionModel`](../related-types.md#aldernativemarkdownuiselectionselectionmodel)
-- [`Alder.NativeMarkdown.UI.Transcript.TranscriptEntry`](../related-types.md#aldernativemarkdownuitranscripttranscriptentry)
-- [`Alder.NativeMarkdown.UI.Transcript.TranscriptPanel`](../related-types.md#aldernativemarkdownuitranscripttranscriptpanel)
-- [`Alder.NativeMarkdown.UI.Transcript.TranscriptView`](../related-types.md#aldernativemarkdownuitranscripttranscriptview)

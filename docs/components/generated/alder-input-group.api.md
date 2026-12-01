@@ -6,7 +6,7 @@
 
 A text editor with inline prefix and suffix content in the same field surface.
 
-**Base type / 基类** `AlderInput`
+**Base type / 基类** [`AlderInput`](alder-input.api.md)
 
 ## Choose and integrate / 选型与接入
 
@@ -20,7 +20,7 @@ A text editor with inline prefix and suffix content in the same field surface.
 
 ## Gallery examples / Gallery 示例
 
-- [InputGroup AXAML](../../../samples/Alder.Avalonia.Gallery/Views/InputGroupExample.axaml) · [ViewModel · InputGroupViewModel.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/InputGroupViewModel.cs) · [Code-behind / 视图代码 · InputGroupExample.axaml.cs](../../../samples/Alder.Avalonia.Gallery/Views/InputGroupExample.axaml.cs)
+- [InputGroup AXAML](../../../samples/Alder.Avalonia.Gallery/Views/InputGroupExample.axaml) · [ViewModel · InputGroupViewModel.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/InputGroupViewModel.cs) · [Code-behind / 视图代码 · InputGroupExample.axaml.cs](../../../samples/Alder.Avalonia.Gallery/Views/InputGroupExample.axaml.cs) · [Supporting files / 示例依赖](../examples/input-group.md)
 
 [Theme](../../guides/theming.md) · [Motion](../../guides/motion.md) · [Feedback](../../guides/feedback.md) · [MVVM](../../guides/mvvm-integration.md)
 

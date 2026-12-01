@@ -20,7 +20,7 @@ Extends the native toggle button with Alder variants, sizing, and icon presentat
 
 ## Gallery examples / Gallery 示例
 
-- [ToggleButton AXAML](../../../samples/Alder.Avalonia.Gallery/Views/ToggleButtonExample.axaml) · [ViewModel · ToggleButtonViewModel.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/ToggleButtonViewModel.cs) · [Code-behind / 视图代码 · ToggleButtonExample.axaml.cs](../../../samples/Alder.Avalonia.Gallery/Views/ToggleButtonExample.axaml.cs)
+- [ToggleButton AXAML](../../../samples/Alder.Avalonia.Gallery/Views/ToggleButtonExample.axaml) · [ViewModel · ToggleButtonViewModel.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/ToggleButtonViewModel.cs) · [Code-behind / 视图代码 · ToggleButtonExample.axaml.cs](../../../samples/Alder.Avalonia.Gallery/Views/ToggleButtonExample.axaml.cs) · [Supporting files / 示例依赖](../examples/toggle-button.md)
 
 [Theme](../../guides/theming.md) · [Motion](../../guides/motion.md) · [Feedback](../../guides/feedback.md) · [MVVM](../../guides/mvvm-integration.md)
 
@@ -32,11 +32,11 @@ Defaults and binding modes come from Avalonia registration, before theme or styl
 
 | Property / 属性 | Type / 类型 | Access / 访问 | Default / 默认值 | Binding / 绑定 | Notes / 说明 |
 | --- | --- | --- | --- | --- | --- |
-| `Command` | `ICommand?` | Read/write | `null` | `OneWay` | — |
+| `Command` | `ICommand?` | Read/write | `null` | `OneWay` | Command argument / 命令参数 `CommandParameter (object?)`. |
 | `CommandParameter` | `object?` | Read/write | `null` | `OneWay` | — |
 | `Content` | `object?` | Read/write | `null` | `OneWay` | — |
 | `ContentTemplate` | `IDataTemplate?` | Read/write | `null` | `OneWay` | — |
-| `Feedback` | `AlderPressableFeedback?` | Read/write | `null` | `OneWay` | Optional motion settings for this control's press and hover feedback. |
+| `Feedback` | [`AlderPressableFeedback?`](alder-pressable-feedback.api.md) | Read/write | `null` | `OneWay` | Optional motion settings for this control's press and hover feedback. |
 | `FullWidth` | `bool` | Read/write | `false` | `OneWay` | Whether the control stretches to fill the available width. |
 | `Icon` | `object?` | Read/write | `null` | `OneWay` | An optional geometry or icon control displayed with the content. |
 | `IsChecked` | `bool?` | Read/write | `false` | `TwoWay` | — |

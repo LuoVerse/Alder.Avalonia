@@ -6,7 +6,7 @@
 
 A selectable checkbox card with optional icon, custom indicator, and ripple feedback.
 
-**Base type / 基类** `AlderCheckBox`
+**Base type / 基类** [`AlderCheckBox`](alder-check-box.api.md)
 
 ## Choose and integrate / 选型与接入
 
@@ -24,7 +24,7 @@ Related scenarios
 
 ## Gallery examples / Gallery 示例
 
-- [CheckboxButtonGroup AXAML](../../../samples/Alder.Avalonia.Gallery/Views/CheckboxButtonGroupExample.axaml) · [ViewModel · CheckboxButtonGroupViewModel.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/CheckboxButtonGroupViewModel.cs) · [Code-behind / 视图代码 · CheckboxButtonGroupExample.axaml.cs](../../../samples/Alder.Avalonia.Gallery/Views/CheckboxButtonGroupExample.axaml.cs)
+- [CheckboxButtonGroup AXAML](../../../samples/Alder.Avalonia.Gallery/Views/CheckboxButtonGroupExample.axaml) · [ViewModel · CheckboxButtonGroupViewModel.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/CheckboxButtonGroupViewModel.cs) · [Code-behind / 视图代码 · CheckboxButtonGroupExample.axaml.cs](../../../samples/Alder.Avalonia.Gallery/Views/CheckboxButtonGroupExample.axaml.cs) · [Supporting files / 示例依赖](../examples/checkbox-button-group.md)
 
 [Theme](../../guides/theming.md) · [Motion](../../guides/motion.md) · [Feedback](../../guides/feedback.md) · [MVVM](../../guides/mvvm-integration.md)
 
@@ -37,14 +37,14 @@ Defaults and binding modes come from Avalonia registration, before theme or styl
 | Property / 属性 | Type / 类型 | Access / 访问 | Default / 默认值 | Binding / 绑定 | Notes / 说明 |
 | --- | --- | --- | --- | --- | --- |
 | `CheckedIcon` | `Geometry?` | Read/write | `null` | `OneWay` | Overrides the built-in animated checkmark when supplied. |
-| `Command` | `ICommand?` | Read/write | `null` | `OneWay` | — |
+| `Command` | `ICommand?` | Read/write | `null` | `OneWay` | Command argument / 命令参数 `CommandParameter (object?)`. |
 | `CommandParameter` | `object?` | Read/write | `null` | `OneWay` | — |
 | `Content` | `object?` | Read/write | `null` | `OneWay` | — |
 | `ContentTemplate` | `IDataTemplate?` | Read/write | `null` | `OneWay` | — |
 | `Description` | `string?` | Read/write | `null` | `OneWay` | Supporting text displayed beside the checkbox label. |
 | `Details` | `object?` | Read/write | `null` | `OneWay` | Optional content shown below the card description. |
 | `ErrorMessage` | `string?` | Read/write | `null` | `OneWay` | The error text visible in the invalid state. |
-| `Feedback` | `AlderPressableFeedback?` | Read/write | `null` | `OneWay` | Optional motion settings for this control's press and hover feedback. |
+| `Feedback` | [`AlderPressableFeedback?`](alder-pressable-feedback.api.md) | Read/write | `null` | `OneWay` | Optional motion settings for this control's press and hover feedback. |
 | `Icon` | `object?` | Read/write | `null` | `OneWay` | The optional content displayed before the card label. |
 | `IndeterminateIcon` | `Geometry?` | Read/write | `null` | `OneWay` | The geometry displayed when the checkbox state is indeterminate. |
 | `Indicator` | `object?` | Read/write | `null` | `OneWay` | The custom content shown at the top end of the card while selected. |

@@ -22,7 +22,7 @@ Related scenarios
 
 ## Gallery examples / Gallery 示例
 
-- [ColorPicker AXAML](../../../samples/Alder.Avalonia.Gallery/Views/ColorPickerExample.axaml) · [ViewModel · ColorsViewModel.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/ColorsViewModel.cs) · [Code-behind / 视图代码 · ColorPickerExample.axaml.cs](../../../samples/Alder.Avalonia.Gallery/Views/ColorPickerExample.axaml.cs)
+- [ColorPicker AXAML](../../../samples/Alder.Avalonia.Gallery/Views/ColorPickerExample.axaml) · [ViewModel · ColorsViewModel.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/ColorsViewModel.cs) · [Code-behind / 视图代码 · ColorPickerExample.axaml.cs](../../../samples/Alder.Avalonia.Gallery/Views/ColorPickerExample.axaml.cs) · [Supporting files / 示例依赖](../examples/color-picker.md)
 
 [Theme](../../guides/theming.md) · [Motion](../../guides/motion.md) · [Feedback](../../guides/feedback.md) · [MVVM](../../guides/mvvm-integration.md)
 
@@ -43,11 +43,11 @@ Defaults and binding modes come from Avalonia registration, before theme or styl
 | Signature / 签名 | Notes / 说明 |
 | --- | --- |
 | `Color ToColor()` | Converts this value to eight-bit RGB channels and alpha. |
-| `bool Equals(AlderColorValue other)` | — |
-| `double GetChannel(ColorChannel channel, ColorSpace? colorSpace = null)` | Gets a channel as degrees for hue, 0–255 for RGB, or 0–100 for other channels. |
-| `static AlderColorValue FromColor(Color color)` | Creates a floating-point RGB value from an Avalonia color. |
-| `static AlderColorValue FromHsb(double hue, double saturation, double brightness, double alpha = 1)` | Creates an HSB (HSV) color with hue in degrees and other channels from 0 to 1. |
-| `static AlderColorValue FromHsl(double hue, double saturation, double lightness, double alpha = 1)` | Creates an HSL color with hue in degrees and other channels from 0 to 1. |
-| `static AlderColorValue FromRgb(double red, double green, double blue, double alpha = 1)` | Creates an RGB color with channels from 0 to 255 and alpha from 0 to 1. |
-| `static AlderColorValue Parse(string text)` | Parses a CSS or Avalonia named color and throws if the input is invalid. |
-| `static bool TryParse(string? text, out AlderColorValue value)` | Parses CSS hex, RGB, HSL or HSB colors, or an Avalonia named color. |
+| [`bool Equals(AlderColorValue other)`](alder-color-value.api.md) | — |
+| `double GetChannel(ColorChannel channel, ColorSpace? colorSpace = null)` · [`ColorChannel`](../enums.md#colorchannel) · [`ColorSpace`](../enums.md#colorspace) | Gets a channel as degrees for hue, 0–255 for RGB, or 0–100 for other channels. |
+| [`static AlderColorValue FromColor(Color color)`](alder-color-value.api.md) | Creates a floating-point RGB value from an Avalonia color. |
+| [`static AlderColorValue FromHsb(double hue, double saturation, double brightness, double alpha = 1)`](alder-color-value.api.md) | Creates an HSB (HSV) color with hue in degrees and other channels from 0 to 1. |
+| [`static AlderColorValue FromHsl(double hue, double saturation, double lightness, double alpha = 1)`](alder-color-value.api.md) | Creates an HSL color with hue in degrees and other channels from 0 to 1. |
+| [`static AlderColorValue FromRgb(double red, double green, double blue, double alpha = 1)`](alder-color-value.api.md) | Creates an RGB color with channels from 0 to 255 and alpha from 0 to 1. |
+| [`static AlderColorValue Parse(string text)`](alder-color-value.api.md) | Parses a CSS or Avalonia named color and throws if the input is invalid. |
+| [`static bool TryParse(string? text, out AlderColorValue value)`](alder-color-value.api.md) | Parses CSS hex, RGB, HSL or HSB colors, or an Avalonia named color. |

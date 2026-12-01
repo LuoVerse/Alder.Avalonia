@@ -20,7 +20,7 @@ A native Web Mercator viewport for host-supplied geography, routes and markers.
 
 ## Gallery examples / Gallery 示例
 
-- [Map AXAML](../../../samples/Alder.Avalonia.Gallery/Views/MapExample.axaml) · [ViewModel · MapViewModel.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/MapViewModel.cs) · [Code-behind / 视图代码 · MapExample.axaml.cs](../../../samples/Alder.Avalonia.Gallery/Views/MapExample.axaml.cs)
+- [Map AXAML](../../../samples/Alder.Avalonia.Gallery/Views/MapExample.axaml) · [ViewModel · MapViewModel.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/MapViewModel.cs) · [Code-behind / 视图代码 · MapExample.axaml.cs](../../../samples/Alder.Avalonia.Gallery/Views/MapExample.axaml.cs) · [Supporting files / 示例依赖](../examples/map.md)
 
 [Theme](../../guides/theming.md) · [Motion](../../guides/motion.md) · [Feedback](../../guides/feedback.md) · [MVVM](../../guides/mvvm-integration.md)
 
@@ -33,31 +33,31 @@ Defaults and binding modes come from Avalonia registration, before theme or styl
 | Property / 属性 | Type / 类型 | Access / 访问 | Default / 默认值 | Binding / 绑定 | Notes / 说明 |
 | --- | --- | --- | --- | --- | --- |
 | `Attribution` | `string?` | Read/write | `null` | `OneWay` | Gets or sets the attribution. |
-| `Basemap` | `IEnumerable<AlderMapPath>?` | Read/write | `null` | `OneWay` | Gets or sets the basemap. |
+| `Basemap` | [`IEnumerable<AlderMapPath>?`](alder-map-path.api.md) | Read/write | `null` | `OneWay` | Gets or sets the basemap. |
 | `Bearing` | `double` | Read/write | `0` | `TwoWay` | Gets or sets the bearing. |
-| `Center` | `MapCoordinate` | Read/write | — | `TwoWay` | Gets or sets the center. |
+| `Center` | [`MapCoordinate`](map-coordinate.api.md) | Read/write | — | `TwoWay` | Gets or sets the center. |
 | `ClusterMarkers` | `bool` | Read/write | `false` | `OneWay` | Gets or sets the cluster markers. |
 | `CoastlineBrush` | `IBrush?` | Read/write | `null` | `OneWay` | Gets or sets the coastline brush. |
 | `EmptyContent` | `object?` | Read/write | `null` | `OneWay` | Gets or sets the empty content. |
-| `FullscreenCommand` | `ICommand?` | Read/write | `null` | `OneWay` | Gets or sets the fullscreen command. |
+| `FullscreenCommand` | `ICommand?` | Read/write | `null` | `OneWay` | Gets or sets the fullscreen command. Command argument / 命令参数 `null`. |
 | `IsFullscreen` | `bool` | Read/write | `false` | `OneWay` | Changes the fullscreen control's icon and label to indicate exit. |
 | `IsInteractive` | `bool` | Read/write | `true` | `OneWay` | Gets or sets the is interactive. |
 | `LabelBrush` | `IBrush?` | Read/write | `null` | `OneWay` | Gets or sets the label brush. |
 | `LandBrush` | `IBrush?` | Read/write | `null` | `OneWay` | Gets or sets the land brush. |
-| `LocateCommand` | `ICommand?` | Read/write | `null` | `OneWay` | Gets or sets the locate command. |
+| `LocateCommand` | `ICommand?` | Read/write | `null` | `OneWay` | Gets or sets the locate command. Command argument / 命令参数 `null`. |
 | `MarkerBadgeBrush` | `IBrush?` | Read/write | `null` | `OneWay` | Themed surface behind a marker badge. |
 | `MarkerBrush` | `IBrush?` | Read/write | `null` | `OneWay` | Gets or sets the marker brush. |
-| `MarkerCommand` | `ICommand?` | Read/write | `null` | `OneWay` | Gets or sets the marker command. |
+| `MarkerCommand` | `ICommand?` | Read/write | `null` | `OneWay` | Gets or sets the marker command. Command argument / 命令参数 [`AlderMapMarker`](alder-map-marker.api.md). |
 | `MarkerPopupTemplate` | `IDataTemplate?` | Read/write | `null` | `OneWay` | Gets or sets the marker popup template. |
-| `Markers` | `IEnumerable<AlderMapMarker>?` | Read/write | `null` | `OneWay` | Gets or sets the markers. |
+| `Markers` | [`IEnumerable<AlderMapMarker>?`](alder-map-marker.api.md) | Read/write | `null` | `OneWay` | Gets or sets the markers. |
 | `OverlayContent` | `object?` | Read/write | `null` | `OneWay` | Gets or sets the overlay content. |
 | `OverlayContentTemplate` | `IDataTemplate?` | Read/write | `null` | `OneWay` | Describes how to present the map's supplemental content. |
 | `OverlayHorizontalAlignment` | `HorizontalAlignment` | Read/write | `Left` | `OneWay` | Sets the horizontal position of the map's supplemental content. Values / 取值 `Stretch`, `Left`, `Center`, `Right`. |
 | `OverlayVerticalAlignment` | `VerticalAlignment` | Read/write | `Top` | `OneWay` | Sets the vertical position of the map's supplemental content. Values / 取值 `Stretch`, `Top`, `Center`, `Bottom`. |
-| `Paths` | `IEnumerable<AlderMapPath>?` | Read/write | `null` | `OneWay` | Gets or sets the paths. |
+| `Paths` | [`IEnumerable<AlderMapPath>?`](alder-map-path.api.md) | Read/write | `null` | `OneWay` | Gets or sets the paths. |
 | `RoadBrush` | `IBrush?` | Read/write | `null` | `OneWay` | The road color for layers supplied through RoadLayers. |
-| `RoadLayers` | `IReadOnlyList<AlderMapRoadLayer>?` | Read/write | `null` | `OneWay` | Optional vector roads to draw above the geographic basemap. |
-| `SelectedMarker` | `AlderMapMarker?` | Read/write | `null` | `TwoWay` | Gets or sets the selected marker. |
+| `RoadLayers` | [`IReadOnlyList<AlderMapRoadLayer>?`](alder-map-road-layer.api.md) | Read/write | `null` | `OneWay` | Optional vector roads to draw above the geographic basemap. |
+| `SelectedMarker` | [`AlderMapMarker?`](alder-map-marker.api.md) | Read/write | `null` | `TwoWay` | Gets or sets the selected marker. |
 | `ShowCompass` | `bool` | Read/write | `true` | `OneWay` | Shows the compass button and current bearing. |
 | `ShowControls` | `bool` | Read/write | `true` | `OneWay` | Gets or sets the show controls. |
 | `ShowHeatmap` | `bool` | Read/write | `false` | `OneWay` | Gets or sets the show heatmap. |
@@ -71,7 +71,7 @@ Defaults and binding modes come from Avalonia registration, before theme or styl
 
 | Signature / 签名 | Notes / 说明 |
 | --- | --- |
-| `MapCoordinate PointToLocation(Point point)` | Converts a position within the viewport back to geographic coordinates. |
-| `Point LocationToPoint(MapCoordinate location)` | Projects a location to a pixel position within this viewport. |
-| `void FlyTo(MapCoordinate center, double zoom)` | Moves the camera to a location with a short ease-out animation. |
+| [`MapCoordinate PointToLocation(Point point)`](map-coordinate.api.md) | Converts a position within the viewport back to geographic coordinates. |
+| [`Point LocationToPoint(MapCoordinate location)`](map-coordinate.api.md) | Projects a location to a pixel position within this viewport. |
+| [`void FlyTo(MapCoordinate center, double zoom)`](map-coordinate.api.md) | Moves the camera to a location with a short ease-out animation. |
 | `void Render(DrawingContext context)` | — |

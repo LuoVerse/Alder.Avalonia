@@ -6,7 +6,7 @@
 
 Expandable timeline of progress events supplied by the application.
 
-**Base type / 基类** `AlderDisclosure`
+**Base type / 基类** [`AlderDisclosure`](alder-disclosure.api.md)
 
 ## Choose and integrate / 选型与接入
 
@@ -20,7 +20,7 @@ Expandable timeline of progress events supplied by the application.
 
 ## Gallery examples / Gallery 示例
 
-- [ChainOfThought AXAML](../../../samples/Alder.Avalonia.Gallery/Views/ChainOfThoughtExample.axaml) · [ViewModel · AiExampleViewModel.Chain.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/AiExampleViewModel.Chain.cs) · [ViewModel · AiExampleViewModel.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/AiExampleViewModel.cs) · [Sample data / 示例依赖 · AiCitation.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/AiCitation.cs) · [Code-behind / 视图代码 · ChainOfThoughtExample.axaml.cs](../../../samples/Alder.Avalonia.Gallery/Views/ChainOfThoughtExample.axaml.cs) (related example / 相关示例)
+- [ChainOfThought AXAML](../../../samples/Alder.Avalonia.Gallery/Views/ChainOfThoughtExample.axaml) · [ViewModel · AiExampleViewModel.Chain.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/AiExampleViewModel.Chain.cs) · [ViewModel · AiExampleViewModel.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/AiExampleViewModel.cs) · [Sample data / 示例依赖 · AiCitation.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/AiCitation.cs) · [Code-behind / 视图代码 · ChainOfThoughtExample.axaml.cs](../../../samples/Alder.Avalonia.Gallery/Views/ChainOfThoughtExample.axaml.cs) · [Supporting files / 示例依赖](../examples/chain-of-thought.md) (related example / 相关示例)
 
 [Theme](../../guides/theming.md) · [Motion](../../guides/motion.md) · [Feedback](../../guides/feedback.md) · [MVVM](../../guides/mvvm-integration.md)
 

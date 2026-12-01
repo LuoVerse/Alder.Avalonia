@@ -24,7 +24,7 @@ Related scenarios
 
 ## Gallery examples / Gallery 示例
 
-- [Table AXAML](../../../samples/Alder.Avalonia.Gallery/Views/TableExample.axaml) · [ViewModel · TableViewModel.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/TableViewModel.cs) · [Code-behind / 视图代码 · TableExample.axaml.cs](../../../samples/Alder.Avalonia.Gallery/Views/TableExample.axaml.cs) (related example / 相关示例)
+- [Table AXAML](../../../samples/Alder.Avalonia.Gallery/Views/TableExample.axaml) · [ViewModel · TableViewModel.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/TableViewModel.cs) · [Code-behind / 视图代码 · TableExample.axaml.cs](../../../samples/Alder.Avalonia.Gallery/Views/TableExample.axaml.cs) · [Supporting files / 示例依赖](../examples/table.md) (related example / 相关示例)
 
 [Theme](../../guides/theming.md) · [Motion](../../guides/motion.md) · [Feedback](../../guides/feedback.md) · [MVVM](../../guides/mvvm-integration.md)
 
@@ -43,7 +43,7 @@ Defaults and binding modes come from Avalonia registration, before theme or styl
 
 | Signature / 签名 | Notes / 说明 |
 | --- | --- |
-| `AlderTableSort <Clone>$()` | — |
-| `bool Equals(AlderTableSort? other)` | — |
-| `new AlderTableSort(string ColumnKey, TableSortDirection Direction)` | — |
-| `void Deconstruct(out string ColumnKey, out TableSortDirection Direction)` | — |
+| [`AlderTableSort <Clone>$()`](alder-table-sort.api.md) | — |
+| [`bool Equals(AlderTableSort? other)`](alder-table-sort.api.md) | — |
+| [`new AlderTableSort(string ColumnKey, TableSortDirection Direction)`](../enums.md#tablesortdirection) | — |
+| [`void Deconstruct(out string ColumnKey, out TableSortDirection Direction)`](../enums.md#tablesortdirection) | — |
