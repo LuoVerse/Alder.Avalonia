@@ -36,7 +36,7 @@ Gallery 默认打开 Home。侧栏可以搜索组件，窗口支持浅色和深�
 
 ## 在 Avalonia 应用中使用
 
-当前稳定版为 2.0.1。[NuGet 包](https://www.nuget.org/packages/Alder.Avalonia/2.0.1)
+当前稳定版为 2.0.1。[NuGet 包](https://www.nuget.org/packages/Alder.Avalonia/2.0.1) · [2.0.2-preview 发布说明](docs/releases/2.0.2-preview.zh-CN.md)
 
 ```sh
 dotnet package add Alder.Avalonia --version 2.0.1

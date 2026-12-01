@@ -2,7 +2,7 @@ name: Release Alder.Avalonia
 
 on:
   push:
-    tags: ['v[0-9]+.[0-9]+.[0-9]+']
+    tags: ['v[0-9]+.[0-9]+.[0-9]+', 'v[0-9]+.[0-9]+.[0-9]+-preview', 'v[0-9]+.[0-9]+.[0-9]+-preview.[0-9]+']
   workflow_dispatch:
 
 permissions:
@@ -30,7 +30,7 @@ jobs:
           TAG: ${{ github.ref_name }}
         run: |
           version=$(dotnet msbuild src/Alder.Avalonia -getProperty:Version)
-          [[ "$GITHUB_REF_TYPE" == tag && "$TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ && "$TAG" == "v$version" ]]
+          [[ "$GITHUB_REF_TYPE" == tag && "$TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+(-preview(\.[0-9]+)?)?$ && "$TAG" == "v$version" ]]
           test -s "docs/releases/$version.md"
           test -s "docs/releases/$version.zh-CN.md"
           echo "version=$version" >> "$GITHUB_OUTPUT"
@@ -117,14 +117,16 @@ jobs:
           rm -rf publish/*.dSYM publish/Alder.Avalonia.xml
           mv publish/LICENSE publish/LICENSES.txt publish/licenses "$app/Contents/Resources/"
           mv publish/* "$app/Contents/MacOS/"
+          bundle_version="${GITHUB_REF_NAME#v}"
+          bundle_version="${bundle_version%%-*}"
           /usr/libexec/PlistBuddy \
             -c 'Add :CFBundleExecutable string Alder.Avalonia.Gallery' \
             -c 'Add :CFBundleIdentifier string com.luoverse.alder.gallery' \
             -c 'Add :CFBundleName string Alder Gallery' \
             -c 'Add :CFBundlePackageType string APPL' \
             -c 'Add :NSHighResolutionCapable bool true' \
-            -c "Add :CFBundleShortVersionString string ${GITHUB_REF_NAME#v}" \
-            -c "Add :CFBundleVersion string ${GITHUB_REF_NAME#v}" \
+            -c "Add :CFBundleShortVersionString string $bundle_version" \
+            -c "Add :CFBundleVersion string $bundle_version" \
             "$app/Contents/Info.plist"
           codesign --force --sign - "$app/Contents/MacOS/"*.dylib
           codesign --force --sign - "$app"
@@ -178,4 +180,8 @@ jobs:
               --notes-file "docs/releases/$VERSION.md"
           fi
           (cd dist && gh release upload "$TAG" "${assets[@]}" SHA256SUMS.txt --clobber)
-          gh release edit "$TAG" --draft=false --latest
+          if [[ "$VERSION" == *-* ]]; then
+            gh release edit "$TAG" --draft=false --prerelease --latest=false
+          else
+            gh release edit "$TAG" --draft=false --latest
+          fi

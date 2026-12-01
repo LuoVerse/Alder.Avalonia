@@ -7,10 +7,10 @@ Alder.Avalonia 是面向桌面应用的 Avalonia 原生控件库，包含表单�
 ## 安装
 
 ```sh
-dotnet package add Alder.Avalonia --version 2.0.1
+dotnet package add Alder.Avalonia --version 2.0.2-preview
 ```
 
-发布说明列出了新增控件、修复和桌面程序下载方式。[2.0.1 发布说明](releases/2.0.1.zh-CN.md)
+发布说明列出了新增控件、修复和桌面程序下载方式。[2.0.2-preview 发布说明](releases/2.0.2-preview.zh-CN.md)
 
 加载 `AlderTheme`，桌面窗口使用 `AlderWindow`。如果应用同时使用 Avalonia 自带的窗口或控件，请先加载它们的宿主主题，再加载 `AlderTheme`。
 
@@ -29,7 +29,7 @@ dotnet package add Alder.Avalonia --version 2.0.1
 
 还原项目后，从 obj/project.assets.json 确认实际版本。先读项目中的 `.alder-docs/<版本>/llms.txt`，再读该版本的 Pages 快照。两处均不可用时，从匹配的 Git 标签读取索引。
 
-[2.0.1 AI 文档索引](https://luoverse.github.io/Alder.Avalonia/versions/2.0.1/llms.txt) · [跨工作区接入](https://luoverse.github.io/Alder.Avalonia/versions/2.0.1/docs/AI-USAGE.zh-CN.md) · [离线 ZIP](https://luoverse.github.io/Alder.Avalonia/versions/2.0.1/Alder.Avalonia.Docs-2.0.1.zip)
+[2.0.2-preview AI 文档索引](https://luoverse.github.io/Alder.Avalonia/versions/2.0.2-preview/llms.txt) · [跨工作区接入](https://luoverse.github.io/Alder.Avalonia/versions/2.0.2-preview/docs/AI-USAGE.zh-CN.md) · [离线 ZIP](https://luoverse.github.io/Alder.Avalonia/versions/2.0.2-preview/Alder.Avalonia.Docs-2.0.2-preview.zip)
 
 ## 从 1.x 升级
 
@@ -52,5 +52,5 @@ AppBuilder.Configure<App>()
 ```
 
 - 浏览[组件目录](COMPONENTS.zh-CN.md)。
-- 试用交互示例并查看 AXAML 和 C# 源码。[桌面 Gallery](https://github.com/LuoVerse/Alder.Avalonia/releases/tag/v2.0.1)
+- 试用交互示例并查看 AXAML 和 C# 源码。[桌面 Gallery](https://github.com/LuoVerse/Alder.Avalonia/releases/tag/v2.0.2-preview)
 - 本库采用 [MIT 许可](../LICENSE)。包内 `licenses/` 目录包含随包分发的第三方许可声明。

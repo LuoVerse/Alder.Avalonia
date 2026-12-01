@@ -36,7 +36,7 @@ In Data Views → Workflow Editor, edit approval steps, countersignatures, and c
 
 ## Use in an Avalonia app
 
-The current stable version is 2.0.1. [NuGet package](https://www.nuget.org/packages/Alder.Avalonia/2.0.1)
+The current stable version is 2.0.1. [NuGet package](https://www.nuget.org/packages/Alder.Avalonia/2.0.1) · [2.0.2-preview release notes](docs/releases/2.0.2-preview.md)
 
 ```sh
 dotnet package add Alder.Avalonia --version 2.0.1
