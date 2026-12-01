@@ -26,6 +26,8 @@ Adds search submission and optional clearing affordances to a text field.
 
 [主题](../../guides/theming.zh-CN.md) · [动效](../../guides/motion.zh-CN.md) · [反馈](../../guides/feedback.zh-CN.md) · [MVVM](../../guides/mvvm-integration.zh-CN.md)
 
+Theme source / 主题源码 · [Command.axaml](../../../src/Alder.Avalonia/Themes/Command.axaml) · [Navbar.axaml](../../../src/Alder.Avalonia/Themes/Navbar.axaml) · [SearchField.axaml](../../../src/Alder.Avalonia/Themes/SearchField.axaml)
+
 ## Properties / 属性
 
 Defaults and binding modes come from Avalonia registration, before theme or style setters. A dash indicates no displayed registration value. / 默认值和绑定方向取自属性注册，主题和样式仍可能改变实际值。横线表示未列出注册值。

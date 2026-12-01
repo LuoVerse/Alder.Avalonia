@@ -22,6 +22,7 @@ public sealed class WorkspaceViewModel : ViewModel
             new("ApprovalFlow", "Approval workflow", Geometry.Parse("M2,3 H14 V5 H2 Z M2,8 H11 V10 H2 Z"), new ApprovalFlowViewModel()),
             new("StreamingChat", "Streaming chat", Geometry.Parse("M2,3 H14 V5 H2 Z M2,8 H11 V10 H2 Z"), new StreamingChatViewModel()),
             new("EditableGrid", "Review checklist", Geometry.Parse("M2,3 H14 V5 H2 Z M2,8 H11 V10 H2 Z"), new EditableGridViewModel()),
+            new("device-map", "Device locations", Geometry.Parse("M2,3 H7 V8 H2 Z M9,8 H14 V13 H9 Z"), new DeviceMapViewModel()),
             new("settings", "Settings", Geometry.Parse("M2,4 H14 V6 H2 Z M2,10 H14 V12 H2 Z M5,2 H7 V8 H5 Z M9,8 H11 V14 H9 Z"), Settings)
         ];
         activeRoute = Routes[0];

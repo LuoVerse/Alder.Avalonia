@@ -11,6 +11,8 @@ from urllib.parse import quote, unquote, urlsplit
 import xml.etree.ElementTree as ET
 from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 
+from alder_theme_sources import theme_documents
+
 ROOT = Path(__file__).resolve().parent.parent
 REPOSITORY = "https://github.com/LuoVerse/Alder.Avalonia"
 MARKDOWN_LINK = re.compile(r"\]\((?P<destination>[^()\s<>]+)\)")
@@ -38,6 +40,7 @@ def git(*args):
 
 def publish(root, destination, revision, package_version=None, archive=None):
     files = {source for pattern in DOC_FILES for source in root.glob(pattern) if source.is_file()}
+    files.update(root / path for path in theme_documents(lambda path: (root / path).read_bytes()))
     pending = list(files)
     version = ET.parse(root / "Directory.Build.props").findtext(".//Version")
     if package_version and version != package_version:

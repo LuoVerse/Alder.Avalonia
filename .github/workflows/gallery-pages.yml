@@ -16,6 +16,7 @@ on:
       - 'tools/Alder.Avalonia.ComponentDocs/**'
       - 'tools/generate_component_docs.py'
       - 'tools/publish_gallery_docs.py'
+      - 'tools/alder_theme_sources.py'
       - 'tools/verify_published_docs.py'
       - 'samples/Alder.Avalonia.Scenarios/**'
       - 'samples/Alder.Avalonia.Gallery/**'

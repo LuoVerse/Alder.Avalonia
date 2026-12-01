@@ -30,6 +30,10 @@ Related scenarios
 
 [主题](../../guides/theming.zh-CN.md) · [动效](../../guides/motion.zh-CN.md) · [反馈](../../guides/feedback.zh-CN.md) · [MVVM](../../guides/mvvm-integration.zh-CN.md)
 
+Theme source / 主题源码 · [Navbar.axaml](../../../src/Alder.Avalonia/Themes/Navbar.axaml)
+
+[Typed templates and page commands](../../guides/template-bindings.md) · [模板类型与页面命令](../../guides/template-bindings.zh-CN.md)
+
 ## Properties / 属性
 
 Defaults and binding modes come from Avalonia registration, before theme or style setters. A dash indicates no displayed registration value. / 默认值和绑定方向取自属性注册，主题和样式仍可能改变实际值。横线表示未列出注册值。
@@ -39,7 +43,7 @@ Defaults and binding modes come from Avalonia registration, before theme or styl
 | `Command` | `ICommand?` | Read/write | `null` | `OneWay` | Command argument / 命令参数 `CommandParameter (object?)`. |
 | `CommandParameter` | `object?` | Read/write | `null` | `OneWay` | — |
 | `Content` | `object?` | Read/write | `null` | `OneWay` | — |
-| `ContentTemplate` | `IDataTemplate?` | Read/write | `null` | `OneWay` | — |
+| `ContentTemplate` | `IDataTemplate?` | Read/write | `null` | `OneWay` | The value supplied to `Content`. / 模板的数据类型与传给 `Content` 的对象一致。 |
 | `Icon` | `object?` | Read/write | `null` | `OneWay` | An optional geometry or icon control displayed with the content. |
 | `IsCurrent` | `bool` | Read/write | `false` | `OneWay` | Whether this item matches the current route. |
 | `IsMenuItem` | `bool` | Read/write | `false` | `OneWay` | Whether this item uses the compact menu presentation. |

@@ -26,6 +26,8 @@ A role-aware chat turn with independently composable avatar, body and action slo
 
 [主题](../../guides/theming.zh-CN.md) · [动效](../../guides/motion.zh-CN.md) · [反馈](../../guides/feedback.zh-CN.md) · [MVVM](../../guides/mvvm-integration.zh-CN.md)
 
+[Typed templates and page commands](../../guides/template-bindings.md) · [模板类型与页面命令](../../guides/template-bindings.zh-CN.md)
+
 ## Properties / 属性
 
 Defaults and binding modes come from Avalonia registration, before theme or style setters. A dash indicates no displayed registration value. / 默认值和绑定方向取自属性注册，主题和样式仍可能改变实际值。横线表示未列出注册值。
@@ -35,6 +37,6 @@ Defaults and binding modes come from Avalonia registration, before theme or styl
 | `Actions` | `object?` | Read/write | `null` | `OneWay` | Optional actions below the message body. |
 | `Avatar` | `object?` | Read/write | `null` | `OneWay` | Optional leading avatar. |
 | `Content` | `object?` | Read/write | `null` | `OneWay` | — |
-| `ContentTemplate` | `IDataTemplate?` | Read/write | `null` | `OneWay` | — |
+| `ContentTemplate` | `IDataTemplate?` | Read/write | `null` | `OneWay` | The value supplied to `Content`. / 模板的数据类型与传给 `Content` 的对象一致。 |
 | `IsCard` | `bool` | Read/write | `false` | `OneWay` | Displays the assistant response on a card surface. |
 | `IsUser` | `bool` | Read/write | `false` | `OneWay` | Aligns a user bubble to the trailing edge. |

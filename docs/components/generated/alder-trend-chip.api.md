@@ -26,6 +26,10 @@ A compact chip combining a trend symbol, value, and optional affixes.
 
 [主题](../../guides/theming.zh-CN.md) · [动效](../../guides/motion.zh-CN.md) · [反馈](../../guides/feedback.zh-CN.md) · [MVVM](../../guides/mvvm-integration.zh-CN.md)
 
+Theme source / 主题源码 · [FeedbackExtras.axaml](../../../src/Alder.Avalonia/Themes/FeedbackExtras.axaml)
+
+[Typed templates and page commands](../../guides/template-bindings.md) · [模板类型与页面命令](../../guides/template-bindings.zh-CN.md)
+
 ## Properties / 属性
 
 Defaults and binding modes come from Avalonia registration, before theme or style setters. A dash indicates no displayed registration value. / 默认值和绑定方向取自属性注册，主题和样式仍可能改变实际值。横线表示未列出注册值。
@@ -34,7 +38,7 @@ Defaults and binding modes come from Avalonia registration, before theme or styl
 | --- | --- | --- | --- | --- | --- |
 | `Color` | [`AlderStatusColor?`](../enums.md#alderstatuscolor) | Read/write | `null` | `OneWay` | Overrides the default color for the trend direction. Values / 取值 `Default`, `Accent`, `Success`, `Warning`, `Danger`. |
 | `Content` | `object?` | Read/write | `null` | `OneWay` | — |
-| `ContentTemplate` | `IDataTemplate?` | Read/write | `null` | `OneWay` | — |
+| `ContentTemplate` | `IDataTemplate?` | Read/write | `null` | `OneWay` | The value supplied to `Content`. / 模板的数据类型与传给 `Content` 的对象一致。 |
 | `EffectiveColor` | [`AlderStatusColor`](../enums.md#alderstatuscolor) | Read-only | — | — | The semantic color currently in use. Values / 取值 `Default`, `Accent`, `Success`, `Warning`, `Danger`. |
 | `Indicator` | `Geometry?` | Read/write | `null` | `OneWay` | Overrides the geometric indicator supplied by the theme. |
 | `Prefix` | `object?` | Read/write | `null` | `OneWay` | Content before the trend value. |

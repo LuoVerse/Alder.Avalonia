@@ -20,7 +20,7 @@ dotnet run
 
 GitHub Actions builds and deploys the browser Gallery to GitHub Pages when changes to the browser project or control library reach `main`. [Deployment runs](https://github.com/LuoVerse/Alder.Avalonia/actions/workflows/gallery-pages.yml)
 
-Coding agents can use the [Gallery text index](https://luoverse.github.io/Alder.Avalonia/llms.txt). For a NuGet-pinned consumer, use the [matching release documentation](docs/AI-USAGE.md#match-the-projects-reference).
+For a restored NuGet package, start at `.alder-docs/<version>/llms.txt` or the [2.0.1 versioned index](https://luoverse.github.io/Alder.Avalonia/versions/2.0.1/llms.txt) for 2.0.1. See the [consumer guide](docs/AI-USAGE.md#match-the-projects-reference) for other versions. The [Gallery text index](https://luoverse.github.io/Alder.Avalonia/llms.txt) follows development.
 
 ## Run the desktop Gallery
 

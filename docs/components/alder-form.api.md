@@ -4,6 +4,8 @@
 
 Use `AlderForm` when a submit action should validate multiple fields and move focus to the first invalid field. Use `AlderFieldset` to group fields, or `AlderTextField` alone for a single inline editor without a submit flow.
 
+[Forms.axaml](../../src/Alder.Avalonia/Themes/Forms.axaml)
+
 ## Minimal integration
 
 Load `AlderTheme` and declare `alder`, the ViewModel and `x:DataType` in the containing view.

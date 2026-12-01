@@ -17,7 +17,7 @@ var documentation = XDocument.Load(Path.ChangeExtension(assembly.Location, ".xml
 var nullability = new NullabilityInfoContext();
 var inheritedProperties = new HashSet<string>(StringComparer.Ordinal)
 {
-    "Command", "CommandParameter", "Content", "ContentTemplate", "Header", "HeaderTemplate", "Icon",
+    "CellTemplate", "Command", "CommandParameter", "Content", "ContentTemplate", "Header", "HeaderTemplate", "Icon",
     "HorizontalScrollBarVisibility", "IsChecked", "IsDropDownOpen", "IsIndeterminate", "IsOpen",
     "IsReadOnly", "Items", "ItemsPanel", "ItemsSource", "ItemTemplate",
     "LargeChange", "Maximum", "Minimum", "Orientation", "PlaceholderText", "SelectedIndex",
@@ -64,7 +64,8 @@ ApiType DescribeType(Type type)
     var members = type.GetProperties(propertyFlags)
         .Where(property => property.GetIndexParameters().Length == 0 &&
             property.GetMethod?.IsPublic == true &&
-            (property.DeclaringType!.Assembly == assembly || inheritedProperties.Contains(property.Name)))
+            (property.DeclaringType!.Assembly == assembly || inheritedProperties.Contains(property.Name) ||
+             (type == typeof(AlderTableColumn) && property.Name is "Binding" or "Width")))
         .DistinctBy(property => property.Name)
         .Select(property => DescribeProperty(type, property))
         .Concat(type.GetFields(BindingFlags.Public | BindingFlags.Static | BindingFlags.DeclaredOnly)

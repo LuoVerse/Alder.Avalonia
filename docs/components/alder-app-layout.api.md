@@ -4,6 +4,8 @@
 
 Use this responsive shell when navigation, the active view, and optional context belong to the window. Use `AlderResizable` for a splitter inside one page and `AlderTabs` for switching views within one region.
 
+[AppLayout.axaml](../../src/Alder.Avalonia/Themes/AppLayout.axaml)
+
 ## Minimal integration
 
 Load `AlderTheme` and declare `alder`, the ViewModel and `x:DataType` in the containing view.

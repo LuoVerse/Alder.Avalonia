@@ -2,9 +2,7 @@
 
 > Alder.Avalonia is a native Avalonia desktop control library with layouts, navigation, forms, data views, charts, and AI conversation controls. Load AlderTheme and use the public controls in Alder.Avalonia.Controls from AXAML or C#.
 
-Start with the consumer project's resolved Alder.Avalonia version and target framework. For PackageReference, use this index and its links from the matching release tag if available. For ProjectReference, read from the referenced source checkout. If that version predates this index, open its tagged source and Gallery and verify the API against the resolved assembly or its XML documentation. A default-branch index is useful for discovery and may describe unreleased APIs.
-
-For a restored package, first read `.alder-docs/<version>/llms.txt` in the consumer repository or `https://luoverse.github.io/Alder.Avalonia/versions/<version>/llms.txt`. If that snapshot is unavailable, use the matching tagged documentation.
+Check the resolved version and target framework. For a PackageReference, read `.alder-docs/<version>/llms.txt` in the consumer project first, then `https://luoverse.github.io/Alder.Avalonia/versions/<version>/llms.txt`. If neither is available, read the matching release tag. For a ProjectReference, use the referenced checkout. Older tags without an index can be checked against their Gallery and assembly XML docs.
 
 Read the scenario guide first when the request describes a page or workflow. Follow the relevant usage guide and example to check layout, bindings, commands, and scroll ownership. Build the consumer project against its existing reference before relying on generated AXAML.
 
@@ -27,6 +25,9 @@ Read the scenario guide first when the request describes a page or workflow. Fol
 - [AI conversations, tools, and documents](docs/scenarios/chat-and-documents.md)
 
 ## Implement a page
+
+- [Theme dictionaries by control / 按控件查主题源码](docs/components/themes.md)
+- [Typed templates and page commands](docs/guides/template-bindings.md) · [模板类型与页面命令](docs/guides/template-bindings.zh-CN.md)
 
 - [Theme selection, semantic resources, and scoped overrides](docs/guides/theming.md)
 - [Built-in transitions, press effects, and reduced motion](docs/guides/motion.md)

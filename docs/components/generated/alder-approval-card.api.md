@@ -26,6 +26,8 @@ Presents an approval decision and dispatches at most one response per pending re
 
 [主题](../../guides/theming.zh-CN.md) · [动效](../../guides/motion.zh-CN.md) · [反馈](../../guides/feedback.zh-CN.md) · [MVVM](../../guides/mvvm-integration.zh-CN.md)
 
+[Typed templates and page commands](../../guides/template-bindings.md) · [模板类型与页面命令](../../guides/template-bindings.zh-CN.md)
+
 ## Properties / 属性
 
 Defaults and binding modes come from Avalonia registration, before theme or style setters. A dash indicates no displayed registration value. / 默认值和绑定方向取自属性注册，主题和样式仍可能改变实际值。横线表示未列出注册值。
@@ -38,12 +40,12 @@ Defaults and binding modes come from Avalonia registration, before theme or styl
 | `CanApprove` | `bool` | Read/write | `true` | `OneWay` | Whether the current step has enough information to confirm. |
 | `CommandParameter` | `object?` | Read/write | `null` | `OneWay` | Request identity passed to the decision handler. |
 | `Content` | `object?` | Read/write | `null` | `OneWay` | — |
-| `ContentTemplate` | `IDataTemplate?` | Read/write | `null` | `OneWay` | — |
+| `ContentTemplate` | `IDataTemplate?` | Read/write | `null` | `OneWay` | The value supplied to `Content`. / 模板的数据类型与传给 `Content` 的对象一致。 |
 | `Decision` | [`AiDecision`](../enums.md#aidecision) | Read/write | `Pending` | `TwoWay` | Current decision. Set Pending when presenting a new request. Values / 取值 `Pending`, `Approved`, `Rejected`. |
 | `DismissCommand` | `ICommand?` | Read/write | `null` | `OneWay` | Optional dismissal action, independent of the decision. Command argument / 命令参数 `null`. |
 | `Footer` | `object?` | Read/write | `null` | `OneWay` | Optional step counter or persistent choice at the leading edge of the footer. |
 | `Header` | `object?` | Read/write | `null` | `OneWay` | — |
-| `HeaderTemplate` | `IDataTemplate?` | Read/write | `null` | `OneWay` | — |
+| `HeaderTemplate` | `IDataTemplate?` | Read/write | `null` | `OneWay` | The value supplied to `Header`. / 模板的数据类型与传给 `Header` 的对象一致。 |
 | `RejectCommand` | `ICommand?` | Read/write | `null` | `OneWay` | Receives the rejected request. Command argument / 命令参数 `CommandParameter (object?)`. |
 | `RejectLabel` | `string?` | Read/write | `null` | `OneWay` | Label for the negative action. |
 | `RejectVariant` | [`ButtonVariant`](../enums.md#buttonvariant) | Read/write | `Ghost` | `OneWay` | The visual emphasis of the negative action. Values / 取值 `Primary`, `Secondary`, `Tertiary`, `Outline`, `Ghost`, `Danger`, `DangerSoft`. |

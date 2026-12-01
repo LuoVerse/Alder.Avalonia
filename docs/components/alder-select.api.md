@@ -4,6 +4,8 @@
 
 Use a select for choices already known to the application. Use `AlderCellSelect` in settings, `AlderInlineSelect` within a sentence or compact toolbar, `AlderAutocomplete` for suggestions while typing, and `AlderComboBox` for editable values.
 
+[Pickers.axaml](../../src/Alder.Avalonia/Themes/Pickers.axaml) · [Template contexts and commands](../guides/template-bindings.md)
+
 ## Minimal integration
 
 Load `AlderTheme` and declare `alder`, the ViewModel and `x:DataType` in the containing view.

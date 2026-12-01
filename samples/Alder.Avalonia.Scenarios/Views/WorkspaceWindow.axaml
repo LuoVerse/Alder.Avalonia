@@ -34,6 +34,7 @@
     <DataTemplate DataType="vm:ApprovalFlowViewModel"><views:ApprovalFlowView /></DataTemplate>
     <DataTemplate DataType="vm:StreamingChatViewModel"><views:StreamingChatView /></DataTemplate>
     <DataTemplate DataType="vm:EditableGridViewModel"><views:EditableGridView /></DataTemplate>
+    <DataTemplate DataType="vm:DeviceMapViewModel"><views:DeviceMapView /></DataTemplate>
   </alder:AlderWindow.DataTemplates>
   <alder:AlderAppLayout x:Name="Shell" SidebarCollapse="Icon" SidebarWidth="206"
                         IsSidebarOpen="{CompiledBinding IsSidebarOpen, Mode=TwoWay}"

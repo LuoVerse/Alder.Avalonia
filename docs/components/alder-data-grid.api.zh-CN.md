@@ -4,6 +4,8 @@
 
 需要固定列、命令驱动的拖动重排、外部排序或显式控制虚拟化时，用 `AlderDataGrid`。列定义与按键选中契约沿用 `AlderTable`。
 
+[Tables.axaml](../../src/Alder.Avalonia/Themes/Tables.axaml) · [模板上下文与命令](../guides/template-bindings.zh-CN.md)
+
 ## 最小接入
 
 外层视图应已加载 `AlderTheme`，并声明 `alder`、相应的 ViewModel 与 `x:DataType`。

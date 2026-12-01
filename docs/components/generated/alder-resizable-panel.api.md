@@ -30,6 +30,10 @@ Related scenarios
 
 [主题](../../guides/theming.zh-CN.md) · [动效](../../guides/motion.zh-CN.md) · [反馈](../../guides/feedback.zh-CN.md) · [MVVM](../../guides/mvvm-integration.zh-CN.md)
 
+Theme source / 主题源码 · [Resizable.axaml](../../../src/Alder.Avalonia/Themes/Resizable.axaml)
+
+[Typed templates and page commands](../../guides/template-bindings.md) · [模板类型与页面命令](../../guides/template-bindings.zh-CN.md)
+
 ## Properties / 属性
 
 Defaults and binding modes come from Avalonia registration, before theme or style setters. A dash indicates no displayed registration value. / 默认值和绑定方向取自属性注册，主题和样式仍可能改变实际值。横线表示未列出注册值。
@@ -38,7 +42,7 @@ Defaults and binding modes come from Avalonia registration, before theme or styl
 | --- | --- | --- | --- | --- | --- |
 | `CollapsedSize` | `GridLength` | Read/write | — | `OneWay` | The size used while collapsed, expressed in DIPs or as a star percentage. |
 | `Content` | `object?` | Read/write | `null` | `OneWay` | — |
-| `ContentTemplate` | `IDataTemplate?` | Read/write | `null` | `OneWay` | — |
+| `ContentTemplate` | `IDataTemplate?` | Read/write | `null` | `OneWay` | The value supplied to `Content`. / 模板的数据类型与传给 `Content` 的对象一致。 |
 | `DefaultSize` | `GridLength` | Read/write | — | `OneWay` | The initial size. An absolute value is in DIPs, a star value is a percentage, and Auto shares the remaining space. |
 | `GroupResizeBehavior` | [`ResizableGroupResizeBehavior`](../enums.md#resizablegroupresizebehavior) | Read/write | `PreserveRelativeSize` | `OneWay` | Controls whether interactive resizing stores a relative or an absolute size. Values / 取值 `PreserveRelativeSize`, `PreservePixelSize`. |
 | `IsCollapsed` | `bool` | Read/write | `false` | `TwoWay` | The current collapsed state. The last expanded size is retained while collapsed. |

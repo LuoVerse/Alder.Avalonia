@@ -4,6 +4,8 @@
 
 提交时需要校验多个字段并聚焦首个无效字段，用 `AlderForm`。字段分组用 `AlderFieldset`，单个无需提交的行内编辑用 `AlderTextField`。
 
+[Forms.axaml](../../src/Alder.Avalonia/Themes/Forms.axaml)
+
 ## 最小接入
 
 外层视图应已加载 `AlderTheme`，并声明 `alder`、相应的 ViewModel 与 `x:DataType`。

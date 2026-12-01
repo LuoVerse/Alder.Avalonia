@@ -30,6 +30,10 @@ Related scenarios
 
 [主题](../../guides/theming.zh-CN.md) · [动效](../../guides/motion.zh-CN.md) · [反馈](../../guides/feedback.zh-CN.md) · [MVVM](../../guides/mvvm-integration.zh-CN.md)
 
+Theme source / 主题源码 · [Sidebar.axaml](../../../src/Alder.Avalonia/Themes/Sidebar.axaml)
+
+[Typed templates and page commands](../../guides/template-bindings.md) · [模板类型与页面命令](../../guides/template-bindings.zh-CN.md)
+
 ## Properties / 属性
 
 Defaults and binding modes come from Avalonia registration, before theme or style setters. A dash indicates no displayed registration value. / 默认值和绑定方向取自属性注册，主题和样式仍可能改变实际值。横线表示未列出注册值。
@@ -42,7 +46,7 @@ Defaults and binding modes come from Avalonia registration, before theme or styl
 | `Command` | `ICommand?` | Read/write | `null` | `OneWay` | The command run when the item or action is invoked. Command argument / 命令参数 `CommandParameter (object?)`. |
 | `CommandParameter` | `object?` | Read/write | `null` | `OneWay` | The argument passed to the command when it is invoked. |
 | `Header` | `object?` | Read/write | `null` | `OneWay` | — |
-| `HeaderTemplate` | `IDataTemplate?` | Read/write | `null` | `OneWay` | — |
+| `HeaderTemplate` | `IDataTemplate?` | Read/write | `null` | `OneWay` | The value supplied to `Header`. / 模板的数据类型与传给 `Header` 的对象一致。 |
 | `Icon` | `object?` | Read/write | `null` | `OneWay` | An optional geometry or icon control displayed with the content. |
 | `IsCurrent` | `bool` | Read/write | `false` | `OneWay` | Marks this item as current. Bind the menu or sidebar SelectedItem to track the current selection. |
 | `ItemTemplate` | `IDataTemplate?` | Read/write | `null` | `OneWay` | — |

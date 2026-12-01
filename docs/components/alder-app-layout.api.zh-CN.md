@@ -4,6 +4,8 @@
 
 用于整个窗口的响应式应用壳，承载导航、当前页面和可选的上下文区。单个页面内拖动分栏用 `AlderResizable`，同一区域切换多个视图用 `AlderTabs`。
 
+[AppLayout.axaml](../../src/Alder.Avalonia/Themes/AppLayout.axaml)
+
 ## 最小接入
 
 外层视图应已加载 `AlderTheme`，并声明 `alder`、相应的 ViewModel 与 `x:DataType`。

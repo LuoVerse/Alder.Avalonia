@@ -30,6 +30,10 @@ Related scenarios
 
 [主题](../../guides/theming.zh-CN.md) · [动效](../../guides/motion.zh-CN.md) · [反馈](../../guides/feedback.zh-CN.md) · [MVVM](../../guides/mvvm-integration.zh-CN.md)
 
+Theme source / 主题源码 · [ExpandableActionBar.axaml](../../../src/Alder.Avalonia/Themes/ExpandableActionBar.axaml)
+
+[Typed templates and page commands](../../guides/template-bindings.md) · [模板类型与页面命令](../../guides/template-bindings.zh-CN.md)
+
 ## Properties / 属性
 
 Defaults and binding modes come from Avalonia registration, before theme or style setters. A dash indicates no displayed registration value. / 默认值和绑定方向取自属性注册，主题和样式仍可能改变实际值。横线表示未列出注册值。
@@ -40,7 +44,7 @@ Defaults and binding modes come from Avalonia registration, before theme or styl
 | `Command` | `ICommand?` | Read/write | `null` | `OneWay` | Command argument / 命令参数 `CommandParameter (object?)`. |
 | `CommandParameter` | `object?` | Read/write | `null` | `OneWay` | — |
 | `Content` | `object?` | Read/write | `null` | `OneWay` | — |
-| `ContentTemplate` | `IDataTemplate?` | Read/write | `null` | `OneWay` | — |
+| `ContentTemplate` | `IDataTemplate?` | Read/write | `null` | `OneWay` | The value supplied to `Content`. / 模板的数据类型与传给 `Content` 的对象一致。 |
 | `Icon` | `object?` | Read/write | `null` | `OneWay` | Gets or sets the icon used in both the collapsed and expanded states. |
 | `IconMotion` | [`AlderActionIconMotion`](../enums.md#alderactioniconmotion) | Read/write | `None` | `OneWay` | Gets or sets the one-shot motion played when a hovering pointer enters the button. Values / 取值 `None`, `Send`, `Copy`, `Download`, `Archive`, `Bell`, `Settings`. |
 | `Shortcut` | `string?` | Read/write | `null` | `OneWay` | Gets or sets the shortcut hint displayed with the label. Use a key binding to register the shortcut. |

@@ -15,6 +15,8 @@
 
 [按压反馈](../../samples/Alder.Avalonia.Gallery/Views/PressableFeedbackExample.axaml) · [页面过渡](../../samples/Alder.Avalonia.Gallery/Views/TransitioningContentExample.axaml) · [图片查看](../../samples/Alder.Avalonia.Gallery/Views/ImageViewExample.axaml) · [骨架屏](../../samples/Alder.Avalonia.Gallery/Views/SkeletonExample.axaml)
 
+[按控件查实际主题与过渡条件](../components/themes.md)。地图 FlyTo 的减少动效分支在 [AlderMap.cs](../../src/Alder.Avalonia/Controls/DataDisplay/AlderMap.cs)，标记聚类切换见 [AlderMapClusters.cs](../../src/Alder.Avalonia/Controls/DataDisplay/AlderMapClusters.cs)。
+
 ## 接入减少动效偏好
 
 `AlderMotion.Reduced` 是可继承的附加属性。可在窗口或布局根绑定一个可通知的布尔偏好，或由宿主调用 `AlderMotion.SetReduced(root, value)`。用户偏好或系统偏好如何读取由宿主决定。浮层由独立宿主承载时，在实际宿主检查生效状态。应用自己写的 Avalonia 动画也应通过样式或代码读取同一偏好。

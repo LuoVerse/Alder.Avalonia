@@ -26,6 +26,10 @@ Composes a metric, trend, optional progress, chart, and supplementary content.
 
 [主题](../../guides/theming.zh-CN.md) · [动效](../../guides/motion.zh-CN.md) · [反馈](../../guides/feedback.zh-CN.md) · [MVVM](../../guides/mvvm-integration.zh-CN.md)
 
+Theme source / 主题源码 · [ProDataDisplay.axaml](../../../src/Alder.Avalonia/Themes/ProDataDisplay.axaml)
+
+[Typed templates and page commands](../../guides/template-bindings.md) · [模板类型与页面命令](../../guides/template-bindings.zh-CN.md)
+
 ## Properties / 属性
 
 Defaults and binding modes come from Avalonia registration, before theme or style setters. A dash indicates no displayed registration value. / 默认值和绑定方向取自属性注册，主题和样式仍可能改变实际值。横线表示未列出注册值。
@@ -37,11 +41,11 @@ Defaults and binding modes come from Avalonia registration, before theme or styl
 | `ChartPlacement` | [`KpiChartPlacement`](../enums.md#kpichartplacement) | Read/write | `Bottom` | `OneWay` | Gets or sets the chart placement. Values / 取值 `Bottom`, `Inline`. |
 | `ChartTemplate` | `IDataTemplate?` | Read/write | `null` | `OneWay` | Gets or sets the chart template. |
 | `Content` | `object?` | Read/write | `null` | `OneWay` | — |
-| `ContentTemplate` | `IDataTemplate?` | Read/write | `null` | `OneWay` | — |
+| `ContentTemplate` | `IDataTemplate?` | Read/write | `null` | `OneWay` | The value supplied to `Content`. / 模板的数据类型与传给 `Content` 的对象一致。 |
 | `Culture` | `CultureInfo?` | Read/write | `null` | `OneWay` | Gets or sets the culture. |
 | `DisplayValue` | `string` | Read-only | — | — | The formatted metric or placeholder for a missing observation. |
 | `Footer` | `object?` | Read/write | `null` | `OneWay` | Gets or sets the footer. |
-| `FooterTemplate` | `IDataTemplate?` | Read/write | `null` | `OneWay` | Gets or sets the footer template. |
+| `FooterTemplate` | `IDataTemplate?` | Read/write | `null` | `OneWay` | Gets or sets the footer template. The value supplied to `Footer`. / 模板的数据类型与传给 `Footer` 的对象一致。 |
 | `Icon` | `object?` | Read/write | `null` | `OneWay` | Gets or sets the icon. |
 | `MissingValue` | `string` | Read/write | `"\u2014"` | `OneWay` | Gets or sets the missing value. |
 | `Prefix` | `string?` | Read/write | `null` | `OneWay` | Gets or sets the prefix. |

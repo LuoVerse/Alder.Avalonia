@@ -30,6 +30,10 @@ Related scenarios
 
 [主题](../../guides/theming.zh-CN.md) · [动效](../../guides/motion.zh-CN.md) · [反馈](../../guides/feedback.zh-CN.md) · [MVVM](../../guides/mvvm-integration.zh-CN.md)
 
+Theme source / 主题源码 · [FileTree.axaml](../../../src/Alder.Avalonia/Themes/FileTree.axaml)
+
+[Typed templates and page commands](../../guides/template-bindings.md) · [模板类型与页面命令](../../guides/template-bindings.zh-CN.md)
+
 ## Properties / 属性
 
 Defaults and binding modes come from Avalonia registration, before theme or style setters. A dash indicates no displayed registration value. / 默认值和绑定方向取自属性注册，主题和样式仍可能改变实际值。横线表示未列出注册值。
@@ -41,12 +45,12 @@ Defaults and binding modes come from Avalonia registration, before theme or styl
 | `ExpandedIcon` | `Geometry?` | Read/write | `null` | `OneWay` | The geometry used for the expanded icon. |
 | `GuideIndent` | `Thickness` | Read-only | — | — | The indentation used to align the row's tree guides. |
 | `Header` | `object?` | Read/write | `null` | `OneWay` | — |
-| `HeaderTemplate` | `IDataTemplate?` | Read/write | `null` | `OneWay` | — |
+| `HeaderTemplate` | `IDataTemplate?` | Read/write | `null` | `OneWay` | The value supplied to `Header`. / 模板的数据类型与传给 `Header` 的对象一致。 |
 | `Icon` | `object?` | Read/write | `null` | `OneWay` | An optional geometry or icon control displayed with the content. |
 | `IndicatorIcon` | `Geometry?` | Read-only | `null` | — | The geometry used for the indicator icon. |
 | `IsFolder` | `bool` | Read/write | `false` | `OneWay` | Whether the row represents a folder. |
 | `IsSection` | `bool` | Read/write | `false` | `OneWay` | Whether the row is treated as a section heading. |
-| `ItemTemplate` | `IDataTemplate?` | Read/write | `null` | `OneWay` | — |
+| `ItemTemplate` | `IDataTemplate?` | Read/write | `null` | `OneWay` | With the built-in node model use `AlderFileTreeNode` and bind TreeDataTemplate.ItemsSource to Children. / 内置文件节点为 AlderFileTreeNode；层级模板的 ItemsSource 绑定 Children。 |
 | `Items` | `ItemCollection` | Read-only | — | — | — |
 | `ItemsPanel` | `ITemplate<Panel?>` | Read/write | — | `OneWay` | — |
 | `ItemsSource` | `IEnumerable?` | Read/write | `null` | `OneWay` | — |

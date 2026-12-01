@@ -29,7 +29,7 @@ dotnet new alder-workspace -n MyWorkspace
 
 | 引用方式 | 文档来源 |
 | --- | --- |
-| `PackageReference`，包括中央版本管理或传递依赖 | 在 `obj/project.assets.json` 中查看目标框架实际解析的版本，或运行 `dotnet package list --project MyApp.csproj --include-transitive`。从 [发布标签](https://github.com/LuoVerse/Alder.Avalonia/tags) 找到对应版本。若该标签包含索引，读取 `https://raw.githubusercontent.com/LuoVerse/Alder.Avalonia/<tag>/llms.txt`，并在同一标签下解析相对链接。 |
+| `PackageReference`，包括中央版本管理或传递依赖 | 在 `obj/project.assets.json` 中查看目标框架实际解析的版本，或运行 `dotnet package list --project MyApp.csproj --include-transitive`。依次查项目中的 `.alder-docs/<版本>/llms.txt`、固定版本 Pages 的 `versions/<版本>/llms.txt`、[匹配标签](https://github.com/LuoVerse/Alder.Avalonia/tags)。保持后续链接与所选版本一致。 |
 | `ProjectReference` 或本地源码 | 从消费项目定位所引用的 Alder 源码，读取那个检出根目录下的 `llms.txt`，并在同一检出内跟进链接。 |
 | 早期版本或自定义包 | 在打包时使用的标签或提交下查组件目录、Gallery 和源码。以项目实际引用的程序集及其 XML API 文档为准。 |
 
@@ -37,7 +37,7 @@ dotnet new alder-workspace -n MyWorkspace
 
 ## Gallery 纯文本入口与可复用 Agent Skill
 
-[Gallery 纯文本索引](https://luoverse.github.io/Alder.Avalonia/llms.txt)可直接打开 Markdown 和示例，无需加载 WebAssembly 界面。索引标明生成时的源码提交。使用固定 NuGet 版本时，优先读取匹配的发布标签及其链接。
+[Gallery 纯文本索引](https://luoverse.github.io/Alder.Avalonia/llms.txt)可直接打开 Markdown 和示例，无需加载 WebAssembly 界面。索引标明生成时的源码提交。使用固定 NuGet 版本时，按上表顺序读取本地文档或版本快照，缺失时使用标签。
 
 将 [alder-avalonia-consumer Skill](../skills/alder-avalonia-consumer/SKILL.md) 所在目录复制到 Agent 的技能目录，或直接把该文件交给 Agent。单次任务也可以使用下方的仓库指令。
 

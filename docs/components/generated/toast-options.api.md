@@ -28,6 +28,8 @@ Related scenarios
 
 [主题](../../guides/theming.zh-CN.md) · [动效](../../guides/motion.zh-CN.md) · [反馈](../../guides/feedback.zh-CN.md) · [MVVM](../../guides/mvvm-integration.zh-CN.md)
 
+[Typed templates and page commands](../../guides/template-bindings.md) · [模板类型与页面命令](../../guides/template-bindings.zh-CN.md)
+
 ## Properties / 属性
 
 Defaults and binding modes come from Avalonia registration, before theme or style setters. A dash indicates no displayed registration value. / 默认值和绑定方向取自属性注册，主题和样式仍可能改变实际值。横线表示未列出注册值。
@@ -38,7 +40,7 @@ Defaults and binding modes come from Avalonia registration, before theme or styl
 | `ActionParameter` | `object?` | Init | — | — | The argument passed to the toast action command. |
 | `ActionText` | `string?` | Init | — | — | The label for the optional notification action. |
 | `Content` | `object?` | Init | — | — | Replaces the default icon and message area, with the action and close buttons kept alongside it. |
-| `ContentTemplate` | `IDataTemplate?` | Init | — | — | The data template used to present the content. |
+| `ContentTemplate` | `IDataTemplate?` | Init | — | — | The data template used to present the content. The value supplied to `Content`. / 模板的数据类型与传给 `Content` 的对象一致。 |
 | `Description` | `string?` | Init | — | — | The optional supporting text displayed with the content. |
 | `Duration` | `TimeSpan` | Init | — | — | Zero or Timeout.InfiniteTimeSpan keeps the toast open until dismissed. |
 | `Indicator` | `Geometry?` | Init | — | — | An optional replacement for the notification's default indicator. |

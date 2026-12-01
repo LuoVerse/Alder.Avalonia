@@ -4,6 +4,8 @@
 
 当前选中项触发的上下文批量操作用 `AlderActionBar`。常驻操作用 `AlderToolbar`，主操作常驻且次要操作可折叠时用 `AlderOverflowActions`。
 
+[ActionBar.axaml](../../src/Alder.Avalonia/Themes/ActionBar.axaml)
+
 ## 最小接入
 
 外层视图应已加载 `AlderTheme`，并声明 `alder`、相应的 ViewModel 与 `x:DataType`。

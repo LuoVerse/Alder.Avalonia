@@ -4,6 +4,8 @@
 
 用于按列比较记录，并按需启用按键选中与排序。每行需要自由布局时用 `AlderListView`；固定列、命令驱动重排或服务端排序用 `AlderDataGrid`。
 
+[Tables.axaml](../../src/Alder.Avalonia/Themes/Tables.axaml) · [模板上下文与命令](../guides/template-bindings.zh-CN.md)
+
 ## 最小接入
 
 外层视图应已加载 `AlderTheme`，并声明 `alder`、相应的 ViewModel 与 `x:DataType`。

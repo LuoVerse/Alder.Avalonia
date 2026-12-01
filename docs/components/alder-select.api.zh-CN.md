@@ -4,6 +4,8 @@
 
 用于从应用已有的选项中选择。设置行用 `AlderCellSelect`，句子或紧凑工具栏内用 `AlderInlineSelect`，随输入显示建议用 `AlderAutocomplete`，编辑选项值用 `AlderComboBox`。
 
+[Pickers.axaml](../../src/Alder.Avalonia/Themes/Pickers.axaml) · [模板上下文与命令](../guides/template-bindings.zh-CN.md)
+
 ## 最小接入
 
 外层视图应已加载 `AlderTheme`，并声明 `alder`、相应的 ViewModel 与 `x:DataType`。

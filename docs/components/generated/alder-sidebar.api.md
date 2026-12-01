@@ -26,6 +26,10 @@ A sidebar surface with pinned header and footer around independently scrolling n
 
 [主题](../../guides/theming.zh-CN.md) · [动效](../../guides/motion.zh-CN.md) · [反馈](../../guides/feedback.zh-CN.md) · [MVVM](../../guides/mvvm-integration.zh-CN.md)
 
+Theme source / 主题源码 · [Sidebar.axaml](../../../src/Alder.Avalonia/Themes/Sidebar.axaml)
+
+[Typed templates and page commands](../../guides/template-bindings.md) · [模板类型与页面命令](../../guides/template-bindings.zh-CN.md)
+
 ## Properties / 属性
 
 Defaults and binding modes come from Avalonia registration, before theme or style setters. A dash indicates no displayed registration value. / 默认值和绑定方向取自属性注册，主题和样式仍可能改变实际值。横线表示未列出注册值。
@@ -37,13 +41,13 @@ Defaults and binding modes come from Avalonia registration, before theme or styl
 | `CompactRows` | `bool` | Read/write | `false` | `OneWay` | Whether descendant navigation rows use the compact height. |
 | `CompactRows` | `bool` | Attached | `false` | `OneWay` | Gets the attached setting for the target. |
 | `Content` | `object?` | Read/write | `null` | `OneWay` | — |
-| `ContentTemplate` | `IDataTemplate?` | Read/write | `null` | `OneWay` | — |
+| `ContentTemplate` | `IDataTemplate?` | Read/write | `null` | `OneWay` | The value supplied to `Content`. / 模板的数据类型与传给 `Content` 的对象一致。 |
 | `Footer` | `object?` | Read/write | `null` | `OneWay` | The optional content displayed in the footer. |
-| `FooterTemplate` | `IDataTemplate?` | Read/write | `null` | `OneWay` | The data template used to present the footer. |
+| `FooterTemplate` | `IDataTemplate?` | Read/write | `null` | `OneWay` | The data template used to present the footer. The value supplied to `Footer`. / 模板的数据类型与传给 `Footer` 的对象一致。 |
 | `Header` | `object?` | Read/write | `null` | `OneWay` | — |
 | `HeaderIcon` | `object?` | Read/write | `null` | `OneWay` | The icon shown beside Header when expanded and on its own in the icon rail. Accepts a geometry, a control, or data with a template. |
 | `HeaderIconTemplate` | `IDataTemplate?` | Read/write | `null` | `OneWay` | The header template used for the collapsed rail. |
-| `HeaderTemplate` | `IDataTemplate?` | Read/write | `null` | `OneWay` | — |
+| `HeaderTemplate` | `IDataTemplate?` | Read/write | `null` | `OneWay` | The value supplied to `Header`. / 模板的数据类型与传给 `Header` 的对象一致。 |
 | `IsRail` | `bool` | Read/write | — | — | Whether the sidebar presents its compact, icon-oriented rail. |
 | `IsSearchEnabled` | `bool` | Read/write | `false` | `OneWay` | Shows a search trigger for the sidebar navigation. |
 | `Placement` | [`AppLayoutSidebarPlacement`](../enums.md#applayoutsidebarplacement) | Read/write | `Start` | `OneWay` | The edge used when presenting the sidebar as a mobile overlay. Values / 取值 `Start`, `End`. |

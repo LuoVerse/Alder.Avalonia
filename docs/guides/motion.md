@@ -15,6 +15,8 @@ Keep the control's built-in motion as the starting point. Match the animation to
 
 [Pressable feedback](../../samples/Alder.Avalonia.Gallery/Views/PressableFeedbackExample.axaml) · [Page transitions](../../samples/Alder.Avalonia.Gallery/Views/TransitioningContentExample.axaml) · [Image view](../../samples/Alder.Avalonia.Gallery/Views/ImageViewExample.axaml) · [Skeleton](../../samples/Alder.Avalonia.Gallery/Views/SkeletonExample.axaml)
 
+[Find the version’s control themes and transition conditions](../components/themes.md). The camera movement in FlyTo checks reduced motion in [AlderMap.cs](../../src/Alder.Avalonia/Controls/DataDisplay/AlderMap.cs). Cluster transitions use [AlderMapClusters.cs](../../src/Alder.Avalonia/Controls/DataDisplay/AlderMapClusters.cs).
+
 ## Wire the reduced-motion preference
 
 `AlderMotion.Reduced` is an inheritable attached property. Bind it on a window or layout root to a notifying Boolean preference, or call `AlderMotion.SetReduced(root, value)` when the host supplies it. The host decides how to load any user or system preference. If an overlay has a separate host, verify the effective preference there. App-authored Avalonia animations must honor the same preference through their own styles or code.

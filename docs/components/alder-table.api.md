@@ -4,6 +4,8 @@
 
 Use a table for records that users compare by column, with optional keyed selection and sorting. Use `AlderListView` for free-form row layouts or `AlderDataGrid` for pinned columns, command-driven reordering, or server-side sorting.
 
+[Tables.axaml](../../src/Alder.Avalonia/Themes/Tables.axaml) · [Template contexts and commands](../guides/template-bindings.md)
+
 ## Minimal integration
 
 Load `AlderTheme` and declare `alder`, the ViewModel and `x:DataType` in the containing view.

@@ -20,7 +20,7 @@ dotnet run
 
 浏览器项目和控件库的改动合并到 `main` 后，由 GitHub Actions 构建并部署到 GitHub Pages。[部署记录](https://github.com/LuoVerse/Alder.Avalonia/actions/workflows/gallery-pages.yml)
 
-编码 Agent 可读取 [Gallery 文本索引](https://luoverse.github.io/Alder.Avalonia/llms.txt)。固定 NuGet 版本的项目应读取[匹配的发布文档](docs/AI-USAGE.zh-CN.md#按项目实际引用查文档)。
+NuGet 项目先读 `.alder-docs/<版本>/llms.txt`。使用 2.0.1 时也可直接打开[固定版本索引](https://luoverse.github.io/Alder.Avalonia/versions/2.0.1/llms.txt)。其他版本按[消费项目指南](docs/AI-USAGE.zh-CN.md#按项目实际引用查文档)定位。[Gallery 文本索引](https://luoverse.github.io/Alder.Avalonia/llms.txt)跟随开发版本。
 
 ## 运行桌面 Gallery
 

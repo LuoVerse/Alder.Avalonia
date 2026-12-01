@@ -4,6 +4,8 @@
 
 Alder uses standard Avalonia bindings and `ICommand`. Use the project's existing MVVM framework or implement `INotifyPropertyChanged` and `ICommand` directly. Declare the view's `x:DataType`, and give every item or content template its own type. Use compiled bindings for the actual view and set its runtime `DataContext` at the composition root or through a data template.
 
+[Template data and page commands for tables, pickers, trees and maps](template-bindings.md)
+
 ## Decide who owns each state
 
 | Owner | Examples and contract |

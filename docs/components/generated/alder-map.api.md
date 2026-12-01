@@ -26,6 +26,12 @@ A native Web Mercator viewport for host-supplied geography, routes and markers.
 
 [主题](../../guides/theming.zh-CN.md) · [动效](../../guides/motion.zh-CN.md) · [反馈](../../guides/feedback.zh-CN.md) · [MVVM](../../guides/mvvm-integration.zh-CN.md)
 
+Theme source / 主题源码 · [Map.axaml](../../../src/Alder.Avalonia/Themes/Map.axaml)
+
+[Popup data and camera motion / 弹窗数据与镜头动效](../../../src/Alder.Avalonia/Controls/DataDisplay/AlderMap.cs)
+
+[Typed templates and page commands](../../guides/template-bindings.md) · [模板类型与页面命令](../../guides/template-bindings.zh-CN.md)
+
 ## Properties / 属性
 
 Defaults and binding modes come from Avalonia registration, before theme or style setters. A dash indicates no displayed registration value. / 默认值和绑定方向取自属性注册，主题和样式仍可能改变实际值。横线表示未列出注册值。
@@ -48,10 +54,10 @@ Defaults and binding modes come from Avalonia registration, before theme or styl
 | `MarkerBadgeBrush` | `IBrush?` | Read/write | `null` | `OneWay` | Themed surface behind a marker badge. |
 | `MarkerBrush` | `IBrush?` | Read/write | `null` | `OneWay` | Gets or sets the marker brush. |
 | `MarkerCommand` | `ICommand?` | Read/write | `null` | `OneWay` | Gets or sets the marker command. Command argument / 命令参数 [`AlderMapMarker`](alder-map-marker.api.md). |
-| `MarkerPopupTemplate` | `IDataTemplate?` | Read/write | `null` | `OneWay` | Gets or sets the marker popup template. |
+| `MarkerPopupTemplate` | `IDataTemplate?` | Read/write | `null` | `OneWay` | Gets or sets the marker popup template. The selected `AlderMapMarker` (its business object can be stored in `Detail`). / 当前选中的 `AlderMapMarker`；可从其 `Detail` 取业务对象。 |
 | `Markers` | [`IEnumerable<AlderMapMarker>?`](alder-map-marker.api.md) | Read/write | `null` | `OneWay` | Gets or sets the markers. |
 | `OverlayContent` | `object?` | Read/write | `null` | `OneWay` | Gets or sets the overlay content. |
-| `OverlayContentTemplate` | `IDataTemplate?` | Read/write | `null` | `OneWay` | Describes how to present the map's supplemental content. |
+| `OverlayContentTemplate` | `IDataTemplate?` | Read/write | `null` | `OneWay` | Describes how to present the map's supplemental content. The value supplied to `OverlayContent`. / 模板的数据类型与传给 `OverlayContent` 的对象一致。 |
 | `OverlayHorizontalAlignment` | `HorizontalAlignment` | Read/write | `Left` | `OneWay` | Sets the horizontal position of the map's supplemental content. Values / 取值 `Stretch`, `Left`, `Center`, `Right`. |
 | `OverlayVerticalAlignment` | `VerticalAlignment` | Read/write | `Top` | `OneWay` | Sets the vertical position of the map's supplemental content. Values / 取值 `Stretch`, `Top`, `Center`, `Bottom`. |
 | `Paths` | [`IEnumerable<AlderMapPath>?`](alder-map-path.api.md) | Read/write | `null` | `OneWay` | Gets or sets the paths. |

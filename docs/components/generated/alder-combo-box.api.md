@@ -26,6 +26,10 @@ Combines an editable value with a separately configurable drop-down list.
 
 [主题](../../guides/theming.zh-CN.md) · [动效](../../guides/motion.zh-CN.md) · [反馈](../../guides/feedback.zh-CN.md) · [MVVM](../../guides/mvvm-integration.zh-CN.md)
 
+Theme source / 主题源码 · [Pickers.axaml](../../../src/Alder.Avalonia/Themes/Pickers.axaml)
+
+[Typed templates and page commands](../../guides/template-bindings.md) · [模板类型与页面命令](../../guides/template-bindings.zh-CN.md)
+
 ## Properties / 属性
 
 Defaults and binding modes come from Avalonia registration, before theme or style setters. A dash indicates no displayed registration value. / 默认值和绑定方向取自属性注册，主题和样式仍可能改变实际值。横线表示未列出注册值。
@@ -53,7 +57,7 @@ Defaults and binding modes come from Avalonia registration, before theme or styl
 | `IsLoading` | `bool` | Read/write | `false` | `OneWay` | Whether the picker is waiting for options to load. |
 | `IsReadOnly` | `bool` | Read/write | `false` | `OneWay` | Whether interactions can change the picker value. |
 | `IsRequired` | `bool` | Read/write | `false` | `OneWay` | Whether the field is presented as required. |
-| `ItemTemplate` | `IDataTemplate?` | Read/write | `null` | `OneWay` | — |
+| `ItemTemplate` | `IDataTemplate?` | Read/write | `null` | `OneWay` | The original option from ItemsSource. Use its type as x:DataType. / 下拉行传入 ItemsSource 中的原始选项，x:DataType 写该选项的类型。 |
 | `Items` | `ItemCollection` | Read-only | — | — | — |
 | `ItemsPanel` | `ITemplate<Panel?>` | Read/write | — | `OneWay` | — |
 | `ItemsSource` | `IEnumerable?` | Read/write | `null` | `OneWay` | — |
@@ -70,7 +74,7 @@ Defaults and binding modes come from Avalonia registration, before theme or styl
 | `SelectedValue` | `object?` | Read/write | `null` | `TwoWay` | — |
 | `SelectionMode` | `SelectionMode` | Read/write | `Single` | `OneWay` | Whether the picker permits one selection or multiple selections. Values / 取值 `Single`, `Multiple`, `Toggle`, `AlwaysSelected`. |
 | `SelectionPlaceholderText` | `string?` | Read/write | `null` | `OneWay` | The placeholder shown when there is no selected value. |
-| `SelectionTemplate` | `IDataTemplate?` | Read/write | `null` | `OneWay` | The template used for displaying the selected value in the field. |
+| `SelectionTemplate` | `IDataTemplate?` | Read/write | `null` | `OneWay` | The template used for displaying the selected value in the field. The single selected item from `ItemsSource` when the selected-value presenter is shown. / 单选展示区显示时传入的 SelectedItem，类型与数据源条目一致。 |
 | `SelectionText` | `string` | Read-only | — | — | The text representation of the current picker selection. |
 | `ShowClearButton` | `bool` | Read/write | `false` | `OneWay` | Whether the picker exposes a way to clear its current value. |
 | `Text` | `string?` | Read/write | `null` | `TwoWay` | The editable text used by text-entry pickers and filters. |

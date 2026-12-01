@@ -42,6 +42,12 @@ jobs:
           cp "$RUNNER_TEMP/alder-docs/"*.zip dist/
       - name: Pack NuGet package
         run: dotnet pack src/Alder.Avalonia -c Release -p:ContinuousIntegrationBuild=true -o dist
+      - name: Check the packaged README points to this version's AI index
+        env:
+          VERSION: ${{ steps.version.outputs.version }}
+        run: |
+          unzip -p "dist/Alder.Avalonia.$VERSION.nupkg" NuGet.md > "$RUNNER_TEMP/package-readme.md"
+          grep -Fq "(https://luoverse.github.io/Alder.Avalonia/versions/$VERSION/llms.txt)" "$RUNNER_TEMP/package-readme.md"
       - name: Compile the two consumer apps from the offline ZIP
         env:
           VERSION: ${{ steps.version.outputs.version }}

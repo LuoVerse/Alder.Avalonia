@@ -26,6 +26,8 @@ Provides hover, ripple, hold-confirm and click-to-progress feedback for Alder co
 
 [主题](../../guides/theming.zh-CN.md) · [动效](../../guides/motion.zh-CN.md) · [反馈](../../guides/feedback.zh-CN.md) · [MVVM](../../guides/mvvm-integration.zh-CN.md)
 
+[Typed templates and page commands](../../guides/template-bindings.md) · [模板类型与页面命令](../../guides/template-bindings.zh-CN.md)
+
 ## Properties / 属性
 
 Defaults and binding modes come from Avalonia registration, before theme or style setters. A dash indicates no displayed registration value. / 默认值和绑定方向取自属性注册，主题和样式仍可能改变实际值。横线表示未列出注册值。
@@ -42,7 +44,7 @@ Defaults and binding modes come from Avalonia registration, before theme or styl
 | `MinimumPressDuration` | `TimeSpan?` | Read/write | `null` | `OneWay` | The minimum time a ripple remains visible. |
 | `OverlayBackground` | `IBrush?` | Read/write | `null` | `OneWay` | The sweep's surface brush. |
 | `OverlayContent` | `object?` | Read/write | `null` | `OneWay` | Content displayed inside the revealed portion of the sweep. |
-| `OverlayContentTemplate` | `IDataTemplate?` | Read/write | `null` | `OneWay` | A template for the sweep content. |
+| `OverlayContentTemplate` | `IDataTemplate?` | Read/write | `null` | `OneWay` | A template for the sweep content. The value supplied to `OverlayContent`. / 模板的数据类型与传给 `OverlayContent` 的对象一致。 |
 | `OverlayForeground` | `IBrush?` | Read/write | `null` | `OneWay` | The sweep's content brush. |
 | `PressScale` | `double` | Read/write | `0.98` | `OneWay` | The scale reached while the spring press is held. |
 | `PressedOpacity` | `double` | Read/write | `0.12` | `OneWay` | The opacity of the feedback ink during a press. |

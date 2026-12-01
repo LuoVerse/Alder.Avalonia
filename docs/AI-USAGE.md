@@ -29,7 +29,7 @@ dotnet new alder-workspace -n MyWorkspace
 
 | Reference | Where to read |
 | --- | --- |
-| `PackageReference`, including central or transitive references | Check the resolved version for the target framework in `obj/project.assets.json` or run `dotnet package list --project MyApp.csproj --include-transitive`. Find the corresponding release under [tags](https://github.com/LuoVerse/Alder.Avalonia/tags). For a tag containing this index, fetch `https://raw.githubusercontent.com/LuoVerse/Alder.Avalonia/<tag>/llms.txt` and resolve its relative links under the same tag. |
+| `PackageReference`, including central or transitive references | Check the resolved version for the target framework in `obj/project.assets.json` or run `dotnet package list --project MyApp.csproj --include-transitive`. Read the local `.alder-docs/<version>/llms.txt`, then the Pages index at `versions/<version>/llms.txt`, then the [matching tag](https://github.com/LuoVerse/Alder.Avalonia/tags). Follow links within the chosen version. |
 | `ProjectReference` or a local source checkout | Resolve the path from the consuming project to the Alder source tree and read its root `llms.txt`. Resolve links within that checkout. |
 | Older releases or custom packages | Open the catalog, Gallery and sources at the tag or commit used to build that package. Check the public API against the resolved assembly and its XML documentation when available. |
 
@@ -37,7 +37,7 @@ The [raw default-branch index](https://raw.githubusercontent.com/LuoVerse/Alder.
 
 ## Gallery Markdown and reusable Agent Skill
 
-The [Gallery text index](https://luoverse.github.io/Alder.Avalonia/llms.txt) links to Markdown and worked examples without loading the WebAssembly app. It identifies the source commit. Use the matching release tag for a package-pinned app and prefer the tag's own links.
+The [Gallery text index](https://luoverse.github.io/Alder.Avalonia/llms.txt) links to Markdown and worked examples without loading the WebAssembly app. It identifies the source commit. For a package-pinned app follow the local, versioned Pages, then tag lookup order above.
 
 Copy the entire [alder-avalonia-consumer skill](../skills/alder-avalonia-consumer/SKILL.md) folder into your agent's configured skills directory, or give the agent the file directly. For individual tasks, the repository instruction below is enough to locate the same documents.
 
@@ -55,7 +55,8 @@ Copy the entire [alder-avalonia-consumer skill](../skills/alder-avalonia-consume
 
 Before implementing or changing an Avalonia page, check the project's existing
 layout, theme, and resolved Alder.Avalonia reference. Read llms.txt from the
-Alder checkout for a ProjectReference. For a PackageReference, use the offline or versioned Pages snapshot described above.
+Alder checkout for a ProjectReference. For a PackageReference, first read .alder-docs/<version>/llms.txt in this project, then
+https://luoverse.github.io/Alder.Avalonia/versions/<version>/llms.txt.
 If unavailable, find the matching version at https://github.com/LuoVerse/Alder.Avalonia/tags and read
 llms.txt and its linked docs from that tag. If the tag has no index, use its
 catalog, Gallery, and public source or the resolved assembly XML docs.

@@ -26,6 +26,10 @@ A dashboard surface with a title, actions, content, legend, and footer slots.
 
 [主题](../../guides/theming.zh-CN.md) · [动效](../../guides/motion.zh-CN.md) · [反馈](../../guides/feedback.zh-CN.md) · [MVVM](../../guides/mvvm-integration.zh-CN.md)
 
+Theme source / 主题源码 · [ProDataDisplay.axaml](../../../src/Alder.Avalonia/Themes/ProDataDisplay.axaml)
+
+[Typed templates and page commands](../../guides/template-bindings.md) · [模板类型与页面命令](../../guides/template-bindings.zh-CN.md)
+
 ## Properties / 属性
 
 Defaults and binding modes come from Avalonia registration, before theme or style setters. A dash indicates no displayed registration value. / 默认值和绑定方向取自属性注册，主题和样式仍可能改变实际值。横线表示未列出注册值。
@@ -37,13 +41,13 @@ Defaults and binding modes come from Avalonia registration, before theme or styl
 | `ClipContent` | `bool` | Read/write | `false` | `OneWay` | Clips content to the inner surface's rounded corners without clipping its shadow. |
 | `Content` | `object?` | Read/write | `null` | `OneWay` | — |
 | `ContentPadding` | `Thickness` | Read/write | — | `OneWay` | The inset inside the raised content surface. Use zero for edge-to-edge rows. |
-| `ContentTemplate` | `IDataTemplate?` | Read/write | `null` | `OneWay` | — |
+| `ContentTemplate` | `IDataTemplate?` | Read/write | `null` | `OneWay` | The value supplied to `Content`. / 模板的数据类型与传给 `Content` 的对象一致。 |
 | `Description` | `string?` | Read/write | `null` | `OneWay` | Gets or sets the description. |
 | `EmptyContent` | `object?` | Read/write | `null` | `OneWay` | Gets or sets the empty content. |
 | `Footer` | `object?` | Read/write | `null` | `OneWay` | Gets or sets the footer. |
-| `FooterTemplate` | `IDataTemplate?` | Read/write | `null` | `OneWay` | Gets or sets the footer template. |
+| `FooterTemplate` | `IDataTemplate?` | Read/write | `null` | `OneWay` | Gets or sets the footer template. The value supplied to `Footer`. / 模板的数据类型与传给 `Footer` 的对象一致。 |
 | `Header` | `object?` | Read/write | `null` | `OneWay` | Gets or sets the header. |
-| `HeaderTemplate` | `IDataTemplate?` | Read/write | `null` | `OneWay` | Gets or sets the header template. |
+| `HeaderTemplate` | `IDataTemplate?` | Read/write | `null` | `OneWay` | Gets or sets the header template. The value supplied to `Header`. / 模板的数据类型与传给 `Header` 的对象一致。 |
 | `IsLoading` | `bool` | Read/write | `false` | `OneWay` | Gets or sets the is loading. |
 | `Legend` | `object?` | Read/write | `null` | `OneWay` | Gets or sets the legend. |
 | `LegendTemplate` | `IDataTemplate?` | Read/write | `null` | `OneWay` | Gets or sets the legend template. |

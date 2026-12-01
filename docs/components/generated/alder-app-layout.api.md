@@ -28,6 +28,10 @@ A responsive shell with navigation, main content, and contextual details. Panel 
 
 [主题](../../guides/theming.zh-CN.md) · [动效](../../guides/motion.zh-CN.md) · [反馈](../../guides/feedback.zh-CN.md) · [MVVM](../../guides/mvvm-integration.zh-CN.md)
 
+Theme source / 主题源码 · [AppLayout.axaml](../../../src/Alder.Avalonia/Themes/AppLayout.axaml)
+
+[Typed templates and page commands](../../guides/template-bindings.md) · [模板类型与页面命令](../../guides/template-bindings.zh-CN.md)
+
 ## Properties / 属性
 
 Defaults and binding modes come from Avalonia registration, before theme or style setters. A dash indicates no displayed registration value. / 默认值和绑定方向取自属性注册，主题和样式仍可能改变实际值。横线表示未列出注册值。
@@ -43,9 +47,9 @@ Defaults and binding modes come from Avalonia registration, before theme or styl
 | `CollapsedSidebarWidth` | `double` | Read/write | `48` | `OneWay` | The width reserved for the collapsed sidebar rail. |
 | `CompactAside` | [`AppLayoutCompactAside`](../enums.md#applayoutcompactaside) | Read/write | `Hidden` | `OneWay` | How the aside is presented when the layout is compact. Values / 取值 `Hidden`, `Overlay`. |
 | `Content` | `object?` | Read/write | `null` | `OneWay` | — |
-| `ContentTemplate` | `IDataTemplate?` | Read/write | `null` | `OneWay` | — |
+| `ContentTemplate` | `IDataTemplate?` | Read/write | `null` | `OneWay` | The value supplied to `Content`. / 模板的数据类型与传给 `Content` 的对象一致。 |
 | `Footer` | `object?` | Read/write | `null` | `OneWay` | The optional content displayed in the footer. |
-| `FooterTemplate` | `IDataTemplate?` | Read/write | `null` | `OneWay` | The data template used to present the footer. |
+| `FooterTemplate` | `IDataTemplate?` | Read/write | `null` | `OneWay` | The data template used to present the footer. The value supplied to `Footer`. / 模板的数据类型与传给 `Footer` 的对象一致。 |
 | `IsAsideOpen` | `bool` | Read/write | `true` | `TwoWay` | Whether the aside is requested open for the current layout. |
 | `IsAsideResizable` | `bool` | Read/write | `false` | `OneWay` | Whether the open aside has a resize handle. |
 | `IsCompact` | `bool` | Read-only | — | — | Whether the shell is currently below its sidebar breakpoint. |

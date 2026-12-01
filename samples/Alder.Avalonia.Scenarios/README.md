@@ -15,6 +15,7 @@ This standalone desktop project uses `AlderTheme` with compiled bindings. It nee
 | Approval workflow | [ApprovalFlowView](Views/ApprovalFlowView.axaml) | [ApprovalFlowViewModel](ViewModels/ApprovalFlowViewModel.cs) |
 | Streaming chat | [StreamingChatView](Views/StreamingChatView.axaml) | [StreamingChatViewModel](ViewModels/StreamingChatViewModel.cs) |
 | Review checklist | [EditableGridView](Views/EditableGridView.axaml) | [EditableGridViewModel](ViewModels/EditableGridViewModel.cs) |
+| Device table, picker and marker popup command | [DeviceMapView](Views/DeviceMapView.axaml) | [DeviceMapViewModel](ViewModels/DeviceMapViewModel.cs) |
 
 Run from the repository root using the library checkout.
 

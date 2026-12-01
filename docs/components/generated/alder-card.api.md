@@ -26,6 +26,10 @@ A surface with optional header, title, description and footer slots.
 
 [主题](../../guides/theming.zh-CN.md) · [动效](../../guides/motion.zh-CN.md) · [反馈](../../guides/feedback.zh-CN.md) · [MVVM](../../guides/mvvm-integration.zh-CN.md)
 
+Theme source / 主题源码 · [Layout.axaml](../../../src/Alder.Avalonia/Themes/Layout.axaml)
+
+[Typed templates and page commands](../../guides/template-bindings.md) · [模板类型与页面命令](../../guides/template-bindings.zh-CN.md)
+
 ## Properties / 属性
 
 Defaults and binding modes come from Avalonia registration, before theme or style setters. A dash indicates no displayed registration value. / 默认值和绑定方向取自属性注册，主题和样式仍可能改变实际值。横线表示未列出注册值。
@@ -34,13 +38,13 @@ Defaults and binding modes come from Avalonia registration, before theme or styl
 | --- | --- | --- | --- | --- | --- |
 | `BoxShadow` | `BoxShadows` | Read/write | — | `OneWay` | The shadows drawn around the surface. |
 | `Content` | `object?` | Read/write | `null` | `OneWay` | — |
-| `ContentTemplate` | `IDataTemplate?` | Read/write | `null` | `OneWay` | — |
+| `ContentTemplate` | `IDataTemplate?` | Read/write | `null` | `OneWay` | The value supplied to `Content`. / 模板的数据类型与传给 `Content` 的对象一致。 |
 | `Description` | `string?` | Read/write | `null` | `OneWay` | The optional supporting text displayed with the content. |
 | `Footer` | `object?` | Read/write | `null` | `OneWay` | The optional content displayed in the footer. |
-| `FooterTemplate` | `IDataTemplate?` | Read/write | `null` | `OneWay` | The data template used to present the footer. |
+| `FooterTemplate` | `IDataTemplate?` | Read/write | `null` | `OneWay` | The data template used to present the footer. The value supplied to `Footer`. / 模板的数据类型与传给 `Footer` 的对象一致。 |
 | `HasHeader` | `bool` | Read-only | — | — | Whether the card has content for the header region. |
 | `Header` | `object?` | Read/write | `null` | `OneWay` | The optional content displayed in the header. |
-| `HeaderTemplate` | `IDataTemplate?` | Read/write | `null` | `OneWay` | The data template used to present the header. |
+| `HeaderTemplate` | `IDataTemplate?` | Read/write | `null` | `OneWay` | The data template used to present the header. The value supplied to `Header`. / 模板的数据类型与传给 `Header` 的对象一致。 |
 | `Orientation` | `Orientation` | Read/write | `Vertical` | `OneWay` | Whether the control is laid out horizontally or vertically. Values / 取值 `Horizontal`, `Vertical`. |
 | `Spacing` | `double` | Read/write | `12` | `OneWay` | The space between items in device-independent pixels. |
 | `SurfaceBackdropBlurRadius` | `double` | Read/write | `0` | `OneWay` | The blur radius in DIPs behind the card surface. Zero disables the effect. |

@@ -1,0 +1,38 @@
+<UserControl xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:alder="using:Alder.Avalonia.Controls" xmlns:vm="using:AlderScenarioApp.ViewModels"
+             x:Class="AlderScenarioApp.Views.DeviceMapView" x:DataType="vm:DeviceMapViewModel">
+  <Grid Margin="16" RowDefinitions="Auto,*,2*" RowSpacing="12">
+    <alder:AlderSelect Label="Device" ItemsSource="{CompiledBinding Devices}"
+                       SelectedItem="{CompiledBinding SelectedDevice, Mode=TwoWay}">
+      <alder:AlderSelect.ItemTemplate>
+        <DataTemplate x:DataType="vm:Device"><alder:AlderTextBlock Text="{CompiledBinding Name}" /></DataTemplate>
+      </alder:AlderSelect.ItemTemplate>
+      <alder:AlderSelect.SelectionTemplate>
+        <DataTemplate x:DataType="vm:Device"><alder:AlderTextBlock Text="{CompiledBinding Name}" /></DataTemplate>
+      </alder:AlderSelect.SelectionTemplate>
+    </alder:AlderSelect>
+    <alder:AlderTable Grid.Row="1" ItemsSource="{CompiledBinding Devices}" SelectionMode="Single"
+                      RowKeySelector="{CompiledBinding DeviceKey}" SelectedKeys="{CompiledBinding SelectedKeys, Mode=TwoWay}">
+      <alder:AlderTableColumn Header="Device" Width="*">
+        <alder:AlderTableColumn.CellTemplate>
+          <DataTemplate x:DataType="vm:Device"><alder:AlderTextBlock Text="{CompiledBinding Name}" /></DataTemplate>
+        </alder:AlderTableColumn.CellTemplate>
+      </alder:AlderTableColumn>
+      <alder:AlderTableColumn Header="Site" Width="*" x:DataType="vm:Device" Binding="{CompiledBinding Site}" />
+    </alder:AlderTable>
+    <alder:AlderMap Grid.Row="2" AutomationProperties.Name="Device locations"
+                    Markers="{CompiledBinding Markers}" SelectedMarker="{CompiledBinding SelectedMarker, Mode=TwoWay}"
+                    Center="{CompiledBinding Center, Mode=TwoWay}" Zoom="{CompiledBinding Zoom, Mode=TwoWay}">
+      <alder:AlderMap.MarkerPopupTemplate>
+        <DataTemplate x:DataType="alder:AlderMapMarker">
+          <StackPanel Spacing="4">
+            <alder:AlderTextBlock Text="{CompiledBinding ((vm:Device)Detail).Site}" />
+            <alder:AlderButton Content="Locate device"
+                               Command="{CompiledBinding $parent[alder:AlderMap].((vm:DeviceMapViewModel)DataContext).Locate}"
+                               CommandParameter="{CompiledBinding}" />
+          </StackPanel>
+        </DataTemplate>
+      </alder:AlderMap.MarkerPopupTemplate>
+    </alder:AlderMap>
+  </Grid>
+</UserControl>

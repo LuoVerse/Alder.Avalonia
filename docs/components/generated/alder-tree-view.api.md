@@ -26,13 +26,17 @@ Displays and selects hierarchical data using Avalonia tree templates and Alder s
 
 [主题](../../guides/theming.zh-CN.md) · [动效](../../guides/motion.zh-CN.md) · [反馈](../../guides/feedback.zh-CN.md) · [MVVM](../../guides/mvvm-integration.zh-CN.md)
 
+Theme source / 主题源码 · [TreeView.axaml](../../../src/Alder.Avalonia/Themes/TreeView.axaml)
+
+[Typed templates and page commands](../../guides/template-bindings.md) · [模板类型与页面命令](../../guides/template-bindings.zh-CN.md)
+
 ## Properties / 属性
 
 Defaults and binding modes come from Avalonia registration, before theme or style setters. A dash indicates no displayed registration value. / 默认值和绑定方向取自属性注册，主题和样式仍可能改变实际值。横线表示未列出注册值。
 
 | Property / 属性 | Type / 类型 | Access / 访问 | Default / 默认值 | Binding / 绑定 | Notes / 说明 |
 | --- | --- | --- | --- | --- | --- |
-| `ItemTemplate` | `IDataTemplate?` | Read/write | `null` | `OneWay` | — |
+| `ItemTemplate` | `IDataTemplate?` | Read/write | `null` | `OneWay` | The current business node. Set x:DataType to the node type and bind TreeDataTemplate.ItemsSource to its children. / 传入当前业务节点；模板声明节点类型，并绑定子项集合。 |
 | `Items` | `ItemCollection` | Read-only | — | — | — |
 | `ItemsPanel` | `ITemplate<Panel?>` | Read/write | — | `OneWay` | — |
 | `ItemsSource` | `IEnumerable?` | Read/write | `null` | `OneWay` | — |

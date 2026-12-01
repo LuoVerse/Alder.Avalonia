@@ -4,6 +4,8 @@
 
 在 `Application.Styles` 加载 [`AlderTheme`](../../src/Alder.Avalonia/Themes/AlderTheme.axaml)。混用时先加载应用的基础主题，再加载 Alder。桌面窗口需要 Alder 标题栏时用 `AlderWindow`。给现有应用接入单个页面时，沿用已有兼容的主题和窗口配置。[安装说明](../NuGet.zh-CN.md) · [仅加载 Alder 的示例](../../samples/Alder.Avalonia.Scenarios/App.axaml)
 
+从[版本主题源码索引](../components/themes.md)查目标控件的模板、样式和局部资源。比如 [Tables.axaml](../../src/Alder.Avalonia/Themes/Tables.axaml) 在 Light 和 Dark 字典中分别定义 AlderTableRowHover；搜索 AlderMotion.Reduced 可找到滚动部件的过渡条件。离线 ZIP 包含入口字典间接引用的主题。
+
 ## 按需求选定制范围
 
 | 需求 | 从哪里开始 | 验证什么 |

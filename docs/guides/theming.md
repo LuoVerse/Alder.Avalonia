@@ -4,6 +4,8 @@
 
 Load [`AlderTheme`](../../src/Alder.Avalonia/Themes/AlderTheme.axaml) in `Application.Styles`. In a mixed app, load its base theme first and Alder after it. Use `AlderWindow` for Alder desktop chrome. Keep an existing compatible application theme and window setup when integrating a single page. [Installation](../NuGet.md) · [Alder-only example](../../samples/Alder.Avalonia.Scenarios/App.axaml)
 
+Look up the control in the [versioned theme source index](../components/themes.md). For example, [Tables.axaml](../../src/Alder.Avalonia/Themes/Tables.axaml) defines AlderTableRowHover in both Light and Dark and tests AlderMotion.Reduced for scrolling transitions. Included dictionaries are available in the offline archive.
+
 ## Choose the scope of customization
 
 | Need | Start with | Verify |

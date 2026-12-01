@@ -30,6 +30,10 @@ Related scenarios
 
 [主题](../../guides/theming.zh-CN.md) · [动效](../../guides/motion.zh-CN.md) · [反馈](../../guides/feedback.zh-CN.md) · [MVVM](../../guides/mvvm-integration.zh-CN.md)
 
+Theme source / 主题源码 · [Cells.axaml](../../../src/Alder.Avalonia/Themes/Cells.axaml) · [Colors.axaml](../../../src/Alder.Avalonia/Themes/Colors.axaml)
+
+[Typed templates and page commands](../../guides/template-bindings.md) · [模板类型与页面命令](../../guides/template-bindings.zh-CN.md)
+
 ## Properties / 属性
 
 Defaults and binding modes come from Avalonia registration, before theme or style setters. A dash indicates no displayed registration value. / 默认值和绑定方向取自属性注册，主题和样式仍可能改变实际值。横线表示未列出注册值。
@@ -39,7 +43,7 @@ Defaults and binding modes come from Avalonia registration, before theme or styl
 | `Color` | `Color` | Read/write | `#ff0485f7` | `OneWay` | The color applied to the control. |
 | `ColorName` | `string?` | Read/write | `null` | `OneWay` | An optional display name for this swatch's color. |
 | `Content` | `object?` | Read/write | `null` | `OneWay` | — |
-| `ContentTemplate` | `IDataTemplate?` | Read/write | `null` | `OneWay` | — |
+| `ContentTemplate` | `IDataTemplate?` | Read/write | `null` | `OneWay` | The value supplied to `Content`. / 模板的数据类型与传给 `Content` 的对象一致。 |
 | `DisplayName` | `string` | Read-only | — | — | The supplied swatch name or a formatted color value when the name is absent. |
 | `Shape` | [`ColorSwatchShape`](../enums.md#colorswatchshape) | Read/write | `Circle` | `OneWay` | The outline of this item's swatch. Values / 取值 `Circle`, `Square`. |
 | `Size` | [`ColorSwatchSize`](../enums.md#colorswatchsize) | Read/write | `Medium` | `OneWay` | The size preset used for the control. Values / 取值 `ExtraSmall`, `Small`, `Medium`, `Large`, `ExtraLarge`. |

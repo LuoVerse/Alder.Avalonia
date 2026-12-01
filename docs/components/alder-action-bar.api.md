@@ -4,6 +4,8 @@
 
 Use a contextual action bar for current selection. Use `AlderToolbar` for always-visible actions and `AlderOverflowActions` when primary actions stay visible and secondary actions collapse.
 
+[ActionBar.axaml](../../src/Alder.Avalonia/Themes/ActionBar.axaml)
+
 ## Minimal integration
 
 Load `AlderTheme` and declare `alder`, the ViewModel and `x:DataType` in the containing view.

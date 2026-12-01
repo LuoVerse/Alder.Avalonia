@@ -27,9 +27,9 @@ In a view, declare `xmlns:alder="using:Alder.Avalonia.Controls"` and add control
 
 ## Use with a coding agent
 
-Match the resolved package version to its release tag before using a control or example. The cross-workspace guide includes a copyable `AGENTS.md` section, version lookup, and the entry point for scenario selection. [2.0.1 AI documentation index](https://raw.githubusercontent.com/LuoVerse/Alder.Avalonia/v2.0.1/llms.txt) · [Cross-workspace guide](https://github.com/LuoVerse/Alder.Avalonia/blob/v2.0.1/docs/AI-USAGE.md)
+After restore, check the resolved version in obj/project.assets.json. Start with `.alder-docs/<version>/llms.txt` in the project, then open the versioned Pages snapshot. Use the matching Git tag if both are unavailable.
 
-Get the [2.0.1 documentation snapshot](https://luoverse.github.io/Alder.Avalonia/versions/2.0.1/llms.txt) or [download it for offline use](https://luoverse.github.io/Alder.Avalonia/versions/2.0.1/Alder.Avalonia.Docs-2.0.1.zip).
+[2.0.1 AI documentation index](https://luoverse.github.io/Alder.Avalonia/versions/2.0.1/llms.txt) · [Consumer setup](https://luoverse.github.io/Alder.Avalonia/versions/2.0.1/docs/AI-USAGE.md) · [Offline ZIP](https://luoverse.github.io/Alder.Avalonia/versions/2.0.1/Alder.Avalonia.Docs-2.0.1.zip)
 
 ## Upgrading from 1.x
 

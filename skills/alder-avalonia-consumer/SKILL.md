@@ -7,11 +7,11 @@ description: Design, implement, or review pages in an Avalonia app that consumes
 
 ## Resolve the dependency and documentation
 
-For a restored package, first read `.alder-docs/<version>/llms.txt` in the consumer repository or `https://luoverse.github.io/Alder.Avalonia/versions/<version>/llms.txt`. If that snapshot is unavailable, use the matching tagged documentation.
+Check the consuming project and its target framework. For ProjectReference, read the referenced checkout’s `llms.txt`. For PackageReference, read the resolved version in `obj/project.assets.json` or run `dotnet package list --project MyApp.csproj --include-transitive`. Use these sources in order and follow relative links within the same version.
 
-Check the target project, its target framework, and the actual Alder reference before choosing controls. For `ProjectReference`, open `llms.txt` in the referenced Alder checkout. For `PackageReference`, check the resolved version in `obj/project.assets.json` or with `dotnet package list --project MyApp.csproj --include-transitive`. Read `llms.txt` and its linked files from the matching Git tag in the [Alder repository](https://github.com/LuoVerse/Alder.Avalonia/tags). Older tags may require reading their catalog and Gallery code. Confirm APIs using the resolved assembly or its XML documentation.
-
-Use the [Gallery documentation index](https://luoverse.github.io/Alder.Avalonia/llms.txt) to discover topics. Documentation there follows the published Gallery snapshot. Keep examples, source and references on the version selected for the consumer.
+1. The extracted archive at `.alder-docs/<version>/llms.txt` in the consumer project.
+2. The public snapshot at `https://luoverse.github.io/Alder.Avalonia/versions/<version>/llms.txt`. Its source metadata records the package version.
+3. The [matching Git tag](https://github.com/LuoVerse/Alder.Avalonia/tags). For older tags without an index, check that tag’s Gallery, sources and the installed assembly XML docs.
 
 ## Choose, wire, and verify
 

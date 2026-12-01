@@ -4,6 +4,8 @@
 
 Alder 使用标准 Avalonia 绑定与 `ICommand`。沿用应用已有的 MVVM 框架，也可直接实现 `INotifyPropertyChanged` 与 `ICommand`。为视图声明 `x:DataType`，为每个条目或内容模板声明自己的数据类型。使用编译绑定，并在组合根或数据模板中提供运行时 `DataContext`。
 
+[表格、选择、树、地图的模板数据与页面命令](template-bindings.zh-CN.md)
+
 ## 明确状态由谁维护
 
 | 归属 | 适用状态 |

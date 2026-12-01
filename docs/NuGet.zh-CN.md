@@ -27,9 +27,9 @@ dotnet package add Alder.Avalonia --version 2.0.1
 
 ## 在编码 Agent 中使用
 
-先按项目实际解析的包版本查对应发布标签，再使用控件和示例。跨工作区指南提供可复制的 `AGENTS.md` 指令、版本查询和场景选型入口。[AI 文档索引](../llms.txt) · [跨工作区接入](AI-USAGE.zh-CN.md)
+还原项目后，从 obj/project.assets.json 确认实际版本。先读项目中的 `.alder-docs/<版本>/llms.txt`，再读该版本的 Pages 快照。两处均不可用时，从匹配的 Git 标签读取索引。
 
-[2.0.1 版本化文档](https://luoverse.github.io/Alder.Avalonia/versions/2.0.1/llms.txt) · [下载离线 ZIP](https://luoverse.github.io/Alder.Avalonia/versions/2.0.1/Alder.Avalonia.Docs-2.0.1.zip)
+[2.0.1 AI 文档索引](https://luoverse.github.io/Alder.Avalonia/versions/2.0.1/llms.txt) · [跨工作区接入](https://luoverse.github.io/Alder.Avalonia/versions/2.0.1/docs/AI-USAGE.zh-CN.md) · [离线 ZIP](https://luoverse.github.io/Alder.Avalonia/versions/2.0.1/Alder.Avalonia.Docs-2.0.1.zip)
 
 ## 从 1.x 升级
 

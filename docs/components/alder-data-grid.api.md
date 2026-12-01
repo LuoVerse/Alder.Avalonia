@@ -4,6 +4,8 @@
 
 Use `AlderDataGrid` for pinned columns, command-driven drag reordering, external sorting, or explicit virtualization control. It shares columns and keyed selection with `AlderTable`.
 
+[Tables.axaml](../../src/Alder.Avalonia/Themes/Tables.axaml) · [Template contexts and commands](../guides/template-bindings.md)
+
 ## Minimal integration
 
 Load `AlderTheme` and declare `alder`, the ViewModel and `x:DataType` in the containing view.

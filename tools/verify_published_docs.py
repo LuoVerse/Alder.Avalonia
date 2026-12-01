@@ -12,6 +12,9 @@ from urllib.request import urlopen
 from zipfile import ZipFile
 
 
+from alder_theme_sources import theme_documents
+
+
 def fetch(url):
     with urlopen(url, timeout=30) as response:
         return response.read()
@@ -44,6 +47,13 @@ def verify(base, version):
         examples, names = follow(api, listing, "examples.md")
         map_example, sources = follow(examples, names, "examples/map.md")
         follow(map_example, sources, "TigerCityMaps.json")
+        themes, sources = follow(index, contents, "docs/components/themes.md")
+        _, table_theme = follow(themes, sources, "Themes/Tables.axaml")
+        if "AlderTableRowHover" not in table_theme or "AlderMotion.Reduced" not in table_theme:
+            raise ValueError(f"Missing table hover or motion source at {themes}")
+        templates, guide = follow(index, contents, "docs/guides/template-bindings.md")
+        follow(templates, guide, "DeviceMapView.axaml")
+        follow(templates, guide, "DeviceMapViewModel.cs")
     archive = urljoin(base, f"versions/{version}/Alder.Avalonia.Docs-{version}.zip")
     with ZipFile(BytesIO(fetch(archive))) as bundle:
         if json.loads(bundle.read("docs/source.json")) != json.loads(metadata):
@@ -52,6 +62,7 @@ def verify(base, version):
 
 
 def verify_bundle(bundle):
+    theme_documents(lambda path: bundle.read(str(path)))
     members = set(bundle.namelist())
     for page in members:
         if not page.endswith(".md") and page != "llms.txt":
