@@ -8,7 +8,7 @@ import subprocess
 from tempfile import TemporaryDirectory
 from urllib.parse import quote, unquote, urlsplit
 import xml.etree.ElementTree as ET
-from zipfile import ZIP_DEFLATED, ZipFile
+from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 
 ROOT = Path(__file__).resolve().parent.parent
 REPOSITORY = "https://github.com/LuoVerse/Alder.Avalonia"
@@ -77,7 +77,11 @@ def publish(root, destination, revision, package_version=None, archive=None):
         archive.parent.mkdir(parents=True, exist_ok=True)
         with ZipFile(archive, "w", ZIP_DEFLATED) as bundle:
             for relative, data in sorted(published.items()):
-                bundle.writestr(relative.as_posix(), data)
+                entry = ZipInfo(relative.as_posix())
+                entry.create_system = 3
+                entry.external_attr = 0o100644 << 16
+                entry.compress_type = ZIP_DEFLATED
+                bundle.writestr(entry, data)
     print(f"Staged {len(published)} files from {revision[:12]} for {package_version or 'development'}.")
 
 

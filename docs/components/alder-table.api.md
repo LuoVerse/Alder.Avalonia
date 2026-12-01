@@ -33,6 +33,8 @@ Defaults are the registered values before themes, styles, or bindings override t
 | `RowHeight` / `MinRowHeight` | `double` | `NaN` / `45` | Allow natural row height, or provide a positive fixed height. |
 | `VisibleRowCount` | `int` | `read-only` | Count of flattened visible rows, including rows outside the viewport. |
 
+For a review checklist, keep completion on each business record. In the column’s `CellTemplate`, bind `AlderCheckBox.IsChecked` or `AlderSwitch.IsChecked` two-way to a notifying row property and count the unfinished records. Use the table’s `SelectedKeys` for row selection and bulk commands. Verify that arrow navigation preserves the count and that toggling the checkbox with Space or a pointer updates it. [AXAML](../../samples/Alder.Avalonia.Scenarios/Views/EditableGridView.axaml) · [ViewModel](../../samples/Alder.Avalonia.Scenarios/ViewModels/EditableGridViewModel.cs)
+
 ## Verify
 
 Give the table finite height. Test scrolling, hidden or removed selections, sorting, and policy for filtered-out keys before exposing bulk actions.

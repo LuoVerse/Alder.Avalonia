@@ -33,6 +33,8 @@
 | `RowHeight` / `MinRowHeight` | `double` | `NaN` / `45` | 使用自然行高，或设置正数固定行高。 |
 | `VisibleRowCount` | `int` | `read-only` | 展开后的总行数，包含视口之外的行。 |
 
+复核清单中的“已完成”属于业务记录。在列的 `CellTemplate` 中把 `AlderCheckBox.IsChecked` 或 `AlderSwitch.IsChecked` 双向绑定到行模型的布尔字段，从这些字段统计剩余数。表格的 `SelectedKeys` 用于选中记录和批量操作。验收时单独按方向键移动焦点，再用空格或鼠标切换复选框，只有实际修改字段才应改变计数。 [AXAML](../../samples/Alder.Avalonia.Scenarios/Views/EditableGridView.axaml) · [ViewModel](../../samples/Alder.Avalonia.Scenarios/ViewModels/EditableGridViewModel.cs)
+
 ## 验证
 
 给表格有限高度。检查滚动、隐藏或删除的选中项、排序，以及启用批量操作前如何处理过滤掉的键。

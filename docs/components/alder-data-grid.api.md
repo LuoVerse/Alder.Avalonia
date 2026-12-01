@@ -36,6 +36,8 @@ Defaults are the registered values before themes, styles, or bindings override t
 | `AlderTableColumn.Pin` | `TableColumnPin` | `None` | Use Start or End to pin a column at a logical edge. |
 | `CanReorderRows` / `ReorderCommand` | `bool` / `ICommand?` | `false` / `null` | Command receives DataGridReorderRequest; apply the move to the current business collection. |
 
+For a review checklist, keep completion on each business record. In the column’s `CellTemplate`, bind `AlderCheckBox.IsChecked` or `AlderSwitch.IsChecked` two-way to a notifying row property and count the unfinished records. Use the table’s `SelectedKeys` for row selection and bulk commands. Verify that arrow navigation preserves the count and that toggling the checkbox with Space or a pointer updates it. [AXAML](../../samples/Alder.Avalonia.Scenarios/Views/EditableGridView.axaml) · [ViewModel](../../samples/Alder.Avalonia.Scenarios/ViewModels/EditableGridViewModel.cs)
+
 ## Verify
 
 Verify the grid scrolls internally, sort requests reach the host, and selection remains attached to original business keys after refresh. Test drag cancellation and the active-sort reorder policy.

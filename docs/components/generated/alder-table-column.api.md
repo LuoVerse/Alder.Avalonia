@@ -14,12 +14,14 @@ A typed-binding column with an optional sort key and local comparison.
 
 Related scenarios
 
+- **Check off individual review items and count unfinished records** For a review checklist, keep completion on each business record. In the column’s `CellTemplate`, bind `AlderCheckBox.IsChecked` or `AlderSwitch.IsChecked` two-way to a notifying row property and count the unfinished records. Use the table’s `SelectedKeys` for row selection and bulk commands. Verify that arrow navigation preserves the count and that toggling the checkbox with Space or a pointer updates it. [Scenario guide](../../scenarios/data-and-content.md)
 - **Compare columns, browse rich rows, or manage a large grid** Use `AlderTable` for row and column data with selection. Use `AlderListView` when each item is a flexible row template. Use `AlderDataGrid` for pinned columns, row reordering, or server-side sorting, and give it a bounded scroll viewport. [Scenario guide](../../scenarios/data-and-content.md)
 
 ### 简体中文
 
 相关选型
 
+- **逐行勾选复核项并统计剩余数量** 复核清单中的“已完成”属于业务记录。在列的 `CellTemplate` 中把 `AlderCheckBox.IsChecked` 或 `AlderSwitch.IsChecked` 双向绑定到行模型的布尔字段，从这些字段统计剩余数。表格的 `SelectedKeys` 用于选中记录和批量操作。验收时单独按方向键移动焦点，再用空格或鼠标切换复选框，只有实际修改字段才应改变计数。 [选型指南](../../scenarios/data-and-content.zh-CN.md)
 - **比较列数据、浏览丰富行或处理高级表格** 可比较的行列数据用 `AlderTable`。每行以自由布局呈现时用 `AlderListView`。需要固定列、拖拽行或服务端排序时用 `AlderDataGrid`，并提供有限滚动视口。 [选型指南](../../scenarios/data-and-content.zh-CN.md)
 
 ## Gallery examples / Gallery 示例

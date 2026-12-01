@@ -36,6 +36,8 @@
 | `AlderTableColumn.Pin` | `TableColumnPin` | `None` | 用 Start 或 End 固定到逻辑边缘。 |
 | `CanReorderRows` / `ReorderCommand` | `bool` / `ICommand?` | `false` / `null` | 命令接收 DataGridReorderRequest，在当前业务集合中执行移动。 |
 
+复核清单中的“已完成”属于业务记录。在列的 `CellTemplate` 中把 `AlderCheckBox.IsChecked` 或 `AlderSwitch.IsChecked` 双向绑定到行模型的布尔字段，从这些字段统计剩余数。表格的 `SelectedKeys` 用于选中记录和批量操作。验收时单独按方向键移动焦点，再用空格或鼠标切换复选框，只有实际修改字段才应改变计数。 [AXAML](../../samples/Alder.Avalonia.Scenarios/Views/EditableGridView.axaml) · [ViewModel](../../samples/Alder.Avalonia.Scenarios/ViewModels/EditableGridViewModel.cs)
+
 ## 验证
 
 检查网格内部滚动、排序请求到达应用，以及刷新后按原业务键保持选中。检查取消拖动和排序时的重排策略。
