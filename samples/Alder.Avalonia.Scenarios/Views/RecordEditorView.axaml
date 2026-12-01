@@ -1,0 +1,54 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:alder="using:Alder.Avalonia.Controls"
+             xmlns:vm="using:AlderScenarioApp.ViewModels"
+             x:Class="AlderScenarioApp.Views.RecordEditorView" x:DataType="vm:RecordEditorViewModel">
+  <UserControl.Styles>
+    <Style Selector="alder|AlderListView.records, alder|AlderScrollViewer.inspector">
+      <Setter Property="Grid.ColumnSpan" Value="2" />
+    </Style>
+    <Style Selector="alder|AlderScrollViewer.inspector">
+      <Setter Property="Grid.Row" Value="1" />
+    </Style>
+    <ContainerQuery Name="Records" Query="min-width:640">
+      <Style Selector="alder|AlderListView.records, alder|AlderScrollViewer.inspector">
+        <Setter Property="Grid.ColumnSpan" Value="1" />
+        <Setter Property="Grid.RowSpan" Value="2" />
+      </Style>
+      <Style Selector="alder|AlderScrollViewer.inspector">
+        <Setter Property="Grid.Row" Value="0" />
+        <Setter Property="Grid.Column" Value="1" />
+      </Style>
+    </ContainerQuery>
+  </UserControl.Styles>
+
+  <Border Padding="16,12,16,16" Container.Name="Records" Container.Sizing="Width">
+    <Grid ColumnDefinitions="240,*" RowDefinitions="140,*" RowSpacing="16" ColumnSpacing="16">
+      <alder:AlderListView x:Name="Records" Classes="records" ItemsSource="{CompiledBinding Records}"
+                          SelectedItem="{CompiledBinding SelectedRecord, Mode=TwoWay}"
+                          AutomationProperties.Name="Records">
+        <alder:AlderListView.ItemTemplate>
+          <DataTemplate x:DataType="vm:EditorRecord">
+            <alder:AlderTextBlock Text="{CompiledBinding Title}" TextTrimming="CharacterEllipsis" />
+          </DataTemplate>
+        </alder:AlderListView.ItemTemplate>
+      </alder:AlderListView>
+      <alder:AlderScrollViewer x:Name="Inspector" Classes="inspector" VerticalScrollBarVisibility="Auto"
+                              HorizontalScrollBarVisibility="Disabled">
+        <alder:AlderForm x:Name="RecordForm" Margin="4" SubmitCommand="{CompiledBinding SaveCommand}"
+                         IsVisible="{CompiledBinding HasSelection}" AutomationProperties.Name="Edit record">
+          <StackPanel Spacing="12">
+            <alder:AlderTextField Name="RecordTitle" Label="Title" IsRequired="True"
+                                 Text="{CompiledBinding SelectedRecord?.DraftTitle, Mode=TwoWay}" />
+            <alder:AlderTextField Label="Notes" AcceptsReturn="True"
+                                 Text="{CompiledBinding SelectedRecord?.DraftNotes, Mode=TwoWay}" />
+            <alder:AlderButton Content="Save record" Command="{CompiledBinding #RecordForm.Submit}"
+                               HorizontalAlignment="Left" />
+            <alder:AlderTextBlock Text="Record saved" IsVisible="{CompiledBinding SelectedRecord?.HasSaved, TargetNullValue=False}"
+                                  AutomationProperties.LiveSetting="Polite" />
+          </StackPanel>
+        </alder:AlderForm>
+      </alder:AlderScrollViewer>
+    </Grid>
+  </Border>
+</UserControl>

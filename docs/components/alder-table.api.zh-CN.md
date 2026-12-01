@@ -1,0 +1,40 @@
+# AlderTable
+
+[English](alder-table.api.md) · **简体中文**
+
+用于按列比较记录，并按需启用按键选中与排序。每行需要自由布局时用 `AlderListView`；固定列、命令驱动重排或服务端排序用 `AlderDataGrid`。
+
+## 最小接入
+
+外层视图应已加载 `AlderTheme`，并声明 `alder`、相应的 ViewModel 与 `x:DataType`。
+
+~~~xml
+<alder:AlderTable Height="240" ItemsSource="{CompiledBinding VisibleRows}"
+                  RowKeySelector="{CompiledBinding RowKey}" SelectionMode="Multiple"
+                  SelectedKeys="{CompiledBinding SelectedKeys, Mode=TwoWay}">
+  <alder:AlderTableColumn Key="title" Header="Work item" Width="*"
+                         x:DataType="vm:WorkItem" Binding="{CompiledBinding Title}" />
+</alder:AlderTable>
+~~~
+
+行对象可用 `WorkItem(int Id, string Title)`，`RowKey` 为 `Func<object, object>`，`SelectedKeys` 为可通知的 `IReadOnlyCollection<object>?`。恢复时保留键的原类型。
+
+## 常用 API
+
+默认值来自属性注册，主题、样式和绑定可覆盖。
+
+| 成员 | 类型 | 默认 | 接入 |
+| --- | --- | --- | --- |
+| `ItemsSource` | `IEnumerable?` | `null` | 提供当前结果集。 |
+| `RowKeySelector` | `Func<object, object>?` | `null` | 提供唯一稳定键，省略时使用对象本身。 |
+| `SelectedKeys` | `IReadOnlyCollection<object>?` | `null` | 默认双向。 |
+| `SelectionMode` / `ShowSelectionCheckboxes` | `TableSelectionMode` / `bool` | `None` / `false` | 选择 Single 或 Multiple，按需显示复选框。 |
+| `SortDescriptor` / `SortChangedCommand` | `AlderTableSort?` / `ICommand?` | `null` / `null` | 排序描述默认双向，命令接收该描述。 |
+| `RowHeight` / `MinRowHeight` | `double` | `NaN` / `45` | 使用自然行高，或设置正数固定行高。 |
+| `VisibleRowCount` | `int` | `read-only` | 展开后的总行数，包含视口之外的行。 |
+
+## 验证
+
+给表格有限高度。检查滚动、隐藏或删除的选中项、排序，以及启用批量操作前如何处理过滤掉的键。
+
+[AXAML](../../samples/Alder.Avalonia.Scenarios/Views/WorkItemsView.axaml) · [ViewModel](../../samples/Alder.Avalonia.Scenarios/ViewModels/WorkItemsViewModel.cs) · [Gallery 示例](../../samples/Alder.Avalonia.Gallery/Views/TableExample.axaml) · [API 源码](../../src/Alder.Avalonia/Controls/DataDisplay/AlderTable.cs)

@@ -40,6 +40,32 @@ For example, define `TaskRow` as `record TaskRow(string Id, string Title)` and `
 
 Give the grid a bounded height, for example by placing it in a star-sized `Grid` row, so it can scroll internally. `VisibleRowCount` counts all rows in the flattened view after expansion. To verify virtualization, inspect the row containers actually created within a bounded viewport. [Table example](../../samples/Alder.Avalonia.Gallery/Views/TableExample.axaml) · [Data Grid example](../../samples/Alder.Avalonia.Gallery/Views/DataGridExample.axaml) · [Data Grid ViewModel](../../samples/Alder.Avalonia.Gallery/ViewModels/DataGridViewModel.cs)
 
+## Keyboard access and compact details
+
+In a multiple-selection grid with checkboxes, Tab from the page can land on the select-all header and then leave the grid. Verify the real focus path from the search field, forward and backward. A direct call to focus a row or sort button only verifies what happens after entering the grid.
+
+For keyboard access, one working pattern puts an `AlderSelect` for sort order in the toolbar and gives the grid an explicit row-entry shortcut, such as Down from a dedicated entry point. The sort picker and `SortChangedCommand` should use the same external query path. A sortable header sets `SortDescriptor` before invoking that command. When the toolbar or restored state sets the descriptor, the host also starts the query. Keep the current rows while loading and cancel or ignore superseded results.
+
+Use the following view-layer helper after layout. If no row is realized, leave focus at the entry point or return it to the search field. Once inside a row, let the grid handle arrow keys and Space. If returning to a specific record, find it by business key and realize it first if it is outside the viewport. Avoid caching recycled row containers.
+
+~~~csharp
+using System.Linq;
+using Alder.Avalonia.Controls;
+using Avalonia.Controls;
+using Avalonia.Input;
+using Avalonia.VisualTree;
+
+static bool FocusFirstGridRow(AlderDataGrid grid)
+{
+    var table = grid.GetVisualDescendants().OfType<TableView>().FirstOrDefault();
+    var row = table?.GetRealizedContainers().OfType<Control>()
+        .FirstOrDefault(item => item.Focusable && item.IsEffectivelyVisible && item.IsEffectivelyEnabled);
+    return row?.Focus(NavigationMethod.Tab) == true;
+}
+~~~
+
+For a master–detail page, keep a bounded viewport for the grid and a separate scroll owner for detail content. At the minimum supported window size, check how many full rows are visible with the detail pane open. If stacking leaves too little room, switch between a full-width list and a full-width detail view. Keep the selected business key in the ViewModel. Provide an explicit open and return action, move focus into details after layout, and restore row focus on return or use the search field as a fallback. [Typed detail template](mvvm-integration.md#show-a-selected-record-with-a-typed-template)
+
 ## Kanban
 
 `AlderKanban.ItemsSource` supplies the columns. Use `AlderKanbanColumn` in the column template to declare `Key`, `Header`, and the card `ItemsSource`. The drag command receives a `KanbanMoveRequest`. `SourceColumn` and `TargetColumn` contain the column keys, `Item` is the card object, and `TargetIndex` is the insertion index after the move. Use `ObservableCollection.Move` within a column. Between columns, remove from the source collection and insert into the target. Look up the card in the current collection before committing to account for updates during the drag.

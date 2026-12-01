@@ -4,6 +4,8 @@
 
 Start with the consumer project's resolved Alder.Avalonia version and target framework. For PackageReference, use this index and its links from the matching release tag if available. For ProjectReference, read from the referenced source checkout. If that version predates this index, open its tagged source and Gallery and verify the API against the resolved assembly or its XML documentation. A default-branch index is useful for discovery and may describe unreleased APIs.
 
+For a restored package, first read `.alder-docs/<version>/llms.txt` in the consumer repository or `https://luoverse.github.io/Alder.Avalonia/versions/<version>/llms.txt`. If that snapshot is unavailable, use the matching tagged documentation.
+
 Read the scenario guide first when the request describes a page or workflow. Follow the relevant usage guide and example to check layout, bindings, commands, and scroll ownership. Build the consumer project against its existing reference before relying on generated AXAML.
 
 ## Start here
@@ -12,6 +14,7 @@ Read the scenario guide first when the request describes a page or workflow. Fol
 - [Cross-workspace setup and copyable AGENTS.md instructions](docs/AI-USAGE.md)
 - [Scenario selection and page composition](docs/SCENARIOS.md)
 - [Component catalog and Gallery example index](docs/COMPONENTS.md)
+- [Consumer project Agent Skill](skills/alder-avalonia-consumer/SKILL.md)
 - [Standalone desktop scenario app](samples/Alder.Avalonia.Scenarios/README.md)
 
 ## Scenarios by task
@@ -22,6 +25,24 @@ Read the scenario guide first when the request describes a page or workflow. Fol
 - [Data, media, and content display](docs/scenarios/data-and-content.md)
 - [Charts, metrics, and dashboard indicators](docs/scenarios/charts-and-metrics.md)
 - [AI conversations, tools, and documents](docs/scenarios/chat-and-documents.md)
+
+## Implement a page
+
+- [Theme selection, semantic resources, and scoped overrides](docs/guides/theming.md)
+- [Built-in transitions, press effects, and reduced motion](docs/guides/motion.md)
+- [Feedback by request state and toast ownership](docs/guides/feedback.md)
+- [MVVM state ownership, binding types, command contracts, and a copyable form](docs/guides/mvvm-integration.md)
+
+## Component API references
+
+- [Full component API index](docs/components/index.md) links public types by class name and Gallery example. Use it to find properties, default binding modes, events, and integration examples.
+- [Enum values](docs/components/enums.md) covers control variants, feedback, motion, selection, and other option types.
+- [AlderAppLayout](docs/components/alder-app-layout.api.md): Application shell, sidebar, drawer navigation.
+- [AlderSelect](docs/components/alder-select.api.md): Fixed dropdown, option picker, single choice.
+- [AlderForm](docs/components/alder-form.api.md): Validated submission, required fields, save flow.
+- [AlderTable](docs/components/alder-table.api.md): Tabular records, keyed selection, selection checkboxes.
+- [AlderDataGrid](docs/components/alder-data-grid.api.md): Pinned columns, virtualization, external sorting and row reordering.
+- [AlderActionBar](docs/components/alder-action-bar.api.md): Contextual toolbar, selected rows, bulk operations.
 
 ## Usage guides
 
@@ -38,6 +59,21 @@ Read the scenario guide first when the request describes a page or workflow. Fol
 - [整页组合与六个任务领域的选型索引](docs/SCENARIOS.zh-CN.md)
 - [组件目录和 Gallery 示例](docs/COMPONENTS.zh-CN.md)
 - [安装和主题配置](docs/NuGet.zh-CN.md)
+- [主题资源与覆盖](docs/guides/theming.zh-CN.md)
+- [内置动效与减少动效](docs/guides/motion.zh-CN.md)
+- [反馈、请求状态和 Toast](docs/guides/feedback.zh-CN.md)
+- [MVVM 状态、绑定、命令和可复制表单](docs/guides/mvvm-integration.zh-CN.md)
+
+## 逐控件 API（简体中文）
+
+- [完整逐控件 API 索引](docs/components/index.md)可按类名和 Gallery 示例查找，提供属性、默认绑定方向、事件与接入示例。
+- [枚举取值](docs/components/enums.md)可查控件变体、反馈、动效、选择等选项。
+- [AlderAppLayout](docs/components/alder-app-layout.api.zh-CN.md)
+- [AlderSelect](docs/components/alder-select.api.zh-CN.md)
+- [AlderForm](docs/components/alder-form.api.zh-CN.md)
+- [AlderTable](docs/components/alder-table.api.zh-CN.md)
+- [AlderDataGrid](docs/components/alder-data-grid.api.zh-CN.md)
+- [AlderActionBar](docs/components/alder-action-bar.api.zh-CN.md)
 
 ## Optional
 

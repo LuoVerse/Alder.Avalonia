@@ -4,6 +4,19 @@
 
 Use the [Alder documentation index](../llms.txt) as the entry point for coding agents. If the checkout is outside the project's workspace, supply the path to its readable `llms.txt` or use the raw index URL. A user can put the instruction below in the consuming repository or add it to a single task.
 
+## Start in a consumer repository
+
+Copy the [consumer AGENTS.md](../samples/Alder.Avalonia.Scenarios/AGENTS.md) into a new application template, or merge its Alder section into the existing project instructions. After restore, read the resolved version from `obj/project.assets.json`. Open `https://luoverse.github.io/Alder.Avalonia/versions/<version>/llms.txt`. A published snapshot records its package version and documentation commit in `docs/source.json`.
+
+For offline use, download `Alder.Avalonia.Docs-<version>.zip` from the same version directory or the GitHub release and extract it to `.alder-docs/<version>/` in the consumer. Start at the extracted `llms.txt`. The bundle includes the scenario project, Gallery views, ViewModels, sample data and referenced API sources. To run the scenarios from the bundle, pass `-p:AlderPackageVersion=<version>` and restore from a feed or package cache containing the dependencies. Older releases without snapshots use the tagged index below.
+
+From the extracted ZIP or checkout root, create a desktop project with the instructions and runnable pages already present.
+
+~~~sh
+dotnet new install ./samples/Alder.Avalonia.Scenarios
+dotnet new alder-workspace -n MyWorkspace
+~~~
+
 ## Match the project's reference
 
 | Reference | Where to read |
@@ -14,6 +27,19 @@ Use the [Alder documentation index](../llms.txt) as the entry point for coding a
 
 The [raw default-branch index](https://raw.githubusercontent.com/LuoVerse/Alder.Avalonia/main/llms.txt) can help locate a guide. Confirm every type and member against the consumed version before using it. For example, a new control in a source checkout can share the version string of an earlier preview package.
 
+## Gallery Markdown and reusable Agent Skill
+
+The [Gallery text index](https://luoverse.github.io/Alder.Avalonia/llms.txt) links to Markdown and worked examples without loading the WebAssembly app. It identifies the source commit. Use the matching release tag for a package-pinned app and prefer the tag's own links.
+
+Copy the entire [alder-avalonia-consumer skill](../skills/alder-avalonia-consumer/SKILL.md) folder into your agent's configured skills directory, or give the agent the file directly. For individual tasks, the repository instruction below is enough to locate the same documents.
+
+## Integrate the page
+
+1. Use the [scenario guide](SCENARIOS.md) to pick the page layout, each region's control, and its scroll host. Find the classes in the [component API index](components/index.md), then open the matching AXAML and C# Gallery examples.
+2. Follow the [theme guide](guides/theming.md) for theme setup and local overrides. Use the [motion guide](guides/motion.md) to choose built-in motion and honor the same reduced-motion preference throughout the page.
+3. Use the [feedback guide](guides/feedback.md) to map pending, progress, empty, failure, and success to the right control. Use the [MVVM guide](guides/mvvm-integration.md) to confirm binding modes, command parameters, and state ownership.
+4. Build with the resolved dependency. Exercise narrow layout, Light and Dark, keyboard focus and dismissal, reduced motion, and the task's relevant request states.
+
 ## Copy into the consumer project's AGENTS.md
 
 ~~~markdown
@@ -21,18 +47,20 @@ The [raw default-branch index](https://raw.githubusercontent.com/LuoVerse/Alder.
 
 Before implementing or changing an Avalonia page, check the project's existing
 layout, theme, and resolved Alder.Avalonia reference. Read llms.txt from the
-Alder checkout for a ProjectReference. For a PackageReference, find the
-matching version at https://github.com/LuoVerse/Alder.Avalonia/tags and read
+Alder checkout for a ProjectReference. For a PackageReference, use the offline or versioned Pages snapshot described above.
+If unavailable, find the matching version at https://github.com/LuoVerse/Alder.Avalonia/tags and read
 llms.txt and its linked docs from that tag. If the tag has no index, use its
 catalog, Gallery, and public source or the resolved assembly XML docs.
 
-Use the scenario guide to choose the page structure and controls. Start with
-the matching examples. Confirm namespaces, binding types and modes, command
-parameters, and which layer owns scrolling. Preserve the app's existing
-navigation and theme conventions.
+Use the scenario guide to choose the page structure and controls. Find each
+class and Gallery example in the component API index. Confirm namespaces,
+binding types and modes, command parameters, and which layer owns scrolling. Preserve the app's existing
+navigation and theme conventions. Follow the theme, motion, feedback, and
+MVVM integration guides linked from llms.txt. Bind application state to the
+controls and reuse Alder's semantic resources and built-in motion.
 
-Build the consuming project against its existing dependency and check the
-relevant narrow layout, keyboard path, and view states.
+Build against the resolved dependency and check narrow layout, Light and
+Dark, keyboard focus, reduced motion, and relevant request states.
 ~~~
 
 ## Ask for a page

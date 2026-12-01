@@ -20,6 +20,8 @@ dotnet run
 
 GitHub Actions builds and deploys the browser Gallery to GitHub Pages when changes to the browser project or control library reach `main`. [Deployment runs](https://github.com/LuoVerse/Alder.Avalonia/actions/workflows/gallery-pages.yml)
 
+Coding agents can use the [Gallery text index](https://luoverse.github.io/Alder.Avalonia/llms.txt). For a NuGet-pinned consumer, use the [matching release documentation](docs/AI-USAGE.md#match-the-projects-reference).
+
 ## Run the desktop Gallery
 
 Download a Native AOT Gallery for Windows, macOS, or Linux from GitHub Releases. To run from source, use the .NET 11 SDK. The solution targets `net11.0` and uses Avalonia 12.2.0. [GitHub Releases](https://github.com/LuoVerse/Alder.Avalonia/releases)
@@ -105,9 +107,13 @@ Write builds, screenshot probes, and local benchmark results outside the checkou
 - [Design system](DESIGN.md)
 - [AI documentation index](llms.txt) and [instructions for other workspaces](docs/AI-USAGE.md)
 - [Scenario selection and runnable pages](docs/SCENARIOS.md)
+- [Page integration guides](docs/AI-USAGE.md#integrate-the-page)
 - [Component catalog and usage contracts](docs/COMPONENTS.md)
+- [Component API index](docs/components/index.md)
 - [Integration guides](docs/COMPONENTS.md#integration-guides)
 - [Rich Text Editor construction, saving, and reloading](docs/guides/rich-text-editor.md)
+
+After changing public component APIs, Gallery mappings, or scenario descriptions, run `python3 tools/generate_component_docs.py` to refresh the references. The Gallery workflow checks them with `--check`.
 
 ## License
 

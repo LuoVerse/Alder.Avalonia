@@ -17,6 +17,8 @@ Read the relevant topic before looking up individual APIs. Each topic links the 
 | [Charts and metrics](scenarios/charts-and-metrics.md) | Match a chart to a comparison or show KPIs, trends, and capacity. |
 | [AI conversations and documents](scenarios/chat-and-documents.md) | Compose a chat page, present streamed replies, record approvals, or display or edit documents. |
 
+After selecting the controls, use their integration guides to wire the page. [Themes](guides/theming.md) · [Motion](guides/motion.md) · [Feedback](guides/feedback.md) · [MVVM](guides/mvvm-integration.md)
+
 ## Page combinations
 
 | The user needs to… | Start with | Choose another control when… |
@@ -30,9 +32,9 @@ Read the relevant topic before looking up individual APIs. Each topic links the 
 
 | Page | Layout and controls | State and checks |
 | --- | --- | --- |
-| Master–detail editor | Put `AlderListView` or `AlderTable` in the primary pane and detail content beside it. Use `AlderResizable` if users adjust the split. At compact widths, open details in a drawer or a separate view. [Data views](scenarios/data-and-content.md) · [Panels](scenarios/navigation-and-layout.md#panels-surfaces-and-windows) | Keep the selected business ID and the editor draft in the host. Give the list and detail bounded viewports when they scroll independently. |
-| Multi-step form | Place `AlderStepper` above an `AlderForm` for the active step. Group related fields with `AlderFieldset`. [Navigation](scenarios/navigation-and-layout.md#navigation-and-page-changes) · [Form validation](scenarios/forms-and-colors.md#general-editing-and-validation) | Keep draft data and step completion in the ViewModel. Validate before moving forward and focus the first invalid field. |
-| Monitoring dashboard | Place `AlderKpiGroup` before `AlderWidget` regions for trends and data. Choose a chart by the comparison users need. [Charts and metrics](scenarios/charts-and-metrics.md) | Bind all regions to the applied date range. At narrow widths, stack widgets and keep each chart measurable. |
+| Master–detail editor | Put `AlderListView` or `AlderTable` in the primary pane and detail content beside it. Use `AlderResizable` if users adjust the split. At compact widths, open details in a drawer or a separate view. [Data views](scenarios/data-and-content.md) · [Panels](scenarios/navigation-and-layout.md#panels-surfaces-and-windows) | Keep the selected business ID and the editor draft in the host. Give the list and detail bounded viewports when they scroll independently. [Runnable AXAML](../samples/Alder.Avalonia.Scenarios/Views/RecordEditorView.axaml) · [ViewModel](../samples/Alder.Avalonia.Scenarios/ViewModels/RecordEditorViewModel.cs) |
+| Multi-step form | Place `AlderStepper` above an `AlderForm` for the active step. Group related fields with `AlderFieldset`. [Navigation](scenarios/navigation-and-layout.md#navigation-and-page-changes) · [Form validation](scenarios/forms-and-colors.md#general-editing-and-validation) | Keep draft data and step completion in the ViewModel. Validate before moving forward and focus the first invalid field. [Runnable AXAML](../samples/Alder.Avalonia.Scenarios/Views/ProjectSetupView.axaml) · [ViewModel](../samples/Alder.Avalonia.Scenarios/ViewModels/ProjectSetupViewModel.cs) |
+| Monitoring dashboard | Place `AlderKpiGroup` before `AlderWidget` regions for trends and data. Choose a chart by the comparison users need. [Charts and metrics](scenarios/charts-and-metrics.md) | Bind all regions to the applied date range. At narrow widths, stack widgets and keep each chart measurable. [Runnable AXAML](../samples/Alder.Avalonia.Scenarios/Views/DashboardView.axaml) · [ViewModel](../samples/Alder.Avalonia.Scenarios/ViewModels/DashboardViewModel.cs) |
 | Scheduler | Place date or range controls in the toolbar, `AlderAgenda` in the main viewport, and event fields in a dialog or drawer. [Planning](scenarios/data-and-content.md#records-hierarchies-and-planning) · [Date and time](scenarios/forms-and-colors.md#dates-times-and-colors) | Keep the visible period and edited event separate. Apply additions, moves, and edits to application data. |
 | File or asset browser | Use `AlderFileTree` for navigation, `AlderListView` or item cards for results, and `AlderImageView` for inspecting images. [Data and media](scenarios/data-and-content.md) | Restore folder and item IDs, distinguish upload from browsing, and give zoom and pan their own viewport. |
 | Long-form help or release notes | Render sections with `AlderMarkdown` in the reading viewport, expose section anchors, and connect `AlderFloatingToc` to that scroll host. Use `AlderCodeBlock` for standalone examples. [Documents](scenarios/chat-and-documents.md#run-states-and-document-content) · [Navigation](scenarios/navigation-and-layout.md#navigation-and-page-changes) | Keep section anchors stable and test navigation after content or window size changes. |
@@ -54,6 +56,8 @@ Read the relevant topic before looking up individual APIs. Each topic links the 
 - Start with `AlderTable` for columns and selection. `AlderDataGrid` shares the column model and supports advanced cases like fixed columns, row reordering, and external sorting. Verify internal scrolling and row realization in a bounded viewport.
 
 [Runnable AXAML](../samples/Alder.Avalonia.Scenarios/Views/WorkItemsView.axaml) · [ViewModel](../samples/Alder.Avalonia.Scenarios/ViewModels/WorkItemsViewModel.cs) · [Table and Data Grid guide](guides/data-controls.md#table-and-data-grid) · [Gallery Action Bar](../samples/Alder.Avalonia.Gallery/Views/ActionBarExample.axaml)
+
+For a keyboard-first page or a narrow window with a short viewport, verify the [grid and detail focus path](guides/data-controls.md#keyboard-access-and-compact-details) and the [rendered detail template](guides/mvvm-integration.md#show-a-selected-record-with-a-typed-template).
 
 ## Settings page
 

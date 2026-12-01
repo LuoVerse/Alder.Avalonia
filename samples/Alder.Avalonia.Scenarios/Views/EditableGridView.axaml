@@ -1,0 +1,16 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:alder="using:Alder.Avalonia.Controls"
+             xmlns:vm="using:AlderScenarioApp.ViewModels"
+             x:Class="AlderScenarioApp.Views.EditableGridView" x:DataType="vm:EditableGridViewModel">
+  <alder:AlderDataGrid Margin="16" ItemsSource="{CompiledBinding Rows}" RowHeight="52">
+    <alder:AlderTableColumn Header="Review item" Key="title" Width="2*" x:DataType="vm:ReviewItem" Binding="{CompiledBinding Title}" />
+    <alder:AlderTableColumn Header="Approved" Key="approved" Width="*">
+      <alder:AlderTableColumn.CellTemplate>
+        <DataTemplate x:DataType="vm:ReviewItem">
+          <alder:AlderSwitch AutomationProperties.Name="{CompiledBinding Title}" IsChecked="{CompiledBinding Approved, Mode=TwoWay}" />
+        </DataTemplate>
+      </alder:AlderTableColumn.CellTemplate>
+    </alder:AlderTableColumn>
+  </alder:AlderDataGrid>
+</UserControl>

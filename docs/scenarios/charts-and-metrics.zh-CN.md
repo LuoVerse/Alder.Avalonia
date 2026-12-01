@@ -19,7 +19,7 @@
 
 | 我想做什么 | 首选控件与使用条件 | Gallery 示例 |
 | --- | --- | --- |
-| 展示一个核心指标或一组相关指标 | 指标与名称的组合用 `AlderKpi` 或 `AlderKpiGroup`。紧凑的变化趋势用 `AlderTrendChip`。独立数值需要平滑变化时用 `AlderNumberValue`。 | [KPI](../../samples/Alder.Avalonia.Gallery/Views/KpiExample.axaml) · [Trend Chip](../../samples/Alder.Avalonia.Gallery/Views/TrendChipExample.axaml) · [Number Value](../../samples/Alder.Avalonia.Gallery/Views/NumberValueExample.axaml) |
+| 展示一个核心指标或一组相关指标 | 指标与名称的组合用 `AlderKpi` 或 `AlderKpiGroup`。紧凑的变化趋势用 `AlderTrendChip`。独立数值需要按单位或语言格式化时用 `AlderNumberValue`。 | [KPI](../../samples/Alder.Avalonia.Gallery/Views/KpiExample.axaml) · [Trend Chip](../../samples/Alder.Avalonia.Gallery/Views/TrendChipExample.axaml) · [Number Value](../../samples/Alder.Avalonia.Gallery/Views/NumberValueExample.axaml) |
 | 展示使用量与容量的关系 | 存储用量等带范围的测量值用 `AlderMeter`。正在运行的操作完成到哪一步，用进度指示控件。 | [Meter](../../samples/Alder.Avalonia.Gallery/Views/MeterExample.axaml) · [Progress Bar](../../samples/Alder.Avalonia.Gallery/Views/ProgressBarExample.axaml) |
 
 [图表接入指南](../guides/charts.zh-CN.md) · [数据与仪表盘场景](../scenarios/data-and-content.zh-CN.md)

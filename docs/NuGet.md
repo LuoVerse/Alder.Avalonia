@@ -29,6 +29,8 @@ In a view, declare `xmlns:alder="using:Alder.Avalonia.Controls"` and add control
 
 Match the resolved package version to its release tag before using a control or example. The cross-workspace guide includes a copyable `AGENTS.md` section, version lookup, and the entry point for scenario selection. [2.0.1 AI documentation index](https://raw.githubusercontent.com/LuoVerse/Alder.Avalonia/v2.0.1/llms.txt) · [Cross-workspace guide](https://github.com/LuoVerse/Alder.Avalonia/blob/v2.0.1/docs/AI-USAGE.md)
 
+Get the [2.0.1 documentation snapshot](https://luoverse.github.io/Alder.Avalonia/versions/2.0.1/llms.txt) or [download it for offline use](https://luoverse.github.io/Alder.Avalonia/versions/2.0.1/Alder.Avalonia.Docs-2.0.1.zip).
+
 ## Upgrading from 1.x
 
 Most component `Icon` properties now accept `object?` so applications can supply Avalonia controls, image sources, or the existing `Geometry` resources. Rebuild applications and libraries compiled against 1.x. If your C# code reads an icon as `Geometry`, use `component.Icon is Geometry geometry` to handle the new value types. Window chrome still uses built-in geometry icons.

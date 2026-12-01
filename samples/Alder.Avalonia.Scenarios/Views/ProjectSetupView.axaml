@@ -1,0 +1,40 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:alder="using:Alder.Avalonia.Controls"
+             xmlns:vm="using:AlderScenarioApp.ViewModels"
+             x:Class="AlderScenarioApp.Views.ProjectSetupView" x:DataType="vm:ProjectSetupViewModel">
+  <alder:AlderScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+    <StackPanel Margin="16,12,16,24" MaxWidth="540" Spacing="20">
+      <alder:AlderStepper ActiveStep="{CompiledBinding ActiveStep, Mode=OneWay}" IsInteractive="False"
+                          AutomationProperties.Name="Project setup progress">
+        <alder:AlderStepperStep Title="Project" />
+        <alder:AlderStepperStep Title="Owner" />
+      </alder:AlderStepper>
+
+      <alder:AlderForm x:Name="ProjectForm" SubmitCommand="{CompiledBinding NextCommand}"
+                       IsVisible="{CompiledBinding ShowProject}" AutomationProperties.Name="Project details">
+        <StackPanel Spacing="12">
+          <alder:AlderTextField Label="Project name" Text="{CompiledBinding ProjectName, Mode=TwoWay}" IsRequired="True" />
+          <alder:AlderButton Content="Continue" Command="{CompiledBinding #ProjectForm.Submit}" HorizontalAlignment="Left" />
+        </StackPanel>
+      </alder:AlderForm>
+
+      <alder:AlderForm x:Name="OwnerForm" SubmitCommand="{CompiledBinding FinishCommand}"
+                       IsVisible="{CompiledBinding ShowOwner}" AutomationProperties.Name="Project owner">
+        <StackPanel Spacing="12">
+          <alder:AlderTextField Label="Owner name" Text="{CompiledBinding Owner, Mode=TwoWay}" IsRequired="True" />
+          <StackPanel Orientation="Horizontal" Spacing="8">
+            <alder:AlderButton Content="Back" Command="{CompiledBinding BackCommand}" Variant="Secondary" />
+            <alder:AlderButton Content="Finish setup" Command="{CompiledBinding #OwnerForm.Submit}" />
+          </StackPanel>
+        </StackPanel>
+      </alder:AlderForm>
+
+      <StackPanel IsVisible="{CompiledBinding ShowSummary}" Spacing="12">
+        <alder:AlderAlert Title="Setup complete" Description="{CompiledBinding Summary}" Color="Success" />
+        <alder:AlderButton Content="Edit setup" Command="{CompiledBinding BackCommand}"
+                           Variant="Secondary" HorizontalAlignment="Left" />
+      </StackPanel>
+    </StackPanel>
+  </alder:AlderScrollViewer>
+</UserControl>

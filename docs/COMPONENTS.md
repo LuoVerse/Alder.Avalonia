@@ -6,10 +6,17 @@ All components are in `Alder.Avalonia.Controls`. Load `AlderTheme` in your appli
 
 For page structure and control combinations, use the [scenario selection guide](SCENARIOS.md). For another repository, start with the [cross-workspace instructions](AI-USAGE.md).
 
+## Component API references
+
+The [full component API index](components/index.md) links public types by class and Gallery example. Check the [enum values](components/enums.md) for options accepted by properties and methods.
+
+[AlderAppLayout](components/alder-app-layout.api.md) · [AlderSelect](components/alder-select.api.md) · [AlderForm](components/alder-form.api.md) · [AlderTable](components/alder-table.api.md) · [AlderDataGrid](components/alder-data-grid.api.md) · [AlderActionBar](components/alder-action-bar.api.md)
+
 ## Integration guides
 
 | Task | Guide |
 | --- | --- |
+| Apply themes, choose motion and feedback, or bind a page to application state | [Theming](guides/theming.md) · [Motion](guides/motion.md) · [Feedback](guides/feedback.md) · [MVVM](guides/mvvm-integration.md) |
 | Build, edit, save, and reopen rich text | [Rich Text Editor](guides/rich-text-editor.md) |
 | Bind fields, dates, selections, colors, and files | [Forms, selection, and file input](guides/forms.md) |
 | Handle table selection, Kanban drag and drop, schedule editing, and map viewports | [Tables, boards, schedules, and maps](guides/data-controls.md) |
@@ -91,7 +98,7 @@ var select = new AlderSelect
 | Tables and data grids | Use `ItemsSource` and column definitions to organize rows in `AlderTable` and `AlderDataGrid`. Use `RowKeySelector` to keep selection attached to the same row after sorting. Provide a bounded viewport for virtualization and check the realized rows while scrolling. |
 | File trees and Kanban boards | Use observable collections to track positions and nodes. Drag and drop submits a move request for the application to apply and persist. Use `AlderFileTreeNode.Children` for hierarchy and `IsExpanded` to observe expansion. |
 | Resizable layouts | Alternate `AlderResizablePanel` with `AlderResizableHandle` inside `AlderResizable`. Use the panel's `DefaultSize` for its initial size, and bind `Size` to the ViewModel for persistence. |
-| Press feedback and animated values | Reuse `AlderPressableFeedback` for press effects and `AlderNumberValue` for animated values. Set `AlderMotion.Reduced` on the view or window to reduce optional animations. |
+| Press feedback and numeric formatting | Reuse `AlderPressableFeedback` for press effects and `AlderNumberValue` for formatted numeric values. Set `AlderMotion.Reduced` on the view or window to reduce optional animations. |
 | Prompt input and model selection | Bind application state to `AlderPromptInput.Text`, `SendCommand`, `StopCommand`, and `IsRunning`. Put `AlderModelSelector` in the tools area and bind `SelectedModel` and `SelectedEffort` two-way. |
 | Chat, Markdown, and tool feedback | Use live message, attachment, and tool state. The host drives sending, approval, cancellation, and error recovery. Text and syntax highlighting use the library's native text pipeline. |
 

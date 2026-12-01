@@ -4,6 +4,19 @@
 
 把 [Alder 文档索引](../llms.txt) 作为编码 Agent 的入口。如果 Alder 检出不在当前工作区，提供可读的 `llms.txt` 本地路径，或使用远程原文链接。下面的指令可以放进消费项目的 `AGENTS.md`，也可以直接用于一次任务。
 
+## 新电脑接入
+
+新建业务项目时复制[消费项目 AGENTS.md](../samples/Alder.Avalonia.Scenarios/AGENTS.md)，已有项目把其中的 Alder 说明并入自己的项目指令。还原依赖后从 `obj/project.assets.json` 读取实际版本，访问 `https://luoverse.github.io/Alder.Avalonia/versions/<版本>/llms.txt`。快照中的 `docs/source.json` 记录包版本与文档提交。
+
+离线使用时从同一版本目录或 GitHub Release 下载 `Alder.Avalonia.Docs-<版本>.zip`，解压到业务项目的 `.alder-docs/<版本>/`，从其中的 `llms.txt` 开始。包内包含独立场景项目、Gallery 视图、ViewModel、示例数据和引用的 API 源码。运行随附项目时传入 `-p:AlderPackageVersion=<版本>`，依赖从已准备的包源或缓存还原。尚无快照的历史版本可按下表读取标签文档。
+
+从解压后的 ZIP 或源码根目录运行以下命令，新桌面项目会自带项目指令和可运行页面。
+
+~~~sh
+dotnet new install ./samples/Alder.Avalonia.Scenarios
+dotnet new alder-workspace -n MyWorkspace
+~~~
+
 ## 按项目实际引用查文档
 
 | 引用方式 | 文档来源 |
@@ -14,6 +27,19 @@
 
 [默认分支的原文入口](https://raw.githubusercontent.com/LuoVerse/Alder.Avalonia/main/llms.txt) 可用于查找指南。使用前逐项确认所引用版本的公开类型和属性。本地检出中的新控件可能与较早发布的预览包使用同一个版本字符串。
 
+## Gallery 纯文本入口与可复用 Agent Skill
+
+[Gallery 纯文本索引](https://luoverse.github.io/Alder.Avalonia/llms.txt)可直接打开 Markdown 和示例，无需加载 WebAssembly 界面。索引标明生成时的源码提交。使用固定 NuGet 版本时，优先读取匹配的发布标签及其链接。
+
+将 [alder-avalonia-consumer Skill](../skills/alder-avalonia-consumer/SKILL.md) 所在目录复制到 Agent 的技能目录，或直接把该文件交给 Agent。单次任务也可以使用下方的仓库指令。
+
+## 接入页面
+
+1. 从[场景指南](SCENARIOS.zh-CN.md)选页面结构、各区控件和滚动宿主。到[逐控件 API 索引](components/index.md)按类名查属性和绑定，再打开对应 Gallery 的 AXAML 和 C# 示例。
+2. 用[主题指南](guides/theming.zh-CN.md)确认主题与局部覆盖范围。用[动效指南](guides/motion.zh-CN.md)选择已有动效，并在整个页面使用同一个减少动效偏好。
+3. 用[反馈指南](guides/feedback.zh-CN.md)把等待、进度、空结果、失败、成功映射到合适的控件。按 [MVVM 指南](guides/mvvm-integration.zh-CN.md)确认绑定方向、命令参数与状态归属。
+4. 用实际解析的依赖构建。验证窄窗、浅色和深色、键盘焦点与浮层关闭、减少动效，以及任务相关的请求状态。
+
 ## 可复制到消费项目的 AGENTS.md
 
 ~~~markdown
@@ -21,14 +47,16 @@
 
 新增或修改 Avalonia 页面前，检查本项目已有的布局、主题，以及实际解析的
 Alder.Avalonia 引用。ProjectReference 读取所引用检出的 llms.txt。
-PackageReference 从 https://github.com/LuoVerse/Alder.Avalonia/tags 找到
+PackageReference 先查 .alder-docs/<版本>/llms.txt 或对应版本的 Pages 快照。若均不可用，从 https://github.com/LuoVerse/Alder.Avalonia/tags 找到
 匹配版本的标签，读取该标签中的 llms.txt 和链接文档。标签没有索引时，
 查该版本的组件目录、Gallery 和公开源码，或程序集 XML 文档。
 
-根据场景指南选页面结构与控件。先看对应示例，确认命名空间、绑定类型和方向、
-命令参数，以及滚动由哪一层负责。沿用本项目的导航和主题约定。
+根据场景指南选页面结构与控件。用逐控件 API 索引查类和示例，确认命名空间、绑定类型和方向、
+命令参数，以及滚动由哪一层负责。沿用本项目的导航和主题约定。查看 llms.txt
+链接的主题、动效、反馈和 MVVM 指南。用业务状态驱动控件，复用 Alder 的语义资源
+和内置动效。
 
-使用项目现有依赖构建，并验证相关窄窗布局、键盘操作和页面状态。
+使用项目实际解析的依赖构建，检查窄窗、浅色与深色、键盘焦点、减少动效和相关请求状态。
 ~~~
 
 ## 给 Agent 描述一个页面

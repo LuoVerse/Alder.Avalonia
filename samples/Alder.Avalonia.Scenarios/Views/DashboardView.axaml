@@ -1,0 +1,46 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:alder="using:Alder.Avalonia.Controls"
+             xmlns:vm="using:AlderScenarioApp.ViewModels"
+             x:Class="AlderScenarioApp.Views.DashboardView" x:DataType="vm:DashboardViewModel">
+  <UserControl.Resources>
+    <DataTemplate x:Key="PeriodLabel" x:DataType="vm:DashboardPeriod">
+      <alder:AlderTextBlock Text="{CompiledBinding Label}" />
+    </DataTemplate>
+  </UserControl.Resources>
+  <UserControl.Styles>
+    <Style Selector="alder|AlderWidget.metric"><Setter Property="Grid.ColumnSpan" Value="2" /></Style>
+    <Style Selector="alder|AlderWidget.failures"><Setter Property="Grid.Row" Value="1" /></Style>
+    <ContainerQuery Name="Metrics" Query="min-width:640">
+      <Style Selector="alder|AlderWidget.metric"><Setter Property="Grid.ColumnSpan" Value="1" /></Style>
+      <Style Selector="alder|AlderWidget.failures">
+        <Setter Property="Grid.Row" Value="0" />
+        <Setter Property="Grid.Column" Value="1" />
+      </Style>
+    </ContainerQuery>
+  </UserControl.Styles>
+  <alder:AlderScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+    <Border Padding="16,12,16,24" Container.Name="Metrics" Container.Sizing="Width">
+      <StackPanel Spacing="16">
+        <alder:AlderSelect Label="Period" HorizontalAlignment="Left"
+                           ItemsSource="{CompiledBinding Periods}" SelectedItem="{CompiledBinding Period, Mode=TwoWay}"
+                           ItemTemplate="{StaticResource PeriodLabel}" SelectionTemplate="{StaticResource PeriodLabel}" />
+        <alder:AlderKpiGroup MinColumnWidth="145">
+          <alder:AlderKpi Title="Requests" Value="{CompiledBinding RequestTotal}" />
+          <alder:AlderKpi Title="Failures" Value="{CompiledBinding FailureTotal}" />
+          <alder:AlderKpi Title="Median latency" Value="{CompiledBinding Period.LatencyMs}" Suffix=" ms" />
+        </alder:AlderKpiGroup>
+        <Grid ColumnDefinitions="*,*" RowDefinitions="Auto,Auto" RowSpacing="12" ColumnSpacing="12">
+          <alder:AlderWidget Classes="metric" Title="Request volume">
+            <alder:AlderLineChart Height="168" Categories="{CompiledBinding Period.Categories}"
+                                  Series="{CompiledBinding RequestSeries}" ShowTooltip="True" />
+          </alder:AlderWidget>
+          <alder:AlderWidget Classes="metric failures" Title="Failed requests">
+            <alder:AlderBarChart Height="168" Categories="{CompiledBinding Period.Categories}"
+                                 Series="{CompiledBinding FailureSeries}" ShowTooltip="True" />
+          </alder:AlderWidget>
+        </Grid>
+      </StackPanel>
+    </Border>
+  </alder:AlderScrollViewer>
+</UserControl>

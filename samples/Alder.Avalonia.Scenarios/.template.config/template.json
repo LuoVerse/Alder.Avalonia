@@ -1,0 +1,11 @@
+{
+  "$schema": "http://json.schemastore.org/template",
+  "author": "Alder.Avalonia contributors",
+  "identity": "Alder.Avalonia.Scenarios",
+  "name": "Alder desktop workspace with consumer instructions",
+  "shortName": "alder-workspace",
+  "sourceName": "Alder.Avalonia.Scenarios",
+  "classifications": ["Avalonia", "Desktop"],
+  "tags": { "language": "C#", "type": "project" },
+  "sources": [{ "exclude": ["**/[Bb]in/**", "**/[Oo]bj/**", ".template.config/**", "README.md"] }]
+}

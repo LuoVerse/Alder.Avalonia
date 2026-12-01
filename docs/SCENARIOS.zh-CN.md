@@ -17,6 +17,8 @@
 | [图表与指标](scenarios/charts-and-metrics.zh-CN.md) | 按比较目标选图表，或展示核心指标、变化趋势与容量。 |
 | [AI 对话与文档](scenarios/chat-and-documents.zh-CN.md) | 组合会话页、展示流式回复、记录审批，或预览和编辑文档。 |
 
+选定控件后，按接入指南落实页面。[主题](guides/theming.zh-CN.md) · [动效](guides/motion.zh-CN.md) · [反馈](guides/feedback.zh-CN.md) · [MVVM](guides/mvvm-integration.zh-CN.md)
+
 ## 整页组合
 
 | 用户要做什么 | 首选组合 | 什么情况下换用其他控件 |
@@ -30,9 +32,9 @@
 
 | 页面 | 布局和控件 | 状态与检查 |
 | --- | --- | --- |
-| 主从编辑页 | 主区用 `AlderListView` 或 `AlderTable`，旁边显示详情。允许拖动分隔时用 `AlderResizable`。窄窗下把详情放进抽屉或独立页面。[数据视图](scenarios/data-and-content.zh-CN.md) · [面板布局](scenarios/navigation-and-layout.zh-CN.md#面板表面与桌面窗口) | 宿主保存选中记录的业务 ID 和编辑草稿。列表和详情独立滚动时，各自需要有限视口。 |
-| 分步表单 | 在当前步骤的 `AlderForm` 上方放 `AlderStepper`，用 `AlderFieldset` 组织相关字段。[导航](scenarios/navigation-and-layout.zh-CN.md#导航层级与页面切换) · [表单校验](scenarios/forms-and-colors.zh-CN.md#通用编辑与校验) | ViewModel 保存草稿和步骤状态。前进前校验，失败时聚焦首个无效字段。 |
-| 监控仪表盘 | 先放 `AlderKpiGroup`，再用 `AlderWidget` 容纳图表和其他数据。按用户需要的比较方式选图。[图表和指标](scenarios/charts-and-metrics.zh-CN.md) | 各区域使用同一个已应用时间范围。窄窗时将区块纵向排列，给图表足够尺寸。 |
+| 主从编辑页 | 主区用 `AlderListView` 或 `AlderTable`，旁边显示详情。允许拖动分隔时用 `AlderResizable`。窄窗下把详情放进抽屉或独立页面。[数据视图](scenarios/data-and-content.zh-CN.md) · [面板布局](scenarios/navigation-and-layout.zh-CN.md#面板表面与桌面窗口) | 宿主保存选中记录的业务 ID 和编辑草稿。列表和详情独立滚动时，各自需要有限视口。 [可运行 AXAML](../samples/Alder.Avalonia.Scenarios/Views/RecordEditorView.axaml) · [ViewModel](../samples/Alder.Avalonia.Scenarios/ViewModels/RecordEditorViewModel.cs) |
+| 分步表单 | 在当前步骤的 `AlderForm` 上方放 `AlderStepper`，用 `AlderFieldset` 组织相关字段。[导航](scenarios/navigation-and-layout.zh-CN.md#导航层级与页面切换) · [表单校验](scenarios/forms-and-colors.zh-CN.md#通用编辑与校验) | ViewModel 保存草稿和步骤状态。前进前校验，失败时聚焦首个无效字段。 [可运行 AXAML](../samples/Alder.Avalonia.Scenarios/Views/ProjectSetupView.axaml) · [ViewModel](../samples/Alder.Avalonia.Scenarios/ViewModels/ProjectSetupViewModel.cs) |
+| 监控仪表盘 | 先放 `AlderKpiGroup`，再用 `AlderWidget` 容纳图表和其他数据。按用户需要的比较方式选图。[图表和指标](scenarios/charts-and-metrics.zh-CN.md) | 各区域使用同一个已应用时间范围。窄窗时将区块纵向排列，给图表足够尺寸。 [可运行 AXAML](../samples/Alder.Avalonia.Scenarios/Views/DashboardView.axaml) · [ViewModel](../samples/Alder.Avalonia.Scenarios/ViewModels/DashboardViewModel.cs) |
 | 排期页 | 工具栏放日期或范围选择，主区放 `AlderAgenda`，事件编辑放进 Dialog 或 Drawer。[排期](scenarios/data-and-content.zh-CN.md#记录层级与规划) · [日期和时间](scenarios/forms-and-colors.zh-CN.md#日期时间与颜色) | 分别维护当前浏览时段和正在编辑的事件。新增、移动和编辑结果写回业务数据。 |
 | 文件或素材浏览器 | `AlderFileTree` 负责导航，`AlderListView` 或记录卡片展示结果，`AlderImageView` 用于检查图像。[数据与媒体](scenarios/data-and-content.zh-CN.md) | 用业务 ID 恢复目录和选中项。上传入口与浏览区各司其职，缩放和平移使用图像视口。 |
 | 长篇帮助或更新说明 | 阅读区用 `AlderMarkdown` 渲染各节并提供锚点，`AlderFloatingToc` 关联同一个滚动容器。独立代码示例用 `AlderCodeBlock`。[文档](scenarios/chat-and-documents.zh-CN.md#运行状态与文档内容) · [导航](scenarios/navigation-and-layout.zh-CN.md#导航层级与页面切换) | 保持章节锚点稳定，在内容或窗宽变化后检查跳转。 |
@@ -54,6 +56,8 @@
 - 基础行列展示和选择可用 `AlderTable`。固定列、行重排和外部排序使用共享列模型的 `AlderDataGrid`。在有限视口下验证表格内部滚动和实际生成的行。
 
 [独立示例 AXAML](../samples/Alder.Avalonia.Scenarios/Views/WorkItemsView.axaml) · [ViewModel](../samples/Alder.Avalonia.Scenarios/ViewModels/WorkItemsViewModel.cs) · [表格指南](guides/data-controls.zh-CN.md#table-与-data-grid) · [Gallery Action Bar](../samples/Alder.Avalonia.Gallery/Views/ActionBarExample.axaml)
+
+键盘操作或窄低窗口是主要场景时，检查[网格与详情的焦点路径](guides/data-controls.zh-CN.md#键盘进入网格与窄窗详情)，并确认[选中记录的正文模板](guides/mvvm-integration.zh-CN.md#用带类型的模板展示选中记录)实际渲染。
 
 ## 设置页
 

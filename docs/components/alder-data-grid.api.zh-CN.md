@@ -1,0 +1,47 @@
+# AlderDataGrid
+
+[English](alder-data-grid.api.md) · **简体中文**
+
+需要固定列、命令驱动的拖动重排、外部排序或显式控制虚拟化时，用 `AlderDataGrid`。列定义与按键选中契约沿用 `AlderTable`。
+
+## 最小接入
+
+外层视图应已加载 `AlderTheme`，并声明 `alder`、相应的 ViewModel 与 `x:DataType`。
+
+~~~xml
+<alder:AlderDataGrid Height="300" RowHeight="40" SortMode="External"
+                     ItemsSource="{CompiledBinding Rows}"
+                     SortDescriptor="{CompiledBinding Sort, Mode=TwoWay}"
+                     SortChangedCommand="{CompiledBinding SortCommand}">
+  <alder:AlderTableColumn Key="title" Header="Work item" Width="180" Pin="Start"
+                         CanSort="True" x:DataType="vm:WorkItem"
+                         Binding="{CompiledBinding Title}" />
+  <alder:AlderTableColumn Key="description" Header="Description" Width="300"
+                         x:DataType="vm:WorkItem" Binding="{CompiledBinding Description}" />
+</alder:AlderDataGrid>
+~~~
+
+提供 `Rows` 和可通知的 `AlderTableSort? Sort`。`SortCommand` 接收排序描述并替换结果集。选用外部排序或重排命令时由应用修改数据。
+
+## 常用 API
+
+默认值来自属性注册，主题、样式和绑定可覆盖。
+
+| 成员 | 类型 | 默认 | 接入 |
+| --- | --- | --- | --- |
+| `Virtualized` | `bool` | `true` | 给表格有限的滚动视口。 |
+| `HeadingHeight` / `RowHeight` | `double` | `36` / `NaN` | 仅在内容适合时设固定行高。 |
+| `SortMode` | `DataGridSortMode` | `Local` | 用 External 将排序变化交给宿主查询。 |
+| `PinSelectionColumn` | `bool` | `true` | 固定生成的选择列。 |
+| `AlderTableColumn.Pin` | `TableColumnPin` | `None` | 用 Start 或 End 固定到逻辑边缘。 |
+| `CanReorderRows` / `ReorderCommand` | `bool` / `ICommand?` | `false` / `null` | 命令接收 DataGridReorderRequest，在当前业务集合中执行移动。 |
+
+## 验证
+
+检查网格内部滚动、排序请求到达应用，以及刷新后按原业务键保持选中。检查取消拖动和排序时的重排策略。
+
+给固定列设置有限宽度，并把固定的选择列计入宽度预算。固定列挤占可滚动中间区域时，网格会回退到普通滚动。应在最小视口下实际横向滚动验证。显示选择复选框时，还应检查 Tab 能否从全选表头进入数据行。[键盘入口与窄窗详情接法](../guides/data-controls.zh-CN.md#键盘进入网格与窄窗详情)
+
+[Table API](../../docs/components/alder-table.api.zh-CN.md) · [Gallery 示例](../../samples/Alder.Avalonia.Gallery/Views/DataGridExample.axaml) · [ViewModel](../../samples/Alder.Avalonia.Gallery/ViewModels/DataGridViewModel.cs) · [API 源码](../../src/Alder.Avalonia/Controls/DataDisplay/AlderDataGrid.cs)
+
+[Editable grid / 可编辑表格 AXAML](../../samples/Alder.Avalonia.Scenarios/Views/EditableGridView.axaml) · [ViewModel](../../samples/Alder.Avalonia.Scenarios/ViewModels/EditableGridViewModel.cs) · [Run / 运行](../../samples/Alder.Avalonia.Scenarios/README.md)

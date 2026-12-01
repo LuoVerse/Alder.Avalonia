@@ -6,10 +6,17 @@
 
 按业务任务选择页面结构和控件组合时，查看[场景选型指南](SCENARIOS.zh-CN.md)。在外部项目使用时，从[跨工作区接入说明](AI-USAGE.zh-CN.md)开始。
 
+## 逐控件 API
+
+[完整逐控件 API 索引](components/index.md)可按类名或 Gallery 示例查找公开类型。属性和方法可用的选项见[枚举取值](components/enums.md)。
+
+[AlderAppLayout](components/alder-app-layout.api.zh-CN.md) · [AlderSelect](components/alder-select.api.zh-CN.md) · [AlderForm](components/alder-form.api.zh-CN.md) · [AlderTable](components/alder-table.api.zh-CN.md) · [AlderDataGrid](components/alder-data-grid.api.zh-CN.md) · [AlderActionBar](components/alder-action-bar.api.zh-CN.md)
+
 ## 接入指南
 
 | 任务 | 指南 |
 | --- | --- |
+| 配置主题、动效与反馈，或为页面绑定业务状态 | [主题](guides/theming.zh-CN.md) · [动效](guides/motion.zh-CN.md) · [反馈](guides/feedback.zh-CN.md) · [MVVM](guides/mvvm-integration.zh-CN.md) |
 | 构建、编辑、保存和重开富文本 | [Rich Text Editor](guides/rich-text-editor.zh-CN.md) |
 | 绑定字段、日期、选择、颜色和文件 | [表单、选择与文件输入](guides/forms.zh-CN.md) |
 | 处理表格选择、看板拖拽、日程编辑和地图视口 | [表格、看板、日程与地图](guides/data-controls.zh-CN.md) |
@@ -91,7 +98,7 @@ var select = new AlderSelect
 | 表格与数据网格 | `AlderTable` 和 `AlderDataGrid` 用 `ItemsSource` 与列定义组织行，`RowKeySelector` 让选择在排序后仍对应同一行。为虚拟化提供有限视口，以实际滚动和已实现行数验证 |
 | 文件树、看板 | 用可观察的数据集合维护位置和节点。拖拽提交移动请求，业务侧执行与持久化数据修改。文件树的 `AlderFileTreeNode.Children` 与 `IsExpanded` 可用于组合和观察展开 |
 | 可调布局 | 在 `AlderResizable` 里交替放置 `AlderResizablePanel` 与 `AlderResizableHandle`。面板的 `DefaultSize` 是起点，`Size` 可交给视图模型保存 |
-| 按压和动态数值 | 按压效果复用 `AlderPressableFeedback`。动态数值使用 `AlderNumberValue`。在对应视图或窗口设置 `AlderMotion.Reduced` 以减少可选动画 |
+| 按压与数值格式 | 按压效果复用 `AlderPressableFeedback`。数值格式化用 `AlderNumberValue`。在对应视图或窗口设置 `AlderMotion.Reduced` 以减少可选动画 |
 | 提示输入与模型 | `AlderPromptInput` 使用 `Text`、`SendCommand`、`StopCommand` 与 `IsRunning` 绑定使用方状态。把 `AlderModelSelector` 放进工具区，双向绑定 `SelectedModel` 和 `SelectedEffort` |
 | 聊天、Markdown 与工具反馈 | 使用真实的消息、附件和工具状态。发送、批准、取消与错误恢复由宿主驱动。文本与代码着色使用本库的原生文本管线 |
 

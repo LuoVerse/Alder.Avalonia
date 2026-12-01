@@ -22,6 +22,18 @@
     <DataTemplate DataType="vm:SettingsViewModel">
       <views:SettingsView />
     </DataTemplate>
+    <DataTemplate DataType="vm:RecordEditorViewModel">
+      <views:RecordEditorView />
+    </DataTemplate>
+    <DataTemplate DataType="vm:ProjectSetupViewModel">
+      <views:ProjectSetupView />
+    </DataTemplate>
+    <DataTemplate DataType="vm:DashboardViewModel">
+      <views:DashboardView />
+    </DataTemplate>
+    <DataTemplate DataType="vm:ApprovalFlowViewModel"><views:ApprovalFlowView /></DataTemplate>
+    <DataTemplate DataType="vm:StreamingChatViewModel"><views:StreamingChatView /></DataTemplate>
+    <DataTemplate DataType="vm:EditableGridViewModel"><views:EditableGridView /></DataTemplate>
   </alder:AlderWindow.DataTemplates>
   <alder:AlderAppLayout x:Name="Shell" SidebarCollapse="Icon" SidebarWidth="206"
                         IsSidebarOpen="{CompiledBinding IsSidebarOpen, Mode=TwoWay}"

@@ -1,0 +1,10 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:alder="using:Alder.Avalonia.Controls"
+             xmlns:vm="using:AlderScenarioApp.ViewModels"
+             x:Class="AlderScenarioApp.Views.StreamingChatView" x:DataType="vm:StreamingChatViewModel">
+  <Grid RowDefinitions="*,Auto" Margin="16" RowSpacing="12">
+    <alder:AlderChatConversation ItemsSource="{CompiledBinding Messages}" />
+    <alder:AlderButton Grid.Row="1" Content="Receive next chunk" HorizontalAlignment="Left" Command="{CompiledBinding Feed}" />
+  </Grid>
+</UserControl>

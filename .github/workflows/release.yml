@@ -34,12 +34,18 @@ jobs:
           test -s "docs/releases/$version.md"
           test -s "docs/releases/$version.zh-CN.md"
           echo "version=$version" >> "$GITHUB_OUTPUT"
+      - name: Build offline documentation for the release tag
+        run: |
+          python3 tools/generate_component_docs.py --check
+          python3 tools/publish_gallery_docs.py "$RUNNER_TEMP/alder-docs" --release "${{ steps.version.outputs.version }}"
+          mkdir -p dist
+          cp "$RUNNER_TEMP/alder-docs/"*.zip dist/
       - name: Pack NuGet package
         run: dotnet pack src/Alder.Avalonia -c Release -p:ContinuousIntegrationBuild=true -o dist
       - uses: actions/upload-artifact@v6
         with:
           name: nuget
-          path: dist/*.nupkg
+          path: dist/*
           if-no-files-found: error
 
   gallery:
@@ -143,7 +149,7 @@ jobs:
           TAG: ${{ github.ref_name }}
           VERSION: ${{ needs.package.outputs.version }}
         run: |
-          assets=("Alder.Avalonia.$VERSION.nupkg"
+          assets=("Alder.Avalonia.$VERSION.nupkg" "Alder.Avalonia.Docs-$VERSION.zip"
                   "Alder.Avalonia.Gallery-$VERSION-"{win-x64,win-arm64,osx-x64,osx-arm64}.zip
                   "Alder.Avalonia.Gallery-$VERSION-"{linux-x64,linux-arm64}.tar.gz)
           (cd dist && sha256sum "${assets[@]}" > SHA256SUMS.txt)

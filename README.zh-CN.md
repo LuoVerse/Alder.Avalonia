@@ -20,6 +20,8 @@ dotnet run
 
 浏览器项目和控件库的改动合并到 `main` 后，由 GitHub Actions 构建并部署到 GitHub Pages。[部署记录](https://github.com/LuoVerse/Alder.Avalonia/actions/workflows/gallery-pages.yml)
 
+编码 Agent 可读取 [Gallery 文本索引](https://luoverse.github.io/Alder.Avalonia/llms.txt)。固定 NuGet 版本的项目应读取[匹配的发布文档](docs/AI-USAGE.zh-CN.md#按项目实际引用查文档)。
+
 ## 运行桌面 Gallery
 
 Windows、macOS 和 Linux 的 Gallery Native AOT 桌面程序可从 GitHub Releases 下载。从源码运行需要 .NET 11 SDK。解决方案目标为 `net11.0`，使用 Avalonia 12.2.0。[GitHub Releases](https://github.com/LuoVerse/Alder.Avalonia/releases)
@@ -105,9 +107,13 @@ dotnet publish tests/Alder.Avalonia.AotSmoke -c Release -r osx-arm64 -p:PublishA
 - [设计系统](DESIGN.zh-CN.md)
 - [AI 文档索引](llms.txt)和[其他工作区接入说明](docs/AI-USAGE.zh-CN.md)
 - [场景选型与可运行页面](docs/SCENARIOS.zh-CN.md)
+- [主题、动效、反馈和 MVVM 接入](docs/AI-USAGE.zh-CN.md#接入页面)
 - [组件目录与使用契约](docs/COMPONENTS.zh-CN.md)
+- [逐控件 API 索引](docs/components/index.md)
 - [组件接入指南](docs/COMPONENTS.zh-CN.md#接入指南)
 - [Rich Text Editor：构建、保存与重新加载](docs/guides/rich-text-editor.zh-CN.md)
+
+修改公开控件 API、Gallery 映射或场景说明后，运行 `python3 tools/generate_component_docs.py` 更新参考页。Gallery 发布流程使用 `--check` 校验。
 
 ## 许可
 

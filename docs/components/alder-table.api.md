@@ -1,0 +1,40 @@
+# AlderTable
+
+**English** · [简体中文](alder-table.api.zh-CN.md)
+
+Use a table for records that users compare by column, with optional keyed selection and sorting. Use `AlderListView` for free-form row layouts or `AlderDataGrid` for pinned columns, command-driven reordering, or server-side sorting.
+
+## Minimal integration
+
+Load `AlderTheme` and declare `alder`, the ViewModel and `x:DataType` in the containing view.
+
+~~~xml
+<alder:AlderTable Height="240" ItemsSource="{CompiledBinding VisibleRows}"
+                  RowKeySelector="{CompiledBinding RowKey}" SelectionMode="Multiple"
+                  SelectedKeys="{CompiledBinding SelectedKeys, Mode=TwoWay}">
+  <alder:AlderTableColumn Key="title" Header="Work item" Width="*"
+                         x:DataType="vm:WorkItem" Binding="{CompiledBinding Title}" />
+</alder:AlderTable>
+~~~
+
+Use a row type such as `WorkItem(int Id, string Title)`, `RowKey` of type `Func<object, object>`, and `SelectedKeys` as a notifying `IReadOnlyCollection<object>?`. Restore keys with their original types.
+
+## Common API
+
+Defaults are the registered values before themes, styles, or bindings override them.
+
+| Member | Type | Default | Integration |
+| --- | --- | --- | --- |
+| `ItemsSource` | `IEnumerable?` | `null` | Supply the current results from the ViewModel. |
+| `RowKeySelector` | `Func<object, object>?` | `null` | Supply unique, stable keys; otherwise the item itself is used. |
+| `SelectedKeys` | `IReadOnlyCollection<object>?` | `null` | TwoWay by default. |
+| `SelectionMode` / `ShowSelectionCheckboxes` | `TableSelectionMode` / `bool` | `None` / `false` | Set Single or Multiple; enable checkboxes as needed. |
+| `SortDescriptor` / `SortChangedCommand` | `AlderTableSort?` / `ICommand?` | `null` / `null` | SortDescriptor defaults to TwoWay. The command receives the sort descriptor. |
+| `RowHeight` / `MinRowHeight` | `double` | `NaN` / `45` | Allow natural row height, or provide a positive fixed height. |
+| `VisibleRowCount` | `int` | `read-only` | Count of flattened visible rows, including rows outside the viewport. |
+
+## Verify
+
+Give the table finite height. Test scrolling, hidden or removed selections, sorting, and policy for filtered-out keys before exposing bulk actions.
+
+[AXAML](../../samples/Alder.Avalonia.Scenarios/Views/WorkItemsView.axaml) · [ViewModel](../../samples/Alder.Avalonia.Scenarios/ViewModels/WorkItemsViewModel.cs) · [Gallery](../../samples/Alder.Avalonia.Gallery/Views/TableExample.axaml) · [API source](../../src/Alder.Avalonia/Controls/DataDisplay/AlderTable.cs)

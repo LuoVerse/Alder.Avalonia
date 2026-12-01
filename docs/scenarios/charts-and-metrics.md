@@ -19,7 +19,7 @@ Choose the comparison the user needs and map business data into the chart's inpu
 
 | User task | Recommended controls and when to use them | Gallery examples |
 | --- | --- | --- |
-| Show one headline metric or a related group | Use `AlderKpi` or `AlderKpiGroup` for named metrics. Use `AlderTrendChip` for a compact change direction and `AlderNumberValue` when a standalone number should animate as it changes. | [KPI](../../samples/Alder.Avalonia.Gallery/Views/KpiExample.axaml) · [Trend Chip](../../samples/Alder.Avalonia.Gallery/Views/TrendChipExample.axaml) · [Number Value](../../samples/Alder.Avalonia.Gallery/Views/NumberValueExample.axaml) |
+| Show one headline metric or a related group | Use `AlderKpi` or `AlderKpiGroup` for named metrics. Use `AlderTrendChip` for a compact change direction and `AlderNumberValue` to format a standalone number with its units or locale. | [KPI](../../samples/Alder.Avalonia.Gallery/Views/KpiExample.axaml) · [Trend Chip](../../samples/Alder.Avalonia.Gallery/Views/TrendChipExample.axaml) · [Number Value](../../samples/Alder.Avalonia.Gallery/Views/NumberValueExample.axaml) |
 | Show utilization against a capacity | Use `AlderMeter` for a measurement with bounds, such as storage usage. Use a progress indicator for the completion of an ongoing operation. | [Meter](../../samples/Alder.Avalonia.Gallery/Views/MeterExample.axaml) · [Progress Bar](../../samples/Alder.Avalonia.Gallery/Views/ProgressBarExample.axaml) |
 
 [Chart integration guide](../guides/charts.md) · [Data and dashboard scenarios](../scenarios/data-and-content.md)

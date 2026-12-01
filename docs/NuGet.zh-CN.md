@@ -29,6 +29,8 @@ dotnet package add Alder.Avalonia --version 2.0.1
 
 先按项目实际解析的包版本查对应发布标签，再使用控件和示例。跨工作区指南提供可复制的 `AGENTS.md` 指令、版本查询和场景选型入口。[AI 文档索引](../llms.txt) · [跨工作区接入](AI-USAGE.zh-CN.md)
 
+[2.0.1 版本化文档](https://luoverse.github.io/Alder.Avalonia/versions/2.0.1/llms.txt) · [下载离线 ZIP](https://luoverse.github.io/Alder.Avalonia/versions/2.0.1/Alder.Avalonia.Docs-2.0.1.zip)
+
 ## 从 1.x 升级
 
 大多数组件的 `Icon` 属性现在接受 `object?`。应用可以传入 Avalonia 控件、图像源或现有的 `Geometry` 资源。请重新编译依赖 1.x 的应用和库。C# 代码需要读取几何图标时，可使用 `component.Icon is Geometry geometry`。窗口装饰继续使用内置几何图标。[2.0.0 发布与迁移说明](releases/2.0.0.zh-CN.md)

@@ -1,0 +1,7 @@
+# Alder.Avalonia pages
+
+Read the target project's resolved Alder.Avalonia version from obj/project.assets.json after restore. With ProjectReference, read llms.txt in the referenced library checkout.
+
+With PackageReference, first look for .alder-docs/<version>/llms.txt in this repository (an extracted Alder documentation ZIP). Otherwise open https://luoverse.github.io/Alder.Avalonia/versions/<version>/llms.txt with the resolved version. Resolve relative links against that index. For older versions without a snapshot, read the matching tag at https://github.com/LuoVerse/Alder.Avalonia/tags and its package XML documentation.
+
+Choose the layout and controls using the scenario guide. Follow the component reference, its AXAML, ViewModel and sample data. Use the theme, motion, feedback and MVVM guides when wiring the page. Build against this project's dependency and exercise the requested interactions.

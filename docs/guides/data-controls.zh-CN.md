@@ -40,6 +40,32 @@
 
 为网格提供有限高度，例如放在 `Grid` 的星号行中，让网格内部滚动。`VisibleRowCount` 统计的是当前展开后展平视图中的总行数。验证虚拟化时，应在有限视口内检查实际生成的行容器。[Table 示例](../../samples/Alder.Avalonia.Gallery/Views/TableExample.axaml) · [Data Grid 示例](../../samples/Alder.Avalonia.Gallery/Views/DataGridExample.axaml) · [Data Grid ViewModel](../../samples/Alder.Avalonia.Gallery/ViewModels/DataGridViewModel.cs)
 
+## 键盘进入网格与窄窗详情
+
+多选网格显示复选框时，从页面按 Tab 可能先进入表头的全选复选框，下一次就离开网格。应从筛选框用 Tab 和 Shift+Tab 实际走一遍。直接调用行或排序按钮的 `Focus()`，只能验证已经取得焦点之后的行为。
+
+一种可运行的接法是在工具栏放一个可通过 Tab 到达的 `AlderSelect` 用于排序，并给网格提供明确的行入口，例如在指定入口按下方向键。排序选择器与 `SortChangedCommand` 共用同一条外部查询路径。可排序的列头会先更新 `SortDescriptor`，再调用命令。工具栏选择或恢复状态主动设置排序描述时，由宿主发起查询。加载期间可以保留旧行，取消或忽略已经失效的结果。
+
+以下视图层方法应在布局完成后调用。没有已呈现的行时，将焦点留在入口或移回搜索框。进入行后，让网格继续处理方向键和空格。需要回到特定记录时先按业务键定位，若该行在视口外，需让它进入视口后再聚焦。行容器可能被回收，应在需要时重新查找。
+
+~~~csharp
+using System.Linq;
+using Alder.Avalonia.Controls;
+using Avalonia.Controls;
+using Avalonia.Input;
+using Avalonia.VisualTree;
+
+static bool FocusFirstGridRow(AlderDataGrid grid)
+{
+    var table = grid.GetVisualDescendants().OfType<TableView>().FirstOrDefault();
+    var row = table?.GetRealizedContainers().OfType<Control>()
+        .FirstOrDefault(item => item.Focusable && item.IsEffectivelyVisible && item.IsEffectivelyEnabled);
+    return row?.Focus(NavigationMethod.Tab) == true;
+}
+~~~
+
+主从页面给网格有限视口，详情区单独负责自己的滚动。在最小支持窗宽和窗高下，检查显示详情后还剩几行完整记录。上下堆叠空间不足时，在全宽列表和全宽详情之间切换，ViewModel 保留选中的业务键。提供明确的打开及返回入口，布局完成后将焦点移入详情，返回时聚焦对应行，找不到时回到搜索框。[带类型的详情模板](mvvm-integration.zh-CN.md#用带类型的模板展示选中记录)
+
 ## Kanban
 
 `AlderKanban.ItemsSource` 提供列。列模板用 `AlderKanbanColumn` 声明 `Key`、`Header` 和卡片的 `ItemsSource`。拖拽命令收到 `KanbanMoveRequest`，其中 `SourceColumn` 和 `TargetColumn` 是列的 `Key`，`Item` 是卡片对象，`TargetIndex` 是应用移动后的插入位置。同列移动时可用 `ObservableCollection.Move`，跨列时从源集合移除后插入目标集合。提交前用当前集合重新定位卡片，以处理拖动期间的数据更新。
