@@ -41,7 +41,8 @@ public partial class App : Application
             var scope = new ThemeVariantScope
             {
                 DataContext = gallery.DataContext,
-                Child = new DialogHost { Content = gallery }
+                // Browser popups render inside the single view, which has no desktop window template.
+                Child = new VisualLayerManager { Child = new DialogHost { Content = gallery } }
             };
             scope.Bind(ThemeVariantScope.RequestedThemeVariantProperty,
                 CompiledBinding.Create((GalleryWindowViewModel model) => model.WindowTheme));

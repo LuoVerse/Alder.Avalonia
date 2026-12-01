@@ -26,7 +26,7 @@ DOC_FILES = (
     "docs/components/related/*.md", "docs/components/examples/*.md", "docs/NuGet.LICENSE.txt", "src/Alder.Avalonia/Assets/*.LICENSE*",
     GALLERY + "/*.csproj", GALLERY + "/*.cs", GALLERY + "/*.axaml",
     GALLERY + "/Views/*.cs", GALLERY + "/Views/*.axaml", GALLERY + "/ViewModels/*.cs",
-    GALLERY + "/Controls/*.cs", GALLERY + "/Controls/*.axaml", GALLERY + "/Platform/*.cs",
+    GALLERY + "/Controls/*.cs", GALLERY + "/Controls/*.axaml", GALLERY + "/Controls/*.xslt", GALLERY + "/Platform/*.cs",
     GALLERY + "/Localization/*.cs", GALLERY + "/Localization/*.json", GALLERY + "/Assets/*/*",
     GALLERY + ".SourceGenerator/*.cs", GALLERY + ".SourceGenerator/*.csproj",
     "skills/alder-avalonia-consumer/SKILL.md", SCENARIOS + "/*.*",
