@@ -3,6 +3,9 @@
              xmlns:c="using:Avalonia.Data.Converters" xmlns:vm="using:Alder.Avalonia.Gallery.ViewModels"
              x:Class="Alder.Avalonia.Gallery.Views.ListViewExample" x:DataType="vm:ProDataDisplayViewModel">
   <UserControl.Styles>
+    <Style Selector="alder|AlderListView">
+      <Setter Property="ItemsPanel"><ItemsPanelTemplate><StackPanel /></ItemsPanelTemplate></Setter>
+    </Style>
     <Style Selector="StackPanel#NoSelection, StackPanel#SingleSelection, StackPanel#MultipleSelection">
       <Setter Property="Grid.ColumnSpan" Value="3" />
     </Style>

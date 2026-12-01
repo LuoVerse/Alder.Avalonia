@@ -141,12 +141,13 @@
     </gallery:ExampleCard>
     <gallery:ExampleCard x:Name="ReducedMotion" Title="{DynamicResource GalleryText.FileTreeReduced}">
       <gallery:ExampleCard.Preview>
-        <alder:AlderFileTree MaxWidth="320" ItemsSource="{CompiledBinding ReducedFiles}" MaxHeight="420" alder:AlderMotion.Reduced="True" />
+        <alder:AlderFileTree MaxWidth="320" ItemsSource="{CompiledBinding ReducedFiles}" Height="420" alder:AlderMotion.Reduced="True" />
       </gallery:ExampleCard.Preview>
     </gallery:ExampleCard>
     <gallery:ExampleCard x:Name="Inline" Title="{DynamicResource GalleryText.FileTreeInline}">
       <gallery:ExampleCard.Preview>
         <alder:AlderFileTree Width="290" ShowIcons="True">
+          <alder:AlderFileTree.ItemsPanel><ItemsPanelTemplate><StackPanel /></ItemsPanelTemplate></alder:AlderFileTree.ItemsPanel>
           <alder:AlderFileTreeItem Header="{DynamicResource GalleryText.FileTreeWorkspace}" IsSection="True">
             <alder:AlderFileTreeItem Header="src" IsExpanded="True">
               <alder:AlderFileTreeItem Header="App.axaml" />

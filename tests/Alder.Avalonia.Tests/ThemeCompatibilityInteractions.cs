@@ -4,6 +4,7 @@ using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Controls.Presenters;
 using Avalonia.Controls.Primitives;
+using Avalonia.Data;
 using Avalonia.Headless;
 using Avalonia.Input;
 using Avalonia.Styling;
@@ -17,6 +18,68 @@ namespace Alder.Avalonia.Tests;
 [Collection(HeadlessSessionCollection.Name)]
 public sealed class ThemeCompatibilityInteractions
 {
+    [Theory]
+    [InlineData(false)]
+    [InlineData(true)]
+    public async Task DateTimePickerKeepsOneTwoWayValueWithOnlyAlderTheme(bool dark)
+    {
+        await using var session = HeadlessUnitTestSession.StartNew(typeof(AlderOnlyTestApp));
+        await session.Dispatch(() =>
+        {
+            var model = new DateTimePickerModel();
+            var picker = new AlderDateTimePicker();
+            using var binding = picker.Bind(AlderDateTimePicker.ValueProperty,
+                new Binding(nameof(DateTimePickerModel.Value)) { Source = model });
+            WithWindow(picker, dark ? ThemeVariant.Dark : ThemeVariant.Light, window =>
+            {
+                var date = Assert.Single(picker.GetVisualDescendants().OfType<AlderDatePicker>());
+                var time = Assert.Single(picker.GetVisualDescendants().OfType<AlderTimePicker>());
+                var day = new DateOnly(2026, 11, 28);
+                var clock = new TimeOnly(9, 30);
+                Assert.Null(picker.Value);
+                date.SetCurrentValue(AlderDateField.ValueProperty, day);
+                Assert.Null(model.Value);
+                Assert.True(picker.HasInvalidInput);
+                time.SetCurrentValue(AlderTimeField.ValueProperty, clock);
+                Assert.Equal(day.ToDateTime(clock), model.Value);
+                Assert.False(picker.HasInvalidInput);
+
+                var incoming = new DateTime(2027, 1, 5, 14, 20, 33, 456, DateTimeKind.Utc);
+                model.Value = incoming;
+                Pump(window);
+                Assert.Equal(incoming, picker.Value);
+                Assert.Equal(DateOnly.FromDateTime(incoming), date.Value);
+                Assert.Equal(TimeOnly.FromDateTime(incoming), time.Value);
+
+                picker.Focus();
+                Assert.True(date.IsKeyboardFocusWithin);
+                Key(window, PhysicalKey.Delete);
+                Assert.True(picker.HasInvalidInput);
+                Assert.Equal(incoming, model.Value);
+
+                date.SetCurrentValue(AlderDateField.ValueProperty, day);
+                Assert.False(picker.HasInvalidInput);
+                Assert.Equal(day.ToDateTime(TimeOnly.FromDateTime(incoming)), model.Value);
+                Assert.Equal(DateTimeKind.Utc, model.Value!.Value.Kind);
+
+                date.SetCurrentValue(AlderDateField.ValueProperty, null);
+                Assert.Null(model.Value);
+                Assert.Equal(TimeOnly.FromDateTime(incoming), time.Value);
+                date.SetCurrentValue(AlderDateField.ValueProperty, day);
+                Assert.NotNull(model.Value);
+
+                model.Value = null;
+                Pump(window);
+                Assert.Null(date.Value);
+                Assert.Null(time.Value);
+                Assert.False(picker.HasInvalidInput);
+                picker.IsReadOnly = true;
+                Assert.True(date.IsReadOnly);
+                Assert.True(time.IsReadOnly);
+            });
+        }, TestContext.Current.CancellationToken);
+    }
+
     [Theory]
     [InlineData(false)]
     [InlineData(true)]
@@ -225,6 +288,22 @@ public sealed class ThemeCompatibilityInteractions
         AvaloniaHeadlessPlatform.ForceRenderTimerTick();
         Dispatcher.UIThread.RunJobs();
         window.UpdateLayout();
+    }
+
+    private sealed class DateTimePickerModel : System.ComponentModel.INotifyPropertyChanged
+    {
+        public event System.ComponentModel.PropertyChangedEventHandler? PropertyChanged;
+
+        public DateTime? Value
+        {
+            get => field;
+            set
+            {
+                if (field == value) return;
+                field = value;
+                PropertyChanged?.Invoke(this, new System.ComponentModel.PropertyChangedEventArgs(nameof(Value)));
+            }
+        }
     }
 }
 

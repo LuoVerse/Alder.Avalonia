@@ -76,6 +76,7 @@ internal static class PublicControlFactories
         Factory<AlderDataGrid>(),
         Factory<AlderDateField>(),
         Factory<AlderDatePicker>(),
+        (typeof(AlderDateTimePicker), static () => new AlderDateTimePicker { Value = new DateTime(2026, 11, 28, 9, 30, 0) }),
         Factory<AlderDateRangePicker>(),
         (typeof(AlderDescription), static () => new AlderDescription { Text = "Project notes" }),
         Factory<AlderDisclosure>(),

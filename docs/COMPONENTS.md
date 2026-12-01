@@ -4,6 +4,8 @@
 
 All components are in `Alder.Avalonia.Controls`. Load `AlderTheme` in your application to compose components in AXAML or C#. For public properties, events, and enums, see the source and the XML API documentation produced by the build. [Theme setup](../README.md#use-in-an-avalonia-app)
 
+For page structure and control combinations, use the [scenario selection guide](SCENARIOS.md). For another repository, start with the [cross-workspace instructions](AI-USAGE.md).
+
 ## Integration guides
 
 | Task | Guide |
@@ -165,6 +167,9 @@ Set `AlderOverflowActions.SurfaceBackdropBlurRadius` to blur content behind the 
 | Calendars & fields | [Calendar](../samples/Alder.Avalonia.Gallery/Views/CalendarExample.axaml) · [DateField](../samples/Alder.Avalonia.Gallery/Views/DateFieldExample.axaml) · [DatePicker](../samples/Alder.Avalonia.Gallery/Views/DatePickerExample.axaml) · [DateRangePicker](../samples/Alder.Avalonia.Gallery/Views/DateRangePickerExample.axaml) · [RangeCalendar](../samples/Alder.Avalonia.Gallery/Views/RangeCalendarExample.axaml) · [TimeField](../samples/Alder.Avalonia.Gallery/Views/TimeFieldExample.axaml) |
 | Agenda | [Agenda](../samples/Alder.Avalonia.Gallery/Views/AgendaExample.axaml) |
 | Time Picker | [TimePicker](../samples/Alder.Avalonia.Gallery/Views/TimePickerExample.axaml) |
+| Date & Time Picker | [DateTimePicker](../samples/Alder.Avalonia.Gallery/Views/DateTimePickerExample.axaml) |
+
+`AlderDateTimePicker` combines `AlderDatePicker` and `AlderTimePicker` into a single nullable `DateTime` `Value` with two-way binding by default. Both parts must have a committed value to produce a date and time. `HasInvalidInput` identifies incomplete or invalid edits. The Agenda example uses two pickers to edit an event's start and end.
 
 `AlderTimePicker` and `AlderTimeField` share a nullable `TimeOnly` `Value` and segmented editing. Click the clock or press Alt+↓ to open the picker. Confirm to apply the time, or cancel or press Esc to discard it. `Clock` selects the hour cycle, `Granularity` controls whether seconds appear, and `Minimum` and `Maximum` bound the accepted time.
 

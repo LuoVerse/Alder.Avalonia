@@ -209,7 +209,8 @@
       <Setter Property="Background" Value="{DynamicResource AlderNeutralHover}" />
     </Style>
     <Style Selector="^.ghost, ^:ghost">
-      <Setter Property="Background" Value="Transparent" />
+      <!-- Keep the hover color at zero opacity so the brush transition does not interpolate through transparent white. -->
+      <Setter Property="Background" Value="{DynamicResource AlderToggleGhostBackground}" />
       <Setter Property="Foreground" Value="{DynamicResource AlderInk}" />
     </Style>
     <Style Selector="^.ghost /template/ alder|ButtonTint#Tint, ^:ghost /template/ alder|ButtonTint#Tint">

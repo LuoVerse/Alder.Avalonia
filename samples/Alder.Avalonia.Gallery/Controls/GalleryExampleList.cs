@@ -1,185 +1,137 @@
-using Alder.Avalonia.Controls;
 using Avalonia;
 using Avalonia.Controls;
-using Avalonia.Controls.Presenters;
-using Avalonia.Controls.Templates;
-using Avalonia.Threading;
+using Avalonia.Controls.Primitives;
+using Avalonia.Layout;
 using Avalonia.VisualTree;
 
 namespace Alder.Avalonia.Gallery.Controls;
 
-internal sealed class GalleryExampleList : AlderItemsControl
+/// <summary>Keeps the position and measured height of each deferred example independently.</summary>
+internal sealed class GalleryExampleList : StackPanel
 {
+    private readonly List<Slot> slots = [];
+    private IScrollAnchorProvider? anchors;
+
+    protected override Type StyleKeyOverride => typeof(StackPanel);
+
     public GalleryExampleList()
     {
-        Template = new FuncControlTemplate<GalleryExampleList>((list, scope) =>
-        {
-            var presenter = new ItemsPresenter { Name = "PART_ItemsPresenter", ItemsPanel = list.ItemsPanel };
-            scope.Register(presenter.Name, presenter);
-            return presenter;
-        });
-        ItemsPanel = new FuncTemplate<Panel?>(() => new VirtualizingStackPanel { CacheLength = 0.25 });
+        Spacing = 12;
+        EffectiveViewportChanged += UpdateViewport;
     }
 
-    internal double Spacing { get; init; } = 20;
-
-    internal void Add(Control content)
+    internal void AddSection(string name, Control heading, GalleryExampleSection section, double initialCardHeight)
     {
-        LogicalChildren.Add(content);
-        Items.Add(new Entry(content.Name) { Content = content });
-    }
-
-    internal void Add(Func<Control> create)
-    {
-        Items.Add(new Entry(null, () =>
-        {
-            var content = create();
-            LogicalChildren.Add(content);
-            return content;
-        }));
-    }
-
-    internal void AddSection(string name, Control heading, GalleryExampleSection section)
-    {
-        LogicalChildren.Add(heading);
-        // Keep section-level bindings and resources while using a single virtual panel for the page.
+        // The section owns its cards' data context and resources even when their visuals are offscreen.
         LogicalChildren.Add(section);
-        Items.Add(new Entry(null) { Section = name, Content = heading, BottomSpacing = 12 });
+        heading.Name = name;
+        Children.Add(heading);
         foreach (var template in section.Examples)
         {
-            Items.Add(new Entry(template.Name, () =>
-            {
-                var card = template.CreateCard();
-                section.AttachExample(card);
-                return card;
-            }) { Section = name });
+            if (slots.Count > 0) slots[^1].Margin = new Thickness(0, 0, 0, 8);
+            var slot = new Slot(name, template, section, initialCardHeight);
+            slots.Add(slot);
+            Children.Add(slot);
         }
     }
 
     internal bool RevealSection(string section, string? name, bool showCode)
     {
-        var entries = Items.OfType<Entry>().Where(entry => entry.Section == section);
-        if ((entries.FirstOrDefault(entry => entry.Name == name) ?? entries.FirstOrDefault()) is not { } target)
-            return false;
+        var slot = slots.FirstOrDefault(slot => slot.Section == section && slot.ExampleName == name);
+        Control? target = slot ?? Children.FirstOrDefault(child => child.Name == section);
+        if (target is null) return false;
 
-        if (showCode && target.Realize() is ExampleCard card) card.ShowAxaml();
-        Reveal(target);
+        if (slot is not null)
+        {
+            slot.Mount();
+            if (showCode) slot.Card?.ShowAxaml();
+        }
+        if (this.FindAncestorOfType<GalleryPageScrollViewer>() is { } scroll)
+        {
+            UpdateLayout();
+            if (target.TranslatePoint(default, scroll) is { } position)
+                scroll.Offset += new Vector(0, position.Y - 20);
+
+            // Realize and measure neighboring cards before checking the destination's final position.
+            UpdateLayout();
+            target.BringIntoView(new Rect(0, 0, target.Bounds.Width, 48));
+        }
         return true;
     }
 
-    internal ExampleCard? FindExample(string? name) => Items.OfType<Entry>()
-        .Select(entry => entry.Content).OfType<ExampleCard>().FirstOrDefault(card => card.Name == name);
-
-    internal void Reveal(Control content)
+    protected override void OnDetachedFromVisualTree(VisualTreeAttachmentEventArgs e)
     {
-        if (Items.OfType<Entry>().FirstOrDefault(entry => entry.Content == content) is { } entry)
-            Reveal(entry);
-    }
-
-    internal void RevealLastExample()
-    {
-        if (ItemCount > 0)
-            Reveal((Entry)Items[ItemCount - 1]!);
-    }
-
-    private void Reveal(Entry entry)
-    {
-        int index = Items.IndexOf(entry);
-        if (ItemsPanelRoot is VirtualizingStackPanel { FirstRealizedIndex: < 0 })
+        if (anchors is not null)
         {
-            // A section below the viewport needs a layout pass before its list can scroll to an item.
-            this.BringIntoView(new Rect(0, 0, Bounds.Width, 48));
-            UpdateLayout();
+            foreach (var slot in slots) anchors.UnregisterAnchorCandidate(slot);
+            anchors = null;
+        }
+        base.OnDetachedFromVisualTree(e);
+    }
+
+    private void UpdateViewport(object? sender, EffectiveViewportChangedEventArgs e)
+    {
+        var viewport = e.EffectiveViewport;
+        if (viewport.Height <= 0 || !double.IsFinite(viewport.Top) || !double.IsFinite(viewport.Bottom)) return;
+
+        if (anchors is null && this.FindAncestorOfType<IScrollAnchorProvider>() is { } provider)
+        {
+            anchors = provider;
+            foreach (var slot in slots) provider.RegisterAnchorCandidate(slot);
         }
 
-        ScrollIntoView(index);
-        UpdateLayout();
-        if (ContainerFromIndex(index) is null)
-            ScrollIntoView(index);
-    }
-
-    internal void PreserveExamplePosition(ExampleCard card)
-    {
-        if (this.FindAncestorOfType<ScrollViewer>() is not { } scroll ||
-            card.TranslatePoint(default, scroll) is not { } before) return;
-
-        Dispatcher.UIThread.Post(() =>
+        double ahead = viewport.Height * .5;
+        double retained = viewport.Height;
+        foreach (var slot in slots)
         {
-            if (!this.IsAttachedToVisualTree()) return;
-            // When a code tab changes the card height, the virtual panel can estimate a different visible range.
-            if (!card.IsAttachedToVisualTree()) Reveal(card);
-            if (card.TranslatePoint(default, scroll) is { } after)
-                scroll.Offset += new Vector(0, after.Y - before.Y);
-        }, DispatcherPriority.Loaded);
+            if (slot.Bounds.Bottom >= viewport.Top - ahead && slot.Bounds.Top <= viewport.Bottom + ahead)
+                slot.Mount();
+            else if (slot.Bounds.Bottom < viewport.Top - retained || slot.Bounds.Top > viewport.Bottom + retained)
+                slot.Unmount();
+        }
     }
 
-    protected override Control CreateContainerForItemOverride(object? item, int index, object? recycleKey) =>
-        new Slot(this);
-
-    protected override void PrepareContainerForItemOverride(Control container, object? item, int index)
+    private sealed class Slot(string section, GalleryExampleTemplate template, GalleryExampleSection owner,
+        double initialHeight) : Control
     {
-        var entry = (Entry)item!;
-        var slot = (Slot)container;
-        slot.Margin = new Thickness(0, 0, 0, index == ItemCount - 1 ? 0 : entry.BottomSpacing ?? Spacing);
-        slot.SetContent(entry.Realize());
-    }
+        private double height = initialHeight;
+        internal string Section => section;
+        internal string ExampleName => template.Name;
+        internal ExampleCard? Card { get; private set; }
 
-    protected override void ClearContainerForItemOverride(Control container)
-    {
-        // Recycle the slot and detach its visuals. The cached card keeps its preview and selected tab.
-        ((Slot)container).SetContent(null);
-    }
-
-    private sealed class Entry(string? name, Func<Control>? create = null)
-    {
-        internal string? Name { get; } = name;
-        internal string? Section { get; init; }
-        internal double? BottomSpacing { get; init; }
-        internal Control? Content { get; set; }
-
-        internal Control Realize() => Content ??= create!();
-    }
-
-    private sealed class Slot(GalleryExampleList list) : Control
-    {
-        static Slot()
+        internal void Mount()
         {
-            RequestBringIntoViewEvent.AddClassHandler<Slot>((slot, e) =>
+            if (VisualChildren.Count > 0) return;
+            if (Card is null)
             {
-                if (e.TargetObject == slot)
-                {
-                    // Scroll to the top of a card even when its source code is taller than the viewport.
-                    var target = e.TargetRect;
-                    e.TargetRect = new Rect(target.X, target.Y, target.Width, Math.Min(target.Height, 48));
-                }
-            });
+                Card = template.CreateCard();
+                owner.AttachExample(Card);
+            }
+            VisualChildren.Add(Card);
+            InvalidateMeasure();
         }
 
-        private Control? content;
-
-        internal void SetContent(Control? value)
+        internal void Unmount()
         {
+            if (VisualChildren.Count == 0 || Card!.IsKeyboardFocusWithin) return;
             VisualChildren.Clear();
-            content = value;
-            // Logical ownership stays with the list or section to preserve data, resources, and tab state.
-            if (value is not null) VisualChildren.Add(value);
             InvalidateMeasure();
         }
 
         protected override Size MeasureOverride(Size availableSize)
         {
-            if (content is null) return default;
-            // ScrollIntoView initially measures the destination unconstrained.
-            // Keep wrapping and code height consistent with the current column width.
-            if (!double.IsFinite(availableSize.Width) && list.Bounds.Width > 0)
-                availableSize = new Size(list.Bounds.Width, availableSize.Height);
-            content.Measure(availableSize);
-            return content.DesiredSize;
+            if (VisualChildren.Count > 0)
+            {
+                Card!.Measure(availableSize);
+                height = Card.DesiredSize.Height;
+                return Card.DesiredSize;
+            }
+            return new Size(0, height);
         }
 
         protected override Size ArrangeOverride(Size finalSize)
         {
-            content?.Arrange(new Rect(finalSize));
+            if (VisualChildren.Count > 0) Card!.Arrange(new Rect(finalSize));
             return finalSize;
         }
     }

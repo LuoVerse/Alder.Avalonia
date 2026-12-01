@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net11.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <AlderProject Condition="'$(AlderProject)' == ''">../../src/Alder.Avalonia/Alder.Avalonia.csproj</AlderProject>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Avalonia.Desktop" Version="12.2.0" />
+    <ProjectReference Include="$(AlderProject)" Condition="'$(AlderPackageVersion)' == ''" />
+    <PackageReference Include="Alder.Avalonia" Version="$(AlderPackageVersion)" Condition="'$(AlderPackageVersion)' != ''" />
+  </ItemGroup>
+</Project>

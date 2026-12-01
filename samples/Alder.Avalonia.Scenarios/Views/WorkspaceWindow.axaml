@@ -1,0 +1,46 @@
+<alder:AlderWindow xmlns="https://github.com/avaloniaui"
+                   xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                   xmlns:alder="using:Alder.Avalonia.Controls"
+                   xmlns:views="using:AlderScenarioApp.Views"
+                   xmlns:vm="using:AlderScenarioApp.ViewModels"
+                   x:Class="AlderScenarioApp.Views.WorkspaceWindow"
+                   x:DataType="vm:WorkspaceViewModel"
+                   Title="Project workspace" Width="1000" Height="680"
+                   MinWidth="420" MinHeight="460"
+                   RequestedThemeVariant="{CompiledBinding Settings.RequestedTheme}">
+  <alder:AlderWindow.Resources>
+    <ControlTheme x:Key="RouteItemTheme" TargetType="alder:AlderSidebarItem"
+                  BasedOn="{StaticResource {x:Type alder:AlderSidebarItem}}" x:DataType="vm:WorkspaceRoute">
+      <Setter Property="Icon" Value="{CompiledBinding Icon}" />
+      <Setter Property="RailToolTip" Value="{CompiledBinding Title}" />
+    </ControlTheme>
+  </alder:AlderWindow.Resources>
+  <alder:AlderWindow.DataTemplates>
+    <DataTemplate DataType="vm:WorkItemsViewModel">
+      <views:WorkItemsView />
+    </DataTemplate>
+    <DataTemplate DataType="vm:SettingsViewModel">
+      <views:SettingsView />
+    </DataTemplate>
+  </alder:AlderWindow.DataTemplates>
+  <alder:AlderAppLayout x:Name="Shell" SidebarCollapse="Icon" SidebarWidth="206"
+                        IsSidebarOpen="{CompiledBinding IsSidebarOpen, Mode=TwoWay}"
+                        Padding="0" ScrollMode="Host" Content="{CompiledBinding ActiveRoute.Page}">
+    <alder:AlderAppLayout.Sidebar>
+      <alder:AlderSidebar Header="Project workspace" HeaderIcon="{StaticResource AlderIconCheckCircle}"
+                          SelectedItem="{CompiledBinding ActiveRoute, Mode=TwoWay}">
+        <alder:AlderSidebarMenu ItemsSource="{CompiledBinding Routes}"
+                                ItemContainerTheme="{StaticResource RouteItemTheme}">
+          <alder:AlderSidebarMenu.ItemTemplate>
+            <DataTemplate x:DataType="vm:WorkspaceRoute">
+              <alder:AlderTextBlock Text="{CompiledBinding Title}" />
+            </DataTemplate>
+          </alder:AlderSidebarMenu.ItemTemplate>
+        </alder:AlderSidebarMenu>
+      </alder:AlderSidebar>
+    </alder:AlderAppLayout.Sidebar>
+    <alder:AlderAppLayout.Navbar>
+      <alder:AlderTextBlock Text="{CompiledBinding ActiveRoute.Title}" FontWeight="SemiBold" />
+    </alder:AlderAppLayout.Navbar>
+  </alder:AlderAppLayout>
+</alder:AlderWindow>

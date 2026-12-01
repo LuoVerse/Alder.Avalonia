@@ -88,7 +88,9 @@
           <SolidColorBrush x:Key="AlderOnAccent" Color="#FCFCFC" />
           <SolidColorBrush x:Key="AlderInk" Color="#18181B" />
           <SolidColorBrush x:Key="AlderTabIndicator" Color="#FFFFFF" />
-          <SolidColorBrush x:Key="AlderNeutral" Color="#EBEBEC" />
+          <Color x:Key="AlderNeutralColor">#EBEBEC</Color>
+          <SolidColorBrush x:Key="AlderNeutral" Color="{StaticResource AlderNeutralColor}" />
+          <SolidColorBrush x:Key="AlderToggleGhostBackground" Color="{StaticResource AlderNeutralColor}" Opacity="0" />
           <SolidColorBrush x:Key="AlderNeutralHover" Color="#E1E1E2" />
           <SolidColorBrush x:Key="AlderTertiaryInk" Color="#E618181B" />
           <SolidColorBrush x:Key="AlderBorder" Color="#DDDEE0" />
@@ -125,7 +127,9 @@
           <SolidColorBrush x:Key="AlderOnAccent" Color="#FCFCFC" />
           <SolidColorBrush x:Key="AlderInk" Color="#FCFCFC" />
           <SolidColorBrush x:Key="AlderTabIndicator" Color="#3F3F46" />
-          <SolidColorBrush x:Key="AlderNeutral" Color="#27272A" />
+          <Color x:Key="AlderNeutralColor">#27272A</Color>
+          <SolidColorBrush x:Key="AlderNeutral" Color="{StaticResource AlderNeutralColor}" />
+          <SolidColorBrush x:Key="AlderToggleGhostBackground" Color="{StaticResource AlderNeutralColor}" Opacity="0" />
           <SolidColorBrush x:Key="AlderNeutralHover" Color="#2E2E31" />
           <SolidColorBrush x:Key="AlderTertiaryInk" Color="#E6FCFCFC" />
           <SolidColorBrush x:Key="AlderBorder" Color="#28282C" />
@@ -182,6 +186,7 @@
         <ResourceInclude Source="avares://Alder.Avalonia/Themes/ImageView.axaml" />
         <ResourceInclude Source="avares://Alder.Avalonia/Themes/DatePickers.axaml" />
         <ResourceInclude Source="avares://Alder.Avalonia/Themes/TimePicker.axaml" />
+        <ResourceInclude Source="avares://Alder.Avalonia/Themes/DateTimePicker.axaml" />
         <ResourceInclude Source="avares://Alder.Avalonia/Themes/Disclosure.axaml" />
         <ResourceInclude Source="avares://Alder.Avalonia/Themes/Accordion.axaml" />
         <ResourceInclude Source="avares://Alder.Avalonia/Themes/Breadcrumbs.axaml" />

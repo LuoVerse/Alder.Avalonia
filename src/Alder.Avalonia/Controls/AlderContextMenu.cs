@@ -5,7 +5,6 @@ using Avalonia.Controls.Platform;
 using Avalonia.Controls.Primitives;
 using Avalonia.Controls.Primitives.PopupPositioning;
 using Avalonia.Data;
-using Avalonia.Data.Converters;
 using Avalonia.Input;
 using Avalonia.Interactivity;
 using Avalonia.LogicalTree;
@@ -169,6 +168,7 @@ public sealed class AlderContextMenu : ContextMenu
         motion.Closed();
         var target = requestedTarget ?? (Parent as Popup)?.PlacementTarget;
         var restore = previousFocus ?? target;
+        bool openedByPointer = pointerAnchor is not null;
         requestedTarget = null;
         pointerAnchor = null;
         previousFocus = null;
@@ -176,8 +176,9 @@ public sealed class AlderContextMenu : ContextMenu
 
         if (target is null || restore is not Visual visual || !visual.IsAttachedToVisualTree()) return;
         var focusManager = TopLevel.GetTopLevel(target)?.FocusManager;
-        if (focusManager?.GetFocusedElement() is null)
-            restore.Focus();
+        if (focusManager?.GetFocusedElement() is not null) return;
+        if (openedByPointer) MenuPopupMotion.RestoreFocusWithoutScrolling(restore);
+        else restore.Focus();
     }
 
     private void PublishState(bool isOpen)
@@ -219,11 +220,42 @@ public sealed class AlderContextMenuHeading : Separator
     public string? Text { get => GetValue(TextProperty); set => SetValue(TextProperty, value); }
 }
 
+internal sealed class AlderContextMenuViewport : AlderScrollViewer
+{
+    private TopLevel? host;
+
+    protected override void OnAttachedToVisualTree(VisualTreeAttachmentEventArgs e)
+    {
+        base.OnAttachedToVisualTree(e);
+        host = TopLevel.GetTopLevel(this);
+        if (host is not null) host.PropertyChanged += OnHostPropertyChanged;
+        InvalidateMeasure();
+    }
+
+    protected override void OnDetachedFromVisualTree(VisualTreeAttachmentEventArgs e)
+    {
+        if (host is not null) host.PropertyChanged -= OnHostPropertyChanged;
+        host = null;
+        base.OnDetachedFromVisualTree(e);
+    }
+
+    protected override Size MeasureOverride(Size availableSize)
+    {
+        const double viewportClearance = 24;
+        if (host is not null)
+            availableSize = availableSize.WithHeight(Math.Min(availableSize.Height, Math.Max(0, host.ClientSize.Height - viewportClearance)));
+        return base.MeasureOverride(availableSize);
+    }
+
+    private void OnHostPropertyChanged(object? sender, AvaloniaPropertyChangedEventArgs e)
+    {
+        if (e.Property == TopLevel.ClientSizeProperty) InvalidateMeasure();
+    }
+}
+
 internal static class ContextMenuPlacement
 {
     public static CustomPopupPlacementCallback Submenu { get; } = PlaceSubmenu;
-    public static IValueConverter ViewportHeight { get; } =
-        new FuncValueConverter<double, double>(height => Math.Max(0, height - 24));
 
     private static void PlaceSubmenu(CustomPopupPlacement placement)
     {

@@ -1,0 +1,51 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:alder="using:Alder.Avalonia.Controls"
+             xmlns:vm="using:AlderScenarioApp.ViewModels"
+             x:Class="AlderScenarioApp.Views.WorkItemsView" x:DataType="vm:WorkItemsViewModel">
+  <Grid Margin="16,12,16,16" RowDefinitions="Auto,*,Auto,Auto" RowSpacing="12">
+    <Grid ColumnDefinitions="*,126" ColumnSpacing="8">
+      <alder:AlderSearchField x:Name="Search" FullWidth="True" PlaceholderText="Search work items"
+                              AutomationProperties.Name="Search work items"
+                              Text="{CompiledBinding SearchText, Mode=TwoWay}" />
+      <alder:AlderSelect x:Name="Status" Grid.Column="1" FullWidth="True" AutomationProperties.Name="Filter by status"
+                         ItemsSource="{CompiledBinding StatusFilters}"
+                         SelectedItem="{CompiledBinding StatusFilter, Mode=TwoWay}" />
+    </Grid>
+
+    <!-- The star row gives the table a bounded viewport. The table handles its own scrolling. -->
+    <alder:AlderTable x:Name="WorkItemsTable" Grid.Row="1" AutomationProperties.Name="Work items"
+                      ItemsSource="{CompiledBinding VisibleRows}" RowKeySelector="{CompiledBinding RowKey}"
+                      SelectionMode="Multiple" ShowSelectionCheckboxes="True"
+                      SelectedKeys="{CompiledBinding SelectedKeys, Mode=TwoWay}"
+                      EmptyContent="No work items match these filters.">
+      <alder:AlderTableColumn Key="title" Width="*" MinWidth="132" Header="Work item"
+                             x:DataType="vm:WorkItem" Binding="{CompiledBinding Title}" />
+      <alder:AlderTableColumn Key="status" Width="94" Header="Status"
+                             x:DataType="vm:WorkItem" Binding="{CompiledBinding Status}" />
+    </alder:AlderTable>
+
+    <Border x:Name="Details" Grid.Row="2" Padding="12" CornerRadius="12"
+            Background="{DynamicResource AlderSurface}" BorderBrush="{DynamicResource AlderBorder}" BorderThickness="1"
+            IsVisible="{CompiledBinding HasDetails}">
+      <StackPanel Spacing="4" DataContext="{CompiledBinding Details}" x:DataType="vm:WorkItem">
+        <alder:AlderTextBlock Text="{CompiledBinding Title}" FontWeight="SemiBold" TextWrapping="Wrap" />
+        <alder:AlderTextBlock Text="{CompiledBinding Description}" Foreground="{DynamicResource AlderMuted}" TextWrapping="Wrap" />
+      </StackPanel>
+    </Border>
+
+    <alder:AlderActionBar x:Name="SelectionActions" Grid.Row="3" HorizontalAlignment="Left"
+                          IsOpen="{CompiledBinding HasSelection, Mode=OneWay}"
+                          DismissCommand="{CompiledBinding ClearSelectionCommand}">
+      <alder:AlderActionBar.Prefix>
+        <alder:AlderTextBlock Text="{CompiledBinding SelectionSummary}" />
+      </alder:AlderActionBar.Prefix>
+      <StackPanel Orientation="Horizontal" Spacing="4">
+        <alder:AlderButton x:Name="Complete" Size="Small" Variant="Primary" Content="Complete"
+                           Command="{CompiledBinding CompleteCommand}" />
+        <alder:AlderButton Size="Small" Variant="Ghost" Content="Clear"
+                           Command="{CompiledBinding ClearSelectionCommand}" />
+      </StackPanel>
+    </alder:AlderActionBar>
+  </Grid>
+</UserControl>

@@ -32,6 +32,8 @@ internal sealed class AlderDatePopover : PopupFlyoutBase
         this.calendar = calendar;
         Placement = PlacementMode.BottomEdgeAlignedLeft;
         VerticalOffset = 8;
+        // Keep the shadow margin transparent instead of painting it in a separate popup window.
+        Popup.ShouldUseOverlayLayer = true;
         OverlayDismissEventPassThrough = true;
     }
 

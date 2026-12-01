@@ -33,6 +33,7 @@ internal static class ControlEdgeRenderSmoke
                 VerifyEmojiGlyph(theme, scale);
                 VerifyChartTooltipShadow(theme, scale);
                 VerifyPromptStarterShadow(theme, scale);
+                VerifyGhostToggleHover(theme, scale);
                 VerifyPopoverBackdrop(theme, scale);
                 VerifyHoverCardBackdrop(theme, scale);
                 VerifyNavbarBackdrop(theme, scale);
@@ -40,10 +41,14 @@ internal static class ControlEdgeRenderSmoke
                 VerifyExpandableToolbarBackdrop(theme, scale);
                 VerifyActionBarBackdrop(theme, scale);
                 VerifyMapZoomBackdrop(theme, scale);
+                VerifyFloatingTocTrigger(theme, scale);
                 VerifyFloatingTocBackdrop(theme, scale);
                 VerifyCardBackdrop(theme, scale);
                 VerifyOverflowActionsBackdrop(theme, scale);
+                VerifyDatePickerPopupBackdrop(theme, scale);
                 VerifyTimePickerPopup(theme, scale);
+                VerifyDateTimePickerFocus(theme, scale);
+                VerifyContextMenuScrollBar(theme, scale);
                 VerifyMenuEntrance(theme, scale);
             }
 
@@ -157,6 +162,64 @@ internal static class ControlEdgeRenderSmoke
             int tail = Difference(Read(7), backdrop);
             if (near < 5 || near <= tail)
                 throw new InvalidOperationException($"{name} needs a visible shadow outside its bounds in {theme} at {scale}× (near {near}, tail {tail}).");
+        }
+        finally { window.Close(); }
+    }
+
+    private static void VerifyGhostToggleHover(ThemeVariant theme, double scale)
+    {
+        var button = new AlderToggleButton
+        {
+            Content = "Ghost", Variant = ToggleButtonVariant.Ghost, Width = 116,
+            HorizontalAlignment = HorizontalAlignment.Center, VerticalAlignment = VerticalAlignment.Center
+        };
+        var window = Show(new Grid { Children = { button } }, theme, scale);
+        try
+        {
+            using var initial = Capture(window);
+            var inside = button.TranslatePoint(new Rect(button.Bounds.Size).Center, window)!.Value;
+            var sample = button.TranslatePoint(new Point(13, button.Bounds.Height / 2), window)!.Value;
+            var outside = new Point(12, 80);
+            var rest = Pixel(initial, sample, scale);
+            window.MouseMove(inside);
+            var hover = ReadPixel();
+            if (Difference(rest, hover) < 6)
+                throw new InvalidOperationException($"Ghost ToggleButton did not show a hover fill in {theme} at {scale}×.");
+            window.MouseMove(outside);
+            ReadPixel();
+
+            AlderMotion.SetReduced(window, false);
+            VerifyTransition(inside, rest, hover, "enter");
+            VerifyTransition(outside, hover, rest, "leave");
+
+            SKColor ReadPixel()
+            {
+                using var frame = Capture(window);
+                return Pixel(frame, sample, scale);
+            }
+
+            void VerifyTransition(Point pointer, SKColor from, SKColor to, string direction)
+            {
+                window.MouseMove(pointer);
+                var elapsed = Stopwatch.StartNew();
+                SKColor pixel;
+                do
+                {
+                    pixel = ReadPixel();
+                    if (!Between(pixel.Red, from.Red, to.Red) || !Between(pixel.Green, from.Green, to.Green) ||
+                        !Between(pixel.Blue, from.Blue, to.Blue))
+                        throw new InvalidOperationException(
+                            $"Ghost ToggleButton flashed on pointer {direction} in {theme} at {scale}× ({from} → {pixel} → {to}).");
+                    using var nextFrame = new CancellationTokenSource(TimeSpan.FromMilliseconds(10));
+                    Dispatcher.UIThread.MainLoop(nextFrame.Token);
+                } while (elapsed.ElapsedMilliseconds < 145);
+
+                if (Difference(ReadPixel(), to) > 2)
+                    throw new InvalidOperationException($"Ghost ToggleButton did not settle after pointer {direction} in {theme} at {scale}×.");
+            }
+
+            static bool Between(byte value, byte start, byte end) =>
+                value >= Math.Min(start, end) - 2 && value <= Math.Max(start, end) + 2;
         }
         finally { window.Close(); }
     }
@@ -805,6 +868,45 @@ internal static class ControlEdgeRenderSmoke
         finally { window.Close(); }
     }
 
+    private static void VerifyFloatingTocTrigger(ThemeVariant theme, double scale)
+    {
+        var toc = new AlderFloatingToc
+        {
+            ItemsSource = [new("overview", "Overview"), new("start", "Quick start"), new("api", "API")],
+            ActiveKey = "start", OpenDelay = TimeSpan.Zero, CloseDelay = TimeSpan.Zero,
+            HorizontalAlignment = HorizontalAlignment.Center
+        };
+        var window = Show(toc, theme, scale);
+        try
+        {
+            using var rest = Capture(window);
+            var trigger = toc.GetVisualDescendants().OfType<Button>().Single(part => part.Name == "PART_Trigger");
+            var origin = trigger.TranslatePoint(default, window)!.Value;
+            var pointer = origin + new Vector(trigger.Bounds.Width / 2, 10);
+            var fill = origin + new Vector(trigger.Bounds.Width - 4, 10);
+            var ring = origin + new Vector(-1, trigger.Bounds.Height / 2);
+
+            window.MouseMove(pointer);
+            using var hovered = Capture(window);
+            if (!trigger.IsPointerOver || !toc.IsOpen)
+                throw new InvalidOperationException("Floating TOC did not open on hover.");
+            if (Difference(Pixel(rest, fill, scale), Pixel(hovered, fill, scale)) > 3)
+                throw new InvalidOperationException($"Floating TOC painted a background behind its hovered bars ({theme.Key}, {scale}×).");
+
+            window.MouseMove(new Point(16, 16));
+            using var dismissed = Capture(window);
+            if (toc.IsOpen)
+                throw new InvalidOperationException("Floating TOC did not close after the pointer left.");
+
+            trigger.Focus(NavigationMethod.Tab);
+            using var focused = Capture(window);
+            if (!IsAccent(Pixel(focused, ring, scale)) || IsAccent(Pixel(rest, ring, scale)) ||
+                Difference(Pixel(rest, fill, scale), Pixel(focused, fill, scale)) > 3)
+                throw new InvalidOperationException($"Floating TOC did not draw its keyboard focus outline ({theme.Key}, {scale}×).");
+        }
+        finally { window.Close(); }
+    }
+
     private static void VerifyFloatingTocBackdrop(ThemeVariant theme, double scale)
     {
         var scroll = CreateBackdropScroll();
@@ -1112,7 +1214,10 @@ internal static class ControlEdgeRenderSmoke
     private static void VerifySegmentFocus(ThemeVariant theme, double scale)
     {
         var light = new AlderSegmentItem { Key = "light", Content = "Light" };
-        var dark = new AlderSegmentItem { Key = "dark", Content = "Dark" };
+        var dark = new AlderSegmentItem
+        {
+            Key = "dark", Content = "Dark", Icon = Geometry.Parse("M0,0 H12 V12 H0 Z")
+        };
         var segment = new AlderSegment { Size = AlderSegmentSize.Small, SelectedKey = "light", Items = { light, dark } };
         var start = new AlderButton { Content = "Previous" };
         var panel = new StackPanel { Margin = new Thickness(24), Spacing = 12, Children = { start, segment } };
@@ -1135,8 +1240,31 @@ internal static class ControlEdgeRenderSmoke
             start.Focus();
             window.MouseMove(inside);
             using var hover = Capture(window);
-            if (Pixel(hover, inside, scale) != Pixel(focused, inside, scale))
-                throw new InvalidOperationException($"Segment keyboard focus differed from pointer hover ({theme.Key}, {scale}×).");
+            if (Pixel(hover, inside, scale) != Pixel(rest, inside, scale))
+                throw new InvalidOperationException($"Hover changed the selected Segment indicator ({theme.Key}, {scale}×).");
+
+            foreach (var variant in new[] { AlderSegmentVariant.Default, AlderSegmentVariant.Ghost })
+            {
+                segment.Variant = variant;
+                window.MouseMove(new Point(12, 12));
+                using var unselectedRest = Capture(window);
+                var icon = dark.GetVisualDescendants().OfType<Control>().Single(control => control.Name == "Icon");
+                var iconCenter = icon.TranslatePoint(new Rect(icon.Bounds.Size).Center, window)!.Value;
+                var background = dark.TranslatePoint(new Point(dark.Bounds.Width / 2, 4), window)!.Value;
+                var surface = Pixel(unselectedRest, background, scale);
+                var restContrast = Difference(Pixel(unselectedRest, iconCenter, scale), surface);
+                window.MouseMove(iconCenter);
+                using var unselectedHover = Capture(window);
+                var hoverContrast = Difference(Pixel(unselectedHover, iconCenter, scale), surface);
+                if (Pixel(unselectedHover, background, scale) != surface || restContrast < 10 ||
+                    Math.Abs(hoverContrast - restContrast * .7) > 4 || !Equals(segment.SelectedKey, "light"))
+                    throw new InvalidOperationException($"Hover must fade Segment content without painting a background ({variant}, {theme.Key}, {scale}×).");
+
+                window.MouseMove(new Point(12, 12));
+                using var afterExit = Capture(window);
+                if (Pixel(afterExit, iconCenter, scale) != Pixel(unselectedRest, iconCenter, scale))
+                    throw new InvalidOperationException($"Segment content did not recover after the pointer left ({variant}, {theme.Key}, {scale}×).");
+            }
         }
         finally { window.Close(); }
     }
@@ -1208,6 +1336,19 @@ internal static class ControlEdgeRenderSmoke
                 if (pixel.Blue - pixel.Red > 12)
                     throw new InvalidOperationException($"Color Area leaked its blue base along the dark edge ({theme.Key}, {scale}×): {pixel}.");
             }
+
+            var sample = new Point(area.Bounds.Width * .82, area.Bounds.Height * .18);
+            var before = Pixel(frame, area.TranslatePoint(sample, window)!.Value, scale);
+            if (before.Blue - before.Red < 80)
+                throw new InvalidOperationException($"Color Area is missing its blue gradient ({theme.Key}, {scale}×): {before}.");
+
+            preview.Child = null;
+            using (Capture(window)) { }
+            preview.Child = area;
+            using var reattached = Capture(window);
+            var after = Pixel(reattached, area.TranslatePoint(sample, window)!.Value, scale);
+            if (Difference(before, after) > 4)
+                throw new InvalidOperationException($"Color Area changed after reattaching ({theme.Key}, {scale}×): {before} -> {after}.");
         }
         finally { window.Close(); }
     }
@@ -1605,6 +1746,98 @@ internal static class ControlEdgeRenderSmoke
         finally { window.Close(); }
     }
 
+    private static void VerifyDateTimePickerFocus(ThemeVariant theme, double scale)
+    {
+        var picker = new AlderDateTimePicker
+        {
+            HorizontalAlignment = HorizontalAlignment.Left,
+            Value = new DateTime(2026, 11, 28, 9, 30, 0)
+        };
+        var previous = new AlderButton { Content = "Previous" };
+        var content = new StackPanel { Margin = new Thickness(16), Spacing = 8, Children = { previous, picker } };
+        var window = Show(new AlderScrollViewer { Content = content }, theme, scale);
+        window.Width = 480;
+        try
+        {
+            foreach (int width in new[] { 420, 245 })
+            {
+                picker.Width = width;
+                previous.Focus();
+                using var rest = Capture(window);
+                var date = picker.GetVisualDescendants().OfType<AlderDatePicker>().Single();
+                var time = picker.GetVisualDescendants().OfType<AlderTimePicker>().Single();
+                bool wrapped = time.TranslatePoint(default, picker)!.Value.Y > date.TranslatePoint(default, picker)!.Value.Y;
+                if (wrapped != (width == 245))
+                    throw new InvalidOperationException($"DateTimePicker layout did not match its {width} DIP width.");
+
+                foreach (AlderTemporalInput field in new AlderTemporalInput[] { date, time })
+                {
+                    field.Focus(NavigationMethod.Tab);
+                    using var focused = Capture(window);
+                    var bounds = new Rect(field.TranslatePoint(default, window)!.Value, field.Bounds.Size);
+                    Point[] outside =
+                    [
+                        new(bounds.Left - 1, bounds.Center.Y), new(bounds.Center.X, bounds.Top - 1),
+                        new(bounds.Right + 1, bounds.Center.Y), new(bounds.Center.X, bounds.Bottom + 1)
+                    ];
+                    var colors = outside.Select(point => Pixel(focused, point, scale)).ToArray();
+                    if (!field.IsKeyboardFocusWithin || colors.Any(color => !IsAccent(color)) ||
+                        outside.Any(point => IsAccent(Pixel(rest, point, scale))))
+                        throw new InvalidOperationException(
+                            $"{field.GetType().Name} did not draw its complete focus ring ({theme.Key}, {scale}×, {width} DIP): {string.Join(", ", colors)}.");
+                }
+            }
+        }
+        finally { window.Close(); }
+    }
+
+    private static void VerifyDatePickerPopupBackdrop(ThemeVariant theme, double scale)
+    {
+        var date = new AlderDatePicker { Value = new DateOnly(2026, 11, 29) };
+        var range = new AlderDateRangePicker();
+        Verify(date, date.OpenCalendar, date.CloseCalendar);
+        Verify(range, range.OpenCalendar, range.CloseCalendar);
+
+        void Verify(Control picker, Action open, Action close)
+        {
+            picker.HorizontalAlignment = HorizontalAlignment.Left;
+            picker.VerticalAlignment = VerticalAlignment.Top;
+            var window = Show(new Border
+            {
+                Background = new SolidColorBrush(Color.Parse("#506987")),
+                Padding = new Thickness(52, 32, 16, 16),
+                Child = picker
+            }, theme, scale);
+            window.Width = 420;
+            window.Height = 460;
+            try
+            {
+                using var closed = Capture(window);
+                open();
+                using var opened = Capture(window);
+                var calendar = window.GetVisualDescendants().OfType<AlderCalendarBase>().Single();
+                if (calendar.FindAncestorOfType<OverlayPopupHost>()?.Parent is not Popup { ShouldUseOverlayLayer: true })
+                    throw new InvalidOperationException($"{picker.GetType().Name} allows a separate native popup to paint its shadow margin.");
+
+                var frame = calendar.GetVisualAncestors().OfType<Border>().First(border => border.CornerRadius == new CornerRadius(22));
+                var bounds = new Rect(frame.TranslatePoint(default, window)!.Value, frame.Bounds.Size);
+                var marginCorner = bounds.TopLeft - new Vector(22, 18);
+                if (Difference(Pixel(closed, marginCorner, scale), Pixel(opened, marginCorner, scale)) > 3)
+                    throw new InvalidOperationException($"{picker.GetType().Name} painted its shadow margin ({theme.Key}, {scale}×).");
+                frame.BoxShadow = default;
+                using var unshadowed = Capture(window);
+                VerifyBackdropShadow(picker.GetType().Name, unshadowed, opened, bounds, theme, scale);
+
+                close();
+                using var dismissed = Capture(window);
+                if (calendar.IsAttachedToVisualTree() ||
+                    Difference(Pixel(closed, bounds.Center, scale), Pixel(dismissed, bounds.Center, scale)) > 3)
+                    throw new InvalidOperationException($"{picker.GetType().Name} left its calendar surface visible after closing.");
+            }
+            finally { window.Close(); }
+        }
+    }
+
     private static void VerifyTimePickerPopup(ThemeVariant theme, double scale)
     {
         var picker = new AlderTimePicker { Value = new TimeOnly(13, 20, 30), DisplayFormat = "h:mm:ss tt" };
@@ -1648,6 +1881,91 @@ internal static class ControlEdgeRenderSmoke
                 throw new InvalidOperationException("The time picker did not commit and close after confirmation.");
         }
         finally { window.Close(); }
+    }
+
+    private static void VerifyContextMenuScrollBar(ThemeVariant theme, double scale)
+    {
+        var branch = new AlderMenuItem { Header = "More actions" };
+        var menu = new AlderContextMenu { Items = { branch } };
+        for (int i = 0; i < 24; i++)
+        {
+            menu.Items.Add(CreateItem(i));
+            branch.Items.Add(CreateItem(i));
+        }
+
+        var trigger = new AlderButton { Content = "Open menu", ContextMenu = menu };
+        var window = Show(new StackPanel { Margin = new Thickness(28, 32), Children = { trigger } }, theme, scale);
+        window.Width = 560;
+        window.Height = 540;
+        try
+        {
+            using var ready = Capture(window);
+            menu.Open(trigger);
+            using var rootOpen = Capture(window);
+            var root = menu.GetVisualDescendants().OfType<Border>().Single(border => border.Name == "Surface");
+            VerifyEnds(root);
+            ((AlderScrollViewer)root.Child!).ScrollToHome();
+            using var rootStart = Capture(window);
+            var popup = branch.GetVisualDescendants().OfType<Popup>().Single(part => part.Name == "PART_Popup");
+            branch.IsSubMenuOpen = true;
+            using var submenuOpen = Capture(window);
+            VerifyEnds((Border)popup.Child!);
+        }
+        finally { window.Close(); }
+
+        static AlderMenuItem CreateItem(int index) => new()
+        {
+            Header = $"Action {index}",
+            InputGesture = new KeyGesture(Key.Enter, KeyModifiers.Control),
+            ToggleType = MenuItemToggleType.CheckBox,
+            IsChecked = true
+        };
+
+        void VerifyEnds(Border surface)
+        {
+            var scroll = surface.GetVisualChildren().OfType<AlderScrollViewer>().Single();
+            var viewport = scroll.GetVisualDescendants().OfType<ScrollContentPresenter>()
+                .Single(presenter => ReferenceEquals(presenter.TemplatedParent, scroll));
+            var bar = scroll.GetVisualDescendants().OfType<ScrollBar>()
+                .Single(part => part.Name == "PART_VerticalScrollBar" && ReferenceEquals(part.TemplatedParent, scroll));
+            var thumb = bar.GetVisualDescendants().OfType<Border>().Single(part => part.Name == "ThumbFill");
+            foreach (bool atEnd in new[] { false, true })
+            {
+                if (atEnd) scroll.ScrollToEnd();
+                else scroll.ScrollToHome();
+                using var frame = Capture(window);
+                if (!bar.IsVisible || scroll.ScrollBarMaximum.Y <= 0 ||
+                    Math.Abs(scroll.Offset.Y - (atEnd ? scroll.ScrollBarMaximum.Y : 0)) > 1)
+                    throw new InvalidOperationException("The Context Menu could not reach an end of its scroll range.");
+
+                var bounds = BoundsInWindow(surface);
+                var fill = BoundsInWindow(thumb);
+                var viewportBounds = BoundsInWindow(viewport);
+                int x = (int)(fill.Center.X * scale);
+                int y = (int)(fill.Center.Y * scale);
+                thumb.Opacity = 0;
+                using var withoutThumb = Capture(window);
+                thumb.Opacity = 1;
+
+                var width = Enumerable.Range((int)Math.Floor(viewportBounds.Right * scale), (int)Math.Ceiling(22 * scale))
+                    .Where(column => Changed(column, y)).ToArray();
+                int firstRow = y;
+                while (firstRow > 0 && Changed(x, firstRow - 1)) firstRow--;
+                int lastRow = y;
+                while (lastRow < frame.Height - 1 && Changed(x, lastRow + 1)) lastRow++;
+                if (width.Length / scale is < 2 or > 4 || firstRow == lastRow ||
+                    fill.Left - viewportBounds.Right < 4 || width[0] / scale < viewportBounds.Right + 3.5 ||
+                    firstRow / scale < bounds.Top + 13 || lastRow / scale >= bounds.Bottom - 13)
+                    throw new InvalidOperationException(
+                        $"Context Menu thumb overlaps content, is too wide, or crosses an end inset ({theme.Key}, {scale}×, end={atEnd}). " +
+                        $"Surface {bounds}, viewport {viewportBounds}, thumb {fill}, painted width {width.Length / scale:F1}, " +
+                        $"first painted column {width.FirstOrDefault(-1)}, painted thumb rows {firstRow}–{lastRow}.");
+
+                bool Changed(int column, int row) => Difference(frame.GetPixel(column, row), withoutThumb.GetPixel(column, row)) > 4;
+            }
+        }
+
+        Rect BoundsInWindow(Control element) => new(element.TranslatePoint(default, window)!.Value, element.Bounds.Size);
     }
 
     private static void VerifyMenuEntrance(ThemeVariant theme, double scale)

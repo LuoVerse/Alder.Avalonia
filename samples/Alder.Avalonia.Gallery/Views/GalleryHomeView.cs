@@ -43,8 +43,7 @@ internal sealed class GalleryHomeView : UserControl
                         [!TextBox.PlaceholderTextProperty] = Resource("HomeSearchPlaceholder")
                     }), new("Input", "SampleUsage", "Input"), secondary: ("SearchField", new("Input", SectionName: "SearchField"))),
                 Tile("Checkbox", Stack(6, Check("HomeCheckLayout", true), Check("HomeCheckSync", false), Check("HomeCheckPartial", null)),
-                    new("Checkbox", "SampleUsage"))),
-            Columns("*,*,*",
+                    new("Checkbox", "SampleUsage")),
                 Tile("HomeTileProgress", Progress(), new("Progress", "SampleBasic", "ProgressBar"),
                     secondary: ("Slider", new("Slider", "SampleVolume"))),
                 Tile("HomeTileIdentity", Identity(), new("Avatar", SectionName: "Avatar"),
@@ -62,48 +61,56 @@ internal sealed class GalleryHomeView : UserControl
         Content = page;
     }
 
-    private Control BuildNavigation() =>
-        Section("HomeFormsAndNavigation",
-            Columns("*,*,*",
-                Stack(14,
-                    Tile("Segment", Segment(), new("Segment", "SampleBasic"), minHeight: 112),
-                    Tile("Tabs", Inline(new TabsExample { DataContext = new TabsViewModel() }, "SampleUsage"),
-                        new("Tabs", "SampleUsage", "Tabs"), minHeight: 190)),
-                Stack(14,
-                    Tile("Autocomplete", Inline(new AutocompleteExample { DataContext = new AutocompleteViewModel() }, "SampleUsage"),
-                        new("Autocomplete", "SampleUsage"), minHeight: 168),
-                    Tile("DatePicker", DatePicker(), new("DateAndTime", "SampleScheduleAnAppointment", "DatePicker"), minHeight: 134)),
-                Tile("HomeTileColors", Stack(10,
-                        Inline(new ColorAreaExample { DataContext = new ColorsViewModel() }, "SampleUsage"),
-                        Inline(new ColorPickerExample { DataContext = new ColorsViewModel() }, "SampleColorPickerFields")),
-                    new("ColorArea", "SampleUsage"), secondary: ("ColorPicker", new("ColorPicker", "SampleColorPickerFields")))));
+    private Control BuildNavigation()
+    {
+        var picker = Inline(new ColorPickerExample { DataContext = new ColorsViewModel() }, "SampleColorPickerFields");
+        picker.VerticalAlignment = VerticalAlignment.Center;
+        var colorPreviews = Wrap(Inline(new ColorAreaExample { DataContext = new ColorsViewModel() }, "SampleUsage"), picker);
+        colorPreviews.HorizontalAlignment = HorizontalAlignment.Center;
+        colorPreviews.ItemSpacing = 20;
+        return Section("HomeFormsAndNavigation",
+            Columns("*,*",
+                Tile("Segment", Segment(), new("Segment", "SampleBasic")),
+                Tile("DatePicker", DatePicker(), new("DateAndTime", "SampleScheduleAnAppointment", "DatePicker")),
+                Tile("Tabs", Inline(new TabsExample { DataContext = new TabsViewModel() }, "SampleUsage"),
+                    new("Tabs", "SampleUsage", "Tabs")),
+                Tile("Autocomplete", Inline(new AutocompleteExample { DataContext = new AutocompleteViewModel() }, "SampleUsage", minHeight: 0),
+                    new("Autocomplete", "SampleUsage"))),
+            Tile("HomeTileColors", colorPreviews,
+                new("ColorArea", "SampleUsage"), secondary: ("ColorPicker", new("ColorPicker", "SampleColorPickerFields"))));
+    }
 
     private Control BuildData()
     {
         var actionBar = new ActionBarExample();
         var employees = ((ActionBarViewModel)actionBar.DataContext!).Employees;
         employees.SetInitialSelection(employees.Rows[1], employees.Rows[3]);
+        // Give the virtualized tree its own viewport so realized rows cannot resize the home page.
+        const double treeHeight = 440;
+        var fileTree = Inline(new FileTreeExample(), "Icons", maxHeight: treeHeight, minHeight: treeHeight);
         return Section("NavGroupDataDisplay",
             Columns("1.7*,*",
                 Tile("HomeTileGridActions", Inline(actionBar, "DataGridExample"), new("ActionBar", "DataGridExample"),
                     secondary: ("DataGrid", new("DataGrid", "SampleUsers"))),
-                Stack(14,
-                    Tile("FileTree", Inline(new FileTreeExample(), "Icons"), new("FileTree", "Icons")),
-                    Tile("EmptyState", Inline(new EmptyStateExample(), "Minimal"), new("EmptyState", "Minimal")))),
-            Columns("*,*",
+                Tile("FileTree", fileTree, new("FileTree", "Icons"))),
+            Columns("1.2*,1.2*,0.85*",
                 Tile("AreaChart", Inline(new AreaChartExample { DataContext = new ChartViewModel() }, "SampleUsage"), new("AreaChart", "SampleUsage")),
-                Tile("BarChart", Inline(new BarChartExample { DataContext = new ChartViewModel() }, "SampleUsage"), new("BarChart", "SampleUsage"))));
+                Tile("BarChart", Inline(new BarChartExample { DataContext = new ChartViewModel() }, "SampleUsage"), new("BarChart", "SampleUsage")),
+                Tile("EmptyState", Inline(new EmptyStateExample(), "Minimal"), new("EmptyState", "Minimal"))));
     }
 
-    private Control BuildAdvanced() =>
-        Section("HomeAdvanced",
+    private Control BuildAdvanced()
+    {
+        var holo = Tile("HoloCard", Inline(new HoloCardExample { DataContext = new HoloCardViewModel() }, "Usage", 245), new("HoloCard", "Usage"));
+        var hover = Tile("HoverCard", Inline(new HoverCardExample { DataContext = new HoverCardViewModel() }, "Usage", 143), new("HoverCard", "Usage"));
+        var companions = new Grid { RowDefinitions = new("Auto,*"), RowSpacing = 14, Children = { holo, hover } };
+        Grid.SetRow(hover, 1);
+        return Section("HomeAdvanced",
             Tile("Agenda", Inline(new AgendaExample(), "SampleAgenda"), new("Agenda", "SampleAgenda")),
             Columns("*,*",
-                Tile("Carousel", Inline(new CarouselExample(), "ProductExample"), new("Carousel", "ProductExample")),
-                Stack(14,
-                    Tile("HoloCard", Inline(new HoloCardExample { DataContext = new HoloCardViewModel() }, "Usage", 245), new("HoloCard", "Usage")),
-                    Tile("HoverCard", Inline(new HoverCardExample { DataContext = new HoverCardViewModel() }, "Usage", 143), new("HoverCard", "Usage")))),
+                Tile("Carousel", Inline(new CarouselExample(), "ProductExample"), new("Carousel", "ProductExample")), companions),
             Tile("FloatingToc", Inline(new FloatingTocExample(), "InPage", 300), new("FloatingToc", "InPage")));
+    }
 
     private void KeepPreviewScrollLocal(object? sender, RequestBringIntoViewEventArgs e)
     {
@@ -286,22 +293,26 @@ internal sealed class GalleryHomeView : UserControl
             [!AutomationProperties.NameProperty] = Resource("HomeProjectDate")
         }, Label("HomeDateHint", 12, muted: true));
 
-    private static Control Inline(UserControl view, string name, double? maxHeight = null)
+    private static Control Inline(UserControl view, string name, double? maxHeight = null, double? minHeight = null)
     {
         var featured = view.FindControl<ExampleCard>(name) ?? throw new InvalidOperationException($"Missing home preview {name}.");
         foreach (var card in view.GetLogicalDescendants().OfType<ExampleCard>())
             if (!ReferenceEquals(card, featured)) card.IsVisible = false;
         featured.Classes.Add("inline-preview");
-        if (maxHeight is { } limit && featured.Preview is Control preview)
+        if (featured.Preview is Control preview)
         {
-            preview.MaxHeight = limit;
-            if (preview.MinHeight > limit) preview.MinHeight = limit;
-            if (preview.Height > limit) preview.Height = limit;
+            if (minHeight is { } minimum) preview.MinHeight = minimum;
+            if (maxHeight is { } limit)
+            {
+                preview.MaxHeight = limit;
+                if (preview.MinHeight > limit) preview.MinHeight = limit;
+                if (preview.Height > limit) preview.Height = limit;
+            }
         }
         return view;
     }
 
-    private AlderCard Tile(string title, Control preview, GalleryHomeLink link, double minHeight = 0,
+    private AlderCard Tile(string title, Control preview, GalleryHomeLink link,
         (string Label, GalleryHomeLink Link)? secondary = null)
     {
         var button = new AlderButton
@@ -316,7 +327,11 @@ internal sealed class GalleryHomeView : UserControl
         heading.VerticalAlignment = VerticalAlignment.Center;
         var header = new Grid { ColumnDefinitions = new("*,Auto"), ColumnSpacing = 8, Children = { heading, button } };
         Grid.SetColumn(button, 1);
-        var card = new AlderCard { Header = header, Content = preview, Padding = new Thickness(18), Spacing = 10, MinHeight = minHeight };
+        var card = new AlderCard
+        {
+            Header = header, Content = preview, Padding = new Thickness(18), Spacing = 10,
+            VerticalContentAlignment = VerticalAlignment.Center
+        };
         if (secondary is { } entry)
         {
             var more = Button(entry.Label, ButtonVariant.Ghost);
@@ -336,14 +351,16 @@ internal sealed class GalleryHomeView : UserControl
 
     private static Grid Columns(string wideWidths, params Control[] children)
     {
+        var wideColumns = new ColumnDefinitions(wideWidths);
+        int maxColumns = wideColumns.Count;
         var grid = new Grid { ColumnSpacing = 14, RowSpacing = 14 };
         grid.Children.AddRange(children);
         int activeColumns = 0;
-        Layout(children.Length);
+        Layout(maxColumns);
         grid.SizeChanged += (_, e) =>
         {
             var width = e.NewSize.Width;
-            Layout(width < 610 ? 1 : children.Length == 3 && width < 890 ? 2 : children.Length);
+            Layout(width < 610 ? 1 : maxColumns == 3 && width < 890 ? 2 : maxColumns);
         };
         return grid;
 
@@ -351,7 +368,7 @@ internal sealed class GalleryHomeView : UserControl
         {
             if (count == activeColumns) return;
             activeColumns = count;
-            grid.ColumnDefinitions = count == children.Length ? new(wideWidths) : new(count == 1 ? "*" : "*,*");
+            grid.ColumnDefinitions = count == maxColumns ? wideColumns : new(count == 1 ? "*" : "*,*");
             grid.RowDefinitions.Clear();
             for (int i = 0; i < (children.Length + count - 1) / count; i++)
                 grid.RowDefinitions.Add(new(GridLength.Auto));
@@ -359,6 +376,7 @@ internal sealed class GalleryHomeView : UserControl
             {
                 Grid.SetRow(children[i], i / count);
                 Grid.SetColumn(children[i], i % count);
+                Grid.SetColumnSpan(children[i], i == children.Length - 1 ? count - i % count : 1);
             }
         }
     }

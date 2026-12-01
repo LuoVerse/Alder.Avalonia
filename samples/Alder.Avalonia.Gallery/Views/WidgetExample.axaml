@@ -407,7 +407,7 @@
         <Border Container.Name="WidgetTeam" Container.Sizing="Width" MaxWidth="652" Padding="6,10">
           <alder:AlderWidget Title="{DynamicResource GalleryText.ProWidgetTeamMembers}" ContentPadding="0" ClipContent="True">
             <alder:AlderWidget.Actions><alder:AlderTextBlock Classes="widgetCaption" Text="{DynamicResource GalleryText.ProWidgetMemberCount}" /></alder:AlderWidget.Actions>
-            <alder:AlderTable ItemsSource="{CompiledBinding Team}" Variant="Secondary" ShowColumnHeaders="False">
+            <alder:AlderTable Height="180" ItemsSource="{CompiledBinding Team}" Variant="Secondary" ShowColumnHeaders="False">
               <alder:AlderTableColumn x:DataType="vm:WidgetTeamMember" Header="{DynamicResource GalleryText.ProWidgetColName}" Binding="{CompiledBinding Name}" Width="1.785*" MinWidth="88" />
               <alder:AlderTableColumn x:DataType="vm:WidgetTeamMember" Header="{DynamicResource GalleryText.ProWidgetColRole}" Binding="{CompiledBinding Role}" Width=".915*" MinWidth="40" />
               <alder:AlderTableColumn x:DataType="vm:WidgetTeamMember" Header="{DynamicResource GalleryText.ProWidgetColStatus}" Binding="{CompiledBinding Status}" Width="1.3*" MinWidth="55" />
@@ -417,7 +417,7 @@
         </Border>
       </g:ExampleCard.Preview>
       <g:ExampleCard.CSharpSource><![CDATA[
-        var table = new AlderTable { ItemsSource = model.Team, Variant = TableVariant.Secondary, ShowColumnHeaders = false };
+        var table = new AlderTable { Height = 180, ItemsSource = model.Team, Variant = TableVariant.Secondary, ShowColumnHeaders = false };
         table.Columns.Add(new AlderTableColumn { Header = "Name", Width = new GridLength(1.785, GridUnitType.Star), MinWidth = 88, Binding = CompiledBinding.Create((WidgetTeamMember member) => member.Name) });
         table.Columns.Add(new AlderTableColumn { Header = "Role", Width = new GridLength(.915, GridUnitType.Star), MinWidth = 40, Binding = CompiledBinding.Create((WidgetTeamMember member) => member.Role) });
         table.Columns.Add(new AlderTableColumn { Header = "Status", Width = new GridLength(1.3, GridUnitType.Star), MinWidth = 55, Binding = CompiledBinding.Create((WidgetTeamMember member) => member.Status) });

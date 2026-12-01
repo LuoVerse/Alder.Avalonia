@@ -44,6 +44,11 @@ public sealed class AgendaViewModel : GalleryViewModel
 
         initialEvents = Events.ToArray();
         EditCommand = ReactiveCommand.Create<AlderAgendaEdit>(Edit);
+        BeginEdit = ReactiveCommand.Create(() =>
+        {
+            if (ActiveEdit is null && FindEditableSelection() is { } item)
+                ActiveEdit = new AgendaEventDraft(item, Save, Cancel);
+        });
         Reset = ReactiveCommand.Create(RestoreInitialState);
         PropertyChanged += (_, args) =>
         {
@@ -59,14 +64,52 @@ public sealed class AgendaViewModel : GalleryViewModel
 
     public ObservableCollection<AlderAgendaEvent> Events { get => field; private set => this.RaiseAndSetIfChanged(ref field, value); } = [];
     public ICommand EditCommand { get; }
+    public ICommand BeginEdit { get; }
     public ICommand Reset { get; }
     public DateOnly? Date { get => field; set => this.RaiseAndSetIfChanged(ref field, value); }
     public AlderCalendarView View { get => field; set => this.RaiseAndSetIfChanged(ref field, value); } = AlderCalendarView.Week;
-    public string? SelectedEventId { get => field; set => this.RaiseAndSetIfChanged(ref field, value); }
+    public string? SelectedEventId
+    {
+        get => field;
+        set
+        {
+            if (field == value) return;
+            this.RaiseAndSetIfChanged(ref field, value);
+            Cancel();
+            this.RaisePropertyChanged(nameof(CanEditSelectedEvent));
+        }
+    }
     public bool IsAllDayExpanded { get => field; set => this.RaiseAndSetIfChanged(ref field, value); } = true;
+    public AgendaEventDraft? ActiveEdit
+    {
+        get => field;
+        private set
+        {
+            if (field == value) return;
+            this.RaiseAndSetIfChanged(ref field, value);
+            this.RaisePropertyChanged(nameof(CanEditSelectedEvent));
+        }
+    }
+    public bool CanEditSelectedEvent => ActiveEdit is null && FindEditableSelection() is not null;
+
+    private AlderAgendaEvent? FindEditableSelection() =>
+        Events.FirstOrDefault(item => item.Id == SelectedEventId && !item.IsAllDay && !item.IsReadOnly);
+
+    private void Save(AgendaEventDraft draft)
+    {
+        if (ActiveEdit != draft || draft.Start is not { } start || draft.End is not { } end || end <= start ||
+            FindEditableSelection() is not { } item || item.Id != draft.Id) return;
+
+        Events[Events.IndexOf(item)] = item with { Start = start, End = end };
+        if (start.Date != item.Start.Date) Date = DateOnly.FromDateTime(start);
+        Cancel();
+    }
+
+    private void Cancel() => ActiveEdit = null;
 
     private void RestoreInitialState()
     {
+        Cancel();
         SelectedEventId = null;
         Date = initialDate;
         View = AlderCalendarView.Week;
@@ -100,13 +143,54 @@ public sealed class AgendaViewModel : GalleryViewModel
         if (edit.Event is not { IsReadOnly: false } item) return;
         int index = Events.IndexOf(item);
         if (index < 0) return;
+        if (ActiveEdit?.Id == item.Id) Cancel();
         if (edit.Kind == AlderAgendaEditKind.Delete)
         {
             Events.RemoveAt(index);
             titleKeys.Remove(item.Id);
+            if (SelectedEventId == item.Id) SelectedEventId = null;
         }
         else Events[index] = item with { Start = edit.Start, End = edit.End };
     }
 
     private static DateTime At(DateOnly day, int hour, int minute) => day.ToDateTime(new TimeOnly(hour, minute));
+}
+
+public sealed class AgendaEventDraft : ReactiveObject
+{
+    internal AgendaEventDraft(AlderAgendaEvent item, Action<AgendaEventDraft> save, Action cancel)
+    {
+        Id = item.Id;
+        Title = item.Title;
+        Start = item.Start;
+        End = item.End;
+        Save = ReactiveCommand.Create(() => save(this));
+        Cancel = ReactiveCommand.Create(cancel);
+    }
+
+    internal string Id { get; }
+    public string Title { get; }
+    public ICommand Save { get; }
+    public ICommand Cancel { get; }
+    public DateTime? Start
+    {
+        get => field;
+        set
+        {
+            this.RaiseAndSetIfChanged(ref field, value);
+            this.RaisePropertyChanged(nameof(HasValidRange));
+        }
+    }
+
+    public DateTime? End
+    {
+        get => field;
+        set
+        {
+            this.RaiseAndSetIfChanged(ref field, value);
+            this.RaisePropertyChanged(nameof(HasValidRange));
+        }
+    }
+
+    public bool HasValidRange => Start < End;
 }

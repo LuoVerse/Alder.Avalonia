@@ -22,7 +22,7 @@ GitHub Actions builds and deploys the browser Gallery to GitHub Pages when chang
 
 ## Run the desktop Gallery
 
-Download a desktop build from GitHub Releases or run it from source with the .NET 11 SDK. The solution targets `net11.0` and uses Avalonia 12.2.0. [GitHub Releases](https://github.com/LuoVerse/Alder.Avalonia/releases)
+Download a Native AOT Gallery for Windows, macOS, or Linux from GitHub Releases. To run from source, use the .NET 11 SDK. The solution targets `net11.0` and uses Avalonia 12.2.0. [GitHub Releases](https://github.com/LuoVerse/Alder.Avalonia/releases)
 
 ```sh
 dotnet run --project samples/Alder.Avalonia.Gallery
@@ -34,10 +34,10 @@ In Data Views → Workflow Editor, edit approval steps, countersignatures, and c
 
 ## Use in an Avalonia app
 
-The current stable version is 2.0.0. Install 2.0.1-preview to try the latest controls and fixes. [Stable package](https://www.nuget.org/packages/Alder.Avalonia/2.0.0) · [Preview package](https://www.nuget.org/packages/Alder.Avalonia/2.0.1-preview)
+The current stable version is 2.0.1. [NuGet package](https://www.nuget.org/packages/Alder.Avalonia/2.0.1)
 
 ```sh
-dotnet package add Alder.Avalonia --version 2.0.1-preview
+dotnet package add Alder.Avalonia --version 2.0.1
 ```
 
 Load `AlderTheme` in `App.axaml` and use `AlderWindow` for desktop windows. If your app also uses built-in Avalonia windows or controls, load their host theme before `AlderTheme`.
@@ -99,10 +99,12 @@ Write builds, screenshot probes, and local benchmark results outside the checkou
 
 ## Documentation
 
-- [2.0.1-preview release notes](docs/releases/2.0.1-preview.md)
+- [2.0.1 release notes](docs/releases/2.0.1.md)
 - [2.0.0 release and migration notes](docs/releases/2.0.0.md)
 - [NuGet installation and setup](docs/NuGet.md)
 - [Design system](DESIGN.md)
+- [AI documentation index](llms.txt) and [instructions for other workspaces](docs/AI-USAGE.md)
+- [Scenario selection and runnable pages](docs/SCENARIOS.md)
 - [Component catalog and usage contracts](docs/COMPONENTS.md)
 - [Integration guides](docs/COMPONENTS.md#integration-guides)
 - [Rich Text Editor construction, saving, and reloading](docs/guides/rich-text-editor.md)

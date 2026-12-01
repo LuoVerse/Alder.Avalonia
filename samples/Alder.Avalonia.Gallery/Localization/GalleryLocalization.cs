@@ -49,7 +49,7 @@ internal sealed class GalleryLocalization
         "ImageViewEmpty", "ImageViewZoomIn", "ImageViewZoomOut", "ImageViewFit", "ImageViewFitImage", "ImageViewActual",
         "ImageViewOpen", "ImageViewClose", "ImageViewPrevious", "ImageViewNext",
         "RequiredField",
-        "OpenTimePicker", "TimePickerOutOfRange",
+        "OpenTimePicker", "TimePickerOutOfRange", "DateTimePickerDate", "DateTimePickerTime",
         "CommandPalette", "CommandSearch", "CommandEmpty", "CommandBack", "CommandDismiss",
         "NavbarNavigation", "NavbarOpenMenu", "NavbarCloseMenu", "StepperProgress", "StepperActive", "StepperComplete", "StepperInactive",
         "Unavailable", "Selected", "Loading", "Year", "Month", "Day", "Hour", "Minute", "SecondUnit", "Period",

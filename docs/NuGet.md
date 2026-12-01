@@ -1,16 +1,16 @@
 # Alder.Avalonia
 
-**English** · [简体中文](https://github.com/LuoVerse/Alder.Avalonia/blob/main/docs/NuGet.zh-CN.md)
+**English** · [简体中文](https://github.com/LuoVerse/Alder.Avalonia/blob/v2.0.1/docs/NuGet.zh-CN.md)
 
 Alder.Avalonia is a native Avalonia control library for desktop applications. It includes form and color editors, navigation and application layouts, data views, and AI conversation components. It targets .NET 11 and uses Avalonia 12.2.0.
 
 ## Install
 
 ```sh
-dotnet package add Alder.Avalonia --version 2.0.1-preview
+dotnet package add Alder.Avalonia --version 2.0.1
 ```
 
-This is a prerelease. See the [preview release notes](https://github.com/LuoVerse/Alder.Avalonia/releases/tag/v2.0.1-preview) for new controls and fixes.
+The release notes list new controls, fixes, and desktop downloads. [2.0.1 release notes](https://github.com/LuoVerse/Alder.Avalonia/releases/tag/v2.0.1)
 
 Load `AlderTheme` and use `AlderWindow` on desktop. If your application also uses built-in Avalonia windows or controls, load a host theme for them before `AlderTheme`.
 
@@ -24,6 +24,10 @@ Load `AlderTheme` and use `AlderWindow` on desktop. If your application also use
 ```
 
 In a view, declare `xmlns:alder="using:Alder.Avalonia.Controls"` and add controls such as `<alder:AlderButton Variant="Primary" Content="Save" />`.
+
+## Use with a coding agent
+
+Match the resolved package version to its release tag before using a control or example. The cross-workspace guide includes a copyable `AGENTS.md` section, version lookup, and the entry point for scenario selection. [2.0.1 AI documentation index](https://raw.githubusercontent.com/LuoVerse/Alder.Avalonia/v2.0.1/llms.txt) · [Cross-workspace guide](https://github.com/LuoVerse/Alder.Avalonia/blob/v2.0.1/docs/AI-USAGE.md)
 
 ## Upgrading from 1.x
 
@@ -47,6 +51,6 @@ AppBuilder.Configure<App>()
     .WithAlderPuHuiTiFont(new FontManagerOptions { DefaultFamilyName = "fonts:Inter#Inter" });
 ```
 
-- Browse the latest component documentation. [Component catalog](https://github.com/LuoVerse/Alder.Avalonia/blob/main/docs/COMPONENTS.md)
-- Try the [desktop Gallery](https://github.com/LuoVerse/Alder.Avalonia/releases/tag/v2.0.1-preview) for interactive examples and their AXAML and C# source.
-- Read the [MIT license](https://github.com/LuoVerse/Alder.Avalonia/blob/v2.0.1-preview/LICENSE). Bundled third-party notices are included in the package's `licenses/` directory.
+- Browse the component documentation for this version. [Component catalog](https://github.com/LuoVerse/Alder.Avalonia/blob/v2.0.1/docs/COMPONENTS.md)
+- Try interactive examples and read their AXAML and C# source. [Desktop Gallery](https://github.com/LuoVerse/Alder.Avalonia/releases/tag/v2.0.1)
+- Bundled third-party notices are included in the package's `licenses/` directory. [MIT license](https://github.com/LuoVerse/Alder.Avalonia/blob/v2.0.1/LICENSE)

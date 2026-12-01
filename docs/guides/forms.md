@@ -15,6 +15,12 @@ Bind editable fields two-way to ViewModel properties that raise change notificat
 | Slider, Cell Slider, Rating | Bind `Value` two-way, keep the application units, and restore the value within the same range. The basic Slider example uses Avalonia Slider with `AlderSliderTheme`. [Slider](../../samples/Alder.Avalonia.Gallery/Views/SliderExample.axaml) · [Cell Slider](../../samples/Alder.Avalonia.Gallery/Views/CellSliderExample.axaml) · [Rating](../../samples/Alder.Avalonia.Gallery/Views/RatingExample.axaml) |
 | Input OTP | Read the current code from `Text` and clear it according to the application's submission and timeout behavior. [Example](../../samples/Alder.Avalonia.Gallery/Views/InputOtpExample.axaml) |
 
+## Choosing and restoring settings values
+
+`AlderCellSelect` uses the same selection model as `AlderSelect`. For an object collection, `ItemTemplate` controls how the popup lists choices. Use `SelectionTemplate` for the value shown in the closed row. The same label template can serve both slots. Bind `SelectedItem` to the matching object from `ItemsSource` after loading options. Save an option ID if the options can be reordered or replaced.
+
+For an on/off setting, `AlderCellSwitch` uses `Content` for the row label and `Description` for help text. Bind `IsChecked` two-way and use a nullable state only when a third state has meaning. A settings ViewModel can apply changes immediately, as in the sample's theme selector, or collect a draft and save on submission. [Settings scenario](../SCENARIOS.md#settings-page) · [Gallery Cell Select](../../samples/Alder.Avalonia.Gallery/Views/CellSelectExample.axaml) · [Gallery Cell Switch](../../samples/Alder.Avalonia.Gallery/Views/CellSwitchExample.axaml)
+
 ## Date, time, and ranges
 
 `AlderDateField` and `AlderDatePicker` expose a `DateOnly?` value. `AlderTimeField` and `AlderTimePicker` use `TimeOnly?`, and `AlderDateRangePicker` uses `AlderDateRange?`. Save the two endpoints of a date range separately. Persist them as structured fields or in a fixed format so reopening the form works in any display language.

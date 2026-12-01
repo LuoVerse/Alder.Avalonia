@@ -201,6 +201,7 @@ public sealed class AlderColorArea : TemplatedControl
     /// <inheritdoc />
     protected override void OnDetachedFromVisualTree(VisualTreeAttachmentEventArgs e)
     {
+        planeBrush = null;
         plane?.Dispose();
         plane = null;
         base.OnDetachedFromVisualTree(e);
@@ -244,10 +245,13 @@ public sealed class AlderColorArea : TemplatedControl
         var key = (baseline, x, y);
         if (plane is not null && planeKey == key) return;
         planeKey = key;
-        plane ??= new WriteableBitmap(new PixelSize(PlaneSize, PlaneSize), new Vector(96, 96),
-                                     PixelFormat.Bgra8888, AlphaFormat.Premul);
+        if (plane is null)
+        {
+            plane = new WriteableBitmap(new PixelSize(PlaneSize, PlaneSize), new Vector(96, 96),
+                                        PixelFormat.Bgra8888, AlphaFormat.Premul);
+            planeBrush = new ImageBrush(plane) { Stretch = Stretch.Fill };
+        }
 
-        planeBrush ??= new ImageBrush(plane) { Stretch = Stretch.Fill };
         using var pixels = plane.Lock();
         var rowBytes = new byte[4 * PlaneSize];
         bool saturationBrightness = color.Space == ColorSpace.Hsb && x == 1 && y == 2 && color.Alpha == 1;

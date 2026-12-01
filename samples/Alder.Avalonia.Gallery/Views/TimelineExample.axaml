@@ -15,6 +15,9 @@
     <StreamGeometry x:Key="TimelineMegaphone">F0 M2 5.4H5.7L12.4 2H14V13.5H12.4L6 10.2L7 14H5.6L4.6 10.2H2Z M3.4 6.8V8.8H5.4V6.8Z M6.8 6.5V9.1L12.6 12V3.6Z</StreamGeometry>
   </UserControl.Resources>
   <UserControl.Styles>
+    <Style Selector="alder|AlderTimeline">
+      <Setter Property="ItemsPanel"><ItemsPanelTemplate><StackPanel /></ItemsPanelTemplate></Setter>
+    </Style>
     <Style Selector="TextBlock.body, TextBlock.time, TextBlock.title, TextBlock.small-title, TextBlock.heading, TextBlock.stat-label">
       <Setter Property="TextWrapping" Value="Wrap" />
       <Setter Property="LineHeight" Value="20" />

@@ -1,0 +1,28 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:alder="using:Alder.Avalonia.Controls"
+             xmlns:vm="using:AlderScenarioApp.ViewModels"
+             x:Class="AlderScenarioApp.Views.SettingsView" x:DataType="vm:SettingsViewModel">
+  <UserControl.Resources>
+    <DataTemplate x:Key="ThemeLabel" x:DataType="vm:ThemeChoice">
+      <alder:AlderTextBlock Text="{CompiledBinding Label}" TextTrimming="CharacterEllipsis" />
+    </DataTemplate>
+  </UserControl.Resources>
+  <alder:AlderScrollViewer HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto">
+    <StackPanel Margin="16,12,16,24" MaxWidth="560" HorizontalAlignment="Stretch" Spacing="24">
+      <StackPanel Spacing="8">
+        <alder:AlderTextBlock Text="Appearance" FontSize="18" FontWeight="SemiBold" />
+        <alder:AlderCellSelect x:Name="ThemeSelect" Label="Color theme"
+                               ItemsSource="{CompiledBinding Themes}" ItemTemplate="{StaticResource ThemeLabel}"
+                               SelectionTemplate="{StaticResource ThemeLabel}"
+                               SelectedItem="{CompiledBinding SelectedTheme, Mode=TwoWay}" />
+      </StackPanel>
+      <StackPanel Spacing="8">
+        <alder:AlderTextBlock Text="Notifications" FontSize="18" FontWeight="SemiBold" />
+        <alder:AlderCellSwitch x:Name="NotificationsSwitch" Content="Task reminders"
+                              Description="Remember this choice for the current session."
+                              IsChecked="{CompiledBinding TaskReminders, Mode=TwoWay}" />
+      </StackPanel>
+    </StackPanel>
+  </alder:AlderScrollViewer>
+</UserControl>

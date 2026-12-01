@@ -4,6 +4,8 @@
 
 所有组件位于 `Alder.Avalonia.Controls`。在应用中加载 [AlderTheme](../README.zh-CN.md#在-avalonia-应用中使用) 后，即可用 AXAML 或 C# 组合组件。控件公开属性、事件和枚举的详细定义以代码及构建生成的 XML API 文档为准。
 
+按业务任务选择页面结构和控件组合时，查看[场景选型指南](SCENARIOS.zh-CN.md)。在外部项目使用时，从[跨工作区接入说明](AI-USAGE.zh-CN.md)开始。
+
 ## 接入指南
 
 | 任务 | 指南 |
@@ -165,6 +167,9 @@ var select = new AlderSelect
 | Calendars & fields | [Calendar](../samples/Alder.Avalonia.Gallery/Views/CalendarExample.axaml) · [DateField](../samples/Alder.Avalonia.Gallery/Views/DateFieldExample.axaml) · [DatePicker](../samples/Alder.Avalonia.Gallery/Views/DatePickerExample.axaml) · [DateRangePicker](../samples/Alder.Avalonia.Gallery/Views/DateRangePickerExample.axaml) · [RangeCalendar](../samples/Alder.Avalonia.Gallery/Views/RangeCalendarExample.axaml) · [TimeField](../samples/Alder.Avalonia.Gallery/Views/TimeFieldExample.axaml) |
 | Agenda | [Agenda](../samples/Alder.Avalonia.Gallery/Views/AgendaExample.axaml) |
 | Time Picker | [TimePicker](../samples/Alder.Avalonia.Gallery/Views/TimePickerExample.axaml) |
+| 日期时间选择器 | [DateTimePicker](../samples/Alder.Avalonia.Gallery/Views/DateTimePickerExample.axaml) |
+
+`AlderDateTimePicker` 组合 `AlderDatePicker` 和 `AlderTimePicker`，通过可空的 `DateTime` 类型 `Value` 默认双向绑定。日期和时间都提交后才会得到组合值。`HasInvalidInput` 表示有未填完或无效的编辑。Agenda 示例用两个选择器编辑事件的开始和结束时间。
 
 `AlderTimePicker` 与 `AlderTimeField` 共用可空 `TimeOnly` 类型的 `Value` 和分段编辑。点击时钟或按 Alt+↓ 打开选择弹层，确认后提交，取消或按 Esc 放弃。`Clock` 控制时制，`Granularity` 控制是否显示秒，`Minimum` 和 `Maximum` 限制可提交的时间。
 

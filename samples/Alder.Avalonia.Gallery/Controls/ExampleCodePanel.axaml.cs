@@ -2,6 +2,7 @@ using System.Runtime.InteropServices;
 using Alder.Avalonia.Controls;
 using Alder.NativeMarkdown.UI.Extensions;
 using Avalonia.Controls;
+using Avalonia.Controls.Templates;
 using Avalonia.Input.Platform;
 using Avalonia.Interactivity;
 using Avalonia.Markup.Xaml.MarkupExtensions;
@@ -20,19 +21,15 @@ public partial class ExampleCodePanel : UserControl
     private int sourceRevision;
     private string axamlSource = "";
     private string csharpSource = "";
+    private AlderCodeBlock? sourceCode;
 
-    public ExampleCodePanel()
-    {
-        InitializeComponent();
-        MarkdownServices.SetServices(SourceCode, SourceServices);
-        SourceCode.AddHandler(RequestBringIntoViewEvent, KeepCodeFocusInPlace);
-    }
+    public ExampleCodePanel() => InitializeComponent();
 
-    private void KeepCodeFocusInPlace(object? sender, RequestBringIntoViewEventArgs e)
+    private static void KeepCodeFocusInPlace(object? sender, RequestBringIntoViewEventArgs e)
     {
         // Pointer focus can ask the page to scroll the entire source block into view during a scrollbar drag.
-        if (e.TargetObject == SourceCode && e.TargetRect.Size == SourceCode.Bounds.Size &&
-            !SourceCode.Classes.Contains(":focus-visible"))
+        if (sender is AlderCodeBlock source && e.TargetObject == source &&
+            e.TargetRect.Size == source.Bounds.Size && !source.Classes.Contains(":focus-visible"))
             e.Handled = true;
     }
 
@@ -89,7 +86,7 @@ public partial class ExampleCodePanel : UserControl
 
     private async void CopyCode(object? sender, RoutedEventArgs e)
     {
-        var code = SourceCode.Code;
+        var code = sourceCode?.Code;
         if (mode <= 0 || string.IsNullOrEmpty(code)) return;
         int revision = sourceRevision;
         bool copied = false;
@@ -124,12 +121,19 @@ public partial class ExampleCodePanel : UserControl
         CodeTabs.IsVisible = axaml ? tabs.Items.Count > 1 : tabs.Items.Count > 0;
         var language = axaml ? "axaml" : "csharp";
         var raw = (tabs.SelectedItem as ListBoxItem)?.Tag as string ?? (axaml ? axamlSource : csharpSource);
-        if (SourceCode.Code != raw || SourceCode.Language != language)
+        if (sourceCode is null || sourceCode.Code != raw || sourceCode.Language != language)
         {
             sourceRevision++;
             SetCopyFeedback();
-            SourceCode.Language = language;
-            SourceCode.Code = raw;
+            // Each file starts at its first line and column. The renderer stores its horizontal offset internally.
+            var template = (IDataTemplate)Resources["SourceBlockTemplate"]!;
+            var block = (AlderCodeBlock)template.Build(null)!;
+            MarkdownServices.SetServices(block, SourceServices);
+            block.AddHandler(RequestBringIntoViewEvent, KeepCodeFocusInPlace);
+            block.Language = language;
+            block.Code = raw;
+            SourceScroll.Content = sourceCode = block;
+            SourceScroll.Offset = default;
         }
         CopyCodeButton.IsEnabled = !string.IsNullOrEmpty(raw);
     }

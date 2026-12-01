@@ -43,7 +43,7 @@
     </Setter>
     <Style Selector="^:selected"><Setter Property="Foreground" Value="{DynamicResource AlderInk}" /></Style>
     <Style Selector="^:has-content /template/ StackPanel#ItemContent"><Setter Property="Spacing" Value="6" /></Style>
-    <Style Selector="^:not(:selected):not(:disabled):pointerover, ^:not(:selected):not(:disabled):focus-visible">
+    <Style Selector="^:not(:selected):not(:disabled):focus-visible">
       <Setter Property="Foreground" Value="{DynamicResource AlderInk}" />
     </Style>
     <Style Selector="^:disabled"><Setter Property="Opacity" Value="0.5" /><Setter Property="Cursor" Value="Arrow" /></Style>
@@ -54,14 +54,16 @@
           <BrushTransition Property="Foreground" Duration="0:0:0.15" />
         </Transitions>
       </Setter>
-      <Style Selector="^ /template/ Border#Separator, ^ /template/ Border#ItemHighlight">
+      <Style Selector="^ /template/ Border#Separator, ^ /template/ Border#ItemHighlight, ^ /template/ StackPanel#ItemContent">
         <Setter Property="Transitions"><Transitions><DoubleTransition Property="Opacity" Duration="0:0:0.15" /></Transitions></Setter>
       </Style>
     </Style>
     <Style Selector="^:separator /template/ Border#Separator"><Setter Property="Opacity" Value="1" /></Style>
-    <Style Selector="^:pointerover:not(:disabled) /template/ Border#ItemHighlight,
-                     ^:focus-visible:not(:disabled) /template/ Border#ItemHighlight">
+    <Style Selector="^:focus-visible:not(:disabled) /template/ Border#ItemHighlight">
       <Setter Property="Opacity" Value="1" />
+    </Style>
+    <Style Selector="^:pointerover:not(:selected):not(:disabled) /template/ StackPanel#ItemContent">
+      <Setter Property="Opacity" Value="0.7" />
     </Style>
     <Style Selector="^ /template/ alder|AlderIconPresenter#Icon">
       <Setter Property="Width" Value="16" /><Setter Property="Height" Value="16" />

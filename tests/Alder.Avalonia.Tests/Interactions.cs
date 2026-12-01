@@ -1994,7 +1994,7 @@ public class Interactions
         var peer = Assert.IsAssignableFrom<IToggleProvider>(ControlAutomationPeer.CreatePeerForElement(button));
         int changes = 0;
         button.IsCheckedChanged += (_, _) => changes++;
-        Assert.Equal(Colors.Transparent, Assert.IsAssignableFrom<ISolidColorBrush>(button.Background).Color);
+        Assert.Equal(0, Assert.IsAssignableFrom<ISolidColorBrush>(button.Background).Opacity);
         Assert.Equal(ToggleState.Off, peer.ToggleState);
 
         Assert.True(button.Focus());
@@ -2008,7 +2008,7 @@ public class Interactions
         Press(window, PhysicalKey.Enter);
         Assert.False(button.IsChecked);
         Assert.Equal(2, changes);
-        Assert.Equal(Colors.Transparent, Assert.IsAssignableFrom<ISolidColorBrush>(button.Background).Color);
+        Assert.Equal(0, Assert.IsAssignableFrom<ISolidColorBrush>(button.Background).Opacity);
 
         var disabledCenter = disabled.TranslatePoint(new Rect(disabled.Bounds.Size).Center, window)!.Value;
         window.MouseDown(disabledCenter, MouseButton.Left);

@@ -1,0 +1,21 @@
+<UserControl xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:alder="using:Alder.Avalonia.Controls" xmlns:gallery="using:Alder.Avalonia.Gallery.Controls"
+             xmlns:vm="using:Alder.Avalonia.Gallery.ViewModels"
+             x:Class="Alder.Avalonia.Gallery.Views.DateTimePickerExample" x:DataType="vm:DateTimePickerViewModel">
+  <StackPanel>
+    <gallery:ExampleCard x:Name="SampleDateTimePicker" Title="{DynamicResource GalleryText.DateTimePickerUsage}">
+      <gallery:ExampleCard.Preview>
+        <StackPanel Spacing="8">
+          <alder:AlderLabel Content="{DynamicResource GalleryText.DateTimePicker}" Target="{CompiledBinding #DateTime}" />
+          <alder:AlderDateTimePicker x:Name="DateTime" Value="{CompiledBinding Value}" Culture="{DynamicResource GalleryCulture}" />
+          <WrapPanel ItemSpacing="8" LineSpacing="8">
+            <alder:AlderDescription Text="{DynamicResource GalleryText.DateTimePickerValue}" VerticalAlignment="Center" />
+            <alder:AlderTextBlock Text="{CompiledBinding Value, StringFormat='{}{0:g}', TargetNullValue=—}" VerticalAlignment="Center" />
+          </WrapPanel>
+          <alder:AlderButton Command="{CompiledBinding Reset}" Content="{DynamicResource GalleryText.Reset}"
+                             HorizontalAlignment="Left" Variant="Secondary" Size="Small" />
+        </StackPanel>
+      </gallery:ExampleCard.Preview>
+    </gallery:ExampleCard>
+  </StackPanel>
+</UserControl>

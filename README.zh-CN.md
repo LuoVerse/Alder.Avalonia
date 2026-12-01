@@ -22,7 +22,7 @@ dotnet run
 
 ## 运行桌面 Gallery
 
-[GitHub Releases](https://github.com/LuoVerse/Alder.Avalonia/releases) 提供可直接运行的 Gallery 桌面程序。若从源码运行，需要 .NET 11 SDK。解决方案目标为 `net11.0`，使用 Avalonia 12.2.0。
+Windows、macOS 和 Linux 的 Gallery Native AOT 桌面程序可从 GitHub Releases 下载。从源码运行需要 .NET 11 SDK。解决方案目标为 `net11.0`，使用 Avalonia 12.2.0。[GitHub Releases](https://github.com/LuoVerse/Alder.Avalonia/releases)
 
 ```sh
 dotnet run --project samples/Alder.Avalonia.Gallery
@@ -34,10 +34,10 @@ Gallery 默认打开 Home。侧栏可以搜索组件，窗口支持浅色和深�
 
 ## 在 Avalonia 应用中使用
 
-当前稳定版为 [2.0.0](https://www.nuget.org/packages/Alder.Avalonia/2.0.0)。要试用最新控件与修复，可安装 [2.0.1-preview](https://www.nuget.org/packages/Alder.Avalonia/2.0.1-preview)。
+当前稳定版为 2.0.1。[NuGet 包](https://www.nuget.org/packages/Alder.Avalonia/2.0.1)
 
 ```sh
-dotnet package add Alder.Avalonia --version 2.0.1-preview
+dotnet package add Alder.Avalonia --version 2.0.1
 ```
 
 在 `App.axaml` 中加载 `AlderTheme`，桌面窗口使用 `AlderWindow`。如果应用也使用原生 Avalonia 窗口或控件，可以为它们添加宿主主题，并在宿主主题之后加载 `AlderTheme`。
@@ -99,10 +99,12 @@ dotnet publish tests/Alder.Avalonia.AotSmoke -c Release -r osx-arm64 -p:PublishA
 
 ## 文档
 
-- [2.0.1-preview 发布说明](docs/releases/2.0.1-preview.zh-CN.md)
+- [2.0.1 发布说明](docs/releases/2.0.1.zh-CN.md)
 - [2.0.0 发布与升级说明](docs/releases/2.0.0.zh-CN.md)
 - [NuGet 安装与配置](docs/NuGet.zh-CN.md)
 - [设计系统](DESIGN.zh-CN.md)
+- [AI 文档索引](llms.txt)和[其他工作区接入说明](docs/AI-USAGE.zh-CN.md)
+- [场景选型与可运行页面](docs/SCENARIOS.zh-CN.md)
 - [组件目录与使用契约](docs/COMPONENTS.zh-CN.md)
 - [组件接入指南](docs/COMPONENTS.zh-CN.md#接入指南)
 - [Rich Text Editor：构建、保存与重新加载](docs/guides/rich-text-editor.zh-CN.md)

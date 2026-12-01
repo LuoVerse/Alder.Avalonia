@@ -16,6 +16,9 @@ namespace Alder.Avalonia.Gallery.Views;
 
 public partial class GalleryView : UserControl
 {
+    private const double InitialCalendarCardHeight = 430;
+    private const double InitialFieldCardHeight = 215;
+
     private ScrollViewer? homePage;
     private readonly Dictionary<string, Lazy<ScrollViewer>> pages = new(StringComparer.Ordinal)
     {
@@ -95,12 +98,12 @@ public partial class GalleryView : UserControl
         ["Agenda"] = new(() => CreatePage(new AgendaExample())),
         ["Carousel"] = new(() => CreatePage(new CarouselExample())),
         ["DateAndTime"] = new(() => CreateSectionPage(
-            ("Calendar", new CalendarExample(), new CalendarViewModel()),
-            ("DateField", new DateFieldExample(), new DateFieldViewModel()),
-            ("DatePicker", new DatePickerExample(), new DatePickerViewModel()),
-            ("DateRangePicker", new DateRangePickerExample(), new DateRangePickerViewModel()),
-            ("RangeCalendar", new RangeCalendarExample(), new RangeCalendarViewModel()),
-            ("TimeField", new TimeFieldExample(), new TimeFieldViewModel()))),
+            ("Calendar", new CalendarExample(), new CalendarViewModel(), InitialCalendarCardHeight),
+            ("DateField", new DateFieldExample(), new DateFieldViewModel(), InitialFieldCardHeight),
+            ("DatePicker", new DatePickerExample(), new DatePickerViewModel(), InitialFieldCardHeight),
+            ("DateRangePicker", new DateRangePickerExample(), new DateRangePickerViewModel(), InitialFieldCardHeight),
+            ("RangeCalendar", new RangeCalendarExample(), new RangeCalendarViewModel(), InitialCalendarCardHeight),
+            ("TimeField", new TimeFieldExample(), new TimeFieldViewModel(), InitialFieldCardHeight))),
         ["Accordion"] = new(() => CreatePage(CreateExamples(new AccordionExample(), new AccordionViewModel()))),
         ["AppLayout"] = new(() => CreateDeferredPage(() => [CreateExamples(new AppLayoutExample(), new AppLayoutViewModel(), completeNavigationSources: true)])),
         ["Breadcrumbs"] = new(() => CreatePage(CreateExamples(new BreadcrumbsExample(), new BreadcrumbsViewModel()))),
@@ -109,6 +112,7 @@ public partial class GalleryView : UserControl
         ["Menu"] = new(() => CreatePage(CreateExamples(new MenuExample(), new MenuViewModel()))),
         ["TreeView"] = new(() => CreatePage(CreateExamples(new TreeViewExample(), new TreeViewExampleViewModel()))),
         ["TimePicker"] = new(() => CreatePage(CreateExamples(new TimePickerExample(), new TimePickerViewModel()))),
+        ["DateTimePicker"] = new(() => CreatePage(new DateTimePickerExample())),
         ["Disclosure"] = new(() => CreateGroupedPage(
             () => CreateExamples(new DisclosureExample(), new DisclosureViewModel(), "Disclosure"),
             () => CreateExamples(new DisclosureGroupExample(), new DisclosureGroupViewModel(), "DisclosureGroup"))),
@@ -236,14 +240,11 @@ public partial class GalleryView : UserControl
             !pages.TryGetValue(link.PageKey, out var page)) return;
 
         model.SelectedItem = item;
-        // Resolve the link after deferred example groups have been built and laid out.
+        // Resolve the link after the destination page has been built and laid out.
         Dispatcher.UIThread.Post(() =>
         {
             if (!ReferenceEquals(model.SelectedItem, item)) return;
             var root = page.Value;
-            if (link.SectionName is { } sectionName && root.Content is GallerySectionStack groups &&
-                groups.LoadThrough(sectionName))
-                TopLevel.GetTopLevel(root)?.UpdateLayout();
 
             if (link.SectionName is { } name && ((StackPanel)root.Content!).Children.OfType<GalleryExampleList>()
                 .FirstOrDefault()?.RevealSection(name, link.ExampleName, link.ShowCode) == true)
@@ -252,11 +253,8 @@ public partial class GalleryView : UserControl
             Control section = link.SectionName is null ? root :
                 root.GetLogicalDescendants().OfType<StackPanel>().FirstOrDefault(group => group.Name == link.SectionName)
                 ?? (Control)root;
-            var descendants = section.GetLogicalDescendants();
-            var (list, card) = descendants.OfType<GalleryExampleList>()
-                .Select(group => (group, group.FindExample(link.ExampleName)))
-                .FirstOrDefault(match => match.Item2 is not null);
-            var example = card ?? descendants.OfType<ExampleCard>().FirstOrDefault(exampleCard => exampleCard.Name == link.ExampleName);
+            var example = section.GetLogicalDescendants().OfType<ExampleCard>()
+                .FirstOrDefault(card => card.Name == link.ExampleName);
             if (example is null)
             {
                 section.BringIntoView(new Rect(0, 0, section.Bounds.Width, 48));
@@ -264,8 +262,8 @@ public partial class GalleryView : UserControl
             }
 
             if (link.ShowCode) example.ShowAxaml();
-            if (list is not null) list.Reveal(example);
-            else example.BringIntoView(new Rect(0, 0, example.Bounds.Width, 48));
+            root.UpdateLayout();
+            example.BringIntoView(new Rect(0, 0, example.Bounds.Width, 48));
         }, DispatcherPriority.ApplicationIdle);
     }
 
@@ -289,11 +287,7 @@ public partial class GalleryView : UserControl
                 var examples = createExamples();
                 stack.AttachedToVisualTree -= LoadExamples;
                 stack.Children.Remove(loading);
-                foreach (var example in examples)
-                {
-                    VirtualizeExamples(example);
-                    stack.Children.Add(example);
-                }
+                stack.Children.AddRange(examples);
             }, DispatcherPriority.Background);
         }
     }
@@ -301,56 +295,37 @@ public partial class GalleryView : UserControl
     private static ScrollViewer CreatePage(params Control[] groups)
     {
         var stack = new StackPanel { Spacing = 20, Classes = { "galleryPage" } };
-        foreach (var group in groups)
-        {
-            VirtualizeExamples(group);
-            stack.Children.Add(group);
-        }
+        stack.AddHandler(RequestBringIntoViewEvent, KeepPreviewScrollLocal);
+        stack.Children.AddRange(groups);
         return new GalleryPageScrollViewer { Content = stack, HorizontalScrollBarVisibility = ScrollBarVisibility.Disabled };
     }
 
-    private static ScrollViewer CreateGroupedPage(params Func<Control>[] groups)
+    private static void KeepPreviewScrollLocal(object? sender, RequestBringIntoViewEventArgs e)
     {
-        var stack = new GallerySectionStack { Spacing = 20, Classes = { "galleryPage" } };
-        stack.AddSections(groups.Select(group => (Func<Control>)(() =>
-        {
-            var control = group();
-            VirtualizeExamples(control);
-            return control;
-        })));
-        return new GalleryPageScrollViewer { Content = stack, HorizontalScrollBarVisibility = ScrollBarVisibility.Disabled };
+        // A preview can reveal its own selection. Keyboard focus may also reveal it on the page.
+        if (e.TargetObject is not Visual target || target is ExampleCard ||
+            target.FindAncestorOfType<ExampleCard>() is null)
+            return;
+
+        if (TopLevel.GetTopLevel(target)?.FocusManager?.GetFocusedElement() is not Visual focused ||
+            (target != focused && !target.IsVisualAncestorOf(focused)))
+            e.Handled = true;
     }
 
-    private static ScrollViewer CreateSectionPage(params (string Title, GalleryExampleSection Section, object Model)[] groups)
+    private static ScrollViewer CreateGroupedPage(params Func<Control>[] groups) =>
+        CreatePage(groups.Select(build => build()).ToArray());
+
+    private static ScrollViewer CreateSectionPage(
+        params (string Title, GalleryExampleSection Section, object Model, double InitialCardHeight)[] groups)
     {
         var sections = new GalleryExampleList();
-        foreach (var (title, section, model) in groups)
+        foreach (var (title, section, model, initialCardHeight) in groups)
         {
             section.DataContext = model;
             ExampleSource.Attach(section);
-            sections.AddSection(title, CreateSectionHeading(title), section);
+            sections.AddSection(title, CreateSectionHeading(title), section, initialCardHeight);
         }
         return CreatePage(sections);
-    }
-
-    private static void VirtualizeExamples(Control group)
-    {
-        if (group is StackPanel section)
-        {
-            foreach (var child in section.Children)
-                VirtualizeExamples(child);
-        }
-        else if (group is UserControl { Content: StackPanel stack } &&
-                 stack.Children.Count > 1 && stack.Children.All(child => child is ExampleCard))
-        {
-            // Retain the AXAML panel as the resource, styling, and container-query scope.
-            var cards = stack.Children.ToArray();
-            var list = new GalleryExampleList { Spacing = stack.Spacing };
-            stack.Children.Clear();
-            foreach (var card in cards)
-                list.Add(card);
-            stack.Children.Add(list);
-        }
     }
 
     private static Control CreateExamples(UserControl view, object model, string? title = null, bool completeNavigationSources = false)

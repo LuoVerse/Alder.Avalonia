@@ -4,6 +4,7 @@ using Avalonia.Animation.Easings;
 using Avalonia.Controls;
 using Avalonia.Controls.Primitives;
 using Avalonia.Input;
+using Avalonia.LogicalTree;
 using Avalonia.Media;
 using Avalonia.Rendering.Composition;
 using Avalonia.Rendering.Composition.Animations;
@@ -83,9 +84,16 @@ internal sealed class MenuPopupMotion
         if (motionTarget is not { } target || !target.IsAttachedToVisualTree() || presenter is not { } content) return;
 
         if (focusTarget is { } anchor && TopLevel.GetTopLevel(content)?.FocusManager?.GetFocusedElement() is InputElement focused &&
-            (focused == content || content.IsVisualAncestorOf(focused)) &&
-            (openedFromKeyboard || focused.Classes.Contains(":focus-visible")))
-            anchor.Focus(NavigationMethod.Tab);
+            (focused == content || content.IsVisualAncestorOf(focused) ||
+             pointerAnchor is not null && content.IsLogicalAncestorOf(focused)))
+        {
+            bool keyboardFocus = openedFromKeyboard || focused.Classes.Contains(":focus-visible");
+            // Restore pointer focus before detaching the popup can trigger Avalonia's own focus restoration.
+            if (pointerAnchor is not null)
+                RestoreFocusWithoutScrolling(anchor, keyboardFocus ? NavigationMethod.Tab : NavigationMethod.Unspecified);
+            else if (keyboardFocus)
+                anchor.Focus(NavigationMethod.Tab);
+        }
 
         if (waitingForPlacement || waitingForCommit || popup is not { } host ||
             visual is not { } surface || AlderMotion.GetReduced(target)) return;
@@ -99,10 +107,31 @@ internal sealed class MenuPopupMotion
         Dispatcher.UIThread.Post(() =>
         {
             if (closeTimer is null || motionTarget != target || !target.IsAttachedToVisualTree()) return;
-            if (TopLevel.GetTopLevel(content)?.FocusManager?.GetFocusedElement() is Visual focused &&
+            if (focusTarget is { } restore && TopLevel.GetTopLevel(content)?.FocusManager?.GetFocusedElement() is Visual focused &&
                 (focused == content || content.IsVisualAncestorOf(focused)))
-                focusTarget?.Focus();
+            {
+                if (pointerAnchor is not null) RestoreFocusWithoutScrolling(restore);
+                else restore.Focus();
+            }
         }, DispatcherPriority.Input);
+    }
+
+    internal static void RestoreFocusWithoutScrolling(IInputElement target, NavigationMethod method = NavigationMethod.Unspecified)
+    {
+        if (target is not Control control)
+        {
+            target.Focus(method);
+            return;
+        }
+
+        control.AddHandler(Control.RequestBringIntoViewEvent, KeepPosition);
+        try { control.Focus(method); }
+        finally { control.RemoveHandler(Control.RequestBringIntoViewEvent, KeepPosition); }
+
+        static void KeepPosition(object? sender, RequestBringIntoViewEventArgs e)
+        {
+            if (ReferenceEquals(sender, e.TargetObject)) e.Handled = true;
+        }
     }
 
     public void Closed()

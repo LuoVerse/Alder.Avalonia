@@ -103,6 +103,7 @@ public sealed class GalleryWindowViewModel : GalleryViewModel
             ("DropZone", "AlderIconArrowUp"),
             ("DateAndTime", "AlderIconCalendar"),
             ("TimePicker", "AlderIconClock"),
+            ("DateTimePicker", "AlderIconCalendar"),
             ("Agenda", "AlderIconCalendar")),
         new("NavGroupOptionsAndToggles",
             ("Checkbox", "GalleryNavCheckboxIcon"),

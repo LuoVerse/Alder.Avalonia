@@ -1,0 +1,159 @@
+name: Release Alder.Avalonia
+
+on:
+  push:
+    tags: ['v[0-9]+.[0-9]+.[0-9]+']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  package:
+    runs-on: ubuntu-24.04
+    outputs:
+      version: ${{ steps.version.outputs.version }}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-dotnet@v5
+        with:
+          dotnet-version: '11.0.100'
+      - name: Verify release tag and project version
+        id: version
+        env:
+          TAG: ${{ github.ref_name }}
+        run: |
+          version=$(dotnet msbuild src/Alder.Avalonia -getProperty:Version)
+          [[ "$GITHUB_REF_TYPE" == tag && "$TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ && "$TAG" == "v$version" ]]
+          test -s "docs/releases/$version.md"
+          test -s "docs/releases/$version.zh-CN.md"
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+      - name: Pack NuGet package
+        run: dotnet pack src/Alder.Avalonia -c Release -p:ContinuousIntegrationBuild=true -o dist
+      - uses: actions/upload-artifact@v6
+        with:
+          name: nuget
+          path: dist/*.nupkg
+          if-no-files-found: error
+
+  gallery:
+    name: Gallery ${{ matrix.rid }}
+    needs: package
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { runner: windows-2025, rid: win-x64 }
+          - { runner: windows-11-arm, rid: win-arm64 }
+          - { runner: macos-15-intel, rid: osx-x64 }
+          - { runner: macos-15, rid: osx-arm64 }
+          - { runner: ubuntu-24.04, rid: linux-x64 }
+          - { runner: ubuntu-24.04-arm, rid: linux-arm64 }
+    env:
+      ASSET: Alder.Avalonia.Gallery-${{ needs.package.outputs.version }}-${{ matrix.rid }}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-dotnet@v5
+        with:
+          dotnet-version: '11.0.100'
+      - name: Install Linux build and display dependencies
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y clang zlib1g-dev xvfb xauth libice6 libsm6 libfontconfig1
+      - name: Publish Gallery with Native AOT
+        run: >-
+          dotnet publish samples/Alder.Avalonia.Gallery -c Release -r ${{ matrix.rid }}
+          -p:GalleryNativeAot=true -p:ContinuousIntegrationBuild=true -o publish
+      - name: Launch and archive Windows Gallery
+        if: runner.os == 'Windows'
+        timeout-minutes: 2
+        shell: pwsh
+        run: |
+          $process = Start-Process publish/Alder.Avalonia.Gallery.exe -ArgumentList '--verify-nativeaot' -PassThru -Wait
+          if ($process.ExitCode -ne 0) { throw "Gallery exited with code $($process.ExitCode)" }
+          Remove-Item publish/*.pdb,publish/Alder.Avalonia.xml -ErrorAction SilentlyContinue
+          New-Item -ItemType Directory -Path dist | Out-Null
+          Compress-Archive -Path publish/* -DestinationPath "dist/$env:ASSET.zip"
+      - name: Launch and archive macOS Gallery
+        if: runner.os == 'macOS'
+        timeout-minutes: 2
+        run: |
+          mkdir -p dist
+          app='Alder Gallery.app'
+          mkdir -p "$app/Contents/MacOS" "$app/Contents/Resources"
+          rm -rf publish/*.dSYM publish/Alder.Avalonia.xml
+          mv publish/LICENSE publish/LICENSES.txt publish/licenses "$app/Contents/Resources/"
+          mv publish/* "$app/Contents/MacOS/"
+          /usr/libexec/PlistBuddy \
+            -c 'Add :CFBundleExecutable string Alder.Avalonia.Gallery' \
+            -c 'Add :CFBundleIdentifier string com.luoverse.alder.gallery' \
+            -c 'Add :CFBundleName string Alder Gallery' \
+            -c 'Add :CFBundlePackageType string APPL' \
+            -c 'Add :NSHighResolutionCapable bool true' \
+            -c "Add :CFBundleShortVersionString string ${GITHUB_REF_NAME#v}" \
+            -c "Add :CFBundleVersion string ${GITHUB_REF_NAME#v}" \
+            "$app/Contents/Info.plist"
+          codesign --force --sign - "$app/Contents/MacOS/"*.dylib
+          codesign --force --sign - "$app"
+          codesign --verify --deep --strict "$app"
+          "$app/Contents/MacOS/Alder.Avalonia.Gallery" --verify-nativeaot
+          ditto -c -k --keepParent "$app" "dist/$ASSET.zip"
+      - name: Launch and archive Linux Gallery
+        if: runner.os == 'Linux'
+        timeout-minutes: 2
+        run: |
+          xvfb-run -a publish/Alder.Avalonia.Gallery --verify-nativeaot
+          rm -f publish/*.dbg publish/Alder.Avalonia.xml
+          mkdir -p dist
+          tar -C publish -czf "dist/$ASSET.tar.gz" .
+      - uses: actions/upload-artifact@v6
+        with:
+          name: gallery-${{ matrix.rid }}
+          path: dist/${{ env.ASSET }}.*
+          if-no-files-found: error
+          compression-level: 0
+
+  release:
+    needs: [package, gallery]
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v7
+        with:
+          path: dist
+          merge-multiple: true
+      - name: Publish GitHub Release with all assets
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.ref_name }}
+          VERSION: ${{ needs.package.outputs.version }}
+        run: |
+          assets=("Alder.Avalonia.$VERSION.nupkg"
+                  "Alder.Avalonia.Gallery-$VERSION-"{win-x64,win-arm64,osx-x64,osx-arm64}.zip
+                  "Alder.Avalonia.Gallery-$VERSION-"{linux-x64,linux-arm64}.tar.gz)
+          (cd dist && sha256sum "${assets[@]}" > SHA256SUMS.txt)
+          state=$(gh release view "$TAG" --json isDraft --jq .isDraft || true)
+          if [[ "$state" == false ]]; then
+            exit 0
+          fi
+          if [[ "$state" != true ]]; then
+            gh release create "$TAG" --verify-tag --title "Alder.Avalonia $VERSION" --draft \
+              --notes-file "docs/releases/$VERSION.md"
+          fi
+          (cd dist && gh release upload "$TAG" "${assets[@]}" SHA256SUMS.txt --clobber)
+          gh release edit "$TAG" --draft=false --latest

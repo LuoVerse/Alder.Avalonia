@@ -15,6 +15,12 @@
 | Slider、Cell Slider、Rating | 双向绑定 `Value`，保留业务单位并以同一范围恢复。Slider 的基本示例通过 `AlderSliderTheme` 使用 Avalonia Slider。[Slider](../../samples/Alder.Avalonia.Gallery/Views/SliderExample.axaml) · [Cell Slider](../../samples/Alder.Avalonia.Gallery/Views/CellSliderExample.axaml) · [Rating](../../samples/Alder.Avalonia.Gallery/Views/RatingExample.axaml) |
 | Input OTP | 用 `Text` 取得当前验证码，按应用的提交和超时逻辑清除。[示例](../../samples/Alder.Avalonia.Gallery/Views/InputOtpExample.axaml) |
 
+## 选择和恢复设置值
+
+`AlderCellSelect` 与 `AlderSelect` 使用同一选择模型。给对象列表设置 `ItemTemplate` 可定制弹层中的选项。用 `SelectionTemplate` 定义关闭后显示的值。两个位置可以共用同一个标签模板。加载选项后，将 `SelectedItem` 绑定到 `ItemsSource` 中匹配的对象。选项可能重排或替换时，保存选项 ID。
+
+布尔偏好可用 `AlderCellSwitch`，用 `Content` 指定行标题、`Description` 提供说明，并双向绑定 `IsChecked`。仅在第三种状态有业务含义时用可空值。ViewModel 可以像示例里的主题选择一样即时应用，也可以先保留草稿，提交时再保存。[设置页场景](../SCENARIOS.zh-CN.md#设置页) · [Gallery Cell Select](../../samples/Alder.Avalonia.Gallery/Views/CellSelectExample.axaml) · [Gallery Cell Switch](../../samples/Alder.Avalonia.Gallery/Views/CellSwitchExample.axaml)
+
 ## 日期、时间和范围
 
 `AlderDateField` 与 `AlderDatePicker` 的 `Value` 使用 `DateOnly?`，`AlderTimeField` 与 `AlderTimePicker` 使用 `TimeOnly?`，`AlderDateRangePicker` 使用 `AlderDateRange?`。把日期范围的开始和结束分别保存。使用结构化字段或固定格式记录，避免按打开时的语言解析上次的显示文本。

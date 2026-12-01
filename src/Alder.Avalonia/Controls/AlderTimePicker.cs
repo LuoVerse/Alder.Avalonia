@@ -139,6 +139,7 @@ public sealed class AlderTimePicker : AlderTimeField
             if (!CanApply(draft)) return;
             ClosePicker();
             SetCurrentValue(ValueProperty, draft);
+            ResetPendingInput();
         };
         foreach (var list in new[] { hours, minutes, seconds, periods })
             if (list is not null) list.SelectionChanged += (_, _) => Refresh();

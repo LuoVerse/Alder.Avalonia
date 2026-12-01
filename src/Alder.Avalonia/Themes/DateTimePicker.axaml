@@ -1,0 +1,20 @@
+<ResourceDictionary xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:alder="using:Alder.Avalonia.Controls">
+  <x:String x:Key="AlderText.DateTimePickerDate">Date</x:String>
+  <x:String x:Key="AlderText.DateTimePickerTime">Time</x:String>
+
+  <ControlTheme x:Key="{x:Type alder:AlderDateTimePicker}" TargetType="alder:AlderDateTimePicker">
+    <!-- Both fields draw their focus rings outside their own bounds. -->
+    <Setter Property="ClipToBounds" Value="False" />
+    <Setter Property="Template">
+      <ControlTemplate>
+        <WrapPanel ItemSpacing="8" LineSpacing="8">
+          <alder:AlderDatePicker Name="PART_DatePicker" Culture="{TemplateBinding Culture}" IsReadOnly="{TemplateBinding IsReadOnly}"
+                                 AutomationProperties.Name="{DynamicResource AlderText.DateTimePickerDate}" />
+          <alder:AlderTimePicker Name="PART_TimePicker" Culture="{TemplateBinding Culture}" IsReadOnly="{TemplateBinding IsReadOnly}"
+                                 AutomationProperties.Name="{DynamicResource AlderText.DateTimePickerTime}" />
+        </WrapPanel>
+      </ControlTemplate>
+    </Setter>
+  </ControlTheme>
+</ResourceDictionary>

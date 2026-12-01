@@ -175,7 +175,7 @@
     </gallery:ExampleCard>
     <gallery:ExampleCard x:Name="SampleInline" Title="{DynamicResource GalleryText.CommandInline}">
       <gallery:ExampleCard.Preview>
-        <alder:AlderCommand Groups="{CompiledBinding Groups}">
+        <alder:AlderCommand Height="326" Groups="{CompiledBinding Groups}">
           <alder:AlderCommand.Footer>
             <alder:AlderContentControl Content="" ContentTemplate="{StaticResource CommandKeyboardHintsTemplate}" />
           </alder:AlderCommand.Footer>
@@ -189,6 +189,7 @@
       <gallery:ExampleCard.CSharpSource><![CDATA[
         var palette = new AlderCommand
         {
+            Height = 326,
             Groups = [
                 new AlderCommandGroup
                 {

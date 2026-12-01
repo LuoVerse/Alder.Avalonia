@@ -52,6 +52,9 @@ public abstract partial class AlderTemporalField : AlderTemporalInput
     /// <summary>Writes the committed date or time, or clears it when the value is null.</summary>
     protected abstract void WriteValue(DateTime? value);
 
+    internal static readonly DirectProperty<AlderTemporalField, bool> HasIncompleteInputProperty =
+        AvaloniaProperty.RegisterDirect<AlderTemporalField, bool>(nameof(HasIncompleteInput), field => field.HasIncompleteInput);
+
     private readonly List<Segment> segments = [];
     private readonly List<(AlderTextBlock Label, string Token)> dateLabels = [];
     private StackPanel? panel;
@@ -59,6 +62,14 @@ public abstract partial class AlderTemporalField : AlderTemporalInput
     private bool writingValue;
     private int typedDigits;
     private int pendingNumber;
+    private bool hasIncompleteInput;
+
+    internal bool HasIncompleteInput => hasIncompleteInput;
+
+    internal void ResetPendingInput()
+    {
+        if (HasIncompleteInput || HasInvalidInput) SyncSegments();
+    }
 
     /// <inheritdoc />
     protected override Control? FocusTarget => segments.Count == 0 ? null : segments[0].Button;
@@ -192,6 +203,9 @@ public abstract partial class AlderTemporalField : AlderTemporalInput
     {
         var format = InputCulture.DateTimeFormat;
         var current = ReadValue();
+        SetAndRaise(HasIncompleteInputProperty, ref hasIncompleteInput,
+            typedDigits > 0 || segments.Exists(segment => segment.Value is null) &&
+            (current.HasValue || segments.Exists(segment => segment.Value.HasValue)));
         foreach (var (label, token) in dateLabels)
         {
             var value = ClampToCalendar(current ?? ReferenceValue);

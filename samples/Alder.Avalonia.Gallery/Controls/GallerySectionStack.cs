@@ -25,20 +25,6 @@ internal sealed class GallerySectionStack : StackPanel
         Schedule();
     }
 
-    public bool LoadThrough(string sectionName)
-    {
-        int count = Children.Count;
-        while (!Children.Any(section => section.Name == sectionName) && pendingSections.TryDequeue(out var build))
-            Children.Add(build());
-        return count != Children.Count;
-    }
-
-    internal void LoadRemainingSections()
-    {
-        while (pendingSections.TryDequeue(out var build))
-            Children.Add(build());
-    }
-
     protected override void OnAttachedToVisualTree(VisualTreeAttachmentEventArgs e)
     {
         base.OnAttachedToVisualTree(e);

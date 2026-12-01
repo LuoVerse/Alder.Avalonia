@@ -7,10 +7,10 @@ Alder.Avalonia 是面向桌面应用的 Avalonia 原生控件库，包含表单�
 ## 安装
 
 ```sh
-dotnet package add Alder.Avalonia --version 2.0.1-preview
+dotnet package add Alder.Avalonia --version 2.0.1
 ```
 
-这是预发布版本。新增控件与修复见发布说明。[查看预览版发布说明](releases/2.0.1-preview.zh-CN.md)
+发布说明列出了新增控件、修复和桌面程序下载方式。[2.0.1 发布说明](releases/2.0.1.zh-CN.md)
 
 加载 `AlderTheme`，桌面窗口使用 `AlderWindow`。如果应用同时使用 Avalonia 自带的窗口或控件，请先加载它们的宿主主题，再加载 `AlderTheme`。
 
@@ -24,6 +24,10 @@ dotnet package add Alder.Avalonia --version 2.0.1-preview
 ```
 
 在视图中声明 `xmlns:alder="using:Alder.Avalonia.Controls"`，即可使用 `<alder:AlderButton Variant="Primary" Content="Save" />` 等控件。
+
+## 在编码 Agent 中使用
+
+先按项目实际解析的包版本查对应发布标签，再使用控件和示例。跨工作区指南提供可复制的 `AGENTS.md` 指令、版本查询和场景选型入口。[AI 文档索引](../llms.txt) · [跨工作区接入](AI-USAGE.zh-CN.md)
 
 ## 从 1.x 升级
 
@@ -46,5 +50,5 @@ AppBuilder.Configure<App>()
 ```
 
 - 浏览[组件目录](COMPONENTS.zh-CN.md)。
-- 在[桌面 Gallery](https://github.com/LuoVerse/Alder.Avalonia/releases/tag/v2.0.1-preview)中试用交互示例并查看 AXAML 和 C# 源码。
+- 试用交互示例并查看 AXAML 和 C# 源码。[桌面 Gallery](https://github.com/LuoVerse/Alder.Avalonia/releases/tag/v2.0.1)
 - 本库采用 [MIT 许可](../LICENSE)。包内 `licenses/` 目录包含随包分发的第三方许可声明。

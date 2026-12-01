@@ -210,6 +210,62 @@ public sealed class ContextMenuInteractions
         finally { window.Close(); }
     }
 
+    [AvaloniaTheory]
+    [InlineData(false)]
+    [InlineData(true)]
+    public async Task PointerContextMenuRestoresFocusWithoutScrolling(bool reducedMotion)
+    {
+        var previous = new AlderButton { Content = "Previous", Height = 40 };
+        var action = new AlderMenuItem { Header = "Open" };
+        var menu = new AlderContextMenu { Items = { action } };
+        var target = new Border
+        {
+            Height = 180, Focusable = true, Background = Brushes.Transparent, ContextMenu = menu
+        };
+        var scroll = new AlderScrollViewer
+        {
+            Content = new StackPanel { Children = { previous, new Border { Height = 1000 }, target } }
+        };
+        var window = Show(scroll);
+        AlderMotion.SetReduced(window, reducedMotion);
+        int invoked = 0;
+        action.AddHandler(MenuItem.ClickEvent, (_, _) => invoked++, handledEventsToo: true);
+        try
+        {
+            Assert.True(previous.Focus(NavigationMethod.Tab));
+            scroll.ScrollToEnd();
+            Refresh(window);
+            var offset = scroll.Offset;
+            Assert.True(offset.Y > 600);
+
+            var triggerPoint = target.TranslatePoint(new Point(28, 24), window)!.Value;
+            window.MouseDown(triggerPoint, MouseButton.Right);
+            window.MouseUp(triggerPoint, MouseButton.Right);
+            Refresh(window);
+            Assert.True(menu.IsOpen);
+            if (!reducedMotion) await Task.Delay(180);
+
+            var actionPoint = action.TranslatePoint(new Point(24, 18), window)!.Value;
+            window.MouseMove(actionPoint);
+            window.MouseDown(actionPoint, MouseButton.Left);
+            window.MouseUp(actionPoint, MouseButton.Left);
+            Assert.Equal(offset, scroll.Offset);
+            if (!reducedMotion) await Task.Delay(180);
+            Refresh(window);
+
+            Assert.False(menu.IsOpen);
+            Assert.Equal(1, invoked);
+            Assert.True(previous.IsFocused);
+            Assert.Equal(offset, scroll.Offset);
+
+            Assert.True(target.Focus(NavigationMethod.Tab));
+            Assert.True(previous.Focus(NavigationMethod.Tab));
+            Refresh(window);
+            Assert.Equal(0, scroll.Offset.Y);
+        }
+        finally { window.Close(); }
+    }
+
     [AvaloniaFact]
     public async Task PointerMenuAnimatesOutAndHonorsReducedMotion()
     {

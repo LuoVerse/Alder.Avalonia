@@ -2,8 +2,24 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:alder="using:Alder.Avalonia.Controls"
              xmlns:md="using:Alder.NativeMarkdown.UI"
-             x:Class="Alder.Avalonia.Gallery.Controls.ExampleCodePanel">
-  <Grid RowDefinitions="Auto,Auto" Background="{DynamicResource GalleryCodeSurface}">
+             x:Class="Alder.Avalonia.Gallery.Controls.ExampleCodePanel" Height="360">
+  <UserControl.Resources>
+    <DataTemplate x:Key="SourceBlockTemplate">
+      <alder:AlderCodeBlock Margin="0,4,0,6" AutomationProperties.Name="{DynamicResource GalleryText.FormattedExampleSource}">
+        <alder:AlderCodeBlock.Resources>
+          <md:MarkdownResourceAlias x:Key="Md.CodeBackground"><x:Arguments><x:String>GalleryCodeSurface</x:String></x:Arguments></md:MarkdownResourceAlias>
+          <md:MarkdownResourceAlias x:Key="Md.CodeForeground"><x:Arguments><x:String>GalleryCodeInk</x:String></x:Arguments></md:MarkdownResourceAlias>
+          <md:MarkdownResourceAlias x:Key="Md.SecondaryForeground"><x:Arguments><x:String>GalleryMuted</x:String></x:Arguments></md:MarkdownResourceAlias>
+          <md:MarkdownResourceAlias x:Key="Md.SelectionBackground"><x:Arguments><x:String>GalleryCodeSelection</x:String></x:Arguments></md:MarkdownResourceAlias>
+          <FontFamily x:Key="Md.MonospaceFontFamily">Menlo,Consolas,DejaVu Sans Mono,monospace</FontFamily>
+          <x:Double x:Key="Md.CodeFontSize">13</x:Double>
+          <x:Double x:Key="Md.CodeLineHeight">18.2</x:Double>
+          <CornerRadius x:Key="Md.CornerRadius">0</CornerRadius>
+        </alder:AlderCodeBlock.Resources>
+      </alder:AlderCodeBlock>
+    </DataTemplate>
+  </UserControl.Resources>
+  <Grid RowDefinitions="Auto,*" Background="{DynamicResource GalleryCodeSurface}">
     <Border Padding="6,0,6,6"
             BorderBrush="{DynamicResource AlderBorder}" BorderThickness="0,0,0,1">
       <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8">
@@ -32,18 +48,8 @@
         </alder:AlderButton>
       </Grid>
     </Border>
-    <alder:AlderCodeBlock x:Name="SourceCode" Grid.Row="1" FlowDirection="LeftToRight" Margin="0,4,0,6"
-                          AutomationProperties.Name="{DynamicResource GalleryText.FormattedExampleSource}">
-      <alder:AlderCodeBlock.Resources>
-        <md:MarkdownResourceAlias x:Key="Md.CodeBackground"><x:Arguments><x:String>GalleryCodeSurface</x:String></x:Arguments></md:MarkdownResourceAlias>
-        <md:MarkdownResourceAlias x:Key="Md.CodeForeground"><x:Arguments><x:String>GalleryCodeInk</x:String></x:Arguments></md:MarkdownResourceAlias>
-        <md:MarkdownResourceAlias x:Key="Md.SecondaryForeground"><x:Arguments><x:String>GalleryMuted</x:String></x:Arguments></md:MarkdownResourceAlias>
-        <md:MarkdownResourceAlias x:Key="Md.SelectionBackground"><x:Arguments><x:String>GalleryCodeSelection</x:String></x:Arguments></md:MarkdownResourceAlias>
-        <FontFamily x:Key="Md.MonospaceFontFamily">Menlo,Consolas,DejaVu Sans Mono,monospace</FontFamily>
-        <x:Double x:Key="Md.CodeFontSize">13</x:Double>
-        <x:Double x:Key="Md.CodeLineHeight">18.2</x:Double>
-        <CornerRadius x:Key="Md.CornerRadius">0</CornerRadius>
-      </alder:AlderCodeBlock.Resources>
-    </alder:AlderCodeBlock>
+    <alder:AlderScrollViewer x:Name="SourceScroll" Grid.Row="1" FlowDirection="LeftToRight"
+                             HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto"
+                             IsScrollChainingEnabled="True" />
   </Grid>
 </UserControl>

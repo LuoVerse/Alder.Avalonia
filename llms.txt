@@ -1,0 +1,46 @@
+# Alder.Avalonia
+
+> Alder.Avalonia is a native Avalonia desktop control library with layouts, navigation, forms, data views, charts, and AI conversation controls. Load AlderTheme and use the public controls in Alder.Avalonia.Controls from AXAML or C#.
+
+Start with the consumer project's resolved Alder.Avalonia version and target framework. For PackageReference, use this index and its links from the matching release tag if available. For ProjectReference, read from the referenced source checkout. If that version predates this index, open its tagged source and Gallery and verify the API against the resolved assembly or its XML documentation. A default-branch index is useful for discovery and may describe unreleased APIs.
+
+Read the scenario guide first when the request describes a page or workflow. Follow the relevant usage guide and example to check layout, bindings, commands, and scroll ownership. Build the consumer project against its existing reference before relying on generated AXAML.
+
+## Start here
+
+- [Installation and theme setup](docs/NuGet.md)
+- [Cross-workspace setup and copyable AGENTS.md instructions](docs/AI-USAGE.md)
+- [Scenario selection and page composition](docs/SCENARIOS.md)
+- [Component catalog and Gallery example index](docs/COMPONENTS.md)
+- [Standalone desktop scenario app](samples/Alder.Avalonia.Scenarios/README.md)
+
+## Scenarios by task
+
+- [Navigation, windows, and layout](docs/scenarios/navigation-and-layout.md)
+- [Forms, selections, dates, and colors](docs/scenarios/forms-and-colors.md)
+- [Actions, overlays, and feedback](docs/scenarios/actions-and-feedback.md)
+- [Data, media, and content display](docs/scenarios/data-and-content.md)
+- [Charts, metrics, and dashboard indicators](docs/scenarios/charts-and-metrics.md)
+- [AI conversations, tools, and documents](docs/scenarios/chat-and-documents.md)
+
+## Usage guides
+
+- [Forms, selections, and file input](docs/guides/forms.md)
+- [Navigation, resizable layouts, overlays, and actions](docs/guides/navigation-and-actions.md)
+- [Tables, grids, trees, boards, and schedules](docs/guides/data-controls.md)
+- [Chat, prompt input, tools, and Markdown](docs/guides/chat-and-markdown.md)
+- [Charts and metrics](docs/guides/charts.md)
+- [Rich-text editing](docs/guides/rich-text-editor.md)
+
+## Simplified Chinese
+
+- [跨工作区接入和可复制指令](docs/AI-USAGE.zh-CN.md)
+- [整页组合与六个任务领域的选型索引](docs/SCENARIOS.zh-CN.md)
+- [组件目录和 Gallery 示例](docs/COMPONENTS.zh-CN.md)
+- [安装和主题配置](docs/NuGet.zh-CN.md)
+
+## Optional
+
+- [Design tokens and layout conventions](DESIGN.md)
+- [Interactive Gallery](https://luoverse.github.io/Alder.Avalonia/)
+- [Release tags](https://github.com/LuoVerse/Alder.Avalonia/tags)

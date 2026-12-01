@@ -1,0 +1,40 @@
+# 让其他工作区使用 Alder
+
+[English](AI-USAGE.md) · **简体中文**
+
+把 [Alder 文档索引](../llms.txt) 作为编码 Agent 的入口。如果 Alder 检出不在当前工作区，提供可读的 `llms.txt` 本地路径，或使用远程原文链接。下面的指令可以放进消费项目的 `AGENTS.md`，也可以直接用于一次任务。
+
+## 按项目实际引用查文档
+
+| 引用方式 | 文档来源 |
+| --- | --- |
+| `PackageReference`，包括中央版本管理或传递依赖 | 在 `obj/project.assets.json` 中查看目标框架实际解析的版本，或运行 `dotnet package list --project MyApp.csproj --include-transitive`。从 [发布标签](https://github.com/LuoVerse/Alder.Avalonia/tags) 找到对应版本。若该标签包含索引，读取 `https://raw.githubusercontent.com/LuoVerse/Alder.Avalonia/<tag>/llms.txt`，并在同一标签下解析相对链接。 |
+| `ProjectReference` 或本地源码 | 从消费项目定位所引用的 Alder 源码，读取那个检出根目录下的 `llms.txt`，并在同一检出内跟进链接。 |
+| 早期版本或自定义包 | 在打包时使用的标签或提交下查组件目录、Gallery 和源码。以项目实际引用的程序集及其 XML API 文档为准。 |
+
+[默认分支的原文入口](https://raw.githubusercontent.com/LuoVerse/Alder.Avalonia/main/llms.txt) 可用于查找指南。使用前逐项确认所引用版本的公开类型和属性。本地检出中的新控件可能与较早发布的预览包使用同一个版本字符串。
+
+## 可复制到消费项目的 AGENTS.md
+
+~~~markdown
+## Alder.Avalonia 页面
+
+新增或修改 Avalonia 页面前，检查本项目已有的布局、主题，以及实际解析的
+Alder.Avalonia 引用。ProjectReference 读取所引用检出的 llms.txt。
+PackageReference 从 https://github.com/LuoVerse/Alder.Avalonia/tags 找到
+匹配版本的标签，读取该标签中的 llms.txt 和链接文档。标签没有索引时，
+查该版本的组件目录、Gallery 和公开源码，或程序集 XML 文档。
+
+根据场景指南选页面结构与控件。先看对应示例，确认命名空间、绑定类型和方向、
+命令参数，以及滚动由哪一层负责。沿用本项目的导航和主题约定。
+
+使用项目现有依赖构建，并验证相关窄窗布局、键盘操作和页面状态。
+~~~
+
+## 给 Agent 描述一个页面
+
+给出任务、消费项目路径和影响选型的关键行为，例如：
+
+> 在 `MyApp.csproj` 中做一个工作项管理页，支持按状态和文本筛选，单选时显示行详情，多选时批量完成。滚动表格时保留筛选区，在最小支持窗口宽度下验证页面。
+
+[场景指南](SCENARIOS.zh-CN.md#筛选管理页) 可定位到表格、选中和布局的实现。[独立示例项目](../samples/Alder.Avalonia.Scenarios/README.md) 支持引用库源码运行，也可以复制到其他工作区后引用 NuGet 包构建。
