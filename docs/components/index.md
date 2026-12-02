@@ -276,6 +276,8 @@ Find a control by class or Gallery example. References include usage from the sc
 | `AlderMapMarker` | [Reference / 参考](generated/alder-map-marker.api.md) | Map |
 | `AlderMapPath` | [Reference / 参考](generated/alder-map-path.api.md) | Map |
 | `AlderMapRoadLayer` | [Reference / 参考](generated/alder-map-road-layer.api.md) | Map |
+| `AlderReportDesign` | [Reference / 参考](generated/alder-report-design.api.md) | ReportDesign |
+| `AlderReportDocument` | [Reference / 参考](generated/alder-report-document.api.md) | ReportDesign |
 | `AlderTable` | [English](alder-table.api.md) · [简体中文](alder-table.api.zh-CN.md) | Table |
 | `AlderTableColumn` | [Reference / 参考](generated/alder-table-column.api.md) | Table |
 | `AlderTableSort` | [Reference / 参考](generated/alder-table-sort.api.md) | Table |
@@ -294,6 +296,10 @@ Find a control by class or Gallery example. References include usage from the sc
 | `DataGridReorderRequest` | [Reference / 参考](generated/data-grid-reorder-request.api.md) | DataGrid |
 | `KanbanMoveRequest` | [Reference / 参考](generated/kanban-move-request.api.md) | Kanban |
 | `MapCoordinate` | [Reference / 参考](generated/map-coordinate.api.md) | Map |
+| `ReportBand` | [Reference / 参考](generated/report-band.api.md) | ReportDesign |
+| `ReportColumn` | [Reference / 参考](generated/report-column.api.md) | ReportDesign |
+| `ReportElement` | [Reference / 参考](generated/report-element.api.md) | ReportDesign |
+| `ReportElementKind` | [Reference / 参考](generated/report-element-kind.api.md) | ReportDesign |
 | `WorkflowAssigneeOption` | [Reference / 参考](generated/workflow-assignee-option.api.md) | Workflow Editor / WorkflowEditor |
 | `WorkflowConditionOption` | [Reference / 参考](generated/workflow-condition-option.api.md) | Workflow Editor / WorkflowEditor |
 

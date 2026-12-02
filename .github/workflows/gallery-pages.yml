@@ -98,6 +98,6 @@ jobs:
           persist-credentials: false
       - name: Follow the public index through the example sources
         run: |
-          version=2.0.1
+          version=2.0.2
           if [[ "$GITHUB_REF_TYPE" == tag ]]; then version="${GITHUB_REF_NAME#v}"; fi
           python3 tools/verify_published_docs.py https://luoverse.github.io/Alder.Avalonia/ --version "$version"

@@ -1,0 +1,107 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:a="using:Alder.Avalonia.Controls"
+        xmlns:p="using:Alder.Avalonia.ImageViewPrototype"
+        x:Class="Alder.Avalonia.ImageViewPrototype.PrototypeWindow"
+        Title="Alder · Image View" Width="1080" Height="792" MinWidth="460" MinHeight="520"
+        WindowStartupLocation="CenterScreen" RequestedThemeVariant="Light"
+        FontFamily="Inter, PingFang SC, Microsoft YaHei, sans-serif"
+        Background="{DynamicResource AlderAppLayoutBackground}"
+        Foreground="{DynamicResource AlderInk}" UseLayoutRounding="True">
+  <Window.Resources>
+    <StreamGeometry x:Key="ExpandIcon">M2 2H6V3.5H3.5V6H2Z M10 2H14V6H12.5V3.5H10Z M2 10H3.5V12.5H6V14H2Z M12.5 10H14V14H10V12.5H12.5Z</StreamGeometry>
+    <StreamGeometry x:Key="RestoreIcon">M4.5 1H6V6H1V4.5H4.5Z M10 1H11.5V4.5H15V6H10Z M1 10H6V15H4.5V11.5H1Z M10 10H15V11.5H11.5V15H10Z</StreamGeometry>
+  </Window.Resources>
+  <Window.Styles>
+    <Style Selector="a|AlderButton.tool">
+      <Setter Property="Variant" Value="Ghost" />
+      <Setter Property="IsIconOnly" Value="True" />
+      <Setter Property="Width" Value="36" />
+      <Setter Property="Height" Value="36" />
+      <Setter Property="CornerRadius" Value="18" />
+    </Style>
+    <Style Selector="a|AlderButton.mode">
+      <Setter Property="Variant" Value="Ghost" />
+      <Setter Property="Size" Value="Small" />
+      <Setter Property="CornerRadius" Value="16" />
+      <Setter Property="FontSize" Value="13" />
+      <Setter Property="Height" Value="34" />
+    </Style>
+    <Style Selector="a|AlderButton.mode.selected">
+      <Setter Property="Variant" Value="Tertiary" />
+    </Style>
+    <Style Selector="Border.thumb-ring">
+      <Setter Property="BorderBrush" Value="{DynamicResource AlderBorder}" />
+    </Style>
+    <Style Selector="Border.thumb-ring.selected">
+      <Setter Property="BorderBrush" Value="{DynamicResource AlderAccent}" />
+    </Style>
+  </Window.Styles>
+  <Grid x:Name="Shell" RowDefinitions="Auto,*,Auto" Margin="28,24" MaxWidth="1160" RowSpacing="14">
+    <Grid x:Name="PageHeader" ColumnDefinitions="*,Auto" ColumnSpacing="12">
+      <TextBlock Text="Image View" FontSize="34" FontWeight="Bold" VerticalAlignment="Center" />
+      <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="12" VerticalAlignment="Center">
+        <StackPanel Orientation="Horizontal" Spacing="6" VerticalAlignment="Center">
+          <TextBlock Text="减少动效" FontSize="13" VerticalAlignment="Center" Foreground="{DynamicResource AlderMuted}" />
+          <a:AlderSwitch x:Name="MotionSwitch" Size="Small" AutomationProperties.Name="减少动效" />
+        </StackPanel>
+        <a:AlderButton x:Name="ThemeButton" Classes="tool" Variant="Tertiary" Icon="{StaticResource AlderIconMoon}"
+                       AutomationProperties.Name="切换深色主题" ToolTip.Tip="切换深色主题" Click="ToggleTheme" />
+      </StackPanel>
+    </Grid>
+
+    <Border x:Name="Card" Grid.Row="1" Background="{DynamicResource AlderSurface}"
+            BorderBrush="{DynamicResource AlderBorder}" BorderThickness="1" CornerRadius="20" Padding="12">
+      <Grid RowDefinitions="Auto,*,Auto" RowSpacing="10">
+        <Grid x:Name="ImageHeader" ColumnDefinitions="*,Auto" ColumnSpacing="12" Margin="8,3,8,2">
+          <StackPanel Spacing="2">
+            <TextBlock x:Name="ImageTitle" FontSize="16" FontWeight="SemiBold" TextTrimming="CharacterEllipsis" />
+            <TextBlock x:Name="ImageDetails" FontSize="12" Foreground="{DynamicResource AlderMuted}" TextTrimming="CharacterEllipsis" />
+          </StackPanel>
+          <TextBlock x:Name="ImageCount" Grid.Column="1" FontSize="13" VerticalAlignment="Center" Foreground="{DynamicResource AlderMuted}" />
+        </Grid>
+
+        <Border x:Name="Stage" Grid.Row="1" CornerRadius="14" Background="{DynamicResource AlderAppLayoutBackground}">
+          <Grid RowDefinitions="*,Auto">
+            <Border x:Name="ViewportClip" ClipToBounds="True" CornerRadius="14,14,0,0">
+              <p:ImageViewport x:Name="Viewport" Background="Transparent" />
+            </Border>
+            <Border Grid.Row="1" x:Name="ToolSurface" CornerRadius="24" Padding="5" Margin="12,0,12,16"
+                    HorizontalAlignment="Center" Background="{DynamicResource AlderSurface}"
+                    BorderBrush="{DynamicResource AlderBorder}" BorderThickness="1"
+                    BoxShadow="{DynamicResource AlderToolbarShadow}">
+              <a:AlderToolbar Spacing="3" AutomationProperties.Name="图片查看工具">
+                <a:AlderButton x:Name="ZoomOut" Classes="tool" Icon="{StaticResource AlderIconMinus}"
+                               AutomationProperties.Name="缩小" ToolTip.Tip="缩小（−）" Click="ZoomOutImage" />
+                <TextBlock x:Name="ZoomLabel" Width="46" TextAlignment="Center" VerticalAlignment="Center"
+                           FontSize="13" FontWeight="SemiBold" />
+                <a:AlderButton x:Name="ZoomIn" Classes="tool" Icon="{StaticResource AlderIconPlus}"
+                               AutomationProperties.Name="放大" ToolTip.Tip="放大（+）" Click="ZoomInImage" />
+                <Border Width="1" Height="17" Margin="4,0" VerticalAlignment="Center" Background="{DynamicResource AlderSeparator}" />
+                <a:AlderButton x:Name="FitButton" Classes="mode" Content="适配" AutomationProperties.Name="适配视图"
+                               ToolTip.Tip="适配视图（0）" Click="FitImage" />
+                <a:AlderButton x:Name="ActualButton" Classes="mode" Content="1:1" AutomationProperties.Name="按原始像素显示"
+                               ToolTip.Tip="原始像素（1）" Click="ShowActualSize" />
+                <Border Width="1" Height="17" Margin="4,0" VerticalAlignment="Center" Background="{DynamicResource AlderSeparator}" />
+                <a:AlderButton x:Name="ExpandButton" Classes="tool" Icon="{StaticResource ExpandIcon}"
+                               AutomationProperties.Name="进入沉浸预览" ToolTip.Tip="沉浸预览（F）" Click="ToggleImmersive" />
+              </a:AlderToolbar>
+            </Border>
+          </Grid>
+        </Border>
+
+        <StackPanel Grid.Row="2" HorizontalAlignment="Center" Orientation="Horizontal"
+                    Spacing="8" AutomationProperties.Name="图片缩略图">
+          <a:AlderButton x:Name="PreviousButton" Classes="tool" Icon="{StaticResource AlderIconChevronLeft}" VerticalAlignment="Center"
+                         AutomationProperties.Name="上一张图片" ToolTip.Tip="上一张图片（←）" Click="PreviousImage" />
+          <StackPanel x:Name="Thumbnails" Orientation="Horizontal" Spacing="4" />
+          <a:AlderButton x:Name="NextButton" Classes="tool" Icon="{StaticResource AlderIconChevronRight}" VerticalAlignment="Center"
+                         AutomationProperties.Name="下一张图片" ToolTip.Tip="下一张图片（→）" Click="NextImage" />
+        </StackPanel>
+      </Grid>
+    </Border>
+
+    <TextBlock x:Name="HelpText" Grid.Row="2" HorizontalAlignment="Center" TextAlignment="Center" TextWrapping="Wrap" FontSize="12"
+               Foreground="{DynamicResource AlderMuted}" Text="滚轮缩放 · 双击切换适配与原始像素 · 放大后拖动" />
+  </Grid>
+</Window>

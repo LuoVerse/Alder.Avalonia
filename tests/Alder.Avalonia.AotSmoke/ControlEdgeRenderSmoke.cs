@@ -34,6 +34,8 @@ internal static class ControlEdgeRenderSmoke
                 VerifyChartTooltipShadow(theme, scale);
                 VerifyPromptStarterShadow(theme, scale);
                 VerifyGhostToggleHover(theme, scale);
+                VerifyCompactTabFocus(theme, scale);
+                VerifyCompactTabCloseHover(theme, scale);
                 VerifyPopoverBackdrop(theme, scale);
                 VerifyHoverCardBackdrop(theme, scale);
                 VerifyNavbarBackdrop(theme, scale);
@@ -61,6 +63,7 @@ internal static class ControlEdgeRenderSmoke
                 VerifyPopoverFocusReturn(theme, scale);
                 VerifySegmentFocus(theme, scale);
                 VerifyFieldActionFocus(theme, scale);
+                VerifyRequiredFieldFeedback(theme, scale);
                 VerifyFileTreeArrow(theme, scale);
                 VerifyDenseLineChart(theme, scale);
                 VerifyChipGeometry(theme, scale);
@@ -82,6 +85,92 @@ internal static class ControlEdgeRenderSmoke
             VerifyDataGridActionMenu(TableColumnPin.End, scale);
             VerifyDataGridActionMenu(TableColumnPin.None, scale);
         }
+    }
+
+    private static void VerifyCompactTabFocus(ThemeVariant theme, double scale)
+    {
+        var selected = new AlderTabItem { Header = "Overview" };
+        var header = new AlderTabItem { Header = "Inventory", Content = "Stock" };
+        var tabs = new AlderTabs { Variant = AlderTabsVariant.Compact, SelectedIndex = 0, Margin = new Thickness(20),
+            Items = { selected, header } };
+        var window = Show(tabs, theme, scale);
+        try
+        {
+            window.UpdateLayout();
+            if (selected.Focus(NavigationMethod.Tab) || selected.IsFocused)
+                throw new InvalidOperationException("The selected compact tab accepted keyboard focus.");
+            var origin = header.TranslatePoint(default, window)!.Value;
+            var center = origin + new Point(header.Bounds.Width / 2, header.Bounds.Height / 2);
+            window.MouseMove(center);
+            using var hovered = Capture(window);
+            window.MouseMove(new Point(5, 120));
+            if (!header.Focus(NavigationMethod.Tab)) throw new InvalidOperationException("Cannot focus compact tab");
+            using var focused = Capture(window);
+            var hoverFill = theme == ThemeVariant.Dark ? SKColor.Parse("#2E2E31") : SKColor.Parse("#E1E1E2");
+            var inside = new Point(origin.X + 10, origin.Y + 6);
+            if (Difference(hovered.GetPixel((int)(inside.X * scale), (int)(inside.Y * scale)), hoverFill) > 2)
+                throw new InvalidOperationException($"Compact tab hover fill is missing ({theme.Key}, {scale}×).");
+            for (int y = (int)(origin.Y * scale); y < (origin.Y + header.Bounds.Height) * scale; y++)
+            for (int x = (int)(origin.X * scale); x < (origin.X + header.Bounds.Width) * scale; x++)
+                if (Difference(hovered.GetPixel(x, y), focused.GetPixel(x, y)) > 2)
+                    throw new InvalidOperationException($"Compact tab focus differs from hover at ({x},{y}), {theme.Key}, {scale}×.");
+        }
+        finally { window.Close(); }
+    }
+
+    private static void VerifyCompactTabCloseHover(ThemeVariant theme, double scale)
+    {
+        var tab = new AlderTabItem { Header = "Inventory" };
+        var tabs = new AlderTabs { Variant = AlderTabsVariant.Compact, SelectedIndex = 0, Margin = new Thickness(12),
+            CloseTabCommand = new SmokeModel().Activate, Items = { tab, new AlderTabItem { Header = "Overview" } } };
+        var window = Show(tabs, theme, scale);
+        try
+        {
+            var close = tab.GetVisualDescendants().OfType<AlderButton>().Single(b => b.Name == "PART_TabClose");
+            var origin = close.TranslatePoint(default, window)!.Value;
+            var center = origin + new Point(12, 12);
+            var sample = origin + new Point(12, 5);
+            var label = tab.TranslatePoint(new Point(10, 7), window)!.Value;
+            window.MouseMove(new Point(1, 1));
+            using var idle = Capture(window);
+            window.MouseMove(label);
+            using var overLabel = Capture(window);
+            var surface = Pixel(idle, sample, scale);
+            if (Difference(Pixel(idle, label, scale), Pixel(overLabel, label, scale)) > 1)
+                throw new InvalidOperationException($"Selected compact tab gained a hover fill ({theme.Key}, {scale}×).");
+
+            window.MouseMove(center);
+            using var overClose = Capture(window);
+            var tint = Pixel(overClose, sample, scale);
+            if (Difference(surface, tint) < 12 || Difference(Pixel(idle, label, scale), Pixel(overClose, label, scale)) > 1)
+                throw new InvalidOperationException($"Close hover must highlight only the button ({theme.Key}, {scale}×).");
+            foreach (var corner in new[] { new Point(1, 1), new Point(22, 1), new Point(1, 22), new Point(22, 22) })
+            {
+                window.MouseMove(origin + corner);
+                using var frame = Capture(window);
+                if (!close.IsPointerOver || Difference(Pixel(frame, sample, scale), tint) > 1)
+                    throw new InvalidOperationException($"Close hover dropped at {corner} ({theme.Key}, {scale}×).");
+            }
+
+            AlderMotion.SetReduced(window, false);
+            foreach (var target in new[] { label, center, label, center, label })
+            {
+                window.MouseMove(target);
+                for (int i = 0; i < 3; i++)
+                {
+                    PumpFrames(12);
+                    using var frame = Capture(window);
+                    var pixel = Pixel(frame, sample, scale);
+                    if (Difference(surface, pixel) + Difference(pixel, tint) > Difference(surface, tint) + 4)
+                        throw new InvalidOperationException($"Close hover flashed to {pixel} ({theme.Key}, {scale}×).");
+                }
+            }
+            PumpFrames(160);
+            using var released = Capture(window);
+            if (Difference(Pixel(released, sample, scale), surface) > 1)
+                throw new InvalidOperationException($"Close hover did not clear on exit ({theme.Key}, {scale}×).");
+        }
+        finally { window.Close(); }
     }
 
     private static void VerifyBloomMenuEdges(ThemeVariant theme, double scale)
@@ -2192,6 +2281,34 @@ internal static class ControlEdgeRenderSmoke
                     throw new InvalidOperationException($"The Approval Card dismiss icon is clipped or off-center ({theme.Key}, {scale}×).");
                 return new PixelRect(left, top, right - left + 1, bottom - top + 1);
             }
+        }
+        finally { window.Close(); }
+    }
+
+    private static void VerifyRequiredFieldFeedback(ThemeVariant theme, double scale)
+    {
+        var select = new AlderSelect { IsRequired = true, Label = "Selection", ErrorText = "Choose a value" };
+        var number = new AlderNumberField { IsRequired = true, Value = null };
+        var anchor = new AlderButton { Content = "Save" };
+        var fields = new StackPanel { Spacing = 12, Margin = new Thickness(16), Children = { select, number, anchor } };
+        var form = new AlderForm { Content = fields, SubmitCommand = new SmokeModel().Activate };
+        var window = Show(form, theme, scale);
+        try
+        {
+            anchor.Focus();
+            using var initial = Capture(window);
+            if (form.TrySubmit()) throw new InvalidOperationException("Empty required fields accepted submission.");
+            anchor.Focus();
+            using var required = Capture(window);
+            form.ResetValidation();
+            using var reset = Capture(window);
+            select.IsInvalid = true;
+            number.IsInvalid = true;
+            using var explicitErrors = Capture(window);
+            if (!required.GetPixelSpan().SequenceEqual(explicitErrors.GetPixelSpan()) ||
+                !initial.GetPixelSpan().SequenceEqual(reset.GetPixelSpan()) ||
+                initial.GetPixelSpan().SequenceEqual(required.GetPixelSpan()))
+                throw new InvalidOperationException($"Required feedback differs from explicit errors or failed to reset ({theme.Key}, {scale}×).");
         }
         finally { window.Close(); }
     }

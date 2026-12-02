@@ -331,6 +331,7 @@ var select = new AlderSelect
 | Timeline | [Timeline](../samples/Alder.Avalonia.Gallery/Views/TimelineExample.axaml) |
 | Map | [Map](../samples/Alder.Avalonia.Gallery/Views/MapExample.axaml) |
 | Widget | [Widget](../samples/Alder.Avalonia.Gallery/Views/WidgetExample.axaml) |
+| ReportDesign | [ReportDesign](../samples/Alder.Avalonia.Gallery/Views/ReportDesignExample.axaml) |
 | Workflow Editor | [WorkflowEditor](../samples/Alder.Avalonia.Gallery/Views/WorkflowEditorExample.axaml) · [绑定与 JSON 格式](../samples/Alder.Avalonia.WorkflowPrototype/README.zh-CN.md) |
 
 `AlderTreeView` 支持内联 `AlderTreeViewItem`，也可通过 `ItemsSource` 和 `TreeDataTemplate` 绑定任意层级数据。用 `SelectedItem` 或 `SelectedItems` 读取选择，`SelectionMode` 控制单选、多选和范围选择。展开和收起时，子树高度和行尾位置一起过渡，箭头同步旋转。可在宿主设置 `AlderMotion.Reduced="True"` 立即切换。

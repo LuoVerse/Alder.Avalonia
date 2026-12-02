@@ -116,6 +116,7 @@ Each entry links the view to its model, supporting source and local assets. Ever
 - [RangeCalendar](examples/range-calendar.md)
 - [Rating](examples/rating.md)
 - [Reasoning](examples/reasoning.md)
+- [ReportDesign](examples/report-design.md)
 - [Resizable](examples/resizable.md)
 - [Gallery](examples/rich-text-editor.md)
 - [SalashWindow](examples/salash-window.md)

@@ -1,0 +1,382 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>紧凑型标签页 · AlderTabs</title>
+<style>
+/* Compact proportions are specific to this proposal. Colors follow AlderTheme.axaml. */
+:root {
+  color-scheme: light;
+  --surface: #fff; --secondary: #efeff0; --rail: #ebebec; --hover: #e1e1e2;
+  --ink: #18181b; --muted: #71717a; --border: #dddee0; --separator: #e4e4e7;
+  --gallery: #f5f5f5; --focus: #0485f7; --pressed: rgb(24 24 27 / .1);
+}
+:root[data-theme=dark] {
+  color-scheme: dark;
+  --surface: #18181b; --secondary: #232325; --rail: #27272a; --hover: #2e2e31;
+  --ink: #fcfcfc; --muted: #9f9fa9; --border: #28282c; --separator: #212124;
+  --gallery: #060607; --pressed: rgb(252 252 252 / .1);
+}
+* {box-sizing:border-box}
+body {margin:0;background:var(--gallery);color:var(--ink);font:14px/1.5 Inter,-apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}
+button {font:inherit;color:inherit;cursor:pointer}
+button:disabled {cursor:default;opacity:.5}
+button:focus-visible, input:focus-visible {outline:none}
+.theme button:is(:hover,:focus-visible),.reset:is(:hover,:focus-visible) {background:var(--hover)}
+.settings label {border-radius:5px}
+.settings label:is(:hover,:has(input:focus-visible)) {background:var(--hover)}
+main {max-width:986px;margin:auto;padding:clamp(24px,6vw,72px) clamp(16px,4vw,42px)}
+h1 {margin:0;font-size:clamp(27px,3.6vw,36px);letter-spacing:-.025em}
+p {color:var(--muted);margin:7px 0 0}
+header {display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap}
+.settings {display:flex;align-items:center;gap:20px;flex-wrap:wrap;margin:30px 0 16px}
+.settings label {display:inline-flex;align-items:center;gap:6px}
+input {accent-color:var(--focus)}
+.theme {display:flex;align-items:center;background:var(--rail);border-radius:20px;padding:3px}
+.theme button,.reset {border:0;background:transparent;border-radius:18px;padding:5px 14px}
+.theme button[aria-pressed=true] {background:var(--surface);box-shadow:0 1px 4px #0002}
+.reset {margin-left:auto;background:var(--secondary)}
+.reset:hover {background:var(--hover)}
+.workspace {width:100%;background:var(--surface);border:1px solid var(--border);border-radius:10px;overflow:hidden;container-type:inline-size}
+.workspace.narrow {max-width:386px}
+.rail {display:flex;align-items:stretch;height:35px;background:var(--rail);position:relative}
+.rail::before {content:"";position:absolute;inset:auto 0 0;border-bottom:1px solid var(--border)}
+.scroller {position:relative;flex:1;min-width:0;overflow-x:auto;overflow-y:hidden;scrollbar-width:none}
+.scroller::-webkit-scrollbar {display:none}
+.track {position:relative;display:flex;width:max-content;min-width:100%;height:35px;padding:5px 5px 0;isolation:isolate}
+.indicator {position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+.slot {position:relative;flex:none;height:30px;display:flex;align-items:center;touch-action:pan-y}
+.slot.divider::before {content:"";position:absolute;left:0;top:9px;height:12px;width:1px;background:var(--muted);opacity:.25}
+.slot .tab {position:relative;display:flex;align-items:center;gap:6px;justify-content:center;height:100%;padding:0 12px;border:0;background:transparent;color:var(--muted);font-size:13px;font-weight:500;white-space:nowrap;user-select:none;-webkit-user-select:none;touch-action:pan-y}
+.slot .tab::before {content:"";position:absolute;z-index:-1;inset:2px 2px 3px;border-radius:5px;background:transparent;transition:background 150ms ease-out}
+.tab[data-current],:where(.slot:hover) .tab:enabled,.tab:focus-visible,.slot.drag .tab {color:var(--ink)}
+.tab[data-current] {font-weight:600}
+.tab[data-current]::before {visibility:hidden}
+:where(.slot:hover) .tab:enabled:not([data-current])::before,.tab:not([data-current]):focus-visible::before,.slot.drag .tab:not([data-current])::before {background:var(--hover)}
+.tab:enabled:active:not([data-current])::before {background:var(--pressed)}
+.tab:focus-visible,.track:focus {outline:none}
+.tab svg {width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linejoin:round;stroke-linecap:round}
+.slot.drag {z-index:2}
+.slot.drag .tab {cursor:grabbing}
+.slot:has(.close) .tab {padding-right:30px}
+.close,.arrow {border:0;background:transparent;color:var(--muted);border-radius:12px;width:24px;height:24px;padding:5px;display:grid;place-items:center}
+.close {position:absolute;right:4px;top:3px;border-radius:0}
+.close::before {content:"";position:absolute;inset:0;border-radius:50%;background:var(--ink);opacity:0;pointer-events:none;transition:opacity 100ms cubic-bezier(0,0,.2,1)}
+.close:is(:hover,:focus-visible,:active)::before {opacity:.1}
+.close svg {position:relative;pointer-events:none}
+.close svg,.arrow svg {width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round}
+.close:is(:hover,:focus-visible,:active) {color:var(--ink)}
+.arrow:enabled:is(:hover,:focus-visible) {background:var(--hover);color:var(--ink)}
+.arrow:enabled:active {background:var(--pressed)}
+.close:focus-visible,.arrow:focus-visible {outline:none}
+.scroll-tools {position:relative;display:flex;align-items:center;padding:0 3px;background:var(--rail);border-bottom:1px solid var(--border)}
+[hidden] {display:none!important}
+.content {position:relative;display:grid;min-height:176px;isolation:isolate;overflow:hidden}
+.panel {grid-area:1/1;padding:16px 18px;color:var(--ink);background:var(--surface)}
+.panel:focus-visible {outline:none;box-shadow:inset 0 0 0 2px var(--hover)}
+.panel h2 {font-size:16px;margin:0 0 12px;font-weight:600}
+.panel small {font-size:13px;color:var(--muted);font-weight:500;margin-left:8px}
+.item-code {float:right;font-size:12px;color:var(--muted);font-weight:400}
+table {width:100%;border-collapse:collapse;text-align:left;font-size:13px;font-variant-numeric:tabular-nums}
+th,td {padding:6px 8px;font-weight:400}
+th {font-size:12px;color:var(--muted);background:var(--secondary);font-weight:500}
+th:first-child {border-radius:4px 0 0 4px} th:last-child {border-radius:0 4px 4px 0}
+tbody tr+tr td {border-top:1px solid var(--separator)}
+td:last-child,th:last-child {text-align:right}
+#panel-stock :is(td,th):nth-child(3) {text-align:right}
+@container (max-width:430px) {#panel-stock :is(td,th):nth-child(3), .item-code {display:none}}
+.help {margin-top:18px;font-size:13px}
+:root[data-reduce=true] *, :root[data-reduce=true] *::before {transition:none!important}
+@media(max-width:540px) {.settings {gap:12px}.reset {margin-left:0}.panel {padding:12px}.help {line-height:1.8}}
+</style>
+<main>
+  <header>
+    <div><h1>紧凑型标签页</h1><p>AlderTabs / Compact · 30 DIP</p></div>
+    <div class="theme" role="group" aria-label="预览主题"><button data-mode="light">浅色</button><button data-mode="dark">深色</button></div>
+  </header>
+  <div class="settings">
+    <label><input id="narrow" type="checkbox">窄窗口</label>
+    <label><input id="reduced" type="checkbox">减少动效</label>
+    <button type="button" class="reset" id="reset">重置示例</button>
+  </div>
+  <section class="workspace" aria-label="物料档案">
+    <div class="rail">
+      <div class="scroller"><div class="track" role="tablist" tabindex="-1" aria-label="物料档案页签">
+        <svg class="indicator" aria-hidden="true"><path fill="var(--surface)" stroke="var(--border)"/><path stroke="var(--surface)" stroke-width="2"/></svg>
+      </div></div>
+      <div class="scroll-tools" hidden><button class="arrow" aria-label="向左滚动"><svg viewBox="0 0 16 16"><path d="m10 4-4 4 4 4"/></svg></button><button class="arrow" aria-label="向右滚动"><svg viewBox="0 0 16 16"><path d="m6 4 4 4-4 4"/></svg></button></div>
+    </div>
+    <div class="content"></div>
+  </section>
+  <p class="help">点击切换，水平拖动可调整顺序，Esc 取消拖动。键盘可用 ← → 切换，Alt + ← → 重排，Delete 关闭可关闭的页签。</p>
+  <div id="status" role="status" style="position:absolute;clip-path:inset(100%);width:1px;height:1px;overflow:hidden"></div>
+</main>
+<script>
+'use strict';
+const $ = selector => document.querySelector(selector);
+const root = document.documentElement, track = $('.track'), viewport = $('.scroller'), workspace = $('.workspace');
+const actions = $('.scroll-tools'), arrows = [...actions.children], contour = [...$('.indicator').children];
+const systemMotion = matchMedia('(prefers-reduced-motion: reduce)'), systemTheme = matchMedia('(prefers-color-scheme: dark)');
+const pages = [
+  {id:'overview', name:'物料概览', title:'物料概览', columns:['物料编码','名称','规格'], rows:[['MAT-0248','六角螺栓','M8 × 30']]},
+  {id:'stock', name:'库存分布', title:'六角螺栓', detail:'M8 × 30', code:'MAT-0248', closable:true, columns:['仓库','库位','在库数量','可用数量'], rows:[['主仓库','A-01-03','1,280','1,240'],['装配线边仓','B-02-01','360','320']]},
+  {id:'moves', name:'出入库记录', title:'出入库记录', columns:['单据号','动作','数量'], rows:[['IN-1086','入库','+240'],['OUT-0312','领料','−40']]},
+  {id:'docs', name:'关联单据', title:'关联单据', columns:['单据号','类型','状态'], rows:[['PO-0842','采购订单','已入库'],['WO-0216','生产工单','领料中']]},
+  {id:'log', name:'操作日志', title:'操作日志', columns:['时间','操作','来源'], rows:[['10:32','更新可用数量','入库'],['09:15','调整库位','移库']]},
+  {id:'archive', name:'历史归档', disabled:true}
+];
+const layersIcon = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7l9-4.5L21 7l-9 4.5z M3 12l9 4.5 9-4.5 M3 17l9 4.5 9-4.5"/></svg>';
+const closeIcon = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="m5 5 6 6m0-6-6 6"/></svg>';
+const slots = () => [...track.querySelectorAll('.slot')];
+const tabOf = slot => slot.querySelector('.tab');
+const currentSlot = () => document.getElementById('tab-'+selected).parentElement;
+let selected = 'stock', gesture, frame = 0, pageAnimations = [], suppressedClick = false;
+const shifts = new Map();
+const leftEdge = {}, rightEdge = {};
+// Same damped oscillator and settling thresholds as AlderTabs.HeaderSpring.
+function jump(s, x) { Object.assign(s, {x, target:x, velocity:0, running:false}); }
+function sample(s, now) {
+  if (!s.running) return;
+  const t = (now-s.start)/1000, slow = s.slow*Math.exp(-16.834*t), fast = s.fast*Math.exp(-83.166*t);
+  s.x = s.target + slow + fast; s.velocity = -16.834*slow - 83.166*fast;
+  if (t >= .5 || (Math.abs(s.x-s.target)<.35 && Math.abs(s.velocity)<8)) jump(s,s.target);
+}
+function aim(s, x, now, instant=false) {
+  if (instant || s.x === undefined || $('#reduced').checked) return jump(s,x);
+  if (s.target === x) return;
+  sample(s,now);
+  const displacement = s.x-x;
+  s.slow = (s.velocity+83.166*displacement)/66.332;
+  s.fast = displacement-s.slow; s.start=now; s.target=x; s.running=true;
+}
+function draw(now) {
+  frame = 0;
+  let moving = false;
+  for (const [slot,s] of shifts) {
+    sample(s,now); slot.style.transform = s.x ? 'translateX('+s.x+'px)' : '';
+    moving ||= s.running;
+  }
+  const active = currentSlot(), x = active.offsetLeft + shifts.get(active).x;
+  aim(leftEdge,x,now,gesture?.active); aim(rightEdge,x+active.offsetWidth,now,gesture?.active);
+  sample(leftEdge,now); sample(rightEdge,now);
+  const l = leftEdge.x, r = rightEdge.x;
+  contour[0].setAttribute('d',`M${l-4} 34.5 Q${l} 34.5 ${l} 30.5 V10.5 Q${l} 4.5 ${l+6} 4.5 H${r-6} Q${r} 4.5 ${r} 10.5 V30.5 Q${r} 34.5 ${r+4} 34.5`);
+  contour[1].setAttribute('d',`M${l-2} 34.5 H${r+2}`);
+  if (gesture?.settling && !moving) finishDrag();
+  else if (moving || leftEdge.running || rightEdge.running) schedule();
+}
+function schedule() { if (!frame) frame=requestAnimationFrame(draw); }
+function decorate() {
+  const all=slots(), index=all.indexOf(currentSlot());
+  const entry=all.find((slot,i)=>i!==index && !tabOf(slot).disabled);
+  track.tabIndex=entry ? -1 : 0;
+  track.setAttribute('aria-activedescendant',tabOf(currentSlot()).id);
+  all.forEach((slot,i) => {
+    const active=i===index, tab=tabOf(slot);
+    tab.setAttribute('aria-selected',active); tab.tabIndex=slot===entry && document.activeElement!==track ? 0 : -1;
+    tab.toggleAttribute('data-current',active);
+    if (slot.querySelector('.close')) slot.querySelector('.close').tabIndex = active ? 0 : -1;
+    slot.classList.toggle('divider',i>0 && i!==index && i!==index+1);
+  });
+}
+function refreshOverflow() {
+  actions.hidden = track.scrollWidth <= workspace.clientWidth+1;
+  arrows[0].disabled = viewport.scrollLeft < 1;
+  arrows[1].disabled = viewport.scrollWidth-viewport.clientWidth-viewport.scrollLeft < 1;
+  schedule();
+}
+function reveal(slot) {
+  const left=slot.offsetLeft, right=left+slot.offsetWidth;
+  if (left<viewport.scrollLeft) viewport.scrollLeft=left;
+  else if (right>viewport.scrollLeft+viewport.clientWidth) viewport.scrollLeft=right-viewport.clientWidth;
+}
+function createSlot(page) {
+  const slot=document.createElement('div'), tab=document.createElement('button');
+  slot.className='slot'; slot.dataset.id=page.id; slot.setAttribute('role','presentation');
+  tab.className='tab'; tab.id='tab-'+page.id; tab.setAttribute('role','tab');
+  tab.disabled=!!page.disabled;
+  tab.setAttribute('aria-controls','panel-'+page.id);
+  if (page.id==='stock') tab.innerHTML=layersIcon;
+  tab.append(page.name); slot.append(tab);
+  if (page.closable) {
+    const close=document.createElement('button'); close.className='close'; close.innerHTML=closeIcon;
+    close.setAttribute('aria-label','关闭'+page.name);
+    close.onclick=()=>closeTab(slot); slot.append(close);
+  }
+  track.append(slot);
+  const motion={}; jump(motion,0); shifts.set(slot,motion);
+}
+function createPanel(page) {
+  const section=document.createElement('section'); section.className='panel'; section.id='panel-'+page.id;
+  section.setAttribute('role','tabpanel'); section.setAttribute('aria-labelledby','tab-'+page.id);
+  section.tabIndex=0; section.hidden=true;
+  if (!page.disabled) {
+    // All cell values are local fixture strings.
+    section.innerHTML='<h2>'+page.title+(page.detail?'<small>'+page.detail+'</small>':'')+
+      (page.code?'<span class="item-code">物料编码 '+page.code+'</span>':'')+'</h2><table><thead><tr>'+
+      page.columns.map(c=>'<th scope="col">'+c+'</th>').join('')+'</tr></thead><tbody>'+
+      page.rows.map(row=>'<tr>'+row.map(c=>'<td>'+c+'</td>').join('')+'</tr>').join('')+'</tbody></table>';
+  }
+  $('.content').append(section);
+}
+function stopPages() {
+  for (const anim of pageAnimations) {anim.onfinish=null; anim.cancel();}
+  pageAnimations=[];
+  for (const p of $('.content').children) {
+    p.hidden = p.id!=='panel-'+selected; p.inert=p.hidden;
+    p.style.zIndex=''; p.style.opacity=''; p.style.transform='';
+  }
+}
+function paintSelection(id,focus=false) {
+  const slot=slots().find(s=>s.dataset.id===id);
+  if (!slot || tabOf(slot).disabled) return;
+  if (selected!==id) {
+    // Keep the more visible outgoing layer when an in-flight transition is interrupted.
+    const visible=[...$('.content').children].filter(p=>!p.hidden && p.id!=='panel-'+id);
+    const old=visible.sort((a,b)=>Number(getComputedStyle(b).opacity)-Number(getComputedStyle(a).opacity))[0];
+    const starting=old ? getComputedStyle(old) : null;
+    const first=old ? {opacity:Number(starting.opacity),transform:starting.transform} : null;
+    const incoming=$('#panel-'+id);
+    selected=id; stopPages(); decorate(); incoming.style.zIndex=1;
+    if (old) {
+      old.hidden=false; old.inert=true;
+      const reduce=$('#reduced').checked;
+      // Animate the compositable layer properties, including when a switch is interrupted.
+      const out=old.animate([first,{opacity:0,transform:'translateY('+(reduce?0:-5)+'px)'}],
+        {duration:reduce?80:120,easing:'cubic-bezier(.16,1,.3,1)',fill:'both'});
+      const into=incoming.animate([{opacity:0,transform:'translateY('+(reduce?0:8)+'px)'},{opacity:1,transform:'translateY(0px)'}],
+        {duration:reduce?120:210,easing:'cubic-bezier(.333333,1,.666667,1)',fill:'both'});
+      pageAnimations=[out,into]; into.onfinish=stopPages;
+    } else stopPages();
+  }
+  if (focus || document.activeElement===tabOf(slot)) track.focus({preventScroll:true});
+  reveal(slot); schedule();
+}
+function reorder(slot,targetIndex) {
+  const others=slots().filter(s=>s!==slot); track.insertBefore(slot,others[targetIndex]||null);
+  decorate(); $('#status').textContent=tabOf(slot).textContent+'，位置 '+(targetIndex+1);
+}
+function closeTab(slot) {
+  if (gesture || !slot.querySelector('.close')) return;
+  const all=slots(), i=all.indexOf(slot), active=currentSlot()===slot;
+  if (active) {
+    const next=[...all.slice(i+1),...all.slice(0,i).reverse()].find(s=>!tabOf(s).disabled);
+    if (!next) return; paintSelection(next.dataset.id,true);
+  }
+  const oldPanel=$('#panel-'+slot.dataset.id);
+  // Let a closing selected panel finish fading before removing its content.
+  if (active && pageAnimations.length) pageAnimations[0].finished.catch(()=>{}).then(()=>oldPanel.remove());
+  else oldPanel.remove();
+  shifts.delete(slot); slot.remove(); decorate(); refreshOverflow();
+  $('#status').textContent='已关闭'+tabOf(slot).textContent;
+}
+function finishDrag() {
+  const g=gesture; gesture=null;
+  if (g.commit && g.target!==g.from) reorder(g.slot,g.target);
+  g.slot.classList.remove('drag');
+  for (const [slot,s] of shifts) {jump(s,0);slot.style.transform='';}
+  (g.slot===currentSlot() ? track : tabOf(g.slot)).focus({preventScroll:true}); schedule();
+}
+function settle(commit) {
+  if (!gesture || gesture.settling) return;
+  const g=gesture;
+  if (!g.active) {gesture=null;return;}
+  g.settling=true; g.commit=commit;
+  if (!commit) {g.target=g.from; layoutDrag(g);}
+  aim(shifts.get(g.slot),g.destination,performance.now());
+  if (g.slot.hasPointerCapture(g.pointer)) g.slot.releasePointerCapture(g.pointer);
+  schedule();
+}
+function layoutDrag(g) {
+  const now=performance.now(), dest=g.all[g.target], forward=g.target>g.from;
+  g.destination=dest.offsetLeft-g.left+(forward ? dest.offsetWidth-g.w : 0);
+  g.all.forEach((s,i)=>{
+    if(s===g.slot) return;
+    const offset=forward && i>g.from && i<=g.target ? -g.w : i>=g.target && i<g.from ? g.w : 0;
+    aim(shifts.get(s),offset,now);
+  });
+}
+track.addEventListener('focusin',e=>{
+  if (e.target===tabOf(currentSlot())) track.focus({preventScroll:true});
+  else if (e.target===track) decorate();
+});
+track.addEventListener('focusout',e=>{if(e.target===track) queueMicrotask(decorate);});
+track.addEventListener('pointerdown',e=>{
+  const tab=e.target.closest('.tab');
+  if(!tab || tab.disabled || e.button!==0 || !e.isPrimary || gesture) return;
+  const s=tab.parentElement, all=slots(), i=all.indexOf(s);
+  suppressedClick=false;
+  gesture={slot:s,all,from:i,target:i,left:s.offsetLeft,w:s.offsetWidth,start:e.clientX,pointer:e.pointerId,destination:0,active:false};
+});
+window.addEventListener('pointermove',e=>{
+  const g=gesture;
+  if(!g || g.settling || g.pointer!==e.pointerId) return;
+  let dx=e.clientX-g.start;
+  if(!g.active && Math.abs(dx)<5) return;
+  if(!g.active) {g.active=true; suppressedClick=true; g.slot.classList.add('drag'); g.slot.setPointerCapture(g.pointer);}
+  const first=g.all[0], last=g.all.at(-1);
+  const lower=Math.min(0,Math.max(viewport.scrollLeft,first.offsetLeft)-g.left);
+  const upper=Math.max(0,Math.min(viewport.scrollLeft+viewport.clientWidth,last.offsetLeft+last.offsetWidth)-g.left-g.w);
+  dx=Math.max(lower,Math.min(dx,upper));
+  jump(shifts.get(g.slot),dx);
+  const left=g.left+dx;
+  g.target=g.from;
+  g.all.forEach((s,i)=>{
+    if(dx>0 && i>g.from && left+g.w/2>=s.offsetLeft-.5) g.target=i;
+    if(dx<0 && i<g.from && left<=s.offsetLeft+s.offsetWidth/2+.5) g.target=Math.min(i,g.target);
+  });
+  layoutDrag(g); schedule();
+});
+window.addEventListener('pointerup',e=>{if(gesture?.pointer===e.pointerId) settle(true);});
+window.addEventListener('pointercancel',e=>{if(gesture?.pointer===e.pointerId) settle(false);});
+track.addEventListener('lostpointercapture',()=>{if(gesture?.active) settle(false);});
+window.addEventListener('blur',()=>settle(false));
+track.addEventListener('click',e=>{
+  const tab=e.target.closest('.tab');
+  if (tab && !gesture && (!suppressedClick || e.detail===0)) paintSelection(tab.parentElement.dataset.id);
+  suppressedClick=false;
+});
+document.addEventListener('keydown',e=>{
+  if(e.key==='Escape' && gesture) {e.preventDefault();settle(false);return;}
+  const tab=e.target===track ? tabOf(currentSlot()) : e.target.closest('.tab'); if(!tab || gesture) return;
+  const all=slots(), slot=tab.parentElement, index=all.indexOf(slot);
+  const step=e.key==='ArrowLeft'?-1:e.key==='ArrowRight'?1:0;
+  if(e.altKey && step) {
+    e.preventDefault(); const to=index+step;
+    if(all[to]) {reorder(slot,to);(slot===currentSlot() ? track : tab).focus({preventScroll:true});reveal(slot);schedule();}
+  } else if(e.key==='Delete') {e.preventDefault();closeTab(slot);}
+  else if(step || e.key==='Home' || e.key==='End') {
+    e.preventDefault(); const enabled=all.filter(s=>!tabOf(s).disabled);
+    const to=step?(enabled.indexOf(slot)+step+enabled.length)%enabled.length:e.key==='Home'?0:enabled.length-1;
+    paintSelection(enabled[to].dataset.id,true);
+  }
+});
+function theme(mode) {
+  root.dataset.theme=mode;
+  for(const b of $('.theme').children) b.setAttribute('aria-pressed',b.dataset.mode===mode);
+}
+function reduce() {
+  root.dataset.reduce=$('#reduced').checked;
+  stopPages(); if($('#reduced').checked) for(const s of [...shifts.values(),leftEdge,rightEdge]) jump(s,s.target);
+  schedule();
+}
+function reset() {
+  if(gesture?.active) {gesture.commit=false;finishDrag();} else gesture=null;
+  stopPages(); shifts.clear(); slots().forEach(s=>s.remove()); $('.content').replaceChildren();
+  selected='stock'; pages.forEach(p=>{createSlot(p);createPanel(p);}); decorate(); stopPages();
+  viewport.scrollLeft=0; jump(leftEdge,currentSlot().offsetLeft); jump(rightEdge,currentSlot().offsetLeft+currentSlot().offsetWidth);
+  refreshOverflow();
+}
+for (const b of $('.theme').children) b.onclick=()=>theme(b.dataset.mode);
+theme(systemTheme.matches?'dark':'light');
+$('#reduced').checked=systemMotion.matches; root.dataset.reduce=systemMotion.matches;
+systemMotion.addEventListener('change',e=>{$('#reduced').checked=e.matches;reduce();});
+$('#reduced').onchange=reduce;
+$('#narrow').onchange=()=>{settle(false);workspace.classList.toggle('narrow',$('#narrow').checked);refreshOverflow();reveal(currentSlot());};
+$('#reset').onclick=reset;
+arrows.forEach((b,i)=>b.onclick=()=>viewport.scrollBy({left:(i?1:-1)*viewport.clientWidth*.7,behavior:$('#reduced').checked?'instant':'smooth'}));
+viewport.addEventListener('scroll',refreshOverflow);
+new ResizeObserver(refreshOverflow).observe(workspace);
+reset();
+</script>
+</html>

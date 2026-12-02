@@ -4,7 +4,7 @@
 
 **Namespace / 命名空间** `Alder.Avalonia.Controls`
 
-Displays and selects hierarchical data using Avalonia tree templates and Alder styling.
+Displays hierarchical data with independent selection, optional checkboxes and on-demand children.
 
 **Base type / 基类** `TreeView`
 
@@ -36,16 +36,30 @@ Defaults and binding modes come from Avalonia registration, before theme or styl
 
 | Property / 属性 | Type / 类型 | Access / 访问 | Default / 默认值 | Binding / 绑定 | Notes / 说明 |
 | --- | --- | --- | --- | --- | --- |
+| `CanLoadChildren` | `Func<object, bool>?` | Read/write | `null` | `OneWay` | Identifies branches that can be expanded before their children are available. |
+| `CascadeChecks` | `bool` | Read/write | `true` | `OneWay` | Propagates checks to descendants and displays partially checked ancestors. |
+| `CheckedKeys` | `IReadOnlyCollection<object>?` | Read/write | `null` | `TwoWay` | Gets or replaces the checked keys independently of SelectedItem. |
+| `ChildrenSelector` | `Func<object, IEnumerable?>?` | Read/write | `null` | `OneWay` | Supplies known children for data-bound nodes, including collapsed branches. |
 | `ItemTemplate` | `IDataTemplate?` | Read/write | `null` | `OneWay` | The current business node. Set x:DataType to the node type and bind TreeDataTemplate.ItemsSource to its children. / 传入当前业务节点；模板声明节点类型，并绑定子项集合。 |
 | `Items` | `ItemCollection` | Read-only | — | — | — |
 | `ItemsPanel` | `ITemplate<Panel?>` | Read/write | — | `OneWay` | — |
 | `ItemsSource` | `IEnumerable?` | Read/write | `null` | `OneWay` | — |
+| `LoadChildrenAsync` | `Func<object, CancellationToken, Task<IReadOnlyList<object>>>?` | Read/write | `null` | `OneWay` | Returns children on expansion. Collapsing or removing the container cancels its outstanding request. |
+| `NodeKeySelector` | `Func<object, object>?` | Read/write | `null` | `OneWay` | Returns a stable, unique identity for a data item. Defaults to the item itself. |
 | `SelectedItem` | `object?` | Read/write | — | `TwoWay` | — |
 | `SelectedItems` | `IList` | Read/write | — | `OneWay` | — |
 | `SelectionMode` | `SelectionMode` | Read/write | `Single` | `OneWay` | Values / 取值 `Single`, `Multiple`, `Toggle`, `AlwaysSelected`. |
+| `ShowCheckBoxes` | `bool` | Read/write | `false` | `OneWay` | Displays checkboxes alongside node headers. |
 
 ## Events / 事件
 
 | Signature / 签名 | Notes / 说明 |
 | --- | --- |
 | `SelectionChanged (EventHandler<SelectionChangedEventArgs>)` | — |
+
+## Declared methods and constructors / 声明的方法与构造器
+
+| Signature / 签名 | Notes / 说明 |
+| --- | --- |
+| `bool? GetCheckState(object node)` | Returns true, false or an indeterminate state for a node. |
+| `void SetChecked(object node, bool value)` | Checks or unchecks a node and publishes the resulting keys. |

@@ -1,0 +1,19 @@
+<UserControl xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:alder="using:Alder.Avalonia.Controls" xmlns:g="using:Alder.Avalonia.Gallery.Controls"
+             xmlns:vm="using:Alder.Avalonia.Gallery.ViewModels" x:Class="Alder.Avalonia.Gallery.Views.ReportDesignExample"
+             x:DataType="vm:ReportDesignViewModel">
+  <g:ExampleCard x:Name="SampleUsage" Title="{DynamicResource GalleryText.Usage}">
+    <g:ExampleCard.Preview>
+      <alder:AlderReportDesign Height="760" Document="{CompiledBinding Template, Mode=TwoWay}"
+                               EditorLanguage="{CompiledBinding EditorLanguage}" SampleData="{CompiledBinding SampleData}" />
+    </g:ExampleCard.Preview>
+    <g:ExampleCard.CSharpSource><![CDATA[
+      var editor = new AlderReportDesign
+      {
+          Document = AlderReportDocument.FromJson(templateJson),
+          SampleData = JsonNode.Parse(sampleJson)!.AsObject()
+      };
+      string savedTemplate = editor.Document.ToJson();
+    ]]></g:ExampleCard.CSharpSource>
+  </g:ExampleCard>
+</UserControl>

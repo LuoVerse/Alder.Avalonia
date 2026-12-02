@@ -10,6 +10,7 @@
   </Project>
   <Project Path="samples/Alder.Avalonia.Gallery.SourceGenerator/Alder.Avalonia.Gallery.SourceGenerator.csproj" />
   <Project Path="samples/Alder.Avalonia.Scenarios/Alder.Avalonia.Scenarios.csproj" />
+  <Project Path="samples/Alder.Avalonia.ReportDesignPrototype/Alder.Avalonia.ReportDesignPrototype.csproj" />
   <Project Path="samples/Alder.Avalonia.WorkflowPrototype/Alder.Avalonia.WorkflowPrototype.csproj" />
   <Project Path="src/Alder.Avalonia/Alder.Avalonia.csproj" />
   <Project Path="tests/Alder.Avalonia.AotSmoke/Alder.Avalonia.AotSmoke.csproj" />

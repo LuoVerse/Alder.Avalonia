@@ -173,6 +173,7 @@ internal static class PublicControlFactories
         Factory<AlderResizableHandle>(),
         Factory<AlderResizableIndicator>(),
         Factory<AlderResizablePanel>(),
+        Factory<AlderReportDesign>(),
         Factory<AlderRichTextEditor>(),
         Factory<AlderScrollBar>(),
         Factory<AlderScrollShadow>(),

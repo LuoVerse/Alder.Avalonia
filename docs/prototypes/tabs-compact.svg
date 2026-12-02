@@ -1,0 +1,173 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="805" viewBox="0 0 1000 805" lang="zh-CN" role="img" aria-labelledby="title desc">
+<title id="title">AlderTabs 紧凑型标签页原型</title>
+<desc id="desc">参考 Eremex MxTabControl。页签高 30 DIP，选中标签与内容区连接。上图为浅色；下方深色窄窗口保留单行并显示滚动箭头，同时列出悬停、键盘焦点等状态。</desc>
+<defs>
+<style>
+text { font-family: Inter,"Helvetica Neue","PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif; }
+.light { --ink:#18181B; --tab:#71717A; --muted:#71717A; --surface:#FFFFFF; --rail:#EBEBEC; --border:#DDDEE0; --line:#E4E4E7; --divider:rgba(113,113,122,.25); --tablehead:#EFEFF0; --disabled:#A8A8AF }
+.dark { --ink:#FCFCFC; --tab:#9F9FA9; --muted:#9F9FA9; --surface:#18181B; --rail:#27272A; --border:#28282C; --line:#212124; --divider:rgba(159,159,169,.25); --tablehead:#232325; --disabled:#686872 }
+</style>
+<symbol id="layers" viewBox="0 0 24 24"><path d="M2.7 7.1 12 2.7l9.3 4.4L12 11.5z M3 12.1l9 4.3 9-4.3 M3 17l9 4.3 9-4.3" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"/></symbol>
+<symbol id="close" viewBox="0 0 24 24"><path d="M6.8 6.8l10.4 10.4m0-10.4L6.8 17.2" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"/></symbol>
+<symbol id="left" viewBox="0 0 24 24"><path d="m14.2 5.8-6.1 6.2 6.1 6.2" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"/></symbol>
+<symbol id="right" viewBox="0 0 24 24"><path d="m9.8 5.8 6.1 6.2-6.1 6.2" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"/></symbol>
+<symbol id="sun" viewBox="0 0 24 24"><path d="M12 1v2m0 18v2M1 12h2m18 0h2M4.3 4.3l1.5 1.5m12.4 12.4 1.5 1.5m0-15.4-1.5 1.5M5.8 18.2l-1.5 1.5 M17 12a5 5 0 1 1-10 0 5 5 0 1 1 10 0" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"/></symbol>
+<symbol id="moon" viewBox="0 0 24 24"><path d="M20.6 14A8.8 8.8 0 0 1 10 3.2a8.6 8.6 0 1 0 10.6 10.8Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"/></symbol>
+</defs>
+<rect x="0" y="0" width="1000" height="805" rx="0" fill="#F5F5F5" stroke="none"/>
+<text x="48" y="68" font-size="37" font-weight="650" fill="#18181B" text-anchor="start">紧凑型标签页</text>
+<text x="952" y="61" font-size="16" font-weight="500" fill="#52525B" text-anchor="end">AlderTabs / Compact</text>
+<text x="49" y="98" font-size="14" font-weight="400" fill="#52525B" text-anchor="start">页签高 30 DIP</text>
+<path d="M158 86L158 99" fill="none" stroke="#CECED2" stroke-width="1"/>
+<text x="176" y="98" font-size="14" font-weight="400" fill="#52525B" text-anchor="start">字号 13 DIP</text>
+<path d="M273 86L273 99" fill="none" stroke="#CECED2" stroke-width="1"/>
+<text x="291" y="98" font-size="14" font-weight="400" fill="#52525B" text-anchor="start">顶角 6 DIP</text>
+<path d="M48 123.5L952 123.5" fill="none" stroke="#DEDEE2" stroke-width="1"/>
+<use href="#sun" x="48" y="147" width="16" height="16" color="#63636D"/>
+<text x="73" y="161" font-size="17" font-weight="600" fill="#26262A" text-anchor="start">浅色主题</text>
+<text x="159" y="161" font-size="13" font-weight="400" fill="#686872" text-anchor="start">常规宽度</text>
+<g transform="translate(48 178) scale(1.25)" class="light" >
+<clipPath id="light-clip"><rect x="0" y="0" width="723.2" height="155" rx="10"/></clipPath>
+<g transform="" class="" clip-path="url(#light-clip)">
+<rect x="0" y="0" width="723.2" height="155" rx="0" fill="var(--surface)" stroke="none"/>
+<rect x="0" y="0" width="723.2" height="35" rx="0" fill="var(--rail)" stroke="none"/>
+<path d="M0 34.5L723.2 34.5" fill="none" stroke="var(--border)" stroke-width="1"/>
+<clipPath id="light-tabs"><rect x="0" y="0" width="723.2" height="36"/></clipPath>
+<g transform="" class="" clip-path="url(#light-tabs)">
+<text x="43.5" y="24" font-size="13" font-weight="500" fill="var(--tab)" text-anchor="middle">物料概览</text>
+<path d="M78 34.5 Q82 34.5 82 30.5 V10.5 Q82 4.5 88 4.5 H193 Q199 4.5 199 10.5 V30.5 Q199 34.5 203 34.5 Z" fill="var(--surface)"/><path d="M78 34.5 Q82 34.5 82 30.5 V10.5 Q82 4.5 88 4.5 H193 Q199 4.5 199 10.5 V30.5 Q199 34.5 203 34.5" stroke="var(--border)" fill="none"/>
+<path d="M79 35L202 35" fill="none" stroke="var(--surface)" stroke-width="1"/>
+<use href="#layers" x="93" y="12" width="14" height="14" color="var(--ink)"/>
+<text x="114" y="24" font-size="13" font-weight="600" fill="var(--ink)" text-anchor="start">库存分布</text>
+<use href="#close" x="174" y="12.5" width="14" height="14" color="var(--muted)"/>
+<text x="243.0" y="24" font-size="13" font-weight="500" fill="var(--tab)" text-anchor="middle">出入库记录</text>
+<path d="M287.5 14L287.5 25" fill="none" stroke="var(--divider)" stroke-width="1"/>
+<text x="325.5" y="24" font-size="13" font-weight="500" fill="var(--tab)" text-anchor="middle">关联单据</text>
+<path d="M364.5 14L364.5 25" fill="none" stroke="var(--divider)" stroke-width="1"/>
+<text x="402.5" y="24" font-size="13" font-weight="500" fill="var(--tab)" text-anchor="middle">操作日志</text>
+<path d="M441.5 14L441.5 25" fill="none" stroke="var(--divider)" stroke-width="1"/>
+<text x="479.5" y="24" font-size="13" font-weight="500" fill="var(--tab)" text-anchor="middle" opacity=".5">历史归档</text>
+</g>
+<text x="15" y="62" font-size="16" font-weight="600" fill="var(--ink)" text-anchor="start">六角螺栓</text>
+<text x="91" y="62" font-size="14" font-weight="500" fill="var(--muted)" text-anchor="start">M8 × 30</text>
+<text x="708.2" y="61" font-size="12" font-weight="400" fill="var(--muted)" text-anchor="end">物料编码  MAT-0248</text>
+<rect x="15" y="76" width="693.2" height="21" rx="4" fill="var(--tablehead)" stroke="none"/>
+<text x="24" y="90" font-size="11" font-weight="500" fill="var(--muted)" text-anchor="start">仓库</text>
+<text x="318" y="90" font-size="11" font-weight="500" fill="var(--muted)" text-anchor="start">库位</text>
+<text x="506" y="90" font-size="11" font-weight="500" fill="var(--muted)" text-anchor="end">在库数量</text>
+<text x="699.2" y="90" font-size="11" font-weight="500" fill="var(--muted)" text-anchor="end">可用数量</text>
+<text x="24" y="115" font-size="12" font-weight="400" fill="var(--ink)" text-anchor="start">主仓库</text>
+<text x="318" y="115" font-size="12" font-weight="400" fill="var(--ink)" text-anchor="start">A-01-03</text>
+<text x="506" y="115" font-size="12" font-weight="400" fill="var(--ink)" text-anchor="end">1,280</text>
+<text x="699.2" y="115" font-size="12" font-weight="400" fill="var(--ink)" text-anchor="end">1,240</text>
+<path d="M15 124L708.2 124" fill="none" stroke="var(--line)" stroke-width="1"/>
+<text x="24" y="140" font-size="12" font-weight="400" fill="var(--ink)" text-anchor="start">装配线边仓</text>
+<text x="318" y="140" font-size="12" font-weight="400" fill="var(--ink)" text-anchor="start">B-02-01</text>
+<text x="506" y="140" font-size="12" font-weight="400" fill="var(--ink)" text-anchor="end">360</text>
+<text x="699.2" y="140" font-size="12" font-weight="400" fill="var(--ink)" text-anchor="end">320</text>
+</g>
+<rect x="0.5" y="0.5" width="722.2" height="154" rx="10" fill="none" stroke="var(--border)"/>
+</g>
+<path d="M48 405.5L952 405.5" fill="none" stroke="#DEDEE2" stroke-width="1"/>
+<use href="#moon" x="48" y="431" width="16" height="16" color="#63636D"/>
+<text x="73" y="445" font-size="17" font-weight="600" fill="#26262A" text-anchor="start">深色主题</text>
+<text x="159" y="445" font-size="13" font-weight="400" fill="#686872" text-anchor="start">窄窗口</text>
+<text x="599" y="445" font-size="17" font-weight="600" fill="#26262A" text-anchor="start">交互状态</text>
+<g transform="translate(48 464) scale(1.25)" class="dark" >
+<clipPath id="dark-clip"><rect x="0" y="0" width="406.4" height="151" rx="10"/></clipPath>
+<g transform="" class="" clip-path="url(#dark-clip)">
+<rect x="0" y="0" width="406.4" height="151" rx="0" fill="var(--surface)" stroke="none"/>
+<rect x="0" y="0" width="406.4" height="35" rx="0" fill="var(--rail)" stroke="none"/>
+<path d="M0 34.5L406.4 34.5" fill="none" stroke="var(--border)" stroke-width="1"/>
+<clipPath id="dark-tabs"><rect x="0" y="0" width="362.4" height="36"/></clipPath>
+<g transform="" class="" clip-path="url(#dark-tabs)">
+<text x="43.5" y="24" font-size="13" font-weight="500" fill="var(--tab)" text-anchor="middle">物料概览</text>
+<path d="M78 34.5 Q82 34.5 82 30.5 V10.5 Q82 4.5 88 4.5 H193 Q199 4.5 199 10.5 V30.5 Q199 34.5 203 34.5 Z" fill="var(--surface)"/><path d="M78 34.5 Q82 34.5 82 30.5 V10.5 Q82 4.5 88 4.5 H193 Q199 4.5 199 10.5 V30.5 Q199 34.5 203 34.5" stroke="var(--border)" fill="none"/>
+<path d="M79 35L202 35" fill="none" stroke="var(--surface)" stroke-width="1"/>
+<use href="#layers" x="93" y="12" width="14" height="14" color="var(--ink)"/>
+<text x="114" y="24" font-size="13" font-weight="600" fill="var(--ink)" text-anchor="start">库存分布</text>
+<use href="#close" x="174" y="12.5" width="14" height="14" color="var(--muted)"/>
+<text x="243.0" y="24" font-size="13" font-weight="500" fill="var(--tab)" text-anchor="middle">出入库记录</text>
+<path d="M287.5 14L287.5 25" fill="none" stroke="var(--divider)" stroke-width="1"/>
+<text x="325.5" y="24" font-size="13" font-weight="500" fill="var(--tab)" text-anchor="middle">关联单据</text>
+<path d="M364.5 14L364.5 25" fill="none" stroke="var(--divider)" stroke-width="1"/>
+<text x="402.5" y="24" font-size="13" font-weight="500" fill="var(--tab)" text-anchor="middle">操作日志</text>
+<path d="M441.5 14L441.5 25" fill="none" stroke="var(--divider)" stroke-width="1"/>
+<text x="479.5" y="24" font-size="13" font-weight="500" fill="var(--tab)" text-anchor="middle" opacity=".5">历史归档</text>
+</g>
+<linearGradient id="overflow-fade"><stop stop-color="#27272A" stop-opacity="0"/><stop offset="1" stop-color="#27272A"/></linearGradient>
+<rect x="352.4" y="1" width="10" height="33" rx="0" fill="url(#overflow-fade)" stroke="none"/>
+<rect x="362.4" y="1" width="44" height="33" rx="0" fill="var(--rail)" stroke="none"/>
+<path d="M362.9 10L362.9 28" fill="none" stroke="var(--border)" stroke-width="1"/>
+<use href="#left" x="366.4" y="12" width="14" height="14" color="var(--disabled)"/>
+<use href="#right" x="385.4" y="12" width="14" height="14" color="var(--ink)"/>
+<text x="15" y="62" font-size="16" font-weight="600" fill="var(--ink)" text-anchor="start">六角螺栓</text>
+<text x="91" y="62" font-size="14" font-weight="500" fill="var(--muted)" text-anchor="start">M8 × 30</text>
+<rect x="15" y="76" width="376.4" height="21" rx="4" fill="var(--tablehead)" stroke="none"/>
+<text x="24" y="90" font-size="11" font-weight="500" fill="var(--muted)" text-anchor="start">仓库</text>
+<text x="219" y="90" font-size="11" font-weight="500" fill="var(--muted)" text-anchor="start">库位</text>
+<text x="382.4" y="90" font-size="11" font-weight="500" fill="var(--muted)" text-anchor="end">可用数量</text>
+<text x="24" y="115" font-size="12" font-weight="400" fill="var(--ink)" text-anchor="start">主仓库</text>
+<text x="219" y="115" font-size="12" font-weight="400" fill="var(--ink)" text-anchor="start">A-01-03</text>
+<text x="382.4" y="115" font-size="12" font-weight="400" fill="var(--ink)" text-anchor="end">1,240</text>
+<path d="M15 124L391.4 124" fill="none" stroke="var(--line)" stroke-width="1"/>
+<text x="24" y="140" font-size="12" font-weight="400" fill="var(--ink)" text-anchor="start">装配线边仓</text>
+<text x="219" y="140" font-size="12" font-weight="400" fill="var(--ink)" text-anchor="start">B-02-01</text>
+<text x="382.4" y="140" font-size="12" font-weight="400" fill="var(--ink)" text-anchor="end">320</text>
+</g>
+<rect x="0.5" y="0.5" width="405.4" height="150" rx="10" fill="none" stroke="var(--border)"/>
+</g>
+<g transform="translate(599 478)" class="" >
+<text x="0" y="0" font-size="13" font-weight="500" fill="#52525B" text-anchor="start">默认</text>
+<rect x="0" y="10" width="152" height="44" rx="5" fill="#EBEBEC" stroke="none"/>
+<rect x="0" y="46" width="152" height="8" rx="0" fill="#FFF" stroke="none"/>
+<path d="M0 46.5L152 46.5" fill="none" stroke="#DDDEE0" stroke-width="1"/>
+<g transform="translate(0 10)" class="" >
+<path d="M17.5 12L17.5 24" fill="none" stroke="#C7C7CB" stroke-width="1"/>
+<path d="M134.5 12L134.5 24" fill="none" stroke="#C7C7CB" stroke-width="1"/>
+<text x="76" y="23" font-size="13" font-weight="500" fill="#71717A" text-anchor="middle">关联单据</text>
+</g>
+</g>
+<g transform="translate(799 478)" class="" >
+<text x="0" y="0" font-size="13" font-weight="500" fill="#52525B" text-anchor="start">悬停</text>
+<rect x="0" y="10" width="152" height="44" rx="5" fill="#EBEBEC" stroke="none"/>
+<rect x="0" y="46" width="152" height="8" rx="0" fill="#FFF" stroke="none"/>
+<path d="M0 46.5L152 46.5" fill="none" stroke="#DDDEE0" stroke-width="1"/>
+<g transform="translate(0 10)" class="" >
+<rect x="24" y="5" width="104" height="26" rx="5" fill="#E1E1E2" stroke="none"/>
+<path d="M17.5 12L17.5 24" fill="none" stroke="#C7C7CB" stroke-width="1"/>
+<path d="M134.5 12L134.5 24" fill="none" stroke="#C7C7CB" stroke-width="1"/>
+<text x="76" y="23" font-size="13" font-weight="500" fill="#18181B" text-anchor="middle">关联单据</text>
+</g>
+</g>
+<g transform="translate(599 566)" class="" >
+<text x="0" y="0" font-size="13" font-weight="500" fill="#52525B" text-anchor="start">键盘焦点</text>
+<rect x="0" y="10" width="152" height="44" rx="5" fill="#EBEBEC" stroke="none"/>
+<rect x="0" y="46" width="152" height="8" rx="0" fill="#FFF" stroke="none"/>
+<path d="M0 46.5L152 46.5" fill="none" stroke="#DDDEE0" stroke-width="1"/>
+<g transform="translate(0 10)" class="" >
+<rect x="24" y="5" width="104" height="26" rx="5" fill="#E1E1E2" stroke="none"/>
+<path d="M17.5 12L17.5 24" fill="none" stroke="#C7C7CB" stroke-width="1"/>
+<path d="M134.5 12L134.5 24" fill="none" stroke="#C7C7CB" stroke-width="1"/>
+<text x="76" y="23" font-size="13" font-weight="500" fill="#18181B" text-anchor="middle">关联单据</text>
+</g>
+</g>
+<g transform="translate(799 566)" class="" >
+<text x="0" y="0" font-size="13" font-weight="500" fill="#52525B" text-anchor="start">禁用</text>
+<rect x="0" y="10" width="152" height="44" rx="5" fill="#EBEBEC" stroke="none"/>
+<rect x="0" y="46" width="152" height="8" rx="0" fill="#FFF" stroke="none"/>
+<path d="M0 46.5L152 46.5" fill="none" stroke="#DDDEE0" stroke-width="1"/>
+<g transform="translate(0 10)" class="" >
+<path d="M17.5 12L17.5 24" fill="none" stroke="#C7C7CB" stroke-width="1"/>
+<path d="M134.5 12L134.5 24" fill="none" stroke="#C7C7CB" stroke-width="1"/>
+<text x="76" y="23" font-size="13" font-weight="500" fill="#71717A" text-anchor="middle" opacity=".5">关联单据</text>
+</g>
+</g>
+<path d="M48 680.5L952 680.5" fill="none" stroke="#DDDEE0" stroke-width="1"/>
+<text x="48" y="713" font-size="16" font-weight="600" fill="#18181B" text-anchor="start">拖动重排</text>
+<text x="48" y="744" font-size="14" font-weight="400" fill="#52525B" text-anchor="start">水平拖动 5 DIP 后跟手，邻项平移让位。</text>
+<text x="48" y="768" font-size="14" font-weight="400" fill="#52525B" text-anchor="start">松手归位，Esc 可撤回。</text>
+<text x="549" y="713" font-size="16" font-weight="600" fill="#18181B" text-anchor="start">内容切换</text>
+<text x="549" y="744" font-size="14" font-weight="400" fill="#52525B" text-anchor="start">旧页 120 ms 淡出，新页 210 ms 淡入归位。</text>
+<text x="549" y="768" font-size="14" font-weight="400" fill="#52525B" text-anchor="start">减少动效时仅保留 80 / 120 ms 淡化。</text>
+</svg>

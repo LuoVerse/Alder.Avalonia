@@ -20,6 +20,7 @@
     <DebugType>embedded</DebugType>
   </PropertyGroup>
   <ItemGroup><PackageReference Include="Avalonia" Version="12.2.0" /></ItemGroup>
+  <ItemGroup><PackageReference Include="ZXing.Net" Version="0.16.10" /></ItemGroup>
   <ItemGroup>
     <None Include="../../docs/NuGet.md;../../LICENSE" Pack="true" PackagePath="/" />
     <None Include="../../docs/NuGet.LICENSE.txt" Pack="true" PackagePath="LICENSES.txt" />
@@ -31,6 +32,7 @@
     <None Update="Assets/AlibabaPuHuiTi.LICENSE.txt" Pack="true" PackagePath="licenses/AlibabaPuHuiTi.LICENSE.txt" />
     <EmbeddedResource Include="Assets/EmojiCatalog.tsv" LogicalName="Alder.Avalonia.EmojiCatalog.tsv" />
     <None Update="Assets/Unicode.LICENSE" Pack="true" PackagePath="licenses/" />
+    <None Update="Assets/ZXing.Net.LICENSE.txt" Pack="true" PackagePath="licenses/ZXing.Net.LICENSE.txt" />
     <None Update="Assets/TextEngine.LICENSE" Pack="true" PackagePath="licenses/" />
   </ItemGroup>
   <ItemGroup>

@@ -266,6 +266,7 @@ Selects the visual treatment and indicator behavior of a tab strip.
 - `Primary` Uses the primary treatment.
 - `Secondary` Uses the secondary treatment.
 - `Morphing` Animates a shared surface between selected tab headers.
+- `Compact` Uses compact document headers joined to their content panel on the top edge.
 
 ## AlderUserThemeMode
 
@@ -797,6 +798,27 @@ Determines how radio cards are arranged within their group.
 
 - `Flex` Arranges cards along the group's orientation.
 - `Grid` Arranges cards into equal columns that adapt to available space.
+
+## ReportBand
+
+A node's group in the document tree.
+
+- `Header` Page heading elements.
+- `Body` Body elements.
+- `Footer` Page footer elements.
+
+## ReportElementKind
+
+The printable content of a report node.
+
+- `Text` Static text with an optional subtitle.
+- `Image` An embedded raster image.
+- `Table` A collection rendered in paginated rows.
+- `Line` A horizontal line with an optional label.
+- `Barcode` A Code 128 symbol.
+- `QrCode` A QR code.
+- `PageNumber` The current page and total page count.
+- `Field` A value from the report's data object.
 
 ## ResizableGroupResizeBehavior
 

@@ -50,7 +50,7 @@ Defaults and binding modes come from Avalonia registration, before theme or styl
 | `SelectedValue` | `object?` | Read/write | `null` | `TwoWay` | — |
 | `ShowSeparator` | `bool?` | Attached | `null` | `OneWay` | Gets the per-tab separator override. Null uses the tab strip's setting. |
 | `ShowSeparators` | `bool` | Read/write | `false` | `OneWay` | Whether to show the separators. |
-| `Variant` | [`AlderTabsVariant`](../enums.md#aldertabsvariant) | Read/write | `Primary` | `OneWay` | The visual treatment applied to the control. Values / 取值 `Primary`, `Secondary`, `Morphing`. |
+| `Variant` | [`AlderTabsVariant`](../enums.md#aldertabsvariant) | Read/write | `Primary` | `OneWay` | The visual treatment applied to the control. Values / 取值 `Primary`, `Secondary`, `Morphing`, `Compact`. |
 
 ## Events / 事件
 

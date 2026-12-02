@@ -15,6 +15,13 @@ Bind editable fields two-way to ViewModel properties that raise change notificat
 | Slider, Cell Slider, Rating | Bind `Value` two-way, keep the application units, and restore the value within the same range. The basic Slider example uses Avalonia Slider with `AlderSliderTheme`. [Slider](../../samples/Alder.Avalonia.Gallery/Views/SliderExample.axaml) · [Cell Slider](../../samples/Alder.Avalonia.Gallery/Views/CellSliderExample.axaml) · [Rating](../../samples/Alder.Avalonia.Gallery/Views/RatingExample.axaml) |
 | Input OTP | Read the current code from `Text` and clear it according to the application's submission and timeout behavior. [Example](../../samples/Alder.Avalonia.Gallery/Views/InputOtpExample.axaml) |
 
+## Paged search and persistent selection
+
+`AlderAutocomplete`, `AlderComboBox` and `AlderSelect` share `Text` and `LoadMoreCommand`. Enable popup search on Select with `IsSearchEnabled="True"`. Bind the query two-way and replace or append results in the ViewModel. Set `IsExternallyFiltered="True"` for prefiltered results. Bind `IsLoading` during a request and use the command's `CanExecute` to indicate that another page exists.
+
+For multi-select, configure `ItemKeySelector` and bind `SelectedKeys` two-way. Supply unique, stable keys and replace the collection to update it. `SelectedItems` reflects the available subset. Submit the full `SelectedKeys`. With `AlderAutocomplete.ShowSelectionTags`, users can remove a selection even after its result leaves the page. Only selected captions are cached. A key that has never appeared displays its own text. [Gallery example](../../samples/Alder.Avalonia.Gallery/Views/AutocompleteExample.axaml)
+
+
 ## Choosing and restoring settings values
 
 `AlderCellSelect` uses the same selection model as `AlderSelect`. For an object collection, `ItemTemplate` controls how the popup lists choices. Use `SelectionTemplate` for the value shown in the closed row. The same label template can serve both slots. Bind `SelectedItem` to the matching object from `ItemsSource` after loading options. Save an option ID if the options can be reordered or replaced.

@@ -1,0 +1,190 @@
+{
+  "version": 1,
+  "name": "出库交接单",
+  "description": "仓储单据模板 · 按货品明细自动分页",
+  "paper": "A4",
+  "landscape": true,
+  "marginMm": 15,
+  "elements": [
+    {
+      "id": "97bffb13-8827-589c-b652-f26ab99133de",
+      "kind": "Text",
+      "band": "Header",
+      "name": "单据标题",
+      "x": 0.0,
+      "y": 0.0642202,
+      "width": 0.5074257,
+      "height": 0.1394495,
+      "value": "出库交接单",
+      "caption": "DISPATCH MANIFEST",
+      "fontSize": 51,
+      "bold": true
+    },
+    {
+      "id": "c45729f1-0aa6-54be-aeaf-67b9323b4d81",
+      "kind": "Barcode",
+      "band": "Header",
+      "name": "单据条码",
+      "x": 0.7759901,
+      "y": 0.0220183,
+      "width": 0.2240099,
+      "height": 0.133945,
+      "value": "Header.DocumentNo"
+    },
+    {
+      "id": "fc34783f-1ec1-5f91-b421-560646158016",
+      "kind": "Field",
+      "band": "Header",
+      "name": "收货单位",
+      "x": 0.0,
+      "y": 0.2293578,
+      "width": 0.4269802,
+      "height": 0.1155963,
+      "value": "Header.Receiver",
+      "fontSize": 22,
+      "bold": true
+    },
+    {
+      "id": "89ab5c9f-17a8-5194-922b-7d6a28160f47",
+      "kind": "Text",
+      "band": "Header",
+      "name": "配送中心",
+      "x": 0.0,
+      "y": 0.0,
+      "width": 0.4950495,
+      "height": 0.0587156,
+      "value": "华东配送中心",
+      "fontSize": 19,
+      "bold": true
+    },
+    {
+      "id": "559b38d1-bd3b-568d-8a1e-021252c5e0f8",
+      "kind": "Line",
+      "band": "Header",
+      "name": "页眉分隔线",
+      "x": 0.0,
+      "y": 0.2073394,
+      "width": 1.0,
+      "height": 0.0110092,
+      "bold": true
+    },
+    {
+      "id": "8a36ce04-6ced-5ca2-b9a2-a339b636510a",
+      "kind": "Field",
+      "band": "Header",
+      "name": "制单日期",
+      "x": 0.4492574,
+      "y": 0.2293578,
+      "width": 0.2722772,
+      "height": 0.1155963,
+      "value": "Header.Date",
+      "fontSize": 18
+    },
+    {
+      "id": "0bf229df-9979-5215-a0fe-dc8b3865439b",
+      "kind": "Field",
+      "band": "Header",
+      "name": "单据编号",
+      "x": 0.7574257,
+      "y": 0.2293578,
+      "width": 0.2425743,
+      "height": 0.1155963,
+      "value": "Header.DocumentNo",
+      "fontSize": 18
+    },
+    {
+      "id": "8ac09d32-9789-58c4-941a-3486497bde59",
+      "kind": "Table",
+      "band": "Body",
+      "name": "货品明细",
+      "x": 0.0,
+      "y": 0.440367,
+      "width": 1.0,
+      "height": 0.387156,
+      "value": "Lines",
+      "columns": [
+        {
+          "label": "货号",
+          "path": "Sku",
+          "weight": 1.9
+        },
+        {
+          "label": "品名",
+          "path": "Name",
+          "weight": 2.5
+        },
+        {
+          "label": "库位",
+          "path": "Location",
+          "weight": 1.9
+        },
+        {
+          "label": "单位",
+          "path": "Unit",
+          "weight": 1
+        },
+        {
+          "label": "数量",
+          "path": "Qty",
+          "weight": 0.8
+        }
+      ]
+    },
+    {
+      "id": "fbf8ab9e-6e91-5d30-a012-40af0b8f33f0",
+      "kind": "Line",
+      "band": "Footer",
+      "name": "发货人签字",
+      "x": 0.0,
+      "y": 0.8899083,
+      "width": 0.3564356,
+      "height": 0.040367,
+      "value": "发货人"
+    },
+    {
+      "id": "fd33d08a-3b8c-557a-9f78-8c4e6ce44074",
+      "kind": "Line",
+      "band": "Footer",
+      "name": "收货人签字",
+      "x": 0.539604,
+      "y": 0.8899083,
+      "width": 0.3564356,
+      "height": 0.040367,
+      "value": "收货人"
+    },
+    {
+      "id": "0de9437d-b583-5522-bf8f-729bd7221ec5",
+      "kind": "Line",
+      "band": "Footer",
+      "name": "页脚分隔线",
+      "x": 0.0,
+      "y": 0.9522936,
+      "width": 1.0,
+      "height": 0.0110092
+    },
+    {
+      "id": "8f8da8a3-93fb-5e72-abee-8a83f058cc36",
+      "kind": "Text",
+      "band": "Footer",
+      "name": "留存联",
+      "x": 0.0,
+      "y": 0.9669725,
+      "width": 0.5569307,
+      "height": 0.0330275,
+      "value": "华东配送中心  /  出库留存联",
+      "fontSize": 14
+    },
+    {
+      "id": "1f421a01-2d6a-5b76-80cc-ae6b341802c8",
+      "kind": "PageNumber",
+      "band": "Footer",
+      "name": "页码",
+      "x": 0.7091584,
+      "y": 0.9651376,
+      "width": 0.2908416,
+      "height": 0.0348624,
+      "fontSize": 15,
+      "alignRight": true
+    }
+  ]
+}

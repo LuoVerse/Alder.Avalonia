@@ -1235,7 +1235,7 @@ public class Interactions
         flyout.Closed += (_, _) => closes++;
 
         flyout.ShowAt(button);
-        await Dispatcher.UIThread.InvokeAsync(() => { }, DispatcherPriority.Background);
+        CommitPopupLayout();
         var presenter = Assert.IsType<AlderMenuFlyoutPresenter>(flyout.Popup.Child);
         presenter.Close();
         Assert.True(flyout.IsOpen);
@@ -1248,7 +1248,7 @@ public class Interactions
         Assert.Equal(1, closes);
 
         flyout.ShowAt(button);
-        await Dispatcher.UIThread.InvokeAsync(() => { }, DispatcherPriority.Background);
+        CommitPopupLayout();
         presenter.Close();
         AlderMotion.SetReduced(window, true);
         Assert.False(flyout.IsOpen);
@@ -1257,7 +1257,24 @@ public class Interactions
         presenter.Close();
         Assert.False(flyout.IsOpen);
         Assert.Equal(3, closes);
+
+        AlderMotion.SetReduced(window, false);
+        flyout.ShowAt(button);
+        CommitPopupLayout();
+        presenter.Close();
+        Assert.True(flyout.IsOpen);
+        window.Content = null;
+        Assert.False(flyout.IsOpen);
+        Assert.True(flyout.Popup.IsHitTestVisible);
+        Assert.Equal(4, closes);
         window.Close();
+
+        void CommitPopupLayout()
+        {
+            window.UpdateLayout();
+            AvaloniaHeadlessPlatform.ForceRenderTimerTick();
+            Dispatcher.UIThread.RunJobs();
+        }
     }
 
     [AvaloniaFact]

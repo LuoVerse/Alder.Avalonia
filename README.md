@@ -20,7 +20,7 @@ dotnet run
 
 GitHub Actions builds and deploys the browser Gallery to GitHub Pages when changes to the browser project or control library reach `main`. [Deployment runs](https://github.com/LuoVerse/Alder.Avalonia/actions/workflows/gallery-pages.yml)
 
-For a restored NuGet package, start at `.alder-docs/<version>/llms.txt` or the [2.0.1 versioned index](https://luoverse.github.io/Alder.Avalonia/versions/2.0.1/llms.txt) for 2.0.1. See the [consumer guide](docs/AI-USAGE.md#match-the-projects-reference) for other versions. The [Gallery text index](https://luoverse.github.io/Alder.Avalonia/llms.txt) follows development.
+For a restored NuGet package, start at `.alder-docs/<version>/llms.txt` or the [2.0.2 versioned index](https://luoverse.github.io/Alder.Avalonia/versions/2.0.2/llms.txt) for 2.0.2. See the [consumer guide](docs/AI-USAGE.md#match-the-projects-reference) for other versions. The [Gallery text index](https://luoverse.github.io/Alder.Avalonia/llms.txt) follows development.
 
 ## Run the desktop Gallery
 
@@ -36,10 +36,10 @@ In Data Views → Workflow Editor, edit approval steps, countersignatures, and c
 
 ## Use in an Avalonia app
 
-The current stable version is 2.0.1. [NuGet package](https://www.nuget.org/packages/Alder.Avalonia/2.0.1) · [2.0.2-preview release notes](docs/releases/2.0.2-preview.md)
+The current stable version is 2.0.2. [NuGet package](https://www.nuget.org/packages/Alder.Avalonia/2.0.2) · [2.0.2 release notes](docs/releases/2.0.2.md)
 
 ```sh
-dotnet package add Alder.Avalonia --version 2.0.1
+dotnet package add Alder.Avalonia --version 2.0.2
 ```
 
 Load `AlderTheme` in `App.axaml` and use `AlderWindow` for desktop windows. If your app also uses built-in Avalonia windows or controls, load their host theme before `AlderTheme`.
@@ -101,7 +101,7 @@ Write builds, screenshot probes, and local benchmark results outside the checkou
 
 ## Documentation
 
-- [2.0.1 release notes](docs/releases/2.0.1.md)
+- [2.0.2 release notes](docs/releases/2.0.2.md)
 - [2.0.0 release and migration notes](docs/releases/2.0.0.md)
 - [NuGet installation and setup](docs/NuGet.md)
 - [Design system](DESIGN.md)

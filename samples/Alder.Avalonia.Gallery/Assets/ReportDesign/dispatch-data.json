@@ -1,0 +1,157 @@
+{
+  "Header": {
+    "DocumentNo": "CK-261128-018",
+    "Receiver": "北辰工业设备有限公司",
+    "TrackingUrl": "https://example.com/dispatch/CK-261128-018",
+    "Date": "2026.11.28"
+  },
+  "Lines": [
+    {
+      "Sku": "WK-1082",
+      "Name": "压力传感器",
+      "Location": "A-02-01",
+      "Unit": "件",
+      "Qty": "12"
+    },
+    {
+      "Sku": "WK-1136",
+      "Name": "不锈钢接头",
+      "Location": "A-03-04",
+      "Unit": "件",
+      "Qty": "24"
+    },
+    {
+      "Sku": "WK-1203",
+      "Name": "工业密封垫",
+      "Location": "A-05-02",
+      "Unit": "包",
+      "Qty": "8"
+    },
+    {
+      "Sku": "WK-1245",
+      "Name": "耐磨导轨",
+      "Location": "B-01-02",
+      "Unit": "件",
+      "Qty": "16"
+    },
+    {
+      "Sku": "WK-1270",
+      "Name": "接线端子组",
+      "Location": "B-02-04",
+      "Unit": "组",
+      "Qty": "10"
+    },
+    {
+      "Sku": "WK-1311",
+      "Name": "阀门组件",
+      "Location": "B-04-01",
+      "Unit": "组",
+      "Qty": "6"
+    },
+    {
+      "Sku": "WK-1357",
+      "Name": "定位销",
+      "Location": "B-04-03",
+      "Unit": "包",
+      "Qty": "20"
+    },
+    {
+      "Sku": "WK-1370",
+      "Name": "液位探头",
+      "Location": "C-01-01",
+      "Unit": "件",
+      "Qty": "4"
+    },
+    {
+      "Sku": "WK-1416",
+      "Name": "电气底座",
+      "Location": "C-01-03",
+      "Unit": "件",
+      "Qty": "18"
+    },
+    {
+      "Sku": "WK-1449",
+      "Name": "隔振支架",
+      "Location": "C-03-02",
+      "Unit": "件",
+      "Qty": "12"
+    },
+    {
+      "Sku": "WK-1491",
+      "Name": "耐温软管",
+      "Location": "C-04-03",
+      "Unit": "卷",
+      "Qty": "8"
+    },
+    {
+      "Sku": "WK-1512",
+      "Name": "绝缘套管",
+      "Location": "D-01-01",
+      "Unit": "盒",
+      "Qty": "14"
+    },
+    {
+      "Sku": "WK-1532",
+      "Name": "定位夹具",
+      "Location": "D-01-03",
+      "Unit": "套",
+      "Qty": "2"
+    },
+    {
+      "Sku": "WK-1580",
+      "Name": "缓冲弹簧",
+      "Location": "D-02-01",
+      "Unit": "包",
+      "Qty": "18"
+    },
+    {
+      "Sku": "WK-1602",
+      "Name": "防尘滤网",
+      "Location": "D-02-05",
+      "Unit": "件",
+      "Qty": "5"
+    },
+    {
+      "Sku": "WK-1633",
+      "Name": "压力表底座",
+      "Location": "D-03-02",
+      "Unit": "个",
+      "Qty": "4"
+    },
+    {
+      "Sku": "WK-1652",
+      "Name": "固定法兰",
+      "Location": "E-01-01",
+      "Unit": "对",
+      "Qty": "10"
+    },
+    {
+      "Sku": "WK-1709",
+      "Name": "金属套筒",
+      "Location": "E-01-04",
+      "Unit": "件",
+      "Qty": "16"
+    },
+    {
+      "Sku": "WK-1720",
+      "Name": "柔性垫片",
+      "Location": "E-02-03",
+      "Unit": "包",
+      "Qty": "6"
+    },
+    {
+      "Sku": "WK-1772",
+      "Name": "耐油阀芯",
+      "Location": "E-03-05",
+      "Unit": "件",
+      "Qty": "20"
+    },
+    {
+      "Sku": "WK-1817",
+      "Name": "联轴器",
+      "Location": "E-04-02",
+      "Unit": "套",
+      "Qty": "4"
+    }
+  ]
+}

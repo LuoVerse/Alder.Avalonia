@@ -71,6 +71,7 @@ public abstract class AlderTemporalInput : TemplatedControl
     protected virtual Control? FocusTarget => null;
 
     private bool hasInvalidInput;
+    private IDisposable? labelError;
 
     internal static string FormatOrDefault(DateTime value, string? format, string defaultFormat, CultureInfo culture)
     {
@@ -97,9 +98,9 @@ public abstract class AlderTemporalInput : TemplatedControl
 
     private void UpdateInvalidState()
     {
-        bool invalid = IsInvalid || HasInvalidInput || DataValidationErrors.GetHasErrors(this);
+        bool invalid = IsInvalid || FormValidation.HasRequiredError(this) || HasInvalidInput || DataValidationErrors.GetHasErrors(this);
         PseudoClasses.Set(":alder-invalid", invalid);
-        AlderLabel.SetIsInvalid(this, invalid);
+        FormValidation.SetLabelError(this, invalid, ref labelError);
     }
 
     /// <inheritdoc />
@@ -114,7 +115,8 @@ public abstract class AlderTemporalInput : TemplatedControl
     {
         base.OnPropertyChanged(change);
         if (change.Property == IsRequiredProperty) AutomationProperties.SetIsRequiredForForm(this, IsRequired);
-        else if (change.Property == IsInvalidProperty || change.Property == DataValidationErrors.HasErrorsProperty)
+        else if (change.Property == IsInvalidProperty || change.Property == FormValidation.RequiredCheckProperty ||
+                 change.Property == DataValidationErrors.HasErrorsProperty)
             UpdateInvalidState();
     }
 }

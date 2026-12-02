@@ -81,6 +81,8 @@ public class AlderCheckBox : CheckBox
     {
         base.OnPropertyChanged(change);
         AlderPressableFeedback.OnOwnerPropertyChanged(this, change);
+        if (change.Property == IsInvalidProperty || change.Property == FormValidation.RequiredCheckProperty)
+            PseudoClasses.Set(":alder-invalid", IsInvalid || FormValidation.HasRequiredError(this));
     }
 
     /// <inheritdoc />

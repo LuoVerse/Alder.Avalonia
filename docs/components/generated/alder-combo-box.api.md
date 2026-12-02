@@ -53,10 +53,12 @@ Defaults and binding modes come from Avalonia registration, before theme or styl
 | `Indicator` | `Geometry?` | Read/write | `null` | `OneWay` | The optional indicator displayed alongside the main content. |
 | `IsDropDownOpen` | `bool` | Read/write | `false` | `TwoWay` | Whether the options popup is requested open. |
 | `IsEditable` | `bool` | Read-only | — | — | Whether this picker has an editable text field. |
+| `IsExternallyFiltered` | `bool` | Read/write | `false` | `OneWay` | Displays the supplied results without applying a second local text filter. |
 | `IsInvalid` | `bool` | Read/write | `false` | `OneWay` | Whether the control presents its invalid state. |
 | `IsLoading` | `bool` | Read/write | `false` | `OneWay` | Whether the picker is waiting for options to load. |
 | `IsReadOnly` | `bool` | Read/write | `false` | `OneWay` | Whether interactions can change the picker value. |
 | `IsRequired` | `bool` | Read/write | `false` | `OneWay` | Whether the field is presented as required. |
+| `ItemKeySelector` | `Func<object, object>?` | Read/write | `null` | `OneWay` | In multiple-selection mode, identifies a candidate across replacements of ItemsSource. |
 | `ItemTemplate` | `IDataTemplate?` | Read/write | `null` | `OneWay` | The original option from ItemsSource. Use its type as x:DataType. / 下拉行传入 ItemsSource 中的原始选项，x:DataType 写该选项的类型。 |
 | `Items` | `ItemCollection` | Read-only | — | — | — |
 | `ItemsPanel` | `ITemplate<Panel?>` | Read/write | — | `OneWay` | — |
@@ -71,6 +73,7 @@ Defaults and binding modes come from Avalonia registration, before theme or styl
 | `SelectedIndex` | `int` | Read/write | — | `TwoWay` | — |
 | `SelectedItem` | `object?` | Read/write | — | `TwoWay` | — |
 | `SelectedItems` | `IList?` | Read/write | — | `OneWay` | The items in the current picker selection. |
+| `SelectedKeys` | `IReadOnlyList<object>?` | Read/write | `null` | `TwoWay` | Bind unique keys when using ItemKeySelector. SelectedItems represents the available subset. |
 | `SelectedValue` | `object?` | Read/write | `null` | `TwoWay` | — |
 | `SelectionMode` | `SelectionMode` | Read/write | `Single` | `OneWay` | Whether the picker permits one selection or multiple selections. Values / 取值 `Single`, `Multiple`, `Toggle`, `AlwaysSelected`. |
 | `SelectionPlaceholderText` | `string?` | Read/write | `null` | `OneWay` | The placeholder shown when there is no selected value. |

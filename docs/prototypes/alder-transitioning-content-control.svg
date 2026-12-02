@@ -1,0 +1,593 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="500" height="638" viewBox="0 0 500 638"
+     xml:lang="zh-CN" role="group" aria-labelledby="title description">
+  <title id="title">AlderTransitioningContentControl</title>
+  <desc id="description">用三个内容面板比较六种过渡。可重播、慢放、拖动进度，以及切换主题或减少动效。</desc>
+
+  <style>
+    svg {
+      display: block;
+      width: min(100%, 640px);
+      height: auto;
+      margin-inline: auto;
+      font-family: Inter, -apple-system, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+    }
+    svg { --canvas: #f5f5f5; --shell: #efeff0; --surface: #fff; --neutral: #ebebec;
+      --ink: #18181b; --muted: #65656f; --border: #dddee0; --separator: #e4e4e7;
+      --accent: #0485f7; --tint: #e6f2fe; --on-tint: #1b5fa8; --bar: #99cafa;
+      --segment-indicator: #fff; --timeline-track: #dddee0; --shadow: url(#light-shadow); color-scheme: light; }
+    svg[data-theme="dark"] { --canvas: #060607; --shell: #232325; --surface: #18181b; --neutral: #27272a;
+      --ink: #fcfcfc; --muted: #9f9fa9; --border: #38383d; --separator: #303035;
+      --accent: #0485f7; --tint: #1d3450; --on-tint: #a1cbfa; --bar: #325a80;
+      --segment-indicator: #46464c; --timeline-track: #46464c; --shadow: url(#dark-shadow); color-scheme: dark; }
+    @media (prefers-color-scheme: dark) {
+      svg:not([data-theme]) { --canvas: #060607; --shell: #232325; --surface: #18181b; --neutral: #27272a;
+        --ink: #fcfcfc; --muted: #9f9fa9; --border: #38383d; --separator: #303035;
+        --accent: #0485f7; --tint: #1d3450; --on-tint: #a1cbfa; --bar: #325a80;
+        --segment-indicator: #46464c; --timeline-track: #46464c; --shadow: url(#dark-shadow); color-scheme: dark; }
+    }
+    .canvas { fill: var(--canvas, #f5f5f5); }
+    .shell { fill: var(--shell, #efeff0); }
+    .surface { fill: var(--surface, #fff); }
+    .outline { fill: none; stroke: var(--border, #dddee0); }
+    .separator { stroke: var(--separator, #e4e4e7); }
+    .neutral { fill: var(--neutral, #ebebec); }
+    .tint { fill: var(--tint, #e6f2fe); }
+    .series { fill: var(--bar, #99cafa); }
+    .accent { fill: var(--accent, #0485f7); }
+    .title { font-size: 23px; font-weight: 650; letter-spacing: -.5px; }
+    .heading { font-size: 17px; font-weight: 650; }
+    .panel-title { font-size: 26px; font-weight: 650; }
+    .label { font-size: 14px; font-weight: 600; }
+    .caption { font-size: 13px; }
+    .small { font-size: 12px; }
+    .title, .heading, .panel-title, .label { fill: var(--ink, #18181b); }
+    .caption, .small { fill: var(--muted, #65656f); }
+    .on-tint { fill: var(--on-tint, #1b5fa8); }
+    .digits { font-variant-numeric: tabular-nums; }
+    .glyph { fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+    .icon { color: var(--ink, #18181b); }
+    .icon-accent { color: var(--on-tint, #1b5fa8); }
+    .shadow { filter: var(--shadow); }
+    .control { cursor: pointer; outline: none; }
+    .control > :not(.face) { pointer-events: none; }
+    #timeline { touch-action: none; cursor: ew-resize; }
+    .face { fill: transparent; stroke: transparent; pointer-events: all; transition: fill 150ms ease; }
+    .option .face { fill: var(--surface, #fff); stroke: var(--border, #dddee0); }
+    .control:hover .face { fill: var(--neutral, #ebebec); }
+    .tab:hover .face { fill: var(--shell, #efeff0); }
+    .tab[aria-selected="true"] .face { fill: var(--segment-indicator, #fff); filter: var(--shadow); }
+    .option[aria-checked="true"] .face { fill: var(--tint, #e6f2fe); stroke: none; }
+    .option[aria-checked="true"] text { fill: var(--on-tint, #1b5fa8); }
+    .option[aria-checked="true"] .icon { color: var(--on-tint, #1b5fa8); }
+    .control:focus-visible .face { stroke: var(--accent, #0485f7); stroke-width: 2; }
+    .timeline-track { fill: var(--timeline-track, #dddee0); }
+    .knob { fill: #fcfcfc; }
+    #reduced[aria-pressed="true"] .switch-track { fill: var(--accent, #0485f7); }
+    #reduced[aria-pressed="true"] .switch-knob { transform: translateX(14px); }
+    #reduced[data-system="true"] { cursor: default; }
+    .sun { display: none; }
+    svg[data-theme="dark"] .moon { display: none; }
+    svg[data-theme="dark"] .sun { display: inline; }
+    @media (prefers-color-scheme: dark) {
+      svg:not([data-theme]) .moon { display: none; }
+      svg:not([data-theme]) .sun { display: inline; }
+    }
+    svg[data-reduced="true"] .face { transition: none; }
+    @media (prefers-reduced-motion: reduce) { .face { transition: none; } }
+  </style>
+
+  <defs>
+    <filter id="light-shadow" x="-20%" y="-28%" width="140%" height="162%" color-interpolation-filters="sRGB">
+      <feDropShadow dx="0" dy="2" stdDeviation="2" flood-opacity=".08"/>
+    </filter>
+    <filter id="dark-shadow" x="-20%" y="-28%" width="140%" height="162%" color-interpolation-filters="sRGB">
+      <feDropShadow dx="0" dy="2" stdDeviation="2" flood-color="#45454e" flood-opacity=".28"/>
+      <feDropShadow dx="0" dy="3" stdDeviation="3" flood-opacity=".28"/>
+    </filter>
+    <filter id="incoming-blur" x="-5%" y="-9%" width="110%" height="118%">
+      <feGaussianBlur id="incoming-blur-radius" stdDeviation="0"/>
+    </filter>
+    <filter id="outgoing-blur" x="-5%" y="-9%" width="110%" height="118%">
+      <feGaussianBlur id="outgoing-blur-radius" stdDeviation="0"/>
+    </filter>
+    <clipPath id="viewport-clip"><rect width="436" height="220" rx="14"/></clipPath>
+    <clipPath id="reveal-clip"><rect id="reveal-window" width="436" height="220"/></clipPath>
+    <clipPath id="outgoing-reveal-clip"><rect width="436" height="220"/></clipPath>
+
+    <g id="icon-sun" class="glyph">
+      <circle cx="12" cy="12" r="3.5"/><path d="M12 3v2m0 14v2m-9-9h2m14 0h2M5.6 5.6 7 7m10 10 1.4 1.4m0-12.8L17 7M7 17l-1.4 1.4"/>
+    </g>
+    <path id="icon-moon" class="glyph" d="M20 15a8.2 8.2 0 0 1-11-11 8.2 8.2 0 1 0 11 11Z"/>
+    <path id="icon-replay" class="glyph" d="M19 10.4a7 7 0 1 0 .3 3.9M19 5.7v4.7h-4.7"/>
+    <g id="icon-fade" class="glyph">
+      <rect x="3" y="4" width="12" height="13" rx="2" opacity=".42"/><rect x="9" y="8" width="12" height="13" rx="2"/>
+    </g>
+    <path id="icon-slide" class="glyph" d="M3 12h17m-5-5 5 5-5 5M4 6v1m0 10v1"/>
+    <path id="icon-rise" class="glyph" d="M12 20V4m-5 5 5-5 5 5M6 19h1m10 0h1"/>
+    <g id="icon-scale" class="glyph">
+      <rect x="3" y="3" width="18" height="18" rx="3" opacity=".46"/><rect x="8" y="8" width="8" height="8" rx="1.5"/>
+    </g>
+    <g id="icon-blur" class="glyph">
+      <circle cx="12" cy="12" r="8" opacity=".32"/><circle cx="12" cy="12" r="5" opacity=".64"/><circle cx="12" cy="12" r="2"/>
+    </g>
+    <g id="icon-reveal" class="glyph">
+      <rect x="3" y="5" width="18" height="14" rx="2"/><path d="M11 5v14m3-7h4m-2-2 2 2-2 2"/>
+    </g>
+
+    <g id="scene-overview">
+      <rect class="surface" width="436" height="220" fill="#fff"/>
+      <rect class="tint" x="24" y="24" width="38" height="38" rx="12"/>
+      <g class="glyph icon-accent" transform="translate(31 31)">
+        <rect x="4" y="4" width="16" height="16" rx="3"/>
+        <path d="M9 8v8m4-5v5m3-7v7"/>
+      </g>
+      <text class="panel-title" x="24" y="105" fill="#18181b">工作区概览</text>
+      <text class="caption" x="24" y="132" fill="#65656f">本周完成 18 项任务</text>
+      <text class="caption on-tint" x="24" y="177" fill="#1b5fa8">较上周多 4 项</text>
+      <g transform="translate(222 38)">
+        <text class="label" y="4">每日完成</text>
+        <path class="separator" d="M0 36h190 M0 75h190 M0 114h190" fill="none"/>
+        <rect class="series" x="6" y="88" width="22" height="26" rx="4"/>
+        <rect class="series" x="45" y="62" width="22" height="52" rx="4"/>
+        <rect class="series" x="84" y="75" width="22" height="39" rx="4"/>
+        <rect class="series" x="123" y="75" width="22" height="39" rx="4"/>
+        <rect class="accent" x="162" y="36" width="22" height="78" rx="4"/>
+        <g class="small" text-anchor="middle">
+          <text x="17" y="139">一</text><text x="56" y="139">二</text><text x="95" y="139">三</text>
+          <text x="134" y="139">四</text><text x="173" y="139">五</text>
+        </g>
+      </g>
+    </g>
+
+    <g id="scene-activity">
+      <rect class="surface" width="436" height="220" fill="#fff"/>
+      <rect class="tint" x="24" y="24" width="38" height="38" rx="12"/>
+      <path class="glyph icon-accent" transform="translate(31 31)" d="M3 12h4l3-7 4 14 3-7h4"/>
+      <text class="panel-title" x="24" y="105">最近活动</text>
+      <text class="caption" x="24" y="132">3 条未读更新</text>
+      <text class="caption on-tint" x="24" y="177">今天与昨天</text>
+      <g transform="translate(222 38)">
+        <text class="label" y="4">动态</text>
+        <path class="separator" d="M0 25h190m-190 42h190m-190 42h190m-190 42h190"/>
+        <g class="accent">
+          <circle cx="5" cy="47" r="3"/><circle cx="5" cy="89" r="3"/><circle cx="5" cy="131" r="3"/>
+        </g>
+        <g class="label">
+          <text x="17" y="52">更新项目说明</text><text x="17" y="94">完成视觉评审</text><text x="17" y="136">导出交付文件</text>
+        </g>
+        <g class="small digits" text-anchor="end">
+          <text x="190" y="52">09:42</text><text x="190" y="94">09:16</text><text x="190" y="136">昨天</text>
+        </g>
+      </g>
+    </g>
+
+    <g id="scene-releases">
+      <rect class="surface" width="436" height="220" fill="#fff"/>
+      <rect class="tint" x="24" y="24" width="38" height="38" rx="12"/>
+      <g class="glyph icon-accent" transform="translate(31 31)">
+        <path d="M4 8 12 4l8 4v8l-8 4-8-4ZM4 8l8 4 8-4m-8 4v8m-4-14 8 4"/>
+      </g>
+      <text class="panel-title" x="24" y="105">版本记录</text>
+      <text class="caption" x="24" y="132">最近发布于 10:20</text>
+      <text class="caption on-tint" x="24" y="177">当前版本 v1.4.0</text>
+      <g transform="translate(222 38)">
+        <text class="label" y="4">已发布</text>
+        <path class="separator" d="M0 25h190m-190 42h190m-190 42h190m-190 42h190"/>
+        <g class="label digits">
+          <text y="52">v1.4.0</text><text y="94">v1.3.2</text><text y="136">v1.3.1</text>
+        </g>
+        <g class="small digits" text-anchor="end">
+          <text x="190" y="52" class="on-tint">当前</text><text x="190" y="94">11 月 14 日</text><text x="190" y="136">11 月 06 日</text>
+        </g>
+      </g>
+    </g>
+  </defs>
+
+  <rect class="canvas" width="500" height="638" fill="#f5f5f5"/>
+  <text class="title" x="20" y="38" fill="#18181b">AlderTransitioningContentControl</text>
+  <text class="caption" x="20" y="61" fill="#65656f">选择动效，切换内容或重播。</text>
+  <g id="theme" class="control" role="button" tabindex="0" aria-label="深色主题" aria-pressed="false" transform="translate(438 18)">
+    <title>切换浅色和深色</title>
+    <rect class="face" x="1" y="1" width="42" height="42" rx="12"/>
+    <use href="#icon-moon" class="icon moon" x="10" y="10"/>
+    <use href="#icon-sun" class="icon sun" x="10" y="10"/>
+  </g>
+
+  <rect class="shell" x="16" y="82" width="468" height="338" rx="20" fill="#efeff0"/>
+  <g role="tablist" aria-label="预览内容" transform="translate(32 94)">
+    <rect class="neutral" width="270" height="40" rx="12"/>
+    <g id="tab-overview" class="control tab" data-page="0" role="tab" tabindex="0" aria-selected="true" aria-controls="preview">
+      <rect class="face" x="3" y="3" width="86" height="34" rx="9"/>
+      <text class="label" x="46" y="25" text-anchor="middle">概览</text>
+    </g>
+    <g id="tab-activity" class="control tab" data-page="1" role="tab" tabindex="-1" aria-selected="false" aria-controls="preview" transform="translate(89)">
+      <rect class="face" x="3" y="3" width="86" height="34" rx="9"/>
+      <text class="label" x="46" y="25" text-anchor="middle">活动</text>
+    </g>
+    <g id="tab-releases" class="control tab" data-page="2" role="tab" tabindex="-1" aria-selected="false" aria-controls="preview" transform="translate(178)">
+      <rect class="face" x="3" y="3" width="86" height="34" rx="9"/>
+      <text class="label" x="46" y="25" text-anchor="middle">版本</text>
+    </g>
+  </g>
+  <g id="replay" class="control" role="button" tabindex="0" aria-label="重播过渡" transform="translate(383 94)">
+    <rect class="face" x="1" y="1" width="84" height="38" rx="12"/>
+    <use href="#icon-replay" x="7" y="8" class="icon"/>
+    <text class="label" x="34" y="25">重播</text>
+  </g>
+
+  <g id="preview" role="tabpanel" aria-labelledby="tab-overview" transform="translate(32 146)">
+    <rect class="surface" width="436" height="220" rx="14" fill="#fff"/>
+    <g clip-path="url(#viewport-clip)">
+      <g id="outgoing" display="none" aria-hidden="true"><use id="from-scene" href="#scene-overview"/></g>
+      <g id="reveal-layer">
+        <g id="incoming"><use id="to-scene" href="#scene-overview"/></g>
+      </g>
+    </g>
+    <rect id="viewport-frame" class="outline" width="436" height="220" rx="14" stroke="#dddee0" pointer-events="none"/>
+  </g>
+
+  <g id="timeline" class="control" role="slider" tabindex="0" aria-label="过渡进度"
+     aria-valuemin="0" aria-valuemax="100" aria-valuenow="100" transform="translate(32 375)">
+    <title>拖动或用方向键逐帧查看</title>
+    <rect class="face" x="1" y="1" width="256" height="35" rx="11"/>
+    <rect class="timeline-track" x="10" y="16" width="238" height="6" rx="3"/>
+    <rect id="timeline-fill" class="accent" x="10" y="16" width="238" height="6" rx="3"/>
+    <circle id="timeline-knob" class="knob shadow" cx="248" cy="19" r="6"/>
+  </g>
+  <text id="time" class="caption digits" x="390" y="399" text-anchor="end">180 / 180 ms</text>
+  <g id="speed" class="control" role="button" tabindex="0" aria-label="四分之一速度" aria-pressed="false" transform="translate(402 375)">
+    <title>切换正常速度和四分之一速度</title>
+    <rect class="face" x="1" y="1" width="65" height="35" rx="11"/>
+    <text id="speed-label" class="label digits" x="34" y="24" text-anchor="middle">1×</text>
+  </g>
+
+  <text class="heading" x="20" y="451">过渡动效</text>
+  <g id="reduced" class="control" role="button" tabindex="0" aria-label="减少动效" aria-pressed="false" transform="translate(354 427)">
+    <rect class="face" x="1" y="1" width="129" height="36" rx="12"/>
+    <text class="caption" x="10" y="24">减少动效</text>
+    <rect class="neutral switch-track" x="80" y="10" width="34" height="18" rx="9"/>
+    <circle class="knob switch-knob" cx="90" cy="19" r="6.5"/>
+  </g>
+
+  <g role="radiogroup" aria-label="过渡类型">
+    <g id="mode-fade" class="control option" data-mode="fade" role="radio" tabindex="0" aria-checked="true" transform="translate(16 468)">
+      <rect class="face" x="1" y="1" width="146" height="52" rx="12"/>
+      <use href="#icon-fade" x="12" y="15" class="icon"/>
+      <text class="label" x="45" y="22">交叉淡入</text><text class="small digits" x="45" y="40">180 ms</text>
+    </g>
+    <g id="mode-slide" class="control option" data-mode="slide" role="radio" tabindex="-1" aria-checked="false" transform="translate(176 468)">
+      <rect class="face" x="1" y="1" width="146" height="52" rx="12"/>
+      <use href="#icon-slide" x="12" y="15" class="icon"/>
+      <text class="label" x="45" y="22">水平推移</text><text class="small digits" x="45" y="40">260 ms</text>
+    </g>
+    <g id="mode-rise" class="control option" data-mode="rise" role="radio" tabindex="-1" aria-checked="false" transform="translate(336 468)">
+      <rect class="face" x="1" y="1" width="146" height="52" rx="12"/>
+      <use href="#icon-rise" x="12" y="15" class="icon"/>
+      <text class="label" x="45" y="22">垂直浮入</text><text class="small digits" x="45" y="40">220 ms</text>
+    </g>
+    <g id="mode-scale" class="control option" data-mode="scale" role="radio" tabindex="-1" aria-checked="false" transform="translate(16 530)">
+      <rect class="face" x="1" y="1" width="146" height="52" rx="12"/>
+      <use href="#icon-scale" x="12" y="15" class="icon"/>
+      <text class="label" x="45" y="22">缩放淡入</text><text class="small digits" x="45" y="40">240 ms</text>
+    </g>
+    <g id="mode-blur" class="control option" data-mode="blur" role="radio" tabindex="-1" aria-checked="false" transform="translate(176 530)">
+      <rect class="face" x="1" y="1" width="146" height="52" rx="12"/>
+      <use href="#icon-blur" x="12" y="15" class="icon"/>
+      <text class="label" x="45" y="22">模糊过渡</text><text class="small digits" x="45" y="40">260 ms</text>
+    </g>
+    <g id="mode-reveal" class="control option" data-mode="reveal" role="radio" tabindex="-1" aria-checked="false" transform="translate(336 530)">
+      <rect class="face" x="1" y="1" width="146" height="52" rx="12"/>
+      <use href="#icon-reveal" x="12" y="15" class="icon"/>
+      <text class="label" x="45" y="22">遮罩揭示</text><text class="small digits" x="45" y="40">300 ms</text>
+    </g>
+  </g>
+  <text id="mode-note" class="caption" x="20" y="612" aria-live="polite">原地交叠淡入，适合替换同一区域的内容。</text>
+
+  <script><![CDATA[
+    (() => {
+      const svg = document.documentElement;
+      const element = (id) => document.getElementById(id);
+      const pages = ["overview", "activity", "releases"];
+      const tabs = [...svg.querySelectorAll("[data-page]")];
+      const options = [...svg.querySelectorAll("[data-mode]")];
+      const systemReduced = matchMedia("(prefers-reduced-motion: reduce)");
+      const systemDark = matchMedia("(prefers-color-scheme: dark)");
+      const sceneWidth = 436;
+      const sceneHeight = 220;
+      const timelineStart = 10;
+      const timelineWidth = 238;
+      const reducedDuration = 120;
+      const modes = {
+        fade: { duration: 180, note: "原地交叠淡入，适合替换同一区域的内容。" },
+        slide: { duration: 260, note: "两页等距水平推移。向前从右入场，返回时反向。" },
+        rise: { duration: 220, note: "新内容上浮 24 px 并淡入，返回时向下浮入。" },
+        scale: { duration: 240, note: "旧页略微收缩，新页从 94% 放大并淡入。" },
+        blur: { duration: 260, note: "旧页失焦，新页由轻微模糊逐渐变清晰。" },
+        reveal: { duration: 300, note: "遮罩连续扫过，边界两侧分别显示新页和旧页。" },
+      };
+
+      const timeline = element("timeline");
+      const outgoing = element("outgoing");
+      const incoming = element("incoming");
+      const revealLayer = element("reveal-layer");
+      const layerFilters = new Map([
+        [outgoing, ["outgoing-blur", element("outgoing-blur-radius")]],
+        [incoming, ["incoming-blur", element("incoming-blur-radius")]],
+      ]);
+
+      let selected = 0;
+      let mode = "fade";
+      let speed = 1;
+      let reducedOverride = false;
+      let pair = null;
+      let progress = 1;
+      let frame = 0;
+      let activePointer = null;
+
+      const reduced = () => systemReduced.matches || reducedOverride;
+      const duration = () => reduced() ? reducedDuration : modes[mode].duration;
+      const clamp = (value) => Math.max(0, Math.min(1, value));
+      const easeOut = (t) => 1 - (1 - t) ** 3;
+      const easeInOut = (t) => t * t * (3 - 2 * t);
+
+      function paint(layer, { x = 0, y = 0, scale = 1, opacity = 1, blur = 0 } = {}) {
+        const centerX = sceneWidth * (1 - scale) / 2;
+        const centerY = sceneHeight * (1 - scale) / 2;
+        layer.setAttribute("transform", "translate(" + (x + centerX) + " " + (y + centerY) + ") scale(" + scale + ")");
+        layer.setAttribute("opacity", opacity);
+        if (blur > .1) {
+          const [id, radius] = layerFilters.get(layer);
+          radius.setAttribute("stdDeviation", blur);
+          layer.setAttribute("filter", "url(#" + id + ")");
+        } else {
+          layer.removeAttribute("filter");
+        }
+      }
+
+      function clipReveal(layer, path, edge, leftSide) {
+        const rect = path.firstElementChild;
+        rect.setAttribute("x", leftSide ? 0 : edge);
+        rect.setAttribute("width", leftSide ? edge : sceneWidth - edge);
+        layer.setAttribute("clip-path", "url(#" + path.id + ")");
+      }
+
+      function render(value) {
+        progress = clamp(value);
+        const p = progress;
+        const ms = duration();
+        const percent = Math.round(p * 100);
+        element("time").textContent = Math.round(p * ms) + " / " + ms + " ms";
+        element("timeline-fill").setAttribute("width", timelineWidth * p);
+        element("timeline-knob").setAttribute("cx", timelineStart + timelineWidth * p);
+        timeline.setAttribute("aria-valuenow", percent);
+        timeline.setAttribute("aria-valuetext", percent + "%，" + Math.round(p * ms) + " 毫秒");
+
+        outgoing.removeAttribute("clip-path");
+        revealLayer.removeAttribute("clip-path");
+        if (!pair || p === 1) {
+          outgoing.setAttribute("display", "none");
+          paint(outgoing);
+          paint(incoming);
+          return;
+        }
+
+        outgoing.removeAttribute("display");
+        const d = pair.to > pair.from ? 1 : -1;
+        const enter = easeOut(p);
+        const exit = easeOut(clamp(p / .75));
+
+        switch (reduced() ? "fade" : mode) {
+          case "slide": {
+            const travel = sceneWidth * easeInOut(p);
+            paint(outgoing, { x: -d * travel });
+            paint(incoming, { x: d * (sceneWidth - travel) });
+            break;
+          }
+          case "rise":
+            paint(outgoing, { y: -d * exit * 10, opacity: 1 - exit });
+            paint(incoming, { y: d * (1 - enter) * 24, opacity: enter });
+            break;
+          case "scale":
+            paint(outgoing, { scale: 1 - exit * .03, opacity: 1 - exit });
+            paint(incoming, { scale: .94 + enter * .06, opacity: enter });
+            break;
+          case "blur":
+            paint(outgoing, { opacity: 1 - exit, blur: exit * 4 });
+            paint(incoming, { opacity: enter, blur: (1 - enter) * 6 });
+            break;
+          case "reveal": {
+            const sweep = easeInOut(p);
+            const edge = sceneWidth * (d > 0 ? sweep : 1 - sweep);
+            clipReveal(outgoing, element("outgoing-reveal-clip"), edge, d < 0);
+            clipReveal(revealLayer, element("reveal-clip"), edge, d > 0);
+            paint(outgoing);
+            paint(incoming);
+            break;
+          }
+          default:
+            // The opaque outgoing layer avoids a background flash at mid-fade.
+            paint(outgoing);
+            paint(incoming, { opacity: easeInOut(p) });
+        }
+      }
+
+      function stop() {
+        cancelAnimationFrame(frame);
+        frame = 0;
+      }
+
+      function play() {
+        stop();
+        const startProgress = progress;
+        const startTime = performance.now();
+        const total = duration() / speed;
+        const tick = (now) => {
+          render(startProgress + (now - startTime) / total);
+          frame = progress < 1 ? requestAnimationFrame(tick) : 0;
+        };
+        frame = requestAnimationFrame(tick);
+      }
+
+      function prepare(from, to) {
+        stop();
+        pair = { from, to };
+        selected = to;
+        element("from-scene").setAttribute("href", "#scene-" + pages[from]);
+        element("to-scene").setAttribute("href", "#scene-" + pages[to]);
+        element("preview").setAttribute("aria-labelledby", tabs[to].id);
+        tabs.forEach((tab, index) => {
+          tab.setAttribute("aria-selected", index === to);
+          tab.setAttribute("tabindex", index === to ? 0 : -1);
+        });
+        render(0);
+      }
+
+      function selectPage(next) {
+        if (next === selected) return;
+        // During a rapid change, hand off from the page that is currently dominant.
+        const midpoint = (mode === "slide" || mode === "reveal") && !reduced() ? .5 : .25;
+        const from = pair && progress < midpoint ? pair.from : selected;
+        prepare(from === next ? selected : from, next);
+        play();
+      }
+
+      function prepareDefaultPair() {
+        prepare(selected, selected === pages.length - 1 ? selected - 1 : selected + 1);
+      }
+
+      function replay() {
+        if (pair) prepare(pair.from, pair.to);
+        else prepareDefaultPair();
+        play();
+      }
+
+      function setMode(next) {
+        mode = next;
+        options.forEach((option) => {
+          const active = option.dataset.mode === mode;
+          option.setAttribute("aria-checked", active);
+          option.setAttribute("tabindex", active ? 0 : -1);
+        });
+        syncReduced();
+        replay();
+      }
+
+      function syncReduced() {
+        svg.dataset.reduced = reduced();
+        const button = element("reduced");
+        button.setAttribute("aria-pressed", reduced());
+        button.setAttribute("aria-disabled", systemReduced.matches);
+        button.dataset.system = systemReduced.matches;
+        element("mode-note").textContent = reduced()
+          ? "已减少动效。各模式统一使用 120 ms 原地淡入。"
+          : modes[mode].note;
+      }
+
+      function activate(control, action) {
+        control.addEventListener("click", action);
+        control.addEventListener("keydown", (event) => {
+          if (event.key !== "Enter" && event.key !== " ") return;
+          event.preventDefault();
+          if (!event.repeat) action();
+        });
+      }
+
+      function moveSelection(event, controls, index, select, verticalStep) {
+        let next;
+        switch (event.key) {
+          case "ArrowRight": next = index + 1; break;
+          case "ArrowLeft": next = index - 1; break;
+          case "ArrowDown": if (verticalStep) next = index + verticalStep; break;
+          case "ArrowUp": if (verticalStep) next = index - verticalStep; break;
+          case "Home": next = 0; break;
+          case "End": next = controls.length - 1; break;
+        }
+        if (next === undefined) return;
+        event.preventDefault();
+        next = (next + controls.length) % controls.length;
+        select(next);
+        controls[next].focus();
+      }
+
+      tabs.forEach((tab, index) => {
+        activate(tab, () => selectPage(index));
+        tab.addEventListener("keydown", (event) => moveSelection(event, tabs, index, selectPage, 0));
+      });
+
+      const selectOption = (index) => setMode(options[index].dataset.mode);
+      options.forEach((option, index) => {
+        activate(option, () => selectOption(index));
+        option.addEventListener("keydown", (event) => moveSelection(event, options, index, selectOption, 3));
+      });
+
+      activate(element("replay"), replay);
+      activate(element("speed"), () => {
+        speed = speed === 1 ? .25 : 1;
+        element("speed").setAttribute("aria-pressed", speed !== 1);
+        element("speed-label").textContent = speed === 1 ? "1×" : "0.25×";
+        if (frame) play();
+      });
+      activate(element("reduced"), () => {
+        if (systemReduced.matches) return;
+        reducedOverride = !reducedOverride;
+        syncReduced();
+        replay();
+      });
+      systemReduced.addEventListener("change", () => {
+        stop();
+        syncReduced();
+        render(1);
+      });
+
+      const dark = () => svg.dataset.theme ? svg.dataset.theme === "dark" : systemDark.matches;
+      const syncTheme = () => element("theme").setAttribute("aria-pressed", dark());
+      activate(element("theme"), () => {
+        svg.dataset.theme = dark() ? "light" : "dark";
+        syncTheme();
+      });
+      systemDark.addEventListener("change", syncTheme);
+
+      function inspect(value) {
+        if (!pair) prepareDefaultPair();
+        stop();
+        render(value);
+      }
+
+      function pointerProgress(event) {
+        const point = new DOMPoint(event.clientX, event.clientY).matrixTransform(timeline.getScreenCTM().inverse());
+        return (point.x - timelineStart) / timelineWidth;
+      }
+
+      timeline.addEventListener("pointerdown", (event) => {
+        if (event.button !== 0 || activePointer !== null) return;
+        activePointer = event.pointerId;
+        timeline.setPointerCapture(event.pointerId);
+        timeline.focus();
+        inspect(pointerProgress(event));
+      });
+      timeline.addEventListener("pointermove", (event) => {
+        if (event.pointerId === activePointer) inspect(pointerProgress(event));
+      });
+      timeline.addEventListener("lostpointercapture", () => { activePointer = null; });
+
+      timeline.addEventListener("keydown", (event) => {
+        let value;
+        switch (event.key) {
+          case "ArrowLeft": case "ArrowDown": value = progress - .05; break;
+          case "ArrowRight": case "ArrowUp": value = progress + .05; break;
+          case "Home": value = 0; break;
+          case "End": value = 1; break;
+          default: return;
+        }
+        event.preventDefault();
+        inspect(value);
+      });
+
+      syncTheme();
+      syncReduced();
+      render(1);
+    })();
+  ]]></script>
+</svg>

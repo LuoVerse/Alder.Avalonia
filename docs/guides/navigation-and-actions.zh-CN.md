@@ -16,6 +16,12 @@
 | Accordion、Disclosure | 组合标题、展开项和内容，按需将展开状态对应到稳定的项目键。[Accordion](../../samples/Alder.Avalonia.Gallery/Views/AccordionExample.axaml) · [Disclosure Group](../../samples/Alder.Avalonia.Gallery/Views/DisclosureGroupExample.axaml) |
 | Breadcrumbs、Navbar、Link | 从应用的路由与当前页生成导航内容，链接或命令负责跳转。[Breadcrumbs](../../samples/Alder.Avalonia.Gallery/Views/BreadcrumbsExample.axaml) · [Navbar](../../samples/Alder.Avalonia.Gallery/Views/NavbarExample.axaml) · [Link](../../samples/Alder.Avalonia.Gallery/Views/LinkExample.axaml) |
 
+## 紧凑工作区页签
+
+顶部文档页签使用 `AlderTabs Variant="Compact"`。绑定 `ItemsSource` 和双向 `SelectedItem`。把可关闭状态绑定到容器的 `AlderTabItem.CanClose`。`CloseTabCommand` 接收源数据项；`ReorderTabCommand` 接收 `AlderTabReorderRequest`，由宿主按 `OldIndex` 和 `NewIndex` 移动集合项。其他页签被拖动时，当前文档保持选中。
+
+方向键切换页签，Alt 加左右键排序，Delete 关闭允许关闭的页签。当前页签不接收键盘焦点，鼠标移入时保留选中外观。关闭按钮有独立的命中区域。宽度不足时出现滚动按钮，减少动效模式保留淡入淡出。[Gallery 示例](../components/examples/tabs.md)
+
 ## Transitioning Content
 
 将当前页面、步骤或详情对象绑定到 `AlderTransitioningContentControl.Content`。用 `ContentTemplate` 显示同一类型的页面，或在 `DataTemplates` 中为不同类型声明模板。第一次加载直接显示内容，之后替换 `Content` 才会播放过渡。

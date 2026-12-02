@@ -112,8 +112,8 @@ public class AlderInput : TextBox
         base.OnPropertyChanged(change);
         if (change.Property == VariantProperty)
             PseudoClasses.Set(":secondary", Variant == InputVariant.Secondary);
-        else if (change.Property == IsInvalidProperty)
-            PseudoClasses.Set(":alder-invalid", IsInvalid);
+        else if (change.Property == IsInvalidProperty || change.Property == FormValidation.RequiredCheckProperty)
+            PseudoClasses.Set(":alder-invalid", IsInvalid || FormValidation.HasRequiredError(this));
         else if (change.Property == TextProperty || change.Property == IsReadOnlyProperty ||
                  change.Property == ShowClearButtonProperty)
             UpdateClearButton();

@@ -4,6 +4,7 @@ using Avalonia.Animation;
 using Avalonia.Controls;
 using Avalonia.Controls.Presenters;
 using Avalonia.Media;
+using Avalonia.Rendering.Composition;
 
 namespace Alder.Avalonia.Controls;
 
@@ -18,7 +19,16 @@ internal sealed class AlderMorphingTabContentTransition : IPageTransition
 
 public sealed partial class AlderTabs
 {
-    private MorphingContentMotion? contentMotion;
+    private interface ITabContentMotion
+    {
+        bool IsRunning { get; }
+        bool IncomingIsDominant { get; }
+        bool KeepOutgoingOnCancel { get; set; }
+        Task Start();
+        void Complete(bool keepIncoming = false);
+    }
+
+    private ITabContentMotion? contentMotion;
     private bool contentWasClosed;
 
     internal Task TransitionMorphingContent(ContentPresenter? from, ContentPresenter to, TopLevel root, CancellationToken token)
@@ -31,7 +41,11 @@ public sealed partial class AlderTabs
         }
 
         if (contentWasClosed) from.Opacity = 0;
-        contentMotion = new MorphingContentMotion(from, to, root, AlderMotion.GetReduced(this), token);
+        bool reduced = AlderMotion.GetReduced(this);
+        contentMotion = UsesCompact && ElementComposition.GetElementVisual(from) is { } outgoing &&
+                        ElementComposition.GetElementVisual(to) is { } incoming
+            ? new CompactContentMotion(from, to, outgoing, incoming, reduced, token)
+            : new MorphingContentMotion(from, to, root, reduced, token);
         return contentMotion.Start();
     }
 
@@ -62,7 +76,7 @@ public sealed partial class AlderTabs
     }
 
     private sealed class MorphingContentMotion(
-        ContentPresenter from, ContentPresenter to, TopLevel root, bool reduced, CancellationToken token)
+        ContentPresenter from, ContentPresenter to, TopLevel root, bool reduced, CancellationToken token) : ITabContentMotion
     {
         private static readonly double PressSpringEnd = PressSpring(1);
         private readonly TaskCompletionSource completion = new();

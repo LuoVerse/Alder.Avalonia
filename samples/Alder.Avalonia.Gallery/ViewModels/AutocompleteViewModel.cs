@@ -30,6 +30,9 @@ public sealed class AutocompleteViewModel : GalleryViewModel
         SelectedState = StateKeys[0];
         selectedStates = new AvaloniaList<object> { StateKeys[0], StateKeys[1] };
         selectedStates.CollectionChanged += (_, _) => this.RaisePropertyChanged(nameof(SelectedStatesStatus));
+        LoadNextMatches = ReactiveCommand.Create(AppendMatches, this.WhenAnyValue(vm => vm.HasMoreMatches));
+        ResetMatches = ReactiveCommand.Create(() => { PickedCharacterKeys = []; MatchQuery = null; });
+        AppendMatches();
         ToggleOpen = ReactiveCommand.Create(() => IsOpen = !IsOpen);
         Submit = ReactiveCommand.Create(() => FormSubmitted = true);
         ResetSelectedStates = ReactiveCommand.Create(() =>
@@ -102,6 +105,33 @@ public sealed class AutocompleteViewModel : GalleryViewModel
 
     public static Func<string, object?, bool> UserFilter { get; } = (query, item) =>
         item is AlderPickerOption option && (Contains(option.Text, query) || Contains(option.Description ?? "", query));
+
+    private string[] matches = Characters;
+    public AvaloniaList<string> CharacterPage { get; } = [];
+    public Func<object, object> CharacterKey { get; } = item => (string)item;
+    public ICommand LoadNextMatches { get; }
+    public ICommand ResetMatches { get; }
+    public IReadOnlyList<object>? PickedCharacterKeys { get => field; set => this.RaiseAndSetIfChanged(ref field, value); }
+    public string? MatchQuery
+    {
+        get => field;
+        set
+        {
+            if (field == value) return;
+            this.RaiseAndSetIfChanged(ref field, value);
+            matches = Characters.Where(name => Contains(name, value?.Trim() ?? "")).ToArray();
+            CharacterPage.Clear();
+            AppendMatches();
+        }
+    }
+
+    public bool HasMoreMatches => CharacterPage.Count < matches.Length;
+
+    private void AppendMatches()
+    {
+        CharacterPage.AddRange(matches.Skip(CharacterPage.Count).Take(4));
+        this.RaisePropertyChanged(nameof(HasMoreMatches));
+    }
 
     public IReadOnlyList<string> CharacterNames => Characters;
     public IList SelectedStates => selectedStates;

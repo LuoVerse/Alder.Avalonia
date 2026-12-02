@@ -182,6 +182,7 @@ public sealed class GalleryWindowViewModel : GalleryViewModel
             ("Timeline", "AlderIconCalendar"),
             ("Map", "AlderIconGlobe"),
             ("Widget", "GalleryNavCardIcon"),
+            ("ReportDesign", "GalleryNavTableIcon"),
             ("WorkflowEditor", "AlderAppLayoutAsideIcon")),
         new("NavGroupChartsAndMetrics",
             ("AreaChart", "GalleryNavAreaChartIcon"),

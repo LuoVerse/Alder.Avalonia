@@ -68,6 +68,10 @@ public sealed partial class AlderDateRangePicker : AlderTemporalInput
     private bool updatingFields;
     private bool committingDraft;
 
+    internal bool HasCompleteRange => Value.HasValue &&
+        (start is null || start is { Value: not null, HasIncompleteInput: false }) &&
+        (end is null || end is { Value: not null, HasIncompleteInput: false });
+
     /// <inheritdoc />
     protected override void OnApplyTemplate(TemplateAppliedEventArgs e)
     {
@@ -134,6 +138,9 @@ public sealed partial class AlderDateRangePicker : AlderTemporalInput
     {
         if (!updatingFields && (e.Property == AlderDateField.ValueProperty || e.Property == HasInvalidInputProperty))
             EvaluateDraft();
+        if (!updatingFields && (e.Property == AlderDateField.ValueProperty || e.Property == AlderTemporalField.HasIncompleteInputProperty) &&
+            GetValue(FormValidation.RequiredCheckProperty) != FormValidation.RequiredCheck.Inactive)
+            FormValidation.UpdateRequiredCheck(this);
     }
 
     private void EvaluateDraft()

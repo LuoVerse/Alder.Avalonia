@@ -61,6 +61,8 @@ public class AlderChoiceGroup : AlderButtonGroup
     /// <summary>Whether selection changes from child interaction are disabled.</summary>
     protected virtual bool IsSelectionReadOnly => false;
 
+    internal bool IsMissingRequiredSelection => IsRequired && !IsSelectionReadOnly && SelectedKeys.Count == 0;
+
     static AlderChoiceGroup() => KeyProperty.Changed.AddClassHandler<ToggleButton>((option, _) =>
     {
         if (option.Parent is AlderChoiceGroup group) group.ApplySelection();
@@ -112,7 +114,8 @@ public class AlderChoiceGroup : AlderButtonGroup
     protected override void OnPropertyChanged(AvaloniaPropertyChangedEventArgs change)
     {
         base.OnPropertyChanged(change);
-        if (change.Property == SelectedKeysProperty || change.Property == ModeProperty || change.Property == IsRequiredProperty)
+        if (change.Property == SelectedKeysProperty || change.Property == ModeProperty || change.Property == IsRequiredProperty ||
+            change.Property == FormValidation.InFormProperty || change.Property == FormValidation.RequiredCheckProperty)
             ApplySelection();
     }
 
@@ -128,7 +131,9 @@ public class AlderChoiceGroup : AlderButtonGroup
         updating = true;
         try
         {
-            bool hasError = HasExternalError || IsRequired && SelectedKeys.Count == 0;
+            // Standalone groups validate immediately. A form starts and resets its own required checks.
+            bool hasError = HasExternalError || (GetValue(FormValidation.InFormProperty)
+                ? FormValidation.HasRequiredError(this) : IsRequired && SelectedKeys.Count == 0);
             foreach (var child in Children.OfType<ToggleButton>())
             {
                 if (GetKey(child) is { } key)
@@ -274,10 +279,12 @@ public class AlderRadioGroup : AlderChoiceGroup
         base.OnPropertyChanged(change);
         if (change.Property == HasValidationErrorProperty || change.Property == DataValidationErrors.HasErrorsProperty)
             ApplySelection();
-        if (change.Property == IsInvalidProperty) AlderLabel.SetIsInvalid(this, IsInvalid);
+        if (change.Property == IsInvalidProperty) FormValidation.SetLabelError(this, IsInvalid, ref labelError);
         else if (change.Property == IsRequiredProperty)
             AutomationProperties.SetIsRequiredForForm(this, IsRequired);
     }
+
+    private IDisposable? labelError;
 
     private RadioButton? PreferredOption()
     {

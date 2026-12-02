@@ -3,4 +3,8 @@ Alder.Avalonia source code is licensed under the MIT License included in LICENSE
 The bundled Alibaba PuHuiTi 3.0 font files are copyright Alibaba (China) Co., Ltd.
 The upstream terms are included in licenses/AlibabaPuHuiTi.LICENSE.txt.
 
+The report designer uses ZXing.Net 0.16.10 by Michael Jahn and the ZXing contributors
+for Code 128 and QR rendering. Its Apache License 2.0 is included in
+licenses/ZXing.Net.LICENSE.txt. Source: https://github.com/micjahn/ZXing.Net
+
 Additional third-party notices are included in the licenses/ directory.

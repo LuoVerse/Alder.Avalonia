@@ -166,6 +166,216 @@ public sealed class FormCompositionInteractions
     }
 
     [AvaloniaFact]
+    public void RequiredSelectAndNumberBlockSubmitAndKeepApplicationErrorsOnReset()
+    {
+        var select = new AlderSelect { IsRequired = true, ItemsSource = new[] { "One", "Two" } };
+        var number = new AlderNumberField { IsRequired = true, Value = null };
+        var selectionError = new AlderFieldError { Target = select };
+        var numberError = new AlderFieldError { Target = number };
+        var save = new TestCommand();
+        var form = new AlderForm
+        {
+            Content = new StackPanel { Children = { select, selectionError, number, numberError } },
+            SubmitCommand = save
+        };
+        var window = Show(form);
+        try
+        {
+            Assert.False(selectionError.IsVisible);
+            Assert.False(numberError.IsVisible);
+            Assert.False(form.TrySubmit());
+            Assert.Empty(save.Parameters);
+            Assert.True(select.IsKeyboardFocusWithin);
+            Assert.True(selectionError.IsVisible);
+            Assert.True(numberError.IsVisible);
+            form.Resources["AlderText.RequiredField"] = "请选择或输入值。";
+            Assert.Equal("请选择或输入值。", selectionError.Text);
+
+            select.SelectedIndex = 0;
+            Assert.False(selectionError.IsVisible);
+            Assert.False(form.TrySubmit());
+            Assert.True(number.IsKeyboardFocusWithin);
+            window.KeyTextInput("0");
+            Pump(window);
+            Assert.Equal(0m, number.Value);
+            Assert.False(numberError.IsVisible);
+            Assert.True(form.TrySubmit());
+            Assert.Single(save.Parameters);
+
+            number.Value = null;
+            Assert.True(numberError.IsVisible);
+            DataValidationErrors.SetErrors(number, ["External error"]);
+            form.ResetValidation();
+            Assert.Equal("External error", numberError.Text);
+            Assert.False(form.TrySubmit());
+            number.IsRequired = false;
+            Assert.False(form.TrySubmit());
+            DataValidationErrors.ClearErrors(number);
+            Assert.True(form.TrySubmit());
+        }
+        finally { window.Close(); }
+    }
+
+    [AvaloniaFact]
+    public void RequiredMultiSelectUsesSelectedItemsAndIgnoresSearchText()
+    {
+        var picker = new AlderAutocomplete
+        {
+            IsRequired = true, SelectionMode = SelectionMode.Multiple,
+            ItemsSource = new[] { "One", "Two" }, Text = "search"
+        };
+        var form = new AlderForm { Content = picker, SubmitCommand = new TestCommand() };
+        Assert.False(form.TrySubmit());
+        picker.SelectedItems!.Add("One");
+        picker.SelectedItems.Add("Two");
+        picker.SelectedItems.Remove("One");
+        Assert.True(form.TrySubmit());
+        picker.SelectedItems.Clear();
+        Assert.False(form.TrySubmit());
+        picker.IsReadOnly = true;
+        Assert.True(form.TrySubmit());
+
+        var combo = new AlderComboBox { IsRequired = true, Text = "custom" };
+        form.Content = combo;
+        Assert.False(form.TrySubmit());
+        combo.AllowsCustomValue = true;
+        Assert.True(form.TrySubmit());
+        combo.ItemsSource = new[] { "One" };
+        combo.SelectedIndex = 0;
+        combo.Text = "  ";
+        Assert.False(form.TrySubmit());
+        combo.SelectionMode = SelectionMode.Multiple;
+        combo.SelectedItems!.Clear();
+        combo.Text = "query";
+        Assert.False(form.TrySubmit());
+    }
+
+    [AvaloniaFact]
+    public void RequiredFieldsRespectValueTypeVisibilityAndNestedForms()
+    {
+        var text = new AlderTextArea { IsRequired = true, Text = "  " };
+        var check = new AlderCheckBox { IsRequired = true, IsThreeState = true, IsChecked = null };
+        var date = new AlderDatePicker { IsRequired = true };
+        var time = new AlderTimePicker { IsRequired = true };
+        var range = new AlderDateRangePicker { IsRequired = true };
+        var ignored = new AlderNumberField { IsRequired = true, Value = null };
+        var hidden = new Border { IsVisible = false, Child = ignored };
+        var nested = new AlderForm { Content = new AlderSelect { IsRequired = true } };
+        var form = new AlderForm
+        {
+            Content = new StackPanel { Children = { text, check, date, time, range, hidden, nested } },
+            SubmitCommand = new TestCommand()
+        };
+        var window = Show(form);
+        try
+        {
+            Assert.False(form.TrySubmit());
+            foreach (var field in new Control[] { text, check, date, time, range })
+                Assert.Contains(":alder-invalid", field.Classes);
+            Assert.DoesNotContain(":alder-invalid", ignored.Classes);
+            text.Text = "ok";
+            check.IsChecked = false;
+            Assert.Contains(":alder-invalid", check.Classes);
+            check.IsChecked = true;
+            date.Value = new DateOnly(2026, 1, 1);
+            time.Value = TimeOnly.MinValue;
+            range.Value = new AlderDateRange(date.Value.Value, date.Value.Value);
+            Assert.True(form.TrySubmit());
+
+            // Clearing one endpoint leaves the last committed range available during editing.
+            var end = range.GetVisualDescendants().OfType<AlderDateField>().Single(x => x.Name == "PART_End");
+            end.Value = null;
+            Assert.NotNull(range.Value);
+            Assert.False(form.TrySubmit());
+            AlderLabel.SetIsInvalid(range, true);
+            end.Value = date.Value;
+            form.ResetValidation();
+            Assert.True(AlderLabel.GetIsInvalid(range));
+            Assert.False(form.TrySubmit());
+            range.ClearValue(AlderLabel.IsInvalidProperty);
+            Assert.True(form.TrySubmit());
+
+            hidden.IsEnabled = false;
+            hidden.IsVisible = true;
+            Assert.True(form.TrySubmit());
+            hidden.IsEnabled = true;
+            Assert.False(form.TrySubmit());
+            ignored.IsVisible = false;
+            form.ResetValidation();
+            Assert.DoesNotContain(":alder-invalid", ignored.Classes);
+            ignored.IsVisible = true;
+            ignored.IsReadOnly = true;
+            Assert.True(form.TrySubmit());
+        }
+        finally { window.Close(); }
+    }
+
+    [AvaloniaFact]
+    public void RequiredStatePreservesBoundInvalidFlagWhenEditedResetOrRemoved()
+    {
+        var external = new AlderCheckBox();
+        var picker = new AlderSelect { IsRequired = true, ItemsSource = new[] { "One" } };
+        picker.Bind(AlderSelect.IsInvalidProperty,
+            CompiledBinding.Create((AlderCheckBox source) => source.IsRequired, source: external));
+        var form = new AlderForm { Content = picker, SubmitCommand = new TestCommand() };
+        var window = Show(form);
+        try
+        {
+            Assert.False(form.TrySubmit());
+            Assert.False(picker.IsInvalid);
+            Assert.Contains(":alder-invalid", picker.Classes);
+            external.IsRequired = true;
+            form.ResetValidation();
+            Assert.True(picker.IsInvalid);
+            Assert.Contains(":alder-invalid", picker.Classes);
+            picker.SelectedIndex = 0;
+            Assert.False(form.TrySubmit());
+            external.IsRequired = false;
+            Assert.True(form.TrySubmit());
+            picker.SelectedIndex = -1;
+            Assert.False(form.TrySubmit());
+            form.Content = null;
+            Assert.DoesNotContain(":alder-invalid", picker.Classes);
+        }
+        finally { window.Close(); }
+    }
+
+    [AvaloniaFact]
+    public void RequiredGroupResetsInsideFormAndRetainsStandaloneFeedback()
+    {
+        var option = new AlderRadioButton();
+        AlderChoiceGroup.SetKey(option, "one");
+        var group = new AlderRadioGroup { IsRequired = true, Children = { option } };
+        Assert.True(group.IsInvalid);
+        var form = new AlderForm { Content = group, SubmitCommand = new TestCommand() };
+        var window = Show(form);
+        try
+        {
+            Assert.False(group.IsInvalid);
+            Assert.False(form.TrySubmit());
+            Assert.True(group.IsInvalid);
+            Assert.True(option.IsFocused);
+            form.ResetValidation();
+            Assert.False(group.IsInvalid);
+            group.IsReadOnly = true;
+            Assert.True(form.TrySubmit());
+            group.HasValidationError = true;
+            form.ResetValidation();
+            Assert.True(group.IsInvalid);
+            Assert.False(form.TrySubmit());
+            group.HasValidationError = false;
+            group.IsReadOnly = false;
+            Assert.False(form.TrySubmit());
+            group.SelectedKeys = ["one"];
+            Assert.True(form.TrySubmit());
+            group.SelectedKeys = [];
+            form.Content = null;
+            Assert.True(group.IsInvalid);
+        }
+        finally { window.Close(); }
+    }
+
+    [AvaloniaFact]
     public void FieldsetNamesTheGroupAndDisablesItsFieldsAndActions()
     {
         var input = new AlderTextField { Label = "Name" };

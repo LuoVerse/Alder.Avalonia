@@ -331,6 +331,7 @@ Transitions use 200 ms composition keyframes. With `AlderMotion.Reduced` enabled
 | Timeline | [Timeline](../samples/Alder.Avalonia.Gallery/Views/TimelineExample.axaml) |
 | Map | [Map](../samples/Alder.Avalonia.Gallery/Views/MapExample.axaml) |
 | Widget | [Widget](../samples/Alder.Avalonia.Gallery/Views/WidgetExample.axaml) |
+| ReportDesign | [ReportDesign](../samples/Alder.Avalonia.Gallery/Views/ReportDesignExample.axaml) |
 | Workflow Editor | [Workflow Editor](../samples/Alder.Avalonia.Gallery/Views/WorkflowEditorExample.axaml) · [Binding and JSON format](../samples/Alder.Avalonia.WorkflowPrototype/README.md) |
 
 `AlderTreeView` supports inline `AlderTreeViewItem` controls or hierarchical data bound through `ItemsSource` and `TreeDataTemplate`. Read selections from `SelectedItem` or `SelectedItems` and configure single, multiple, or range selection through `SelectionMode`. When expanding or collapsing, subtree height and rows below it move together while the chevron rotates. Set `AlderMotion.Reduced="True"` on the host for an immediate change.

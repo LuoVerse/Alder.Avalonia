@@ -76,12 +76,13 @@ internal sealed class MenuPopupMotion
     public void Closing(CancelEventArgs args)
     {
         if (finishingClose || args.Cancel) return;
+        if (motionTarget is not { } target || presenter is not { } content ||
+            !IsConnectedToRoot(target) || !IsConnectedToRoot(content)) return;
         if (closeTimer is not null)
         {
             args.Cancel = true;
             return;
         }
-        if (motionTarget is not { } target || !target.IsAttachedToVisualTree() || presenter is not { } content) return;
 
         if (focusTarget is { } anchor && TopLevel.GetTopLevel(content)?.FocusManager?.GetFocusedElement() is InputElement focused &&
             (focused == content || content.IsVisualAncestorOf(focused) ||
@@ -106,7 +107,7 @@ internal sealed class MenuPopupMotion
 
         Dispatcher.UIThread.Post(() =>
         {
-            if (closeTimer is null || motionTarget != target || !target.IsAttachedToVisualTree()) return;
+            if (closeTimer is null || motionTarget != target || !IsConnectedToRoot(target)) return;
             if (focusTarget is { } restore && TopLevel.GetTopLevel(content)?.FocusManager?.GetFocusedElement() is Visual focused &&
                 (focused == content || content.IsVisualAncestorOf(focused)))
             {
@@ -201,11 +202,16 @@ internal sealed class MenuPopupMotion
         {
             if (entranceVersion != version) return;
             waitingForCommit = false;
-            if (popup is { IsOpen: true } && content.IsAttachedToVisualTree())
+            if (popup is { IsOpen: true } && IsConnectedToRoot(content) && IsConnectedToRoot(target))
                 Play(surface, content, target, entering: true);
         });
         return true;
     }
+
+    // During subtree removal Avalonia can still report an attached presentation source
+    // after the parent chain to its root (and therefore screen coordinates) is gone.
+    private static bool IsConnectedToRoot(Visual visual) =>
+        visual.GetPresentationSource()?.RootVisual is { } root && (root == visual || root.IsVisualAncestorOf(visual));
 
     private void CancelPendingEntrance()
     {

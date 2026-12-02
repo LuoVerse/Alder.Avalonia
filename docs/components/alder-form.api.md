@@ -36,6 +36,8 @@ Defaults are the registered values before themes, styles, or bindings override t
 | `Submit` | `ICommand` | `read-only` | Bind submit controls here to run validation. |
 | `TrySubmit()` / `ResetValidation()` | `bool` / `void` | — | Run the submit path, or clear form-owned required errors after resetting a draft. |
 
+Required text rejects whitespace. A required number accepts zero, a checkbox must be checked, and a multi-select or choice group needs at least one selection. A ComboBox with `AllowsCustomValue` also accepts non-blank text. Required dates and times need a complete value, including both endpoints of a date range. The form skips hidden and disabled subtrees and validates nested forms separately. Read-only fields skip the required check. After submission, editing a field updates its required feedback. `ResetValidation()` clears that feedback and preserves bound errors.
+
 ## Verify
 
 Test empty submit, first-invalid focus, pending duplicate prevention, and retry with the draft intact. Keep domain errors in the ViewModel, for example through INotifyDataErrorInfo.

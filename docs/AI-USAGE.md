@@ -4,6 +4,17 @@
 
 Use the [Alder documentation index](../llms.txt) as the entry point for coding agents. If the checkout is outside the project's workspace, supply the path to its readable `llms.txt` or use the raw index URL. A user can put the instruction below in the consuming repository or add it to a single task.
 
+## Component entry points in 2.0.2
+
+| Consumer task | Integration |
+| --- | --- |
+| Edit report templates | Bind `AlderReportDesign.Document` two-way and supply records separately through `SampleData`. [Template and data](components/examples/report-design.md) |
+| Manage document tabs | Use the Compact variant of `AlderTabs`. The close command receives the item and the reorder command receives both indices. [Tabs guide](guides/navigation-and-actions.md#compact-workspace-tabs) |
+| Select across result pages or load a tree on demand | Submit the full `SelectedKeys`. Track tree checks with `CheckedKeys` and pass cancellation through the child loader. [Pickers](guides/forms.md) · [Trees](guides/data-controls.md) |
+| Validate an edit form | Use the form's `Submit` command or `TrySubmit()` for required checks. The host owns domain errors and persistence. [Form contract](components/alder-form.api.md) |
+
+[Full release notes](releases/2.0.2.md)
+
 ## Start in a consumer repository
 
 Copy the [consumer AGENTS.md](../samples/Alder.Avalonia.Scenarios/AGENTS.md) into a new application template, or merge its Alder section into the existing project instructions. After restore, read the resolved version from `obj/project.assets.json`. Open `https://luoverse.github.io/Alder.Avalonia/versions/<version>/llms.txt`. A published snapshot records its package version and documentation commit in `docs/source.json`.
@@ -13,7 +24,7 @@ For offline use, download `Alder.Avalonia.Docs-<version>.zip` from the same vers
 To run the desktop Gallery from the extracted archive, use the command below with the `packageVersion` recorded in `docs/source.json`. The ZIP includes the examples, images, map data, language catalogs and C# source generator. Restore NuGet dependencies before disconnecting.
 
 ~~~sh
-dotnet run --project samples/Alder.Avalonia.Gallery -p:AlderPackageVersion=2.0.1
+dotnet run --project samples/Alder.Avalonia.Gallery -p:AlderPackageVersion=2.0.2
 ~~~
 
 The [example source index](components/examples.md) lists the view, sample data and supporting types. Command property rows identify the argument passed to `ICommand.Execute`. Follow the linked types for constructors and return values.

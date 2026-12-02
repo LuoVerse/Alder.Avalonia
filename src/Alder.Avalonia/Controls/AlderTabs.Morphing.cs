@@ -38,7 +38,8 @@ public sealed partial class AlderTabs
     /// <summary>Closes a tab. The command receives the corresponding item from the source collection.</summary>
     public ICommand? CloseTabCommand { get => GetValue(CloseTabCommandProperty); set => SetValue(CloseTabCommandProperty, value); }
 
-    internal bool UsesMorphing => Variant == AlderTabsVariant.Morphing && TabStripPlacement == Dock.Top;
+    internal bool UsesCompact => Variant == AlderTabsVariant.Compact && TabStripPlacement == Dock.Top;
+    internal bool UsesMorphing => TabStripPlacement == Dock.Top && Variant is AlderTabsVariant.Morphing or AlderTabsVariant.Compact;
 
     private void InitializeMorphingInput()
     {
@@ -53,6 +54,7 @@ public sealed partial class AlderTabs
     {
         if (change.Property == VariantProperty || change.Property == TabStripPlacementProperty)
         {
+            PseudoClasses.Set(":compact", UsesCompact);
             PseudoClasses.Set(":morphing", UsesMorphing);
             if (!UsesMorphing)
             {
@@ -83,7 +85,16 @@ public sealed partial class AlderTabs
 
     private void UpdateMorphingSurface(bool animate)
     {
-        if (dropLayout is not null || closeLayout is not null || !UsesMorphing || morphingSurface is not { } surface || stripFrame is not { } frame) return;
+        if (dropLayout is not null || closeLayout is not null || !UsesMorphing) return;
+        if (UsesCompact)
+        {
+            // The compact indicator is in the same scrollable strip as the moving headers.
+            if (!animate && strip?.Children is { Count: > 0 } children && children[0] is AlderCompactTabIndicator indicator &&
+                ContainerFromIndex(SelectedIndex) is TabItem selected)
+                indicator.FollowHeader(headerDrag is { Active: true } drag ? drag.TranslationOf(selected) : CloseTranslationOf(selected));
+            return;
+        }
+        if (morphingSurface is not { } surface || stripFrame is not { } frame) return;
         if (frame.TranslatePoint(default, surface) is not { } frameOrigin) return;
 
         var activeTab = ContainerFromIndex(SelectedIndex) as TabItem;
@@ -194,7 +205,7 @@ public sealed partial class AlderTabs
         drag.Tab.SetCurrentValue(ZIndexProperty, drag.OriginalZIndex + 1);
         drag.Tab.Classes.Set("alder-tab-dragging", true);
         drag.Pointer.Capture(this);
-        drag.Tab.Focus(NavigationMethod.Pointer);
+        FocusHeader(drag.Tab, NavigationMethod.Pointer);
     }
 
     private static void UpdateSlotTargets(HeaderDrag drag)
@@ -251,7 +262,8 @@ public sealed partial class AlderTabs
         int index = IndexFromContainer(drag.Tab);
         if (index < 0) return;
 
-        drag.Tab.Focus(NavigationMethod.Pointer, e.KeyModifiers);
+        if (UsesCompact) strip?.Focus(NavigationMethod.Pointer, e.KeyModifiers);
+        else drag.Tab.Focus(NavigationMethod.Pointer, e.KeyModifiers);
         SetCurrentValue(SelectedIndexProperty, index);
         e.Handled = true;
     }
@@ -384,8 +396,8 @@ public sealed partial class AlderTabs
         {
             if (!this.IsAttachedToVisualTree()) return;
             var focus = TopLevel.GetTopLevel(this)?.FocusManager?.GetFocusedElement();
-            if (focus is not null && !ReferenceEquals(focus, this) && HeaderFromSource(focus) is null) return;
-            if (ContainerFromIndex(ItemsView.IndexOf(item)) is TabItem tab) tab.Focus(focusMethod);
+            if (focus is not null && !ReferenceEquals(focus, this) && KeyboardHeader(focus) is null) return;
+            if (ContainerFromIndex(ItemsView.IndexOf(item)) is TabItem tab) FocusHeader(tab, focusMethod);
         }, DispatcherPriority.Loaded);
     }
 
@@ -397,7 +409,7 @@ public sealed partial class AlderTabs
             SettleDrag(commit: false);
             return e.Handled = true;
         }
-        if (HeaderFromSource(e.Source) is not { IsEffectivelyEnabled: true } tab) return false;
+        if (KeyboardHeader(e.Source) is not { IsEffectivelyEnabled: true } tab) return false;
         if (e.Key == Key.Delete && e.KeyModifiers == KeyModifiers.None)
             return e.Handled = TryCloseTab(tab, NavigationMethod.Tab);
         if (e.KeyModifiers != KeyModifiers.Alt || e.Key is not (Key.Left or Key.Right)) return false;

@@ -4,6 +4,18 @@
 
 These controls display data from application models. Save data and ordering in application records, and save the user's last view state in preferences. When reopening a page, rebuild the data collections and templates before restoring selection, expansion, and position using stable IDs.
 
+## Report template design
+
+Use `AlderReportDesign` to edit a paginated template. Bind `Document` two-way to an `AlderReportDocument` and pass the records separately as a `JsonObject` through `SampleData`. Replace that object to refresh the preview. Set `EditorLanguage` for the editor chrome and read `IsModified` for pending changes. Open a template with `AlderReportDocument.FromJson(json)` and persist it with `Document.ToJson()`. The template version describes the file format independently of the NuGet version.
+
+Element bounds are fractions of the area inside the paper margins. `ReportBand` groups the header, body and footer. Field values address the root data, table values address a collection, and `ReportColumn.Path` resolves relative to each row. Choose A4, A5 or Letter, set orientation and margins in millimetres, then preview pagination. [API](../components/generated/alder-report-design.api.md) · [Dispatch template, data and bindings](../components/examples/report-design.md)
+
+## Tree checks and on-demand children
+
+Enable `ShowCheckBoxes` and bind `CheckedKeys` two-way. Checking a node or pressing Space on a focused row operates independently of `SelectedItem`. Supply a unique stable `NodeKeySelector` and use `ChildrenSelector` to expose known children even when collapsed. Set `CascadeChecks` to false for independent checks.
+
+For branches with pending children, supply `CanLoadChildren` and `LoadChildrenAsync`. The loader takes the node and a cancellation token and returns the child collection. Expansion shows a loading indicator and offers retry on failure. Collapsing or removing a node cancels its pending request. Reopening a loaded branch reuses its result. [Gallery](../../samples/Alder.Avalonia.Gallery/Views/TreeViewExample.axaml)
+
 ## Table and Data Grid
 
 Use `AlderTable` to show rows, columns, and selection. For pinned columns, drag reordering, explicit virtualization settings, or server-side sorting, use `AlderDataGrid` with the same column definitions. Put the following AXAML in a view that declares the `alder` and `local` namespaces and the ViewModel's `x:DataType`.

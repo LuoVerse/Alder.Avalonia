@@ -12,6 +12,9 @@ public sealed class TabExampleItem(string titleKey, string bodyKey, string? head
 
 public sealed class TabsViewModel : GalleryViewModel
 {
+    private CompactTabsViewModel? compact;
+    public CompactTabsViewModel Compact => compact ??= new();
+
     public int SelectedIndex
     {
         get => field;

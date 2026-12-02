@@ -4,6 +4,18 @@
 
 这些控件从应用的数据模型生成界面。把数据和顺序保存在业务记录中，把用户上次使用的视图状态保存在偏好设置中。重开页面时先重建数据集合与模板，再用稳定的 ID 恢复选中、展开和定位。
 
+## 报表模板设计
+
+用 `AlderReportDesign` 编辑可保存的分页模板。把 `Document` 双向绑定到 `AlderReportDocument`，并把记录作为独立的 `JsonObject` 传给 `SampleData`。替换该对象会刷新预览；`EditorLanguage` 设置编辑器语言，`IsModified` 可读取当前修改状态。用 `AlderReportDocument.FromJson(json)` 打开模板，用 `Document.ToJson()` 保存。模板版本字段描述文件格式，独立于 NuGet 版本。
+
+元素位置和尺寸是纸张边距内可用区域的比例。页眉、正文和页脚通过 `ReportBand` 分组。字段的 `Value` 指向根数据，表格的 `Value` 指向行集合，`ReportColumn.Path` 相对每条记录解析。纸张支持 A4、A5 和 Letter，可设置方向和毫米边距，再用编辑器预览分页效果。[API](../components/generated/alder-report-design.api.md) · [出库单模板、数据和绑定示例](../components/examples/report-design.md)
+
+## 树的勾选与按需加载
+
+用 `ShowCheckBoxes` 显示复选框，双向绑定 `CheckedKeys`。勾选与 `SelectedItem` 独立，聚焦行后按空格可切换勾选。通过 `NodeKeySelector` 为每个节点提供唯一的稳定键，通过 `ChildrenSelector` 返回子集合，使折叠分支也能参与父子联动。关闭 `CascadeChecks` 可逐节点独立勾选。
+
+为待加载的节点设置 `CanLoadChildren` 和 `LoadChildrenAsync`。加载函数接收节点与取消令牌，返回子节点集合。展开期间显示加载指示，失败后可点击重试。折叠或移除节点会取消进行中的请求，已加载分支重新展开时复用结果。 [Gallery](../../samples/Alder.Avalonia.Gallery/Views/TreeViewExample.axaml)
+
 ## Table 与 Data Grid
 
 使用 `AlderTable` 展示行、列和选择。需要固定列、拖拽重排、显式配置虚拟化或服务端排序时，使用同一套列定义的 `AlderDataGrid`。下面的 AXAML 放在已声明 `alder`、`local` 命名空间以及 ViewModel `x:DataType` 的视图中。

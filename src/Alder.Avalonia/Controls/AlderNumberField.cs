@@ -58,6 +58,14 @@ public class AlderNumberField : NumericUpDown
     }
 
     /// <inheritdoc />
+    protected override void OnPropertyChanged(AvaloniaPropertyChangedEventArgs change)
+    {
+        base.OnPropertyChanged(change);
+        if (change.Property == IsInvalidProperty || change.Property == FormValidation.RequiredCheckProperty)
+            PseudoClasses.Set(":alder-invalid", IsInvalid || FormValidation.HasRequiredError(this));
+    }
+
+    /// <inheritdoc />
     protected override void OnSpin(SpinEventArgs e)
     {
         spinning = true;

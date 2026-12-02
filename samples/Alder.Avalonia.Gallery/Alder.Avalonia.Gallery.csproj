@@ -23,6 +23,7 @@
     <AvaloniaResource Include="Assets/Avatar/*.jpg" />
     <AvaloniaResource Include="Assets/Map/*.json" />
     <EmbeddedResource Include="Localization/*.json" />
+    <EmbeddedResource Include="Assets/ReportDesign/*.json" LogicalName="ReportDesign.%(Filename)%(Extension)" />
     <AdditionalFiles Include="Views/*Example.axaml;Views/*Example.axaml.cs;Views/GalleryView.axaml.cs;Views/NavigationPreview*.axaml;Views/NavigationPreview*.axaml.cs;Views/SalashPreviewWindow.axaml;Views/SalashPreviewWindow.axaml.cs" />
     <AdditionalFiles Include="ViewModels/*ViewModel.cs;ViewModels/NavigationPreview.cs;ViewModels/NavigationPreviewCatalog.cs;ViewModels/LayoutSamples.cs;ViewModels/AiExampleViewModel.Chain.cs;Controls/AiLivePreview.cs" />
   </ItemGroup>

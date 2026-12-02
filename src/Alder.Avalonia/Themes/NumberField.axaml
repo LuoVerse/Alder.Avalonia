@@ -196,11 +196,11 @@
       <Setter Property="BoxShadow" Value="{DynamicResource AlderFocusShadow}" />
     </Style>
     <Style Selector="^[IsRequired=True]"><Setter Property="AutomationProperties.IsRequiredForForm" Value="True" /></Style>
-    <Style Selector="^[IsInvalid=True]"><Setter Property="alder:AlderLabel.IsInvalid" Value="True" /></Style>
-    <Style Selector="^[IsInvalid=True] /template/ alder|InputFocusRing#FieldRing, ^[(DataValidationErrors.HasErrors)=True] /template/ alder|InputFocusRing#FieldRing">
+    <Style Selector="^:alder-invalid"><Setter Property="alder:AlderLabel.IsInvalid" Value="True" /></Style>
+    <Style Selector="^:alder-invalid /template/ alder|InputFocusRing#FieldRing, ^[(DataValidationErrors.HasErrors)=True] /template/ alder|InputFocusRing#FieldRing">
       <Setter Property="BoxShadow" Value="{DynamicResource AlderFieldInvalidOutline}" />
     </Style>
-    <Style Selector="^[IsInvalid=True] /template/ alder|InputFocusRing#FieldRing.editing, ^[(DataValidationErrors.HasErrors)=True] /template/ alder|InputFocusRing#FieldRing.editing">
+    <Style Selector="^:alder-invalid /template/ alder|InputFocusRing#FieldRing.editing, ^[(DataValidationErrors.HasErrors)=True] /template/ alder|InputFocusRing#FieldRing.editing">
       <Setter Property="BoxShadow" Value="{DynamicResource AlderFieldInvalidRing}" />
     </Style>
     <Style Selector="^:disabled"><Setter Property="Opacity" Value="0.5" /></Style>

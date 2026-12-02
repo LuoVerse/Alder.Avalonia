@@ -277,6 +277,28 @@
         picker.Bind(AlderPicker.FilterProperty, CompiledBinding.Create((AutocompleteViewModel model) => model.CharacterFilter));
       ]]></g:ExampleCard.CSharpSource>
     </g:ExampleCard>
+    <g:ExampleCard x:Name="SamplePagedSelection" Title="{DynamicResource GalleryText.AutocompletePagedSelection}">
+      <g:ExampleCard.Preview>
+        <StackPanel HorizontalAlignment="Center" Margin="8,16" Spacing="8">
+          <alder:AlderAutocomplete Label="{DynamicResource GalleryText.AutocompleteCharacters}" SelectionMode="Multiple"
+                                   ShowSelectionTags="True" IsExternallyFiltered="True" MaxDropDownHeight="96"
+                                   ItemsSource="{CompiledBinding CharacterPage}" Text="{CompiledBinding MatchQuery, Mode=TwoWay}"
+                                   LoadMoreCommand="{CompiledBinding LoadNextMatches}" ItemKeySelector="{CompiledBinding CharacterKey}"
+                                   SelectedKeys="{CompiledBinding PickedCharacterKeys, Mode=TwoWay}" />
+          <alder:AlderButton HorizontalAlignment="Left" Content="{DynamicResource GalleryText.Reset}" Command="{CompiledBinding ResetMatches}" />
+        </StackPanel>
+      </g:ExampleCard.Preview>
+      <g:ExampleCard.CSharpSource><![CDATA[
+        var picker = new AlderAutocomplete
+        {
+            SelectionMode = SelectionMode.Multiple, ShowSelectionTags = true, IsExternallyFiltered = true,
+            ItemsSource = viewModel.CharacterPage, LoadMoreCommand = viewModel.LoadNextMatches,
+            ItemKeySelector = viewModel.CharacterKey, MaxDropDownHeight = 96
+        };
+        picker.Bind(AlderPicker.TextProperty, CompiledBinding.Create((AutocompleteViewModel vm) => vm.MatchQuery, source: viewModel, mode: BindingMode.TwoWay));
+        picker.Bind(AlderPicker.SelectedKeysProperty, CompiledBinding.Create((AutocompleteViewModel vm) => vm.PickedCharacterKeys, source: viewModel, mode: BindingMode.TwoWay));
+      ]]></g:ExampleCard.CSharpSource>
+    </g:ExampleCard>
     <g:ExampleCard x:Name="SampleIndicator" Title="{DynamicResource GalleryText.AutocompleteCustomIndicator}">
       <g:ExampleCard.Preview>
         <Border Padding="8,12" MinHeight="180" TextElement.FontFamily="fonts:Inter#Inter">

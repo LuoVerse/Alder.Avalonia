@@ -342,7 +342,13 @@
                      ^:not(:autocomplete):not(:select):focus-within /template/ alder|InputFocusRing#PickerFocusRing">
       <Setter Property="BoxShadow" Value="{DynamicResource AlderButtonFocusShadow}" />
     </Style>
-    <Style Selector="^[IsInvalid=True] /template/ alder|InputFocusRing#PickerFocusRing">
+    <Style Selector="^:alder-invalid /template/ alder|AlderLabel#PickerLabel">
+      <Setter Property="alder:AlderLabel.IsInvalid" Value="True" />
+    </Style>
+    <Style Selector="^:alder-invalid /template/ alder|AlderInput#PART_Editor">
+      <Setter Property="IsInvalid" Value="True" />
+    </Style>
+    <Style Selector="^:alder-invalid /template/ alder|InputFocusRing#PickerFocusRing">
       <Setter Property="BoxShadow" Value="{DynamicResource AlderFieldInvalidOutline}" />
     </Style>
     <Style Selector="^[IsRequired=True]"><Setter Property="AutomationProperties.IsRequiredForForm" Value="True" /></Style>
@@ -358,7 +364,7 @@
       <Setter Property="Height" Value="NaN" />
       <Setter Property="MinHeight" Value="36" />
     </Style>
-    <Style Selector="^[IsInvalid=False]:select /template/ :is(Button)#PART_Trigger, ^[IsInvalid=False]:autocomplete /template/ :is(Button)#PART_Trigger">
+    <Style Selector="^:not(:alder-invalid):select /template/ :is(Button)#PART_Trigger, ^:not(:alder-invalid):autocomplete /template/ :is(Button)#PART_Trigger">
       <Setter Property="Theme" Value="{StaticResource AlderSelectTriggerTheme}" />
     </Style>
     <Style Selector="^:select /template/ TextBlock#SelectedText, ^:select /template/ TextBlock#Placeholder,

@@ -8,6 +8,7 @@
 
 | 我想做什么 | 首选控件与使用条件 | Gallery 示例 |
 | --- | --- | --- |
+| 编辑分页报表模板 | 用 `AlderReportDesign` 双向绑定 `AlderReportDocument`，独立提供 JSON 预览数据。 | [ReportDesign](../../samples/Alder.Avalonia.Gallery/Views/ReportDesignExample.axaml) |
 | 逐行勾选复核项并统计剩余数量 | 复核清单中的“已完成”属于业务记录。在列的 `CellTemplate` 中把 `AlderCheckBox.IsChecked` 或 `AlderSwitch.IsChecked` 双向绑定到行模型的布尔字段，从这些字段统计剩余数。表格的 `SelectedKeys` 用于选中记录和批量操作。验收时单独按方向键移动焦点，再用空格或鼠标切换复选框，只有实际修改字段才应改变计数。 | [Table](../../samples/Alder.Avalonia.Gallery/Views/TableExample.axaml) · [DataGrid](../../samples/Alder.Avalonia.Gallery/Views/DataGridExample.axaml) |
 | 比较列数据、浏览丰富行或处理高级表格 | 可比较的行列数据用 `AlderTable`。每行以自由布局呈现时用 `AlderListView`。需要固定列、拖拽行或服务端排序时用 `AlderDataGrid`，并提供有限滚动视口。 | [Table](../../samples/Alder.Avalonia.Gallery/Views/TableExample.axaml) · [List View](../../samples/Alder.Avalonia.Gallery/Views/ListViewExample.axaml) · [Data Grid](../../samples/Alder.Avalonia.Gallery/Views/DataGridExample.axaml) |
 | 浏览层级或移动文件 | 普通层级用 `AlderTreeView` 和层级模板。需要文件节点行为和移动操作时用 `AlderFileTree`。按稳定键恢复选中项和展开项。 | [Tree View](../../samples/Alder.Avalonia.Gallery/Views/TreeViewExample.axaml) · [File Tree](../../samples/Alder.Avalonia.Gallery/Views/FileTreeExample.axaml) |

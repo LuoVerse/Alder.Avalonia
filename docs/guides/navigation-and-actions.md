@@ -16,6 +16,12 @@ Save the route key and separate sidebar preferences, such as whether the desktop
 | Accordion, Disclosure | Compose headings, expandable items, and content. Associate expansion state with stable item keys where needed. [Accordion](../../samples/Alder.Avalonia.Gallery/Views/AccordionExample.axaml) · [Disclosure Group](../../samples/Alder.Avalonia.Gallery/Views/DisclosureGroupExample.axaml) |
 | Breadcrumbs, Navbar, Link | Generate navigation from the application's routes and current page. Use links or commands to navigate. [Breadcrumbs](../../samples/Alder.Avalonia.Gallery/Views/BreadcrumbsExample.axaml) · [Navbar](../../samples/Alder.Avalonia.Gallery/Views/NavbarExample.axaml) · [Link](../../samples/Alder.Avalonia.Gallery/Views/LinkExample.axaml) |
 
+## Compact workspace tabs
+
+Use `AlderTabs Variant="Compact"` for a top document strip. Bind `ItemsSource` and two-way `SelectedItem`. Set `AlderTabItem.CanClose` on each container. `CloseTabCommand` receives the source item. `ReorderTabCommand` receives an `AlderTabReorderRequest`; move the item from `OldIndex` to `NewIndex` in the host collection. Reordering another header preserves the current document.
+
+Arrow keys switch pages, Alt with Left or Right reorders, and Delete closes an eligible tab. The selected header skips keyboard focus and keeps its selected appearance on hover. The close button has its own hit target. Overflow arrows appear at narrow widths, and reduced motion uses a fade. [Gallery example](../components/examples/tabs.md)
+
 ## Transitioning Content
 
 Bind the current page, step, or detail object to `AlderTransitioningContentControl.Content`. Use `ContentTemplate` for pages of the same type or declare templates for different types in `DataTemplates`. The first content appears immediately. Replacing `Content` plays the transition.

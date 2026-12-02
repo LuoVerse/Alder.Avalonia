@@ -70,7 +70,7 @@
       <Setter Property="Opacity" Value="1" />
     </Style>
     <Style Selector="^:focus-visible:not(:disabled) /template/ Border#CardFace"><Setter Property="Background" Value="{DynamicResource AlderNeutralHover}" /></Style>
-    <Style Selector="^.alder-invalid /template/ Border#CardFace, ^[IsInvalid=True] /template/ Border#CardFace">
+    <Style Selector="^.alder-invalid /template/ Border#CardFace, ^:alder-invalid /template/ Border#CardFace">
       <Setter Property="BorderBrush" Value="{DynamicResource AlderDanger}" />
     </Style>
     <Style Selector="^[IsRequired=True]"><Setter Property="AutomationProperties.IsRequiredForForm" Value="True" /></Style>

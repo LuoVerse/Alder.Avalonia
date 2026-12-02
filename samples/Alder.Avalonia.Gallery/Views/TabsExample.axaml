@@ -24,12 +24,51 @@
         <alder:AlderLink ShowExternalIcon="True" Content="{CompiledBinding Title}" NavigateUri="{CompiledBinding Documentation}" />
       </StackPanel>
     </DataTemplate>
+    <ControlTheme x:Key="CompactTabContainer" TargetType="TabItem" BasedOn="{StaticResource AlderTabItemTheme}" x:DataType="vm:CompactTabPage">
+      <Setter Property="alder:AlderTabItem.CanClose" Value="{CompiledBinding IsInventory}" />
+      <Setter Property="IsEnabled" Value="{CompiledBinding IsEnabled}" />
+    </ControlTheme>
+    <DataTemplate x:Key="CompactHeader" x:DataType="vm:CompactTabPage">
+      <StackPanel Orientation="Horizontal" Spacing="6">
+        <alder:AlderPathIcon Width="14" Height="14" IsVisible="{CompiledBinding IsInventory}" Data="M1,5 8,1.5 15,5 8,8.5 Z M4,5 8,7 12,5 8,3 Z M1,8 2.5,7.2 8,10 13.5,7.2 15,8 8,11.5 Z M1,11 2.5,10.2 8,13 13.5,10.2 15,11 8,14.5 Z" />
+        <alder:AlderTextBlock Text="{CompiledBinding Title}" VerticalAlignment="Center" />
+      </StackPanel>
+    </DataTemplate>
+    <DataTemplate x:Key="CompactPage" x:DataType="vm:CompactTabPage">
+      <StackPanel Spacing="10" Container.Name="CompactTabPage" Container.Sizing="Width">
+        <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8">
+          <alder:AlderTextBlock FontSize="16" FontWeight="SemiBold" Text="{CompiledBinding Detail}" TextWrapping="Wrap" />
+          <Border Grid.Column="1" Classes="wideStock">
+            <alder:AlderTextBlock VerticalAlignment="Center" IsVisible="{CompiledBinding IsInventory}"
+                                FontSize="12" Foreground="{DynamicResource AlderMuted}" Text="{DynamicResource GalleryText.CompactTabCode}" />
+          </Border>
+        </Grid>
+        <Grid IsVisible="{CompiledBinding IsInventory}" RowDefinitions="Auto,Auto,Auto" ColumnDefinitions="2*,1.4*,Auto,*" RowSpacing="6">
+          <Border Grid.ColumnSpan="4" Background="{DynamicResource AlderSurfaceSecondary}" CornerRadius="4" />
+          <alder:AlderTextBlock Margin="6,3" Text="{DynamicResource GalleryText.CompactTabWarehouse}" />
+          <alder:AlderTextBlock Grid.Column="1" Margin="0,3" Text="{DynamicResource GalleryText.CompactTabBin}" />
+          <alder:AlderTextBlock Grid.Column="2" Classes="wideStock" Margin="0,3,6,3" HorizontalAlignment="Right" Text="{DynamicResource GalleryText.CompactTabOnHand}" />
+          <alder:AlderTextBlock Grid.Column="3" Margin="0,3,6,3" HorizontalAlignment="Right" Text="{DynamicResource GalleryText.CompactTabAvailable}" />
+          <alder:AlderTextBlock Grid.Row="1" Margin="6,0" Text="{DynamicResource GalleryText.CompactTabMainWarehouse}" />
+          <alder:AlderTextBlock Grid.Row="1" Grid.Column="1" Text="A-01-03" />
+          <alder:AlderTextBlock Grid.Row="1" Grid.Column="2" Classes="wideStock" Margin="0,0,6,0" HorizontalAlignment="Right" Text="1,280" />
+          <alder:AlderTextBlock Grid.Row="1" Grid.Column="3" Margin="0,0,6,0" HorizontalAlignment="Right" Text="1,240" />
+          <alder:AlderTextBlock Grid.Row="2" Margin="6,0" Text="{DynamicResource GalleryText.CompactTabAssembly}" />
+          <alder:AlderTextBlock Grid.Row="2" Grid.Column="1" Text="B-02-01" />
+          <alder:AlderTextBlock Grid.Row="2" Grid.Column="2" Classes="wideStock" Margin="0,0,6,0" HorizontalAlignment="Right" Text="360" />
+          <alder:AlderTextBlock Grid.Row="2" Grid.Column="3" Margin="0,0,6,0" HorizontalAlignment="Right" Text="320" />
+        </Grid>
+      </StackPanel>
+    </DataTemplate>
   </UserControl.Resources>
   <UserControl.Styles>
     <Style Selector="alder|AlderTabs">
       <Setter Property="HorizontalAlignment" Value="Stretch" />
       <Setter Property="MaxWidth" Value="448" />
     </Style>
+    <ContainerQuery Name="CompactTabPage" Query="max-width:398">
+      <Style Selector=":is(Control).wideStock"><Setter Property="IsVisible" Value="False" /></Style>
+    </ContainerQuery>
   </UserControl.Styles>
   <StackPanel Spacing="20">
     <gallery:ExampleCard x:Name="SampleUsage" Title="{DynamicResource GalleryText.Usage}">
@@ -47,6 +86,37 @@
         tabs.Bind(AlderTabs.SelectedIndexProperty, CompiledBinding.Create((TabsViewModel model) => model.SelectedIndex));
         tabs.Bind(AlderTabs.ItemsSourceProperty, CompiledBinding.Create((TabsViewModel model) => model.Sections));
         AutomationProperties.SetName(tabs, "Tabs");
+      ]]></gallery:ExampleCard.CSharpSource>
+    </gallery:ExampleCard>
+    <gallery:ExampleCard x:Name="SampleCompactTabs" Title="{DynamicResource GalleryText.CompactTabTabs}">
+      <gallery:ExampleCard.Preview>
+        <StackPanel Spacing="10">
+          <alder:AlderTabs Variant="Compact" MaxWidth="720" MinHeight="170"
+                    ItemContainerTheme="{StaticResource CompactTabContainer}" ItemTemplate="{StaticResource CompactHeader}"
+                    ContentTemplate="{StaticResource CompactPage}" ItemsSource="{CompiledBinding Compact.Pages}"
+                    SelectedItem="{CompiledBinding Compact.Selected, Mode=TwoWay}"
+                    ReorderTabCommand="{CompiledBinding Compact.Reorder}" CloseTabCommand="{CompiledBinding Compact.Close}"
+                    AutomationProperties.Name="{DynamicResource GalleryText.CompactTabTabs}"
+                    AutomationProperties.HelpText="{DynamicResource GalleryText.MorphingTabKeys}" />
+          <alder:AlderButton HorizontalAlignment="Left" Variant="Secondary" Size="Small"
+                    Content="{DynamicResource GalleryText.MorphingTabReset}" Command="{CompiledBinding Compact.Reset}" />
+        </StackPanel>
+      </gallery:ExampleCard.Preview>
+      <gallery:ExampleCard.CSharpSource><![CDATA[
+        var tabs = new AlderTabs {
+            Variant = AlderTabsVariant.Compact, MaxWidth = 720, MinHeight = 170,
+            ItemContainerTheme = (ControlTheme)this.FindResource("CompactTabContainer")!,
+            ItemTemplate = (IDataTemplate)this.FindResource("CompactHeader")!,
+            ContentTemplate = (IDataTemplate)this.FindResource("CompactPage")!
+        };
+        tabs.Bind(AlderTabs.ItemsSourceProperty, CompiledBinding.Create((TabsViewModel vm) => vm.Compact.Pages));
+        tabs.Bind(AlderTabs.SelectedItemProperty, CompiledBinding.Create((TabsViewModel vm) => vm.Compact.Selected, mode: BindingMode.TwoWay));
+        tabs.Bind(AlderTabs.ReorderTabCommandProperty, CompiledBinding.Create((TabsViewModel vm) => vm.Compact.Reorder));
+        tabs.Bind(AlderTabs.CloseTabCommandProperty, CompiledBinding.Create((TabsViewModel vm) => vm.Compact.Close));
+        var reset = new AlderButton { Content = this.FindResource("GalleryText.MorphingTabReset"),
+            Variant = ButtonVariant.Secondary, Size = AlderSize.Small, HorizontalAlignment = HorizontalAlignment.Left };
+        reset.Bind(Button.CommandProperty, CompiledBinding.Create((TabsViewModel vm) => vm.Compact.Reset));
+        var preview = new StackPanel { Spacing = 10, Children = { tabs, reset } };
       ]]></gallery:ExampleCard.CSharpSource>
     </gallery:ExampleCard>
     <gallery:ExampleCard x:Name="SampleVertical" Title="{DynamicResource GalleryText.Vertical}">

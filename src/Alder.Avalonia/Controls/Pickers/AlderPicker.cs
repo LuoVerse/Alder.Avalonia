@@ -55,7 +55,7 @@ public class AlderPickerOption
 }
 
 /// <summary>Common native selection and popup behavior for the Alder pickers.</summary>
-public abstract class AlderPicker : SelectingItemsControl
+public abstract partial class AlderPicker : SelectingItemsControl
 {
     internal const double ListBoxPopupGap = 8;
     /// <summary>Identifies the <see cref="SelectedItems"/> Avalonia property.</summary>
@@ -204,6 +204,8 @@ public abstract class AlderPicker : SelectingItemsControl
     private AvaloniaList<PickerEntry> rows = [];
     private int indexedItemCount;
     private bool rowsHaveSections;
+    private bool pageCheckQueued;
+    private (string? Query, int Items, int Rows)? requestedPage;
     private string? lastGroup;
     private string rowsQuery = string.Empty;
     private CompareInfo? rowsCompare;
@@ -217,7 +219,13 @@ public abstract class AlderPicker : SelectingItemsControl
     private long lastTypedAt;
     private string typedPrefix = string.Empty;
     private bool IsMultiple => SelectionMode.HasFlag(SelectionMode.Multiple);
-    private bool HasSearch => this is AlderAutocomplete or AlderModelPicker { ShowSearch: true };
+    internal bool HasFormValue => IsEditable && AllowsCustomValue && !IsMultiple
+        ? !string.IsNullOrWhiteSpace(Text)
+        : UsesSelectionKeys ? SelectedKeys is { Count: > 0 } : SelectedIndex >= 0;
+    internal static bool AffectsFormValue(AvaloniaProperty property) =>
+        property == SelectedKeysProperty || property == ItemKeySelectorProperty || property == SelectedIndexProperty || property == SelectionModeProperty || property == AllowsCustomValueProperty || property == TextProperty;
+
+    private bool HasSearch => this is AlderAutocomplete or AlderModelPicker { ShowSearch: true } or AlderSelect { IsSearchEnabled: true };
     private bool IsSelect => this is AlderSelect;
     private bool UsesListBoxPopup => IsSelect || IsEditable;
 
@@ -228,14 +236,25 @@ public abstract class AlderPicker : SelectingItemsControl
         PseudoClasses.Set(":select", IsSelect);
         SelectionChanged += (_, e) =>
         {
-            if (!ReferenceEquals(e.Source, this)) return;
+            if (!ReferenceEquals(e.Source, this) || syncingKeys) return;
+            if (UsesSelectionKeys)
+            {
+                // Native selection can change while the result collection is being reset.
+                // The keyed value owns the full selection, including items outside this page.
+                QueueKeySync();
+                return;
+            }
             UpdateSelection(syncText: !settingText);
             if (IsDropDownOpen && list is not null)
                 foreach (var container in list.GetRealizedContainers())
                     if (container is ListBoxItem { Content: PickerRow { IsOption: true } row })
                         row.IsCommitted = Selection.IsSelected(row.SourceIndex);
         };
-        ItemsView.CollectionChanged += (_, change) => { if (IsDropDownOpen) RefreshRows(change); };
+        ItemsView.CollectionChanged += (_, change) =>
+        {
+            if (UsesSelectionKeys) QueueKeySync(change);
+            if (IsDropDownOpen) RefreshRows(change);
+        };
         AddHandler(KeyDownEvent, HandleKey, RoutingStrategies.Tunnel);
         if (this is AlderSelect) AddHandler(TextInputEvent, HandleTypeAhead, RoutingStrategies.Tunnel);
     }
@@ -294,7 +313,35 @@ public abstract class AlderPicker : SelectingItemsControl
     /// <inheritdoc />
     protected override void OnPropertyChanged(AvaloniaPropertyChangedEventArgs change)
     {
-        base.OnPropertyChanged(change);
+        var replacingItems = change.Property == ItemsSourceProperty && UsesSelectionKeys;
+        bool wasSyncing = syncingKeys;
+        if (replacingItems) syncingKeys = true;
+        try { base.OnPropertyChanged(change); }
+        finally { syncingKeys = wasSyncing; }
+        if (change.Property == SelectedKeysProperty || change.Property == ItemKeySelectorProperty || change.Property == SelectionModeProperty || replacingItems)
+        {
+            if (UsesSelectionKeys) SyncSelectionKeys();
+            else if (keyCaptions is not null)
+            {
+                keyCaptions = null;
+                UpdateSelection(syncText: false);
+            }
+        }
+        if (change.Property == LoadMoreCommandProperty || change.Property == ItemsSourceProperty || change.Property == IsDropDownOpenProperty)
+            requestedPage = null;
+        if (change.Property == LoadMoreCommandProperty) QueuePageCheck();
+        if (change.Property == AlderSelect.IsSearchEnabledProperty && panel is not null && this is AlderSelect)
+        {
+            if (HasSearch && search is null) AddPopupSearch(panel);
+            if (search?.Parent is Panel searchPanel)
+            {
+                bool hadFocus = search.IsKeyboardFocusWithin;
+                searchPanel.IsVisible = HasSearch;
+                if (IsDropDownOpen && HasSearch) search.Focus();
+                else if (hadFocus) FocusField();
+            }
+            if (IsDropDownOpen) RefreshRows();
+        }
         if (change.Property == IsDropDownOpenProperty)
         {
             PseudoClasses.Set(":open", IsDropDownOpen);
@@ -310,10 +357,11 @@ public abstract class AlderPicker : SelectingItemsControl
                 SetCurrentValue(IsDropDownOpenProperty, true);
         }
         else if (change.Property == ItemsSourceProperty || change.Property == ItemTemplateProperty ||
-                 change.Property == TextSelectorProperty || change.Property == FilterProperty ||
+                 change.Property == TextSelectorProperty || change.Property == FilterProperty || change.Property == IsExternallyFilteredProperty ||
                  change.Property == IsLoadingProperty || change.Property == EmptyTextProperty ||
                  change.Property == LoadingTextProperty || change.Property == MaxDropDownHeightProperty)
         {
+            if (change.Property == TextSelectorProperty && UsesSelectionKeys) SyncSelectionKeys();
             if (change.Property == TextSelectorProperty || change.Property == ItemsSourceProperty)
                 UpdateSelection(syncText: SelectedIndex >= 0);
             if (IsDropDownOpen) RefreshRows();
@@ -326,10 +374,13 @@ public abstract class AlderPicker : SelectingItemsControl
             UpdateSelection(syncText: false);
             if (IsReadOnly) SetCurrentValue(IsDropDownOpenProperty, false);
         }
-        else if (change.Property == DescriptionProperty || change.Property == ErrorTextProperty || change.Property == IsInvalidProperty)
+        else if (change.Property == DescriptionProperty || change.Property == ErrorTextProperty ||
+                 change.Property == IsInvalidProperty || change.Property == FormValidation.RequiredCheckProperty)
         {
-            PseudoClasses.Set(":has-description", !string.IsNullOrEmpty(Description) && (!UsesListBoxPopup || !IsInvalid));
-            PseudoClasses.Set(":field-error", IsInvalid && !string.IsNullOrEmpty(ErrorText));
+            bool invalid = IsInvalid || FormValidation.HasRequiredError(this);
+            PseudoClasses.Set(":alder-invalid", invalid);
+            PseudoClasses.Set(":has-description", !string.IsNullOrEmpty(Description) && (!UsesListBoxPopup || !invalid));
+            PseudoClasses.Set(":field-error", invalid && !string.IsNullOrEmpty(ErrorText));
         }
         else if (change.Property == AlderSelect.DropDownPaddingProperty ||
                  change.Property == AlderSelect.DropDownBorderThicknessProperty ||
@@ -410,7 +461,8 @@ public abstract class AlderPicker : SelectingItemsControl
     private void ClearSelection(NavigationMethod focusMethod = NavigationMethod.Tab)
     {
         if (IsReadOnly) return;
-        Selection.Clear();
+        if (UsesSelectionKeys) SetCurrentValue(SelectedKeysProperty, Array.Empty<object>());
+        else Selection.Clear();
         WriteText(null);
         committedCustomText = null;
         if (!IsSelect && IsDropDownOpen) RefreshRows();
@@ -422,15 +474,15 @@ public abstract class AlderPicker : SelectingItemsControl
     private void UpdateSelection(bool syncText)
     {
         var selected = Selection.SelectedItems;
-        var captions = selected.Select(GetText).ToArray();
+        var captions = UsesSelectionKeys ? (SelectedKeys ?? []).Select(KeyCaption).ToArray() : selected.Select(GetText).ToArray();
         SelectionText = UsesListBoxPopup ? JoinSelectValues(captions) :
             string.Join(CultureInfo.CurrentCulture.TextInfo.ListSeparator + " ", captions);
-        PseudoClasses.Set(":has-selection", selected.Count > 0);
+        PseudoClasses.Set(":has-selection", captions.Length > 0);
         PseudoClasses.Set(":selection-template", !IsMultiple && SelectedIndex >= 0 && SelectionTemplate is not null);
         PseudoClasses.Set(":multiple", IsMultiple);
-        PseudoClasses.Set(":selection-placeholder", IsEditable && IsMultiple && selected.Count == 0 &&
+        PseudoClasses.Set(":selection-placeholder", IsEditable && IsMultiple && captions.Length == 0 &&
             !string.IsNullOrEmpty(SelectionPlaceholderText));
-        PseudoClasses.Set(":clearable", ShowClearButton && selected.Count > 0 && !IsReadOnly);
+        PseudoClasses.Set(":clearable", ShowClearButton && captions.Length > 0 && !IsReadOnly);
         UpdateSelectionTags();
         if (syncText && IsEditable && !IsMultiple)
             WriteText(SelectedIndex >= 0 ? GetText(SelectedItem) : null);
@@ -450,7 +502,7 @@ public abstract class AlderPicker : SelectingItemsControl
     private void UpdateSelectionTags()
     {
         if (selectionTags is null) return;
-        bool show = IsMultiple && Selection.SelectedItems.Count > 0 &&
+        bool show = IsMultiple && (UsesSelectionKeys ? SelectedKeys?.Count > 0 : Selection.Count > 0) &&
                     this is AlderAutocomplete { ShowSelectionTags: true };
         var focusedTag = selectionTags.IsKeyboardFocusWithin
             ? selectionTags.GetVisualDescendants().OfType<Button>().FirstOrDefault(button => button.IsFocused)
@@ -460,15 +512,21 @@ public abstract class AlderPicker : SelectingItemsControl
         selectionTags.Children.Clear();
         if (show)
         {
-            foreach (int index in Selection.SelectedIndexes)
-                selectionTags.Children.Add(CreateSelectionTag(GetText(ItemsView[index]), index));
+            if (UsesSelectionKeys)
+            {
+                foreach (var key in SelectedKeys ?? [])
+                    selectionTags.Children.Add(CreateSelectionTag(KeyCaption(key), -1, key));
+            }
+            else
+                foreach (int index in Selection.SelectedIndexes)
+                    selectionTags.Children.Add(CreateSelectionTag(GetText(ItemsView[index]), index));
         }
         if (focusedTag is not null &&
             selectionTags.GetVisualDescendants().OfType<Button>().FirstOrDefault()?.Focus(focusMethod) != true)
             FocusField(focusMethod);
     }
 
-    private Border CreateSelectionTag(string text, int index)
+    private Border CreateSelectionTag(string text, int index, object? key = null)
     {
         var label = new AlderTextBlock
         {
@@ -492,7 +550,8 @@ public abstract class AlderPicker : SelectingItemsControl
                 // The pointer can activate a tag that already has visible keyboard focus.
                 // Move focus before the tag tree is rebuilt, so no sibling inherits that focus.
                 if (remove.IsPointerClick) FocusField(NavigationMethod.Pointer);
-                Selection.Deselect(index);
+                if (key is not null) SetCurrentValue(SelectedKeysProperty, SelectedKeys?.Where(k => !Equals(k, key)).ToArray());
+                else Selection.Deselect(index);
             };
             contents.Children.Add(remove);
         }
@@ -536,6 +595,36 @@ public abstract class AlderPicker : SelectingItemsControl
         finally { settingText = false; }
     }
 
+    private void AddPopupSearch(StackPanel panel)
+    {
+        search = new AlderSearchField
+        {
+            FullWidth = true, Variant = InputVariant.Secondary, Text = Text,
+            Margin = new Thickness(6, 8, 6, 8)
+        };
+        if (this is AlderModelPicker model)
+        {
+            search.Margin = new Thickness(0);
+            search.Bind(IsVisibleProperty, model.GetBindingObservable(AlderModelPicker.ShowSearchProperty));
+        }
+        search.TextChanged += (_, _) =>
+        {
+            if (!settingText && Text != search.Text) SetCurrentValue(TextProperty, search.Text);
+        };
+        search.Bind(TextBox.PlaceholderTextProperty, this.GetBindingObservable(SearchPlaceholderTextProperty));
+        AutomationProperties.SetName(search, SearchPlaceholderText);
+        var spinner = new AlderSpinner
+        {
+            Size = SpinnerSize.Small, Color = FeedbackColor.Default,
+            Width = 16, Height = 16, Margin = new Thickness(0, 0, 14, 0),
+            HorizontalAlignment = HorizontalAlignment.Right, VerticalAlignment = VerticalAlignment.Center,
+            IsHitTestVisible = false
+        };
+        spinner[!ForegroundProperty] = new DynamicResourceExtension("AlderMuted");
+        spinner.Bind(IsVisibleProperty, this.GetBindingObservable(IsLoadingProperty));
+        panel.Children.Insert(0, new Panel { Children = { search, spinner } });
+    }
+
     private void CreatePopup()
     {
         list = new PickerList(CreateRow) { Focusable = !IsEditable, UsesListBoxRows = UsesListBoxPopup };
@@ -561,32 +650,7 @@ public abstract class AlderPicker : SelectingItemsControl
             status.TextAlignment = TextAlignment.Center;
             status.LineHeight = 20;
             status.Padding = new Thickness(10);
-            search = new AlderSearchField
-            {
-                FullWidth = true, Variant = InputVariant.Secondary,
-                Margin = new Thickness(6, 8, 6, 8)
-            };
-            if (this is AlderModelPicker model)
-            {
-                search.Margin = new Thickness(0);
-                search.Bind(IsVisibleProperty, model.GetBindingObservable(AlderModelPicker.ShowSearchProperty));
-            }
-            search.TextChanged += (_, _) =>
-            {
-                if (!settingText && Text != search.Text) SetCurrentValue(TextProperty, search.Text);
-            };
-            search.Bind(TextBox.PlaceholderTextProperty, this.GetBindingObservable(SearchPlaceholderTextProperty));
-            AutomationProperties.SetName(search, SearchPlaceholderText);
-            var spinner = new AlderSpinner
-            {
-                Size = SpinnerSize.Small, Color = FeedbackColor.Default,
-                Width = 16, Height = 16, Margin = new Thickness(0, 0, 14, 0),
-                HorizontalAlignment = HorizontalAlignment.Right, VerticalAlignment = VerticalAlignment.Center,
-                IsHitTestVisible = false
-            };
-            spinner[!ForegroundProperty] = new DynamicResourceExtension("AlderMuted");
-            spinner.Bind(IsVisibleProperty, this.GetBindingObservable(IsLoadingProperty));
-            panel.Children.Add(new Panel { Children = { search, spinner } });
+            AddPopupSearch(panel);
         }
         if (this is AlderSelect { DropDownHeader: not null } headed)
         {
@@ -595,10 +659,10 @@ public abstract class AlderPicker : SelectingItemsControl
             panel.Children.Add(header);
         }
         panel.Children.Add(list);
+        list.AddHandler(ScrollViewer.ScrollChangedEvent, (_, _) => TryLoadMore());
         if (UsesListBoxPopup)
         {
             list.AddHandler(PointerPressedEvent, (_, _) => list.ShowKeyboardFocus(false), RoutingStrategies.Tunnel);
-            list.AddHandler(ScrollViewer.ScrollChangedEvent, (_, _) => TryLoadMore());
             var spinner = new AlderSpinner { Size = SpinnerSize.Small, Width = 16, Height = 16, VerticalAlignment = VerticalAlignment.Center };
             spinner.Bind(IsVisibleProperty, this.GetBindingObservable(IsLoadingProperty));
             status.Padding = new Thickness(0);
@@ -637,16 +701,16 @@ public abstract class AlderPicker : SelectingItemsControl
             Dispatcher.UIThread.Post(() =>
             {
                 if (!IsDropDownOpen || flyout?.IsOpen != true) return;
-                if (search is { IsVisible: true }) search.Focus();
+                if (search is { IsEffectivelyVisible: true }) search.Focus();
                 else if (UsesListBoxPopup)
                 {
                     if ((IsEditable ? (Control?)editor : trigger)?.IsFocused != true) FocusField();
                     if (list.SelectedIndex < 0 && Selection.Count > 0)
                         list.SelectedIndex = FindRow(entry => IsEnabledOption(entry) && Selection.IsSelected(entry.SourceIndex));
                     if (list.SelectedIndex >= 0) list.ScrollIntoView(list.SelectedIndex);
-                    TryLoadMore();
                 }
                 else FocusField();
+                TryLoadMore();
             }, DispatcherPriority.Loaded);
         };
         if (UsesListBoxPopup)
@@ -799,15 +863,29 @@ public abstract class AlderPicker : SelectingItemsControl
         PlacementMode.Left or PlacementMode.LeftEdgeAlignedTop or PlacementMode.LeftEdgeAlignedBottom or
         PlacementMode.Right or PlacementMode.RightEdgeAlignedTop or PlacementMode.RightEdgeAlignedBottom;
 
+    private void QueuePageCheck()
+    {
+        if (pageCheckQueued || !IsDropDownOpen || LoadMoreCommand is null) return;
+        pageCheckQueued = true;
+        Dispatcher.UIThread.Post(() =>
+        {
+            pageCheckQueued = false;
+            TryLoadMore();
+        }, DispatcherPriority.Loaded);
+    }
+
     private void TryLoadMore()
     {
-        if (!UsesListBoxPopup || !IsDropDownOpen || IsLoading ||
-            GetValue(AlderSelect.LoadMoreCommandProperty) is not { } command) return;
+        if (!IsDropDownOpen || IsLoading || LoadMoreCommand is not { } command) return;
         if (rows.Count == 0 || list?.ScrollHost is { Viewport.Height: > 0 } scroll &&
             scroll.Extent.Height - scroll.Viewport.Height - scroll.Offset.Y <= 72)
         {
-            if (command.CanExecute(null)) command.Execute(null);
+            var page = (Text, ItemsView.Count, rows.Count);
+            if (requestedPage == page || !command.CanExecute(null)) return;
+            requestedPage = page;
+            command.Execute(null);
         }
+        else requestedPage = null;
     }
 
     private void ClosePopup()
@@ -868,7 +946,7 @@ public abstract class AlderPicker : SelectingItemsControl
         if (IsEditable && SelectedIndex >= 0 && !IsMultiple && string.Equals(query, GetText(SelectedItem), StringComparison.Ordinal))
             query = string.Empty;
         bool queryChanged = rowsQuery != query;
-        bool shouldFilter = query.Length > 0 || this is AlderComboBox { LoadMoreCommand: not null };
+        bool shouldFilter = !IsExternallyFiltered && (query.Length > 0 || this is AlderComboBox { LoadMoreCommand: not null });
         var compare = CultureInfo.CurrentCulture.CompareInfo;
         bool append = !queryChanged && Equals(rowsCompare, compare) && change is { Action: NotifyCollectionChangedAction.Add, NewItems: { } added }
             && change.NewStartingIndex == indexedItemCount && indexedItemCount + added.Count == ItemsView.Count
@@ -876,7 +954,7 @@ public abstract class AlderPicker : SelectingItemsControl
         int start = append ? indexedItemCount : 0;
         var result = new AvaloniaList<PickerEntry>(shouldFilter ? 0 : ItemsView.Count - start);
         var filter = Filter;
-        var matches = !append && filter is null && query.Length != 0 && SearchWork.CanPartition(ItemsView.Count)
+        var matches = shouldFilter && !append && filter is null && query.Length != 0 && SearchWork.CanPartition(ItemsView.Count)
             ? MatchOptions(query, compare) : null;
         string? group = append ? lastGroup : null;
         bool hasSection = append && rowsHaveSections;
@@ -942,6 +1020,7 @@ public abstract class AlderPicker : SelectingItemsControl
                 }, DispatcherPriority.Loaded);
         }
         if (search is not null) search.ShowClearButton = !IsLoading;
+        QueuePageCheck();
     }
 
     private int FindRow(Predicate<PickerEntry> match)
@@ -1012,7 +1091,14 @@ public abstract class AlderPicker : SelectingItemsControl
         if (IsReadOnly || (uint)index >= (uint)ItemsView.Count) return;
         if (IsMultiple)
         {
-            if (Selection.IsSelected(index)) Selection.Deselect(index);
+            if (UsesSelectionKeys && ItemsView[index] is { } candidate)
+            {
+                var key = ItemKeySelector!(candidate);
+                var keys = (SelectedKeys ?? []).ToList();
+                if (!keys.Remove(key)) keys.Add(key);
+                SetCurrentValue(SelectedKeysProperty, keys.ToArray());
+            }
+            else if (Selection.IsSelected(index)) Selection.Deselect(index);
             else Selection.Select(index);
             if (IsEditable)
             {
@@ -1101,7 +1187,7 @@ public abstract class AlderPicker : SelectingItemsControl
 
     private void HandleTypeAhead(object? sender, TextInputEventArgs e)
     {
-        if (IsReadOnly || !IsEffectivelyEnabled || string.IsNullOrWhiteSpace(e.Text)) return;
+        if (IsReadOnly || !IsEffectivelyEnabled || string.IsNullOrWhiteSpace(e.Text) || search?.IsKeyboardFocusWithin == true) return;
         long now = Environment.TickCount64;
         typedPrefix = now - lastTypedAt > 800 ? e.Text : typedPrefix + e.Text;
         lastTypedAt = now;
@@ -1166,6 +1252,9 @@ public abstract class AlderPicker : SelectingItemsControl
 /// <summary>Presents an options list for choosing values without a text editor.</summary>
 public partial class AlderSelect : AlderPicker
 {
+    /// <summary>Shows a search field in the popup and uses Text as its two-way query.</summary>
+    [GeneratedStyledProperty] public partial bool IsSearchEnabled { get; set; }
+
     /// <summary>Identifies the <see cref="DropDownMinWidth"/> Avalonia property.</summary>
     public static readonly StyledProperty<double> DropDownMinWidthProperty =
         AvaloniaProperty.Register<AlderSelect, double>(nameof(DropDownMinWidth), validate: value => double.IsFinite(value) && value >= 0);
@@ -1188,8 +1277,7 @@ public partial class AlderSelect : AlderPicker
     public static readonly StyledProperty<Thickness> DropDownBorderThicknessProperty =
         AvaloniaProperty.Register<AlderSelect, Thickness>(nameof(DropDownBorderThickness));
     /// <summary>Identifies the <see cref="LoadMoreCommand"/> Avalonia property.</summary>
-    public static readonly StyledProperty<ICommand?> LoadMoreCommandProperty =
-        AvaloniaProperty.Register<AlderSelect, ICommand?>(nameof(LoadMoreCommand));
+    public new static readonly StyledProperty<ICommand?> LoadMoreCommandProperty = AlderPicker.LoadMoreCommandProperty;
 
     /// <summary>Optional heading above the option list.</summary>
     [GeneratedStyledProperty] public partial object? DropDownHeader { get; set; }
@@ -1215,7 +1303,7 @@ public partial class AlderSelect : AlderPicker
     public Thickness DropDownBorderThickness { get => GetValue(DropDownBorderThicknessProperty); set => SetValue(DropDownBorderThicknessProperty, value); }
 
     /// <summary>Requests another page when the open list reaches the end of its loaded items.</summary>
-    public ICommand? LoadMoreCommand { get => GetValue(LoadMoreCommandProperty); set => SetValue(LoadMoreCommandProperty, value); }
+    public new ICommand? LoadMoreCommand { get => GetValue(LoadMoreCommandProperty); set => SetValue(LoadMoreCommandProperty, value); }
 }
 /// <summary>Presents filtered suggestions while the user edits a text value.</summary>
 public sealed class AlderAutocomplete : AlderPicker
@@ -1254,8 +1342,7 @@ public sealed class AlderComboBox : AlderPicker
     public static readonly StyledProperty<Thickness> DropDownBorderThicknessProperty =
         AlderSelect.DropDownBorderThicknessProperty.AddOwner<AlderComboBox>();
     /// <summary>Identifies the <see cref="LoadMoreCommand"/> Avalonia property.</summary>
-    public static readonly StyledProperty<ICommand?> LoadMoreCommandProperty =
-        AlderSelect.LoadMoreCommandProperty.AddOwner<AlderComboBox>();
+    public new static readonly StyledProperty<ICommand?> LoadMoreCommandProperty = AlderPicker.LoadMoreCommandProperty;
 
     static AlderComboBox() => MaxDropDownHeightProperty.OverrideDefaultValue<AlderComboBox>(double.PositiveInfinity);
 
@@ -1275,7 +1362,7 @@ public sealed class AlderComboBox : AlderPicker
     public Thickness DropDownBorderThickness { get => GetValue(DropDownBorderThicknessProperty); set => SetValue(DropDownBorderThicknessProperty, value); }
 
     /// <summary>Requests another page when the open list reaches the end of the current query.</summary>
-    public ICommand? LoadMoreCommand { get => GetValue(LoadMoreCommandProperty); set => SetValue(LoadMoreCommandProperty, value); }
+    public new ICommand? LoadMoreCommand { get => GetValue(LoadMoreCommandProperty); set => SetValue(LoadMoreCommandProperty, value); }
 }
 
 // Entries reference either a source item or a section caption. Only realized rows get a binding object.

@@ -1,0 +1,15 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net11.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../../src/Alder.Avalonia/Alder.Avalonia.csproj" />
+    <PackageReference Include="Avalonia.Desktop" Version="12.2.0" PrivateAssets="all" />
+    <PackageReference Include="Avalonia.Fonts.Inter" Version="12.2.0" />
+    <Compile Include="../Alder.Avalonia.Gallery/ViewModels/DispatchSample.cs" Link="DispatchSample.cs" />
+    <EmbeddedResource Include="../Alder.Avalonia.Gallery/Assets/ReportDesign/*.json" LogicalName="ReportDesign.%(Filename)%(Extension)" />
+  </ItemGroup>
+</Project>

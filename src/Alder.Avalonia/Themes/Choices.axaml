@@ -134,15 +134,15 @@
       <Setter Property="Text" Value="{Binding Description, RelativeSource={RelativeSource TemplatedParent}}" />
       <Setter Property="IsVisible" Value="{Binding Description, RelativeSource={RelativeSource TemplatedParent}, Converter={x:Static conv:StringConverters.IsNotNullOrEmpty}}" />
     </Style>
-    <Style Selector="^[IsInvalid=True] /template/ TextBlock#FieldError">
+    <Style Selector="^:alder-invalid /template/ TextBlock#FieldError">
       <Setter Property="Text" Value="{Binding ErrorMessage, RelativeSource={RelativeSource TemplatedParent}}" />
       <Setter Property="IsVisible" Value="{Binding ErrorMessage, RelativeSource={RelativeSource TemplatedParent}, Converter={x:Static conv:StringConverters.IsNotNullOrEmpty}}" />
     </Style>
-    <Style Selector="^[IsInvalid=True]:not(:checked):not(:indeterminate) /template/ Border#Indicator">
+    <Style Selector="^:alder-invalid:not(:checked):not(:indeterminate) /template/ Border#Indicator">
       <Setter Property="BorderThickness" Value="1" />
       <Setter Property="BorderBrush" Value="{DynamicResource AlderDanger}" />
     </Style>
-    <Style Selector="^[IsInvalid=True] /template/ Border#SelectionFill">
+    <Style Selector="^:alder-invalid /template/ Border#SelectionFill">
       <Setter Property="Background" Value="{DynamicResource AlderDanger}" />
     </Style>
   </ControlTheme>

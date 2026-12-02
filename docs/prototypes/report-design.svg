@@ -1,0 +1,567 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1600" height="1000" viewBox="0 0 1600 1000" lang="zh-CN" role="img" aria-labelledby="title desc">
+<title id="title">ReportDesign · 出库交接单报表设计器</title>
+<desc id="desc">顶部是模板描述和编辑工具栏。左侧组件库、节点树与右侧元素属性、表单设置同时展开。中央 A4 横向画布选中了绑定到 Lines 的货品明细表。</desc>
+<defs>
+<style>text {font-family:Inter,"Segoe UI","PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif} .mono {font-family:"SFMono-Regular",Consolas,"Liberation Mono",monospace} .numeric {font-variant-numeric:tabular-nums}</style>
+<filter id="sheet-shadow" x="-12%" y="-12%" width="124%" height="132%"><feDropShadow dx="0" dy="5" stdDeviation="7" flood-color="#242E39" flood-opacity=".11"/></filter>
+<symbol id="i-file" viewBox="0 0 24 24"><path d="M6 3h8l5 5v12a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z M14 3v6h5" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="i-new" viewBox="0 0 24 24"><path d="M5 3h9l5 5v4 M14 3v6h5 M10 21H6a1 1 0 0 1-1-1V3 M17 14v7m-3.5-3.5h7" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="i-folder" viewBox="0 0 24 24"><path d="M3 7V5h6l2 2h9v3 M3 9h19l-3 10H4z" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="i-undo" viewBox="0 0 24 24"><path d="M9 4 4 9l5 5 M4.5 9h9a6.5 6.5 0 0 1 0 13" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="i-redo" viewBox="0 0 24 24"><path d="m15 4 5 5-5 5 M19.5 9h-9a6.5 6.5 0 0 0 0 13" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="i-select" viewBox="0 0 24 24"><path d="m4 3 6 17 3-7 7-3z" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="i-hand" viewBox="0 0 24 24"><path d="M7 12V7a1.4 1.4 0 0 1 2.8 0v4-6.8a1.4 1.4 0 0 1 2.8 0v6.8-5.4a1.4 1.4 0 0 1 2.8 0v6-3.5a1.4 1.4 0 0 1 2.8 0V15c0 4-2.6 6-6 6-2.3 0-3.5-1-5.2-3.1l-3.1-4.3c-1.1-1.7.5-3 2-1.9l2.5 2" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="i-align" viewBox="0 0 24 24"><path d="M4 3v18 M7 6h13v4H7z M7 14h8v4H7z" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="i-layers" viewBox="0 0 24 24"><path d="m12 3 9 5-9 5-9-5z M3 12l9 5 9-5 M3 16l9 5 9-5" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3.7-6.5 10-6.5S22 12 22 12s-3.7 6.5-10 6.5S2 12 2 12z M15 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0z" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="i-save" viewBox="0 0 24 24"><path d="M4 3h13l4 4v13H3V4z M7 3v6h9V3 M7 20v-7h10v7" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="i-chev" viewBox="0 0 24 24"><path d="m6.5 9 5.5 5.5L17.5 9" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="i-right" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="i-search" viewBox="0 0 24 24"><path d="M16 10a6 6 0 1 1-12 0 6 6 0 0 1 12 0z M14.6 14.6l5.2 5.2" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="i-text" viewBox="0 0 24 24"><path d="M3 5h18 M12 5v15m-5 0h10" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="i-image" viewBox="0 0 24 24"><path d="M3 4h18v16H3z M3 17l6-6 4 4 3-3 5 5 M16.5 8a1.5 1.5 0 1 1-3 0 1.5 1.5 0 0 1 3 0z" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="i-table" viewBox="0 0 24 24"><path d="M3 4h18v16H3z M3 9h18 M9 9v11 M3 14h18" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="i-rule" viewBox="0 0 24 24"><path d="M5 18 19 4 M3 17h4v4H3z M17 2h4v4h-4z" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="i-barcode" viewBox="0 0 24 24"><path d="M3 4v16 M6 4v16 M10 4v16 M12 4v16 M16 4v16 M20 4v16" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="i-qr" viewBox="0 0 24 24"><path d="M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h3v4h4v3 M14 21v-1 M21 14v1" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="i-page" viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H5V3z M14 3v5h5 M8 15h8 M10 12l-1 6m5-6-1 6" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="i-field" viewBox="0 0 24 24"><path d="M8 4H6c-2 0-2 2-2 3v3l-2 2 2 2v3c0 2 0 3 2 3h2 M16 4h2c2 0 2 2 2 3v3l2 2-2 2v3c0 2 0 3-2 3h-2" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="i-section" viewBox="0 0 24 24"><path d="M3 4h18v16H3z M3 9h18" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="i-structure" viewBox="0 0 24 24"><path d="M4 3h6v5H4z M14 10h6v4h-6z M14 17h6v4h-6z M7 8v11h7 M7 12h7" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="i-panel" viewBox="0 0 24 24"><path d="M3 4h18v16H3z M9 4v16" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="i-settings" viewBox="0 0 24 24"><path d="M3 7h6m5 0h7 M3 17h11m5 0h2 M13.5 7a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0z M19 17a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0z" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4.5 4.5L19 7" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14 M5 12h14" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="i-fit" viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="i-landscape" viewBox="0 0 24 24"><path d="M2 5h20v14H2z" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="i-portrait" viewBox="0 0 24 24"><path d="M6 2h12v20H6z" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="i-database" viewBox="0 0 24 24"><path d="M20 6c0 2-3.5 3.5-8 3.5S4 8 4 6s3.5-3.5 8-3.5S20 4 20 6z M4 6v6c0 2 3.5 3.5 8 3.5s8-1.5 8-3.5V6 M4 12v6c0 2 3.5 3.5 8 3.5s8-1.5 8-3.5v-6" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="i-grid" viewBox="0 0 24 24"><path d="M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="i-sign" viewBox="0 0 24 24"><path d="m3 16 1.3-4 9.5-9.5 3 3-9.5 9.5z M2 21h20" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12m0-12L6 18" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="i-maximize" viewBox="0 0 24 24"><path d="M5 5h14v14H5z" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="i-box" viewBox="0 0 24 24"><path d="m12 2 9 5v10l-9 5-9-5V7z M3 7l9 5 9-5 M12 12v10 M7.5 4.5l9 5" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="i-grip" viewBox="0 0 24 24"><path d="M9 7h.1M15 7h.1M9 12h.1M15 12h.1M9 17h.1M15 17h.1" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="i-edit" viewBox="0 0 24 24"><path d="m4 15 11-11 4 4L8 19l-5 1z M13 6l4 4" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</defs>
+<rect x="0" y="0" width="1600" height="1000" rx="0" fill="#FFFFFF" stroke="none" stroke-width="1" />
+<g id="description-bar">
+<rect x="22" y="17" width="40" height="40" rx="11" fill="#1D2D3C" stroke="none" stroke-width="1" />
+<path d="M33 28h10l6 6v13H33z M43 28v7h6 M36.5 39h9 M36.5 43h6" fill="none" stroke="white" stroke-width="1.6" stroke-linejoin="round"/>
+<text x="73" y="44" font-size="21" font-weight="680" fill="#22262C" text-anchor="start" class="" letter-spacing="-0.55">ReportDesign</text>
+<path d="M229 20 L229 54" fill="none" stroke="#DDDFE3" stroke-width="1"/>
+<text x="251" y="34" font-size="20" font-weight="680" fill="#22262C" text-anchor="start" class="" letter-spacing="0">出库交接单</text>
+<text x="252" y="55" font-size="13" font-weight="400" fill="#626B75" text-anchor="start" class="" letter-spacing="0">仓储单据模板 · 按货品明细自动分页</text>
+<circle cx="1322" cy="37" r="3.5" fill="#218364"/>
+<text x="1334" y="42" font-size="13" font-weight="400" fill="#57616B" text-anchor="start" class="" letter-spacing="0">更改已保存</text>
+<path d="M1448 24 L1448 50" fill="none" stroke="#DDDFE3" stroke-width="1"/>
+<use xlink:href="#i-minus" x="1466" y="28" width="18" height="18" color="#57616B"/>
+<use xlink:href="#i-maximize" x="1516" y="29" width="16" height="16" color="#57616B"/>
+<use xlink:href="#i-close" x="1565" y="28" width="18" height="18" color="#57616B"/>
+<path d="M0 72 L1600 72" fill="none" stroke="#DDDFE3" stroke-width="1"/>
+</g>
+<g id="titlebar-toolbar">
+<use xlink:href="#i-new" x="23" y="90" width="18" height="18" color="#57616B"/>
+<text x="48" y="104" font-size="14" font-weight="500" fill="#22262C" text-anchor="start" class="" letter-spacing="0">新建</text>
+<use xlink:href="#i-folder" x="105" y="90" width="18" height="18" color="#57616B"/>
+<text x="130" y="104" font-size="14" font-weight="500" fill="#22262C" text-anchor="start" class="" letter-spacing="0">打开</text>
+<path d="M182 84 L182 114" fill="none" stroke="#DDDFE3" stroke-width="1"/>
+<use xlink:href="#i-undo" x="201" y="90" width="18" height="18" color="#57616B"/>
+<use xlink:href="#i-redo" x="240" y="90" width="18" height="18" color="#ABB0B8"/>
+<path d="M280 84 L280 114" fill="none" stroke="#DDDFE3" stroke-width="1"/>
+<rect x="299" y="81" width="75" height="36" rx="9" fill="#E9F3FF" stroke="none" stroke-width="1" />
+<use xlink:href="#i-select" x="311" y="90" width="18" height="18" color="#0676DC"/>
+<text x="335" y="104" font-size="14" font-weight="600" fill="#075DA8" text-anchor="start" class="" letter-spacing="0">选择</text>
+<use xlink:href="#i-hand" x="391" y="90" width="19" height="19" color="#57616B"/>
+<text x="416" y="104" font-size="14" font-weight="500" fill="#22262C" text-anchor="start" class="" letter-spacing="0">平移</text>
+<path d="M468 84 L468 114" fill="none" stroke="#DDDFE3" stroke-width="1"/>
+<use xlink:href="#i-align" x="487" y="90" width="18" height="18" color="#57616B"/>
+<text x="512" y="104" font-size="14" font-weight="500" fill="#22262C" text-anchor="start" class="" letter-spacing="0">对齐</text>
+<use xlink:href="#i-chev" x="547" y="94" width="12" height="12" color="#626B75"/>
+<use xlink:href="#i-layers" x="581" y="90" width="18" height="18" color="#57616B"/>
+<text x="606" y="104" font-size="14" font-weight="500" fill="#22262C" text-anchor="start" class="" letter-spacing="0">层级</text>
+<use xlink:href="#i-chev" x="641" y="94" width="12" height="12" color="#626B75"/>
+<rect x="1356" y="82" width="96" height="34" rx="9" fill="#FFFFFF" stroke="#DDDFE3" stroke-width="1" />
+<use xlink:href="#i-eye" x="1373" y="90" width="18" height="18" color="#57616B"/>
+<text x="1398" y="104" font-size="14" font-weight="550" fill="#22262C" text-anchor="start" class="" letter-spacing="0">预览</text>
+<rect x="1464" y="82" width="116" height="34" rx="9" fill="#076DCD" stroke="none" stroke-width="1" />
+<use xlink:href="#i-save" x="1480" y="90" width="17" height="17" color="#FFFFFF"/>
+<text x="1504" y="104" font-size="14" font-weight="600" fill="#FFFFFF" text-anchor="start" class="" letter-spacing="0">保存模板</text>
+<path d="M0 126 L1600 126" fill="none" stroke="#DDDFE3" stroke-width="1"/>
+</g>
+<g id="component-palette">
+<use xlink:href="#i-grid" x="22" y="150" width="18" height="18" color="#22262C"/>
+<text x="49" y="166" font-size="17" font-weight="650" fill="#22262C" text-anchor="start" class="" letter-spacing="0">组件库</text>
+<rect x="19" y="184" width="216" height="34" rx="9" fill="#F5F6F7" stroke="none" stroke-width="1" />
+<use xlink:href="#i-search" x="30" y="193" width="16" height="16" color="#57616B"/>
+<text x="54" y="206" font-size="13" font-weight="400" fill="#626B75" text-anchor="start" class="" letter-spacing="0">搜索组件</text>
+<rect x="19" y="235" width="104" height="38" rx="9" fill="#FFFFFF" stroke="#DFE2E5" stroke-width="1" />
+<use xlink:href="#i-text" x="30" y="245" width="18" height="18" color="#57616B"/>
+<text x="58" y="260" font-size="13.5" font-weight="500" fill="#22262C" text-anchor="start" class="" letter-spacing="0">文本</text>
+<rect x="131" y="235" width="104" height="38" rx="9" fill="#FFFFFF" stroke="#DFE2E5" stroke-width="1" />
+<use xlink:href="#i-image" x="142" y="245" width="18" height="18" color="#57616B"/>
+<text x="170" y="260" font-size="13.5" font-weight="500" fill="#22262C" text-anchor="start" class="" letter-spacing="0">图片</text>
+<rect x="19" y="281" width="104" height="38" rx="9" fill="#FFFFFF" stroke="#DFE2E5" stroke-width="1" />
+<use xlink:href="#i-table" x="30" y="291" width="18" height="18" color="#57616B"/>
+<text x="58" y="306" font-size="13.5" font-weight="500" fill="#22262C" text-anchor="start" class="" letter-spacing="0">表格</text>
+<rect x="131" y="281" width="104" height="38" rx="9" fill="#FFFFFF" stroke="#DFE2E5" stroke-width="1" />
+<use xlink:href="#i-rule" x="142" y="291" width="18" height="18" color="#57616B"/>
+<text x="170" y="306" font-size="13.5" font-weight="500" fill="#22262C" text-anchor="start" class="" letter-spacing="0">直线</text>
+<rect x="19" y="327" width="104" height="38" rx="9" fill="#FFFFFF" stroke="#DFE2E5" stroke-width="1" />
+<use xlink:href="#i-barcode" x="30" y="337" width="18" height="18" color="#57616B"/>
+<text x="58" y="352" font-size="13.5" font-weight="500" fill="#22262C" text-anchor="start" class="" letter-spacing="0">条形码</text>
+<rect x="131" y="327" width="104" height="38" rx="9" fill="#FFFFFF" stroke="#DFE2E5" stroke-width="1" />
+<use xlink:href="#i-qr" x="142" y="337" width="18" height="18" color="#57616B"/>
+<text x="170" y="352" font-size="13.5" font-weight="500" fill="#22262C" text-anchor="start" class="" letter-spacing="0">二维码</text>
+<rect x="19" y="373" width="104" height="38" rx="9" fill="#FFFFFF" stroke="#DFE2E5" stroke-width="1" />
+<use xlink:href="#i-page" x="30" y="383" width="18" height="18" color="#57616B"/>
+<text x="58" y="398" font-size="13.5" font-weight="500" fill="#22262C" text-anchor="start" class="" letter-spacing="0">页码</text>
+<rect x="131" y="373" width="104" height="38" rx="9" fill="#FFFFFF" stroke="#DFE2E5" stroke-width="1" />
+<use xlink:href="#i-field" x="142" y="383" width="18" height="18" color="#57616B"/>
+<text x="170" y="398" font-size="13.5" font-weight="500" fill="#22262C" text-anchor="start" class="" letter-spacing="0">数据字段</text>
+<path d="M0 436 L254 436" fill="none" stroke="#DDDFE3" stroke-width="1"/>
+</g>
+<g id="node-tree">
+<use xlink:href="#i-structure" x="22" y="456" width="18" height="18" color="#22262C"/>
+<text x="49" y="472" font-size="17" font-weight="650" fill="#22262C" text-anchor="start" class="" letter-spacing="0">节点</text>
+<path d="M30 528 L30 767" fill="none" stroke="#DADFE4" stroke-width="1"/>
+<path d="M52 562 L52 650" fill="none" stroke="#DADFE4" stroke-width="1"/>
+<path d="M52 698 L52 725" fill="none" stroke="#DADFE4" stroke-width="1"/>
+<path d="M52 774 L52 832" fill="none" stroke="#DADFE4" stroke-width="1"/>
+<rect x="13" y="706" width="225" height="35" rx="8" fill="#E9F3FF" stroke="none" stroke-width="1" />
+<use xlink:href="#i-chev" x="21" y="504" width="12" height="12" color="#626B75"/>
+<use xlink:href="#i-file" x="37" y="502" width="16" height="16" color="#57616B"/>
+<text x="61" y="515" font-size="14" font-weight="600" fill="#22262C" text-anchor="start" class="" letter-spacing="0">出库交接单</text>
+<path d="M30 550 L39 550" fill="none" stroke="#D8DEE4" stroke-width="1"/>
+<use xlink:href="#i-chev" x="43" y="543" width="12" height="12" color="#626B75"/>
+<use xlink:href="#i-section" x="59" y="541" width="16" height="16" color="#57616B"/>
+<text x="83" y="554" font-size="14" font-weight="600" fill="#22262C" text-anchor="start" class="" letter-spacing="0">页眉</text>
+<path d="M52 582 L61 582" fill="none" stroke="#D8DEE4" stroke-width="1"/>
+<use xlink:href="#i-text" x="77" y="573" width="16" height="16" color="#57616B"/>
+<text x="101" y="586" font-size="14" font-weight="450" fill="#22262C" text-anchor="start" class="" letter-spacing="0">单据标题</text>
+<path d="M52 614 L61 614" fill="none" stroke="#D8DEE4" stroke-width="1"/>
+<use xlink:href="#i-barcode" x="77" y="605" width="16" height="16" color="#57616B"/>
+<text x="101" y="618" font-size="14" font-weight="450" fill="#22262C" text-anchor="start" class="" letter-spacing="0">单据条码</text>
+<path d="M52 646 L61 646" fill="none" stroke="#D8DEE4" stroke-width="1"/>
+<use xlink:href="#i-field" x="77" y="637" width="16" height="16" color="#57616B"/>
+<text x="101" y="650" font-size="14" font-weight="450" fill="#22262C" text-anchor="start" class="" letter-spacing="0">收货单位</text>
+<path d="M30 686 L39 686" fill="none" stroke="#D8DEE4" stroke-width="1"/>
+<use xlink:href="#i-chev" x="43" y="679" width="12" height="12" color="#626B75"/>
+<use xlink:href="#i-section" x="59" y="677" width="16" height="16" color="#57616B"/>
+<text x="83" y="690" font-size="14" font-weight="600" fill="#22262C" text-anchor="start" class="" letter-spacing="0">正文</text>
+<path d="M52 720 L61 720" fill="none" stroke="#D8DEE4" stroke-width="1"/>
+<use xlink:href="#i-table" x="77" y="711" width="16" height="16" color="#0676DC"/>
+<text x="101" y="724" font-size="14" font-weight="600" fill="#0869BB" text-anchor="start" class="" letter-spacing="0">货品明细</text>
+<path d="M30 762 L39 762" fill="none" stroke="#D8DEE4" stroke-width="1"/>
+<use xlink:href="#i-chev" x="43" y="755" width="12" height="12" color="#626B75"/>
+<use xlink:href="#i-section" x="59" y="753" width="16" height="16" color="#57616B"/>
+<text x="83" y="766" font-size="14" font-weight="600" fill="#22262C" text-anchor="start" class="" letter-spacing="0">页脚</text>
+<path d="M52 795 L61 795" fill="none" stroke="#D8DEE4" stroke-width="1"/>
+<use xlink:href="#i-sign" x="77" y="786" width="16" height="16" color="#57616B"/>
+<text x="101" y="799" font-size="14" font-weight="450" fill="#22262C" text-anchor="start" class="" letter-spacing="0">交接签字</text>
+<path d="M52 828 L61 828" fill="none" stroke="#D8DEE4" stroke-width="1"/>
+<use xlink:href="#i-page" x="77" y="819" width="16" height="16" color="#57616B"/>
+<text x="101" y="832" font-size="14" font-weight="450" fill="#22262C" text-anchor="start" class="" letter-spacing="0">页码</text>
+</g>
+<g id="canvas">
+<rect x="254" y="127" width="1052" height="831" rx="0" fill="#EBEDF0" stroke="none" stroke-width="1" />
+<rect x="254" y="127" width="1052" height="49" rx="0" fill="#FAFAFB" stroke="none" stroke-width="1" />
+<use xlink:href="#i-file" x="275" y="143" width="16" height="16" color="#57616B"/>
+<text x="298" y="156" font-size="15" font-weight="600" fill="#22262C" text-anchor="start" class="" letter-spacing="0">表单画布</text>
+<path d="M380 142 L380 161" fill="none" stroke="#DDDFE3" stroke-width="1"/>
+<text x="396" y="156" font-size="13" font-weight="400" fill="#57616B" text-anchor="start" class="" letter-spacing="0">第 1 页</text>
+<use xlink:href="#i-database" x="1161" y="143" width="16" height="16" color="#57616B"/>
+<text x="1184" y="156" font-size="13" font-weight="500" fill="#57616B" text-anchor="start" class="" letter-spacing="0">样例数据</text>
+<use xlink:href="#i-chev" x="1250" y="145" width="12" height="12" color="#57616B"/>
+<rect x="254" y="176" width="1052" height="24" rx="0" fill="#F6F7F8" stroke="none" stroke-width="1" />
+<rect x="254" y="200" width="27" height="758" rx="0" fill="#F6F7F8" stroke="none" stroke-width="1" />
+<path d="M254 176 L1306 176" fill="none" stroke="#DDDFE3" stroke-width="1"/>
+<path d="M281 200 L1306 200" fill="none" stroke="#DDDFE3" stroke-width="1"/>
+<path d="M281 176 L281 958" fill="none" stroke="#DDDFE3" stroke-width="1"/>
+<path d="M254 200 L281 200" fill="none" stroke="#DDDFE3" stroke-width="1"/>
+<text x="267" y="192" font-size="10" font-weight="450" fill="#626B75" text-anchor="middle" class="mono" letter-spacing="0">mm</text>
+<path d="M297.646 199 L297.646 196" fill="none" stroke="#AEB7BD" stroke-width="1"/>
+<path d="M312.764 199 L312.764 196" fill="none" stroke="#AEB7BD" stroke-width="1"/>
+<path d="M327.882 199 L327.882 196" fill="none" stroke="#AEB7BD" stroke-width="1"/>
+<path d="M343 199 L343 193" fill="none" stroke="#AEB7BD" stroke-width="1"/>
+<text x="346" y="189" font-size="9.5" font-weight="400" fill="#626B75" text-anchor="start" class="mono" letter-spacing="0">0</text>
+<path d="M358.118 199 L358.118 196" fill="none" stroke="#AEB7BD" stroke-width="1"/>
+<path d="M373.236 199 L373.236 196" fill="none" stroke="#AEB7BD" stroke-width="1"/>
+<path d="M388.354 199 L388.354 196" fill="none" stroke="#AEB7BD" stroke-width="1"/>
+<path d="M403.471 199 L403.471 196" fill="none" stroke="#AEB7BD" stroke-width="1"/>
+<path d="M418.589 199 L418.589 193" fill="none" stroke="#AEB7BD" stroke-width="1"/>
+<text x="421.589" y="189" font-size="9.5" font-weight="400" fill="#626B75" text-anchor="start" class="mono" letter-spacing="0">25</text>
+<path d="M433.707 199 L433.707 196" fill="none" stroke="#AEB7BD" stroke-width="1"/>
+<path d="M448.825 199 L448.825 196" fill="none" stroke="#AEB7BD" stroke-width="1"/>
+<path d="M463.943 199 L463.943 196" fill="none" stroke="#AEB7BD" stroke-width="1"/>
+<path d="M479.061 199 L479.061 196" fill="none" stroke="#AEB7BD" stroke-width="1"/>
+<path d="M494.178 199 L494.178 193" fill="none" stroke="#AEB7BD" stroke-width="1"/>
+<text x="497.178" y="189" font-size="9.5" font-weight="400" fill="#626B75" text-anchor="start" class="mono" letter-spacing="0">50</text>
+<path d="M509.296 199 L509.296 196" fill="none" stroke="#AEB7BD" stroke-width="1"/>
+<path d="M524.414 199 L524.414 196" fill="none" stroke="#AEB7BD" stroke-width="1"/>
+<path d="M539.532 199 L539.532 196" fill="none" stroke="#AEB7BD" stroke-width="1"/>
+<path d="M554.65 199 L554.65 196" fill="none" stroke="#AEB7BD" stroke-width="1"/>
+<path d="M569.768 199 L569.768 193" fill="none" stroke="#AEB7BD" stroke-width="1"/>
+<text x="572.768" y="189" font-size="9.5" font-weight="400" fill="#626B75" text-anchor="start" class="mono" letter-spacing="0">75</text>
+<path d="M584.886 199 L584.886 196" fill="none" stroke="#AEB7BD" stroke-width="1"/>
+<path d="M600.003 199 L600.003 196" fill="none" stroke="#AEB7BD" stroke-width="1"/>
+<path d="M615.121 199 L615.121 196" fill="none" stroke="#AEB7BD" stroke-width="1"/>
+<path d="M630.239 199 L630.239 196" fill="none" stroke="#AEB7BD" stroke-width="1"/>
+<path d="M645.357 199 L645.357 193" fill="none" stroke="#AEB7BD" stroke-width="1"/>
+<text x="648.357" y="189" font-size="9.5" font-weight="400" fill="#626B75" text-anchor="start" class="mono" letter-spacing="0">100</text>
+<path d="M660.475 199 L660.475 196" fill="none" stroke="#AEB7BD" stroke-width="1"/>
+<path d="M675.593 199 L675.593 196" fill="none" stroke="#AEB7BD" stroke-width="1"/>
+<path d="M690.71 199 L690.71 196" fill="none" stroke="#AEB7BD" stroke-width="1"/>
+<path d="M705.828 199 L705.828 196" fill="none" stroke="#AEB7BD" stroke-width="1"/>
+<path d="M720.946 199 L720.946 193" fill="none" stroke="#AEB7BD" stroke-width="1"/>
+<text x="723.946" y="189" font-size="9.5" font-weight="400" fill="#626B75" text-anchor="start" class="mono" letter-spacing="0">125</text>
+<path d="M736.064 199 L736.064 196" fill="none" stroke="#AEB7BD" stroke-width="1"/>
+<path d="M751.182 199 L751.182 196" fill="none" stroke="#AEB7BD" stroke-width="1"/>
+<path d="M766.3 199 L766.3 196" fill="none" stroke="#AEB7BD" stroke-width="1"/>
+<path d="M781.418 199 L781.418 196" fill="none" stroke="#AEB7BD" stroke-width="1"/>
+<path d="M796.535 199 L796.535 193" fill="none" stroke="#AEB7BD" stroke-width="1"/>
+<text x="799.535" y="189" font-size="9.5" font-weight="400" fill="#626B75" text-anchor="start" class="mono" letter-spacing="0">150</text>
+<path d="M811.653 199 L811.653 196" fill="none" stroke="#AEB7BD" stroke-width="1"/>
+<path d="M826.771 199 L826.771 196" fill="none" stroke="#AEB7BD" stroke-width="1"/>
+<path d="M841.889 199 L841.889 196" fill="none" stroke="#AEB7BD" stroke-width="1"/>
+<path d="M857.007 199 L857.007 196" fill="none" stroke="#AEB7BD" stroke-width="1"/>
+<path d="M872.125 199 L872.125 193" fill="none" stroke="#AEB7BD" stroke-width="1"/>
+<text x="875.125" y="189" font-size="9.5" font-weight="400" fill="#626B75" text-anchor="start" class="mono" letter-spacing="0">175</text>
+<path d="M887.242 199 L887.242 196" fill="none" stroke="#AEB7BD" stroke-width="1"/>
+<path d="M902.36 199 L902.36 196" fill="none" stroke="#AEB7BD" stroke-width="1"/>
+<path d="M917.478 199 L917.478 196" fill="none" stroke="#AEB7BD" stroke-width="1"/>
+<path d="M932.596 199 L932.596 196" fill="none" stroke="#AEB7BD" stroke-width="1"/>
+<path d="M947.714 199 L947.714 193" fill="none" stroke="#AEB7BD" stroke-width="1"/>
+<text x="950.714" y="189" font-size="9.5" font-weight="400" fill="#626B75" text-anchor="start" class="mono" letter-spacing="0">200</text>
+<path d="M962.832 199 L962.832 196" fill="none" stroke="#AEB7BD" stroke-width="1"/>
+<path d="M977.949 199 L977.949 196" fill="none" stroke="#AEB7BD" stroke-width="1"/>
+<path d="M993.067 199 L993.067 196" fill="none" stroke="#AEB7BD" stroke-width="1"/>
+<path d="M1008.19 199 L1008.19 196" fill="none" stroke="#AEB7BD" stroke-width="1"/>
+<path d="M1023.3 199 L1023.3 193" fill="none" stroke="#AEB7BD" stroke-width="1"/>
+<text x="1026.3" y="189" font-size="9.5" font-weight="400" fill="#626B75" text-anchor="start" class="mono" letter-spacing="0">225</text>
+<path d="M1038.42 199 L1038.42 196" fill="none" stroke="#AEB7BD" stroke-width="1"/>
+<path d="M1053.54 199 L1053.54 196" fill="none" stroke="#AEB7BD" stroke-width="1"/>
+<path d="M1068.66 199 L1068.66 196" fill="none" stroke="#AEB7BD" stroke-width="1"/>
+<path d="M1083.77 199 L1083.77 196" fill="none" stroke="#AEB7BD" stroke-width="1"/>
+<path d="M1098.89 199 L1098.89 193" fill="none" stroke="#AEB7BD" stroke-width="1"/>
+<text x="1101.89" y="189" font-size="9.5" font-weight="400" fill="#626B75" text-anchor="start" class="mono" letter-spacing="0">250</text>
+<path d="M1114.01 199 L1114.01 196" fill="none" stroke="#AEB7BD" stroke-width="1"/>
+<path d="M1129.13 199 L1129.13 196" fill="none" stroke="#AEB7BD" stroke-width="1"/>
+<path d="M1144.25 199 L1144.25 196" fill="none" stroke="#AEB7BD" stroke-width="1"/>
+<path d="M1159.36 199 L1159.36 196" fill="none" stroke="#AEB7BD" stroke-width="1"/>
+<path d="M1174.48 199 L1174.48 193" fill="none" stroke="#AEB7BD" stroke-width="1"/>
+<text x="1177.48" y="189" font-size="9.5" font-weight="400" fill="#626B75" text-anchor="start" class="mono" letter-spacing="0">275</text>
+<path d="M1189.6 199 L1189.6 196" fill="none" stroke="#AEB7BD" stroke-width="1"/>
+<path d="M1204.72 199 L1204.72 196" fill="none" stroke="#AEB7BD" stroke-width="1"/>
+<path d="M1219.84 199 L1219.84 196" fill="none" stroke="#AEB7BD" stroke-width="1"/>
+<path d="M1234.95 199 L1234.95 196" fill="none" stroke="#AEB7BD" stroke-width="1"/>
+<path d="M1250.07 199 L1250.07 193" fill="none" stroke="#AEB7BD" stroke-width="1"/>
+<text x="1253.07" y="189" font-size="9.5" font-weight="400" fill="#626B75" text-anchor="start" class="mono" letter-spacing="0">300</text>
+<path d="M1265.19 199 L1265.19 196" fill="none" stroke="#AEB7BD" stroke-width="1"/>
+<path d="M1280.31 199 L1280.31 196" fill="none" stroke="#AEB7BD" stroke-width="1"/>
+<path d="M1295.42 199 L1295.42 196" fill="none" stroke="#AEB7BD" stroke-width="1"/>
+<path d="M280 214.764 L277 214.764" fill="none" stroke="#AEB7BD" stroke-width="1"/>
+<path d="M280 229.882 L277 229.882" fill="none" stroke="#AEB7BD" stroke-width="1"/>
+<path d="M280 245 L274 245" fill="none" stroke="#AEB7BD" stroke-width="1"/>
+<g transform="translate(267 248) rotate(-90)">
+<text x="0" y="0" font-size="9.5" font-weight="400" fill="#626B75" text-anchor="start" class="mono" letter-spacing="0">0</text>
+</g>
+<path d="M280 260.118 L277 260.118" fill="none" stroke="#AEB7BD" stroke-width="1"/>
+<path d="M280 275.236 L277 275.236" fill="none" stroke="#AEB7BD" stroke-width="1"/>
+<path d="M280 290.354 L277 290.354" fill="none" stroke="#AEB7BD" stroke-width="1"/>
+<path d="M280 305.471 L277 305.471" fill="none" stroke="#AEB7BD" stroke-width="1"/>
+<path d="M280 320.589 L274 320.589" fill="none" stroke="#AEB7BD" stroke-width="1"/>
+<g transform="translate(267 323.589) rotate(-90)">
+<text x="0" y="0" font-size="9.5" font-weight="400" fill="#626B75" text-anchor="start" class="mono" letter-spacing="0">25</text>
+</g>
+<path d="M280 335.707 L277 335.707" fill="none" stroke="#AEB7BD" stroke-width="1"/>
+<path d="M280 350.825 L277 350.825" fill="none" stroke="#AEB7BD" stroke-width="1"/>
+<path d="M280 365.943 L277 365.943" fill="none" stroke="#AEB7BD" stroke-width="1"/>
+<path d="M280 381.061 L277 381.061" fill="none" stroke="#AEB7BD" stroke-width="1"/>
+<path d="M280 396.178 L274 396.178" fill="none" stroke="#AEB7BD" stroke-width="1"/>
+<g transform="translate(267 399.178) rotate(-90)">
+<text x="0" y="0" font-size="9.5" font-weight="400" fill="#626B75" text-anchor="start" class="mono" letter-spacing="0">50</text>
+</g>
+<path d="M280 411.296 L277 411.296" fill="none" stroke="#AEB7BD" stroke-width="1"/>
+<path d="M280 426.414 L277 426.414" fill="none" stroke="#AEB7BD" stroke-width="1"/>
+<path d="M280 441.532 L277 441.532" fill="none" stroke="#AEB7BD" stroke-width="1"/>
+<path d="M280 456.65 L277 456.65" fill="none" stroke="#AEB7BD" stroke-width="1"/>
+<path d="M280 471.768 L274 471.768" fill="none" stroke="#AEB7BD" stroke-width="1"/>
+<g transform="translate(267 474.768) rotate(-90)">
+<text x="0" y="0" font-size="9.5" font-weight="400" fill="#626B75" text-anchor="start" class="mono" letter-spacing="0">75</text>
+</g>
+<path d="M280 486.886 L277 486.886" fill="none" stroke="#AEB7BD" stroke-width="1"/>
+<path d="M280 502.003 L277 502.003" fill="none" stroke="#AEB7BD" stroke-width="1"/>
+<path d="M280 517.121 L277 517.121" fill="none" stroke="#AEB7BD" stroke-width="1"/>
+<path d="M280 532.239 L277 532.239" fill="none" stroke="#AEB7BD" stroke-width="1"/>
+<path d="M280 547.357 L274 547.357" fill="none" stroke="#AEB7BD" stroke-width="1"/>
+<g transform="translate(267 550.357) rotate(-90)">
+<text x="0" y="0" font-size="9.5" font-weight="400" fill="#626B75" text-anchor="start" class="mono" letter-spacing="0">100</text>
+</g>
+<path d="M280 562.475 L277 562.475" fill="none" stroke="#AEB7BD" stroke-width="1"/>
+<path d="M280 577.593 L277 577.593" fill="none" stroke="#AEB7BD" stroke-width="1"/>
+<path d="M280 592.71 L277 592.71" fill="none" stroke="#AEB7BD" stroke-width="1"/>
+<path d="M280 607.828 L277 607.828" fill="none" stroke="#AEB7BD" stroke-width="1"/>
+<path d="M280 622.946 L274 622.946" fill="none" stroke="#AEB7BD" stroke-width="1"/>
+<g transform="translate(267 625.946) rotate(-90)">
+<text x="0" y="0" font-size="9.5" font-weight="400" fill="#626B75" text-anchor="start" class="mono" letter-spacing="0">125</text>
+</g>
+<path d="M280 638.064 L277 638.064" fill="none" stroke="#AEB7BD" stroke-width="1"/>
+<path d="M280 653.182 L277 653.182" fill="none" stroke="#AEB7BD" stroke-width="1"/>
+<path d="M280 668.3 L277 668.3" fill="none" stroke="#AEB7BD" stroke-width="1"/>
+<path d="M280 683.418 L277 683.418" fill="none" stroke="#AEB7BD" stroke-width="1"/>
+<path d="M280 698.535 L274 698.535" fill="none" stroke="#AEB7BD" stroke-width="1"/>
+<g transform="translate(267 701.535) rotate(-90)">
+<text x="0" y="0" font-size="9.5" font-weight="400" fill="#626B75" text-anchor="start" class="mono" letter-spacing="0">150</text>
+</g>
+<path d="M280 713.653 L277 713.653" fill="none" stroke="#AEB7BD" stroke-width="1"/>
+<path d="M280 728.771 L277 728.771" fill="none" stroke="#AEB7BD" stroke-width="1"/>
+<path d="M280 743.889 L277 743.889" fill="none" stroke="#AEB7BD" stroke-width="1"/>
+<path d="M280 759.007 L277 759.007" fill="none" stroke="#AEB7BD" stroke-width="1"/>
+<path d="M280 774.125 L274 774.125" fill="none" stroke="#AEB7BD" stroke-width="1"/>
+<g transform="translate(267 777.125) rotate(-90)">
+<text x="0" y="0" font-size="9.5" font-weight="400" fill="#626B75" text-anchor="start" class="mono" letter-spacing="0">175</text>
+</g>
+<path d="M280 789.242 L277 789.242" fill="none" stroke="#AEB7BD" stroke-width="1"/>
+<path d="M280 804.36 L277 804.36" fill="none" stroke="#AEB7BD" stroke-width="1"/>
+<path d="M280 819.478 L277 819.478" fill="none" stroke="#AEB7BD" stroke-width="1"/>
+<path d="M280 834.596 L277 834.596" fill="none" stroke="#AEB7BD" stroke-width="1"/>
+<path d="M280 849.714 L274 849.714" fill="none" stroke="#AEB7BD" stroke-width="1"/>
+<g transform="translate(267 852.714) rotate(-90)">
+<text x="0" y="0" font-size="9.5" font-weight="400" fill="#626B75" text-anchor="start" class="mono" letter-spacing="0">200</text>
+</g>
+<path d="M280 864.832 L277 864.832" fill="none" stroke="#AEB7BD" stroke-width="1"/>
+<path d="M280 879.949 L277 879.949" fill="none" stroke="#AEB7BD" stroke-width="1"/>
+<path d="M280 895.067 L277 895.067" fill="none" stroke="#AEB7BD" stroke-width="1"/>
+<path d="M280 910.185 L277 910.185" fill="none" stroke="#AEB7BD" stroke-width="1"/>
+<path d="M280 925.303 L274 925.303" fill="none" stroke="#AEB7BD" stroke-width="1"/>
+<g transform="translate(267 928.303) rotate(-90)">
+<text x="0" y="0" font-size="9.5" font-weight="400" fill="#626B75" text-anchor="start" class="mono" letter-spacing="0">225</text>
+</g>
+<path d="M280 940.421 L277 940.421" fill="none" stroke="#AEB7BD" stroke-width="1"/>
+<rect x="343" y="245" width="898" height="635" rx="0" fill="#FFFFFF" stroke="none" stroke-width="1" filter="url(#sheet-shadow)"/>
+</g>
+<g id="printed-form">
+<use xlink:href="#i-box" x="388" y="288" width="23" height="23" color="#142C37"/>
+<text x="421" y="306" font-size="15" font-weight="650" fill="#142C37" text-anchor="start" class="" letter-spacing="0.6">华东配送中心</text>
+<text x="388" y="359" font-size="43" font-weight="740" fill="#142C37" text-anchor="start" class="" letter-spacing="1.2">出库交接单</text>
+<text x="390" y="385" font-size="12" font-weight="650" fill="#435966" text-anchor="start" class="" letter-spacing="2.2">DISPATCH MANIFEST</text>
+<rect x="1032" y="303" width="0.76815" height="42" rx="0" fill="#142C37" stroke="none" stroke-width="1" />
+<rect x="1034.69" y="303" width="0.76815" height="42" rx="0" fill="#142C37" stroke="none" stroke-width="1" />
+<rect x="1036.22" y="303" width="1.92037" height="42" rx="0" fill="#142C37" stroke="none" stroke-width="1" />
+<rect x="1038.91" y="303" width="1.92037" height="42" rx="0" fill="#142C37" stroke="none" stroke-width="1" />
+<rect x="1041.6" y="303" width="0.76815" height="42" rx="0" fill="#142C37" stroke="none" stroke-width="1" />
+<rect x="1043.14" y="303" width="1.92037" height="42" rx="0" fill="#142C37" stroke="none" stroke-width="1" />
+<rect x="1045.83" y="303" width="1.92037" height="42" rx="0" fill="#142C37" stroke="none" stroke-width="1" />
+<rect x="1048.52" y="303" width="0.76815" height="42" rx="0" fill="#142C37" stroke="none" stroke-width="1" />
+<rect x="1051.2" y="303" width="0.76815" height="42" rx="0" fill="#142C37" stroke="none" stroke-width="1" />
+<rect x="1052.74" y="303" width="0.76815" height="42" rx="0" fill="#142C37" stroke="none" stroke-width="1" />
+<rect x="1054.28" y="303" width="1.92037" height="42" rx="0" fill="#142C37" stroke="none" stroke-width="1" />
+<rect x="1056.96" y="303" width="0.76815" height="42" rx="0" fill="#142C37" stroke="none" stroke-width="1" />
+<rect x="1058.5" y="303" width="0.76815" height="42" rx="0" fill="#142C37" stroke="none" stroke-width="1" />
+<rect x="1060.04" y="303" width="0.76815" height="42" rx="0" fill="#142C37" stroke="none" stroke-width="1" />
+<rect x="1062.73" y="303" width="1.92037" height="42" rx="0" fill="#142C37" stroke="none" stroke-width="1" />
+<rect x="1065.41" y="303" width="0.76815" height="42" rx="0" fill="#142C37" stroke="none" stroke-width="1" />
+<rect x="1068.1" y="303" width="0.76815" height="42" rx="0" fill="#142C37" stroke="none" stroke-width="1" />
+<rect x="1069.64" y="303" width="0.76815" height="42" rx="0" fill="#142C37" stroke="none" stroke-width="1" />
+<rect x="1071.18" y="303" width="1.92037" height="42" rx="0" fill="#142C37" stroke="none" stroke-width="1" />
+<rect x="1073.86" y="303" width="0.76815" height="42" rx="0" fill="#142C37" stroke="none" stroke-width="1" />
+<rect x="1075.4" y="303" width="0.76815" height="42" rx="0" fill="#142C37" stroke="none" stroke-width="1" />
+<rect x="1076.94" y="303" width="1.92037" height="42" rx="0" fill="#142C37" stroke="none" stroke-width="1" />
+<rect x="1080.78" y="303" width="0.76815" height="42" rx="0" fill="#142C37" stroke="none" stroke-width="1" />
+<rect x="1082.31" y="303" width="0.76815" height="42" rx="0" fill="#142C37" stroke="none" stroke-width="1" />
+<rect x="1083.85" y="303" width="1.92037" height="42" rx="0" fill="#142C37" stroke="none" stroke-width="1" />
+<rect x="1086.54" y="303" width="0.76815" height="42" rx="0" fill="#142C37" stroke="none" stroke-width="1" />
+<rect x="1088.07" y="303" width="1.92037" height="42" rx="0" fill="#142C37" stroke="none" stroke-width="1" />
+<rect x="1091.92" y="303" width="1.92037" height="42" rx="0" fill="#142C37" stroke="none" stroke-width="1" />
+<rect x="1094.6" y="303" width="0.76815" height="42" rx="0" fill="#142C37" stroke="none" stroke-width="1" />
+<rect x="1096.14" y="303" width="0.76815" height="42" rx="0" fill="#142C37" stroke="none" stroke-width="1" />
+<rect x="1097.68" y="303" width="1.92037" height="42" rx="0" fill="#142C37" stroke="none" stroke-width="1" />
+<rect x="1100.37" y="303" width="0.76815" height="42" rx="0" fill="#142C37" stroke="none" stroke-width="1" />
+<rect x="1103.05" y="303" width="0.76815" height="42" rx="0" fill="#142C37" stroke="none" stroke-width="1" />
+<rect x="1104.59" y="303" width="0.76815" height="42" rx="0" fill="#142C37" stroke="none" stroke-width="1" />
+<rect x="1106.13" y="303" width="1.92037" height="42" rx="0" fill="#142C37" stroke="none" stroke-width="1" />
+<rect x="1108.81" y="303" width="1.92037" height="42" rx="0" fill="#142C37" stroke="none" stroke-width="1" />
+<rect x="1111.5" y="303" width="0.76815" height="42" rx="0" fill="#142C37" stroke="none" stroke-width="1" />
+<rect x="1114.19" y="303" width="0.76815" height="42" rx="0" fill="#142C37" stroke="none" stroke-width="1" />
+<rect x="1115.73" y="303" width="0.76815" height="42" rx="0" fill="#142C37" stroke="none" stroke-width="1" />
+<rect x="1117.26" y="303" width="1.92037" height="42" rx="0" fill="#142C37" stroke="none" stroke-width="1" />
+<rect x="1119.95" y="303" width="0.76815" height="42" rx="0" fill="#142C37" stroke="none" stroke-width="1" />
+<rect x="1121.49" y="303" width="1.92037" height="42" rx="0" fill="#142C37" stroke="none" stroke-width="1" />
+<rect x="1125.33" y="303" width="0.76815" height="42" rx="0" fill="#142C37" stroke="none" stroke-width="1" />
+<rect x="1126.87" y="303" width="0.76815" height="42" rx="0" fill="#142C37" stroke="none" stroke-width="1" />
+<rect x="1128.4" y="303" width="1.92037" height="42" rx="0" fill="#142C37" stroke="none" stroke-width="1" />
+<rect x="1131.09" y="303" width="1.92037" height="42" rx="0" fill="#142C37" stroke="none" stroke-width="1" />
+<rect x="1133.78" y="303" width="0.76815" height="42" rx="0" fill="#142C37" stroke="none" stroke-width="1" />
+<rect x="1136.47" y="303" width="0.76815" height="42" rx="0" fill="#142C37" stroke="none" stroke-width="1" />
+<rect x="1138" y="303" width="1.92037" height="42" rx="0" fill="#142C37" stroke="none" stroke-width="1" />
+<rect x="1140.69" y="303" width="0.76815" height="42" rx="0" fill="#142C37" stroke="none" stroke-width="1" />
+<rect x="1142.23" y="303" width="0.76815" height="42" rx="0" fill="#142C37" stroke="none" stroke-width="1" />
+<rect x="1144.92" y="303" width="0.76815" height="42" rx="0" fill="#142C37" stroke="none" stroke-width="1" />
+<rect x="1146.45" y="303" width="0.76815" height="42" rx="0" fill="#142C37" stroke="none" stroke-width="1" />
+<rect x="1147.99" y="303" width="1.92037" height="42" rx="0" fill="#142C37" stroke="none" stroke-width="1" />
+<rect x="1150.68" y="303" width="0.76815" height="42" rx="0" fill="#142C37" stroke="none" stroke-width="1" />
+<rect x="1152.22" y="303" width="0.76815" height="42" rx="0" fill="#142C37" stroke="none" stroke-width="1" />
+<rect x="1153.75" y="303" width="0.76815" height="42" rx="0" fill="#142C37" stroke="none" stroke-width="1" />
+<rect x="1156.44" y="303" width="1.92037" height="42" rx="0" fill="#142C37" stroke="none" stroke-width="1" />
+<rect x="1159.13" y="303" width="1.92037" height="42" rx="0" fill="#142C37" stroke="none" stroke-width="1" />
+<rect x="1161.82" y="303" width="0.76815" height="42" rx="0" fill="#142C37" stroke="none" stroke-width="1" />
+<rect x="1163.35" y="303" width="1.92037" height="42" rx="0" fill="#142C37" stroke="none" stroke-width="1" />
+<rect x="1166.04" y="303" width="0.76815" height="42" rx="0" fill="#142C37" stroke="none" stroke-width="1" />
+<rect x="1168.73" y="303" width="0.76815" height="42" rx="0" fill="#142C37" stroke="none" stroke-width="1" />
+<rect x="1170.27" y="303" width="0.76815" height="42" rx="0" fill="#142C37" stroke="none" stroke-width="1" />
+<rect x="1171.8" y="303" width="1.92037" height="42" rx="0" fill="#142C37" stroke="none" stroke-width="1" />
+<rect x="1174.49" y="303" width="1.92037" height="42" rx="0" fill="#142C37" stroke="none" stroke-width="1" />
+<rect x="1177.18" y="303" width="0.76815" height="42" rx="0" fill="#142C37" stroke="none" stroke-width="1" />
+<rect x="1179.87" y="303" width="0.76815" height="42" rx="0" fill="#142C37" stroke="none" stroke-width="1" />
+<rect x="1181.41" y="303" width="1.92037" height="42" rx="0" fill="#142C37" stroke="none" stroke-width="1" />
+<rect x="1184.09" y="303" width="0.76815" height="42" rx="0" fill="#142C37" stroke="none" stroke-width="1" />
+<rect x="1185.63" y="303" width="0.76815" height="42" rx="0" fill="#142C37" stroke="none" stroke-width="1" />
+<rect x="1188.32" y="303" width="0.76815" height="42" rx="0" fill="#142C37" stroke="none" stroke-width="1" />
+<rect x="1189.85" y="303" width="1.92037" height="42" rx="0" fill="#142C37" stroke="none" stroke-width="1" />
+<rect x="1192.54" y="303" width="1.92037" height="42" rx="0" fill="#142C37" stroke="none" stroke-width="1" />
+<rect x="1195.23" y="303" width="0.76815" height="42" rx="0" fill="#142C37" stroke="none" stroke-width="1" />
+<text x="1196" y="369" font-size="13" font-weight="550" fill="#142C37" text-anchor="end" class="mono" letter-spacing="1.15">CK-261128-018</text>
+<path d="M388 406 L1196 406" fill="none" stroke="#142C37" stroke-width="2"/>
+<text x="388" y="433" font-size="12" font-weight="500" fill="#57616B" text-anchor="start" class="" letter-spacing="0">收货单位</text>
+<text x="388" y="460" font-size="18" font-weight="620" fill="#142C37" text-anchor="start" class="" letter-spacing="0">北辰工业设备有限公司</text>
+<text x="752" y="433" font-size="12" font-weight="500" fill="#57616B" text-anchor="start" class="" letter-spacing="0">制单日期</text>
+<text x="752" y="459" font-size="15" font-weight="500" fill="#142C37" text-anchor="start" class="mono" letter-spacing="0">2026 / 11 / 28</text>
+<text x="1002" y="433" font-size="12" font-weight="500" fill="#57616B" text-anchor="start" class="" letter-spacing="0">单据编号</text>
+<text x="1002" y="459" font-size="15" font-weight="500" fill="#142C37" text-anchor="start" class="mono" letter-spacing="0">CK-261128-018</text>
+<text x="388" y="511" font-size="19" font-weight="680" fill="#142C37" text-anchor="start" class="" letter-spacing="0">货品明细</text>
+<text x="1196" y="510" font-size="12" font-weight="500" fill="#57616B" text-anchor="end" class="" letter-spacing="0">本页 5 项  /  共 21 项</text>
+<rect x="388" y="531" width="808" height="35" rx="0" fill="#EAF0F2" stroke="none" stroke-width="1" />
+<text x="405" y="554" font-size="13" font-weight="630" fill="#142C37" text-anchor="start" class="" letter-spacing="0">货号</text>
+<text x="594" y="554" font-size="13" font-weight="630" fill="#142C37" text-anchor="start" class="" letter-spacing="0">品名</text>
+<text x="846" y="554" font-size="13" font-weight="630" fill="#142C37" text-anchor="start" class="" letter-spacing="0">库位</text>
+<text x="1036" y="554" font-size="13" font-weight="630" fill="#142C37" text-anchor="start" class="" letter-spacing="0">单位</text>
+<text x="1176" y="554" font-size="13" font-weight="630" fill="#142C37" text-anchor="end" class="" letter-spacing="0">数量</text>
+<path d="M388 566 L1196 566" fill="none" stroke="#D8E0E3" stroke-width="1"/>
+<text x="405" y="589" font-size="14" font-weight="450" fill="#142C37" text-anchor="start" class="mono" letter-spacing="0">WK-1082</text>
+<text x="594" y="589" font-size="14" font-weight="450" fill="#142C37" text-anchor="start" class="" letter-spacing="0">压力传感器</text>
+<text x="846" y="589" font-size="14" font-weight="450" fill="#142C37" text-anchor="start" class="mono" letter-spacing="0">A-02-01</text>
+<text x="1036" y="589" font-size="14" font-weight="450" fill="#142C37" text-anchor="start" class="" letter-spacing="0">件</text>
+<text x="1176" y="589" font-size="14" font-weight="450" fill="#142C37" text-anchor="end" class="mono" letter-spacing="0">12</text>
+<path d="M388 601 L1196 601" fill="none" stroke="#D8E0E3" stroke-width="1"/>
+<text x="405" y="624" font-size="14" font-weight="450" fill="#142C37" text-anchor="start" class="mono" letter-spacing="0">WK-1136</text>
+<text x="594" y="624" font-size="14" font-weight="450" fill="#142C37" text-anchor="start" class="" letter-spacing="0">不锈钢接头</text>
+<text x="846" y="624" font-size="14" font-weight="450" fill="#142C37" text-anchor="start" class="mono" letter-spacing="0">A-03-04</text>
+<text x="1036" y="624" font-size="14" font-weight="450" fill="#142C37" text-anchor="start" class="" letter-spacing="0">件</text>
+<text x="1176" y="624" font-size="14" font-weight="450" fill="#142C37" text-anchor="end" class="mono" letter-spacing="0">24</text>
+<path d="M388 636 L1196 636" fill="none" stroke="#D8E0E3" stroke-width="1"/>
+<text x="405" y="659" font-size="14" font-weight="450" fill="#142C37" text-anchor="start" class="mono" letter-spacing="0">WK-1203</text>
+<text x="594" y="659" font-size="14" font-weight="450" fill="#142C37" text-anchor="start" class="" letter-spacing="0">工业密封垫</text>
+<text x="846" y="659" font-size="14" font-weight="450" fill="#142C37" text-anchor="start" class="mono" letter-spacing="0">A-05-02</text>
+<text x="1036" y="659" font-size="14" font-weight="450" fill="#142C37" text-anchor="start" class="" letter-spacing="0">包</text>
+<text x="1176" y="659" font-size="14" font-weight="450" fill="#142C37" text-anchor="end" class="mono" letter-spacing="0">8</text>
+<path d="M388 671 L1196 671" fill="none" stroke="#D8E0E3" stroke-width="1"/>
+<text x="405" y="694" font-size="14" font-weight="450" fill="#142C37" text-anchor="start" class="mono" letter-spacing="0">WK-1245</text>
+<text x="594" y="694" font-size="14" font-weight="450" fill="#142C37" text-anchor="start" class="" letter-spacing="0">耐磨导轨</text>
+<text x="846" y="694" font-size="14" font-weight="450" fill="#142C37" text-anchor="start" class="mono" letter-spacing="0">B-01-02</text>
+<text x="1036" y="694" font-size="14" font-weight="450" fill="#142C37" text-anchor="start" class="" letter-spacing="0">件</text>
+<text x="1176" y="694" font-size="14" font-weight="450" fill="#142C37" text-anchor="end" class="mono" letter-spacing="0">16</text>
+<path d="M388 706 L1196 706" fill="none" stroke="#D8E0E3" stroke-width="1"/>
+<text x="405" y="729" font-size="14" font-weight="450" fill="#142C37" text-anchor="start" class="mono" letter-spacing="0">WK-1270</text>
+<text x="594" y="729" font-size="14" font-weight="450" fill="#142C37" text-anchor="start" class="" letter-spacing="0">接线端子组</text>
+<text x="846" y="729" font-size="14" font-weight="450" fill="#142C37" text-anchor="start" class="mono" letter-spacing="0">B-02-04</text>
+<text x="1036" y="729" font-size="14" font-weight="450" fill="#142C37" text-anchor="start" class="" letter-spacing="0">组</text>
+<text x="1176" y="729" font-size="14" font-weight="450" fill="#142C37" text-anchor="end" class="mono" letter-spacing="0">10</text>
+<path d="M388 741 L1196 741" fill="none" stroke="#BBC6CB" stroke-width="1"/>
+<text x="388" y="793" font-size="13" font-weight="400" fill="#57616B" text-anchor="start" class="" letter-spacing="0">发货人</text>
+<path d="M441 794 L675 794" fill="none" stroke="#A6B2B9" stroke-width="1"/>
+<text x="825" y="793" font-size="13" font-weight="400" fill="#57616B" text-anchor="start" class="" letter-spacing="0">收货人</text>
+<path d="M878 794 L1112 794" fill="none" stroke="#A6B2B9" stroke-width="1"/>
+<path d="M388 813 L1196 813" fill="none" stroke="#D5DDE0" stroke-width="1"/>
+<text x="388" y="832" font-size="12" font-weight="400" fill="#57616B" text-anchor="start" class="" letter-spacing="0">华东配送中心  /  出库留存联</text>
+<text x="1196" y="832" font-size="12" font-weight="550" fill="#142C37" text-anchor="end" class="" letter-spacing="0">第 1 页  /  共 5 页</text>
+</g>
+<g id="selection">
+<rect x="387" y="530" width="810" height="212" rx="0" fill="none" stroke="#0676DC" stroke-width="1.5" />
+<rect x="384" y="527" width="6" height="6" rx="1" fill="#FFFFFF" stroke="#0676DC" stroke-width="1.25" />
+<rect x="384" y="739" width="6" height="6" rx="1" fill="#FFFFFF" stroke="#0676DC" stroke-width="1.25" />
+<rect x="1194" y="527" width="6" height="6" rx="1" fill="#FFFFFF" stroke="#0676DC" stroke-width="1.25" />
+<rect x="1194" y="739" width="6" height="6" rx="1" fill="#FFFFFF" stroke="#0676DC" stroke-width="1.25" />
+</g>
+<g id="element-properties">
+<use xlink:href="#i-settings" x="1326" y="150" width="18" height="18" color="#22262C"/>
+<text x="1353" y="166" font-size="17" font-weight="650" fill="#22262C" text-anchor="start" class="" letter-spacing="0">元素属性</text>
+<rect x="1326" y="190" width="43" height="43" rx="11" fill="#E9F3FF" stroke="none" stroke-width="1" />
+<use xlink:href="#i-table" x="1337" y="201" width="21" height="21" color="#0676DC"/>
+<text x="1381" y="209" font-size="18" font-weight="650" fill="#22262C" text-anchor="start" class="" letter-spacing="0">货品明细</text>
+<text x="1381" y="232" font-size="12" font-weight="400" fill="#626B75" text-anchor="start" class="" letter-spacing="0">正文  /  表格</text>
+<text x="1326" y="272" font-size="13" font-weight="550" fill="#57616B" text-anchor="start" class="" letter-spacing="0">数据集合</text>
+<rect x="1326" y="283" width="254" height="35" rx="8" fill="#F5F6F7" stroke="none" stroke-width="1" />
+<use xlink:href="#i-field" x="1337" y="292" width="16" height="16" color="#57616B"/>
+<text x="1363" y="306" font-size="14" font-weight="500" fill="#22262C" text-anchor="start" class="mono" letter-spacing="0">Lines</text>
+<use xlink:href="#i-chev" x="1555" y="294" width="14" height="14" color="#57616B"/>
+<text x="1326" y="354" font-size="15" font-weight="600" fill="#22262C" text-anchor="start" class="" letter-spacing="0">表格列</text>
+<text x="1580" y="354" font-size="12" font-weight="450" fill="#626B75" text-anchor="end" class="" letter-spacing="0">5 列</text>
+<rect x="1326" y="369" width="254" height="27" rx="5" fill="#F2F3F5" stroke="none" stroke-width="1" />
+<text x="1338" y="387" font-size="12" font-weight="550" fill="#57616B" text-anchor="start" class="" letter-spacing="0">列标题</text>
+<text x="1438" y="387" font-size="12" font-weight="550" fill="#57616B" text-anchor="start" class="" letter-spacing="0">绑定字段</text>
+<text x="1338" y="416" font-size="13.5" font-weight="500" fill="#22262C" text-anchor="start" class="" letter-spacing="0">货号</text>
+<text x="1438" y="416" font-size="13" font-weight="400" fill="#57616B" text-anchor="start" class="mono" letter-spacing="0">Sku</text>
+<use xlink:href="#i-grip" x="1557" y="403" width="15" height="15" color="#87919A"/>
+<path d="M1330 427 L1580 427" fill="none" stroke="#EBECEF" stroke-width="1"/>
+<text x="1338" y="448" font-size="13.5" font-weight="500" fill="#22262C" text-anchor="start" class="" letter-spacing="0">品名</text>
+<text x="1438" y="448" font-size="13" font-weight="400" fill="#57616B" text-anchor="start" class="mono" letter-spacing="0">Name</text>
+<use xlink:href="#i-grip" x="1557" y="435" width="15" height="15" color="#87919A"/>
+<path d="M1330 459 L1580 459" fill="none" stroke="#EBECEF" stroke-width="1"/>
+<text x="1338" y="480" font-size="13.5" font-weight="500" fill="#22262C" text-anchor="start" class="" letter-spacing="0">库位</text>
+<text x="1438" y="480" font-size="13" font-weight="400" fill="#57616B" text-anchor="start" class="mono" letter-spacing="0">Location</text>
+<use xlink:href="#i-grip" x="1557" y="467" width="15" height="15" color="#87919A"/>
+<path d="M1330 491 L1580 491" fill="none" stroke="#EBECEF" stroke-width="1"/>
+<text x="1338" y="512" font-size="13.5" font-weight="500" fill="#22262C" text-anchor="start" class="" letter-spacing="0">单位</text>
+<text x="1438" y="512" font-size="13" font-weight="400" fill="#57616B" text-anchor="start" class="mono" letter-spacing="0">Unit</text>
+<use xlink:href="#i-grip" x="1557" y="499" width="15" height="15" color="#87919A"/>
+<path d="M1330 523 L1580 523" fill="none" stroke="#EBECEF" stroke-width="1"/>
+<text x="1338" y="544" font-size="13.5" font-weight="500" fill="#22262C" text-anchor="start" class="" letter-spacing="0">数量</text>
+<text x="1438" y="544" font-size="13" font-weight="400" fill="#57616B" text-anchor="start" class="mono" letter-spacing="0">Qty</text>
+<use xlink:href="#i-grip" x="1557" y="531" width="15" height="15" color="#87919A"/>
+<path d="M1330 555 L1580 555" fill="none" stroke="#EBECEF" stroke-width="1"/>
+<text x="1326" y="590" font-size="14" font-weight="500" fill="#22262C" text-anchor="start" class="" letter-spacing="0">跨页重复表头</text>
+<rect x="1546" y="574" width="34" height="20" rx="10" fill="#0676DC" stroke="none" stroke-width="1" />
+<circle cx="1570" cy="584" r="7" fill="#FFFFFF"/>
+<path d="M1306 622 L1600 622" fill="none" stroke="#DDDFE3" stroke-width="1"/>
+</g>
+<g id="form-settings">
+<use xlink:href="#i-file" x="1326" y="643" width="18" height="18" color="#22262C"/>
+<text x="1353" y="659" font-size="17" font-weight="650" fill="#22262C" text-anchor="start" class="" letter-spacing="0">表单设置</text>
+<text x="1326" y="697" font-size="13" font-weight="550" fill="#57616B" text-anchor="start" class="" letter-spacing="0">纸张规格</text>
+<rect x="1326" y="708" width="254" height="34" rx="8" fill="#F3F4F5" stroke="none" stroke-width="1" />
+<text x="1337" y="730" font-size="13.5" font-weight="500" fill="#22262C" text-anchor="start" class="" letter-spacing="0">A4   ·   297 × 210 mm</text>
+<use xlink:href="#i-chev" x="1555" y="719" width="13" height="13" color="#626B75"/>
+<text x="1326" y="776" font-size="13" font-weight="550" fill="#57616B" text-anchor="start" class="" letter-spacing="0">纸张方向</text>
+<rect x="1326" y="787" width="254" height="36" rx="9" fill="#F0F1F3" stroke="none" stroke-width="1" />
+<rect x="1454" y="790" width="123" height="30" rx="7" fill="#FFFFFF" stroke="#D7DDE3" stroke-width="1" />
+<use xlink:href="#i-portrait" x="1355" y="797" width="16" height="16" color="#57616B"/>
+<text x="1378" y="811" font-size="13" font-weight="500" fill="#57616B" text-anchor="start" class="" letter-spacing="0">纵向</text>
+<use xlink:href="#i-landscape" x="1483" y="797" width="17" height="17" color="#0676DC"/>
+<text x="1508" y="811" font-size="13" font-weight="650" fill="#075FAE" text-anchor="start" class="" letter-spacing="0">横向</text>
+<text x="1326" y="856" font-size="13" font-weight="550" fill="#57616B" text-anchor="start" class="" letter-spacing="0">四边页距</text>
+<rect x="1326" y="867" width="254" height="35" rx="8" fill="#F5F6F7" stroke="none" stroke-width="1" />
+<text x="1337" y="890" font-size="14" font-weight="500" fill="#22262C" text-anchor="start" class="mono" letter-spacing="0">15</text>
+<text x="1568" y="890" font-size="13" font-weight="400" fill="#626B75" text-anchor="end" class="mono" letter-spacing="0">mm</text>
+</g>
+<g id="status-bar">
+<rect x="0" y="958" width="1600" height="42" rx="0" fill="#FAFAFB" stroke="none" stroke-width="1" />
+<path d="M0 958 L1600 958" fill="none" stroke="#DDDFE3" stroke-width="1"/>
+<path d="M254 126 L254 1000" fill="none" stroke="#DDDFE3" stroke-width="1"/>
+<path d="M1306 126 L1306 1000" fill="none" stroke="#DDDFE3" stroke-width="1"/>
+<use xlink:href="#i-file" x="21" y="971" width="15" height="15" color="#57616B"/>
+<text x="44" y="983" font-size="12" font-weight="450" fill="#57616B" text-anchor="start" class="mono" letter-spacing="0">dispatch.report.json</text>
+<g transform="translate(294 987) rotate(180)">
+<use xlink:href="#i-right" x="0" y="0" width="14" height="14" color="#A6ACB4"/>
+</g>
+<text x="309" y="984" font-size="12" font-weight="550" fill="#57616B" text-anchor="start" class="mono" letter-spacing="0">1 / 5</text>
+<use xlink:href="#i-right" x="367" y="972" width="14" height="14" color="#57616B"/>
+<use xlink:href="#i-minus" x="1079" y="971" width="16" height="16" color="#57616B"/>
+<text x="1126" y="984" font-size="13" font-weight="550" fill="#22262C" text-anchor="middle" class="mono" letter-spacing="0">80%</text>
+<use xlink:href="#i-plus" x="1156" y="971" width="16" height="16" color="#57616B"/>
+<path d="M1189 970 L1189 988" fill="none" stroke="#DDDFE3" stroke-width="1"/>
+<use xlink:href="#i-fit" x="1204" y="971" width="16" height="16" color="#57616B"/>
+<text x="1229" y="984" font-size="12" font-weight="400" fill="#57616B" text-anchor="start" class="" letter-spacing="0">适合画布</text>
+</g>
+</svg>

@@ -1,0 +1,15 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net11.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../../src/Alder.Avalonia/Alder.Avalonia.csproj" />
+    <PackageReference Include="Avalonia.Desktop" Version="12.2.0" PrivateAssets="all" />
+    <PackageReference Include="Avalonia.Fonts.Inter" Version="12.2.0" />
+    <PackageReference Include="Avalonia.Themes.Fluent" Version="12.2.0" />
+    <AvaloniaResource Include="../Alder.Avalonia.Gallery/Assets/Card/avocado.jpeg;../Alder.Avalonia.Gallery/Assets/Card/cherries.jpeg;../Alder.Avalonia.Gallery/Assets/Card/oranges.jpeg" Link="Assets/%(Filename)%(Extension)" />
+  </ItemGroup>
+</Project>

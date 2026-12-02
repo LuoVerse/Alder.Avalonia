@@ -104,6 +104,7 @@ EXAMPLE_TYPES = {
     "TreeView": "AlderTreeView AlderTreeViewItem",
     "Typography": "AlderTypography AlderHeading AlderParagraph AlderTextBlock AlderSelectableTextBlock AlderCode AlderProse",
     "Widget": "AlderWidget AlderItemsControl",
+    "ReportDesign": "AlderReportDesign AlderReportDocument ReportElement ReportColumn ReportElementKind ReportBand",
     "WorkflowEditor": "AlderWorkflowEditor AlderWorkflowAssignee AlderWorkflowCondition AlderWorkflowDeadline AlderWorkflowDefinition AlderWorkflowEdge AlderWorkflowNode WorkflowAssigneeOption WorkflowConditionOption",
 }
 TEMPLATE_PARTS = {
@@ -263,6 +264,8 @@ def example_dependencies(source):
                 assets.add(folder / filename)
             elif folder.is_dir():
                 assets.update(p for p in folder.iterdir() if p.is_file() and not p.name.startswith("."))
+    if view.stem == "ReportDesignExample":
+        assets.update((GALLERY / "Assets/ReportDesign").glob("*.json"))
     return files, assets
 
 

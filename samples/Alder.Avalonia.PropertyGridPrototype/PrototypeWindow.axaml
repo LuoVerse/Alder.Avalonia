@@ -1,0 +1,115 @@
+<alder:AlderWindow xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                   xmlns:alder="using:Alder.Avalonia.Controls"
+                   x:Class="Alder.Avalonia.PropertyGridPrototype.PrototypeWindow"
+                   Title="Property Grid" Width="1180" Height="898" MinWidth="520" MinHeight="475"
+                   Background="{DynamicResource AlderSurfaceSecondary}" RequestedThemeVariant="Light">
+  <alder:AlderWindow.Resources>
+    <x:String x:Key="AlderText.AgendaDay">日</x:String>
+    <x:String x:Key="AlderText.AgendaWeek">周</x:String>
+    <x:String x:Key="AlderText.AgendaMonth">月</x:String>
+    <x:String x:Key="AlderText.AgendaToday">今天</x:String>
+    <x:String x:Key="AlderText.AgendaView">日程视图</x:String>
+    <x:String x:Key="AlderText.AgendaAllDay">全天</x:String>
+    <x:String x:Key="AlderText.AgendaTimeGrid">时间表</x:String>
+    <x:String x:Key="AlderText.AgendaCollapseAllDay">收起全天事件</x:String>
+    <x:String x:Key="AlderText.AgendaExpandAllDay">展开全天事件</x:String>
+    <x:String x:Key="AlderText.DateTimePickerDate">日期</x:String>
+    <x:String x:Key="AlderText.DateTimePickerTime">时间</x:String>
+    <x:String x:Key="AlderText.OpenCalendar">选择日期</x:String>
+    <x:String x:Key="AlderText.OpenTimePicker">选择时间</x:String>
+    <x:String x:Key="AlderText.Dialog.OK">确定</x:String>
+    <x:String x:Key="AlderText.Dialog.Cancel">取消</x:String>
+    <x:String x:Key="AlderText.ColorApply">应用</x:String>
+  </alder:AlderWindow.Resources>
+
+  <Grid RowDefinitions="Auto,*">
+    <Grid Margin="24,13,24,14" ColumnDefinitions="*,Auto,Auto" ColumnSpacing="10">
+      <StackPanel Orientation="Horizontal" Spacing="9" VerticalAlignment="Center">
+        <alder:AlderPathIcon Data="{StaticResource AlderIconCalendar}" Width="19" Height="19"
+                             Foreground="{DynamicResource AlderInk}" />
+        <alder:AlderTextBlock Text="发布日程" FontSize="21" FontWeight="SemiBold" />
+      </StackPanel>
+      <alder:AlderSegment Grid.Column="1" x:Name="CompactView" Size="Small" SelectedKey="Properties" IsVisible="False"
+                          AutomationProperties.Name="工作区视图">
+        <alder:AlderSegmentItem Key="Properties" Content="属性" />
+        <alder:AlderSegmentItem Key="Agenda" Content="日程" />
+      </alder:AlderSegment>
+      <alder:AlderSegment Grid.Column="2" x:Name="ThemeMode" Size="Small" SelectedKey="Light" AutomationProperties.Name="主题">
+        <alder:AlderSegmentItem Key="Light" AutomationProperties.Name="浅色">
+          <alder:AlderPathIcon Width="15" Height="15" Data="{StaticResource AlderIconSun}" />
+        </alder:AlderSegmentItem>
+        <alder:AlderSegmentItem Key="Dark" AutomationProperties.Name="深色">
+          <alder:AlderPathIcon Width="15" Height="15" Data="{StaticResource AlderIconMoon}" />
+        </alder:AlderSegmentItem>
+      </alder:AlderSegment>
+    </Grid>
+
+    <Grid Grid.Row="1" x:Name="Workspace" ColumnDefinitions="*,448" ColumnSpacing="16" Margin="24,0,24,22">
+      <Grid x:Name="ContextPanel" RowDefinitions="*,Auto" RowSpacing="12">
+        <alder:AlderAgenda x:Name="Schedule" View="Day" StartHour="10" EndHour="19" SlotHeight="69"
+                           HourCycle="TwentyFourHour" AutomationProperties.Name="发布日程预览" />
+        <alder:AlderItemCard Grid.Row="1" x:Name="PreviewEvent" Icon="{StaticResource AlderIconCalendar}">
+          <alder:AlderItemCard.Action>
+            <alder:AlderChip x:Name="PreviewStatus" Color="Accent" Variant="Soft" Size="Small" />
+          </alder:AlderItemCard.Action>
+        </alder:AlderItemCard>
+      </Grid>
+
+      <alder:AlderCard Grid.Column="1" x:Name="Inspector" Padding="16" ClipToBounds="False">
+        <Grid RowDefinitions="Auto,*,Auto" RowSpacing="12">
+          <StackPanel Spacing="12">
+            <Grid ColumnDefinitions="*,Auto" ColumnSpacing="6" Margin="2,0">
+              <StackPanel Spacing="3">
+                <alder:AlderTextBlock Text="属性检查器" FontSize="20" FontWeight="SemiBold" />
+                <alder:AlderDescription x:Name="ModifiedCount" MaxLines="1" TextTrimming="CharacterEllipsis" />
+              </StackPanel>
+              <alder:AlderButton Grid.Column="1" x:Name="ResetAll" Content="恢复默认值" Icon="{StaticResource AlderIconUndo}"
+                                 Variant="Ghost" Size="Small" VerticalAlignment="Center" />
+            </Grid>
+            <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8" Margin="2,0">
+              <alder:AlderSearchField x:Name="Search" FullWidth="True" PlaceholderText="搜索属性"
+                                      Variant="Secondary" AutomationProperties.Name="搜索属性" />
+              <alder:AlderSegment Grid.Column="1" x:Name="SortMode" SelectedKey="Grouped" Size="Small"
+                                  AutomationProperties.Name="属性排序" VerticalAlignment="Center">
+                <alder:AlderSegmentItem Key="Grouped" Content="分组" />
+                <alder:AlderSegmentItem Key="Alphabetical" Content="A–Z" AutomationProperties.Name="按属性代码排序" />
+              </alder:AlderSegment>
+            </Grid>
+            <alder:AlderSeparator />
+          </StackPanel>
+
+          <alder:AlderScrollViewer Grid.Row="1" x:Name="WorkspaceScroll" HorizontalScrollBarVisibility="Disabled">
+            <StackPanel Margin="5,3,6,8">
+              <alder:AlderAccordion x:Name="GroupedRows" AllowsMultipleExpanded="True" />
+              <StackPanel x:Name="SortedRows" IsVisible="False" Spacing="6" />
+              <alder:AlderEmptyState x:Name="EmptyResults" IsVisible="False" Title="没有匹配的属性"
+                                     Size="Small" Margin="0,20">
+                <alder:AlderButton x:Name="ClearSearch" Content="清除搜索" Size="Small" Variant="Secondary" />
+              </alder:AlderEmptyState>
+            </StackPanel>
+          </alder:AlderScrollViewer>
+
+          <StackPanel Grid.Row="2" x:Name="PropertyDetails" Spacing="8">
+            <alder:AlderSeparator />
+            <Grid ColumnDefinitions="*,Auto" ColumnSpacing="10" Margin="2,1,2,0">
+              <alder:AlderTextBlock x:Name="DetailName" FontWeight="SemiBold" TextTrimming="CharacterEllipsis" />
+              <alder:AlderTextBlock Grid.Column="1" x:Name="DetailKey" FontSize="12" VerticalAlignment="Center"
+                                     Foreground="{DynamicResource AlderMuted}" />
+            </Grid>
+            <alder:AlderDescription x:Name="DetailDescription" TextWrapping="Wrap" Margin="2,0" />
+            <Grid ColumnDefinitions="*,*" ColumnSpacing="12" Margin="2,0">
+              <StackPanel Spacing="2">
+                <alder:AlderDescription Text="当前值" />
+                <alder:AlderTextBlock x:Name="DetailValue" FontSize="13" TextTrimming="CharacterEllipsis" />
+              </StackPanel>
+              <StackPanel Grid.Column="1" Spacing="2">
+                <alder:AlderDescription Text="默认值" />
+                <alder:AlderTextBlock x:Name="DetailDefault" FontSize="13" TextTrimming="CharacterEllipsis" />
+              </StackPanel>
+            </Grid>
+          </StackPanel>
+        </Grid>
+      </alder:AlderCard>
+    </Grid>
+  </Grid>
+</alder:AlderWindow>

@@ -24,7 +24,11 @@ public sealed class AlderForm : ContentControl
     private bool executing;
 
     /// <summary>Initializes a form with a validation-aware submit command.</summary>
-    public AlderForm() => submit = new(this);
+    public AlderForm()
+    {
+        submit = new(this);
+        SetValue(FormValidation.InFormProperty, true);
+    }
 
     /// <summary>Gets or sets the command invoked after the enabled fields pass validation.</summary>
     public ICommand? SubmitCommand { get => GetValue(SubmitCommandProperty); set => SetValue(SubmitCommandProperty, value); }
@@ -48,8 +52,7 @@ public sealed class AlderForm : ContentControl
             Control? firstError = null;
             foreach (var control in EnumerateControls(this))
             {
-                bool valid = control is AlderTextField textField ? textField.Validate() : !FormValidation.IsInvalid(control);
-                if (!valid)
+                if (!FormValidation.Validate(control))
                     firstError ??= control;
             }
 
@@ -76,8 +79,8 @@ public sealed class AlderForm : ContentControl
     /// <summary>Clears the form's required-field checks. Bound values and application errors remain under the application's control.</summary>
     public void ResetValidation()
     {
-        foreach (var field in EnumerateControls(this, enabledAndVisibleOnly: false).OfType<AlderTextField>())
-            field.ResetValidation();
+        foreach (var field in EnumerateControls(this, enabledAndVisibleOnly: false))
+            FormValidation.Reset(field);
     }
 
     /// <inheritdoc />

@@ -19,7 +19,9 @@ public enum AlderTabsVariant
     /// <summary>Uses the secondary treatment.</summary>
     Secondary,
     /// <summary>Animates a shared surface between selected tab headers.</summary>
-    Morphing
+    Morphing,
+    /// <summary>Uses compact document headers joined to their content panel on the top edge.</summary>
+    Compact
 }
 /// <summary>Aligns tabs within the available space on their strip.</summary>
 public enum AlderTabAlignment
@@ -128,10 +130,17 @@ public sealed partial class AlderTabs : TabControl
         UpdateMorphingState(change);
         if (change.Property == SelectedIndexProperty)
         {
+            if (UsesCompact && ContainerFromIndex(SelectedIndex) is TabItem { IsFocused: true })
+                strip?.Focus();
             revealSelection = true;
             strip?.InvalidateArrange();
             InvalidateArrange();
-            RefreshSeparators();
+            // Only the two separators adjoining the old and new selections can change.
+            int oldIndex = change.GetOldValue<int>();
+            UpdateSeparatorAt(oldIndex);
+            UpdateSeparatorAt(oldIndex + 1);
+            UpdateSeparatorAt(SelectedIndex);
+            UpdateSeparatorAt(SelectedIndex + 1);
         }
         else if (change.Property == TabStripPlacementProperty)
         {
@@ -179,10 +188,16 @@ public sealed partial class AlderTabs : TabControl
             if (container is TabItem tab) UpdateSeparator(tab, IndexFromContainer(tab));
     }
 
+    private void UpdateSeparatorAt(int index)
+    {
+        if (index >= 0 && index < ItemCount && ContainerFromIndex(index) is TabItem tab)
+            UpdateSeparator(tab, index);
+    }
+
     private void UpdateSeparator(TabItem tab, int index)
     {
         int selectedIndex = SelectedIndex;
-        bool visible = Variant == AlderTabsVariant.Primary && index > 0 &&
+        bool visible = (Variant == AlderTabsVariant.Primary || UsesCompact) && index > 0 &&
                        index != selectedIndex && index != selectedIndex + 1 &&
                        (GetShowSeparator(tab) ?? ShowSeparators);
         tab.Classes.Set("alder-tab-separator", visible);
@@ -210,6 +225,11 @@ public sealed partial class AlderTabs : TabControl
         double last = first + (IsVertical ? tab.Bounds.Height : tab.Bounds.Width);
         double viewport = IsVertical ? viewer.Viewport.Height : viewer.Viewport.Width;
         double delta = first < 0 ? first : Math.Max(0, last - viewport);
+        // Keep the outer shoulder visible when revealing either end of the compact strip.
+        if (UsesCompact && SelectedIndex == 0)
+            delta = -viewer.Offset.X;
+        else if (UsesCompact && SelectedIndex == ItemCount - 1)
+            delta = viewer.ScrollBarMaximum.X - viewer.Offset.X;
         if (viewport > 0 && Math.Abs(delta) > .5)
         {
             var offset = IsVertical ? new Vector(0, delta) : new Vector(delta, 0);
@@ -225,9 +245,13 @@ public sealed partial class AlderTabs : TabControl
 
     private bool NavigateTabs(KeyEventArgs e)
     {
-        if (e.Handled || e.KeyModifiers != KeyModifiers.None || e.Source is not Visual source) return false;
-        var tab = source as TabItem ?? source.FindAncestorOfType<TabItem>();
-        if (tab is null || ItemsControlFromItemContainer(tab) != this) return false;
+        if (e.Handled || e.KeyModifiers != KeyModifiers.None || KeyboardHeader(e.Source) is not { } tab) return false;
+        if (UsesCompact && ReferenceEquals(e.Source, tab) && e.Key is Key.Enter or Key.Space)
+        {
+            SetCurrentValue(SelectedIndexProperty, IndexFromContainer(tab));
+            strip?.Focus(NavigationMethod.Directional);
+            return e.Handled = true;
+        }
 
         bool rtl = FlowDirection == FlowDirection.RightToLeft;
         int direction = e.Key switch
@@ -250,11 +274,22 @@ public sealed partial class AlderTabs : TabControl
             else if (candidate < 0) candidate = ItemCount - 1;
             if (ContainerFromIndex(candidate) is not TabItem { IsEffectivelyEnabled: true, IsVisible: true } target) continue;
             SetCurrentValue(SelectedIndexProperty, candidate);
-            target.Focus(NavigationMethod.Directional);
+            FocusHeader(target, NavigationMethod.Directional);
             break;
         }
         e.Handled = true;
         return true;
+    }
+
+    // After selection the strip owns the next navigation key. The selected item
+    // keeps its resting appearance, and keys inside the page stay with its content.
+    private TabItem? KeyboardHeader(object? source) => UsesCompact && ReferenceEquals(source, strip)
+        ? ContainerFromIndex(SelectedIndex) as TabItem : HeaderFromSource(source);
+
+    private void FocusHeader(TabItem tab, NavigationMethod method)
+    {
+        if (UsesCompact && tab.IsSelected) strip?.Focus(method);
+        else tab.Focus(method);
     }
 
     private void OnScrollChanged(object? sender, ScrollChangedEventArgs e)
@@ -282,6 +317,8 @@ public sealed partial class AlderTabs : TabControl
         if (scroll is not { } viewer) return;
         var offset = IsVertical ? viewer.Offset.Y : viewer.Offset.X;
         var maximum = IsVertical ? viewer.ScrollBarMaximum.Y : viewer.ScrollBarMaximum.X;
+        if (UsesCompact && stripFrame is { Bounds.Width: > 0 } frame)
+            PseudoClasses.Set(":compact-overflow", viewer.Extent.Width > frame.Bounds.Width + 1);
         bool canScrollPrevious = offset > 1;
         bool canScrollNext = maximum - offset > 1;
         PseudoClasses.Set(":can-scroll-previous", canScrollPrevious);
@@ -306,7 +343,7 @@ public sealed partial class AlderTabs : TabControl
         var end = new RelativePoint(IsVertical ? 0 : 1, IsVertical ? 1 : 0, RelativeUnit.Relative);
         if (edgeMask.EndPoint != end) edgeMask.EndPoint = end;
         double length = IsVertical ? viewer.Viewport.Height : viewer.Viewport.Width;
-        double fade = Math.Min(0.5, 32 / Math.Max(1, length));
+        double fade = Math.Min(0.5, (UsesCompact ? 10 : 32) / Math.Max(1, length));
         var stops = edgeMask.GradientStops;
         stops[1].Offset = canScrollPrevious ? fade : 0;
         stops[2].Offset = canScrollNext ? 1 - fade : 1;
@@ -349,6 +386,7 @@ internal sealed class AlderTabHeadersPanel : StackPanel
 // Arranges the indicator and the tab headers in the same scrollable coordinate space.
 internal sealed class AlderTabStrip : Panel
 {
+    private static readonly SplineEasing CompactEase = new(.2, .8, .2, 1);
     private Rect lastIndicator;
     private TabItem? lastTab;
     private AlderTabsVariant lastVariant;
@@ -368,7 +406,7 @@ internal sealed class AlderTabStrip : Panel
         if (TemplatedParent is not AlderTabs owner || Children.Count != 2) return base.ArrangeOverride(finalSize);
         var indicator = Children[0];
         Children[1].Arrange(new Rect(finalSize));
-        if (owner.UsesMorphing)
+        if (owner.UsesMorphing && !owner.UsesCompact)
         {
             lastIndicator = default;
             lastTab = null;
@@ -399,11 +437,14 @@ internal sealed class AlderTabStrip : Panel
             indicator.Arrange(bounds);
             if (ElementComposition.GetElementVisual(indicator) is { } visual)
             {
-                if (move) OverlayMotion.MoveBetween(visual, lastIndicator, bounds);
+                if (move && owner.UsesCompact)
+                    OverlayMotion.MoveBetween(visual, lastIndicator, bounds, TimeSpan.FromMilliseconds(210), CompactEase);
+                else if (move) OverlayMotion.MoveBetween(visual, lastIndicator, bounds);
                 else
                 {
                     visual.StopAnimation(nameof(CompositionVisual.Translation));
                     visual.StopAnimation(nameof(CompositionVisual.Scale));
+                    visual.Translation = default;
                 }
             }
         }

@@ -177,6 +177,7 @@ public partial class GalleryView : UserControl
         ["DataGrid"] = () => CreatePage(CreateExamples(new DataGridExample(), new DataGridViewModel())),
         ["Table"] = () => CreatePage(CreateExamples(new TableExample(), new TableViewModel())),
         ["ScrollShadow"] = () => CreatePage(CreateExamples(new ScrollShadowExample(), new ScrollShadowViewModel())),
+        ["ReportDesign"] = () => CreatePage(CreateExamples(new ReportDesignExample(), new ReportDesignViewModel())),
         ["WorkflowEditor"] = () => CreatePage(CreateExamples(new WorkflowEditorExample(), new WorkflowEditorViewModel()))
     };
 

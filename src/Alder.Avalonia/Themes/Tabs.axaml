@@ -15,9 +15,10 @@
     <Setter Property="FocusAdorner" Value="{x:Null}" />
     <Setter Property="Template">
       <ControlTemplate>
-        <Border Name="TabCloseFace" Background="{TemplateBinding Background}" CornerRadius="{TemplateBinding CornerRadius}"
-                Padding="{TemplateBinding Padding}">
+        <Border Background="{TemplateBinding Background}" Padding="{TemplateBinding Padding}">
           <Grid>
+            <alder:ButtonTint Name="TabCloseTint" CornerRadius="{TemplateBinding CornerRadius}" Background="{DynamicResource AlderInk}"
+                              Opacity="0" DeferMotion="True" IsHitTestVisible="False" />
             <Grid Name="TabCloseIcon" Width="14" Height="14" HorizontalAlignment="Center" VerticalAlignment="Center"
                   IsHitTestVisible="False">
               <alder:AlderPathIcon Data="{StaticResource AlderIconXmark}" Width="8" Height="8"
@@ -28,13 +29,14 @@
       </ControlTemplate>
     </Setter>
     <Style Selector="^:pointerover:not(:disabled), ^:focus-visible:not(:disabled), ^:pressed:not(:disabled)">
-      <Setter Property="Background" Value="{DynamicResource AlderNeutralHover}" />
       <Setter Property="Foreground" Value="{DynamicResource AlderInk}" />
     </Style>
-    <Style Selector="^:disabled"><Setter Property="Opacity" Value="0.5" /></Style>
-    <Style Selector="^[(alder|AlderMotion.Reduced)=False] /template/ Border#TabCloseFace">
-      <Setter Property="Transitions"><Transitions><BrushTransition Property="Background" Duration="0:0:0.15" /></Transitions></Setter>
+    <Style Selector="^:pointerover:not(:disabled) /template/ alder|ButtonTint#TabCloseTint,
+                     ^:focus-visible:not(:disabled) /template/ alder|ButtonTint#TabCloseTint,
+                     ^:pressed:not(:disabled) /template/ alder|ButtonTint#TabCloseTint">
+      <Setter Property="Opacity" Value="0.1" />
     </Style>
+    <Style Selector="^:disabled"><Setter Property="Opacity" Value="0.5" /></Style>
   </ControlTheme>
   <ControlTheme x:Key="AlderTabItemTheme" TargetType="TabItem">
     <Setter Property="Foreground" Value="{DynamicResource AlderMuted}" />
@@ -170,7 +172,7 @@
       </Style>
     </Style>
 
-    <Style Selector="^:morphing">
+    <Style Selector="^:morphing:not(:compact)">
       <Setter Property="MinHeight" Value="336" />
       <Setter Property="Padding" Value="20,16,20,20" />
       <Setter Property="HeaderAlignment" Value="Start" />
@@ -203,6 +205,8 @@
         <Setter Property="CornerRadius" Value="28" />
         <Setter Property="ClipToBounds" Value="True" />
       </Style>
+    </Style>
+    <Style Selector="^:morphing">
       <Style Selector="^[(alder|AlderMotion.Reduced)=False] /template/ Grid#TabContentLayers">
         <Setter Property="RenderTransform" Value="none" />
         <Setter Property="Transitions">
@@ -216,6 +220,69 @@
         <Setter Property="Opacity" Value="0" />
         <Setter Property="RenderTransform" Value="translateY(-5px)" />
         <Setter Property="IsHitTestVisible" Value="False" />
+      </Style>
+    </Style>
+
+    <Style Selector="^:compact">
+      <Setter Property="ShowSeparators" Value="True" />
+      <Setter Property="HeaderAlignment" Value="Start" />
+      <Setter Property="Padding" Value="16,12" />
+      <Setter Property="CornerRadius" Value="10" />
+      <Setter Property="BorderThickness" Value="1" />
+      <Setter Property="IndicatorBrush" Value="{DynamicResource AlderSurface}" />
+      <Setter Property="PageTransition"><alder:AlderMorphingTabContentTransition /></Setter>
+      <Setter Property="ItemsPanel"><ItemsPanelTemplate><StackPanel Orientation="Horizontal" KeyboardNavigation.TabNavigation="Continue" /></ItemsPanelTemplate></Setter>
+      <Setter Property="Template">
+        <ControlTemplate>
+          <Border CornerRadius="{TemplateBinding CornerRadius}" BorderBrush="{TemplateBinding BorderBrush}"
+                  BorderThickness="{TemplateBinding BorderThickness}" Background="{TemplateBinding IndicatorBrush}" ClipToBounds="True">
+            <Grid RowDefinitions="Auto,*">
+              <Border Name="StripFrame" Background="{TemplateBinding Background}">
+                <Grid ColumnDefinitions="*,Auto">
+                  <Border VerticalAlignment="Bottom" Height="1" Grid.ColumnSpan="2" Background="{TemplateBinding BorderBrush}" />
+                  <alder:AlderScrollViewer Name="PART_TabScroller" HorizontalScrollBarVisibility="Hidden" VerticalScrollBarVisibility="Disabled">
+                    <alder:AlderTabStrip Name="PART_TabStrip" Margin="5,4,5,0" Focusable="True" IsTabStop="False"
+                                         KeyboardNavigation.TabNavigation="Once" FocusAdorner="{x:Null}">
+                      <alder:AlderCompactTabIndicator Fill="{TemplateBinding IndicatorBrush}" Stroke="{TemplateBinding BorderBrush}"
+                                                      ClipToBounds="False" IsHitTestVisible="False" />
+                      <ItemsPresenter Name="PART_ItemsPresenter" ItemsPanel="{TemplateBinding ItemsPanel}" />
+                    </alder:AlderTabStrip>
+                  </alder:AlderScrollViewer>
+                  <StackPanel Name="CompactScrollButtons" Grid.Column="1" Orientation="Horizontal" Spacing="0"
+                              Margin="1,0,2,0" VerticalAlignment="Center" IsVisible="False">
+                    <alder:AlderButton Name="PART_ScrollPrevious" Variant="Ghost" IsIconOnly="True" Icon="{StaticResource AlderIconChevronLeft}"
+                                       AutomationProperties.Name="{DynamicResource AlderText.PreviousTabs}" />
+                    <alder:AlderButton Name="PART_ScrollNext" Variant="Ghost" IsIconOnly="True" Icon="{StaticResource AlderIconChevronRight}"
+                                       AutomationProperties.Name="{DynamicResource AlderText.NextTabs}" />
+                  </StackPanel>
+                </Grid>
+              </Border>
+              <Border Grid.Row="1" ClipToBounds="True">
+                <Grid Name="TabContentLayers">
+                  <ContentPresenter Name="PART_SelectedContentHost" Margin="{TemplateBinding Padding}"
+                                    HorizontalContentAlignment="{TemplateBinding HorizontalContentAlignment}"
+                                    VerticalContentAlignment="{TemplateBinding VerticalContentAlignment}" />
+                  <ContentPresenter Name="PART_SelectedContentHost2" Margin="{TemplateBinding Padding}"
+                                    HorizontalContentAlignment="{TemplateBinding HorizontalContentAlignment}"
+                                    VerticalContentAlignment="{TemplateBinding VerticalContentAlignment}" />
+                </Grid>
+              </Border>
+            </Grid>
+          </Border>
+        </ControlTemplate>
+      </Setter>
+      <Style Selector="^:compact-overflow /template/ StackPanel#CompactScrollButtons"><Setter Property="IsVisible" Value="True" /></Style>
+      <Style Selector="^ /template/ ContentPresenter#PART_SelectedContentHost[IsHitTestVisible=False],
+                       ^ /template/ ContentPresenter#PART_SelectedContentHost2[IsHitTestVisible=False]">
+        <Setter Property="KeyboardNavigation.TabNavigation" Value="None" />
+      </Style>
+      <Style Selector="^ /template/ alder|AlderButton#PART_ScrollPrevious, ^ /template/ alder|AlderButton#PART_ScrollNext">
+        <Setter Property="Width" Value="22" /><Setter Property="Height" Value="24" />
+        <Setter Property="MinHeight" Value="0" /><Setter Property="MinWidth" Value="0" /><Setter Property="Padding" Value="4" />
+      </Style>
+      <Style Selector="^:not(:can-scroll-previous) /template/ alder|AlderButton#PART_ScrollPrevious,
+                       ^:not(:can-scroll-next) /template/ alder|AlderButton#PART_ScrollNext">
+        <Setter Property="IsEnabled" Value="False" />
       </Style>
     </Style>
 

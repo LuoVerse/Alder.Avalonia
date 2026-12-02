@@ -12,7 +12,7 @@
         <StackPanel>
           <Border Name="PART_Header" MinHeight="28" CornerRadius="{TemplateBinding CornerRadius}" Background="Transparent"
                   BorderThickness="1" BorderBrush="Transparent" Padding="{TemplateBinding Padding}">
-            <Grid ColumnDefinitions="20,*" ColumnSpacing="4">
+            <Grid Name="PART_HeaderGrid" ColumnDefinitions="20,Auto,*">
               <Grid.Margin>
                 <MultiBinding Converter="{x:Static conv:TreeViewItemIndentConverter.Instance}">
                   <Binding Path="Level" RelativeSource="{RelativeSource TemplatedParent}" />
@@ -25,7 +25,7 @@
                 <alder:AlderPathIcon Name="Chevron" Width="12" Height="12" Data="{StaticResource AlderIconChevronRight}" RenderTransform="rotate(0deg)"
                                      Foreground="{DynamicResource AlderMuted}" />
               </alder:AlderToggleButton>
-              <ContentPresenter Name="PART_HeaderPresenter" Grid.Column="1" Content="{TemplateBinding Header}"
+              <ContentPresenter Name="PART_HeaderPresenter" Grid.Column="2" Margin="4,0,0,0" Content="{TemplateBinding Header}"
                                 ContentTemplate="{TemplateBinding HeaderTemplate}" VerticalAlignment="Center" />
             </Grid>
           </Border>
@@ -35,7 +35,7 @@
         </StackPanel>
       </ControlTemplate>
     </Setter>
-    <Style Selector="^[ItemCount=0] /template/ :is(ToggleButton)#Expander"><Setter Property="IsVisible" Value="False" /></Style>
+    <Style Selector="^[ItemCount=0]:not(:loadable) /template/ :is(ToggleButton)#Expander"><Setter Property="IsVisible" Value="False" /></Style>
     <Style Selector="^[IsExpanded=True] /template/ alder|AlderPathIcon#Chevron">
       <Setter Property="RenderTransform" Value="rotate(90deg)" />
     </Style>

@@ -38,5 +38,27 @@
         var tree = new AlderTreeView { SelectionMode = SelectionMode.Multiple, Items = { projects } };
       ]]></g:ExampleCard.CSharpSource>
     </g:ExampleCard>
+    <g:ExampleCard x:Name="SampleCheckedTree" Title="{DynamicResource GalleryText.TreeViewCheckedLazy}">
+      <g:ExampleCard.Preview>
+        <alder:AlderTreeView MaxWidth="380" Margin="8,16" ItemsSource="{CompiledBinding Nodes}"
+                             ShowCheckBoxes="True" NodeKeySelector="{CompiledBinding NodeKey}"
+                             CheckedKeys="{CompiledBinding CheckedKeys, Mode=TwoWay}"
+                             CanLoadChildren="{CompiledBinding HasChildren}" LoadChildrenAsync="{CompiledBinding LoadChildren}"
+                             AutomationProperties.Name="{DynamicResource GalleryText.TreeViewCheckedLazy}">
+          <alder:AlderTreeView.ItemTemplate>
+            <DataTemplate x:DataType="vm:TreeViewExampleNode"><alder:AlderTextBlock Text="{CompiledBinding Title}" /></DataTemplate>
+          </alder:AlderTreeView.ItemTemplate>
+        </alder:AlderTreeView>
+      </g:ExampleCard.Preview>
+      <g:ExampleCard.CSharpSource><![CDATA[
+        var tree = new AlderTreeView
+        {
+            ItemsSource = viewModel.Nodes, ShowCheckBoxes = true, NodeKeySelector = viewModel.NodeKey,
+            CanLoadChildren = viewModel.HasChildren, LoadChildrenAsync = viewModel.LoadChildren,
+            ItemTemplate = new FuncDataTemplate<TreeViewExampleNode>((node, _) => new AlderTextBlock { Text = node.Title })
+        };
+        tree.Bind(AlderTreeView.CheckedKeysProperty, CompiledBinding.Create((TreeViewExampleViewModel vm) => vm.CheckedKeys, source: viewModel, mode: BindingMode.TwoWay));
+      ]]></g:ExampleCard.CSharpSource>
+    </g:ExampleCard>
   </StackPanel>
 </UserControl>

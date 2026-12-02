@@ -62,16 +62,30 @@ public sealed class AlderFieldError : AlderErrorMessage
 
     private void ObserveTarget(Control? target)
     {
-        if (observedTarget is not null) observedTarget.PropertyChanged -= OnTargetPropertyChanged;
+        if (observedTarget is not null)
+        {
+            observedTarget.PropertyChanged -= OnTargetPropertyChanged;
+            observedTarget.ResourcesChanged -= OnTargetResourcesChanged;
+        }
         observedTarget = target;
-        if (observedTarget is not null) observedTarget.PropertyChanged += OnTargetPropertyChanged;
+        if (observedTarget is not null)
+        {
+            observedTarget.PropertyChanged += OnTargetPropertyChanged;
+            observedTarget.ResourcesChanged += OnTargetResourcesChanged;
+        }
         Refresh();
+    }
+
+    private void OnTargetResourcesChanged(object? sender, ResourcesChangedEventArgs e)
+    {
+        if (observedTarget is { } target && FormValidation.HasRequiredError(target)) Refresh();
     }
 
     private void OnTargetPropertyChanged(object? sender, AvaloniaPropertyChangedEventArgs e)
     {
         if (e.Property == DataValidationErrors.ErrorsProperty || e.Property == DataValidationErrors.HasErrorsProperty ||
             e.Property == AlderLabel.IsInvalidProperty || e.Property == AlderInput.IsInvalidProperty || e.Property == AlderCheckBox.IsInvalidProperty ||
+            e.Property == FormValidation.RequiredCheckProperty || e.Property == AlderChoiceGroup.IsInvalidProperty ||
             e.Property == AlderTextField.ValidationMessageProperty || e.Property == AlderTextField.HasValidationErrorProperty)
             Refresh();
     }
@@ -81,7 +95,8 @@ public sealed class AlderFieldError : AlderErrorMessage
         var message = Target switch
         {
             AlderTextField field => field.ValidationMessage,
-            { } target => FormValidation.GetErrorText(target),
+            { } target => FormValidation.GetErrorText(target) ?? (FormValidation.HasRequiredError(target) &&
+                target.TryFindResource("AlderText.RequiredField", out var resource) ? resource as string : null),
             _ => null
         };
         SetAndRaise(ValidationTextProperty, ref validationText, message);
