@@ -326,21 +326,18 @@ public sealed class AlderUserMenu : AlderButton
     private void ApplyPlacement()
     {
         bool useVerticalPlacement = AnchoredPopupPlacement.IsVertical(MenuPlacement);
+        bool useHorizontalPlacement = AnchoredPopupPlacement.IsHorizontal(MenuPlacement);
         menu.MotionPlacement = MenuPlacement;
         menu.CustomPopupPlacementCallback = useVerticalPlacement
             ? placement => AnchoredPopupPlacement.PlaceVertical(placement, MenuPlacement, MenuGap)
-            : null;
-        menu.Placement = useVerticalPlacement ? PlacementMode.Custom : MenuPlacement;
+            : useHorizontalPlacement
+                ? placement => AnchoredPopupPlacement.PlaceHorizontal(placement, MenuPlacement, MenuGap)
+                : null;
+        menu.Placement = useVerticalPlacement || useHorizontalPlacement ? PlacementMode.Custom : MenuPlacement;
         menu.VerticalOffset = MenuPlacement switch
         {
             PlacementMode.Top or PlacementMode.TopEdgeAlignedLeft or PlacementMode.TopEdgeAlignedRight => -MenuGap,
             PlacementMode.Bottom or PlacementMode.BottomEdgeAlignedLeft or PlacementMode.BottomEdgeAlignedRight => MenuGap,
-            _ => 0
-        };
-        menu.HorizontalOffset = MenuPlacement switch
-        {
-            PlacementMode.Left or PlacementMode.LeftEdgeAlignedTop or PlacementMode.LeftEdgeAlignedBottom => -MenuGap,
-            PlacementMode.Right or PlacementMode.RightEdgeAlignedTop or PlacementMode.RightEdgeAlignedBottom => MenuGap,
             _ => 0
         };
     }

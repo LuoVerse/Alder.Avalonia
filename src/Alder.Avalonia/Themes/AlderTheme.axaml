@@ -257,6 +257,20 @@
   <Style Selector="alder|AlderRadioGroup[Variant=Secondary] > alder|AlderRadioButton">
     <Setter Property="IsSecondary" Value="True" />
   </Style>
+  <Style Selector="alder|AlderSidebar alder|AlderUserMenu">
+    <Setter Property="MenuPlacement" Value="RightEdgeAlignedBottom" />
+    <Setter Property="MenuWidth" Value="188" />
+    <Setter Property="ShowThemeSwitcher" Value="True" />
+    <Style Selector="^ /template/ Border#SidebarAccountSeparator">
+      <Setter Property="IsVisible" Value="True" />
+    </Style>
+    <Style Selector="^ /template/ alder|AlderPathIcon#TriggerChevronIcon">
+      <Setter Property="Data" Value="{DynamicResource AlderIconChevronsExpandVertical}" />
+    </Style>
+    <Style Selector="^:flyout-open /template/ alder|AlderUserMenuChevron#TriggerChevronMotion">
+      <Setter Property="IsOpen" Value="False" />
+    </Style>
+  </Style>
   <Style Selector="alder|AlderTabs[HeaderAlignment=Start] > TabItem">
     <Setter Property="HorizontalContentAlignment" Value="Left" />
   </Style>

@@ -28,7 +28,7 @@
                                   ItemTemplate="{StaticResource NavigationTree}"
                                   ItemContainerTheme="{StaticResource NavigationRow}" />
           <alder:AlderSidebar.Footer>
-            <alder:AlderUserMenu HorizontalAlignment="Stretch" MenuPlacement="TopEdgeAlignedLeft"
+            <alder:AlderUserMenu HorizontalAlignment="Stretch"
                                 Title="{Binding AccountName}" Description="{Binding AccountEmail}" Initials="{Binding AccountInitials}"
                                 ItemsSource="{Binding AccountActions}" ItemContainerTheme="{StaticResource AccountAction}"
                                 ShowThemeSwitcher="True" ThemeMode="{Binding ThemeMode, Mode=TwoWay}" AutoApplyTheme="False"

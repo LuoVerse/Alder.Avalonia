@@ -16,6 +16,12 @@ Save the route key and separate sidebar preferences, such as whether the desktop
 | Accordion, Disclosure | Compose headings, expandable items, and content. Associate expansion state with stable item keys where needed. [Accordion](../../samples/Alder.Avalonia.Gallery/Views/AccordionExample.axaml) · [Disclosure Group](../../samples/Alder.Avalonia.Gallery/Views/DisclosureGroupExample.axaml) |
 | Breadcrumbs, Navbar, Link | Generate navigation from the application's routes and current page. Use links or commands to navigate. [Breadcrumbs](../../samples/Alder.Avalonia.Gallery/Views/BreadcrumbsExample.axaml) · [Navbar](../../samples/Alder.Avalonia.Gallery/Views/NavbarExample.axaml) · [Link](../../samples/Alder.Avalonia.Gallery/Views/LinkExample.axaml) |
 
+### Sidebar account menu
+
+Put `AlderUserMenu` in `AlderSidebar.Footer`, including inside an `AlderAppLayout` sidebar or its sidebar template. The sidebar theme supplies a divider above the trigger, the InlineSelect indicator, and a 188-DIP popup that opens to the right and aligns with the trigger's bottom edge. The popup can flip with its `MenuGap` preserved.
+
+The built-in `AlderSegment` offers Light, Dark, and System. Bind `ThemeMode` two-way to store the preference. With the default `AutoApplyTheme="True"`, the menu updates the app and its window. Use `AutoApplyTheme="False"` for a host-managed theme or a local `ThemeVariantScope`, and use `ShowThemeSwitcher="False"` for a menu without theme controls. Theme selection keeps the popup open. [Sidebar example](../../samples/Alder.Avalonia.Gallery/Views/SidebarBindingExample.axaml) · [AppLayout example](../../samples/Alder.Avalonia.Gallery/Views/AppLayoutExample.axaml)
+
 ## Compact workspace tabs
 
 Use `AlderTabs Variant="Compact"` for a top document strip. Bind `ItemsSource` and two-way `SelectedItem`. Set `AlderTabItem.CanClose` on each container. `CloseTabCommand` receives the source item. `ReorderTabCommand` receives an `AlderTabReorderRequest`; move the item from `OldIndex` to `NewIndex` in the host collection. Reordering another header preserves the current document.

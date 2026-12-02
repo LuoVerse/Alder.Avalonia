@@ -186,42 +186,45 @@
     <Setter Property="AutomationProperties.Name" Value="{DynamicResource AlderText.UserMenuAccount}" />
     <Setter Property="Template">
       <ControlTemplate>
-        <alder:ButtonFeedback Name="TriggerSurface" CornerRadius="{TemplateBinding CornerRadius}" Background="{TemplateBinding Background}"
-                Padding="{TemplateBinding Padding}">
-          <Grid ColumnDefinitions="Auto,*">
-            <alder:AlderIconPresenter Content="{TemplateBinding Icon}" Margin="0,0,6,0" VerticalAlignment="Center"
-                  Width="{CompiledBinding Size, RelativeSource={RelativeSource TemplatedParent}, Converter={x:Static alder:AlderIconPresenter.SizeToExtent}}"
-                  Height="{CompiledBinding Size, RelativeSource={RelativeSource TemplatedParent}, Converter={x:Static alder:AlderIconPresenter.SizeToExtent}}"
-                  IsVisible="{TemplateBinding Icon, Converter={x:Static c:ObjectConverters.IsNotNull}}" />
-            <Panel Grid.Column="1">
-              <ContentPresenter Content="{TemplateBinding Content}" ContentTemplate="{TemplateBinding ContentTemplate}"
-                                VerticalContentAlignment="Center"
-                                IsVisible="{TemplateBinding Content, Converter={x:Static c:ObjectConverters.IsNotNull}}" />
-              <Grid ColumnDefinitions="Auto,*,Auto" IsVisible="{TemplateBinding Content, Converter={x:Static c:ObjectConverters.IsNull}}">
-                <alder:AlderContentControl Width="24" Height="24" VerticalAlignment="Center" ContentTemplate="{StaticResource AlderUserMenuAvatarTemplate}"
-                                Content="{Binding RelativeSource={RelativeSource TemplatedParent}}"
-                                IsVisible="{TemplateBinding Icon, Converter={x:Static c:ObjectConverters.IsNull}}" />
-                <Panel Name="TriggerLabel" Grid.Column="1">
-                  <Panel Margin="6,0" IsVisible="{TemplateBinding ShowLabel}">
-                    <alder:AlderTextBlock FontWeight="Medium" VerticalAlignment="Center" TextTrimming="CharacterEllipsis"
-                               Text="{TemplateBinding Title}"
-                               IsVisible="{TemplateBinding TriggerTitle, Converter={x:Static c:ObjectConverters.IsNull}}" />
-                    <alder:AlderTextBlock FontWeight="Medium" VerticalAlignment="Center" TextTrimming="CharacterEllipsis"
-                               Text="{TemplateBinding TriggerTitle}"
-                               IsVisible="{TemplateBinding TriggerTitle, Converter={x:Static c:ObjectConverters.IsNotNull}}" />
+        <Grid RowDefinitions="Auto,*">
+          <Border Name="SidebarAccountSeparator" Height="1" Margin="0,0,0,6" Background="{DynamicResource AlderSeparator}"
+                  IsHitTestVisible="False" />
+          <alder:ButtonFeedback Name="TriggerSurface" Grid.Row="1" CornerRadius="{TemplateBinding CornerRadius}" Background="{TemplateBinding Background}"
+                  Padding="{TemplateBinding Padding}">
+            <Grid ColumnDefinitions="Auto,*">
+              <alder:AlderIconPresenter Content="{TemplateBinding Icon}" Margin="0,0,6,0" VerticalAlignment="Center"
+                    Width="{CompiledBinding Size, RelativeSource={RelativeSource TemplatedParent}, Converter={x:Static alder:AlderIconPresenter.SizeToExtent}}"
+                    Height="{CompiledBinding Size, RelativeSource={RelativeSource TemplatedParent}, Converter={x:Static alder:AlderIconPresenter.SizeToExtent}}"
+                    IsVisible="{TemplateBinding Icon, Converter={x:Static c:ObjectConverters.IsNotNull}}" />
+              <Panel Grid.Column="1">
+                <ContentPresenter Content="{TemplateBinding Content}" ContentTemplate="{TemplateBinding ContentTemplate}"
+                                  VerticalContentAlignment="Center"
+                                  IsVisible="{TemplateBinding Content, Converter={x:Static c:ObjectConverters.IsNotNull}}" />
+                <Grid ColumnDefinitions="Auto,*,Auto" IsVisible="{TemplateBinding Content, Converter={x:Static c:ObjectConverters.IsNull}}">
+                  <alder:AlderContentControl Width="24" Height="24" VerticalAlignment="Center" ContentTemplate="{StaticResource AlderUserMenuAvatarTemplate}"
+                                  Content="{Binding RelativeSource={RelativeSource TemplatedParent}}"
+                                  IsVisible="{TemplateBinding Icon, Converter={x:Static c:ObjectConverters.IsNull}}" />
+                  <Panel Name="TriggerLabel" Grid.Column="1">
+                    <Panel Margin="6,0" IsVisible="{TemplateBinding ShowLabel}">
+                      <alder:AlderTextBlock FontWeight="Medium" VerticalAlignment="Center" TextTrimming="CharacterEllipsis"
+                                 Text="{TemplateBinding Title}"
+                                 IsVisible="{TemplateBinding TriggerTitle, Converter={x:Static c:ObjectConverters.IsNull}}" />
+                      <alder:AlderTextBlock FontWeight="Medium" VerticalAlignment="Center" TextTrimming="CharacterEllipsis"
+                                 Text="{TemplateBinding TriggerTitle}"
+                                 IsVisible="{TemplateBinding TriggerTitle, Converter={x:Static c:ObjectConverters.IsNotNull}}" />
+                    </Panel>
                   </Panel>
-                </Panel>
-                <Panel Name="TriggerChevron" Grid.Column="2">
-                  <alder:AlderUserMenuChevron Name="TriggerChevronMotion" Width="12" Height="12"
-                            HorizontalAlignment="Center" VerticalAlignment="Center" IsVisible="{TemplateBinding ShowChevron}">
-                    <alder:AlderPathIcon Name="TriggerChevronIcon" Width="12" Height="12" Data="{StaticResource AlderIconChevronDown}"
-                                Foreground="{DynamicResource AlderMuted}" />
-                  </alder:AlderUserMenuChevron>
-                </Panel>
-              </Grid>
-            </Panel>
-          </Grid>
-        </alder:ButtonFeedback>
+                  <Panel Name="TriggerChevron" Grid.Column="2">
+                    <alder:AlderUserMenuChevron Name="TriggerChevronMotion" Width="12" Height="12"
+                              HorizontalAlignment="Center" VerticalAlignment="Center" IsVisible="{TemplateBinding ShowChevron}">
+                      <alder:AlderPathIcon Name="TriggerChevronIcon" Width="12" Height="12" Foreground="{DynamicResource AlderMuted}" />
+                    </alder:AlderUserMenuChevron>
+                  </Panel>
+                </Grid>
+              </Panel>
+            </Grid>
+          </alder:ButtonFeedback>
+        </Grid>
       </ControlTemplate>
     </Setter>
     <Style Selector="^:pointerover:not(:disabled), ^:focus-visible:not(:disabled)">
@@ -236,6 +239,12 @@
     </Style>
     <Style Selector="^:flyout-open:not(:flyout-dismissing) /template/ alder|AlderUserMenuChevron#TriggerChevronMotion">
       <Setter Property="IsOpen" Value="True" />
+    </Style>
+    <Style Selector="^ /template/ alder|AlderPathIcon#TriggerChevronIcon">
+      <Setter Property="Data" Value="{StaticResource AlderIconChevronDown}" />
+    </Style>
+    <Style Selector="^ /template/ Border#SidebarAccountSeparator">
+      <Setter Property="IsVisible" Value="False" />
     </Style>
     <Style Selector="^[(alder|AlderSidebar.Rail)=True] /template/ Panel#TriggerLabel,
                      ^[(alder|AlderSidebar.Rail)=True] /template/ Panel#TriggerChevron">

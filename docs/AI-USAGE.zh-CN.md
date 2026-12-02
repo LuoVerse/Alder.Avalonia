@@ -4,16 +4,17 @@
 
 把 [Alder 文档索引](../llms.txt) 作为编码 Agent 的入口。如果 Alder 检出不在当前工作区，提供可读的 `llms.txt` 本地路径，或使用远程原文链接。下面的指令可以放进消费项目的 `AGENTS.md`，也可以直接用于一次任务。
 
-## 2.0.2 组件入口
+## 2.0.3 组件入口
 
 | 消费端任务 | 接入点 |
 | --- | --- |
+| 在侧栏放置账号菜单 | 将 `AlderUserMenu` 放在 `AlderSidebar.Footer`，由 `AlderAppLayout` 承载侧栏时也一样。主题提供分隔线、图标以及浅色、深色和跟随系统选项。应用保存偏好时双向绑定 `ThemeMode`，由宿主应用主题时设置 `AutoApplyTheme="False"`。[接入指南](guides/navigation-and-actions.zh-CN.md#侧栏账号菜单) |
 | 编辑报表模板 | 双向绑定 `AlderReportDesign.Document`，通过 `SampleData` 独立提供预览记录。[模板与数据](components/examples/report-design.md) |
 | 管理多个文档页签 | 选择 `AlderTabs` 的 Compact 变体；从关闭命令取得源数据项，从排序命令取得两个索引。[页签指南](guides/navigation-and-actions.zh-CN.md#紧凑工作区页签) |
 | 跨页多选、按需加载树节点 | 用 `SelectedKeys` 提交完整选择，用 `CheckedKeys` 记录树的勾选状态，向树的异步加载器传递取消标记。[选择器](guides/forms.zh-CN.md) · [树控件](guides/data-controls.zh-CN.md) |
 | 校验编辑表单 | 通过表单的 `Submit` 或 `TrySubmit()` 运行必填校验。宿主管理业务校验和持久化。[表单契约](components/alder-form.api.zh-CN.md) |
 
-[本版完整变更](releases/2.0.2.zh-CN.md)
+[本版完整变更](releases/2.0.3.zh-CN.md)
 
 ## 新电脑接入
 
@@ -24,7 +25,7 @@
 要离线查看完整展示效果，可在解压目录运行以下命令。把版本参数换成 `docs/source.json` 中的 `packageVersion`。Gallery 使用包内的示例、图片、地图数据、语言目录和 C# 源码生成器。断网前请先还原所需 NuGet 依赖。
 
 ~~~sh
-dotnet run --project samples/Alder.Avalonia.Gallery -p:AlderPackageVersion=2.0.2
+dotnet run --project samples/Alder.Avalonia.Gallery -p:AlderPackageVersion=2.0.3
 ~~~
 
 按[示例依赖索引](components/examples.md)定位视图、数据和辅助类型。组件 API 中的命令行会说明传给 `ICommand.Execute` 的参数，类型链接可继续查构造器和返回值。

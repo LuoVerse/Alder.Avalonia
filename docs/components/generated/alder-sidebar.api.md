@@ -26,7 +26,7 @@ A sidebar surface with pinned header and footer around independently scrolling n
 
 [主题](../../guides/theming.zh-CN.md) · [动效](../../guides/motion.zh-CN.md) · [反馈](../../guides/feedback.zh-CN.md) · [MVVM](../../guides/mvvm-integration.zh-CN.md)
 
-Theme source / 主题源码 · [Sidebar.axaml](../../../src/Alder.Avalonia/Themes/Sidebar.axaml)
+Theme source / 主题源码 · [AlderTheme.axaml](../../../src/Alder.Avalonia/Themes/AlderTheme.axaml) · [Sidebar.axaml](../../../src/Alder.Avalonia/Themes/Sidebar.axaml)
 
 [Typed templates and page commands](../../guides/template-bindings.md) · [模板类型与页面命令](../../guides/template-bindings.zh-CN.md)
 

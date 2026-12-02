@@ -3,7 +3,6 @@ using Alder.Avalonia.Gallery.Localization;
 using Alder.Avalonia.Gallery.ViewModels;
 using Avalonia;
 using Avalonia.Controls;
-using Avalonia.Controls.Primitives;
 using Avalonia.Markup.Xaml.MarkupExtensions;
 using Avalonia.Media;
 using Avalonia.VisualTree;
@@ -42,7 +41,6 @@ public partial class NavigationPreviewAccount : UserControl
         AccountTrigger.ShowChevron = sidebar;
         AccountTrigger.LogOutIsDestructive = sidebar;
         AccountTrigger.MinHeight = sidebar ? 36 : 32;
-        AccountTrigger.MenuPlacement = sidebar ? PlacementMode.TopEdgeAlignedLeft : PlacementMode.BottomEdgeAlignedRight;
         PrepareMenu();
     }
 

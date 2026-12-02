@@ -1622,7 +1622,7 @@ public sealed class AiInteractions
     }
 
     [AvaloniaFact]
-    public void TenThousandMessagesRealizeAndParseOnlyTheViewport()
+    public async Task TenThousandMessagesRealizeAndParseOnlyTheViewport()
     {
         var entries = new ObservableCollection<TranscriptEntry>(Enumerable.Range(0, 10_000)
             .Select(i => MarkdownEntry.FromTextDeferred($"Message {i}")));
@@ -1639,7 +1639,9 @@ public sealed class AiInteractions
             Assert.True(chat.IsPinnedToBottom);
             Assert.Equal(entries.Count, chat.Panel.RowCount);
             chat.ItemsSource = null;
-            chat.Entries.Add(MarkdownEntry.FromText("New conversation"));
+            var replacement = MarkdownEntry.FromText("New conversation");
+            chat.Entries.Add(replacement);
+            await replacement.Document.WhenIdle().WaitAsync(TimeSpan.FromSeconds(5));
             Pump(window);
             Assert.Equal(1, chat.Panel.RowCount);
         }

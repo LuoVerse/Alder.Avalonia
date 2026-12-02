@@ -63,7 +63,6 @@ public sealed class NavigationPreview : GalleryViewModel
     public string? Account => AccountKey is null ? null : Text(AccountKey);
     public string AccountDisplayName => AccountKey is null or "NavDemoJunior" ? Text("NavDemoJuniorGarcia") : Text(AccountKey);
     public bool AccountUsesGradient => AccountMark == "JG";
-    public double AccountMenuWidth => AccountInNavbarOnly ? 240 : 220;
     public string AccountEmail => AccountMark switch
     {
         "SP" => "sarah@example.com",

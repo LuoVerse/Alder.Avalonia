@@ -20,7 +20,7 @@
         </alder:AlderButton.Flyout>
       </alder:AlderButton>
       <views:NavigationPreviewAccount IsVisible="{Binding ShowNavbarActions}" ShowThemeSwitcher="True" />
-      <views:NavigationPreviewAccount IsVisible="{Binding AccountInNavbarOnly}" ShowLabel="True" />
+      <views:NavigationPreviewAccount IsVisible="{Binding AccountInNavbarOnly}" ShowLabel="True" ShowThemeSwitcher="True" />
       <alder:AlderSegment Size="Small" IsVisible="{Binding ShowNavbarThemeSwitcher}" SelectedKey="{Binding ThemeKey, Mode=TwoWay}"
                           AutomationProperties.Name="{DynamicResource GalleryText.NavDemoTheme}">
         <alder:AlderSegmentItem Key="light" Icon="{StaticResource AlderIconSun}" Padding="6,0"

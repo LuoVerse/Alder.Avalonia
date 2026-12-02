@@ -21,6 +21,62 @@ namespace Alder.Avalonia.Tests;
 public sealed class UserMenuInteractions
 {
     [AvaloniaTheory]
+    [InlineData(false)]
+    [InlineData(true)]
+    public void SidebarAccountUsesACompactRightAlignedMenuWithTheInlineSelectIndicator(bool nearRightEdge)
+    {
+        var menu = new AlderUserMenu
+        {
+            Title = "Account", Initials = "AL", Description = "sarah@example.com",
+            Items = { "Profile", "Manage templates" }
+        };
+        var inlineSelect = new AlderInlineSelect();
+        var sidebar = new AlderSidebar
+        {
+            Width = 220, Footer = menu,
+            HorizontalAlignment = nearRightEdge ? HorizontalAlignment.Right : HorizontalAlignment.Left
+        };
+        var window = Show(new Grid { Children = { sidebar, inlineSelect } });
+        try
+        {
+            var chevron = FindTriggerChevron(menu);
+            var icon = Assert.IsType<AlderPathIcon>(chevron.Child);
+            Assert.Same(inlineSelect.Indicator, icon.Data);
+            Assert.NotNull(icon.Data);
+            Assert.Equal(PlacementMode.RightEdgeAlignedBottom, menu.MenuPlacement);
+            Assert.Equal(188, menu.MenuWidth);
+            var separator = menu.GetVisualDescendants().OfType<Border>().Single(border => border.Name == "SidebarAccountSeparator");
+            Assert.True(separator.IsEffectivelyVisible);
+            Assert.Equal(1, separator.Bounds.Height);
+            Assert.False(separator.IsHitTestVisible);
+
+            Click(window, menu);
+            Assert.False(chevron.IsOpen);
+            var flyout = Assert.IsType<AlderMenuFlyout>(menu.Flyout);
+            Assert.True(flyout.IsOpen);
+            var segment = flyout.Popup.Child!.GetVisualDescendants().OfType<AlderSegment>().Single();
+            Assert.True(segment.IsEffectivelyVisible);
+            Assert.Equal(new[] { AlderUserThemeMode.Light, AlderUserThemeMode.Dark, AlderUserThemeMode.System },
+                segment.Items.OfType<AlderSegmentItem>().Select(item => (AlderUserThemeMode)item.Key!));
+            var surface = flyout.Popup.Child!.GetVisualDescendants().OfType<Border>().Single(border => border.Name == "Surface");
+            var origin = surface.TranslatePoint(default, window)!.Value;
+            var anchor = menu.TranslatePoint(new Point(0, menu.Bounds.Height), window)!.Value;
+            Assert.Equal(188, surface.Bounds.Width);
+            if (nearRightEdge)
+                Assert.Equal(anchor.X - menu.MenuGap, origin.X + surface.Bounds.Width, 1);
+            else
+                Assert.Equal(anchor.X + menu.Bounds.Width + menu.MenuGap, origin.X, 1);
+            Assert.Equal(anchor.Y, origin.Y + surface.Bounds.Height, 1);
+
+            sidebar.IsRail = true;
+            Refresh(window);
+            Assert.True(separator.IsEffectivelyVisible);
+            Assert.False(chevron.IsEffectivelyVisible);
+        }
+        finally { window.Close(); }
+    }
+
+    [AvaloniaTheory]
     [InlineData(true)]
     [InlineData(false)]
     public void AccountMenuKeepsItsGapAndAlignmentWhenItFlips(bool prefersTop)

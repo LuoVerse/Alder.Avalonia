@@ -24,10 +24,13 @@
   <alder:AlderUserMenu x:Name="AccountTrigger" HorizontalAlignment="Stretch"
                       Title="{Binding AccountDisplayName}" TriggerTitle="{Binding Account}" Description="{Binding AccountEmail}"
                       Initials="{Binding AccountMark}" AvatarData="{Binding}" AvatarTemplate="{StaticResource PreviewAccountAvatar}"
-                      ShowAvatarInMenu="{Binding !AccountInNavbarOnly}" MenuWidth="{Binding AccountMenuWidth}"
+                      ShowAvatarInMenu="{Binding !AccountInNavbarOnly}" Classes.navbar-account-only="{Binding AccountInNavbarOnly}"
                       ShowLabel="{Binding #Account.ShowLabel}" ShowThemeSwitcher="{Binding #Account.ShowThemeSwitcher}"
                       ShowLogOut="True">
     <alder:AlderUserMenu.Styles>
+      <Style Selector="alder|AlderUserMenu.navbar-account-only">
+        <Setter Property="MenuWidth" Value="240" />
+      </Style>
       <Style Selector=":is(MenuItem)">
         <Setter Property="FontWeight" Value="Normal" />
       </Style>

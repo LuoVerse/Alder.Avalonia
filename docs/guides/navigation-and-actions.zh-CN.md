@@ -16,6 +16,12 @@
 | Accordion、Disclosure | 组合标题、展开项和内容，按需将展开状态对应到稳定的项目键。[Accordion](../../samples/Alder.Avalonia.Gallery/Views/AccordionExample.axaml) · [Disclosure Group](../../samples/Alder.Avalonia.Gallery/Views/DisclosureGroupExample.axaml) |
 | Breadcrumbs、Navbar、Link | 从应用的路由与当前页生成导航内容，链接或命令负责跳转。[Breadcrumbs](../../samples/Alder.Avalonia.Gallery/Views/BreadcrumbsExample.axaml) · [Navbar](../../samples/Alder.Avalonia.Gallery/Views/NavbarExample.axaml) · [Link](../../samples/Alder.Avalonia.Gallery/Views/LinkExample.axaml) |
 
+### 侧栏账号菜单
+
+将 `AlderUserMenu` 放在 `AlderSidebar.Footer`，也适用于 `AlderAppLayout` 内的侧栏或侧栏模板。侧栏主题在入口上方添加分隔线，尾部复用 InlineSelect 图标。弹层宽 188 DIP，优先在按钮右侧打开并对齐底边。空间不足时，弹层翻转并保留 `MenuGap`。
+
+内置 `AlderSegment` 提供浅色、深色和跟随系统三种选项。双向绑定 `ThemeMode` 可保存用户偏好。默认 `AutoApplyTheme="True"` 会更新应用和所属窗口。由宿主或局部 `ThemeVariantScope` 管理主题时设置 `AutoApplyTheme="False"`。设置 `ShowThemeSwitcher="False"` 可隐藏主题切换。切换主题后菜单保持打开。[Sidebar 示例](../../samples/Alder.Avalonia.Gallery/Views/SidebarBindingExample.axaml) · [AppLayout 示例](../../samples/Alder.Avalonia.Gallery/Views/AppLayoutExample.axaml)
+
 ## 紧凑工作区页签
 
 顶部文档页签使用 `AlderTabs Variant="Compact"`。绑定 `ItemsSource` 和双向 `SelectedItem`。把可关闭状态绑定到容器的 `AlderTabItem.CanClose`。`CloseTabCommand` 接收源数据项；`ReorderTabCommand` 接收 `AlderTabReorderRequest`，由宿主按 `OldIndex` 和 `NewIndex` 移动集合项。其他页签被拖动时，当前文档保持选中。

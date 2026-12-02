@@ -24,7 +24,7 @@
             </alder:AlderSidebarItem>
           </alder:AlderSidebarMenu>
           <alder:AlderSidebar.Footer>
-            <alder:AlderUserMenu HorizontalAlignment="Stretch" MenuPlacement="TopEdgeAlignedLeft"
+            <alder:AlderUserMenu HorizontalAlignment="Stretch"
                                 Title="{Binding AccountName}" Description="{Binding AccountEmail}" Initials="{Binding AccountInitials}"
                                 ShowThemeSwitcher="True" ThemeMode="{Binding ThemeMode, Mode=TwoWay}" AutoApplyTheme="False"
                                 ShowLogOut="True" ShowLogOutSeparator="True" LogOutCommand="{Binding LogOutCommand}">

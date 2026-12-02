@@ -38,9 +38,7 @@
         <alder:AlderButton Classes="rail-hidden" Size="Small" Variant="Secondary" HorizontalAlignment="Stretch"
                            Icon="{StaticResource AlderIconPlus}" Content="{DynamicResource GalleryText.NavDemoNewChat}"
                            IsVisible="{Binding ShowNewChat}" Click="OnNewChat" />
-        <Border Classes="rail-hidden" Height="1" Background="{DynamicResource AlderSeparator}"
-                IsVisible="{Binding HasSidebarAccount}" IsHitTestVisible="False" />
-        <views:NavigationPreviewAccount IsVisible="{Binding HasSidebarAccount}" ShowLabel="True" />
+        <views:NavigationPreviewAccount IsVisible="{Binding HasSidebarAccount}" ShowLabel="True" ShowThemeSwitcher="True" />
       </StackPanel>
     </DataTemplate>
   </UserControl.Resources>

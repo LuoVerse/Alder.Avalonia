@@ -12,8 +12,27 @@ internal static class AnchoredPopupPlacement
         PlacementMode.TopEdgeAlignedLeft or PlacementMode.TopEdgeAlignedRight or
         PlacementMode.BottomEdgeAlignedLeft or PlacementMode.BottomEdgeAlignedRight;
 
+    public static bool IsHorizontal(PlacementMode placement) => placement is
+        PlacementMode.Left or PlacementMode.LeftEdgeAlignedTop or PlacementMode.LeftEdgeAlignedBottom or
+        PlacementMode.Right or PlacementMode.RightEdgeAlignedTop or PlacementMode.RightEdgeAlignedBottom;
+
     public static bool PrefersTop(PlacementMode placement) => placement is PlacementMode.Top or
         PlacementMode.TopEdgeAlignedLeft or PlacementMode.TopEdgeAlignedRight;
+
+    public static void PlaceHorizontal(CustomPopupPlacement placement, PlacementMode mode, double gap)
+    {
+        bool left = mode is PlacementMode.Left or PlacementMode.LeftEdgeAlignedTop or PlacementMode.LeftEdgeAlignedBottom;
+        (var anchor, var gravity) = mode switch
+        {
+            PlacementMode.LeftEdgeAlignedTop or PlacementMode.RightEdgeAlignedTop => (PopupAnchor.Top, PopupGravity.Bottom),
+            PlacementMode.LeftEdgeAlignedBottom or PlacementMode.RightEdgeAlignedBottom => (PopupAnchor.Bottom, PopupGravity.Top),
+            _ => (PopupAnchor.None, PopupGravity.None)
+        };
+        placement.Anchor = anchor | (left ? PopupAnchor.Left : PopupAnchor.Right);
+        placement.Gravity = gravity | (left ? PopupGravity.Left : PopupGravity.Right);
+        // Reserve the gap on both sides so Avalonia's fallback can flip the popup without overlapping the trigger.
+        placement.AnchorRectangle = placement.AnchorRectangle.Inflate(new Thickness(gap, 0));
+    }
 
     public static void PlaceVertical(CustomPopupPlacement placement, PlacementMode mode, double gap, double crossOffset = 0)
     {
