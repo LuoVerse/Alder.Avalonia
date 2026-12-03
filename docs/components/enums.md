@@ -1175,3 +1175,5 @@ What happens when an approval exceeds its deadline.
 - `Escalate` Transfers a single approval to another person or role.
 - `Return` Terminates the workflow at its sole end node using the Reject edge.
 - `RouteToNode` Continues at the destination of the approval's independent Timeout output.
+- `Wait` Continues waiting without requesting a reminder.
+- `AutoApprove` Approves automatically and continues along the normal Approve output.

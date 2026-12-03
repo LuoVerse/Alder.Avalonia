@@ -319,7 +319,7 @@ public sealed partial class AlderWorkflowEditor
         Place(bar, brand, 0);
         Place(bar, names, 1);
 
-        var check = Action("检查模板", ButtonVariant.Primary, "AlderIconCheck", RunTemplateCheck);
+        var check = Action("校验工作流", ButtonVariant.Primary, "AlderIconCheck", RunTemplateCheck);
         check[!BackgroundProperty] = new DynamicResourceExtension("AlderDialogSuccessSoft");
         check[!ForegroundProperty] = new DynamicResourceExtension("AlderDialogSuccessInk");
         undoEdit = Action("撤销", ButtonVariant.Ghost, "AlderIconUndo", () => MoveThroughHistory(historyPosition - 1), true);
@@ -329,6 +329,10 @@ public sealed partial class AlderWorkflowEditor
         exportButton[!BackgroundProperty] = new DynamicResourceExtension("WorkflowCyanSoft");
         exportButton[!ForegroundProperty] = new DynamicResourceExtension("WorkflowCyanInk");
         exportButton.CommandParameter = this;
+        exportButton.Click += (_, e) =>
+        {
+            if (FocusUnconnectedEmptyNode()) e.Handled = true;
+        };
         UpdateExportButton();
         var primaryActions = new[] { check, exportButton, saveButton };
         var actions = Row(6, undoEdit, redoEdit, check, exportButton, saveButton);

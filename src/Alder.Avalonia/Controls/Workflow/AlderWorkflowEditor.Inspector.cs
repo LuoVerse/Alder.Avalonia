@@ -32,6 +32,7 @@ public sealed partial class AlderWorkflowEditor
         save.Click += (_, _) =>
         {
             if (catalogRefreshQueued) save.SetCurrentValue(Button.CommandParameterProperty, GetWorkflow());
+            FocusUnconnectedEmptyNode();
         };
         var remove = Action("删除节点", ButtonVariant.DangerSoft, null, () =>
         {

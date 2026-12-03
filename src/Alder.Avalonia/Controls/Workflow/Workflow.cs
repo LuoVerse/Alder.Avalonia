@@ -46,7 +46,11 @@ public enum WorkflowTimeoutAction
     /// <summary>Terminates the workflow at its sole end node using the Reject edge.</summary>
     Return,
     /// <summary>Continues at the destination of the approval's independent Timeout output.</summary>
-    RouteToNode
+    RouteToNode,
+    /// <summary>Continues waiting without requesting a reminder.</summary>
+    Wait,
+    /// <summary>Approves automatically and continues along the normal Approve output.</summary>
+    AutoApprove
 }
 
 internal sealed class WorkflowNode(WorkflowNodeKind kind, string name, Point position)
@@ -73,6 +77,19 @@ internal sealed class WorkflowNode(WorkflowNodeKind kind, string name, Point pos
     public List<WorkflowOutput> Outputs { get; } = [];
     public bool UsesTimeoutOutput => IsApproval && HasDeadline && TimeoutAction == WorkflowTimeoutAction.RouteToNode;
     public bool UsesRejectionEndOnTimeout => IsApproval && HasDeadline && TimeoutAction == WorkflowTimeoutAction.Return;
+    public bool SupportsSingleCondition =>
+        Outputs.Count(output => output.Route == WorkflowRoute.Match) <= 1 &&
+        Outputs.Count(output => output.Route == WorkflowRoute.Otherwise) <= 1 &&
+        Outputs.All(output => output.Route switch
+        {
+            WorkflowRoute.Match => output.Rules.Count <= 1,
+            WorkflowRoute.Otherwise => output.Rules.Count == 0,
+            _ => false
+        });
+    public string SingleConditionIssue => $"「{Name}」包含多条条件、重复出线或其它出线，无法用单条件二选一编辑。请由宿主调整工作流。";
+
+    public bool CanRouteTimeoutTo(WorkflowNode target, bool approvalsOnly) =>
+        target != this && target.Kind != WorkflowNodeKind.Start && (!approvalsOnly || target.IsApproval);
 
     public bool ShowsRoute(WorkflowRoute route, bool showReject, bool showDeadline) => route switch
     {
@@ -144,6 +161,23 @@ internal sealed class WorkflowGraph
     public bool CanAddNode(WorkflowNodeKind kind) => kind is not (WorkflowNodeKind.Start or WorkflowNodeKind.End) ||
         !Nodes.Any(node => node.Kind == kind);
 
+    internal WorkflowNode? FindUnconnectedEmptyNode()
+    {
+        var nodeIds = Nodes.Select(node => node.Id).ToHashSet();
+        var connected = new HashSet<Guid>();
+        foreach (var node in Nodes)
+            foreach (var output in node.Outputs)
+            {
+                if (output.To == node.Id || !nodeIds.Contains(output.To) ||
+                    !node.ShowsRoute(output.Route, showReject: true, showDeadline: true)) continue;
+                connected.Add(node.Id);
+                connected.Add(output.To);
+            }
+        // Start and End can be the initial scaffold. Their completeness is checked with the rest of the template.
+        return Nodes.FirstOrDefault(node => node.Kind is not (WorkflowNodeKind.Start or WorkflowNodeKind.End) &&
+            !connected.Contains(node.Id));
+    }
+
     public void ConnectTimeoutEnds()
     {
         if (UniqueEndNode is not { } end) return;
@@ -165,7 +199,9 @@ internal sealed class WorkflowGraph
         FindIssues(sources, conditions, showReject, showDeadline).Select(issue => issue.Message).ToArray();
 
     internal IReadOnlyList<WorkflowValidationIssue> FindIssues(WorkflowAssigneeSources sources,
-        IReadOnlyDictionary<string, WorkflowConditionOption> conditions, bool showReject, bool showDeadline)
+        IReadOnlyDictionary<string, WorkflowConditionOption> conditions, bool showReject, bool showDeadline,
+        bool showAdvancedBranches = true, IReadOnlyList<WorkflowTimeoutAction>? allowedTimeoutActions = null,
+        bool restrictTimeoutTargetsToApprovals = false)
     {
         List<WorkflowValidationIssue> errors = [];
         if (string.IsNullOrWhiteSpace(Name)) errors.Add(new(null, "请填写流程名称。"));
@@ -173,11 +209,17 @@ internal sealed class WorkflowGraph
         CheckTerminalNodes(WorkflowNodeKind.End, "结束节点");
 
         var nodesById = Nodes.ToDictionary(node => node.Id);
+        var cyclicTimeouts = new HashSet<WorkflowOutput>();
         foreach (var node in Nodes)
         {
             void Report(string message) => errors.Add(new(node, message));
 
             if (string.IsNullOrWhiteSpace(node.Name)) Report("有节点尚未命名。");
+            if (!showAdvancedBranches && node.Kind == WorkflowNodeKind.Condition && !node.SupportsSingleCondition)
+                Report(node.SingleConditionIssue);
+            if (showDeadline && node.IsApproval && node.HasDeadline &&
+                allowedTimeoutActions is not null && !allowedTimeoutActions.Contains(node.TimeoutAction))
+                Report($"「{node.Name}」的超时策略 {node.TimeoutAction} 不在宿主允许的选项中。");
             var codes = new HashSet<string>(StringComparer.Ordinal);
             foreach (var output in node.Outputs)
             {
@@ -188,7 +230,8 @@ internal sealed class WorkflowGraph
                 }
                 if (!node.ShowsRoute(output.Route, showReject, showDeadline)) continue;
                 bool timeoutEnd = !showReject && output.Route == WorkflowRoute.Reject;
-                var label = timeoutEnd ? $"「{node.Name}」的超时结束目标" : $"「{node.Name}」的「{output.Name}」";
+                var label = output.Route == WorkflowRoute.Timeout ? $"「{node.Name}」的超时出线「{output.Name}」" :
+                    timeoutEnd ? $"「{node.Name}」的超时结束目标" : $"「{node.Name}」的「{output.Name}」";
                 if (string.IsNullOrWhiteSpace(output.Code)) Report($"{label}缺少出线编码。");
                 else if (!codes.Add(output.Code)) Report($"「{node.Name}」的出线编码「{output.Code}」重复。");
                 if (string.IsNullOrWhiteSpace(output.Name)) Report($"「{node.Name}」存在未命名的出线。");
@@ -197,6 +240,16 @@ internal sealed class WorkflowGraph
                 else if (target.Kind == WorkflowNodeKind.Start || target == node) Report($"{label}的目标节点无效。");
                 else if (output.Route == WorkflowRoute.Reject && target.Kind != WorkflowNodeKind.End)
                     Report($"{label}必须指向结束节点。");
+                else if (output.Route == WorkflowRoute.Timeout)
+                {
+                    if (!node.CanRouteTimeoutTo(target, restrictTimeoutTargetsToApprovals))
+                        Report($"{label}的目标节点无效，必须指向另一审批节点。");
+                    else if (LeadsBackTo(target, node))
+                    {
+                        cyclicTimeouts.Add(output);
+                        Report($"{label}与目标「{target.Name}」形成循环。");
+                    }
+                }
                 if (!node.EditableRoutes.Contains(output.Route)) Report($"{label}与节点类型不匹配。");
                 if (output.Route == WorkflowRoute.Match)
                 {
@@ -243,8 +296,8 @@ internal sealed class WorkflowGraph
         if (StartNode is { } start)
         {
             HashSet<WorkflowNode> reached = [];
-            HashSet<WorkflowNode> visiting = [];
-            Visit(start, null);
+            Dictionary<WorkflowNode, int> visiting = [];
+            Visit(start, null, 0);
             // Hiding the deadline inspector preserves an existing enabled policy. Its target
             // and downstream nodes still belong to the template, even if they are exclusively
             // reachable through that hidden route.
@@ -270,21 +323,39 @@ internal sealed class WorkflowGraph
             foreach (var node in Nodes.Except(reached))
                 errors.Add(new(node, $"「{node.Name}」尚未接入从开始节点发起的流程。"));
 
-            void Visit(WorkflowNode node, WorkflowNode? source)
+            void Visit(WorkflowNode node, WorkflowNode? source, int reportedTimeouts)
             {
-                if (visiting.Contains(node))
+                if (visiting.TryGetValue(node, out int previousTimeouts))
                 {
-                    errors.Add(new(source, $"「{node.Name}」形成循环。"));
+                    // A timeout that closes this cycle has already been reported on its own approval.
+                    if (previousTimeouts == reportedTimeouts) errors.Add(new(source, $"「{node.Name}」形成循环。"));
                     return;
                 }
                 if (!reached.Add(node)) return;
-                visiting.Add(node);
+                visiting.Add(node, reportedTimeouts);
                 foreach (var output in node.Outputs)
-                    if (node.ShowsRoute(output.Route, showReject, showDeadline) && nodesById.TryGetValue(output.To, out var next)) Visit(next, node);
+                    if (node.ShowsRoute(output.Route, showReject, showDeadline) && nodesById.TryGetValue(output.To, out var next))
+                        Visit(next, node, reportedTimeouts + (cyclicTimeouts.Contains(output) ? 1 : 0));
                 visiting.Remove(node);
             }
         }
         return errors;
+
+        bool LeadsBackTo(WorkflowNode target, WorkflowNode source)
+        {
+            var pending = new Stack<WorkflowNode>();
+            var seen = new HashSet<WorkflowNode>();
+            pending.Push(target);
+            while (pending.TryPop(out var node))
+            {
+                if (node == source) return true;
+                if (!seen.Add(node)) continue;
+                foreach (var output in node.Outputs)
+                    if (node.ShowsRoute(output.Route, showReject, showDeadline) && nodesById.TryGetValue(output.To, out var next))
+                        pending.Push(next);
+            }
+            return false;
+        }
 
         void CheckTerminalNodes(WorkflowNodeKind kind, string label)
         {

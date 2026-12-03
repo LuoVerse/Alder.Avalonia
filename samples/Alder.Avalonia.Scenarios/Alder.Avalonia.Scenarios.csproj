@@ -5,7 +5,7 @@
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
     <AlderProject Condition="'$(AlderProject)' == ''">../../src/Alder.Avalonia/Alder.Avalonia.csproj</AlderProject>
-    <AlderPackageVersion Condition="'$(AlderPackageVersion)' == '' and !Exists('$(AlderProject)')">2.0.4</AlderPackageVersion>
+    <AlderPackageVersion Condition="'$(AlderPackageVersion)' == '' and !Exists('$(AlderProject)')">2.0.5</AlderPackageVersion>
   </PropertyGroup>
   <ItemGroup>
     <PackageReference Include="Avalonia.Desktop" Version="12.2.0" />

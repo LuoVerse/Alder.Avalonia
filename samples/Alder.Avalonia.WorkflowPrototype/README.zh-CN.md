@@ -6,20 +6,34 @@
 
 ## 在 Gallery 中设计模板
 
-打开「数据视图 → 工作流编辑器」。预置的费用审批模板判断金额是否达到 50,000 元，满足时流转到「财务会签」，否则由部门经理审批。财务会签正常完成后进入抄送，超过 24 小时转给部门经理。在节点属性的「审批时限」中可以修改小时数、超时处理和目标节点。
+打开「数据视图 → 工作流编辑器」，在「导入 JSON」旁选择「请假申请」「费用报销」「出差费用申请」或「借款申请」。各示例保留本次会话的编辑内容和最近保存的草稿。请假示例先判断是否带薪假，再在满足路径上判断请假天数是否大于 7。超过 7 天的带薪假进入人事会签。无薪假及不超过 7 天的带薪假进入指定人员审批。
 
 按住鼠标左键拖动画布空白处即可平移。按住 Ctrl 滚动鼠标滚轮可围绕指针缩放，也可在画布下方输入百分比或用加减按钮调整。按 Ctrl+0（macOS 为 ⌘+0）适应画布。缩放后画布仍隐藏滚动条。小地图默认展开，显示实际流程图和当前视口，点击可定位，拖动视口框可平移画布。
 
 画布在流程四周各预留 512 个画布单位，添加或移动节点时可向四个方向继续扩展。「适应画布」聚焦流程图。小地图会显示完整流程和当前视口，平移到已有节点之外时也会同步更新。保存的模板中，`x` 和 `y` 坐标可以为负数。
 
-点击顶部的「检查模板」，从开始节点沿画布上的分支播放流转动画。动画经过的节点和连线会保持高亮，直到修改草稿或再次检查。检查遇到错误时会停止，展开节点属性，并将出错节点移到剩余画布的中央。画布右下角显示检查结果。检查使用草稿结构和宿主绑定的目录。
+点击顶部的「校验工作流」，从开始节点沿画布上的分支播放流转动画。播放前如需调整视野，画布会平滑缩放或平移。范围较大的工作流会优先清晰显示开始节点。动画经过的节点和连线会保持高亮，直到修改草稿或再次校验。遇到错误时会停止，展开节点属性，并将出错节点移到剩余画布的中央。画布右下角显示校验结果。校验使用草稿结构和宿主绑定的目录。
 
 1. 从画布左上角的节点库拖出节点类型，在目标位置松开即可创建节点。用这个方式放置开始、条件分支、会签审批、抄送和结束节点。点击节点图标展开节点库，点击齿轮图标展开节点属性。紧凑窗口中，拖出节点类型后会显示画布，在目标位置松开即可。选中节点后可在右侧属性栏改名，也可在画布上拖动节点。把开始节点的下一步设为条件节点。
-2. 「审批」节点从人员或角色目录中选择一个对象。「会签」节点可以选择多个同类型对象。在会签节点切换到「角色」并勾选「财务角色」。切换目录会清空原来的会签对象，可以通过撤销恢复。在抄送节点选择人员或角色。将会签连接到抄送，再将抄送连接到结束。
-3. 在条件节点的「条件判断配置」选择「金额 ≥ 50000 元」，分别为满足和不满足的情况选择目标节点。需要多条条件线、条件组合、优先级或出线编码时，打开「高级分支配置」。
-4. 点击「保存」将快照交给 Gallery ViewModel。标题栏可检查模板、撤销和重做当前草稿的编辑。未完成的模板也可保存。点击「导出」可将草稿写入 JSON 文件。
+2. 常规审批使用 24 小时「直接同意」。人事角色会签正常完成时进入抄送，48 小时超时则沿独立的 `Timeout` 出线转给备用审批人。备用审批专用于该路径，使用 24 小时「继续等待」。三条同意出线汇入同一个抄送节点。抄送对象可在人员和角色目录间切换，抄送完成后进入结束节点。
+3. 在两个条件节点中分别编辑字段、比较关系、比较值和两条出线目标。选择「请假天数」、选「大于」、输入 `7` 后可直接保存或导出。大于比较下，6.5 和 7 走「不满足」，7.5 走「满足」。
+4. 「保存」保留草稿，「重开已保存的 JSON」从本次会话恢复草稿。「导出」只写入通过完整性检查的模板，「导入 JSON」可在新进程读取文件。示例目录使用固定 ID，例如 `person.zhou` 和 `role.hr`，回读时按 ID 匹配。
 
-独立示例使用同一份费用模板，将最近一次保存的 JSON 保存在当前会话内存中。可从仓库根目录运行 `dotnet run --project samples/Alder.Avalonia.WorkflowPrototype`。
+保存、导出和「校验工作流」遇到没有连线的非开始或结束节点时，会展开该节点的属性并平滑聚焦，画布下方显示校验错误。保存仍交付草稿快照。设置连线并补齐节点配置，或删除空节点后，可再次导出。
+
+独立费用审批示例演示高级分支编辑，并将最近一次保存的 JSON 存在当前会话内存中。可从仓库根目录运行 `dotnet run --project samples/Alder.Avalonia.WorkflowPrototype`。
+
+### 费用申请示例
+
+先从下拉框选择具体费用申请。部门领导同意后，进入工作流中唯一的条件节点，用 `amountCny` 比较一次金额。「满足」依次经过财务、经理、董事长审批。「不满足」依次经过财务、总经理审批。等于门槛走「不满足」。
+
+| 费用类型 | 金额门槛 |
+| --- | ---: |
+| 费用报销 | 50,000 元 |
+| 出差费用申请 | 20,000 元 |
+| 借款申请 | 10,000 元 |
+
+两条路径都汇入同一个抄送节点，抄送出纳后结束。重新导出并导入这些示例时，Gallery 使用开始出线的稳定编码匹配费用示例。较早导出的多分支费用工作流可原样载入，校验会提示超出单条件二选一限制的节点。
 
 ## 最小接入
 
@@ -34,6 +48,9 @@
     UserDisplayMemberBinding="{CompiledBinding FullName, DataType={x:Type vm:WorkflowUser}}"
     RoleDisplayMemberBinding="{CompiledBinding RoleName, DataType={x:Type vm:WorkflowRole}}"
     ConditionalTypes="{CompiledBinding Fields}"
+    ShowAdvancedBranchConfiguration="False"
+    AllowedTimeoutActions="{CompiledBinding TimeoutActions}"
+    RestrictTimeoutTargetsToApprovals="True"
     ShowRejectRoutes="False" ShowApprovalDeadlines="True" />
 ```
 
@@ -45,16 +62,18 @@ public IReadOnlyList<WorkflowRole> Roles { get; } =
     [new("role.finance", "财务角色"), new("role.applicant-department-head", "申请人部门负责人")];
 public IReadOnlyList<WorkflowConditionOption> Fields { get; } =
 [
-    new("amountCny", "金额", WorkflowConditionValueKind.Number) { Unit = "元" },
-    new("duration", "时长", WorkflowConditionValueKind.Number) { Unit = "小时" },
-    new("quantity", "数量", WorkflowConditionValueKind.Number) { Unit = "件" }
+    new("paidLeave", "是否带薪假", WorkflowConditionValueKind.Enum)
+        { Options = [new("yes", "是"), new("no", "否")] },
+    new("leaveDays", "请假天数", WorkflowConditionValueKind.Number) { Unit = "天" }
 ];
+public IReadOnlyList<WorkflowTimeoutAction> TimeoutActions { get; } =
+    [WorkflowTimeoutAction.AutoApprove, WorkflowTimeoutAction.Wait, WorkflowTimeoutAction.RouteToNode];
 
 // 在 ViewModel 构造函数中初始化
-Workflow = new AlderWorkflowDefinition(Guid.NewGuid(), "费用审批", [], [])
+Workflow = new AlderWorkflowDefinition(Guid.NewGuid(), "请假审批", [], [])
 {
     TemplateVersion = "v1.0",
-    BusinessProcess = "费用报销"
+    BusinessProcess = "请假申请"
 };
 SaveCommand = ReactiveCommand.Create<AlderWorkflowDefinition>(snapshot => { savedJson = snapshot.ToJson(); });
 
@@ -68,13 +87,27 @@ Workflow = AlderWorkflowDefinition.FromJson(savedJson);
 
 工具栏只读展示宿主绑定的 `Name` 和可选的 `TemplateVersion`。可选的 `BusinessProcess` 显示在下一行，与流程名称左对齐。JSON 将这两项附加信息保存为 `templateVersion` 和 `businessProcess`。
 
-绑定 `ExportCommand` 后，标题栏会显示「导出」。命令接收编辑器实例，宿主可调用 `GetWorkflow()` 获取当前快照，并通过窗口的文件服务导出。
+绑定 `ExportCommand` 后，标题栏会显示「导出」。有未接入的空节点时，编辑器定位该节点并拦截导出。其余完整性规则可由宿主使用 `ValidateWorkflow()` 检查。命令接收编辑器实例，可调用 `GetWorkflow()` 获取当前快照，再通过窗口的文件服务写出 JSON。宿主可通过 `SaveCommand` 或 `GetWorkflow()` 保存草稿。
 
 `ShowRejectRoutes` 和 `ShowApprovalDeadlines` 默认均为 `true`。示例隐藏拒绝出口并显示审批时限。宿主也可以同时关闭两项，只显示正常流转。已有的拒绝和超时配置会随快照保留。
 
-启用时限后，`deadline.hours` 保存 1 至 720 的整数小时。`deadline.action` 为 `RouteToNode` 时，宿主读取同一审批节点上 `route` 为 `Timeout` 的出线，以 `to` 的节点 ID 作为超时目标。正常流转由独立的 `Approve` 出线表示。关闭时限或切换处理方式后，草稿会保留原超时出线供下次编辑；只有启用时限且选中 `RouteToNode` 时该出线才生效。
+| 宿主属性 | 默认值 | 行为 |
+| --- | --- | --- |
+| `ShowAdvancedBranchConfiguration` | `true` | 设为 `false` 后，每个条件节点只编辑一个比较条件和「满足」「不满足」两条出线。打开超出限制的模板时，编辑器在对应节点提示并保留分支数据，由宿主处理。未填完整的单条件草稿仍可编辑。 |
+| `AllowedTimeoutActions` | `null` | 按顺序提供可选策略。修改选项时替换列表。新建审批使用该节点类型支持的第一项，空列表使新建审批的时限保持关闭。已有策略不在列表时保留原值并提示。 |
+| `RestrictTimeoutTargetsToApprovals` | `false` | 设为 `true` 后，`RouteToNode` 仅能选择其它单人审批或会签节点。工作流检查会在超时出线的源节点提示目标缺失、无效或形成循环。 |
 
-启用时限并选择「结束流程」时，`deadline.action` 保存为 `Return`，编辑器通过 `Reject` 出线自动连接唯一的结束节点。完整模板需要一个开始节点和一个结束节点。旧模板中的多个结束节点仍可编辑，检查模板时会提示处理重复节点。
+`deadline.hours` 保存 1 至 720 的整数小时。只有启用时限时，宿主才处理 `deadline.action`。计时、到期判断、待办与派单由宿主负责。
+
+| `deadline.action` | 超时处理 |
+| --- | --- |
+| `AutoApprove` | 直接同意，沿正常的 `Approve` 出线继续。 |
+| `Wait` | 继续等待。已有的 `Remind` 策略会提醒后继续等待。 |
+| `RouteToNode` | 走独立的 `Timeout` 出线，`to` 指定目标节点 ID。 |
+
+关闭时限或切换处理方式后，草稿可以保留超时出线。只有启用时限且选中 `RouteToNode` 时，该出线才生效。
+
+启用时限并选择「结束流程」时，`deadline.action` 保存为 `Return`，编辑器通过 `Reject` 出线自动连接唯一的结束节点。完整模板需要一个开始节点和一个结束节点。旧模板中的多个结束节点仍可编辑，校验工作流时会提示处理重复节点。
 
 ## 稳定编码和 JSON
 
@@ -83,4 +116,7 @@ Workflow = AlderWorkflowDefinition.FromJson(savedJson);
 - 单人审批节点使用 `approvalType`（`User` 或 `role`）和 `approvalObject`，例如 `{"approvalType":"role","approvalObject":{"Id":"role.finance","Name":"财务角色"}}`。会签节点也在节点上保存一个 `approvalType`，`signers` 直接存放对应类型的 `{Id, Name}` 对象，例如 `{"kind":"Countersign","approvalType":"role","signers":[{"Id":"role.finance","Name":"财务角色"}]}`。每个角色仍保存为一条引用。宿主可从快照读取 `AlderWorkflowNode.ApprovalType`。草稿可以只设置类型。抄送继续使用 `copyRecipients`。
 - `UserKey` 和 `RoleKey` 分别读取目录对象的稳定 ID，以字符串写入 `Id`。`UserDisplayMemberBinding` 和 `RoleDisplayMemberBinding` 分别为选择器和导出的 `Name` 提供显示名。也可使用各自的 `DisplayMemberPath`，或直接绑定 `WorkflowAssigneeOption`。条目改名后按 ID 匹配。条目缺失时保留引用和最近的显示名称，并在选择器及校验结果中提示。
 - `ConditionalTypes` 可直接绑定带 `Unit` 和 `Options` 的 `WorkflowConditionOption`。现有字段目录也可继续使用 `ConditionalKey`、`ConditionalDisplayMemberPath`、`ConditionalValueKindMemberPath` 映射。自定义字段上的单位和枚举选项可分别通过 `ConditionalUnitMemberPath`、`ConditionalOptionsMemberPath` 映射。保留 `Auto`、`Number`、`Duration`、`DateTime` 和 `Text` 类型。
-- `ToJson()` 导出 `schemaVersion: 7`。`FromJson()` 也支持版本 1–6，会将同类型的旧会签对象转换为新结构。曾把人员和角色放在同一会签节点的旧模板需要先统一该节点的对象类型。节点描述保存在可选的 `description` 字段。已有定义中的 `approvalCategory` 会随 JSON 导入和导出保留。抄送节点的 `copyTiming` 可选择 `OnArrival`（到达时）或 `AfterPreviousNode`（前置节点完成时）。旧模板缺省时按 `OnArrival` 显示。旧节点的单个条件随对应的匹配出线恢复，旧版抄送文本保留为 `legacyRecipients`，供用户核对后重新选择。
+- 受限模式沿用同一套 JSON 结构。`Match` 出线的 `conditions` 保存一条比较，`Otherwise` 无条件。受限模式和可选策略是宿主配置，回读 JSON 时由宿主重新绑定。
+- 请假示例的 `long-leave` 出线保存 `{"operator":"Greater","fieldKey":"leaveDays","valueKind":"Number","value":7}`。数值 `7` 写为 JSON 数字。旧草稿中的空值与未知目录 ID 仍可读取并保留，目录缺失时显示原引用。
+- 新增策略值 `"Wait"` 和 `"AutoApprove"`，例如 `"deadline": {"enabled": true, "hours": 24, "action": "AutoApprove"}`。文件含其中任一策略便使用 `schemaVersion: 8`，需要 Alder.Avalonia 2.0.5 或支持 schema 8 的宿主读取器。其它文件仍导出 schema 7，Alder.Avalonia 2.0.4 可读取。新读取器支持 schema 1–8。原有超时枚举名称和数值保持兼容。
+- 旧版会签对象同属一个目录时可直接转换。混合人员和角色的旧会签节点需先统一类型。节点描述保存在 `description`，已有 `approvalCategory` 随导入导出保留。抄送节点的 `copyTiming` 支持 `OnArrival` 和 `AfterPreviousNode`，默认 `OnArrival`。旧节点的单个条件迁移到匹配出线，旧版抄送文本保留为 `legacyRecipients`。

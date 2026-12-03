@@ -24,19 +24,26 @@ public sealed partial class AlderWorkflowEditor
 
     private IReadOnlyList<WorkflowValidationIssue> ReadTemplateIssues() => workflow.FindIssues(
         attached && !catalogRefreshQueued ? sources : ReadAssigneeSources(observeLabels: false),
-        attached && !catalogRefreshQueued ? conditions : ReadConditionCatalog(), ShowRejectRoutes, ShowApprovalDeadlines);
+        attached && !catalogRefreshQueued ? conditions : ReadConditionCatalog(), ShowRejectRoutes, ShowApprovalDeadlines,
+        ShowAdvancedBranchConfiguration, AllowedTimeoutActions, RestrictTimeoutTargetsToApprovals);
+
+    private bool FocusUnconnectedEmptyNode()
+    {
+        if (workflow.FindUnconnectedEmptyNode() is not { } node) return false;
+        ResetTemplateCheck();
+        CompleteTemplateCheck(new(node, $"「{node.Name}」尚未接入流程。"));
+        return true;
+    }
 
     private void RunTemplateCheck()
     {
-        if (!checkNotice.IsAttachedToVisualTree()) return;
+        if (!checkNotice.IsAttachedToVisualTree() || FocusUnconnectedEmptyNode()) return;
         ResetTemplateCheck();
         if (singlePane && compactPane != WorkspacePane.Canvas)
         {
             ShowCompactPane(WorkspacePane.Canvas);
             UpdateLayout();
         }
-        FitCanvas();
-
         var issues = ReadTemplateIssues();
         var stages = PlanTemplateCheck(issues, out var failure);
         if (stages.Count == 0)
@@ -45,6 +52,7 @@ public sealed partial class AlderWorkflowEditor
             return;
         }
 
+        bool preparingViewport = PrepareCheckViewport();
         int index = 0;
         double stageStart = 0;
         long started = Stopwatch.GetTimestamp();
@@ -57,6 +65,12 @@ public sealed partial class AlderWorkflowEditor
         void Render(double elapsed)
         {
             if (checkTimer != timer) return;
+            if (preparingViewport)
+            {
+                stageStart = elapsed;
+                if (cancelCanvasFocus is not null) return;
+                preparingViewport = false;
+            }
             bool reduced = AlderMotion.GetReduced(this);
             while (index < stages.Count && (reduced || elapsed - stageStart >= stages[index].Duration))
             {
@@ -124,7 +138,7 @@ public sealed partial class AlderWorkflowEditor
             if (!ReferenceEquals(selected, node)) SelectNode(node);
             openInspectorForFailure?.Invoke(node);
         }
-        string message = failure?.Message ?? "模板检查通过";
+        string message = failure?.Message ?? "工作流校验通过";
         ((TextBlock)checkNotice.Content!).Text = message;
         checkNotice.Color = failure is null ? AlderStatusColor.Success : AlderStatusColor.Danger;
         checkNotice[!AlderChip.IconProperty] = new DynamicResourceExtension(failure is null ? "AlderIconCheckCircle" : "AlderIconWarning");

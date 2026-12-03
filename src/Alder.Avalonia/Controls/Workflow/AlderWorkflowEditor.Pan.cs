@@ -11,6 +11,7 @@ namespace Alder.Avalonia.Controls;
 
 public sealed partial class AlderWorkflowEditor
 {
+    private const double MinimumCheckZoom = .6;
     private readonly TranslateTransform canvasPanTransform = new();
     private readonly MatrixTransform canvasPaneTransform = new(Matrix.Identity);
     private readonly TranslateTransform canvasToolsPaneTransform = new();
@@ -51,11 +52,16 @@ public sealed partial class AlderWorkflowEditor
     {
         if ((e.KeyModifiers & KeyModifiers.Control) == 0)
         {
-            if (e.Delta != default) fit = false;
+            if (e.Delta != default)
+            {
+                InterruptCanvasFocus();
+                fit = false;
+            }
             return;
         }
         if (e.Delta.Y == 0) return;
         e.Handled = true;
+        InterruptCanvasFocus();
         ChangeZoom(zoom + (double)zoomField.Increment * e.Delta.Y, e.GetPosition(viewport));
     }
 
@@ -142,14 +148,14 @@ public sealed partial class AlderWorkflowEditor
 
     private readonly record struct CanvasFrame(Point Origin, double Scale, Point? ToolsOrigin, Vector DotPhase);
 
-    private CanvasFrame? CaptureCanvasFrame(Visual relativeTo, Control tools)
+    private CanvasFrame? CaptureCanvasFrame(Visual relativeTo, Control? tools = null)
     {
         if (canvas.TranslatePoint(canvas.ToCanvas(default), relativeTo) is not { } origin ||
             canvas.TranslatePoint(canvas.ToCanvas(new Point(1, 0)), relativeTo) is not { } atOne) return null;
-        return new CanvasFrame(origin, ((Vector)(atOne - origin)).Length, tools.TranslatePoint(default, relativeTo), CanvasPan - viewport.Offset);
+        return new CanvasFrame(origin, ((Vector)(atOne - origin)).Length, tools?.TranslatePoint(default, relativeTo), CanvasPan - viewport.Offset);
     }
 
-    private Action<double>? TweenCanvasToLayout(Visual relativeTo, Control tools, CanvasFrame? previous)
+    private Action<double>? TweenCanvasToLayout(Visual relativeTo, Control? tools, CanvasFrame? previous)
     {
         if (previous is not { Scale: > 0 } start || CaptureCanvasFrame(relativeTo, tools) is not { Scale: > 0 } end ||
             scaledCanvas.TranslatePoint(default, relativeTo) is not { } pivot) return null;
@@ -187,17 +193,64 @@ public sealed partial class AlderWorkflowEditor
         UpdateCanvasDotPhase();
     }
 
-    private void CenterCanvasOn(WorkflowNode node)
+    private bool PrepareCheckViewport()
+    {
+        double width = viewport.Bounds.Width - libraryInset, height = viewport.Bounds.Height;
+        if (width <= 14 || height <= 12) return false;
+        double readableScale = CheckNodeScale(width, height);
+        var visible = new Rect(libraryInset, 0, width, height);
+        if (cancelCanvasFocus is null && zoom >= readableScale &&
+            canvas.TranslatePoint(canvas.ToCanvas(canvas.ContentExtent.TopLeft), viewport) is { } first &&
+            canvas.TranslatePoint(canvas.ToCanvas(canvas.ContentExtent.BottomRight), viewport) is { } last &&
+            visible.Contains(new Rect(first, last))) return false;
+
+        var previous = AlderMotion.GetReduced(this) ? null : CaptureCanvasFrame(this);
+        if (FitScale() >= readableScale || workflow.StartNode is not { } start)
+        {
+            FitCanvas();
+            viewport.UpdateLayout();
+            PositionFittedCanvas();
+        }
+        else
+        {
+            // Keep the entry node legible when the whole diagram is too wide or tall to fit at this scale.
+            ResetCanvasPaneMotion();
+            FinishCanvasPan();
+            fit = false;
+            SetZoom(readableScale);
+            viewport.UpdateLayout();
+            CenterCanvasOn(start, includeNearbyNodes: true);
+        }
+        if (TweenCanvasToLayout(this, tools: null, previous) is not { } move) return false;
+        AnimateCanvasFocus(this, move);
+        return cancelCanvasFocus is not null;
+    }
+
+    private static double CheckNodeScale(double width, double height) =>
+        Math.Min(MinimumCheckZoom, Math.Min(width / (WorkflowCanvas.NodeWidth + 24), height / (WorkflowCanvas.NodeHeight + 24)));
+
+    private void CenterCanvasOn(WorkflowNode node, bool includeNearbyNodes = false)
     {
         double width = viewport.Bounds.Width - libraryInset;
         if (width <= 0 || viewport.Bounds.Height <= 0) return;
-        double scale = Math.Min(zoom, width / (WorkflowCanvas.NodeWidth + 24));
-        if (scale < zoom)
+        double height = viewport.Bounds.Height;
+        double scale = Math.Min(Math.Max(zoom, CheckNodeScale(width, height)),
+            Math.Min(width / (WorkflowCanvas.NodeWidth + 24), height / (WorkflowCanvas.NodeHeight + 24)));
+        if (scale != zoom)
         {
             SetZoom(scale);
             viewport.UpdateLayout();
         }
         var center = node.Position + new Vector(WorkflowCanvas.NodeWidth / 2, WorkflowCanvas.NodeHeight / 2);
+        if (includeNearbyNodes)
+        {
+            // Aim toward the diagram's center as far as the available area can go while keeping the entry in view.
+            double horizontal = Math.Max(0, (width / zoom - WorkflowCanvas.NodeWidth) / 2 - 12);
+            double vertical = Math.Max(0, (height / zoom - WorkflowCanvas.NodeHeight) / 2 - 12);
+            var diagram = canvas.ContentExtent.Center;
+            center = new Point(Math.Clamp(diagram.X, center.X - horizontal, center.X + horizontal),
+                Math.Clamp(diagram.Y, center.Y - vertical, center.Y + vertical));
+        }
         if (canvas.TranslatePoint(canvas.ToCanvas(center), viewport) is { } position)
             SetCanvasPan(CanvasPan + (Vector)(new Point(libraryInset + width / 2, viewport.Bounds.Height / 2) - position));
     }
@@ -212,7 +265,14 @@ public sealed partial class AlderWorkflowEditor
     {
         if (cancelCanvasFocus is null) return;
         var from = canvas.TranslatePoint(default, viewport);
+        double visibleZoom = zoom * canvasPaneTransform.Matrix.M11;
         ResetCanvasPaneMotion();
+        fit = false;
+        if (visibleZoom != zoom)
+        {
+            SetZoom(visibleZoom);
+            viewport.UpdateLayout();
+        }
         if (from is { } previous && canvas.TranslatePoint(default, viewport) is { } settled)
             SetCanvasPan(CanvasPan + (Vector)(previous - settled));
     }

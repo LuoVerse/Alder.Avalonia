@@ -102,8 +102,15 @@ public sealed partial class AlderWorkflowEditor
         base.OnPropertyChanged(change);
         if (change.Property == WorkflowProperty && !publishing)
             ApplyWorkflow(change.GetNewValue<AlderWorkflowDefinition?>());
-        else if (change.Property == ShowRejectRoutesProperty || change.Property == ShowApprovalDeadlinesProperty)
+        else if (change.Property == ShowRejectRoutesProperty || change.Property == ShowApprovalDeadlinesProperty ||
+            change.Property == ShowAdvancedBranchConfigurationProperty || change.Property == AllowedTimeoutActionsProperty ||
+            change.Property == RestrictTimeoutTargetsToApprovalsProperty)
         {
+            if (change.Property == ShowAdvancedBranchConfigurationProperty)
+            {
+                advancedCondition = null;
+                inspectedOutput = null;
+            }
             if (attached) { UpdateCanvas(); BuildInspector(); }
         }
         else if (change.Property == SaveCommandProperty)

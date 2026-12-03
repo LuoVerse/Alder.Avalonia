@@ -122,6 +122,6 @@ public sealed record AlderWorkflowCondition(WorkflowConditionOperator Operator, 
 /// <summary>The deadline and timeout behavior of an approval node.</summary>
 /// <param name="Enabled">Whether the deadline applies. Drafts retain configured destinations when the deadline is disabled.</param>
 /// <param name="Hours">The deadline in hours.</param>
-/// <param name="Action">The host's timeout policy. RouteToNode uses the node's Timeout edge. Return links the node to the sole end node using its Reject edge.</param>
+/// <param name="Action">The host's timeout policy. RouteToNode uses the node's Timeout edge, AutoApprove follows Approve, and Return uses Reject to reach the sole end node.</param>
 /// <param name="Escalation">The recipient when the timeout action escalates.</param>
 public sealed record AlderWorkflowDeadline(bool Enabled, int Hours, WorkflowTimeoutAction Action, AlderWorkflowAssignee? Escalation = null);

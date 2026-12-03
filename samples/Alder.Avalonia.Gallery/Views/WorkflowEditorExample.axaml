@@ -2,17 +2,29 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:alder="using:Alder.Avalonia.Controls"
              xmlns:gallery="using:Alder.Avalonia.Gallery.Controls"
-             xmlns:conv="using:Avalonia.Data.Converters"
              xmlns:vm="using:Alder.Avalonia.Gallery.ViewModels"
              x:Class="Alder.Avalonia.Gallery.Views.WorkflowEditorExample"
              x:DataType="vm:WorkflowEditorViewModel">
-  <gallery:ExampleCard x:Name="SampleUsage" Title="{DynamicResource GalleryText.Usage}">
+  <gallery:ExampleCard x:Name="SampleUsage" Title="{DynamicResource GalleryText.WorkflowEditorExampleTitle}">
     <gallery:ExampleCard.Preview>
       <Grid RowDefinitions="Auto,*" RowSpacing="10">
-        <alder:AlderTextBlock Text="{CompiledBinding Status}" TextWrapping="Wrap"
-                             IsVisible="{CompiledBinding Status, Converter={x:Static conv:StringConverters.IsNotNullOrEmpty}}"
-                             Foreground="{DynamicResource AlderMuted}" AutomationProperties.LiveSetting="Polite" />
-        <alder:AlderWorkflowEditor Grid.Row="1" Height="756" Workflow="{CompiledBinding Workflow, Mode=TwoWay}"
+        <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8">
+          <alder:AlderTextBlock Text="{CompiledBinding Status}" TextWrapping="Wrap" VerticalAlignment="Center"
+                               Foreground="{DynamicResource AlderMuted}" AutomationProperties.LiveSetting="Polite" />
+          <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="6">
+            <alder:AlderSelect x:Name="RequestType" MinWidth="132" VerticalAlignment="Center"
+                               AutomationProperties.Name="{DynamicResource GalleryText.WorkflowEditorApplicationType}"
+                               ItemsSource="{CompiledBinding ExampleKinds}" TextSelector="{CompiledBinding ExampleCaption}"
+                               SelectedItem="{CompiledBinding Example, Mode=TwoWay}" />
+            <alder:AlderButton Size="Small" Variant="Ghost"
+                               Command="{CompiledBinding ImportCommand}" CommandParameter="{CompiledBinding #Editor}"
+                               Content="{DynamicResource GalleryText.WorkflowEditorImport}" />
+            <alder:AlderButton Size="Small" Variant="Ghost"
+                               IsVisible="{CompiledBinding HasSavedDraft}" Command="{CompiledBinding ReopenCommand}"
+                               Content="{DynamicResource GalleryText.WorkflowEditorReopenJson}" />
+          </StackPanel>
+        </Grid>
+        <alder:AlderWorkflowEditor x:Name="Editor" Grid.Row="1" Height="756" Workflow="{CompiledBinding Workflow, Mode=TwoWay}"
                                    SaveCommand="{CompiledBinding SaveCommand}"
                                    ExportCommand="{CompiledBinding ExportCommand}"
                                    UserItems="{CompiledBinding Users}" RoleItems="{CompiledBinding Roles}"
@@ -20,6 +32,9 @@
                                    UserDisplayMemberBinding="{CompiledBinding UserName, DataType={x:Type vm:WorkflowEditorUser}}"
                                    RoleDisplayMemberBinding="{CompiledBinding RoleName, DataType={x:Type vm:WorkflowEditorRole}}"
                                    ConditionalTypes="{CompiledBinding Conditions}"
+                                   ShowAdvancedBranchConfiguration="False"
+                                   AllowedTimeoutActions="{CompiledBinding TimeoutActions}"
+                                   RestrictTimeoutTargetsToApprovals="True"
                                    ShowRejectRoutes="False" ShowApprovalDeadlines="True" />
       </Grid>
     </gallery:ExampleCard.Preview>

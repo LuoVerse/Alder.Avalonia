@@ -9,7 +9,7 @@ namespace Alder.Avalonia.Controls;
 /// <summary>Converts workflow definitions to and from the versioned JSON format used by the editor.</summary>
 internal static class WorkflowPersistence
 {
-    private const int Version = 7;
+    private const int ExtendedTimeoutVersion = 8;
 
     public static AlderWorkflowDefinition Capture(WorkflowGraph workflow, WorkflowAssigneeSources? sources = null)
     {
@@ -60,7 +60,9 @@ internal static class WorkflowPersistence
             edges.Add(new(source, WorkflowRoute.Match, Guid.Empty, "match", WorkflowGraph.PortName(WorkflowRoute.Match),
                 Conditions: [ToConditionFile(rule)]));
 
-        return new WorkflowFile(Version, definition.Id, definition.Name, definition.Nodes.Select(node =>
+        int version = definition.Nodes.Any(node => node?.Deadline?.Action is WorkflowTimeoutAction.Wait or WorkflowTimeoutAction.AutoApprove)
+            ? ExtendedTimeoutVersion : 7;
+        return new WorkflowFile(version, definition.Id, definition.Name, definition.Nodes.Select(node =>
             node is null ? null! : ToNodeFile(node)).ToArray(),
             edges.ToArray(), definition.TemplateVersion, definition.BusinessProcess);
     }
@@ -114,7 +116,7 @@ internal static class WorkflowPersistence
     {
         if (file is null || file.Id == Guid.Empty || file.Name is null || file.Nodes is null || file.Edges is null)
             throw new InvalidDataException("工作流文件缺少基本数据。");
-        if (file.SchemaVersion is < 1 or > Version)
+        if (file.SchemaVersion is < 1 or > ExtendedTimeoutVersion)
             throw new InvalidDataException($"不支持工作流文件版本 {file.SchemaVersion}。");
 
         var workflow = new WorkflowGraph
@@ -296,6 +298,7 @@ internal static class WorkflowPersistence
         {
             if (deadline.Hours is < 1 or > 720 || !Enum.IsDefined(deadline.Action) ||
                 version < 5 && deadline.Action == WorkflowTimeoutAction.RouteToNode ||
+                version < ExtendedTimeoutVersion && deadline.Action is (WorkflowTimeoutAction.Wait or WorkflowTimeoutAction.AutoApprove) ||
                 node.Kind == WorkflowNodeKind.Countersign && (deadline.Action == WorkflowTimeoutAction.Escalate || deadline.Escalation is not null))
                 throw new InvalidDataException("审批时限配置无效。");
             node.Hours = deadline.Hours;

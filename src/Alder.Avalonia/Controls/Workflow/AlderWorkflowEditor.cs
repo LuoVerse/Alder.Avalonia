@@ -36,11 +36,32 @@ public sealed partial class AlderWorkflowEditor : UserControl
     public static readonly StyledProperty<bool> ShowApprovalDeadlinesProperty =
         AvaloniaProperty.Register<AlderWorkflowEditor, bool>(nameof(ShowApprovalDeadlines), true);
 
+    /// <summary>Identifies the <see cref="ShowAdvancedBranchConfiguration"/> property.</summary>
+    public static readonly StyledProperty<bool> ShowAdvancedBranchConfigurationProperty =
+        AvaloniaProperty.Register<AlderWorkflowEditor, bool>(nameof(ShowAdvancedBranchConfiguration), true);
+
+    /// <summary>Identifies the <see cref="AllowedTimeoutActions"/> property.</summary>
+    public static readonly StyledProperty<IReadOnlyList<WorkflowTimeoutAction>?> AllowedTimeoutActionsProperty =
+        AvaloniaProperty.Register<AlderWorkflowEditor, IReadOnlyList<WorkflowTimeoutAction>?>(nameof(AllowedTimeoutActions));
+
+    /// <summary>Identifies the <see cref="RestrictTimeoutTargetsToApprovals"/> property.</summary>
+    public static readonly StyledProperty<bool> RestrictTimeoutTargetsToApprovalsProperty =
+        AvaloniaProperty.Register<AlderWorkflowEditor, bool>(nameof(RestrictTimeoutTargetsToApprovals));
+
     /// <summary>Shows approval rejection outputs and includes them in completeness checks. Existing outputs are retained when hidden.</summary>
     public bool ShowRejectRoutes { get => GetValue(ShowRejectRoutesProperty); set => SetValue(ShowRejectRoutesProperty, value); }
 
     /// <summary>Shows deadline settings and enables deadlines on newly created approvals.</summary>
     public bool ShowApprovalDeadlines { get => GetValue(ShowApprovalDeadlinesProperty); set => SetValue(ShowApprovalDeadlinesProperty, value); }
+
+    /// <summary>Allows multiple branch outputs and comparison groups. When false, only a single comparison with Match and Otherwise outputs can be edited.</summary>
+    public bool ShowAdvancedBranchConfiguration { get => GetValue(ShowAdvancedBranchConfigurationProperty); set => SetValue(ShowAdvancedBranchConfigurationProperty, value); }
+
+    /// <summary>Supplies the selectable deadline policies in order. Null allows every policy supported by the node type. Replace the list to change the options.</summary>
+    public IReadOnlyList<WorkflowTimeoutAction>? AllowedTimeoutActions { get => GetValue(AllowedTimeoutActionsProperty); set => SetValue(AllowedTimeoutActionsProperty, value); }
+
+    /// <summary>Limits RouteToNode timeout destinations to other single approvals and countersignatures.</summary>
+    public bool RestrictTimeoutTargetsToApprovals { get => GetValue(RestrictTimeoutTargetsToApprovalsProperty); set => SetValue(RestrictTimeoutTargetsToApprovalsProperty, value); }
 
     /// <summary>Gets or sets the loaded definition. Two-way bindings receive edits and completed node drags.</summary>
     public AlderWorkflowDefinition? Workflow { get => GetValue(WorkflowProperty); set => SetValue(WorkflowProperty, value); }
@@ -48,7 +69,7 @@ public sealed partial class AlderWorkflowEditor : UserControl
     /// <summary>Invoked by the Save button with the current <see cref="AlderWorkflowDefinition"/> as its parameter.</summary>
     public ICommand? SaveCommand { get => GetValue(SaveCommandProperty); set => SetValue(SaveCommandProperty, value); }
 
-    /// <summary>Shows an Export action that invokes the host command with this editor as its parameter.</summary>
+    /// <summary>Shows an Export action with this editor as its command parameter. Unconnected empty nodes must be resolved before the command is invoked.</summary>
     public ICommand? ExportCommand { get => GetValue(ExportCommandProperty); set => SetValue(ExportCommandProperty, value); }
 
     private readonly WorkflowCanvas canvas = new() { Name = "WorkflowCanvas" };
@@ -90,6 +111,7 @@ public sealed partial class AlderWorkflowEditor : UserControl
         saveButton.Click += (_, _) =>
         {
             if (catalogRefreshQueued) saveButton.CommandParameter = GetWorkflow();
+            FocusUnconnectedEmptyNode();
         };
         zoomField.Classes.Add("workflow-zoom");
         AutomationProperties.SetName(zoomField, "画布缩放");
@@ -488,9 +510,20 @@ public sealed partial class AlderWorkflowEditor : UserControl
             _ => $"新{WorkflowCanvas.KindName(kind)}节点"
         }, position)
         {
-            HasDeadline = ShowApprovalDeadlines,
             SignerKind = kind == WorkflowNodeKind.Countersign ? sources.DefaultSignerKind : null
         };
+        if (node.IsApproval)
+        {
+            var actions = TimeoutActions(node);
+            node.HasDeadline = ShowApprovalDeadlines && actions.Length > 0;
+            if (actions.Length > 0) node.TimeoutAction = actions[0];
+            if (node.UsesTimeoutOutput) node.EnsureOutput(WorkflowRoute.Timeout);
+        }
+        else if (kind == WorkflowNodeKind.Condition && !ShowAdvancedBranchConfiguration)
+        {
+            node.EnsureOutput(WorkflowRoute.Match);
+            node.EnsureOutput(WorkflowRoute.Otherwise);
+        }
         if (selected is { ContinuationRoute: { } route } previous && kind != WorkflowNodeKind.Start)
         {
             var output = previous.EnsureOutput(route);

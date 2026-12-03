@@ -17,8 +17,14 @@ public sealed partial class AlderWorkflowEditor
 
     private void BuildCondition(StackPanel body, WorkflowNode node)
     {
-        bool simple = SupportsSingleCondition(node);
-        if (simple && !ReferenceEquals(advancedCondition, node))
+        bool simple = node.SupportsSingleCondition;
+        if (!ShowAdvancedBranchConfiguration && !simple)
+        {
+            AddSection(body, "条件判断配置");
+            body.Children.Add(Text(node.SingleConditionIssue, 12, "AlderDangerInk", wrap: true));
+            return;
+        }
+        if (simple && (!ShowAdvancedBranchConfiguration || !ReferenceEquals(advancedCondition, node)))
         {
             inspectedOutput = null;
             UpdateInspectedOutput();
@@ -26,13 +32,16 @@ public sealed partial class AlderWorkflowEditor
             body.Children.Add(Separator());
             var heading = new Grid { ColumnDefinitions = new("*,Auto"), ColumnSpacing = 6 };
             Place(heading, Text("条件判断配置", 13, weight: FontWeight.SemiBold), 0);
-            var advanced = Action("高级分支配置", ButtonVariant.Ghost, "AlderIconGear", () =>
+            if (ShowAdvancedBranchConfiguration)
             {
-                advancedCondition = node;
-                BuildInspector();
-            });
-            StyleWorkspaceAction(advanced);
-            Place(heading, advanced, 1);
+                var advanced = Action("高级分支配置", ButtonVariant.Ghost, "AlderIconGear", () =>
+                {
+                    advancedCondition = node;
+                    BuildInspector();
+                });
+                StyleWorkspaceAction(advanced);
+                Place(heading, advanced, 1);
+            }
             body.Children.Add(heading);
             BuildSingleCondition(body, node);
             return;
@@ -53,16 +62,6 @@ public sealed partial class AlderWorkflowEditor
         }
         BuildAdvancedCondition(body, node);
     }
-
-    private static bool SupportsSingleCondition(WorkflowNode node) =>
-        node.Outputs.Count(output => output.Route == WorkflowRoute.Match) <= 1 &&
-        node.Outputs.Count(output => output.Route == WorkflowRoute.Otherwise) <= 1 &&
-        node.Outputs.All(output => output.Route switch
-        {
-            WorkflowRoute.Match => output.Rules.Count <= 1,
-            WorkflowRoute.Otherwise => output.Rules.Count == 0,
-            _ => false
-        });
 
     private void BuildSingleCondition(StackPanel body, WorkflowNode node)
     {
@@ -299,12 +298,18 @@ public sealed partial class AlderWorkflowEditor
 
     private Control OutputTargetPicker(WorkflowNode from, WorkflowRoute route, Guid current, Action<Guid> change)
     {
-        var candidates = workflow.Nodes.Where(node => node != from &&
-            (route == WorkflowRoute.Reject ? node.Kind == WorkflowNodeKind.End : node.Kind != WorkflowNodeKind.Start)).ToArray();
+        bool approvalsOnly = route == WorkflowRoute.Timeout && RestrictTimeoutTargetsToApprovals;
+        var candidates = workflow.Nodes.Where(node => route switch
+        {
+            WorkflowRoute.Reject => node != from && node.Kind == WorkflowNodeKind.End,
+            WorkflowRoute.Timeout => from.CanRouteTimeoutTo(node, approvalsOnly),
+            _ => node != from && node.Kind != WorkflowNodeKind.Start
+        }).ToArray();
         var repeatedNames = candidates.GroupBy(node => node.Name).Where(group => group.Count() > 1).Select(group => group.Key).ToHashSet();
         var options = candidates.Select(node => new WorkflowTargetOption(node.Id,
             repeatedNames.Contains(node.Name) ? $"{node.Name}（{node.Id}）" : node.Name, node.Kind)).ToList();
-        if (current != Guid.Empty && options.All(option => option.Id != current))
+        bool unavailable = current != Guid.Empty && options.All(option => option.Id != current);
+        if (unavailable && !approvalsOnly)
             options.Add(new(current, $"不可用（{current}）", null));
 
         var template = new FuncDataTemplate<WorkflowTargetOption>((option, _) =>
@@ -317,7 +322,9 @@ public sealed partial class AlderWorkflowEditor
             ItemsSource = options, SelectedItem = options.FirstOrDefault(option => option.Id == current), Variant = InputVariant.Secondary,
             ItemTemplate = template, SelectionTemplate = template,
             TextSelector = item => (item as WorkflowTargetOption)?.Label, FullWidth = true, ShowClearButton = true,
-            PlaceholderText = route == WorkflowRoute.Reject ? "请选择结束节点" : "请选择节点"
+            PlaceholderText = approvalsOnly
+                ? unavailable ? $"不可用（{workflow.Nodes.FirstOrDefault(node => node.Id == current)?.Name ?? current.ToString()}）" : "请选择另一审批节点"
+                : route == WorkflowRoute.Reject ? "请选择结束节点" : "请选择节点"
         };
         picker.SelectionChanged += (_, e) =>
         {

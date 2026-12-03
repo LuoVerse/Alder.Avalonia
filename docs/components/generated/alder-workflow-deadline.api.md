@@ -34,7 +34,7 @@ Defaults and binding modes come from Avalonia registration, before theme or styl
 
 | Property / 属性 | Type / 类型 | Access / 访问 | Default / 默认值 | Binding / 绑定 | Notes / 说明 |
 | --- | --- | --- | --- | --- | --- |
-| `Action` | [`WorkflowTimeoutAction`](../enums.md#workflowtimeoutaction) | Init | — | — | The host's timeout policy. RouteToNode uses the node's Timeout edge. Return links the node to the sole end node using its Reject edge. Values / 取值 `Remind`, `Escalate`, `Return`, `RouteToNode`. |
+| `Action` | [`WorkflowTimeoutAction`](../enums.md#workflowtimeoutaction) | Init | — | — | The host's timeout policy. RouteToNode uses the node's Timeout edge, AutoApprove follows Approve, and Return uses Reject to reach the sole end node. Values / 取值 `Remind`, `Escalate`, `Return`, `RouteToNode`, `Wait`, `AutoApprove`. |
 | `Enabled` | `bool` | Init | — | — | Whether the deadline applies. Drafts retain configured destinations when the deadline is disabled. |
 | `Escalation` | [`AlderWorkflowAssignee?`](alder-workflow-assignee.api.md) | Init | — | — | The recipient when the timeout action escalates. |
 | `Hours` | `int` | Init | — | — | The deadline in hours. |

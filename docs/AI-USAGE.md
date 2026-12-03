@@ -4,19 +4,19 @@
 
 Give the coding agent the consumer `.csproj` path, the target page, and the expected behavior. Start at the [Alder documentation index](../llms.txt). Use the version resolved for the target framework in `obj/project.assets.json`. Before restore, read the docs for the version declared by the project and confirm the resolved version at build time. Share the repository instruction below or include it in a single task.
 
-## Component entry points in 2.0.4
+## Component entry points in 2.0.5
 
 | Consumer task | Integration |
 | --- | --- |
 | Add a sidebar account menu | Place `AlderUserMenu` in `AlderSidebar.Footer`, including inside `AlderAppLayout`. Bind `ThemeMode` two-way to save the preference and set `AutoApplyTheme="False"` when the host applies it. Enable built-in sign-out with `ShowLogOut="True"` and bind `LogOutCommand`. Use `ItemsSource` for the remaining account actions. [Account menu guide](guides/navigation-and-actions.md#sidebar-account-menu) |
-| Design approval workflows | Bind `AlderWorkflowEditor.Workflow` two-way, then bind `UserItems`, `RoleItems`, and `ConditionalTypes`. `SaveCommand` receives an `AlderWorkflowDefinition` snapshot. Call `ValidateWorkflow()` separately for completeness checks. Role countersignatures store role references for the host to resolve and execute. [Integration and JSON](../samples/Alder.Avalonia.WorkflowPrototype/README.md) · [Gallery sources](components/examples/workflow-editor.md) |
+| Design approval workflows | Bind `AlderWorkflowEditor.Workflow` two-way, then bind `UserItems`, `RoleItems`, and `ConditionalTypes`. `SaveCommand` receives an `AlderWorkflowDefinition` snapshot. Call `ValidateWorkflow()` separately for completeness checks. Set `ShowAdvancedBranchConfiguration="False"` for one comparison with Match and Otherwise. Use `AllowedTimeoutActions` to expose AutoApprove, Wait and RouteToNode when required. Files containing AutoApprove or Wait use schema 8 and require 2.0.5 or a compatible reader. The host resolves role references and executes approvals and deadlines. [Integration and JSON](../samples/Alder.Avalonia.WorkflowPrototype/README.md) · [Gallery sources](components/examples/workflow-editor.md) |
 | Edit report templates | Bind `AlderReportDesign.Document` two-way and supply records separately through `SampleData`. Read the `AlderReportDocument` contract for paper size, margins, and band positions. [Template and data](components/examples/report-design.md) · [Document API](components/generated/alder-report-document.api.md) |
 | Connect model conversations | Bind the draft, send and stop commands, and request state on `AlderPromptInput`. Give `AlderChatConversation` a bounded viewport. The host owns model requests, cancellation, history, and tool calls. [Streaming and history](guides/chat-and-markdown.md) |
 | Manage document tabs | Use the Compact variant of `AlderTabs`. The close command receives the item and the reorder command receives both indices. [Tabs guide](guides/navigation-and-actions.md#compact-workspace-tabs) |
 | Select across result pages or load a tree on demand | Submit the full `SelectedKeys`. Track tree checks with `CheckedKeys` and pass cancellation through the child loader. [Pickers](guides/forms.md) · [Trees](guides/data-controls.md) |
 | Validate an edit form | Use the form's `Submit` command or `TrySubmit()` for required checks. The host owns domain errors and persistence. [Form contract](components/alder-form.api.md) |
 
-[Full release notes](releases/2.0.4.md)
+[Full release notes](releases/2.0.5.md)
 
 ## Start in a consumer repository
 
@@ -27,8 +27,8 @@ For offline use, download `Alder.Avalonia.Docs-<version>.zip` from the same vers
 To run the desktop Gallery from the archive, put the `.nupkg` from the same release in a local package source and use it with your existing dependency cache. Run the commands from the extracted directory. Use the `packageVersion` recorded in `docs/source.json` and your actual source paths.
 
 ~~~sh
-dotnet restore samples/Alder.Avalonia.Gallery -p:AlderPackageVersion=2.0.4 --source /path/to/release-packages --source /path/to/cached-dependencies
-dotnet run --project samples/Alder.Avalonia.Gallery -p:AlderPackageVersion=2.0.4 --no-restore
+dotnet restore samples/Alder.Avalonia.Gallery -p:AlderPackageVersion=2.0.5 --source /path/to/release-packages --source /path/to/cached-dependencies
+dotnet run --project samples/Alder.Avalonia.Gallery -p:AlderPackageVersion=2.0.5 --no-restore
 ~~~
 
 The [example source index](components/examples.md) lists the view, sample data and supporting types. Command property rows identify the argument passed to `ICommand.Execute`. Follow the linked types for constructors and return values.
@@ -99,6 +99,6 @@ Give the agent the task, project path, and behavior that affects the choice. For
 
 > In `MyApp.csproj`, build a work-item page with status and text filters, inline details for a single selected row, and one action for multiple selected rows. Keep filters visible while the rows scroll. Verify the page at the minimum supported window width.
 
-> In `MyApp.csproj`, add an approval template page using `AlderWorkflowEditor` from `.alder-docs/2.0.4/llms.txt`. Reuse the stable IDs of the existing staff and role catalogs. Save drafts through `SaveCommand` and expose completeness checks separately. Verify amount branches, role countersignature, timeout to the end node, and destination and position restoration after reopening.
+> In `MyApp.csproj`, add an approval template page using `AlderWorkflowEditor` from `.alder-docs/2.0.5/llms.txt`. Reuse the stable IDs of the existing staff and role catalogs. Save drafts through `SaveCommand` and expose completeness checks separately. Verify single-comparison amount branches, role countersignature, a dedicated timeout route, and destination and position restoration after reopening.
 
 The [scenario guide](SCENARIOS.md#filtered-management-page) leads to the table, selection and layout examples for this task. The [standalone sample](../samples/Alder.Avalonia.Scenarios/README.md) can run from source or be copied into another workspace and built with a package reference.

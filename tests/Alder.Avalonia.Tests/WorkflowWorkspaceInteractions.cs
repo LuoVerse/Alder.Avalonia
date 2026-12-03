@@ -264,7 +264,7 @@ public sealed class WorkflowWorkspaceInteractions
 
             window.Width = 540;
             Pump();
-            foreach (var action in new[] { "撤销", "重做", "检查模板" })
+            foreach (var action in new[] { "撤销", "重做", "校验工作流" })
             {
                 var button = Button(action);
                 var bounds = button.TranslatePoint(new Point(button.Bounds.Width, button.Bounds.Height), window);

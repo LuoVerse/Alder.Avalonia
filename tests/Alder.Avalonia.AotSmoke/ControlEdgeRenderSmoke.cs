@@ -755,7 +755,7 @@ internal static class ControlEdgeRenderSmoke
             var corners = new[] { new Point(1, 1), new Point(card.Bounds.Width - 2, 1),
                 new Point(1, card.Bounds.Height - 2), new Point(card.Bounds.Width - 2, card.Bounds.Height - 2) };
             var check = editor.GetVisualDescendants().OfType<AlderButton>()
-                .Single(item => AutomationProperties.GetName(item) == "检查模板");
+                .Single(item => AutomationProperties.GetName(item) == "校验工作流");
             AlderToolTip.SetTip(check, null);
             check.Focus(NavigationMethod.Tab);
             var action = new Rect(check.TranslatePoint(default, window)!.Value, check.Bounds.Size).Inflate(2);

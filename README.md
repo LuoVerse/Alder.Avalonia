@@ -20,7 +20,7 @@ dotnet run
 
 GitHub Actions builds and deploys the browser Gallery to GitHub Pages when changes to the browser project or control library reach `main`. [Deployment runs](https://github.com/LuoVerse/Alder.Avalonia/actions/workflows/gallery-pages.yml)
 
-For a restored NuGet package, start at `.alder-docs/<version>/llms.txt` or the [2.0.4 versioned index](https://luoverse.github.io/Alder.Avalonia/versions/2.0.4/llms.txt) for 2.0.4. See the [consumer guide](docs/AI-USAGE.md#match-the-projects-reference) for other versions. The [Gallery text index](https://luoverse.github.io/Alder.Avalonia/llms.txt) follows development.
+For a restored NuGet package, start at `.alder-docs/<version>/llms.txt` or the [2.0.5 versioned index](https://luoverse.github.io/Alder.Avalonia/versions/2.0.5/llms.txt) for 2.0.5. See the [consumer guide](docs/AI-USAGE.md#match-the-projects-reference) for other versions. The [Gallery text index](https://luoverse.github.io/Alder.Avalonia/llms.txt) follows development.
 
 ## Run the desktop Gallery
 
@@ -32,14 +32,14 @@ dotnet run --project samples/Alder.Avalonia.Gallery
 
 The Gallery opens on Home. Use the sidebar to search components. The window supports Light and Dark themes and English and Simplified Chinese. Each example card has Preview, AXAML, and C# tabs.
 
-In Data Views → Workflow Editor, design approval templates with role countersignatures and conditional branches. Save a draft, reopen it in a new editor, or exchange JSON files with the host.
+In Data Views → Workflow Editor, choose a leave, reimbursement, travel expense, or loan template. The leave example demonstrates role countersignature and three timeout policies. Each expense example uses a single amount comparison. Save, reopen, or export the draft as JSON. The standalone expense example shows advanced branching. [Workflow bindings and JSON](samples/Alder.Avalonia.WorkflowPrototype/README.md)
 
 ## Use in an Avalonia app
 
-The current stable version is 2.0.4. [Release and local package download](https://github.com/LuoVerse/Alder.Avalonia/releases/tag/v2.0.4) · [2.0.4 release notes](docs/releases/2.0.4.md)
+The current stable version is 2.0.5. [Release and local package download](https://github.com/LuoVerse/Alder.Avalonia/releases/tag/v2.0.5) · [2.0.5 release notes](docs/releases/2.0.5.md)
 
 ```sh
-dotnet package add Alder.Avalonia --version 2.0.4
+dotnet package add Alder.Avalonia --version 2.0.5
 ```
 
 For local package setup and the matching documentation archive, follow the [AI integration guide](docs/AI-USAGE.md).
@@ -103,7 +103,7 @@ Write builds, screenshot probes, and local benchmark results outside the checkou
 
 ## Documentation
 
-- [2.0.4 release notes](docs/releases/2.0.4.md)
+- [2.0.5 release notes](docs/releases/2.0.5.md)
 - [2.0.0 release and migration notes](docs/releases/2.0.0.md)
 - [NuGet installation and setup](docs/NuGet.md)
 - [Design system](DESIGN.md)

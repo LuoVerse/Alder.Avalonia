@@ -23,10 +23,10 @@ Run from the repository root using the library checkout.
 dotnet run --project samples/Alder.Avalonia.Scenarios
 ~~~
 
-To try the same sample in another workspace, copy this project folder and set `AlderPackageVersion` to use the 2.0.4 NuGet package.
+To try the same sample in another workspace, copy this project folder and set `AlderPackageVersion` to use the 2.0.5 NuGet package.
 
 ~~~sh
-dotnet run --project Alder.Avalonia.Scenarios -p:AlderPackageVersion=2.0.4
+dotnet run --project Alder.Avalonia.Scenarios -p:AlderPackageVersion=2.0.5
 ~~~
 
 If the version is unavailable in the configured feeds, add a feed that contains the release package or use the matching source checkout. For a local source reference, set `AlderProject` to the full path of its `Alder.Avalonia.csproj`.

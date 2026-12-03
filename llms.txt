@@ -15,7 +15,7 @@ Read the scenario guide first when the request describes a page or workflow. Fol
 - [Compact workspace tabs](docs/guides/navigation-and-actions.md#compact-workspace-tabs)
 - [Required-field validation](docs/components/alder-form.api.md) · [Paged selection and removable tags](docs/guides/forms.md#paged-search-and-persistent-selection)
 - [Checked trees and on-demand children](docs/guides/data-controls.md#tree-checks-and-on-demand-children)
-- [2.0.4 changes and distribution](docs/releases/2.0.4.md) · [简体中文发布说明](docs/releases/2.0.4.zh-CN.md)
+- [2.0.5 changes and distribution](docs/releases/2.0.5.md) · [简体中文发布说明](docs/releases/2.0.5.zh-CN.md)
 
 ## Start here
 

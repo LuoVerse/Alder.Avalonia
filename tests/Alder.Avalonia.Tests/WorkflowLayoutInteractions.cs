@@ -37,7 +37,7 @@ public sealed class WorkflowLayoutInteractions
         var window = Show(editor, width);
         try
         {
-            var check = Named<AlderButton>(editor, "检查模板");
+            var check = Named<AlderButton>(editor, "校验工作流");
             Click(check, window);
             Assert.Null(check.Flyout);
             var notice = editor.GetVisualDescendants().OfType<AlderChip>().Single(chip => chip.Name == "WorkflowCheckNotice");
@@ -460,7 +460,7 @@ public sealed class WorkflowLayoutInteractions
             Click(mapButton, window);
             Assert.True(map.IsEffectivelyVisible);
             Assert.DoesNotContain(canvasTools.GetVisualDescendants().OfType<AlderButton>(), button =>
-                AutomationProperties.GetName(button) is "适应画布" or "画布模板检查");
+                AutomationProperties.GetName(button) is "适应画布" or "画布工作流检查");
             var undo = Named<AlderButton>(editor, "撤销");
             var redo = Named<AlderButton>(editor, "重做");
             Assert.False(undo.IsEnabled || redo.IsEnabled);
@@ -518,7 +518,7 @@ public sealed class WorkflowLayoutInteractions
             window.RequestedThemeVariant = dark ? ThemeVariant.Dark : ThemeVariant.Light;
             Pump(window);
             Click(CanvasNode(editor, "Intake"), window);
-            var button = Named<AlderButton>(editor, "检查模板");
+            var button = Named<AlderButton>(editor, "校验工作流");
             var input = Named<AlderInput>(editor, "节点名称");
             var inspector = editor.GetVisualDescendants().OfType<AlderCard>().Single(card => card.Name == "WorkflowInspector");
             Assert.NotEqual(((ISolidColorBrush)inspector.Background!).Color, ((ISolidColorBrush)input.Background!).Color);

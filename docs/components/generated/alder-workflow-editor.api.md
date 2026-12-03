@@ -38,6 +38,7 @@ Defaults and binding modes come from Avalonia registration, before theme or styl
 
 | Property / 属性 | Type / 类型 | Access / 访问 | Default / 默认值 | Binding / 绑定 | Notes / 说明 |
 | --- | --- | --- | --- | --- | --- |
+| `AllowedTimeoutActions` | [`IReadOnlyList<WorkflowTimeoutAction>?`](../enums.md#workflowtimeoutaction) | Read/write | `null` | `OneWay` | Supplies the selectable deadline policies in order. Null allows every policy supported by the node type. Replace the list to change the options. |
 | `ConditionalDisplayMemberPath` | `string` | Read/write | `"DisplayName"` | `OneWay` | Gets or sets the property path for the field name shown by the editor. |
 | `ConditionalKey` | `string` | Read/write | `"Id"` | `OneWay` | Gets or sets the property path for the stable field key to store in JSON. |
 | `ConditionalOptionsMemberPath` | `string` | Read/write | `"Options"` | `OneWay` | Gets or sets the path to enum options. Each option provides an Id and DisplayName. |
@@ -46,12 +47,14 @@ Defaults and binding modes come from Avalonia registration, before theme or styl
 | `ConditionalValueKindMemberPath` | `string` | Read/write | `"ValueKind"` | `OneWay` | Gets or sets the property path for the optional comparison value type. Missing types use automatic interpretation. |
 | `Content` | `object?` | Read/write | `null` | `OneWay` | — |
 | `ContentTemplate` | `IDataTemplate?` | Read/write | `null` | `OneWay` | The value supplied to `Content`. / 模板的数据类型与传给 `Content` 的对象一致。 |
-| `ExportCommand` | `ICommand?` | Read/write | `null` | `OneWay` | Shows an Export action that invokes the host command with this editor as its parameter. |
+| `ExportCommand` | `ICommand?` | Read/write | `null` | `OneWay` | Shows an Export action with this editor as its command parameter. Unconnected empty nodes must be resolved before the command is invoked. |
+| `RestrictTimeoutTargetsToApprovals` | `bool` | Read/write | `false` | `OneWay` | Limits RouteToNode timeout destinations to other single approvals and countersignatures. |
 | `RoleDisplayMemberBinding` | `BindingBase?` | Read/write | `null` | `OneWay` | Binds the displayed and exported name of each role. Takes precedence over RoleDisplayMemberPath. |
 | `RoleDisplayMemberPath` | `string` | Read/write | `"DisplayName"` | `OneWay` | Gets or sets the property path for the role's display name. |
 | `RoleItems` | `IEnumerable?` | Read/write | `null` | `OneWay` | Supplies the role items shared by approval and copy nodes. |
 | `RoleKey` | `string` | Read/write | `"Id"` | `OneWay` | Gets or sets the property path for the stable role ID stored in the approval object. |
 | `SaveCommand` | `ICommand?` | Read/write | `null` | `OneWay` | Invoked by the Save button with the current AlderWorkflowDefinition as its parameter. Command argument / 命令参数 [`AlderWorkflowDefinition`](alder-workflow-definition.api.md). |
+| `ShowAdvancedBranchConfiguration` | `bool` | Read/write | `true` | `OneWay` | Allows multiple branch outputs and comparison groups. When false, only a single comparison with Match and Otherwise outputs can be edited. |
 | `ShowApprovalDeadlines` | `bool` | Read/write | `true` | `OneWay` | Shows deadline settings and enables deadlines on newly created approvals. |
 | `ShowRejectRoutes` | `bool` | Read/write | `true` | `OneWay` | Shows approval rejection outputs and includes them in completeness checks. Existing outputs are retained when hidden. |
 | `UserDisplayMemberBinding` | `BindingBase?` | Read/write | `null` | `OneWay` | Binds the displayed and exported name of each user. Takes precedence over UserDisplayMemberPath. |

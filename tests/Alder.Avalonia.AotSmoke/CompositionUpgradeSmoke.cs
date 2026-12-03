@@ -1,4 +1,5 @@
 using System.Collections.ObjectModel;
+using System.Diagnostics;
 using System.Windows.Input;
 using Alder.Avalonia.Controls;
 using Avalonia;
@@ -10,6 +11,7 @@ using Avalonia.Input;
 using Avalonia.Layout;
 using Avalonia.Media;
 using Avalonia.Media.Imaging;
+using Avalonia.Platform;
 using Avalonia.Styling;
 using Avalonia.Rendering.Composition;
 using Avalonia.Threading;
@@ -181,9 +183,9 @@ internal static class CompositionUpgradeSmoke
         var view = new AlderImageView
         {
             Items = { ImageViewPhoto(Brushes.Red), ImageViewPhoto(Brushes.Blue) },
-            ImageTransition = AlderImageViewTransition.None, ViewportHeight = 200
+            ImageTransition = AlderImageViewTransition.None, ViewportHeight = 360
         };
-        var window = new AlderTestWindow { Width = 420, Height = 380, Content = view, RequestedThemeVariant = ThemeVariant.Dark };
+        var window = new AlderTestWindow { Width = 420, Height = 520, Content = view, RequestedThemeVariant = ThemeVariant.Dark };
         window.Show();
         try
         {
@@ -193,6 +195,7 @@ internal static class CompositionUpgradeSmoke
             var viewport = view.GetVisualDescendants().OfType<AlderImageViewport>().Single();
             var region = new Rect(viewport.TranslatePoint(default, window)!.Value, viewport.Bounds.Size);
             var fitted = Measure(blue: false);
+            Check(fitted.Width > 0 && fitted.Height > 0, "the Image View test image is visible");
             view.SelectedIndex = 1;
             Check(Measure(blue: true) == fitted, "None switches immediately to the fitted image");
 
@@ -211,7 +214,8 @@ internal static class CompositionUpgradeSmoke
                 view.ImageTransition = mode;
                 view.SelectedIndex = index;
                 bool inMotion = false;
-                for (int frame = 0; frame < 8 && !inMotion; frame++)
+                var started = Stopwatch.GetTimestamp();
+                do
                 {
                     var bounds = Measure(blue: index == 1);
                     inMotion = bounds.Width > 0 && (mode switch
@@ -222,9 +226,9 @@ internal static class CompositionUpgradeSmoke
                         _ => false
                     });
                     if (inMotion) break;
-                    using var tick = new CancellationTokenSource(12);
+                    using var tick = new CancellationTokenSource(6);
                     Dispatcher.UIThread.MainLoop(tick.Token);
-                }
+                } while (Stopwatch.GetElapsedTime(started) < TimeSpan.FromMilliseconds(240));
                 Check(inMotion, $"{mode} renders its distinct intermediate geometry toward index {index}");
 
                 if (mode == AlderImageViewTransition.Zoom)
@@ -238,13 +242,19 @@ internal static class CompositionUpgradeSmoke
 
             Rect Measure(bool blue)
             {
-                using var bitmap = Capture(window);
+                // Read the raster directly so PNG encoding and decoding cannot skip
+                // the brief interval when the incoming image is visibly displaced.
+                Pump(window);
+                using var frame = window.GetLastRenderedFrame() ?? throw new InvalidOperationException("Missing Image View frame.");
+                using var pixels = frame.Lock();
+                var colorType = pixels.Format == PixelFormat.Rgba8888 ? SKColorType.Rgba8888 : SKColorType.Bgra8888;
+                using var bitmap = new SKPixmap(new(pixels.Size.Width, pixels.Size.Height, colorType), pixels.Address, pixels.RowBytes);
                 var centerX = (int)(region.Center.X * scale);
                 var centerY = (int)(region.Center.Y * scale);
                 var left = Enumerable.Range((int)(region.Left * scale), (int)(region.Width * scale))
-                    .Where(x => IsMarker(bitmap.GetPixel(x, centerY))).ToArray();
+                    .Where(x => IsMarker(bitmap.GetPixelColor(x, centerY))).ToArray();
                 var top = Enumerable.Range((int)(region.Top * scale), (int)(region.Height * scale))
-                    .Where(y => IsMarker(bitmap.GetPixel(centerX, y))).ToArray();
+                    .Where(y => IsMarker(bitmap.GetPixelColor(centerX, y))).ToArray();
                 return left.Length == 0 || top.Length == 0 ? default :
                     new Rect(left[0] / scale, top[0] / scale, (left[^1] - left[0] + 1) / scale, (top[^1] - top[0] + 1) / scale);
 

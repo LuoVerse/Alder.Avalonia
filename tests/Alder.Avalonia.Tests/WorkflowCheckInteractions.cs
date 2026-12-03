@@ -15,6 +15,101 @@ namespace Alder.Avalonia.Tests;
 public sealed class WorkflowCheckInteractions
 {
     [AvaloniaTheory]
+    [InlineData("pan", false)]
+    [InlineData("zoom", false)]
+    [InlineData("wide", false)]
+    [InlineData("zoom", true)]
+    public async Task WorkflowCheckFramesTheEntryBeforePlayback(string scenario, bool reducedMotion)
+    {
+        var start = new AlderWorkflowNode(Guid.NewGuid(), WorkflowNodeKind.Start, "Intake", 80, 190);
+        var end = new AlderWorkflowNode(Guid.NewGuid(), WorkflowNodeKind.End, "Finish", scenario == "wide" ? 3900 : 570, 320);
+        var editor = new AlderWorkflowEditor { Workflow = new(Guid.NewGuid(), "Review", [start, end], [new(start.Id, WorkflowRoute.Next, end.Id)]) };
+        var window = new AlderTestWindow { Width = 1344, Height = 780, Content = editor };
+        AlderMotion.SetReduced(window, reducedMotion);
+        window.Show();
+        try
+        {
+            Pump();
+            var canvas = editor.GetVisualDescendants().OfType<WorkflowCanvas>().Single(control => control.Name == "WorkflowCanvas");
+            var viewport = editor.GetVisualDescendants().OfType<AlderScrollViewer>().Single(scroll => scroll.Name == "GraphViewport");
+            var library = editor.GetVisualDescendants().OfType<AlderCard>().Single(card => card.Name == "NodeLibraryCard");
+            var card = WorkflowLayoutInteractions.CanvasNode(editor, start.Name);
+            var blank = viewport.TranslatePoint(new Point(viewport.Bounds.Width * .60, viewport.Bounds.Height * .12), window)!.Value;
+            if (scenario == "pan")
+            {
+                for (int i = 0; i < 4; i++)
+                {
+                    window.MouseMove(blank);
+                    window.MouseDown(blank, MouseButton.Left);
+                    window.MouseMove(blank + new Vector(260, 175));
+                    window.MouseUp(blank + new Vector(260, 175), MouseButton.Left);
+                    Pump();
+                }
+            }
+            else if (scenario == "zoom")
+            {
+                window.MouseWheel(blank, new Vector(0, -20), RawInputModifiers.Control);
+                Pump();
+            }
+
+            var before = ScreenBounds();
+            var check = editor.GetVisualDescendants().OfType<AlderButton>().Single(button => AutomationProperties.GetName(button) == "校验工作流");
+            List<Rect> intermediate = [];
+            if (!reducedMotion)
+                check.Click += (_, _) =>
+                {
+                    var first = ScreenBounds();
+                    Assert.InRange(((Vector)(first.Center - before.Center)).Length, 0, 2);
+                    Assert.InRange(Math.Abs(first.Width - before.Width), 0, 2);
+                    Assert.Null(canvas.CurrentCheckFrame);
+                    window.RequestAnimationFrame(SampleMovement);
+                };
+            var click = check.TranslatePoint(new Rect(check.Bounds.Size).Center, window)!.Value;
+            window.MouseDown(click, MouseButton.Left);
+            window.MouseUp(click, MouseButton.Left);
+            Pump();
+            var elapsed = Stopwatch.StartNew();
+            while (canvas.CurrentCheckFrame is null && canvas.CheckedNodes.Count == 0 && elapsed.Elapsed < TimeSpan.FromSeconds(2))
+            {
+                await Task.Delay(16);
+                Pump();
+            }
+            var after = ScreenBounds();
+            var available = new Rect(library.Bounds.Right + library.Margin.Right, 0,
+                viewport.Bounds.Width - library.Bounds.Right - library.Margin.Right, viewport.Bounds.Height);
+            Assert.True(available.Contains(after), $"Entry {after} is outside {available}.");
+            Assert.True(after.Width >= WorkflowCanvas.NodeWidth * .59);
+            if (reducedMotion) Assert.Contains(canvas.CheckedNodes, node => node.Id == start.Id);
+            else Assert.Equal(start.Id, Assert.Single(canvas.CurrentCheckFrame!.Nodes).Id);
+
+            if (!reducedMotion && scenario == "pan")
+                Assert.Contains(intermediate, frame => ((Vector)(frame.Center - before.Center)).Length > 8 &&
+                    ((Vector)(frame.Center - after.Center)).Length > 8);
+            else if (!reducedMotion)
+                Assert.Contains(intermediate, frame => frame.Width > before.Width + 2 && frame.Width < after.Width - 2);
+
+            Rect ScreenBounds() => new(card.TranslatePoint(default, viewport)!.Value,
+                card.TranslatePoint(new Rect(card.Bounds.Size).BottomRight, viewport)!.Value);
+
+            void SampleMovement(TimeSpan _)
+            {
+                if (!editor.IsAttachedToVisualTree() || canvas.CurrentCheckFrame is not null || canvas.CheckedNodes.Count != 0) return;
+                intermediate.Add(ScreenBounds());
+                window.RequestAnimationFrame(SampleMovement);
+            }
+        }
+        finally { window.Close(); }
+
+        void Pump()
+        {
+            Dispatcher.UIThread.RunJobs();
+            window.UpdateLayout();
+            AvaloniaHeadlessPlatform.ForceRenderTimerTick();
+            Dispatcher.UIThread.RunJobs();
+        }
+    }
+
+    [AvaloniaTheory]
     [InlineData(false, false)]
     [InlineData(true, false)]
     [InlineData(true, true)]
@@ -60,7 +155,7 @@ public sealed class WorkflowCheckInteractions
             var viewport = editor.GetVisualDescendants().OfType<AlderScrollViewer>().Single(scroll => scroll.Name == "GraphViewport");
             var library = editor.GetVisualDescendants().OfType<AlderCard>().Single(card => card.Name == "NodeLibraryCard");
             var notice = editor.GetVisualDescendants().OfType<AlderChip>().Single(chip => chip.Name == "WorkflowCheckNotice");
-            Click("检查模板");
+            Click("校验工作流");
             Assert.Equal(start.Id, Assert.Single(canvas.CurrentCheckFrame!.Nodes).Id);
             Assert.False(notice.IsEffectivelyVisible);
 
@@ -124,12 +219,12 @@ public sealed class WorkflowCheckInteractions
             else
             {
                 Assert.Null(canvas.CurrentCheckFrame);
-                Assert.Contains("模板检查通过", label);
+                Assert.Contains("工作流校验通过", label);
                 Assert.Equal(5, canvas.CheckedNodes.Count);
                 Assert.Equal(6, canvas.CheckedOutputs.Count);
             }
             Assert.Equal(original, editor.GetWorkflow().ToJson());
-            Click("检查模板");
+            Click("校验工作流");
             Assert.Empty(canvas.CheckedNodes);
             Assert.Empty(canvas.CheckedOutputs);
         }

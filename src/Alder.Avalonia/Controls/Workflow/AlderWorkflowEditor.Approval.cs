@@ -8,6 +8,23 @@ namespace Alder.Avalonia.Controls;
 
 public sealed partial class AlderWorkflowEditor
 {
+    private static readonly WorkflowTimeoutAction[] allTimeoutActions = Enum.GetValues<WorkflowTimeoutAction>();
+
+    private WorkflowTimeoutAction[] TimeoutActions(WorkflowNode node) =>
+        (AllowedTimeoutActions ?? allTimeoutActions)
+            .Where(action => Enum.IsDefined(action) && (action != WorkflowTimeoutAction.Escalate || node.Kind == WorkflowNodeKind.SingleApproval))
+            .Distinct().ToArray();
+
+    private string TimeoutActionLabel(WorkflowTimeoutAction action) => action switch
+    {
+        WorkflowTimeoutAction.Remind => "提醒并继续等待",
+        WorkflowTimeoutAction.Escalate => "转交指定审批对象",
+        WorkflowTimeoutAction.Return => "结束流程",
+        WorkflowTimeoutAction.Wait => "继续等待",
+        WorkflowTimeoutAction.AutoApprove => "直接同意",
+        _ => RestrictTimeoutTargetsToApprovals ? "转到另一审批节点" : "转到指定节点"
+    };
+
     private void BuildApproval(StackPanel body, WorkflowNode node)
     {
         body.Spacing = 5;
@@ -29,9 +46,17 @@ public sealed partial class AlderWorkflowEditor
     private void BuildApprovalDeadline(StackPanel body, WorkflowNode node)
     {
         AddSection(body, "审批时限");
-        var deadline = new AlderSwitch { IsChecked = node.HasDeadline, Size = AlderSize.Small, HorizontalAlignment = HorizontalAlignment.Left };
+        var actions = TimeoutActions(node);
+        int selected = Array.IndexOf(actions, node.TimeoutAction);
+        var deadline = new AlderSwitch
+        {
+            IsChecked = node.HasDeadline, IsEnabled = node.HasDeadline || actions.Length > 0,
+            Size = AlderSize.Small, HorizontalAlignment = HorizontalAlignment.Left
+        };
         deadline.IsCheckedChanged += (_, _) => Edit(() => node.HasDeadline = deadline.IsChecked == true, rebuild: true);
         body.Children.Add(Field("启用审批时限", deadline));
+        if (selected < 0)
+            body.Children.Add(Text($"当前策略「{TimeoutActionLabel(node.TimeoutAction)}」不在宿主允许的选项中。", 12, "AlderDangerInk", wrap: true));
         if (!node.HasDeadline) return;
         var hours = new AlderNumberField
         {
@@ -43,21 +68,15 @@ public sealed partial class AlderWorkflowEditor
             if (hours.Value is { } value) Edit(() => node.Hours = (int)value);
         };
         body.Children.Add(Field("处理时限（小时）", hours));
-        WorkflowTimeoutAction[] actions = node.Kind == WorkflowNodeKind.Countersign
-            ? [WorkflowTimeoutAction.Remind, WorkflowTimeoutAction.Return, WorkflowTimeoutAction.RouteToNode]
-            : [WorkflowTimeoutAction.Remind, WorkflowTimeoutAction.Escalate, WorkflowTimeoutAction.Return, WorkflowTimeoutAction.RouteToNode];
-        body.Children.Add(Field("超时处理", Picker(actions.Select(action => action switch
-        {
-            WorkflowTimeoutAction.Remind => "提醒并继续等待",
-            WorkflowTimeoutAction.Escalate => "转交指定审批对象",
-            WorkflowTimeoutAction.Return => "结束流程",
-            _ => "转到指定节点"
-        }).ToArray(), Array.IndexOf(actions, node.TimeoutAction),
+        var policy = Picker(actions.Select(TimeoutActionLabel).ToArray(), selected,
             index => Edit(() =>
             {
                 node.TimeoutAction = actions[index];
                 if (node.UsesTimeoutOutput) node.EnsureOutput(WorkflowRoute.Timeout);
-            }, rebuild: true))));
+            }, rebuild: true));
+        policy.IsEnabled = actions.Length > 0;
+        policy.PlaceholderText = actions.Length > 0 ? "请选择超时策略" : "宿主未提供可用策略";
+        body.Children.Add(Field("超时处理", policy));
         if (node.TimeoutAction == WorkflowTimeoutAction.Escalate)
             AddAssigneeFields(body, true, node.Escalation, selection => node.Escalation = selection);
         else if (node.UsesTimeoutOutput)
