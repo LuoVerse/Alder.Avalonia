@@ -59,9 +59,10 @@ public sealed partial class AlderReportDesign : UserControl
     private string filename = "", feedback = "";
     private Grid body = null!;
     private Control left = null!, right = null!;
+    private Grid footerColumns = null!;
+    private AlderTextBlock canvasPageLabel = null!;
     private AlderTextBlock name = null!, description = null!, status = null!, page = null!, zoom = null!, file = null!, canvasTitle = null!;
     private AlderButton undoButton = null!, redoButton = null!, prev = null!, next = null!, preview = null!, pointer = null!, hand = null!, align = null!, layer = null!;
-    private Control editTools = null!;
     private ReportElement? Current => Document.Elements.FirstOrDefault(node => node.Id == selection);
     private string T(string key) => ReportStrings.Get(key, (EditorLanguage ?? CultureInfo.CurrentUICulture.Name).StartsWith("zh", StringComparison.OrdinalIgnoreCase));
 
@@ -71,6 +72,7 @@ public sealed partial class AlderReportDesign : UserControl
         canvas.Translate = T;
         canvas.SelectedChanged += id => Select(id);
         canvas.Moved += node => EditNode(node);
+        canvas.PageLayoutChanged += value => Change(value);
         canvas.ZoomChanged += () => { if (built) UpdateStatus(); };
         tree.SelectionChanged += (_, _) =>
         {
@@ -90,11 +92,12 @@ public sealed partial class AlderReportDesign : UserControl
         if (!built || publishing) return;
         if (change.Property == DocumentProperty)
         {
+            CloseMarginEditor();
             saved = Document;
             insertionBand = ReportBand.Body;
             undo.Clear(); redo.Clear(); collapsed.Clear(); rootCollapsed = false;
             filename = ""; feedback = ""; canvas.Page = 0; canvas.SetZoom(null);
-            selection = Document.Elements.FirstOrDefault(n => n.Kind == ReportElementKind.Table)?.Id ?? Document.Elements.FirstOrDefault()?.Id;
+            selection = Document.Elements.FirstOrDefault(n => n.Kind == ReportElementKind.Field)?.Id ?? Document.Elements.FirstOrDefault()?.Id;
             Refresh();
         }
         else if (change.Property == SampleDataProperty) { canvas.SetDocument(Document, SampleData); inspector.Content = BuildInspector(); UpdateStatus(); }
@@ -103,6 +106,7 @@ public sealed partial class AlderReportDesign : UserControl
 
     private void Build()
     {
+        CloseMarginEditor();
         built = false;
         treeDocument = null;
         // Detach retained interactive controls before composing them into the new language's layout.
@@ -114,7 +118,7 @@ public sealed partial class AlderReportDesign : UserControl
                 else if (control.Parent is ContentControl host) host.Content = null;
             }
         }
-        var layout = new Grid { RowDefinitions = new("72,54,*,40") };
+        var layout = new Grid { RowDefinitions = new("72,110,*,42") };
         layout[!Panel.BackgroundProperty] = new DynamicResourceExtension("AlderSurface");
         Place(layout, BuildHeader());
         Place(layout, BuildToolbar(), 1);
@@ -141,6 +145,9 @@ public sealed partial class AlderReportDesign : UserControl
         body.RowDefinitions[1].Height = stacked ? new GridLength(.7, GridUnitType.Star) : new GridLength(0);
         Grid.SetColumn(right, stacked ? 0 : 2); Grid.SetRow(right, stacked ? 1 : 0); Grid.SetColumnSpan(right, stacked ? 3 : 1);
         left.IsVisible = right.IsVisible = !canvas.Preview;
+        footerColumns.ColumnDefinitions[0].Width = new GridLength(canvas.Preview ? 0 : compact ? 176 : 254);
+        footerColumns.ColumnDefinitions[2].Width = new GridLength(canvas.Preview || stacked ? 0 : compact ? 244 : 294);
+        footerColumns.Children[0].IsVisible = !canvas.Preview;
     }
 
     private void Refresh(bool rebuildInspector = true)
@@ -191,6 +198,7 @@ public sealed partial class AlderReportDesign : UserControl
 
     private void Publish(AlderReportDocument value, bool rebuildInspector = true)
     {
+        CloseMarginEditor();
         publishing = true;
         try { SetCurrentValue(DocumentProperty, value); }
         finally { publishing = false; }
@@ -232,6 +240,7 @@ public sealed partial class AlderReportDesign : UserControl
         file.Text = filename.Length > 0 ? filename : Document.Name + ".report.json";
         canvasTitle.Text = T(canvas.Preview ? "Preview" : "Canvas");
         page.Text = $"{canvas.Page + 1} / {canvas.PageCount}";
+        canvasPageLabel.Text = string.Format(T("PageLabel"), canvas.Page + 1);
         zoom.Text = $"{canvas.Zoom:P0}";
         prev.IsEnabled = canvas.Page > 0; next.IsEnabled = canvas.Page + 1 < canvas.PageCount;
         undoButton.IsEnabled = !canvas.Preview && undo.Count > 0; redoButton.IsEnabled = !canvas.Preview && redo.Count > 0;
@@ -241,10 +250,11 @@ public sealed partial class AlderReportDesign : UserControl
             preview.Content = ButtonFace(canvas.Preview ? "edit" : "eye", previewLabel);
             AutomationProperties.SetName(preview, previewLabel);
         }
-        editTools.IsVisible = !canvas.Preview;
-        pointer.Variant = canvas.Hand ? ButtonVariant.Ghost : ButtonVariant.Secondary;
-        hand.Variant = canvas.Hand ? ButtonVariant.Secondary : ButtonVariant.Ghost;
-        align.IsEnabled = layer.IsEnabled = Current is not null;
+        UpdateRibbon();
+        pointer.Classes.Set("selected-tool", !canvas.Hand);
+        hand.Classes.Set("selected-tool", canvas.Hand);
+        layer.IsEnabled = Current is not null;
+        align.IsEnabled = Current is { } node && !Document.IsBandCollapsed(node.Band);
     }
 
     /// <inheritdoc />
@@ -259,13 +269,15 @@ public sealed partial class AlderReportDesign : UserControl
         else if (cmd && e.Key == Key.Z && !canvas.Preview) History(e.KeyModifiers.HasFlag(KeyModifiers.Shift));
         else if (cmd && e.Key == Key.Y && !canvas.Preview) History(true);
         else if (canvas.IsFocused && !canvas.Preview && e.Key == Key.Delete) RemoveSelected();
-        else if (canvas.IsFocused && !canvas.Preview && Current is { } node && e.Key is Key.Left or Key.Right or Key.Up or Key.Down)
+        else if (canvas.IsFocused && !canvas.Preview && Current is { } node && !Document.IsBandCollapsed(node.Band)
+            && e.Key is Key.Left or Key.Right or Key.Up or Key.Down)
         {
             double step = e.KeyModifiers.HasFlag(KeyModifiers.Shift) ? .01 : .001;
+            var (top, bottom) = Document.ElementBandLimits(node);
             EditNode(node with
             {
                 X = Math.Clamp(node.X + (e.Key == Key.Left ? -step : e.Key == Key.Right ? step : 0), 0, 1 - node.Width),
-                Y = Math.Clamp(node.Y + (e.Key == Key.Up ? -step : e.Key == Key.Down ? step : 0), 0, 1 - node.Height)
+                Y = Math.Clamp(node.Y + (e.Key == Key.Up ? -step : e.Key == Key.Down ? step : 0), top, Math.Max(top, bottom - node.Height))
             });
         }
         else return;

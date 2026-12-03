@@ -820,6 +820,15 @@ The printable content of a report node.
 - `PageNumber` The current page and total page count.
 - `Field` A value from the report's data object.
 
+## ReportFontFamily
+
+Font families available to printable report text.
+
+- `Theme` Uses the editor host's inherited font family.
+- `PuHuiTi` Uses the bundled Alibaba PuHuiTi font.
+- `SansSerif` Uses a system sans-serif font.
+- `Serif` Uses a system serif font.
+
 ## ResizableGroupResizeBehavior
 
 Controls which dimension is preserved when the resizable group changes size.
@@ -1085,12 +1094,26 @@ Selects a heading, body, or code style for typography content.
 - `BodyExtraSmall` Uses the smallest body text style.
 - `Code` Uses the inline code style.
 
+## WorkflowApprovalType
+
+The approval directory represented in exported definitions.
+
+- `User` The approval is assigned to a user.
+- `Role` The approval is assigned to a role.
+
 ## WorkflowAssigneeKind
 
 Identifies the catalog used by an approval or copy recipient.
 
 - `Role` Identifies an item from the role catalog.
 - `Person` Identifies an item from the user catalog.
+
+## WorkflowConditionMatch
+
+How a host interprets a group of branch comparisons.
+
+- `All` All comparisons must match.
+- `Any` At least one comparison must match.
 
 ## WorkflowConditionOperator
 
@@ -1102,6 +1125,7 @@ The operator for a condition rule.
 - `AtMost` Less than or equal to.
 - `Equal` Equal to.
 - `NotEqual` Not equal to.
+- `In` The field is one of the selected enum values.
 
 ## WorkflowConditionValueKind
 
@@ -1112,6 +1136,14 @@ Determines how the comparison value and the request value are interpreted.
 - `Duration` Compares periods of time expressed in hours or workdays.
 - `DateTime` Compares local dates and times.
 - `Text` Compares text for equality.
+- `Enum` Selects one or more stable option IDs supplied by the field catalog.
+
+## WorkflowCopyTiming
+
+The notification timing stored by a copy node.
+
+- `OnArrival` Sends when the workflow reaches the copy node.
+- `AfterPreviousNode` Sends when the preceding node completes.
 
 ## WorkflowNodeKind
 
@@ -1119,7 +1151,7 @@ The role of a node in the workflow graph.
 
 - `Start` Accepts a new request.
 - `SingleApproval` Waits for one person or role.
-- `Countersign` Waits for all selected people.
+- `Countersign` Requests countersignature from the selected people or roles.
 - `Condition` Routes a request according to a comparison.
 - `Copy` Notifies the selected recipients.
 - `End` Terminates the workflow.
@@ -1132,7 +1164,8 @@ An output on a workflow node.
 - `Match` The condition matched.
 - `Otherwise` The condition did not match.
 - `Approve` The approval succeeded.
-- `Reject` The approval was rejected and leads directly to an end node.
+- `Reject` Leads to the end node after rejection or a deadline configured to end the workflow.
+- `Timeout` The destination configured by an approval's enabled RouteToNode deadline policy.
 
 ## WorkflowTimeoutAction
 
@@ -1140,4 +1173,5 @@ What happens when an approval exceeds its deadline.
 
 - `Remind` Notifies pending approvers and waits.
 - `Escalate` Transfers a single approval to another person or role.
-- `Return` Terminates the workflow at the rejection destination.
+- `Return` Terminates the workflow at its sole end node using the Reject edge.
+- `RouteToNode` Continues at the destination of the approval's independent Timeout output.

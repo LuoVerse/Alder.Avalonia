@@ -85,7 +85,8 @@ var select = new AlderSelect
 - 用 `AlderSidebar` 绘制侧栏，`AlderSidebarGroup` 和 `AlderSidebarMenu` 提供分组及项集合。侧栏的 `SelectedItem` 是组间共享的单选状态。分组标题、可导航的子项和执行命令的行使用各自的属性与模板。
 - 用 `Header` 和 `HeaderIcon` 同时呈现名称与品牌。收缩到图标栏时保留图标。通过 `IsSearchEnabled` 启用搜索，使用 `SelectedItem` 把搜索与常规导航统一到同一套选择绑定。
 - 用 `AlderAppLayout` 组合 `Sidebar`、`Navbar`、`Toolbar`、`Content`、`Aside` 和 `Footer`。`SidebarCollapse="Icon"` 使用图标栏。紧凑状态中的侧栏可使用 `MobileSidebar`。
-- `AlderUserMenu` 支持自定义菜单内容、内置主题切换和退出动作。`ThemeModeChanged` 提供主题变更事件，`LogOutCommand` 与 `LogOutRequested` 提供退出入口。放在 `AlderSidebar` 中时，账号入口上方有分隔线，尾部使用与 InlineSelect 一致的固定图标。菜单默认显示内置的浅色、深色和跟随系统分段切换，可通过 `ShowThemeSwitcher="False"` 隐藏。188 DIP 宽的菜单首选从触发按钮右侧弹出并对齐底边。可通过 `MenuWidth` 和 `MenuPlacement` 调整弹层。独立使用时，尾部箭头随开合旋转 150 ms，启用 `AlderMotion.Reduced` 后立即切换方向。
+- 将 `AlderUserMenu` 放在 `AlderSidebar` 中时，账号入口上方有分隔线，尾部使用与 InlineSelect 一致的固定图标。弹层默认宽 188 DIP，优先从按钮右侧打开并对齐底边。可通过 `MenuWidth` 和 `MenuPlacement` 调整。独立使用时，尾部箭头随开合旋转 150 ms，启用 `AlderMotion.Reduced` 后立即切换方向。
+- 侧栏账号弹层在头像和账号信息正下方显示浅色、深色和跟随系统三个选项。`ThemeModeChanged` 通知主题变更，`ShowThemeSwitcher="False"` 可隐藏切换器。下方的自定义操作列表可单独滚动。设置 `ShowLogOut="True"` 可在弹层底部固定显示退出按钮，通过 `LogOutCommand` 或 `LogOutRequested` 处理退出。
 - 自定义窗口标题区时，`AlderWindow.ShowTitleBar` 控制默认标题栏，拖动区域使用 Avalonia 的 `WindowDecorationProperties.ElementRole="TitleBar"`。
 - `AlderSalashWindow` 通过 `Background` 和右对齐的 `Content` 放置背景与登录卡片。把实现 `IDialogContext` 的 ViewModel 设为窗口的 `DataContext`，将卡片按钮绑定到应用的命令。业务处理成功后，ViewModel 触发 `RequestClose?.Invoke(this, DialogResult.OK)`。基类自动订阅事件，派生窗口在 CodeBehind 重写 `CreateNextWindow()` 并读取 `CloseResult` 决定返回哪个窗口。标题栏关闭时结果为 `None`，返回 `null` 时直接关闭。成功交接时，基类先按 `ShowActivated` 显示新窗口，有需要时更新桌面生命周期的 `MainWindow`，随后关闭旧窗口并清理其 MessageBox 和 Toast Host。[Gallery 窗口](../samples/Alder.Avalonia.Gallery/Views/SalashPreviewWindow.axaml.cs) · [Gallery ViewModel](../samples/Alder.Avalonia.Gallery/ViewModels/SalashWindowViewModel.cs)
 

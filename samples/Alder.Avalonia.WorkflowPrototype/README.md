@@ -2,76 +2,85 @@
 
 **English** · [简体中文](README.zh-CN.md)
 
-Open Data Views → Workflow Editor in the Gallery to edit a workflow, test the save command, run a simulation, and import or export JSON. You can also start the standalone sample from the repository root.
+`AlderWorkflowEditor` produces an editable workflow template containing nodes, canvas positions, connections and recipient references. The host owns form data, condition evaluation, role resolution, assignments, approval outcomes, timeouts, storage and publication.
 
-```sh
-dotnet run --project samples/Alder.Avalonia.WorkflowPrototype
-```
+## Design a template in the Gallery
 
-- The node library on the left offers single approvals and countersignatures. Drag nodes to arrange them, then use the right panel to set assignees, deadlines, and outgoing connections.
-- For single approval and timeout escalation, choose a user or a role with `AlderRadioButtonGroup`, then select one entry from that directory. A countersignature uses `AlderSelect` to select at least two users. Everyone must approve to continue. A rejection follows the rejection edge directly to a regular end node.
-- A copy notification uses the same radio group to choose users or roles, then supports multiple selections from that directory. Changing the type clears the previous selection.
-- A timed-out single approval can send a reminder, escalate to a user or role, or end the workflow. A timed-out countersignature can remind all pending signers or end the workflow. Existing approvals still count for the current countersignature.
-- A condition node uses a field from the host catalog, a comparison operator, a value, and separate destinations for the two outcomes. The sample catalog includes request amount, leave duration, submission date and time, and request type.
-- The simulation shows the fields used by the current conditions. If a condition needs missing data, the simulation pauses and reports it. The default threshold is ¥10,000. An amount equal to the threshold goes to department approval, and a larger amount goes to a finance countersignature.
-- Export JSON saves the workflow definition with node positions, edges, conditions, and approval and notification settings. Incomplete drafts can be exported. Import JSON restores an editable workflow.
-- Request data and approval records live in memory for the current simulation.
+Open Data Views → Workflow Editor. The expense approval example sends amounts of at least CNY 50,000 to Finance countersignature. Other amounts go to the department manager. Finance continues to the copy node on approval, and its 24-hour timeout leads to the department manager. Select Finance to edit the time limit, action, and destination.
 
-## Integrate with an application
+Drag an empty area of the canvas with the left mouse button to pan. Hold Ctrl and roll the mouse wheel to zoom around the pointer, or use the percentage field and its stepper buttons. Press Ctrl+0 (⌘+0 on macOS) to fit the diagram. The canvas hides its scroll bars at every zoom level. The minimap opens by default and shows the live diagram and its current viewport. Click it to jump to a location or drag the viewport outline to pan.
 
-After loading `AlderTheme`, bind the host's business collections. Each directory has its own key, and keys must be unique within the directory. User and role `DisplayMemberBinding` expressions evaluate against each record. Dropdown selections contain the original business objects.
+The canvas reserves 512 canvas units on each side of the diagram and grows in all four directions as you add or move nodes. Fit focuses on the diagram. The minimap includes the whole diagram and the current viewport, even when you pan beyond the existing nodes. Saved templates can contain negative `x` and `y` coordinates.
+
+Select **检查模板** in the title bar to animate the template check. The animation highlights each node and connection it traverses. The highlights remain until you change the draft or run another check. If the check stops at an invalid node, the editor opens its properties and moves the node to the center of the available canvas. The lower-right corner of the canvas shows the result. The check uses the draft structure and the bound catalogs.
+
+1. Drag each node type from the library at the top left of the canvas and release it where you want to create the node. Add a start, condition, countersignature, copy and end node this way. Select the node icon to expand the library and the settings icon to open node properties. In a compact window, drag a type out of the expanded library. The canvas appears so you can drop it into place. Select a node to name it in the inspector on the right, and drag it on the canvas to move it. Connect the start node to the condition.
+2. An approval node takes one person or one role. A countersignature node takes multiple selections from one directory. In the countersignature inspector, switch to Roles and select Finance team. Switching directories clears the selected signers. Use Undo to restore them. Choose users or roles for the copy node. Connect the countersignature to the copy node and the copy node to the end.
+3. Set the branch comparison to amount ≥ 50000 CNY and choose a destination for each result. Open **高级分支配置** for more branch outputs, condition groups, priorities, and output codes.
+4. Save passes the snapshot to the Gallery ViewModel. The title bar lets you check completeness, undo and redo edits in the current draft. Drafts can be saved with open issues. Use **Export** in the title bar to write the draft as JSON.
+
+The standalone sample holds the last saved JSON in memory. Run it with `dotnet run --project samples/Alder.Avalonia.WorkflowPrototype`.
+
+## Minimal integration
+
+Load `AlderTheme` and bind the host ViewModel from a view with an `x:DataType`.
 
 ```xml
 <alder:AlderWorkflowEditor
-    xmlns="https://github.com/avaloniaui"
-    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-    xmlns:alder="using:Alder.Avalonia.Controls"
-    xmlns:vm="using:YourApp.ViewModels"
-    x:DataType="vm:WorkflowEditorViewModel"
     Workflow="{CompiledBinding Workflow, Mode=TwoWay}"
     SaveCommand="{CompiledBinding SaveCommand}"
-    UserItems="{CompiledBinding Users}"
-    UserKey="UserId"
-    UserDisplayMemberBinding="{CompiledBinding Label, x:DataType=vm:WorkflowUser}"
-    RoleItems="{CompiledBinding Roles}"
-    RoleKey="RoleId"
-    RoleDisplayMemberBinding="{CompiledBinding Label, x:DataType=vm:WorkflowRole}"
+    UserItems="{CompiledBinding Users}" RoleItems="{CompiledBinding Roles}"
+    UserKey="UserId" RoleKey="RoleId"
+    UserDisplayMemberBinding="{CompiledBinding FullName, DataType={x:Type vm:WorkflowUser}}"
+    RoleDisplayMemberBinding="{CompiledBinding RoleName, DataType={x:Type vm:WorkflowRole}}"
     ConditionalTypes="{CompiledBinding Fields}"
-    ConditionalKey="FieldCode"
-    ConditionalDisplayMemberPath="FieldName"
-    ConditionalValueKindMemberPath="ValueKind" />
+    ShowRejectRoutes="False" ShowApprovalDeadlines="True" />
 ```
 
-Bind `Workflow` to an `AlderWorkflowDefinition?` property in the host view model. Replacing the value loads another workflow, and edits update the property. The editor shows a save button when `SaveCommand` is set. Its command argument is an `AlderWorkflowDefinition` snapshot of the nodes, edges, and positions. The host handles persistence and file selection.
-
-The standalone sample loads a demo workflow. Replacing a collection, adding or removing items in an `ObservableCollection<T>`, or notifying changes to a bound label refreshes the displayed names. If a binding yields no label, the editor tries `UserDisplayMemberPath` or `RoleDisplayMemberPath`, then the directory key. Trimmed apps can bind directly to `WorkflowAssigneeOption` and `WorkflowConditionOption` collections.
-
-`ConditionalValueKindMemberPath` accepts a `WorkflowConditionValueKind` value or the corresponding string.
-
-| Kind | Example comparison value | Comparison |
-| --- | --- | --- |
-| `Number` | `10000`, `2.5` | Greater than, at least, less than, at most, equal, or not equal |
-| `Duration` | `16h`, `2d` (16 hours, 2 workdays) | Same operators. One workday is eight hours. |
-| `DateTime` | `2026-11-26 17:30` | Same operators. Uses local date and time. |
-| `Text` | `Leave request`, `001` | Equal or not equal |
-| `Auto` | Infers number, date and time, duration, or text from the comparison value | Used when the field kind is omitted |
+Expose a notifying `AlderWorkflowDefinition?` property named `Workflow`. Empty node and edge collections provide a blank canvas. This example uses ReactiveUI for the save command. Any host `ICommand` implementation can receive the snapshot.
 
 ```csharp
-// Load the bound Workflow property on the host view model.
+public IReadOnlyList<WorkflowUser> Users { get; } = [new("person.lin", "Lin Chen")];
+public IReadOnlyList<WorkflowRole> Roles { get; } =
+    [new("role.finance", "Finance team"), new("role.applicant-department-head", "Applicant’s department head")];
+public IReadOnlyList<WorkflowConditionOption> Fields { get; } =
+[
+    new("amountCny", "Amount", WorkflowConditionValueKind.Number) { Unit = "CNY" },
+    new("duration", "Duration", WorkflowConditionValueKind.Number) { Unit = "hours" },
+    new("quantity", "Quantity", WorkflowConditionValueKind.Number) { Unit = "items" }
+];
+
+// Initialize in the ViewModel constructor.
+Workflow = new AlderWorkflowDefinition(Guid.NewGuid(), "Expense approval", [], [])
+{
+    TemplateVersion = "v1.0",
+    BusinessProcess = "Expense reimbursement"
+};
+SaveCommand = ReactiveCommand.Create<AlderWorkflowDefinition>(snapshot => { savedJson = snapshot.ToJson(); });
+
+// Assign a reloaded template to the bound property.
 Workflow = AlderWorkflowDefinition.FromJson(savedJson);
-
-// Serialize the SaveCommand argument for application storage.
-string workflowJson = definition.ToJson();
 ```
 
-The current export uses `schemaVersion: 4`. An approval's `Reject` edge points directly to a regular end node. The `copyRecipientKind` field preserves the notification type even in drafts with an empty recipient list. Single-approval `assignee`, timeout `deadline.escalation`, countersignature `signers`, and notification `copyRecipients` use the same object format.
+This example uses `public sealed record WorkflowUser(string UserId, string FullName);` and `public sealed record WorkflowRole(string RoleId, string RoleName);`. Map `vm` to the namespace containing those types.
 
-```json
-{ "kind": "Role", "id": "role.purchasing", "label": "Purchasing specialist" }
-```
+Edits and completed node drags update `Workflow`. Clicking Save passes an independent `AlderWorkflowDefinition` snapshot to the command. Call `editor.ValidateWorkflow()` separately to check destinations, output codes, condition values and directory references.
 
-The editor restores selections from `kind` and `id`. Export writes the current directory label. If the directory lacks an entry, the editor retains the label from the file and reports the missing entry in the picker and in `ValidateWorkflow()`. Node destinations are stored in `edges`. Conditions use `fieldKey`, `valueKind`, `operator`, and `value`.
+The toolbar displays the bound `Name` and optional `TemplateVersion` as read-only text. The optional `BusinessProcess` appears below, aligned with the name. JSON persists the metadata as `templateVersion` and `businessProcess`.
 
-Versions 1 and 2 can be imported. Legacy notification text is stored in `legacyRecipients`. Review it in the right panel, select entries from the directory, and clear the old list. Version 3 restores each notification type from its recipient list. If the list contains both types, the editor shows the original list and keeps the matching entries after a type is chosen. Legacy condition field keys are `Amount`, `LeaveDuration`, `SubmittedAt`, and `RequestType`.
+Set `ExportCommand` to add a title bar export action. It receives the editor instance, so the host can obtain the current snapshot with `GetWorkflow()` and use the window’s storage provider.
 
-When importing an older workflow, the editor connects rejection edges to the corresponding regular end node. If the workflow only has a legacy return node, it converts that node to a regular end. When several end nodes exist and the destination is ambiguous, choose it in the approval node's rejection dropdown.
+Both `ShowRejectRoutes` and `ShowApprovalDeadlines` default to `true`. Setting them to `false` leaves one continuation in the approval inspector. Snapshots retain any existing rejection routes and deadline settings.
+
+Deadlines use integer hours from 1 through 720. When `deadline.enabled` is true and `deadline.action` is `RouteToNode`, the host reads the approval’s `Timeout` edge and uses its `to` node ID as the destination. The independent `Approve` edge defines the normal continuation. A disabled deadline or a different timeout action can retain a dormant timeout edge in the draft for later editing.
+
+With an enabled deadline and the end-workflow action (`Return`), the editor automatically connects the approval to the sole end node using its `Reject` edge. Complete templates require one start and one end. Older templates with several end nodes remain editable and report the duplicate ends during validation.
+
+## Stable IDs and JSON
+
+- A node's stable code is its `Id` (GUID). An output is identified by `(From, Code)`. Its `To` is the destination GUID. Parallel outputs can share both endpoints. `Guid.Empty` represents an unconnected draft output.
+- Each conditional output carries a name, priority, `MatchMode` (`All` or `Any`) and `Conditions`. The default output uses `WorkflowRoute.Otherwise`. A valid number is written as a JSON number, e.g. `{"fieldKey":"amountCny","operator":"Greater","valueKind":"Number","value":100000}`. Enum equality stores the stable option ID in `value`. Set membership stores IDs in `values`.
+- A single approval exports `approvalType` (`User` or `role`) and `approvalObject`, for example `{"approvalType":"role","approvalObject":{"Id":"role.finance","Name":"Finance team"}}`. A countersignature has one node-level `approvalType` and a `signers` array of `{Id, Name}` objects, for example `{"kind":"Countersign","approvalType":"role","signers":[{"Id":"role.finance","Name":"Finance team"}]}`. Selecting one role creates one entry. Hosts can read `AlderWorkflowNode.ApprovalType` from the save snapshot. A draft may contain just the type. Copy nodes continue to use `copyRecipients`.
+- `UserKey` and `RoleKey` read stable catalog IDs and write them as strings in `Id`. `UserDisplayMemberBinding` and `RoleDisplayMemberBinding` supply the displayed and exported `Name`. The corresponding display member paths and direct `WorkflowAssigneeOption` catalogs also work. Directory renames resolve by ID. Missing entries retain the saved reference and last known name and are reported by the picker and validation.
+- `ConditionalTypes` accepts `WorkflowConditionOption` with an optional `Unit` and enum `Options`. Existing field catalogs can continue using `ConditionalKey`, `ConditionalDisplayMemberPath` and `ConditionalValueKindMemberPath`. Set `ConditionalUnitMemberPath` and `ConditionalOptionsMemberPath` to map units and enum options on custom fields. `Auto`, `Number`, `Duration`, `DateTime` and `Text` are supported.
+- `ToJson()` writes `schemaVersion: 7`. `FromJson()` also reads versions 1–6 and converts legacy countersigners that share one directory. Legacy templates with users and roles in the same countersignature need that node’s directory resolved before import. Node descriptions use the optional `description` field. Existing `approvalCategory` metadata is preserved on import and export. A copy node optionally stores `copyTiming` as `OnArrival` or `AfterPreviousNode`. A missing value uses `OnArrival`. An older node-level condition becomes a condition on its matching output. Older free-text copy lists stay available as `legacyRecipients` for review.

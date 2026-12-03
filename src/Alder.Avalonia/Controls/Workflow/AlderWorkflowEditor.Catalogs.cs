@@ -1,5 +1,7 @@
 using System.Collections;
+using System.Collections.Immutable;
 using System.Collections.Specialized;
+using System.ComponentModel;
 using System.Diagnostics.CodeAnalysis;
 using System.Globalization;
 using Avalonia;
@@ -48,24 +50,30 @@ public sealed partial class AlderWorkflowEditor
     /// <summary>Identifies the <see cref="ConditionalValueKindMemberPath"/> Avalonia property.</summary>
     public static readonly StyledProperty<string> ConditionalValueKindMemberPathProperty =
         AvaloniaProperty.Register<AlderWorkflowEditor, string>(nameof(ConditionalValueKindMemberPath), nameof(WorkflowConditionOption.ValueKind));
+    /// <summary>Identifies the <see cref="ConditionalUnitMemberPath"/> Avalonia property.</summary>
+    public static readonly StyledProperty<string> ConditionalUnitMemberPathProperty =
+        AvaloniaProperty.Register<AlderWorkflowEditor, string>(nameof(ConditionalUnitMemberPath), nameof(WorkflowConditionOption.Unit));
+    /// <summary>Identifies the <see cref="ConditionalOptionsMemberPath"/> Avalonia property.</summary>
+    public static readonly StyledProperty<string> ConditionalOptionsMemberPathProperty =
+        AvaloniaProperty.Register<AlderWorkflowEditor, string>(nameof(ConditionalOptionsMemberPath), nameof(WorkflowConditionOption.Options));
 
     /// <summary>Supplies the person items shared by approval and copy nodes.</summary>
     public IEnumerable? UserItems { get => GetValue(UserItemsProperty); set => SetValue(UserItemsProperty, value); }
-    /// <summary>Gets or sets the property path for the stable person ID to store in JSON.</summary>
+    /// <summary>Gets or sets the property path for the stable user ID stored in the approval object.</summary>
     public string UserKey { get => GetValue(UserKeyProperty); set => SetValue(UserKeyProperty, value); }
     /// <summary>Gets or sets the property path for the person's display name.</summary>
     public string UserDisplayMemberPath { get => GetValue(UserDisplayMemberPathProperty); set => SetValue(UserDisplayMemberPathProperty, value); }
-    /// <summary>Binds the display label against each person item. Takes precedence over <see cref="UserDisplayMemberPath"/>.</summary>
+    /// <summary>Binds the displayed and exported name of each user. Takes precedence over <see cref="UserDisplayMemberPath"/>.</summary>
     [AssignBinding]
     public BindingBase? UserDisplayMemberBinding { get => GetValue(UserDisplayMemberBindingProperty); set => SetValue(UserDisplayMemberBindingProperty, value); }
 
     /// <summary>Supplies the role items shared by approval and copy nodes.</summary>
     public IEnumerable? RoleItems { get => GetValue(RoleItemsProperty); set => SetValue(RoleItemsProperty, value); }
-    /// <summary>Gets or sets the property path for the stable role ID to store in JSON.</summary>
+    /// <summary>Gets or sets the property path for the stable role ID stored in the approval object.</summary>
     public string RoleKey { get => GetValue(RoleKeyProperty); set => SetValue(RoleKeyProperty, value); }
     /// <summary>Gets or sets the property path for the role's display name.</summary>
     public string RoleDisplayMemberPath { get => GetValue(RoleDisplayMemberPathProperty); set => SetValue(RoleDisplayMemberPathProperty, value); }
-    /// <summary>Binds the display label against each role item. Takes precedence over <see cref="RoleDisplayMemberPath"/>.</summary>
+    /// <summary>Binds the displayed and exported name of each role. Takes precedence over <see cref="RoleDisplayMemberPath"/>.</summary>
     [AssignBinding]
     public BindingBase? RoleDisplayMemberBinding { get => GetValue(RoleDisplayMemberBindingProperty); set => SetValue(RoleDisplayMemberBindingProperty, value); }
 
@@ -77,8 +85,13 @@ public sealed partial class AlderWorkflowEditor
     public string ConditionalDisplayMemberPath { get => GetValue(ConditionalDisplayMemberPathProperty); set => SetValue(ConditionalDisplayMemberPathProperty, value); }
     /// <summary>Gets or sets the property path for the optional comparison value type. Missing types use automatic interpretation.</summary>
     public string ConditionalValueKindMemberPath { get => GetValue(ConditionalValueKindMemberPathProperty); set => SetValue(ConditionalValueKindMemberPathProperty, value); }
+    /// <summary>Gets or sets the path to the optional display unit on a condition field.</summary>
+    public string ConditionalUnitMemberPath { get => GetValue(ConditionalUnitMemberPathProperty); set => SetValue(ConditionalUnitMemberPathProperty, value); }
+    /// <summary>Gets or sets the path to enum options. Each option provides an Id and DisplayName.</summary>
+    public string ConditionalOptionsMemberPath { get => GetValue(ConditionalOptionsMemberPathProperty); set => SetValue(ConditionalOptionsMemberPathProperty, value); }
 
     private readonly HashSet<INotifyCollectionChanged> observedCatalogs = new(ReferenceEqualityComparer.Instance);
+    private readonly HashSet<INotifyPropertyChanged> observedDirectoryEntries = new(ReferenceEqualityComparer.Instance);
     private readonly List<(LabelBindingTarget Target, IDisposable Binding)> labelBindings = [];
     private IReadOnlyDictionary<string, WorkflowConditionOption> conditions = new Dictionary<string, WorkflowConditionOption>();
     private bool catalogRefreshQueued;
@@ -89,17 +102,26 @@ public sealed partial class AlderWorkflowEditor
         base.OnPropertyChanged(change);
         if (change.Property == WorkflowProperty && !publishing)
             ApplyWorkflow(change.GetNewValue<AlderWorkflowDefinition?>());
+        else if (change.Property == ShowRejectRoutesProperty || change.Property == ShowApprovalDeadlinesProperty)
+        {
+            if (attached) { UpdateCanvas(); BuildInspector(); }
+        }
         else if (change.Property == SaveCommandProperty)
             UpdateSaveButton();
+        else if (change.Property == ExportCommandProperty)
+            UpdateExportButton();
         else if (change.Property == UserItemsProperty || change.Property == UserKeyProperty || change.Property == UserDisplayMemberPathProperty ||
             change.Property == UserDisplayMemberBindingProperty || change.Property == RoleItemsProperty || change.Property == RoleKeyProperty ||
             change.Property == RoleDisplayMemberPathProperty || change.Property == RoleDisplayMemberBindingProperty ||
             change.Property == ConditionalTypesProperty || change.Property == ConditionalKeyProperty ||
-            change.Property == ConditionalDisplayMemberPathProperty || change.Property == ConditionalValueKindMemberPathProperty)
+            change.Property == ConditionalDisplayMemberPathProperty || change.Property == ConditionalValueKindMemberPathProperty ||
+            change.Property == ConditionalUnitMemberPathProperty || change.Property == ConditionalOptionsMemberPathProperty)
             QueueCatalogRefresh();
     }
 
     private void CatalogChanged(object? sender, NotifyCollectionChangedEventArgs args) => QueueCatalogRefresh();
+
+    private void DirectoryEntryChanged(object? sender, PropertyChangedEventArgs args) => QueueCatalogRefresh();
 
     private void QueueCatalogRefresh()
     {
@@ -125,16 +147,25 @@ public sealed partial class AlderWorkflowEditor
     {
         StopObservingCatalogs();
         foreach (var items in new[] { UserItems, RoleItems, ConditionalTypes })
+        {
             if (items is INotifyCollectionChanged observable && observedCatalogs.Add(observable))
                 observable.CollectionChanged += CatalogChanged;
+        }
 
         sources = ReadAssigneeSources(observeLabels: true);
+        sources.RefreshLabels(workflow.Nodes);
         conditions = ReadConditionCatalog();
     }
 
     private IReadOnlyDictionary<string, WorkflowConditionOption> ReadConditionCatalog() =>
         MapCatalog(ConditionalTypes, ConditionalKey, ConditionalDisplayMemberPath,
-            (row, id, label) => new WorkflowConditionOption(id, label, ReadValueKind(row)))
+            (row, id, label) => new WorkflowConditionOption(id, label, ReadValueKind(row))
+            {
+                Unit = AsText(ReadMember(row, ConditionalUnitMemberPath)),
+                Options = MapCatalog(ReadMember(row, ConditionalOptionsMemberPath) as IEnumerable,
+                    nameof(WorkflowEnumOption.Id), nameof(WorkflowEnumOption.DisplayName),
+                    static (_, optionId, name) => new WorkflowEnumOption(optionId, name)).ToImmutableArray()
+            })
             .ToDictionary(field => field.Id, StringComparer.Ordinal);
 
     private WorkflowAssigneeSources ReadAssigneeSources(bool observeLabels) => new(
@@ -142,7 +173,12 @@ public sealed partial class AlderWorkflowEditor
         ReadAssigneeItems(UserItems, UserKey, UserDisplayMemberPath, UserDisplayMemberBinding, observeLabels));
 
     private IEnumerable<WorkflowAssigneeOption> ReadAssigneeItems(IEnumerable? items, string key, string path, BindingBase? binding, bool observeLabels) =>
-        MapCatalog(items, key, path, static (row, id, label) => new WorkflowAssigneeOption(id, label) { SourceItem = row },
+        MapCatalog(items, key, path, (row, id, label) =>
+        {
+            if (observeLabels && row is INotifyPropertyChanged entry && observedDirectoryEntries.Add(entry))
+                entry.PropertyChanged += DirectoryEntryChanged;
+            return new WorkflowAssigneeOption(id, label) { SourceItem = row };
+        },
             binding is null ? null : row => ReadLabel(row, binding, observeLabels));
 
     private string? ReadLabel(object row, BindingBase binding, bool observe)
@@ -169,6 +205,8 @@ public sealed partial class AlderWorkflowEditor
     {
         foreach (var catalog in observedCatalogs) catalog.CollectionChanged -= CatalogChanged;
         observedCatalogs.Clear();
+        foreach (var entry in observedDirectoryEntries) entry.PropertyChanged -= DirectoryEntryChanged;
+        observedDirectoryEntries.Clear();
         foreach (var (target, binding) in labelBindings)
         {
             target.PropertyChanged -= LabelChanged;
@@ -228,6 +266,15 @@ public sealed partial class AlderWorkflowEditor
                     nameof(WorkflowConditionOption.Id) => condition.Id,
                     nameof(WorkflowConditionOption.DisplayName) => condition.DisplayName,
                     nameof(WorkflowConditionOption.ValueKind) => condition.ValueKind,
+                    nameof(WorkflowConditionOption.Unit) => condition.Unit,
+                    nameof(WorkflowConditionOption.Options) => condition.Options.IsDefault ? null : condition.Options,
+                    _ => null
+                };
+            else if (value is WorkflowEnumOption option)
+                value = member switch
+                {
+                    nameof(WorkflowEnumOption.Id) => option.Id,
+                    nameof(WorkflowEnumOption.DisplayName) => option.DisplayName,
                     _ => null
                 };
             else if (value is IDictionary dictionary)

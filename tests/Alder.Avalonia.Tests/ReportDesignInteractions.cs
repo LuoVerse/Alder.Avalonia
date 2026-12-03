@@ -120,8 +120,11 @@ public class ReportDesignInteractions
             Click(editor, "Preview"); Assert.True(canvas.Preview);
             Assert.Null(editor.GetVisualDescendants().OfType<AlderTreeView>().FirstOrDefault(t => t.IsEffectivelyVisible));
             Click(editor, "Back to design");
-            var segment = editor.GetVisualDescendants().OfType<AlderSegment>().Single();
-            segment.SelectedKey = "Portrait"; Assert.False(editor.Document.Landscape);
+            var orientation = editor.GetVisualDescendants().OfType<AlderButton>().Single(b => AutomationProperties.GetName(b) == "Orientation");
+            Press(window, orientation);
+            var orientations = Assert.IsType<AlderMenuFlyout>(orientation.Flyout);
+            Press(window, orientations.Items.OfType<AlderMenuItem>().Single(i => Equals(i.Header, "Portrait")));
+            Assert.False(editor.Document.Landscape);
             Assert.True(canvas.PageCount < 5);
             Click(editor, "Undo"); Assert.True(editor.Document.Landscape);
             editor.SampleData = new();
@@ -129,6 +132,84 @@ public class ReportDesignInteractions
             editor.EditorLanguage = "zh-CN";
             Pump(window);
             Assert.Contains(editor.GetVisualDescendants().OfType<AlderButton>(), b => AutomationProperties.GetName(b) == "保存模板");
+        }
+        finally { window.Close(); }
+    }
+
+    [AvaloniaFact]
+    public void NewTemplateFromPreviewReenablesPageLayout()
+    {
+        var editor = Create();
+        var window = Show(editor);
+        try
+        {
+            Click(editor, "Preview");
+            editor.EditorLanguage = "en-GB";
+            Pump(window);
+            var tabs = editor.GetVisualDescendants().OfType<AlderTabs>().Single();
+            var layout = Assert.IsType<AlderTabItem>(tabs.Items[2]);
+            Assert.False(layout.IsEnabled);
+            tabs.SelectedIndex = 0;
+            Click(editor, "New");
+            Assert.True(layout.IsEnabled);
+            tabs.SelectedIndex = 2;
+            Pump(window);
+            Assert.Empty(editor.Document.Elements);
+            Assert.Contains(editor.GetVisualDescendants().OfType<AlderButton>(),
+                b => b.IsEffectivelyVisible && AutomationProperties.GetName(b) == "Page margins");
+        }
+        finally { window.Close(); }
+    }
+
+    [AvaloniaFact]
+    public void FourMarginsPreviewCancelAndCommitAsOneUndoStep()
+    {
+        var editor = Create();
+        var window = Show(editor);
+        try
+        {
+            var canvas = editor.GetVisualDescendants().OfType<ReportCanvas>().Single();
+            var button = editor.GetVisualDescendants().OfType<AlderButton>().Single(b => AutomationProperties.GetName(b) == "Page margins");
+            var popup = Assert.IsType<AlderPopover>(button.Flyout);
+            var original = editor.Document;
+            void Open()
+            {
+                Press(window, button);
+                Assert.True(popup.IsOpen);
+                Assert.True(canvas.ShowMarginGuides);
+            }
+            AlderNumberField Input(string side) => ((Control)popup.Content!).GetVisualDescendants().OfType<AlderNumberField>()
+                .Single(n => AutomationProperties.GetName(n) == side + " margin");
+            void Finish(string action)
+            {
+                Press(window, ((Control)popup.Content!).GetVisualDescendants().OfType<AlderButton>().Single(b => AutomationProperties.GetName(b) == action));
+                Assert.False(canvas.ShowMarginGuides);
+            }
+
+            Open();
+            Input("Left").Value = 24.5m;
+            Assert.Equal(24.5, canvas.Document.EffectiveMargins.Left);
+            Assert.Same(original, editor.Document);
+            Finish("Cancel");
+            Assert.Same(original, canvas.Document);
+            Open();
+            Input("Top").Value = 0;
+            Input("Bottom").Value = 0;
+            Input("Left").Value = 24.5m;
+            var editorBox = Input("Right").GetVisualDescendants().OfType<TextBox>().Single();
+            Press(window, editorBox);
+            editorBox.SelectAll();
+            window.KeyTextInput("8.3");
+            window.KeyPressQwerty(PhysicalKey.Enter, RawInputModifiers.None);
+            window.KeyReleaseQwerty(PhysicalKey.Enter, RawInputModifiers.None);
+            Pump(window);
+            Assert.False(popup.IsOpen);
+            Assert.Equal(new ReportPageMargins(24.5, 0, 8.3, 0), editor.Document.EffectiveMargins);
+            Assert.Equal(editor.Document.ToJson(), AlderReportDocument.FromJson(editor.Document.ToJson()).ToJson());
+            Click(editor, "Undo");
+            Assert.Same(original, editor.Document);
+            Click(editor, "Redo");
+            Assert.Equal(8.3, editor.Document.EffectiveMargins.Right);
         }
         finally { window.Close(); }
     }
@@ -215,6 +296,13 @@ public class ReportDesignInteractions
     private static void Pump(Window window)
     {
         Dispatcher.UIThread.RunJobs(); window.UpdateLayout(); AvaloniaHeadlessPlatform.ForceRenderTimerTick(1); Dispatcher.UIThread.RunJobs();
+    }
+
+    private static void Press(Window window, Control control)
+    {
+        var point = control.TranslatePoint(new Rect(control.Bounds.Size).Center, window)!.Value;
+        window.MouseMove(point); window.MouseDown(point, MouseButton.Left); window.MouseUp(point, MouseButton.Left);
+        Pump(window);
     }
 
     private static void Click(AlderReportDesign editor, string label)

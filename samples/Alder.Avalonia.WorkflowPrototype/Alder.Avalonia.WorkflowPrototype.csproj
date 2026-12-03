@@ -6,6 +6,8 @@
     <Nullable>enable</Nullable>
   </PropertyGroup>
   <ItemGroup>
+    <EmbeddedResource Include="../Alder.Avalonia.Gallery/Localization/zh-CN.json" LogicalName="WorkflowExample.zh-CN.json" />
+    <Compile Include="../Alder.Avalonia.Scenarios/ViewModels/SampleCommand.cs" Link="SampleCommand.cs" />
     <Compile Include="../Alder.Avalonia.Gallery/ViewModels/WorkflowExampleData.cs" Link="WorkflowExampleData.cs" />
     <ProjectReference Include="../../src/Alder.Avalonia/Alder.Avalonia.csproj" />
     <PackageReference Include="Avalonia.Desktop" Version="12.2.0" PrivateAssets="all" />

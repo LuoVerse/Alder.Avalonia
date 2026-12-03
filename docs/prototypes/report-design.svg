@@ -1,9 +1,125 @@
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1600" height="1000" viewBox="0 0 1600 1000" lang="zh-CN" role="img" aria-labelledby="title desc">
-<title id="title">ReportDesign · 出库交接单报表设计器</title>
-<desc id="desc">顶部是模板描述和编辑工具栏。左侧组件库、节点树与右侧元素属性、表单设置同时展开。中央 A4 横向画布选中了绑定到 Lines 的货品明细表。</desc>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1600" height="1000" viewBox="0 0 1600 1000" lang="zh-CN" role="group" aria-labelledby="title desc">
+<title id="title">ReportDesign · 页面布局与组件属性</title>
+<desc id="desc">在页面布局中分别输入上、下、左、右页边距。拖动纵向标尺上的四个手柄，可分别调整页眉和页脚的上下边界。上下页边距为零时，外沿可贴合纸张。选中货品明细可拖动表格行高和列宽，选中收货单位可调整字体、字号、颜色和尺寸。</desc>
 <defs>
-<style>text {font-family:Inter,"Segoe UI","PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif} .mono {font-family:"SFMono-Regular",Consolas,"Liberation Mono",monospace} .numeric {font-variant-numeric:tabular-nums}</style>
+<style>text {font-family:Inter,"Segoe UI","PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif} .mono {font-family:"SFMono-Regular",Consolas,"Liberation Mono",monospace} .numeric {font-variant-numeric:tabular-nums}
+  .table-only, .empty-only {display:none}
+  #inspect-table:target ~ .field-only, #inspect-table:target ~ g .field-only,
+  #inspect-none:target ~ .field-only, #inspect-none:target ~ g .field-only {display:none}
+  #inspect-table:target ~ .table-only, #inspect-table:target ~ g .table-only,
+  #inspect-none:target ~ .empty-only {display:inline}
+  #inspect-table:target ~ #node-tree .field-label, #inspect-none:target ~ #node-tree .field-label {fill:#22262C;font-weight:450}
+  #inspect-table:target ~ #node-tree .field-icon, #inspect-none:target ~ #node-tree .field-icon {color:#57616B}
+  #inspect-table:target ~ #node-tree .table-label {fill:#0869BB;font-weight:600}
+  #inspect-table:target ~ #node-tree .table-icon {color:#0676DC}
+  a {cursor:pointer}
+  .selection-target {fill:transparent}
+  .band-divider {cursor:ns-resize;touch-action:none;user-select:none;outline:none}
+  .band-divider > rect {touch-action:none}
+  .band-divider .band-line {stroke:#A1AFBA;stroke-dasharray:4 4;pointer-events:none}
+  .outer-band-edge .band-line {stroke:#A9B9C6;stroke-dasharray:2 5}
+  .band-divider .grip-face {fill:white;stroke:#8498A9}
+  .outer-band-edge .grip-face {fill:#F0F5F8}
+  .band-divider .grip-lines {stroke:#627C90;pointer-events:none}
+  .band-divider .band-readout {display:none;pointer-events:none}
+  .band-divider:is(:hover,:focus-visible,.dragging) .band-line {stroke:#0876D3;stroke-dasharray:5 3}
+  .band-divider:is(:hover,:focus-visible,.dragging) .grip-face {fill:#E9F3FF;stroke:#0876D3}
+  .band-divider:is(:hover,:focus-visible,.dragging) .band-readout {display:inline}
+  a:focus-visible .selection-target {stroke:#0676DC;stroke-width:1.5;stroke-dasharray:4 3}
+  #font-size-field foreignObject {display:none}
+  #font-size-field.live foreignObject {display:inline}
+  #font-size-field.live .number-fallback {display:none}
+  #font-size-field .number-control {
+    display:grid;grid-template-columns:24px 1fr 24px;height:100%;border-radius:12px;overflow:hidden;
+    font:14px Inter,"Segoe UI",sans-serif;color:#18181B;
+  }
+  #font-size-field input, #font-size-field button {
+    box-sizing:border-box;appearance:none;border:0;background:transparent;color:inherit;padding:0;min-width:0;
+  }
+  #font-size-field input {width:100%;text-align:center;font:inherit;font-variant-numeric:tabular-nums;appearance:textfield;outline:none}
+  #font-size-field input::-webkit-inner-spin-button, #font-size-field input::-webkit-outer-spin-button {-webkit-appearance:none;margin:0}
+  #font-size-field button {display:grid;place-items:center;cursor:pointer}
+  #font-size-field button:hover:enabled, #font-size-field button:focus-visible {background:#EDF0F3;outline:none}
+  #font-size-field button:active:enabled {background:#DFE5EA}
+  #font-size-field button:disabled {opacity:.35;cursor:default}
+  #font-size-field:focus-within .number-surface {stroke:#0676DC;stroke-width:1.5}
+</style>
+<style>
+  .field-face {fill:#fff;filter:url(#alder-field-elevation)}
+  .picker-trigger,.cell-color-trigger,.color-action,.select-option {cursor:pointer;outline:none}
+  .picker-trigger:hover .field-face,.cell-color-trigger:hover .field-face,.cell-color-trigger[aria-expanded="true"] .field-face {fill:#f4f4f5}
+  .picker-trigger:focus-visible .field-face,.cell-color-trigger:focus-visible .field-face,.select-option:focus-visible rect {fill:#ececee}
+  .picker-arrow {fill:none;stroke:#71717a;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+  .picker-trigger[aria-expanded="true"] .picker-arrow {transform-box:fill-box;transform-origin:center;transform:rotate(180deg)}
+  .edit-control {box-sizing:border-box;width:100%;height:100%;border:0;border-radius:12px;background:transparent;padding:8px 12px;color:#18181b;font:14px/20px Inter,"Segoe UI",sans-serif;outline:none}
+  .edit-control:focus {box-shadow:inset 0 0 0 2px #0485f7}
+  .edit-control[type="number"] {appearance:textfield;font-variant-numeric:tabular-nums}
+  .edit-control::-webkit-inner-spin-button,.edit-control::-webkit-outer-spin-button {-webkit-appearance:none;margin:0}
+  .inspector-editor foreignObject {display:none}
+  .inspector-editor.live foreignObject {display:inline}
+  .inspector-editor.live .static-value {display:none}
+  .select-option:hover rect,.select-option:focus rect {fill:#efeff0}
+  #color-plane,#color-hue {cursor:crosshair;outline:none;touch-action:none}
+  #color-cell-popup :focus-visible .thumb {stroke-width:4}
+  .color-channel-input {background:#ebebec;padding-left:36px}
+  #color-hex[aria-invalid="true"] {box-shadow:inset 0 0 0 1.5px #d5244c}
+  #page-margin-trigger {cursor:pointer;outline:none}
+  #page-margin-trigger:hover .margin-tool-face,#page-margin-trigger:focus-visible .margin-tool-face,
+  #page-margin-trigger[aria-expanded="true"] .margin-tool-face {fill:#edf0f3}
+  #margin-form {box-sizing:border-box;display:grid;gap:12px;padding:16px;color:#22262c;font:14px/20px "PingFang SC","Microsoft YaHei",sans-serif}
+  #margin-form strong {font-size:15px;line-height:22px}
+  .margin-inputs {display:grid;gap:8px}
+  .margin-inputs label {display:grid;grid-template-columns:1fr 140px;align-items:center;line-height:20px}
+  .margin-value {position:relative;display:block}
+  .margin-value::after {content:"mm";position:absolute;right:12px;top:7px;color:#71717a;font:12px/20px Inter,"Segoe UI",sans-serif;pointer-events:none}
+  #margin-form input {box-sizing:border-box;min-width:0;width:100%;height:34px;padding:6px 42px 6px 12px;border:0;border-radius:12px;background:white;box-shadow:0 1px 2px #0002,0 0 1px #0003;font:14px/20px Inter,"Segoe UI",sans-serif;font-variant-numeric:tabular-nums;color:#18181b;appearance:textfield}
+  #margin-form input::-webkit-inner-spin-button,#margin-form input::-webkit-outer-spin-button {-webkit-appearance:none;margin:0}
+  #margin-form input:focus-visible {outline:2px solid #0485f7;outline-offset:1px}
+  .margin-actions {display:flex;gap:8px;justify-content:flex-end}
+  #margin-form button {border:0;border-radius:9px;padding:0 14px;background:#f1f2f4;color:#22262c;font:inherit;cursor:pointer;height:32px}
+  #margin-form button:hover,#margin-form button:focus-visible {background:#e5e8ec}
+  #margin-form .margin-done {background:#076dcd;color:white}
+  #margin-form .margin-done:hover,#margin-form .margin-done:focus-visible {background:#075da8}
+</style>
+<symbol id="field-step-minus" viewBox="0 0 16 16"><path d="M1 8h14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+<symbol id="field-step-plus" viewBox="0 0 16 16"><path d="M1 8h14M8 1v14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+<filter id="alder-field-elevation" x="-15%" y="-50%" width="130%" height="210%">
+  <feDropShadow in="SourceGraphic" dx="0" dy="2" stdDeviation="2" flood-opacity=".039" result="far"/>
+  <feDropShadow in="SourceGraphic" dx="0" dy="1" stdDeviation="1" flood-opacity=".059" result="near"/>
+  <feDropShadow in="SourceGraphic" dx="0" dy="0" stdDeviation=".5" flood-opacity=".059" result="edge"/>
+  <feMerge><feMergeNode in="far"/><feMergeNode in="near"/><feMergeNode in="edge"/><feMergeNode in="SourceGraphic"/></feMerge>
+</filter>
+<filter id="alder-picker-elevation" x="-30%" y="-25%" width="160%" height="165%">
+  <feDropShadow dx="0" dy="8" stdDeviation="10" flood-opacity=".12"/>
+</filter>
+<linearGradient id="color-white"><stop stop-color="white"/><stop offset="1" stop-color="white" stop-opacity="0"/></linearGradient>
+<linearGradient id="color-black" x2="0" y2="1"><stop stop-color="black" stop-opacity="0"/><stop offset="1" stop-color="black"/></linearGradient>
+<linearGradient id="color-spectrum">
+  <stop stop-color="red"/><stop offset=".16667" stop-color="#ff0"/><stop offset=".33333" stop-color="#0f0"/><stop offset=".5" stop-color="#0ff"/><stop offset=".66667" stop-color="#00f"/><stop offset=".83333" stop-color="#f0f"/><stop offset="1" stop-color="red"/>
+</linearGradient>
+<clipPath id="printable-sheet-clip"><rect x="343" y="245" width="898" height="635"/></clipPath>
+<clipPath id="receiver-node-clip"><rect x="388" y="415" width="345" height="63"/></clipPath>
+<clipPath id="receiver-value-clip"><rect x="388" y="435" width="345" height="43"/></clipPath>
 <filter id="sheet-shadow" x="-12%" y="-12%" width="124%" height="132%"><feDropShadow dx="0" dy="5" stdDeviation="7" flood-color="#242E39" flood-opacity=".11"/></filter>
+<style>
+  #table-resize-handles {user-select:none}
+  #table-resize-handles [data-edge], #table-resize-handles [data-edge] > * {touch-action:none}
+  #table-resize-handles [data-axis="column"] {cursor:col-resize}
+  #table-resize-handles [data-axis="row"] {cursor:row-resize}
+  #table-resize-handles [role="separator"] {outline:none;--handle-line:#91ACC2;--handle-fill:white;--handle-stroke:#5485AD}
+  #table-resize-handles [role="separator"]:hover, #table-resize-handles [role="separator"]:focus-visible,
+  #table-resize-handles [role="separator"].dragging {--handle-line:#0676DC;--handle-fill:#CFE8FF;--handle-stroke:#0676DC}
+</style>
+<g id="table-column-grip">
+  <rect x="-10" y="-13" width="20" height="19" fill="transparent"/>
+  <rect x="-4.5" y="-7.5" width="9" height="6" rx="2" fill="var(--handle-fill)" stroke="var(--handle-stroke)"/>
+</g>
+<g id="table-row-grip">
+  <rect x="-12" y="-5" width="820" height="10" fill="transparent"/>
+  <rect x="-16" y="-10" width="20" height="20" fill="transparent"/>
+  <path d="M0 0h808" fill="none" stroke="var(--handle-line)" stroke-opacity=".65"/>
+  <rect x="-8" y="-4.5" width="6" height="9" rx="2" fill="var(--handle-fill)" stroke="var(--handle-stroke)"/>
+</g>
 <symbol id="i-file" viewBox="0 0 24 24"><path d="M6 3h8l5 5v12a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z M14 3v6h5" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/></symbol>
 <symbol id="i-new" viewBox="0 0 24 24"><path d="M5 3h9l5 5v4 M14 3v6h5 M10 21H6a1 1 0 0 1-1-1V3 M17 14v7m-3.5-3.5h7" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/></symbol>
 <symbol id="i-folder" viewBox="0 0 24 24"><path d="M3 7V5h6l2 2h9v3 M3 9h19l-3 10H4z" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/></symbol>
@@ -44,7 +160,22 @@
 <symbol id="i-box" viewBox="0 0 24 24"><path d="m12 2 9 5v10l-9 5-9-5V7z M3 7l9 5 9-5 M12 12v10 M7.5 4.5l9 5" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/></symbol>
 <symbol id="i-grip" viewBox="0 0 24 24"><path d="M9 7h.1M15 7h.1M9 12h.1M15 12h.1M9 17h.1M15 17h.1" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/></symbol>
 <symbol id="i-edit" viewBox="0 0 24 24"><path d="m4 15 11-11 4 4L8 19l-5 1z M13 6l4 4" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="i-paper-margins" viewBox="0 0 32 32">
+  <rect x="5" y="2.5" width="22" height="27" rx="2" fill="#FFFFFF" stroke="#536577" stroke-width="1.5"/>
+  <path d="M9.5 8h13v16h-13z" fill="#ECF5FF" stroke="#147BCC" stroke-width="1.3" stroke-dasharray="2.2 1.7"/>
+</symbol>
+<symbol id="i-paper-orientation" viewBox="0 0 32 32">
+  <path d="M7 16V4h14v4" fill="none" stroke="#95A4B0" stroke-width="1.4" stroke-linejoin="round"/>
+  <rect x="2.5" y="10" width="27" height="18" rx="2" fill="#FFFFFF" stroke="#536577" stroke-width="1.5"/>
+  <path d="M9 19h14m-10.8-3.4L8.8 19l3.4 3.4m7.6-6.8 3.4 3.4-3.4 3.4" fill="none" stroke="#147BCC" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+</symbol>
+<symbol id="i-paper-size" viewBox="0 0 32 32">
+  <path d="M4.5 3h13.8L23 7.7v13H4.5z" fill="#FFFFFF" stroke="#536577" stroke-width="1.4" stroke-linejoin="round"/>
+  <path d="M18 3v5h5" fill="none" stroke="#536577" stroke-width="1.3"/>
+  <path d="M5 26h18m-15-2.5L5 26l3 2.5m12-5L23 26l-3 2.5M27.5 3v17m-2.1-14 2.1-3 2.1 3m-4.2 11 2.1 3 2.1-3" fill="none" stroke="#147BCC" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+</symbol>
 </defs>
+<g id="inspect-field"/><g id="inspect-table"/><g id="inspect-none"/>
 <rect x="0" y="0" width="1600" height="1000" rx="0" fill="#FFFFFF" stroke="none" stroke-width="1" />
 <g id="description-bar">
 <rect x="22" y="17" width="40" height="40" rx="11" fill="#1D2D3C" stroke="none" stroke-width="1" />
@@ -53,6 +184,7 @@
 <path d="M229 20 L229 54" fill="none" stroke="#DDDFE3" stroke-width="1"/>
 <text x="251" y="34" font-size="20" font-weight="680" fill="#22262C" text-anchor="start" class="" letter-spacing="0">出库交接单</text>
 <text x="252" y="55" font-size="13" font-weight="400" fill="#626B75" text-anchor="start" class="" letter-spacing="0">仓储单据模板 · 按货品明细自动分页</text>
+<use xlink:href="#i-edit" x="362" y="19" width="15" height="15" color="#697684"/>
 <circle cx="1322" cy="37" r="3.5" fill="#218364"/>
 <text x="1334" y="42" font-size="13" font-weight="400" fill="#57616B" text-anchor="start" class="" letter-spacing="0">更改已保存</text>
 <path d="M1448 24 L1448 50" fill="none" stroke="#DDDFE3" stroke-width="1"/>
@@ -62,35 +194,65 @@
 <path d="M0 72 L1600 72" fill="none" stroke="#DDDFE3" stroke-width="1"/>
 </g>
 <g id="titlebar-toolbar">
-<use xlink:href="#i-new" x="23" y="90" width="18" height="18" color="#57616B"/>
-<text x="48" y="104" font-size="14" font-weight="500" fill="#22262C" text-anchor="start" class="" letter-spacing="0">新建</text>
-<use xlink:href="#i-folder" x="105" y="90" width="18" height="18" color="#57616B"/>
-<text x="130" y="104" font-size="14" font-weight="500" fill="#22262C" text-anchor="start" class="" letter-spacing="0">打开</text>
-<path d="M182 84 L182 114" fill="none" stroke="#DDDFE3" stroke-width="1"/>
-<use xlink:href="#i-undo" x="201" y="90" width="18" height="18" color="#57616B"/>
-<use xlink:href="#i-redo" x="240" y="90" width="18" height="18" color="#ABB0B8"/>
-<path d="M280 84 L280 114" fill="none" stroke="#DDDFE3" stroke-width="1"/>
-<rect x="299" y="81" width="75" height="36" rx="9" fill="#E9F3FF" stroke="none" stroke-width="1" />
-<use xlink:href="#i-select" x="311" y="90" width="18" height="18" color="#0676DC"/>
-<text x="335" y="104" font-size="14" font-weight="600" fill="#075DA8" text-anchor="start" class="" letter-spacing="0">选择</text>
-<use xlink:href="#i-hand" x="391" y="90" width="19" height="19" color="#57616B"/>
-<text x="416" y="104" font-size="14" font-weight="500" fill="#22262C" text-anchor="start" class="" letter-spacing="0">平移</text>
-<path d="M468 84 L468 114" fill="none" stroke="#DDDFE3" stroke-width="1"/>
-<use xlink:href="#i-align" x="487" y="90" width="18" height="18" color="#57616B"/>
-<text x="512" y="104" font-size="14" font-weight="500" fill="#22262C" text-anchor="start" class="" letter-spacing="0">对齐</text>
-<use xlink:href="#i-chev" x="547" y="94" width="12" height="12" color="#626B75"/>
-<use xlink:href="#i-layers" x="581" y="90" width="18" height="18" color="#57616B"/>
-<text x="606" y="104" font-size="14" font-weight="500" fill="#22262C" text-anchor="start" class="" letter-spacing="0">层级</text>
-<use xlink:href="#i-chev" x="641" y="94" width="12" height="12" color="#626B75"/>
-<rect x="1356" y="82" width="96" height="34" rx="9" fill="#FFFFFF" stroke="#DDDFE3" stroke-width="1" />
-<use xlink:href="#i-eye" x="1373" y="90" width="18" height="18" color="#57616B"/>
-<text x="1398" y="104" font-size="14" font-weight="550" fill="#22262C" text-anchor="start" class="" letter-spacing="0">预览</text>
-<rect x="1464" y="82" width="116" height="34" rx="9" fill="#076DCD" stroke="none" stroke-width="1" />
-<use xlink:href="#i-save" x="1480" y="90" width="17" height="17" color="#FFFFFF"/>
-<text x="1504" y="104" font-size="14" font-weight="600" fill="#FFFFFF" text-anchor="start" class="" letter-spacing="0">保存模板</text>
-<path d="M0 126 L1600 126" fill="none" stroke="#DDDFE3" stroke-width="1"/>
+<rect x="0" y="73" width="1600" height="34" rx="0" fill="#FFFFFF" stroke="none"/>
+<text x="24" y="96" font-size="14" font-weight="500" fill="#22262C" text-anchor="start">文件</text>
+<text x="91" y="96" font-size="14" font-weight="500" fill="#22262C" text-anchor="start">开始</text>
+<text x="157" y="96" font-size="14" font-weight="660" fill="#0869BB" text-anchor="start">页面布局</text>
+<text x="253" y="96" font-size="14" font-weight="500" fill="#22262C" text-anchor="start">视图</text>
+<path d="M312 81L312 99" fill="none" stroke="#DFE3E7"/>
+<use xlink:href="#i-undo" x="329" y="82" width="16" height="16" color="#57616B"/>
+<use xlink:href="#i-redo" x="365" y="82" width="16" height="16" color="#A5ADB5"/>
+<rect x="0" y="106" width="1600" height="75" rx="0" fill="#FCFCFD" stroke="none"/>
+<path d="M0 106L1600 106" fill="none" stroke="#DFE3E7"/>
+<rect x="157" y="104" width="56" height="3" rx="1.5" fill="#0676DC" stroke="none"/>
+<g id="page-setup">
+<g id="page-margin-trigger" role="button" tabindex="0" aria-label="页边距" aria-expanded="false" aria-haspopup="dialog" aria-controls="page-margin-popover">
+<title id="page-margin-detail">上、下、左、右页边距各 15 毫米</title>
+<rect class="margin-tool-face" x="15" y="111" width="159" height="51" rx="8" fill="transparent"/>
+<use xlink:href="#i-paper-margins" x="24" y="118" width="34" height="34" color="#57616B"/>
+<text x="69" y="131" font-size="14" font-weight="600" fill="#22262C" text-anchor="start">页边距</text>
+<text id="page-margin-summary" x="69" y="151" font-size="12" font-weight="450" fill="#596571" text-anchor="start">四边 15 mm</text>
+<use xlink:href="#i-chev" x="154" y="126" width="12" height="12" color="#57616B"/>
 </g>
-<g id="component-palette">
+<use xlink:href="#i-paper-orientation" x="203" y="118" width="34" height="34" color="#57616B"/>
+<text x="248" y="131" font-size="14" font-weight="600" fill="#22262C" text-anchor="start">纸张方向</text>
+<text x="248" y="151" font-size="12" font-weight="450" fill="#596571" text-anchor="start">横向</text>
+<use xlink:href="#i-chev" x="328" y="126" width="12" height="12" color="#57616B"/>
+<use xlink:href="#i-paper-size" x="374" y="118" width="34" height="34" color="#57616B"/>
+<text x="419" y="131" font-size="14" font-weight="600" fill="#22262C" text-anchor="start">纸张大小</text>
+<text x="419" y="151" font-size="12" font-weight="450" fill="#596571" text-anchor="start">A4 · 297 × 210 mm</text>
+<use xlink:href="#i-chev" x="544" y="126" width="12" height="12" color="#57616B"/>
+<text x="290" y="173" font-size="11.5" font-weight="500" fill="#66717D" text-anchor="middle">页面设置</text>
+</g>
+<path d="M586 118L586 169" fill="none" stroke="#DFE3E7"/>
+<g id="arrange-tools">
+<use xlink:href="#i-align" x="611" y="125" width="19" height="19" color="#57616B"/>
+<text x="639" y="140" font-size="14" font-weight="550" fill="#22262C" text-anchor="start">对齐</text>
+<use xlink:href="#i-chev" x="675" y="130" width="11" height="11" color="#57616B"/>
+<use xlink:href="#i-layers" x="723" y="125" width="19" height="19" color="#57616B"/>
+<text x="751" y="140" font-size="14" font-weight="550" fill="#22262C" text-anchor="start">层级</text>
+<use xlink:href="#i-chev" x="787" y="130" width="11" height="11" color="#57616B"/>
+<text x="704" y="173" font-size="11.5" font-weight="500" fill="#66717D" text-anchor="middle">排列</text>
+</g>
+<path d="M824 118L824 169" fill="none" stroke="#DFE3E7"/>
+<g id="canvas-tools">
+<rect x="849" y="119" width="75" height="33" rx="8" fill="#E9F3FF" stroke="none"/>
+<use xlink:href="#i-select" x="860" y="126" width="17" height="17" color="#0676DC"/>
+<text x="883" y="140" font-size="14" font-weight="600" fill="#075DA8" text-anchor="start">选择</text>
+<use xlink:href="#i-hand" x="951" y="125" width="19" height="19" color="#57616B"/>
+<text x="979" y="140" font-size="14" font-weight="550" fill="#22262C" text-anchor="start">平移</text>
+
+<text x="929" y="173" font-size="11.5" font-weight="500" fill="#66717D" text-anchor="middle">画布工具</text>
+</g>
+<rect x="1356" y="121" width="96" height="34" rx="9" fill="#FFFFFF" stroke="#D9DFE5"/>
+<use xlink:href="#i-eye" x="1373" y="129" width="18" height="18" color="#57616B"/>
+<text x="1398" y="143" font-size="14" font-weight="550" fill="#22262C" text-anchor="start">预览</text>
+<rect x="1464" y="121" width="116" height="34" rx="9" fill="#076DCD" stroke="none"/>
+<use xlink:href="#i-save" x="1480" y="129" width="17" height="17" color="#FFFFFF"/>
+<text x="1504" y="143" font-size="14" font-weight="600" fill="#FFFFFF" text-anchor="start">保存模板</text>
+<path d="M0 181.5L1600 181.5" fill="none" stroke="#D5DADF"/>
+</g>
+<g id="component-palette" transform="translate(0 55)">
 <use xlink:href="#i-grid" x="22" y="150" width="18" height="18" color="#22262C"/>
 <text x="49" y="166" font-size="17" font-weight="650" fill="#22262C" text-anchor="start" class="" letter-spacing="0">组件库</text>
 <rect x="19" y="184" width="216" height="34" rx="9" fill="#F5F6F7" stroke="none" stroke-width="1" />
@@ -122,14 +284,15 @@
 <text x="170" y="398" font-size="13.5" font-weight="500" fill="#22262C" text-anchor="start" class="" letter-spacing="0">数据字段</text>
 <path d="M0 436 L254 436" fill="none" stroke="#DDDFE3" stroke-width="1"/>
 </g>
-<g id="node-tree">
+<g id="node-tree" transform="translate(0 55)">
 <use xlink:href="#i-structure" x="22" y="456" width="18" height="18" color="#22262C"/>
 <text x="49" y="472" font-size="17" font-weight="650" fill="#22262C" text-anchor="start" class="" letter-spacing="0">节点</text>
 <path d="M30 528 L30 767" fill="none" stroke="#DADFE4" stroke-width="1"/>
 <path d="M52 562 L52 650" fill="none" stroke="#DADFE4" stroke-width="1"/>
 <path d="M52 698 L52 725" fill="none" stroke="#DADFE4" stroke-width="1"/>
 <path d="M52 774 L52 832" fill="none" stroke="#DADFE4" stroke-width="1"/>
-<rect x="13" y="706" width="225" height="35" rx="8" fill="#E9F3FF" stroke="none" stroke-width="1" />
+<rect class="table-only" x="13" y="706" width="225" height="35" rx="8" fill="#E9F3FF"/>
+<rect class="field-only" x="13" y="629" width="225" height="35" rx="8" fill="#E9F3FF" stroke="none" stroke-width="1" />
 <use xlink:href="#i-chev" x="21" y="504" width="12" height="12" color="#626B75"/>
 <use xlink:href="#i-file" x="37" y="502" width="16" height="16" color="#57616B"/>
 <text x="61" y="515" font-size="14" font-weight="600" fill="#22262C" text-anchor="start" class="" letter-spacing="0">出库交接单</text>
@@ -144,15 +307,15 @@
 <use xlink:href="#i-barcode" x="77" y="605" width="16" height="16" color="#57616B"/>
 <text x="101" y="618" font-size="14" font-weight="450" fill="#22262C" text-anchor="start" class="" letter-spacing="0">单据条码</text>
 <path d="M52 646 L61 646" fill="none" stroke="#D8DEE4" stroke-width="1"/>
-<use xlink:href="#i-field" x="77" y="637" width="16" height="16" color="#57616B"/>
-<text x="101" y="650" font-size="14" font-weight="450" fill="#22262C" text-anchor="start" class="" letter-spacing="0">收货单位</text>
+<use class="field-icon" xlink:href="#i-field" x="77" y="637" width="16" height="16" color="#0676DC"/>
+<text x="101" y="650" font-size="14" font-weight="600" fill="#0869BB" text-anchor="start" class="field-label" letter-spacing="0">收货单位</text>
 <path d="M30 686 L39 686" fill="none" stroke="#D8DEE4" stroke-width="1"/>
 <use xlink:href="#i-chev" x="43" y="679" width="12" height="12" color="#626B75"/>
 <use xlink:href="#i-section" x="59" y="677" width="16" height="16" color="#57616B"/>
 <text x="83" y="690" font-size="14" font-weight="600" fill="#22262C" text-anchor="start" class="" letter-spacing="0">正文</text>
 <path d="M52 720 L61 720" fill="none" stroke="#D8DEE4" stroke-width="1"/>
-<use xlink:href="#i-table" x="77" y="711" width="16" height="16" color="#0676DC"/>
-<text x="101" y="724" font-size="14" font-weight="600" fill="#0869BB" text-anchor="start" class="" letter-spacing="0">货品明细</text>
+<use class="table-icon" xlink:href="#i-table" x="77" y="711" width="16" height="16" color="#57616B"/>
+<text x="101" y="724" font-size="14" font-weight="450" fill="#22262C" text-anchor="start" class="table-label" letter-spacing="0">货品明细</text>
 <path d="M30 762 L39 762" fill="none" stroke="#D8DEE4" stroke-width="1"/>
 <use xlink:href="#i-chev" x="43" y="755" width="12" height="12" color="#626B75"/>
 <use xlink:href="#i-section" x="59" y="753" width="16" height="16" color="#57616B"/>
@@ -164,7 +327,7 @@
 <use xlink:href="#i-page" x="77" y="819" width="16" height="16" color="#57616B"/>
 <text x="101" y="832" font-size="14" font-weight="450" fill="#22262C" text-anchor="start" class="" letter-spacing="0">页码</text>
 </g>
-<g id="canvas">
+<g id="canvas" transform="translate(0 55)">
 <rect x="254" y="127" width="1052" height="831" rx="0" fill="#EBEDF0" stroke="none" stroke-width="1" />
 <rect x="254" y="127" width="1052" height="49" rx="0" fill="#FAFAFB" stroke="none" stroke-width="1" />
 <use xlink:href="#i-file" x="275" y="143" width="16" height="16" color="#57616B"/>
@@ -341,12 +504,39 @@
 </g>
 <path d="M280 940.421 L277 940.421" fill="none" stroke="#AEB7BD" stroke-width="1"/>
 <rect x="343" y="245" width="898" height="635" rx="0" fill="#FFFFFF" stroke="none" stroke-width="1" filter="url(#sheet-shadow)"/>
+<g id="ruler-bands" role="group" aria-labelledby="ruler-bands-title">
+  <title id="ruler-bands-title">纵向标尺上的报表分区，单位为毫米</title>
+  <rect x="281.5" y="176.5" width="42" height="781.5" fill="#F6F7F8"/>
+  <path d="M281.5 200h42m0-24v782" fill="none" stroke="#DADFE3"/>
+  <text x="302.5" y="192" text-anchor="middle" font-size="11" font-weight="500" fill="#5C6670">分区</text>
+  <!-- The default printable area spans 15–195 mm on this 210 mm landscape page. -->
+  <g id="ruler-header-band">
+    <title>页眉 · 15–80 mm</title>
+    <rect x="282" y="290.35" width="41" height="196.54" fill="#E5EDF4"/>
+    <text x="302.5" y="393" text-anchor="middle" font-size="13" font-weight="600" fill="#3A566D">页眉</text>
+  </g>
+  <g id="ruler-body-band">
+    <title>正文 · 80–170 mm</title>
+    <rect x="282" y="486.89" width="41" height="272.13" fill="#F0F2F4"/>
+    <text x="302.5" y="627.5" text-anchor="middle" font-size="13" font-weight="500" fill="#55616D">正文</text>
+  </g>
+  <g id="ruler-footer-band">
+    <title>页脚 · 170–195 mm</title>
+    <rect x="282" y="759.02" width="41" height="75.59" fill="#E5EDF4"/>
+    <text x="302.5" y="801.4" text-anchor="middle" font-size="13" font-weight="600" fill="#3A566D">页脚</text>
+  </g>
 </g>
-<g id="printed-form">
+</g>
+<g id="printed-form" transform="translate(0 55)" clip-path="url(#printable-sheet-clip)">
+<g id="report-header">
+<g id="header-masthead">
+<g id="header-brand">
 <use xlink:href="#i-box" x="388" y="288" width="23" height="23" color="#142C37"/>
 <text x="421" y="306" font-size="15" font-weight="650" fill="#142C37" text-anchor="start" class="" letter-spacing="0.6">华东配送中心</text>
 <text x="388" y="359" font-size="43" font-weight="740" fill="#142C37" text-anchor="start" class="" letter-spacing="1.2">出库交接单</text>
 <text x="390" y="385" font-size="12" font-weight="650" fill="#435966" text-anchor="start" class="" letter-spacing="2.2">DISPATCH MANIFEST</text>
+</g>
+<g id="header-barcode">
 <rect x="1032" y="303" width="0.76815" height="42" rx="0" fill="#142C37" stroke="none" stroke-width="1" />
 <rect x="1034.69" y="303" width="0.76815" height="42" rx="0" fill="#142C37" stroke="none" stroke-width="1" />
 <rect x="1036.22" y="303" width="1.92037" height="42" rx="0" fill="#142C37" stroke="none" stroke-width="1" />
@@ -423,133 +613,424 @@
 <rect x="1192.54" y="303" width="1.92037" height="42" rx="0" fill="#142C37" stroke="none" stroke-width="1" />
 <rect x="1195.23" y="303" width="0.76815" height="42" rx="0" fill="#142C37" stroke="none" stroke-width="1" />
 <text x="1196" y="369" font-size="13" font-weight="550" fill="#142C37" text-anchor="end" class="mono" letter-spacing="1.15">CK-261128-018</text>
-<path d="M388 406 L1196 406" fill="none" stroke="#142C37" stroke-width="2"/>
-<text x="388" y="433" font-size="12" font-weight="500" fill="#57616B" text-anchor="start" class="" letter-spacing="0">收货单位</text>
-<text x="388" y="460" font-size="18" font-weight="620" fill="#142C37" text-anchor="start" class="" letter-spacing="0">北辰工业设备有限公司</text>
+</g>
+<path id="header-rule" d="M388 406 L1196 406" fill="none" stroke="#142C37" stroke-width="2"/>
+</g>
+<g id="receiver-node" clip-path="url(#receiver-node-clip)">
+<text id="receiver-label" x="395" y="433" font-size="12" font-weight="500" fill="#57616B" text-anchor="start" class="" letter-spacing="0">收货单位</text>
+<text id="receiver-value" clip-path="url(#receiver-value-clip)" style="font-family:'Alibaba PuHuiTi 3.0','PingFang SC','Microsoft YaHei',sans-serif" x="395" y="441" dominant-baseline="text-before-edge" font-size="17.6" font-weight="620" fill="#142C37">北辰工业设备有限公司</text>
+</g>
+<g id="header-fixed-metadata">
+<g id="header-date">
 <text x="752" y="433" font-size="12" font-weight="500" fill="#57616B" text-anchor="start" class="" letter-spacing="0">制单日期</text>
 <text x="752" y="459" font-size="15" font-weight="500" fill="#142C37" text-anchor="start" class="mono" letter-spacing="0">2026 / 11 / 28</text>
+</g>
+<g id="header-serial">
 <text x="1002" y="433" font-size="12" font-weight="500" fill="#57616B" text-anchor="start" class="" letter-spacing="0">单据编号</text>
 <text x="1002" y="459" font-size="15" font-weight="500" fill="#142C37" text-anchor="start" class="mono" letter-spacing="0">CK-261128-018</text>
+</g>
+</g>
+</g>
+<g id="report-table-title">
 <text x="388" y="511" font-size="19" font-weight="680" fill="#142C37" text-anchor="start" class="" letter-spacing="0">货品明细</text>
 <text x="1196" y="510" font-size="12" font-weight="500" fill="#57616B" text-anchor="end" class="" letter-spacing="0">本页 5 项  /  共 21 项</text>
-<rect x="388" y="531" width="808" height="35" rx="0" fill="#EAF0F2" stroke="none" stroke-width="1" />
-<text x="405" y="554" font-size="13" font-weight="630" fill="#142C37" text-anchor="start" class="" letter-spacing="0">货号</text>
-<text x="594" y="554" font-size="13" font-weight="630" fill="#142C37" text-anchor="start" class="" letter-spacing="0">品名</text>
-<text x="846" y="554" font-size="13" font-weight="630" fill="#142C37" text-anchor="start" class="" letter-spacing="0">库位</text>
-<text x="1036" y="554" font-size="13" font-weight="630" fill="#142C37" text-anchor="start" class="" letter-spacing="0">单位</text>
-<text x="1176" y="554" font-size="13" font-weight="630" fill="#142C37" text-anchor="end" class="" letter-spacing="0">数量</text>
-<path d="M388 566 L1196 566" fill="none" stroke="#D8E0E3" stroke-width="1"/>
-<text x="405" y="589" font-size="14" font-weight="450" fill="#142C37" text-anchor="start" class="mono" letter-spacing="0">WK-1082</text>
-<text x="594" y="589" font-size="14" font-weight="450" fill="#142C37" text-anchor="start" class="" letter-spacing="0">压力传感器</text>
-<text x="846" y="589" font-size="14" font-weight="450" fill="#142C37" text-anchor="start" class="mono" letter-spacing="0">A-02-01</text>
-<text x="1036" y="589" font-size="14" font-weight="450" fill="#142C37" text-anchor="start" class="" letter-spacing="0">件</text>
-<text x="1176" y="589" font-size="14" font-weight="450" fill="#142C37" text-anchor="end" class="mono" letter-spacing="0">12</text>
-<path d="M388 601 L1196 601" fill="none" stroke="#D8E0E3" stroke-width="1"/>
-<text x="405" y="624" font-size="14" font-weight="450" fill="#142C37" text-anchor="start" class="mono" letter-spacing="0">WK-1136</text>
-<text x="594" y="624" font-size="14" font-weight="450" fill="#142C37" text-anchor="start" class="" letter-spacing="0">不锈钢接头</text>
-<text x="846" y="624" font-size="14" font-weight="450" fill="#142C37" text-anchor="start" class="mono" letter-spacing="0">A-03-04</text>
-<text x="1036" y="624" font-size="14" font-weight="450" fill="#142C37" text-anchor="start" class="" letter-spacing="0">件</text>
-<text x="1176" y="624" font-size="14" font-weight="450" fill="#142C37" text-anchor="end" class="mono" letter-spacing="0">24</text>
-<path d="M388 636 L1196 636" fill="none" stroke="#D8E0E3" stroke-width="1"/>
-<text x="405" y="659" font-size="14" font-weight="450" fill="#142C37" text-anchor="start" class="mono" letter-spacing="0">WK-1203</text>
-<text x="594" y="659" font-size="14" font-weight="450" fill="#142C37" text-anchor="start" class="" letter-spacing="0">工业密封垫</text>
-<text x="846" y="659" font-size="14" font-weight="450" fill="#142C37" text-anchor="start" class="mono" letter-spacing="0">A-05-02</text>
-<text x="1036" y="659" font-size="14" font-weight="450" fill="#142C37" text-anchor="start" class="" letter-spacing="0">包</text>
-<text x="1176" y="659" font-size="14" font-weight="450" fill="#142C37" text-anchor="end" class="mono" letter-spacing="0">8</text>
-<path d="M388 671 L1196 671" fill="none" stroke="#D8E0E3" stroke-width="1"/>
-<text x="405" y="694" font-size="14" font-weight="450" fill="#142C37" text-anchor="start" class="mono" letter-spacing="0">WK-1245</text>
-<text x="594" y="694" font-size="14" font-weight="450" fill="#142C37" text-anchor="start" class="" letter-spacing="0">耐磨导轨</text>
-<text x="846" y="694" font-size="14" font-weight="450" fill="#142C37" text-anchor="start" class="mono" letter-spacing="0">B-01-02</text>
-<text x="1036" y="694" font-size="14" font-weight="450" fill="#142C37" text-anchor="start" class="" letter-spacing="0">件</text>
-<text x="1176" y="694" font-size="14" font-weight="450" fill="#142C37" text-anchor="end" class="mono" letter-spacing="0">16</text>
-<path d="M388 706 L1196 706" fill="none" stroke="#D8E0E3" stroke-width="1"/>
-<text x="405" y="729" font-size="14" font-weight="450" fill="#142C37" text-anchor="start" class="mono" letter-spacing="0">WK-1270</text>
-<text x="594" y="729" font-size="14" font-weight="450" fill="#142C37" text-anchor="start" class="" letter-spacing="0">接线端子组</text>
-<text x="846" y="729" font-size="14" font-weight="450" fill="#142C37" text-anchor="start" class="mono" letter-spacing="0">B-02-04</text>
-<text x="1036" y="729" font-size="14" font-weight="450" fill="#142C37" text-anchor="start" class="" letter-spacing="0">组</text>
-<text x="1176" y="729" font-size="14" font-weight="450" fill="#142C37" text-anchor="end" class="mono" letter-spacing="0">10</text>
-<path d="M388 741 L1196 741" fill="none" stroke="#BBC6CB" stroke-width="1"/>
+</g>
+<g id="report-table">
+  <g class="report-table-row">
+    <rect x="388" y="531" width="808" height="35" rx="0" fill="#EAF0F2" stroke="none" stroke-width="1" />
+    <text x="405" y="554" font-size="13" font-weight="630" fill="#142C37" text-anchor="start" class="" letter-spacing="0">货号</text>
+    <text x="594" y="554" font-size="13" font-weight="630" fill="#142C37" text-anchor="start" class="" letter-spacing="0">品名</text>
+    <text x="846" y="554" font-size="13" font-weight="630" fill="#142C37" text-anchor="start" class="" letter-spacing="0">库位</text>
+    <text x="1036" y="554" font-size="13" font-weight="630" fill="#142C37" text-anchor="start" class="" letter-spacing="0">单位</text>
+    <text x="1176" y="554" font-size="13" font-weight="630" fill="#142C37" text-anchor="end" class="" letter-spacing="0">数量</text>
+    <path d="M388 566 L1196 566" fill="none" stroke="#D8E0E3" stroke-width="1"/>
+  </g>
+  <g class="report-table-row">
+    <text x="405" y="589" font-size="14" font-weight="450" fill="#142C37" text-anchor="start" class="mono" letter-spacing="0">WK-1082</text>
+    <text x="594" y="589" font-size="14" font-weight="450" fill="#142C37" text-anchor="start" class="" letter-spacing="0">压力传感器</text>
+    <text x="846" y="589" font-size="14" font-weight="450" fill="#142C37" text-anchor="start" class="mono" letter-spacing="0">A-02-01</text>
+    <text x="1036" y="589" font-size="14" font-weight="450" fill="#142C37" text-anchor="start" class="" letter-spacing="0">件</text>
+    <text x="1176" y="589" font-size="14" font-weight="450" fill="#142C37" text-anchor="end" class="mono" letter-spacing="0">12</text>
+    <path d="M388 601 L1196 601" fill="none" stroke="#D8E0E3" stroke-width="1"/>
+  </g>
+  <g class="report-table-row">
+    <text x="405" y="624" font-size="14" font-weight="450" fill="#142C37" text-anchor="start" class="mono" letter-spacing="0">WK-1136</text>
+    <text x="594" y="624" font-size="14" font-weight="450" fill="#142C37" text-anchor="start" class="" letter-spacing="0">不锈钢接头</text>
+    <text x="846" y="624" font-size="14" font-weight="450" fill="#142C37" text-anchor="start" class="mono" letter-spacing="0">A-03-04</text>
+    <text x="1036" y="624" font-size="14" font-weight="450" fill="#142C37" text-anchor="start" class="" letter-spacing="0">件</text>
+    <text x="1176" y="624" font-size="14" font-weight="450" fill="#142C37" text-anchor="end" class="mono" letter-spacing="0">24</text>
+    <path d="M388 636 L1196 636" fill="none" stroke="#D8E0E3" stroke-width="1"/>
+  </g>
+  <g class="report-table-row">
+    <text x="405" y="659" font-size="14" font-weight="450" fill="#142C37" text-anchor="start" class="mono" letter-spacing="0">WK-1203</text>
+    <text x="594" y="659" font-size="14" font-weight="450" fill="#142C37" text-anchor="start" class="" letter-spacing="0">工业密封垫</text>
+    <text x="846" y="659" font-size="14" font-weight="450" fill="#142C37" text-anchor="start" class="mono" letter-spacing="0">A-05-02</text>
+    <text x="1036" y="659" font-size="14" font-weight="450" fill="#142C37" text-anchor="start" class="" letter-spacing="0">包</text>
+    <text x="1176" y="659" font-size="14" font-weight="450" fill="#142C37" text-anchor="end" class="mono" letter-spacing="0">8</text>
+    <path d="M388 671 L1196 671" fill="none" stroke="#D8E0E3" stroke-width="1"/>
+  </g>
+  <g class="report-table-row">
+    <text x="405" y="694" font-size="14" font-weight="450" fill="#142C37" text-anchor="start" class="mono" letter-spacing="0">WK-1245</text>
+    <text x="594" y="694" font-size="14" font-weight="450" fill="#142C37" text-anchor="start" class="" letter-spacing="0">耐磨导轨</text>
+    <text x="846" y="694" font-size="14" font-weight="450" fill="#142C37" text-anchor="start" class="mono" letter-spacing="0">B-01-02</text>
+    <text x="1036" y="694" font-size="14" font-weight="450" fill="#142C37" text-anchor="start" class="" letter-spacing="0">件</text>
+    <text x="1176" y="694" font-size="14" font-weight="450" fill="#142C37" text-anchor="end" class="mono" letter-spacing="0">16</text>
+    <path d="M388 706 L1196 706" fill="none" stroke="#D8E0E3" stroke-width="1"/>
+  </g>
+  <g class="report-table-row">
+    <text x="405" y="729" font-size="14" font-weight="450" fill="#142C37" text-anchor="start" class="mono" letter-spacing="0">WK-1270</text>
+    <text x="594" y="729" font-size="14" font-weight="450" fill="#142C37" text-anchor="start" class="" letter-spacing="0">接线端子组</text>
+    <text x="846" y="729" font-size="14" font-weight="450" fill="#142C37" text-anchor="start" class="mono" letter-spacing="0">B-02-04</text>
+    <text x="1036" y="729" font-size="14" font-weight="450" fill="#142C37" text-anchor="start" class="" letter-spacing="0">组</text>
+    <text x="1176" y="729" font-size="14" font-weight="450" fill="#142C37" text-anchor="end" class="mono" letter-spacing="0">10</text>
+    <path d="M388 741 L1196 741" fill="none" stroke="#BBC6CB" stroke-width="1"/>
+  </g>
+</g>
+<g id="footer-signatures">
 <text x="388" y="793" font-size="13" font-weight="400" fill="#57616B" text-anchor="start" class="" letter-spacing="0">发货人</text>
 <path d="M441 794 L675 794" fill="none" stroke="#A6B2B9" stroke-width="1"/>
 <text x="825" y="793" font-size="13" font-weight="400" fill="#57616B" text-anchor="start" class="" letter-spacing="0">收货人</text>
 <path d="M878 794 L1112 794" fill="none" stroke="#A6B2B9" stroke-width="1"/>
+</g>
+<g id="footer-imprint">
 <path d="M388 813 L1196 813" fill="none" stroke="#D5DDE0" stroke-width="1"/>
 <text x="388" y="832" font-size="12" font-weight="400" fill="#57616B" text-anchor="start" class="" letter-spacing="0">华东配送中心  /  出库留存联</text>
 <text x="1196" y="832" font-size="12" font-weight="550" fill="#142C37" text-anchor="end" class="" letter-spacing="0">第 1 页  /  共 5 页</text>
 </g>
-<g id="selection">
-<rect x="387" y="530" width="810" height="212" rx="0" fill="none" stroke="#0676DC" stroke-width="1.5" />
-<rect x="384" y="527" width="6" height="6" rx="1" fill="#FFFFFF" stroke="#0676DC" stroke-width="1.25" />
-<rect x="384" y="739" width="6" height="6" rx="1" fill="#FFFFFF" stroke="#0676DC" stroke-width="1.25" />
-<rect x="1194" y="527" width="6" height="6" rx="1" fill="#FFFFFF" stroke="#0676DC" stroke-width="1.25" />
-<rect x="1194" y="739" width="6" height="6" rx="1" fill="#FFFFFF" stroke="#0676DC" stroke-width="1.25" />
 </g>
-<g id="element-properties">
-<use xlink:href="#i-settings" x="1326" y="150" width="18" height="18" color="#22262C"/>
-<text x="1353" y="166" font-size="17" font-weight="650" fill="#22262C" text-anchor="start" class="" letter-spacing="0">元素属性</text>
-<rect x="1326" y="190" width="43" height="43" rx="11" fill="#E9F3FF" stroke="none" stroke-width="1" />
-<use xlink:href="#i-table" x="1337" y="201" width="21" height="21" color="#0676DC"/>
-<text x="1381" y="209" font-size="18" font-weight="650" fill="#22262C" text-anchor="start" class="" letter-spacing="0">货品明细</text>
-<text x="1381" y="232" font-size="12" font-weight="400" fill="#626B75" text-anchor="start" class="" letter-spacing="0">正文  /  表格</text>
-<text x="1326" y="272" font-size="13" font-weight="550" fill="#57616B" text-anchor="start" class="" letter-spacing="0">数据集合</text>
-<rect x="1326" y="283" width="254" height="35" rx="8" fill="#F5F6F7" stroke="none" stroke-width="1" />
-<use xlink:href="#i-field" x="1337" y="292" width="16" height="16" color="#57616B"/>
-<text x="1363" y="306" font-size="14" font-weight="500" fill="#22262C" text-anchor="start" class="mono" letter-spacing="0">Lines</text>
-<use xlink:href="#i-chev" x="1555" y="294" width="14" height="14" color="#57616B"/>
-<text x="1326" y="354" font-size="15" font-weight="600" fill="#22262C" text-anchor="start" class="" letter-spacing="0">表格列</text>
-<text x="1580" y="354" font-size="12" font-weight="450" fill="#626B75" text-anchor="end" class="" letter-spacing="0">5 列</text>
-<rect x="1326" y="369" width="254" height="27" rx="5" fill="#F2F3F5" stroke="none" stroke-width="1" />
-<text x="1338" y="387" font-size="12" font-weight="550" fill="#57616B" text-anchor="start" class="" letter-spacing="0">列标题</text>
-<text x="1438" y="387" font-size="12" font-weight="550" fill="#57616B" text-anchor="start" class="" letter-spacing="0">绑定字段</text>
-<text x="1338" y="416" font-size="13.5" font-weight="500" fill="#22262C" text-anchor="start" class="" letter-spacing="0">货号</text>
-<text x="1438" y="416" font-size="13" font-weight="400" fill="#57616B" text-anchor="start" class="mono" letter-spacing="0">Sku</text>
-<use xlink:href="#i-grip" x="1557" y="403" width="15" height="15" color="#87919A"/>
-<path d="M1330 427 L1580 427" fill="none" stroke="#EBECEF" stroke-width="1"/>
-<text x="1338" y="448" font-size="13.5" font-weight="500" fill="#22262C" text-anchor="start" class="" letter-spacing="0">品名</text>
-<text x="1438" y="448" font-size="13" font-weight="400" fill="#57616B" text-anchor="start" class="mono" letter-spacing="0">Name</text>
-<use xlink:href="#i-grip" x="1557" y="435" width="15" height="15" color="#87919A"/>
-<path d="M1330 459 L1580 459" fill="none" stroke="#EBECEF" stroke-width="1"/>
-<text x="1338" y="480" font-size="13.5" font-weight="500" fill="#22262C" text-anchor="start" class="" letter-spacing="0">库位</text>
-<text x="1438" y="480" font-size="13" font-weight="400" fill="#57616B" text-anchor="start" class="mono" letter-spacing="0">Location</text>
-<use xlink:href="#i-grip" x="1557" y="467" width="15" height="15" color="#87919A"/>
-<path d="M1330 491 L1580 491" fill="none" stroke="#EBECEF" stroke-width="1"/>
-<text x="1338" y="512" font-size="13.5" font-weight="500" fill="#22262C" text-anchor="start" class="" letter-spacing="0">单位</text>
-<text x="1438" y="512" font-size="13" font-weight="400" fill="#57616B" text-anchor="start" class="mono" letter-spacing="0">Unit</text>
-<use xlink:href="#i-grip" x="1557" y="499" width="15" height="15" color="#87919A"/>
-<path d="M1330 523 L1580 523" fill="none" stroke="#EBECEF" stroke-width="1"/>
-<text x="1338" y="544" font-size="13.5" font-weight="500" fill="#22262C" text-anchor="start" class="" letter-spacing="0">数量</text>
-<text x="1438" y="544" font-size="13" font-weight="400" fill="#57616B" text-anchor="start" class="mono" letter-spacing="0">Qty</text>
-<use xlink:href="#i-grip" x="1557" y="531" width="15" height="15" color="#87919A"/>
-<path d="M1330 555 L1580 555" fill="none" stroke="#EBECEF" stroke-width="1"/>
-<text x="1326" y="590" font-size="14" font-weight="500" fill="#22262C" text-anchor="start" class="" letter-spacing="0">跨页重复表头</text>
-<rect x="1546" y="574" width="34" height="20" rx="10" fill="#0676DC" stroke="none" stroke-width="1" />
-<circle cx="1570" cy="584" r="7" fill="#FFFFFF"/>
-<path d="M1306 622 L1600 622" fill="none" stroke="#DDDFE3" stroke-width="1"/>
+<g id="selection" class="field-only" transform="translate(0 55)" aria-label="收货单位选区">
+<rect x="388" y="415" width="345" height="63" fill="none" stroke="#0676DC" stroke-width="1.5"/>
+<rect x="385" y="412" width="6" height="6" rx="1" fill="#FFFFFF" stroke="#0676DC" stroke-width="1.25"/>
+<rect x="385" y="475" width="6" height="6" rx="1" fill="#FFFFFF" stroke="#0676DC" stroke-width="1.25"/>
+<rect x="730" y="412" width="6" height="6" rx="1" fill="#FFFFFF" stroke="#0676DC" stroke-width="1.25"/>
+<rect x="730" y="475" width="6" height="6" rx="1" fill="#FFFFFF" stroke="#0676DC" stroke-width="1.25"/>
 </g>
-<g id="form-settings">
-<use xlink:href="#i-file" x="1326" y="643" width="18" height="18" color="#22262C"/>
-<text x="1353" y="659" font-size="17" font-weight="650" fill="#22262C" text-anchor="start" class="" letter-spacing="0">表单设置</text>
-<text x="1326" y="697" font-size="13" font-weight="550" fill="#57616B" text-anchor="start" class="" letter-spacing="0">纸张规格</text>
-<rect x="1326" y="708" width="254" height="34" rx="8" fill="#F3F4F5" stroke="none" stroke-width="1" />
-<text x="1337" y="730" font-size="13.5" font-weight="500" fill="#22262C" text-anchor="start" class="" letter-spacing="0">A4   ·   297 × 210 mm</text>
-<use xlink:href="#i-chev" x="1555" y="719" width="13" height="13" color="#626B75"/>
-<text x="1326" y="776" font-size="13" font-weight="550" fill="#57616B" text-anchor="start" class="" letter-spacing="0">纸张方向</text>
-<rect x="1326" y="787" width="254" height="36" rx="9" fill="#F0F1F3" stroke="none" stroke-width="1" />
-<rect x="1454" y="790" width="123" height="30" rx="7" fill="#FFFFFF" stroke="#D7DDE3" stroke-width="1" />
-<use xlink:href="#i-portrait" x="1355" y="797" width="16" height="16" color="#57616B"/>
-<text x="1378" y="811" font-size="13" font-weight="500" fill="#57616B" text-anchor="start" class="" letter-spacing="0">纵向</text>
-<use xlink:href="#i-landscape" x="1483" y="797" width="17" height="17" color="#0676DC"/>
-<text x="1508" y="811" font-size="13" font-weight="650" fill="#075FAE" text-anchor="start" class="" letter-spacing="0">横向</text>
-<text x="1326" y="856" font-size="13" font-weight="550" fill="#57616B" text-anchor="start" class="" letter-spacing="0">四边页距</text>
-<rect x="1326" y="867" width="254" height="35" rx="8" fill="#F5F6F7" stroke="none" stroke-width="1" />
-<text x="1337" y="890" font-size="14" font-weight="500" fill="#22262C" text-anchor="start" class="mono" letter-spacing="0">15</text>
-<text x="1568" y="890" font-size="13" font-weight="400" fill="#626B75" text-anchor="end" class="mono" letter-spacing="0">mm</text>
+<g id="table-selection" class="table-only" transform="translate(0 55)">
+<rect x="387" y="530" width="810" height="212" fill="none" stroke="#0676DC" stroke-width="1.5"/>
+<rect x="384" y="527" width="6" height="6" rx="1" fill="#FFFFFF" stroke="#0676DC" stroke-width="1.25"/>
+<rect x="384" y="739" width="6" height="6" rx="1" fill="#FFFFFF" stroke="#0676DC" stroke-width="1.25"/>
+<rect x="1194" y="527" width="6" height="6" rx="1" fill="#FFFFFF" stroke="#0676DC" stroke-width="1.25"/>
+<rect x="1194" y="739" width="6" height="6" rx="1" fill="#FFFFFF" stroke="#0676DC" stroke-width="1.25"/>
 </g>
+<g id="component-selection-targets" transform="translate(0 55)">
+<a href="#inspect-none" xlink:href="#inspect-none" aria-label="取消组件选择"><title>取消组件选择</title><path fill="transparent" fill-rule="evenodd" d="M324 200H1306V903H324Z M388 290H1196V835H388Z"/></a>
+<a href="#inspect-field" xlink:href="#inspect-field" aria-label="查看收货单位的组件属性"><title>查看收货单位的组件属性</title><rect class="selection-target" x="385" y="412" width="351" height="69" rx="4"/></a>
+<a href="#inspect-table" xlink:href="#inspect-table" aria-label="查看货品明细的组件属性"><title>查看货品明细的组件属性</title><rect class="selection-target" x="384" y="527" width="816" height="218" rx="4"/></a>
+<a href="#inspect-none" xlink:href="#inspect-none" aria-label="选择文档"><title>选择文档</title><rect class="selection-target" x="13" y="492" width="225" height="34" rx="4"/></a>
+<a href="#inspect-field" xlink:href="#inspect-field" aria-label="选择收货单位"><title>选择收货单位</title><rect class="selection-target" x="13" y="629" width="225" height="35" rx="4"/></a>
+<a href="#inspect-table" xlink:href="#inspect-table" aria-label="选择货品明细"><title>选择货品明细</title><rect class="selection-target" x="13" y="706" width="225" height="35" rx="4"/></a>
+</g>
+<g id="band-guides" transform="translate(0 55)" role="group" aria-label="报表分区边界">
+  <g id="header-top-divider" class="band-divider outer-band-edge" transform="translate(0 290.35)" tabindex="0" role="slider" aria-label="页眉上边界" aria-orientation="vertical" aria-valuemin="15" aria-valuemax="17.2" aria-valuenow="15" aria-valuetext="距纸顶 15 毫米">
+    <title>拖动页眉上边界。上下方向键每次调整 1 mm。</title>
+    <path class="band-line" d="M282 0H1241" fill="none"/>
+    <rect x="282" y="-11" width="42" height="22" fill="transparent"/>
+    <rect x="324" y="-4" width="917" height="8" fill="transparent"/>
+    <rect class="grip-face" x="291" y="-5" width="23" height="10" rx="4"/>
+    <path class="grip-lines" d="M296 -1.5h13m-13 3h13" fill="none" stroke-linecap="round"/>
+    <g class="band-readout">
+      <rect x="326" y="-26" width="63" height="21" rx="5" fill="#26455F"/>
+      <text x="357.5" y="-11" text-anchor="middle" font-size="11.5" fill="white">15 mm</text>
+    </g>
+  </g>
+  <g id="header-divider" class="band-divider" transform="translate(0 486.89)" tabindex="0" role="slider" aria-label="页眉下边界，页眉与正文分界" aria-orientation="vertical" aria-valuemin="77.8" aria-valuemax="106.5" aria-valuenow="80" aria-valuetext="距纸顶 80 毫米">
+    <title>拖动页眉与正文分界。上下方向键每次调整 1 mm。</title>
+    <path class="band-line" d="M282 0H1241" fill="none"/>
+    <rect x="282" y="-11" width="42" height="22" fill="transparent"/>
+    <rect x="324" y="-4" width="917" height="8" fill="transparent"/>
+    <rect class="grip-face" x="291" y="-5" width="23" height="10" rx="4"/>
+    <path class="grip-lines" d="M296 -1.5h13m-13 3h13" fill="none" stroke-linecap="round"/>
+    <g class="band-readout">
+      <rect x="326" y="-26" width="63" height="21" rx="5" fill="#26455F"/>
+      <text x="357.5" y="-11" text-anchor="middle" font-size="11.5" fill="white">80 mm</text>
+    </g>
+  </g>
+  <g id="footer-divider" class="band-divider" transform="translate(0 759.02)" tabindex="0" role="slider" aria-label="页脚上边界，正文与页脚分界" aria-orientation="vertical" aria-valuemin="143.5" aria-valuemax="179.5" aria-valuenow="170" aria-valuetext="距纸顶 170 毫米">
+    <title>拖动正文与页脚分界。上下方向键每次调整 1 mm。</title>
+    <path class="band-line" d="M282 0H1241" fill="none"/>
+    <rect x="282" y="-11" width="42" height="22" fill="transparent"/>
+    <rect x="324" y="-4" width="917" height="8" fill="transparent"/>
+    <rect class="grip-face" x="291" y="-5" width="23" height="10" rx="4"/>
+    <path class="grip-lines" d="M296 -1.5h13m-13 3h13" fill="none" stroke-linecap="round"/>
+    <g class="band-readout">
+      <rect x="326" y="-26" width="63" height="21" rx="5" fill="#26455F"/>
+      <text x="357.5" y="-11" text-anchor="middle" font-size="11.5" fill="white">170 mm</text>
+    </g>
+  </g>
+  <g id="footer-bottom-divider" class="band-divider outer-band-edge" transform="translate(0 834.61)" tabindex="0" role="slider" aria-label="页脚下边界" aria-orientation="vertical" aria-valuemin="185.5" aria-valuemax="195" aria-valuenow="195" aria-valuetext="距纸顶 195 毫米">
+    <title>拖动页脚下边界。上下方向键每次调整 1 mm。</title>
+    <path class="band-line" d="M282 0H1241" fill="none"/>
+    <rect x="282" y="-11" width="42" height="22" fill="transparent"/>
+    <rect x="324" y="-4" width="917" height="8" fill="transparent"/>
+    <rect class="grip-face" x="291" y="-5" width="23" height="10" rx="4"/>
+    <path class="grip-lines" d="M296 -1.5h13m-13 3h13" fill="none" stroke-linecap="round"/>
+    <g class="band-readout">
+      <rect x="326" y="-26" width="63" height="21" rx="5" fill="#26455F"/>
+      <text x="357.5" y="-11" text-anchor="middle" font-size="11.5" fill="white">195 mm</text>
+    </g>
+  </g>
+</g>
+<g id="table-resize-handles" class="table-only" transform="translate(0 55)" aria-label="货品明细行高与列宽">
+  <g data-axis="row" data-edge="1" transform="translate(388 566)" role="separator" tabindex="0" aria-orientation="horizontal" aria-label="表头行高">
+    <title>拖动调整表头行高，或按上下方向键</title><use xlink:href="#table-row-grip"/>
+  </g>
+  <g data-axis="row" data-edge="2" transform="translate(388 601)" role="separator" tabindex="0" aria-orientation="horizontal" aria-label="第 1 条明细行高">
+    <title>拖动调整第 1 条明细行高，或按上下方向键</title><use xlink:href="#table-row-grip"/>
+  </g>
+  <g data-axis="row" data-edge="3" transform="translate(388 636)" role="separator" tabindex="0" aria-orientation="horizontal" aria-label="第 2 条明细行高">
+    <title>拖动调整第 2 条明细行高，或按上下方向键</title><use xlink:href="#table-row-grip"/>
+  </g>
+  <g data-axis="row" data-edge="4" transform="translate(388 671)" role="separator" tabindex="0" aria-orientation="horizontal" aria-label="第 3 条明细行高">
+    <title>拖动调整第 3 条明细行高，或按上下方向键</title><use xlink:href="#table-row-grip"/>
+  </g>
+  <g data-axis="row" data-edge="5" transform="translate(388 706)" role="separator" tabindex="0" aria-orientation="horizontal" aria-label="第 4 条明细行高">
+    <title>拖动调整第 4 条明细行高，或按上下方向键</title><use xlink:href="#table-row-grip"/>
+  </g>
+  <g data-axis="column" data-edge="1" transform="translate(577 531)" role="separator" tabindex="0" aria-orientation="vertical" aria-label="货号列宽">
+    <title>拖动调整货号列宽，或按左右方向键</title>
+    <rect class="column-hit" x="-5" y="0" width="10" height="210" fill="transparent"/>
+    <path class="column-guide" d="M0 0v210" fill="none" stroke="var(--handle-line)" stroke-opacity=".65" stroke-dasharray="2 3"/>
+    <use xlink:href="#table-column-grip"/>
+  </g>
+  <g data-axis="column" data-edge="2" transform="translate(829 531)" role="separator" tabindex="0" aria-orientation="vertical" aria-label="品名列宽">
+    <title>拖动调整品名列宽，或按左右方向键</title>
+    <rect class="column-hit" x="-5" y="0" width="10" height="210" fill="transparent"/>
+    <path class="column-guide" d="M0 0v210" fill="none" stroke="var(--handle-line)" stroke-opacity=".65" stroke-dasharray="2 3"/>
+    <use xlink:href="#table-column-grip"/>
+  </g>
+  <g data-axis="column" data-edge="3" transform="translate(1019 531)" role="separator" tabindex="0" aria-orientation="vertical" aria-label="库位列宽">
+    <title>拖动调整库位列宽，或按左右方向键</title>
+    <rect class="column-hit" x="-5" y="0" width="10" height="210" fill="transparent"/>
+    <path class="column-guide" d="M0 0v210" fill="none" stroke="var(--handle-line)" stroke-opacity=".65" stroke-dasharray="2 3"/>
+    <use xlink:href="#table-column-grip"/>
+  </g>
+  <g data-axis="column" data-edge="4" transform="translate(1119 531)" role="separator" tabindex="0" aria-orientation="vertical" aria-label="单位列宽">
+    <title>拖动调整单位列宽，或按左右方向键</title>
+    <rect class="column-hit" x="-5" y="0" width="10" height="210" fill="transparent"/>
+    <path class="column-guide" d="M0 0v210" fill="none" stroke="var(--handle-line)" stroke-opacity=".65" stroke-dasharray="2 3"/>
+    <use xlink:href="#table-column-grip"/>
+  </g>
+  <g id="table-size-hint" visibility="hidden" pointer-events="none" aria-hidden="true">
+    <rect width="64" height="23" rx="6" fill="#23465E"/>
+    <text x="32" y="16" fill="#FFFFFF" font-size="11.5" text-anchor="middle" class="numeric"/>
+  </g>
+</g>
+<g id="component-inspector" class="field-only">
+  <rect x="1306" y="182" width="294" height="776" fill="#FFFFFF"/>
+  <path d="M1306.5 182V958" fill="none" stroke="#DDDFE3"/>
+  <use xlink:href="#i-settings" x="1326" y="205" width="18" height="18" color="#424B55"/>
+  <text x="1353" y="220" font-size="17" font-weight="650" fill="#22262C">组件属性</text>
+
+  <rect x="1326" y="243" width="40" height="40" rx="11" fill="#E9F3FF"/>
+  <use xlink:href="#i-field" x="1336" y="253" width="20" height="20" color="#0676DC"/>
+  <text x="1377" y="259" font-size="17" font-weight="650" fill="#22262C">收货单位</text>
+  <text x="1377" y="281" font-size="12.5" fill="#626B75">页眉 / 数据字段</text>
+  <path d="M1326 305.5h254" fill="none" stroke="#E3E5E8"/>
+
+  <g id="inspector-data">
+    <text x="1326" y="335" font-size="15" font-weight="650" fill="#22262C">数据绑定</text>
+    <text x="1326" y="363" font-size="12.5" fill="#626B75">字段路径</text>
+    <g id="field-path" class="picker-trigger" role="combobox" tabindex="0" aria-label="字段路径" aria-expanded="false" aria-haspopup="listbox" aria-controls="inspector-select-list">
+      <rect class="field-face" x="1326" y="373" width="254" height="36" rx="12"/>
+      <text class="picker-value" x="1338" y="396" font-size="14" fill="#18181B">Header.Receiver</text>
+      <path class="picker-arrow" d="M1557 388l5.25 5.25 5.25-5.25"/>
+    </g>
+    <text x="1326" y="432" font-size="12.5" fill="#626B75">示例值</text>
+    <text id="field-example-value" x="1381" y="432" font-size="12.5" fill="#424B55">北辰工业设备有限公司</text>
+  </g>
+  <path d="M1326 456.5h254" fill="none" stroke="#E3E5E8"/>
+
+  <g id="inspector-type">
+    <text x="1326" y="487" font-size="15" font-weight="650" fill="#22262C">文字样式</text>
+    <g font-size="12.5" fill="#626B75">
+      <text x="1326" y="516">字体</text><text x="1469" y="516">字号（pt）</text>
+    </g>
+    <g id="field-font" class="picker-trigger" role="combobox" tabindex="0" aria-label="字体" aria-expanded="false" aria-haspopup="listbox" aria-controls="inspector-select-list">
+      <rect class="field-face" x="1326" y="526" width="133" height="36" rx="12"/>
+      <text class="picker-value" x="1338" y="548" font-size="12" fill="#18181B">阿里巴巴普惠体</text>
+      <path class="picker-arrow" d="M1436 541l5.25 5.25 5.25-5.25"/>
+    </g>
+    <g id="font-size-field">
+      <rect class="number-surface field-face" x="1469" y="526" width="111" height="36" rx="12"/>
+      <path d="M1492.5 526v36m64-36v36" fill="none" stroke="#DFE3E7"/>
+      <g class="number-fallback">
+        <use xlink:href="#field-step-minus" x="1475" y="538" width="12" height="12" color="#18181B"/>
+        <text x="1524.5" y="549" font-size="14" text-anchor="middle" fill="#22262C">16.5</text>
+        <use xlink:href="#field-step-plus" x="1562" y="538" width="12" height="12" color="#18181B"/>
+      </g>
+      <foreignObject x="1469" y="526" width="111" height="36">
+        <div xmlns="http://www.w3.org/1999/xhtml" class="number-control">
+          <button id="font-size-decrease" type="button" aria-label="减小字号">
+            <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" aria-hidden="true"><use href="#field-step-minus" width="12" height="12"/></svg>
+          </button>
+          <input id="font-size-input" type="number" aria-label="字号（pt）" min="3" max="108" step="0.5" value="16.5" inputmode="decimal"/>
+          <button id="font-size-increase" type="button" aria-label="增大字号">
+            <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" aria-hidden="true"><use href="#field-step-plus" width="12" height="12"/></svg>
+          </button>
+        </div>
+      </foreignObject>
+    </g>
+
+    <g font-size="12.5" fill="#626B75">
+      <text x="1326" y="586">字形</text><text x="1458" y="586">对齐</text>
+    </g>
+    <rect x="1326" y="596" width="111" height="33" rx="8" fill="#F0F1F3"/>
+    <rect x="1329" y="599" width="33" height="27" rx="6" fill="#FFFFFF" stroke="#D8DDE2"/>
+    <text x="1345.5" y="618" text-anchor="middle" font-size="15" font-weight="730" fill="#0869BB">B</text>
+    <path d="M1378 606h6m-3 0-4 13m-3 0h6" fill="none" stroke="#606A75" stroke-width="1.55" stroke-linecap="round"/>
+    <path d="M1409 606v7a4 4 0 0 0 8 0v-7m-10 15h12" fill="none" stroke="#606A75" stroke-width="1.55" stroke-linecap="round"/>
+    <rect x="1458" y="596" width="122" height="33" rx="8" fill="#F0F1F3"/>
+    <rect x="1461" y="599" width="37" height="27" rx="6" fill="#FFFFFF" stroke="#D8DDE2"/>
+    <g fill="none" stroke-width="1.45" stroke-linecap="round">
+      <path d="M1473 608h13m-13 4.5h8m-8 4.5h13" stroke="#0869BB"/>
+      <path d="M1513 608h13m-10.5 4.5h8m-10.5 4.5h13M1553 608h13m-8 4.5h8m-13 4.5h13" stroke="#606A75"/>
+    </g>
+
+    <g id="text-color-cell" class="cell-color-trigger" role="button" tabindex="0" aria-expanded="false" aria-haspopup="dialog" aria-controls="color-cell-popup" aria-label="文字颜色">
+      <rect class="field-face" x="1326" y="654" width="254" height="36" rx="12"/>
+      <text x="1338" y="677" font-weight="500" font-size="14" fill="#18181B">文字颜色</text>
+      <text id="cell-color-hex" x="1536" y="677" text-anchor="end" font-size="14" fill="#71717A">#142C37</text>
+      <circle id="cell-color-swatch" cx="1558" cy="672" r="10" fill="#142C37" stroke="#000" stroke-opacity=".1"/>
+    </g>
+  </g>
+  <path d="M1326 723.5h254" fill="none" stroke="#E3E5E8"/>
+
+  <g id="inspector-geometry">
+    <text x="1326" y="754" font-size="15" font-weight="650" fill="#22262C">位置与尺寸</text>
+    <text x="1580" y="754" font-size="12" class="mono" fill="#626B75" text-anchor="end">mm</text>
+    <g font-size="12.5" fill="#626B75">
+      <text x="1326" y="783">水平位置 X</text><text x="1458" y="783">垂直位置 Y</text>
+      <text x="1326" y="852">宽度</text><text x="1458" y="852">高度</text>
+    </g>
+    <g class="inspector-editor">
+      <rect class="field-face" x="1326" y="793" width="122" height="36" rx="12"/>
+      <text class="static-value" x="1338" y="816" font-size="14" fill="#18181B">0</text>
+      <foreignObject x="1326" y="793" width="122" height="36"><input xmlns="http://www.w3.org/1999/xhtml" class="edit-control" id="receiver-x" type="number" step="0.1" value="0" aria-label="水平位置（mm）"/></foreignObject>
+    </g>
+    <g class="inspector-editor">
+      <rect class="field-face" x="1458" y="793" width="122" height="36" rx="12"/>
+      <text class="static-value" x="1470" y="816" font-size="14" fill="#18181B">41.2</text>
+      <foreignObject x="1458" y="793" width="122" height="36"><input xmlns="http://www.w3.org/1999/xhtml" class="edit-control" id="receiver-y" type="number" step="0.1" value="41.2" aria-label="垂直位置（mm）"/></foreignObject>
+    </g>
+    <g class="inspector-editor">
+      <rect class="field-face" x="1326" y="862" width="122" height="36" rx="12"/>
+      <text class="static-value" x="1338" y="885" font-size="14" fill="#18181B">114.1</text>
+      <foreignObject x="1326" y="862" width="122" height="36"><input xmlns="http://www.w3.org/1999/xhtml" class="edit-control" id="receiver-width" type="number" step="0.1" value="114.1" aria-label="宽度（mm）"/></foreignObject>
+    </g>
+    <g class="inspector-editor">
+      <rect class="field-face" x="1458" y="862" width="122" height="36" rx="12"/>
+      <text class="static-value" x="1470" y="885" font-size="14" fill="#18181B">20.8</text>
+      <foreignObject x="1458" y="862" width="122" height="36"><input xmlns="http://www.w3.org/1999/xhtml" class="edit-control" id="receiver-height" type="number" step="0.1" value="20.8" aria-label="高度（mm）"/></foreignObject>
+    </g>
+  </g>
+</g>
+
+<g id="table-inspector" class="table-only">
+  <rect x="1306" y="182" width="294" height="776" fill="#FFFFFF"/>
+  <path d="M1306.5 182V958" fill="none" stroke="#DDDFE3"/>
+  <use xlink:href="#i-settings" x="1326" y="205" width="18" height="18" color="#424B55"/>
+  <text x="1353" y="220" font-size="17" font-weight="650" fill="#22262C">组件属性</text>
+
+  <rect x="1326" y="243" width="40" height="40" rx="11" fill="#E9F3FF"/>
+  <use xlink:href="#i-table" x="1336" y="253" width="20" height="20" color="#0676DC"/>
+  <text x="1377" y="259" font-size="17" font-weight="650" fill="#22262C">货品明细</text>
+  <text x="1377" y="281" font-size="12.5" fill="#626B75">正文 / 表格</text>
+  <path d="M1326 305.5h254" fill="none" stroke="#E3E5E8"/>
+
+  <g id="table-data-binding">
+    <text x="1326" y="335" font-size="15" font-weight="650" fill="#22262C">数据绑定</text>
+    <text x="1326" y="363" font-size="12.5" fill="#626B75">数据集合</text>
+    <g id="table-source" class="picker-trigger" role="combobox" tabindex="0" aria-label="数据集合" aria-expanded="false" aria-haspopup="listbox" aria-controls="inspector-select-list">
+      <rect class="field-face" x="1326" y="373" width="254" height="36" rx="12"/>
+      <text class="picker-value" x="1338" y="396" font-size="14" fill="#18181B">Lines</text>
+      <path class="picker-arrow" d="M1557 388l5.25 5.25 5.25-5.25"/>
+    </g>
+  </g>
+  <g id="table-column-bindings">
+    <text x="1326" y="448" font-size="15" font-weight="650" fill="#22262C">表格列</text>
+    <text x="1561" y="447" font-size="12" fill="#626B75" text-anchor="end">5 列</text>
+    <use xlink:href="#i-plus" x="1567" y="434" width="14" height="14" color="#57616B"/>
+    <rect x="1326" y="463" width="254" height="28" rx="6" fill="#F3F4F5"/>
+    <g font-size="12" font-weight="550" fill="#626B75">
+      <text x="1338" y="482">列标题</text><text x="1432" y="482">绑定字段</text>
+    </g>
+    <text x="1338" y="512" font-size="13.5" fill="#22262C">货号</text>
+    <text x="1432" y="512" font-size="13" class="mono" fill="#57616B">Sku</text>
+    <use xlink:href="#i-grip" x="1556" y="499" width="15" height="15" color="#87919A"/>
+    <path d="M1326 522.5h254" fill="none" stroke="#EBECEF"/>
+    <text x="1338" y="544" font-size="13.5" fill="#22262C">品名</text>
+    <text x="1432" y="544" font-size="13" class="mono" fill="#57616B">Name</text>
+    <use xlink:href="#i-grip" x="1556" y="531" width="15" height="15" color="#87919A"/>
+    <path d="M1326 554.5h254" fill="none" stroke="#EBECEF"/>
+    <text x="1338" y="576" font-size="13.5" fill="#22262C">库位</text>
+    <text x="1432" y="576" font-size="13" class="mono" fill="#57616B">Location</text>
+    <use xlink:href="#i-grip" x="1556" y="563" width="15" height="15" color="#87919A"/>
+    <path d="M1326 586.5h254" fill="none" stroke="#EBECEF"/>
+    <text x="1338" y="608" font-size="13.5" fill="#22262C">单位</text>
+    <text x="1432" y="608" font-size="13" class="mono" fill="#57616B">Unit</text>
+    <use xlink:href="#i-grip" x="1556" y="595" width="15" height="15" color="#87919A"/>
+    <path d="M1326 618.5h254" fill="none" stroke="#EBECEF"/>
+    <text x="1338" y="640" font-size="13.5" fill="#22262C">数量</text>
+    <text x="1432" y="640" font-size="13" class="mono" fill="#57616B">Qty</text>
+    <use xlink:href="#i-grip" x="1556" y="627" width="15" height="15" color="#87919A"/>
+    <path d="M1326 650.5h254" fill="none" stroke="#EBECEF"/>
+  </g>
+  <g id="table-pagination">
+    <text x="1326" y="689" font-size="13.5" fill="#22262C">跨页重复表头</text>
+    <rect x="1546" y="674" width="34" height="20" rx="10" fill="#0676DC"/>
+    <circle cx="1570" cy="684" r="7" fill="#FFFFFF"/>
+  </g>
+  <path d="M1326 723.5h254" fill="none" stroke="#E3E5E8"/>
+
+  <g id="table-geometry">
+    <text x="1326" y="754" font-size="15" font-weight="650" fill="#22262C">位置与尺寸</text>
+    <text x="1580" y="754" font-size="12" class="mono" fill="#626B75" text-anchor="end">mm</text>
+    <g font-size="12.5" fill="#626B75">
+      <text x="1326" y="783">水平位置 X</text><text x="1458" y="783">垂直位置 Y</text>
+      <text x="1326" y="852">宽度</text><text x="1458" y="852">高度</text>
+    </g>
+    <rect x="1326" y="793" width="122" height="36" rx="12" fill="#EFEFF0"/>
+    <text id="table-readout-x" x="1338" y="816" font-size="14" fill="#565660">0</text>
+    <rect x="1458" y="793" width="122" height="36" rx="12" fill="#EFEFF0"/>
+    <text id="table-readout-y" x="1470" y="816" font-size="14" fill="#565660">79.3</text>
+    <rect x="1326" y="862" width="122" height="36" rx="12" fill="#EFEFF0"/>
+    <text id="table-readout-width" x="1338" y="885" font-size="14" fill="#565660">267</text>
+    <rect x="1458" y="862" width="122" height="36" rx="12" fill="#EFEFF0"/>
+    <text id="table-readout-height" x="1470" y="885" font-size="14" fill="#565660">69.7</text>
+  </g>
+</g>
+
+<g id="empty-inspector" class="empty-only">
+  <use xlink:href="#i-settings" x="1326" y="205" width="18" height="18" color="#424B55"/>
+  <text x="1353" y="220" font-size="17" font-weight="650" fill="#22262C">组件属性</text>
+  <use xlink:href="#i-select" x="1326" y="259" width="18" height="18" color="#69737E"/>
+  <text x="1355" y="273" font-size="13" fill="#626B75">选择组件以编辑属性</text>
+</g>
+<!-- Anchored inspector overlays, painted above the page and all inspector sections. -->
+<g id="inspector-select-list" role="listbox" display="none"/>
+<g id="color-cell-popup" role="dialog" aria-label="文字颜色" transform="translate(1332 290)" display="none">
+  <rect width="248" height="356" rx="20" fill="white" filter="url(#alder-picker-elevation)"/>
+  <g id="color-plane" role="group" aria-label="饱和度和亮度，使用方向键调整" tabindex="0">
+    <rect id="color-plane-hue" x="8" y="8" width="232" height="232" rx="16" fill="#00AFFF"/>
+    <rect x="8" y="8" width="232" height="232" rx="16" fill="url(#color-white)"/>
+    <rect x="8" y="8" width="232" height="232" rx="16" fill="url(#color-black)" stroke="#000" stroke-opacity=".1"/>
+    <circle class="thumb" id="color-plane-thumb" r="7" stroke="white" stroke-width="3" pointer-events="none"/>
+  </g>
+  <text x="12" y="267" font-size="14" font-weight="500" fill="#18181B">色相</text>
+  <text id="color-hue-value" x="236" y="267" text-anchor="end" font-size="14" font-weight="500" fill="#71717A"/>
+  <g id="color-hue" role="slider" aria-label="色相" aria-valuemin="0" aria-valuemax="360" tabindex="0">
+    <rect x="12" y="276" width="224" height="20" rx="10" fill="url(#color-spectrum)" stroke="#000" stroke-opacity=".1"/>
+    <circle class="thumb" id="color-hue-thumb" cy="286" r="7" stroke="white" stroke-width="3" pointer-events="none"/>
+  </g>
+  <foreignObject x="8" y="308" width="232" height="36"><input xmlns="http://www.w3.org/1999/xhtml" id="color-hex" class="edit-control color-channel-input" type="text" aria-label="十六进制颜色" spellcheck="false" value="#142C37"/></foreignObject>
+  <rect id="color-field-swatch" x="20" y="318" width="16" height="16" rx="8" pointer-events="none" stroke="#000" stroke-opacity=".1"/>
+</g>
+<path id="paper-margin-guides" transform="translate(0 55)" display="none" fill="none" stroke="#587D98" stroke-dasharray="2 4" pointer-events="none"/>
 <g id="status-bar">
 <rect x="0" y="958" width="1600" height="42" rx="0" fill="#FAFAFB" stroke="none" stroke-width="1" />
 <path d="M0 958 L1600 958" fill="none" stroke="#DDDFE3" stroke-width="1"/>
-<path d="M254 126 L254 1000" fill="none" stroke="#DDDFE3" stroke-width="1"/>
-<path d="M1306 126 L1306 1000" fill="none" stroke="#DDDFE3" stroke-width="1"/>
+<path d="M254 182 L254 1000" fill="none" stroke="#DDDFE3" stroke-width="1"/>
+<path d="M1306 182 L1306 1000" fill="none" stroke="#DDDFE3" stroke-width="1"/>
 <use xlink:href="#i-file" x="21" y="971" width="15" height="15" color="#57616B"/>
 <text x="44" y="983" font-size="12" font-weight="450" fill="#57616B" text-anchor="start" class="mono" letter-spacing="0">dispatch.report.json</text>
 <g transform="translate(294 987) rotate(180)">
@@ -564,4 +1045,849 @@
 <use xlink:href="#i-fit" x="1204" y="971" width="16" height="16" color="#57616B"/>
 <text x="1229" y="984" font-size="12" font-weight="400" fill="#57616B" text-anchor="start" class="" letter-spacing="0">适合画布</text>
 </g>
+<g id="page-margin-popover" transform="translate(16 164)" role="dialog" aria-labelledby="margin-heading" display="none">
+  <rect width="248" height="270" rx="16" fill="white" filter="url(#alder-picker-elevation)"/>
+  <foreignObject width="248" height="270">
+    <form xmlns="http://www.w3.org/1999/xhtml" id="margin-form">
+      <strong id="margin-heading">页边距</strong>
+      <div class="margin-inputs">
+        <label>上边距<span class="margin-value"><input name="top" id="page-margin-top" type="number" min="0" max="210" step="0.1" required="required" aria-label="上边距（毫米）"/></span></label>
+        <label>下边距<span class="margin-value"><input name="bottom" id="page-margin-bottom" type="number" min="0" max="210" step="0.1" required="required" aria-label="下边距（毫米）"/></span></label>
+        <label>左边距<span class="margin-value"><input name="left" id="page-margin-left" type="number" min="0" max="297" step="0.1" required="required" aria-label="左边距（毫米）"/></span></label>
+        <label>右边距<span class="margin-value"><input name="right" id="page-margin-right" type="number" min="0" max="297" step="0.1" required="required" aria-label="右边距（毫米）"/></span></label>
+      </div>
+      <div class="margin-actions">
+        <button type="button" id="margin-cancel">取消</button>
+        <button type="submit" class="margin-done">确定</button>
+      </div>
+    </form>
+  </foreignObject>
+</g>
+<script id="page-margin-interactions"><![CDATA[
+(() => {
+  const byId = id => document.getElementById(id);
+  const trigger = byId("page-margin-trigger"), panel = byId("page-margin-popover");
+  const guides = byId("paper-margin-guides"), form = byId("margin-form");
+  const inputs = Array.from(form.querySelectorAll("input"));
+  let previous;
+
+  function showValues(margins) {
+    for (const input of inputs) input.value = margins[input.name];
+    const uniform = Object.values(margins).every(value => value === margins.top);
+    byId("page-margin-summary").textContent = uniform ? "四边 " + margins.top + " mm" : "自定义";
+    const detail = "上 " + margins.top + "、下 " + margins.bottom + "、左 " + margins.left + "、右 " + margins.right + " 毫米";
+    byId("page-margin-detail").textContent = detail;
+    trigger.setAttribute("aria-label", "页边距，" + detail);
+    const page = document.querySelector("#canvas rect[filter='url(#sheet-shadow)']");
+    const y = page.y.baseVal.value, height = page.height.baseVal.value;
+    const x = page.x.baseVal.value, width = page.width.baseVal.value;
+    guides.setAttribute("d", "M" + x + " " + (y + height * margins.top/210) + "h" + width
+      + "M" + x + " " + (y + height * (1-margins.bottom/210)) + "h" + width
+      + "M" + (x + width * margins.left/297) + " " + y + "v" + height
+      + "M" + (x + width * (1-margins.right/297)) + " " + y + "v" + height);
+  }
+  function close(focus = false, cancel = false) {
+    if (!previous) return;
+    const snapshot = previous;
+    previous = undefined;
+    if (cancel) window.reportBounds.restoreLayout(snapshot);
+    panel.setAttribute("display", "none");
+    guides.setAttribute("display", "none");
+    trigger.setAttribute("aria-expanded", "false");
+    if (focus) trigger.focus({preventScroll:true});
+  }
+  function toggle() {
+    if (previous) {close(true,true); return;}
+    previous = {margins:window.reportBounds.margins, boundaries:window.reportBounds.boundaries};
+    showValues(previous.margins);
+    panel.setAttribute("display", "inline");
+    guides.setAttribute("display", "inline");
+    trigger.setAttribute("aria-expanded", "true");
+    inputs[0].focus({preventScroll:true});
+  }
+  function apply(changes) {showValues(window.reportBounds.setMargins(changes));}
+  trigger.addEventListener("click", toggle);
+  trigger.addEventListener("keydown", event => {
+    if (event.key === "Enter" || event.key === " ") {event.preventDefault();toggle();}
+  });
+  for (const input of inputs) input.addEventListener("change", () => {
+    if (previous && Number.isFinite(input.valueAsNumber)) apply({[input.name]:input.valueAsNumber});
+  });
+  byId("margin-cancel").addEventListener("click", () => close(true,true));
+  form.addEventListener("submit", event => {
+    event.preventDefault();
+    apply(Object.fromEntries(inputs.map(input => [input.name,input.valueAsNumber])));
+    close(true);
+  });
+  document.addEventListener("keydown", event => {
+    if (event.key === "Escape" && previous) {
+      event.preventDefault();
+      close(true,true);
+    }
+  });
+  document.addEventListener("pointerdown", event => {
+    if (!trigger.contains(event.target) && !panel.contains(event.target)) close(false,true);
+  }, true);
+  panel.addEventListener("focusout", event => {
+    if (event.relatedTarget && !panel.contains(event.relatedTarget) && event.relatedTarget !== trigger) close(false,true);
+  });
+  document.addEventListener("report-margins-change", event => showValues(event.detail));
+})();
+]]></script>
+<script id="inspector-interactions"><![CDATA[
+(() => {
+  const byId = id => document.getElementById(id);
+  const clamp = (value, min, max) => Math.max(min, Math.min(value, max));
+  const svg = (name, attributes) => {
+    const element = document.createElementNS("http://www.w3.org/2000/svg", name);
+    for (const [key, value] of Object.entries(attributes)) element.setAttribute(key, value);
+    return element;
+  };
+  const valueText = byId("receiver-value");
+  const samples = {"Header.Receiver":"北辰工业设备有限公司", "Header.DocumentNo":"CK-261128-018", "Header.Date":"2026.11.28"};
+  const fonts = {
+    "阿里巴巴普惠体":"'Alibaba PuHuiTi 3.0','PingFang SC','Microsoft YaHei',sans-serif",
+    "系统黑体":"'PingFang SC','Microsoft YaHei',sans-serif",
+    "系统宋体":"'Songti SC','SimSun',serif"
+  };
+  const choices = {"field-path":Object.keys(samples), "field-font":Object.keys(fonts), "table-source":["Lines"]};
+  const values = Object.fromEntries(Object.entries(choices).map(([key, options]) => [key, options[0]]));
+  const list = byId("inspector-select-list");
+  let activeSelect = null, activeOption = 0;
+
+  // Explicit measurement keeps standalone SVG labels on one line, including compact fields.
+  function trimLine(label, full, width) {
+    label.textContent = full;
+    if (label.getComputedTextLength() > width) {
+      let chars = Array.from(full);
+      do { chars.pop(); label.textContent = chars.join("") + "…"; }
+      while (chars.length && label.getComputedTextLength() > width);
+    }
+  }
+  function paintChoice(id) {
+    const trigger = byId(id), full = values[id];
+    const title = trigger.querySelector("title");
+    title.textContent = full;
+    trigger.setAttribute("aria-label", trigger.dataset.caption + "，" + full);
+    trimLine(trigger.querySelector(".picker-value"), full, trigger.querySelector("rect").width.baseVal.value - 46);
+  }
+  function setChoice(id, value) {
+    if (!choices[id]?.includes(value)) return false;
+    values[id] = value;
+    paintChoice(id);
+    if (id === "field-path") {
+      valueText.textContent = samples[value];
+      byId("field-example-value").textContent = samples[value];
+    }
+    if (id === "field-font") valueText.style.fontFamily = fonts[value];
+    return true;
+  }
+  function closeSelect(restore = false) {
+    if (!activeSelect) return;
+    const trigger = activeSelect;
+    activeSelect = null;
+    trigger.setAttribute("aria-expanded", "false");
+    trigger.removeAttribute("aria-activedescendant");
+    list.setAttribute("display", "none");
+    if (restore) trigger.focus();
+  }
+  function highlightOption() {
+    Array.from(list.querySelectorAll(".select-option")).forEach((option, i) => {
+      option.querySelector("rect").setAttribute("fill", i === activeOption ? "#efeff0" : "transparent");
+    });
+    activeSelect.setAttribute("aria-activedescendant", "inspector-option-" + activeOption);
+  }
+  function openSelect(trigger) {
+    closeColor(); closeSelect();
+    const id = trigger.id, options = choices[id], rect = trigger.querySelector("rect");
+    const width = rect.width.baseVal.value, height = 8 + options.length * 40;
+    list.replaceChildren(svg("rect", {width, height, rx:22, fill:"white", filter:"url(#alder-picker-elevation)"}));
+    list.setAttribute("transform", "translate(" + rect.x.baseVal.value + " " + (rect.y.baseVal.value + rect.height.baseVal.value + 8) + ")");
+    list.setAttribute("aria-label", trigger.dataset.caption);
+    list.setAttribute("display", "inline");
+    trigger.setAttribute("aria-expanded", "true");
+    activeSelect = trigger;
+    activeOption = options.indexOf(values[id]);
+    options.forEach((value, i) => {
+      const y = 6 + 40 * i;
+      const option = svg("g", {id:"inspector-option-" + i, class:"select-option", role:"option", "aria-label":value, "aria-selected":String(values[id] === value)});
+      const title = svg("title", {}); title.textContent = value;
+      const label = svg("text", {x:16,y:y+23,"font-size":id === "field-font" ? 12 : 14,fill:"#18181b"});
+      option.append(title, svg("rect", {x:6,y,width:width-12,height:36,rx:16,fill:"transparent"}), label);
+      if (values[id] === value) option.append(svg("path", {d:"M" + (width-29) + " " + (y+18) + "l3.5 3.5 7-7",fill:"none",stroke:"#18181b","stroke-width":1.5,"stroke-linecap":"round","stroke-linejoin":"round"}));
+      list.append(option);
+      trimLine(label, value, width - 51);
+      option.addEventListener("pointerenter", () => {activeOption = i; highlightOption();});
+      option.addEventListener("click", () => {setChoice(id, value); closeSelect(true);});
+    });
+    highlightOption();
+  }
+  for (const id of Object.keys(choices)) {
+    const trigger = byId(id);
+    trigger.dataset.caption = trigger.getAttribute("aria-label");
+    trigger.prepend(svg("title", {}));
+    paintChoice(id);
+    trigger.addEventListener("click", () => { if (activeSelect === trigger) closeSelect(); else openSelect(trigger); });
+    trigger.addEventListener("keydown", event => {
+      const key = event.key;
+      if (key === "Tab") { closeSelect(); return; }
+      if (!["ArrowDown","ArrowUp","Home","End","Enter"," ","Escape"].includes(key)) return;
+      event.preventDefault();
+      if (key === "Escape") {closeSelect(true); return;}
+      if (activeSelect !== trigger) {openSelect(trigger); return;}
+      if (key === "Enter" || key === " ") {setChoice(id, choices[id][activeOption]); closeSelect(true); return;}
+      const last = choices[id].length - 1;
+      activeOption = key === "Home" ? 0 : key === "End" ? last : clamp(activeOption + (key === "ArrowDown" ? 1 : -1), 0, last);
+      highlightOption();
+    });
+  }
+  document.fonts?.ready.then(() => { for (const id of Object.keys(choices)) paintChoice(id); });
+
+  const cell = byId("text-color-cell"), popup = byId("color-cell-popup"), hexInput = byId("color-hex");
+  let hue = 0, saturation = 0, brightness = 0, selectedHex = "";
+  function paintColor() {
+    const channel = n => {
+      const k = (n + hue / 60) % 6;
+      return Math.round(255 * brightness * (1 - saturation * Math.max(0, Math.min(k, 4 - k, 1)))).toString(16).padStart(2, "0");
+    };
+    selectedHex = ("#" + channel(5) + channel(3) + channel(1)).toUpperCase();
+    for (const id of ["receiver-value","cell-color-swatch","color-field-swatch","color-plane-thumb","color-hue-thumb"]) byId(id).setAttribute("fill", selectedHex);
+    byId("cell-color-hex").textContent = hexInput.value = selectedHex;
+    hexInput.removeAttribute("aria-invalid");
+    cell.setAttribute("aria-label", "文字颜色，" + selectedHex);
+    byId("color-plane-hue").setAttribute("fill", "hsl(" + hue + ",100%,50%)");
+    byId("color-plane-thumb").setAttribute("cx", 8 + saturation * 232);
+    byId("color-plane-thumb").setAttribute("cy", 8 + (1 - brightness) * 232);
+    byId("color-hue-thumb").setAttribute("cx", 12 + hue / 360 * 224);
+    byId("color-hue-value").textContent = Number(hue.toFixed(2)) + "°";
+    byId("color-hue").setAttribute("aria-valuenow", Number(hue.toFixed(2)));
+    byId("color-plane").setAttribute("aria-label", "饱和度 " + Math.round(saturation * 100) + "%，亮度 " + Math.round(brightness * 100) + "%，方向键调整");
+  }
+  function setColor(hex) {
+    let raw = String(hex).trim().replace(/^#/, "");
+    if (/^[0-9a-f]{3}$/i.test(raw)) raw = Array.from(raw, char => char + char).join("");
+    if (!/^[0-9a-f]{6}$/i.test(raw)) return false;
+    const rgb = [0,2,4].map(i => parseInt(raw.slice(i, i+2), 16) / 255);
+    const [r,g,b] = rgb, max = Math.max(...rgb), delta = max - Math.min(...rgb);
+    if (delta) hue = ((max === r ? (g-b)/delta : max === g ? (b-r)/delta+2 : (r-g)/delta+4) * 60 + 360) % 360;
+    brightness = max; saturation = max ? delta/max : 0;
+    paintColor();
+    return true;
+  }
+  setColor(byId("cell-color-hex").textContent);
+  function closeColor(restore = false) {
+    if (cell.getAttribute("aria-expanded") !== "true") return;
+    if (!setColor(hexInput.value)) hexInput.value = selectedHex;
+    hexInput.removeAttribute("aria-invalid");
+    popup.setAttribute("display", "none");
+    cell.setAttribute("aria-expanded", "false");
+    if (restore) cell.focus();
+  }
+  function toggleColor() {
+    if (cell.getAttribute("aria-expanded") === "true") {closeColor(true); return;}
+    closeSelect();
+    cell.setAttribute("aria-expanded", "true");
+    popup.setAttribute("display", "inline");
+    byId("color-plane").focus();
+  }
+  cell.addEventListener("click", toggleColor);
+  cell.addEventListener("keydown", event => {
+    if (event.key === "Enter" || event.key === " ") {event.preventDefault(); toggleColor();}
+    if (event.key === "Escape") closeColor(true);
+  });
+  popup.addEventListener("keydown", event => {
+    if (event.key === "Escape") {event.preventDefault(); hexInput.value = selectedHex; closeColor(true);}
+  });
+  popup.addEventListener("focusout", event => {
+    if (event.relatedTarget && event.relatedTarget !== cell && !popup.contains(event.relatedTarget)) closeColor();
+  });
+  hexInput.addEventListener("input", () => {
+    const raw = hexInput.value;
+    if (/^#?[0-9a-f]{6}$/i.test(raw)) setColor(raw);
+    else hexInput.setAttribute("aria-invalid", String(!/^#?[0-9a-f]{0,6}$/i.test(raw)));
+  });
+  function commitHex() { if (!setColor(hexInput.value)) {hexInput.value = selectedHex; hexInput.removeAttribute("aria-invalid");} }
+  hexInput.addEventListener("blur", commitHex);
+  hexInput.addEventListener("keydown", event => { if (event.key === "Enter") {event.preventDefault(); commitHex();} });
+  for (const id of ["color-plane","color-hue"]) {
+    const control = byId(id), plane = id === "color-plane";
+    function scrub(event) {
+      const point = new DOMPoint(event.clientX, event.clientY).matrixTransform(popup.getScreenCTM().inverse());
+      if (plane) {
+        saturation = clamp((point.x-8)/232, 0, 1);
+        brightness = 1 - clamp((point.y-8)/232, 0, 1);
+      } else hue = clamp((point.x-12)/224, 0, 1)*360;
+      paintColor();
+    }
+    control.addEventListener("pointerdown", event => {
+      if (!event.isPrimary || event.button !== 0) return;
+      event.preventDefault(); control.focus(); control.setPointerCapture(event.pointerId); scrub(event);
+    });
+    control.addEventListener("pointermove", event => { if (control.hasPointerCapture(event.pointerId)) scrub(event); });
+    control.addEventListener("pointerup", event => { if (control.hasPointerCapture(event.pointerId)) {scrub(event); control.releasePointerCapture(event.pointerId);} });
+    control.addEventListener("keydown", event => {
+      const step = event.shiftKey ? 10 : 1;
+      const dx = event.key === "ArrowRight" ? step : event.key === "ArrowLeft" ? -step : 0;
+      const dy = event.key === "ArrowUp" ? step : event.key === "ArrowDown" ? -step : 0;
+      if (!dx && !dy) return;
+      event.preventDefault();
+      if (plane) {saturation = clamp(saturation + dx/100, 0, 1); brightness = clamp(brightness + dy/100, 0, 1);}
+      else hue = clamp(hue + dx + dy, 0, 360);
+      paintColor();
+    });
+  }
+  document.addEventListener("pointerdown", event => {
+    if (!popup.contains(event.target) && !cell.contains(event.target)) closeColor();
+    if (activeSelect && !activeSelect.contains(event.target) && !list.contains(event.target)) closeSelect();
+  }, true);
+  window.addEventListener("hashchange", () => {
+    closeColor(); closeSelect();
+    requestAnimationFrame(() => { for (const id of Object.keys(choices)) paintChoice(id); });
+  });
+
+  const units = 96 * .8 / 25.4, top = 290.35;
+  const geom = {x:0,y:(415-top)/units,width:345/units,height:63/units};
+  const keys = Object.keys(geom);
+  const format = value => String(Number(value.toFixed(1)));
+  const headerOffset = () => window.reportBounds ? window.reportBounds.boundaries.headerTop - window.reportBounds.margins.top : 0;
+  document.addEventListener("report-band-layout", () => byId("receiver-y").value = format(geom.y + headerOffset()));
+  function fieldWidthOnPage(page) {
+    const limit = (geom.x + geom.width <= 345.1/units ? page.receiverWidth : page.width)/units;
+    const x = Math.min(geom.x, Math.max(0, limit-12));
+    return {x, width:Math.min(geom.width,limit-x)};
+  }
+  function setGeometry(changes = {}) {
+    // Keep the edited dimensions as preferences. Narrow paper can reflow the field without destroying them.
+    const page = window.reportBounds?.printArea ?? {left:388,width:808,receiverWidth:345};
+    const maxWidth = page.width/units;
+    if (Number.isFinite(changes.x) || Number.isFinite(changes.width)) Object.assign(geom,fieldWidthOnPage(page));
+    const maxBottom = ((window.reportBounds?.getHeaderBottom() ?? 486.89) - (window.reportBounds?.getHeaderTop() ?? top) - 2)/units;
+    for (const key of keys) {
+      const raw = changes[key]; if (!Number.isFinite(raw)) continue;
+      const ranges = {x:[0,maxWidth-12],y:[0,maxBottom-geom.height],width:[12,maxWidth-Math.min(geom.x,maxWidth-12)],height:[9,maxBottom-geom.y]};
+      geom[key] = clamp(key === "y" ? raw - headerOffset() : raw, ...ranges[key]);
+    }
+    const {x:realX,width:realWidth} = fieldWidthOnPage(page);
+    const x = page.left + realX*units, y = top + geom.y*units, width = realWidth*units, height = geom.height*units;
+    const setRect = (rect, attrs) => {for (const [k,v] of Object.entries(attrs)) rect.setAttribute(k,v);};
+    const [box,...corners] = byId("selection").querySelectorAll("rect");
+    setRect(box, {x,y,width,height});
+    corners.forEach((corner, i) => setRect(corner, {x:x-3 + (i>1 ? width:0),y:y-3 + (i%2 ? height:0)}));
+    setRect(document.querySelector('#component-selection-targets [aria-label="查看收货单位的组件属性"] rect'), {x:x-3,y:y-3,width:width+6,height:height+6});
+    byId("receiver-node").setAttribute("transform", "translate(" + (x-388) + " " + (y-415) + ")");
+    setRect(byId("receiver-value-clip").firstElementChild, {width,height:Math.max(0,height-20)});
+    setRect(byId("receiver-node-clip").firstElementChild, {width,height});
+    const printableGeometry = {...geom, x:realX, width:realWidth, y:geom.y + headerOffset()};
+    for (const key of keys) byId("receiver-"+key).value = format(printableGeometry[key]);
+    document.dispatchEvent(new Event("report-geometry-change"));
+    return printableGeometry;
+  }
+  for (const key of keys) {
+    const input = byId("receiver-"+key);
+    input.value = format(geom[key]);
+    input.closest(".inspector-editor").classList.add("live");
+    input.addEventListener("change", () => setGeometry({[key]:input.valueAsNumber}));
+    input.addEventListener("keydown", event => {
+      if (event.key === "Enter") {event.preventDefault();setGeometry({[key]:input.valueAsNumber});}
+      if (event.key === "Escape") {setGeometry(); input.blur();}
+    });
+  }
+  function tableGeometry(value) {
+    if (value) for (const key of keys) byId("table-readout-"+key).textContent = format(value[key]);
+  }
+  document.addEventListener("report-table-layout", event => tableGeometry(event.detail));
+  tableGeometry(window.reportTable?.geometry);
+  document.addEventListener("report-width-change", () => setGeometry());
+  window.reportInspector = {choices, setChoice, setColor, setGeometry};
+})();
+]]></script>
+<script><![CDATA[
+(() => {
+  const field = document.getElementById("font-size-field");
+  const input = document.getElementById("font-size-input");
+  const decrease = document.getElementById("font-size-decrease");
+  const increase = document.getElementById("font-size-increase");
+  const valueLabel = document.getElementById("receiver-value");
+  const minimum = Number(input.min), maximum = Number(input.max), step = Number(input.step);
+  let points = input.valueAsNumber;
+
+  function preview(value) {
+    points = value;
+    // Report text uses DIPs; the displayed canvas is at 80% zoom.
+    valueLabel.setAttribute("font-size", String(value * 96 / 72 * 0.8));
+    decrease.disabled = value <= minimum;
+    increase.disabled = value >= maximum;
+  }
+  function commit() {
+    const value = Number.isFinite(input.valueAsNumber) ? input.valueAsNumber : points;
+    input.value = String(Math.min(maximum, Math.max(minimum, Math.round(value / step) * step)));
+    preview(input.valueAsNumber);
+  }
+
+  input.addEventListener("input", () => {
+    if (Number.isFinite(input.valueAsNumber) && input.validity.valid) preview(input.valueAsNumber);
+  });
+  input.addEventListener("blur", commit);
+  input.addEventListener("keydown", event => {
+    if (event.key === "Enter") commit();
+  });
+  decrease.addEventListener("click", () => { input.stepDown(); commit(); });
+  increase.addEventListener("click", () => { input.stepUp(); commit(); });
+  field.classList.add("live");
+})();
+]]></script>
+<script id="band-resizing"><![CDATA[
+(() => {
+  const byId = id => document.getElementById(id);
+  const canvas = byId("canvas");
+  const handles = {
+    headerTop:byId("header-top-divider"), headerBottom:byId("header-divider"),
+    footerTop:byId("footer-divider"), footerBottom:byId("footer-bottom-divider")
+  };
+  const boundaries = {headerTop:15, headerBottom:80, footerTop:170, footerBottom:195};
+  const margins = {top:15, bottom:15, left:15, right:15};
+  const pxPerMm = 96 / 25.4 * 0.8;
+  const paperY = mm => 245 + mm * pxPerMm;
+  const ceil10 = value => Math.ceil(value * 10 - 1e-7) / 10;
+  const floor10 = value => Math.floor(value * 10 + 1e-7) / 10;
+  const round10 = value => Math.round(value * 10) / 10;
+  const clamp = (value, min, max) => Math.max(min, Math.min(max, value));
+  let drag;
+  let lastBody = {start:80,end:170,margin:15};
+
+  function minimumHeights() {
+    const box = document.querySelector("#selection > rect");
+    const metadata = byId("header-fixed-metadata").getBBox(), masthead = byId("header-masthead").getBBox();
+    const lastHeaderItem = Math.max(metadata.y+metadata.height, masthead.y+masthead.height, box.y.baseVal.value+box.height.baseVal.value);
+    const signature = byId("footer-signatures").getBBox();
+    // Reserve 2px around signatures and a 5px gap above the imprint separator.
+    return {
+      header:ceil10((lastHeaderItem + 2 - paperY(15))/pxPerMm),
+      body:ceil10((window.reportTable?.minimumBandHeight ?? 192)/pxPerMm),
+      footer:ceil10((2 + signature.height + 5 + paperY(195) - 813)/pxPerMm)
+    };
+  }
+  function limits(which) {
+    const {header,body,footer} = minimumHeights();
+    const {headerTop,headerBottom,footerTop,footerBottom} = boundaries;
+    switch (which) {
+      case "headerTop": return [margins.top, floor10(headerBottom-header)];
+      case "headerBottom": return [ceil10(headerTop+header), floor10(footerTop-body)];
+      case "footerTop": return [ceil10(headerBottom+body), floor10(footerBottom-footer)];
+      default: return [ceil10(footerTop+footer), round10(210-margins.bottom)];
+    }
+  }
+  function fitPair(startKey,endKey,capacity,changes) {
+    const value = key => round10(clamp(Number.isFinite(changes[key]) ? changes[key] : margins[key],0,capacity));
+    let start = value(startKey), end = value(endKey);
+    if (start+end > capacity) {
+      if (start === margins[startKey]) end = round10(capacity-start);
+      else if (end === margins[endKey]) start = round10(capacity-end);
+      else {start = round10(capacity*start/(start+end)); end = round10(capacity-start);}
+    }
+    return [start,end];
+  }
+  let printArea = {left:388,right:1196,width:808,widthMm:267,receiverWidth:345};
+  function layoutWidth() {
+    // The drafted 15mm margins land on whole pixels, but zero must land exactly on the physical paper edge.
+    const inset = mm => mm <= 15 ? mm*3 : 45 + (mm-15)*898/297;
+    const left = 343 + inset(margins.left), right = 1241 - inset(margins.right);
+    const width = right-left;
+    const translateX = (id,x) => byId(id).setAttribute("transform","translate(" + x + " 0)");
+    translateX("header-brand",left-388);
+    translateX("header-barcode",right-1196);
+    byId("header-rule").setAttribute("d","M" + left + " 406H" + right);
+    // The two metadata columns keep their font size and give long values enough clearance.
+    const serialX = Math.min(left+width*614/808, right-byId("header-serial").getBBox().width);
+    const dateX = Math.min(left+width*364/808, serialX-byId("header-date").getBBox().width-12);
+    translateX("header-date",dateX-752);
+    translateX("header-serial",serialX-1002);
+    printArea = {left,right,width,widthMm:round10(297-margins.left-margins.right),receiverWidth:Math.max(38,dateX-left-19)};
+    const signatures = byId("footer-signatures");
+    const captions = signatures.querySelectorAll("text"), lines = signatures.querySelectorAll("path");
+    const second = left + width*437/808;
+    captions[0].setAttribute("x",left);
+    captions[1].setAttribute("x",second);
+    lines[0].setAttribute("d","M" + (left+53) + " 794H" + (left+width*287/808));
+    lines[1].setAttribute("d","M" + (second+53) + " 794H" + (left+width*724/808));
+    const imprint = byId("footer-imprint");
+    imprint.querySelector("path").setAttribute("d","M" + left + " 813H" + right);
+    const imprintText = imprint.querySelectorAll("text");
+    imprintText[0].setAttribute("x",left);
+    imprintText[1].setAttribute("x",right);
+    window.reportTable?.fitWidth(printArea);
+    document.dispatchEvent(new Event("report-width-change"));
+  }
+  function applyMargins(changes = {}, savedEdges) {
+    if (drag) end(false);
+    const {header,body,footer} = minimumHeights();
+    const needed = ceil10(header + body + footer);
+    const capacity = round10(210-needed);
+    const [top,bottom] = fitPair("top","bottom",capacity,changes);
+    const brand = byId("header-brand").getBBox().width, barcode = byId("header-barcode").getBBox().width;
+    const minPrintWidth = Math.max(brand + barcode + 20, window.reportTable?.minimumWidth ?? 250);
+    const horizontalCapacity = floor10(297 - minPrintWidth/(898/297));
+    const [left,right] = fitPair("left","right",horizontalCapacity,changes);
+    const horizontalChanged = left !== margins.left || right !== margins.right;
+    margins.left = left; margins.right = right;
+    const attachedTop = boundaries.headerTop === margins.top;
+    const attachedBottom = boundaries.footerBottom === round10(210-margins.bottom);
+    margins.top = top; margins.bottom = bottom;
+    const h = boundaries;
+    const desired = (key, fallback) => Number.isFinite(savedEdges?.[key]) ? savedEdges[key] : fallback;
+    h.headerTop = round10(clamp(desired("headerTop", attachedTop ? top : h.headerTop), top, 210-bottom-needed));
+    h.footerBottom = round10(clamp(desired("footerBottom", attachedBottom ? 210-bottom : h.footerBottom), h.headerTop+needed, 210-bottom));
+    h.headerBottom = round10(clamp(desired("headerBottom", h.headerBottom), h.headerTop+header, h.footerBottom-footer-body));
+    h.footerTop = round10(clamp(desired("footerTop", h.footerTop), h.headerBottom+body, h.footerBottom-footer));
+    if (horizontalChanged) layoutWidth();
+    paint();
+    document.dispatchEvent(new CustomEvent("report-margins-change",{detail:{...margins}}));
+    return {...margins};
+  }
+  window.reportBounds = {
+    get boundaries() {return {...boundaries};}, get margins() {return {...margins};},
+    get printArea() {return {...printArea};},
+    setMargins: changes => applyMargins(changes),
+    restoreLayout: ({margins,boundaries}) => applyMargins(margins,boundaries),
+    getHeaderTop: () => paperY(boundaries.headerTop), getHeaderBottom: () => paperY(boundaries.headerBottom),
+    getBodyTop: () => paperY(boundaries.headerBottom), getBodyBottom: () => paperY(boundaries.footerTop)
+  };
+
+  function updateHandle(which) {
+    const handle = handles[which];
+    const value = boundaries[which];
+    const [min, max] = limits(which);
+    handle.setAttribute("transform", "translate(0 " + paperY(value) + ")");
+    handle.setAttribute("aria-valuemin", min);
+    handle.setAttribute("aria-valuemax", max);
+    handle.setAttribute("aria-valuenow", value);
+    handle.setAttribute("aria-valuetext", "距纸顶 " + value + " 毫米");
+    handle.querySelector(".band-readout text").textContent = value + " mm";
+  }
+
+  function paint() {
+    const {headerTop,headerBottom,footerTop,footerBottom} = boundaries;
+    const edges = [headerTop,headerBottom,footerTop,footerBottom];
+    ["header", "body", "footer"].forEach((name, i) => {
+      const band = byId("ruler-" + name + "-band");
+      const rect = band.querySelector("rect"), text = band.querySelector("text");
+      const top = paperY(edges[i]), height = paperY(edges[i + 1]) - top;
+      rect.setAttribute("y", top);
+      rect.setAttribute("height", height);
+      text.setAttribute("y", top + height / 2 + 4.5);
+      band.querySelector("title").textContent = text.textContent + " · " + edges[i] + "–" + edges[i + 1] + " mm";
+    });
+    Object.keys(handles).forEach(updateHandle);
+    const headerShift = paperY(headerTop) - paperY(15);
+    byId("report-header").setAttribute("transform", "translate(0 " + headerShift + ")");
+    byId("selection").setAttribute("transform", "translate(0 " + (55 + headerShift) + ")");
+    document.querySelector('#component-selection-targets [aria-label="查看收货单位的组件属性"]').setAttribute("transform","translate(0 " + headerShift + ")");
+    const imprintShift = paperY(footerBottom) - paperY(195);
+    const signature = byId("footer-signatures").getBBox();
+    // Anchor the signatures to the footer start, borrowing their top padding before the two lines touch.
+    const signatureShift = Math.min(paperY(footerTop)-paperY(170), 813 + imprintShift - 5 - (signature.y+signature.height));
+    byId("footer-signatures").setAttribute("transform", "translate(0 " + signatureShift + ")");
+    byId("footer-imprint").setAttribute("transform", "translate(0 " + imprintShift + ")");
+    if (window.reportTable && (lastBody.start !== headerBottom || lastBody.end !== footerTop || lastBody.margin !== margins.top)) {
+      window.reportTable.fitBand(paperY(headerBottom), paperY(footerTop));
+      lastBody = {start:headerBottom,end:footerTop,margin:margins.top};
+    }
+    const blank = document.querySelector('#component-selection-targets [aria-label="取消组件选择"] path');
+    blank.setAttribute("d","M324 200H1306V903H324Z M" + printArea.left + " " + paperY(margins.top) + "H" + printArea.right + "V" + paperY(210-margins.bottom) + "H" + printArea.left + "Z");
+    document.dispatchEvent(new CustomEvent("report-band-layout",{detail:{...boundaries}}));
+  }
+
+  function move(which, requested) {
+    const [min, max] = limits(which);
+    const value = Math.min(max, Math.max(min, Math.round(requested * 10) / 10));
+    if (value === boundaries[which]) return;
+    boundaries[which] = value;
+    paint();
+  }
+
+  function localY(event) {
+    return new DOMPoint(event.clientX, event.clientY).matrixTransform(canvas.getScreenCTM().inverse()).y;
+  }
+
+  function end(cancel) {
+    if (!drag) return;
+    const {which, id, start} = drag;
+    const handle = handles[which];
+    drag = undefined;
+    if (cancel) move(which, start);
+    handle.classList.remove("dragging");
+    if (handle.hasPointerCapture(id)) handle.releasePointerCapture(id);
+  }
+
+  Object.entries(handles).forEach(([which, handle]) => {
+    // An SVG group has no CSS layout box. Suppress a browser pan that starts on its handle.
+    handle.addEventListener("touchstart", event => { if (drag?.which === which) event.preventDefault(); }, {passive:false});
+    handle.addEventListener("pointerdown", event => {
+      if (drag || event.button !== 0 || !event.isPrimary) return;
+      event.preventDefault();
+      handle.focus({preventScroll:true});
+      drag = {which, id:event.pointerId, start:boundaries[which], y:localY(event)};
+      handle.setPointerCapture(event.pointerId);
+      handle.classList.add("dragging");
+    });
+    handle.addEventListener("lostpointercapture", event => { if (drag?.id === event.pointerId) end(true); });
+    handle.addEventListener("keydown", event => {
+      if (drag) {
+        if (event.key === "Escape") { event.preventDefault(); end(true); }
+        return;
+      }
+      const step = event.shiftKey ? 5 : 1;
+      const [min, max] = limits(which);
+      const next = {ArrowUp: boundaries[which] - step, ArrowDown: boundaries[which] + step, Home:min, End:max};
+      if (Object.hasOwn(next, event.key)) {
+        event.preventDefault();
+        move(which, next[event.key]);
+      }
+    });
+  });
+  function scrub(event) {
+    if (drag?.id === event.pointerId) move(drag.which, drag.start + (localY(event) - drag.y) / pxPerMm);
+  }
+  document.addEventListener("pointermove", scrub, true);
+  document.addEventListener("pointerup", event => {
+    if (drag?.id !== event.pointerId) return;
+    scrub(event);
+    end(false);
+  }, true);
+  document.addEventListener("pointercancel", event => { if (drag?.id === event.pointerId) end(true); }, true);
+  window.addEventListener("blur", () => end(true));
+  document.addEventListener("report-geometry-change", () => Object.keys(handles).forEach(updateHandle));
+  Object.keys(handles).forEach(updateHandle);
+})();
+]]></script>
+<script id="table-resizing"><![CDATA[
+(() => {
+  const svgNamespace = "http://www.w3.org/2000/svg";
+  const table = document.getElementById("report-table");
+  const rows = Array.from(table.querySelectorAll(".report-table-row"), group => ({
+    cells: Array.from(group.querySelectorAll("text")),
+    rule: group.querySelector("path")
+  }));
+  const layer = document.getElementById("table-resize-handles");
+  const handles = layer.querySelectorAll("[data-edge]");
+  const selection = document.getElementById("table-selection").querySelectorAll("rect");
+  const tableHit = document.querySelector('#component-selection-targets a[href="#inspect-table"] rect');
+  const title = document.getElementById("report-table-title");
+  const hint = document.getElementById("table-size-hint");
+  const headerFill = table.querySelector("rect");
+  const columns = [388, 577, 829, 1019, 1119, 1196];
+  const preferredHeights = rows.map(() => 35);
+  const minRow = 24, minColumn = 50, headingSpace = 44, footerGap = 4;
+  const minimumBandHeight = headingSpace + minRow * rows.length + footerGap;
+  const minimumWidth = (columns.length-1)*minColumn;
+  const freeShares = columns.slice(1).map((edge,i) => (edge-columns[i]-minColumn)/(808-minimumWidth));
+  let printWidthMm = 267;
+  const pixelsPerMm = 96 / 25.4 * 0.8;
+  const originalTop = 531, originalHeight = 210;
+  const clamp = (value, min, max) => Math.max(min, Math.min(max, value));
+  const inMm = pixels => Math.round(pixels / pixelsPerMm * 10) / 10;
+  let bandStart = 486.89, bandEnd = 759.02;
+  let edges = [], roomRatio = 1, drag = null;
+
+  // Each column has its own clip, shared by the header and all data rows.
+  const clips = columns.slice(1).map((_, i) => {
+    const clip = document.createElementNS(svgNamespace, "clipPath");
+    clip.id = "report-table-column-clip-" + i;
+    const area = document.createElementNS(svgNamespace, "rect");
+    area.setAttribute("y", "200");
+    area.setAttribute("height", "700");
+    clip.append(area);
+    document.querySelector("defs").append(clip);
+    for (const row of rows) row.cells[i].setAttribute("clip-path", "url(#" + clip.id + ")");
+    return area;
+  });
+
+  function limits(handle) {
+    const column = handle.dataset.axis === "column";
+    const positions = column ? columns : edges;
+    const min = column ? minColumn : minRow;
+    const i = Number(handle.dataset.edge);
+    return {positions, i, low: positions[i - 1] + min, high: positions[i + 1] - min};
+  }
+
+  function render() {
+    const minimum = minRow * rows.length;
+    const requested = preferredHeights.reduce((sum, h) => sum + h, 0);
+    const available = Math.max(minimum, bandEnd - bandStart - headingSpace - footerGap);
+    // Compress the spare space above each row's minimum; restore preferred heights when the band expands.
+    roomRatio = requested > minimum ? Math.min(1, (available - minimum) / (requested - minimum)) : 1;
+    const heights = preferredHeights.map(h => minRow + (h - minRow) * roomRatio);
+    const height = heights.reduce((sum, h) => sum + h, 0);
+    const top = clamp(originalTop, bandStart + headingSpace, bandEnd - footerGap - height);
+    edges = [top];
+    for (const h of heights) edges.push(edges[edges.length - 1] + h);
+
+    title.setAttribute("transform", "translate(0 " + (top - originalTop) + ")");
+    const left = columns[0], right = columns.at(-1), width = right-left;
+    title.firstElementChild.setAttribute("x",left);
+    title.lastElementChild.setAttribute("x",right);
+    headerFill.setAttribute("x",left);
+    headerFill.setAttribute("width",width);
+    headerFill.setAttribute("y", top);
+    headerFill.setAttribute("height", heights[0]);
+    for (let c = 0; c < clips.length; c++) {
+      clips[c].setAttribute("x", columns[c] + 6);
+      clips[c].setAttribute("width", columns[c + 1] - columns[c] - 12);
+    }
+    rows.forEach((row, r) => {
+      row.cells.forEach((cell, c) => {
+        const x = c === row.cells.length - 1 ? columns[c + 1] - 20 : columns[c] + 17;
+        cell.setAttribute("x", x);
+        cell.setAttribute("y", edges[r] + heights[r] / 2 + 5.5);
+      });
+      row.rule.setAttribute("d", "M" + left + " " + edges[r+1] + "H" + right);
+    });
+
+    selection[0].setAttribute("x",left-1);
+    selection[0].setAttribute("width",width+2);
+    [selection[1],selection[2]].forEach(rect => rect.setAttribute("x",left-4));
+    [selection[3],selection[4]].forEach(rect => rect.setAttribute("x",right-2));
+    tableHit.setAttribute("x",left-4);
+    tableHit.setAttribute("width",width+8);
+    const rowGrip = document.getElementById("table-row-grip");
+    rowGrip.firstElementChild.setAttribute("width",width+12);
+    rowGrip.querySelector("path").setAttribute("d","M0 0h"+width);
+    selection[0].setAttribute("y", top - 1);
+    selection[0].setAttribute("height", height + 2);
+    [selection[1], selection[3]].forEach(corner => corner.setAttribute("y", top - 4));
+    [selection[2], selection[4]].forEach(corner => corner.setAttribute("y", top + height - 2));
+    tableHit.setAttribute("y", top - 4);
+    tableHit.setAttribute("height", height + 8);
+    for (const handle of handles) {
+      const column = handle.dataset.axis === "column";
+      const {positions, i, low, high} = limits(handle);
+      const x = column ? columns[i] : columns[0], y = column ? top : edges[i];
+      handle.setAttribute("transform", "translate(" + x + " " + y + ")");
+      if (column) {
+        handle.querySelector(".column-guide").setAttribute("d", "M0 0v" + height);
+        handle.querySelector(".column-hit").setAttribute("height", height);
+      }
+      const start = positions[i - 1];
+      handle.setAttribute("aria-valuemin", inMm(low - start));
+      handle.setAttribute("aria-valuemax", inMm(high - start));
+      handle.setAttribute("aria-valuenow", inMm(positions[i] - start));
+      handle.setAttribute("aria-valuetext", inMm(positions[i] - start) + " 毫米");
+    }
+    if (drag) showHint(drag.handle);
+  }
+
+  function showHint(handle) {
+    const {positions, i} = limits(handle);
+    const column = handle.dataset.axis === "column";
+    const x = column ? columns[i] - 32 : columns[0] - 66;
+    const y = column ? edges[0] - 34 : edges[i] - 12;
+    hint.setAttribute("transform", "translate(" + x + " " + y + ")");
+    hint.querySelector("text").textContent = inMm(positions[i] - positions[i - 1]) + " mm";
+    hint.setAttribute("visibility", "visible");
+  }
+
+  function resize(handle, target) {
+    const {positions, i, low, high} = limits(handle);
+    const next = clamp(target, low, high);
+    if (handle.dataset.axis === "column") {
+      columns[i] = next;
+      const free = columns.at(-1)-columns[0]-minimumWidth;
+      if (free > 0) {
+        freeShares[i-1] = (columns[i]-columns[i-1]-minColumn)/free;
+        freeShares[i] = (columns[i+1]-columns[i]-minColumn)/free;
+      }
+    }
+    else if (roomRatio > 0) {
+      const change = (next - edges[i]) / roomRatio;
+      preferredHeights[i - 1] += change;
+      preferredHeights[i] -= change;
+    }
+    render();
+  }
+
+  function axisPosition(event, handle) {
+    const point = new DOMPoint(event.clientX, event.clientY).matrixTransform(layer.getScreenCTM().inverse());
+    return handle.dataset.axis === "column" ? point.x : point.y;
+  }
+
+  function finish(cancelled) {
+    if (!drag) return;
+    const previous = drag;
+    drag = null;
+    if (cancelled) resize(previous.handle, previous.startEdge);
+    previous.handle.classList.remove("dragging");
+    if (previous.handle.hasPointerCapture(previous.id)) previous.handle.releasePointerCapture(previous.id);
+    hint.setAttribute("visibility", "hidden");
+  }
+
+  layer.addEventListener("pointerdown", event => {
+    const handle = event.target.closest("[data-edge]");
+    if (!handle || drag || !event.isPrimary || event.button !== 0) return;
+    event.preventDefault();
+    const {positions, i} = limits(handle);
+    drag = {handle, id: event.pointerId, startEdge: positions[i], anchor: axisPosition(event, handle)};
+    handle.focus({preventScroll: true});
+    handle.setPointerCapture(event.pointerId);
+    handle.classList.add("dragging");
+    showHint(handle);
+  });
+  // SVG <use> grips can still start a browser pan. Suppress it only for a captured table drag.
+  layer.addEventListener("touchstart", event => { if (drag) event.preventDefault(); }, {passive:false});
+  function move(event) {
+    if (drag && event.pointerId === drag.id)
+      resize(drag.handle, drag.startEdge + axisPosition(event, drag.handle) - drag.anchor);
+  }
+  document.addEventListener("pointermove", move, true);
+  document.addEventListener("pointerup", event => {
+    if (drag && event.pointerId === drag.id) { move(event); finish(false); }
+  }, true);
+  function cancelPointer(event) {
+    if (drag && event.pointerId === drag.id) finish(true);
+  }
+  document.addEventListener("pointercancel", cancelPointer, true);
+  layer.addEventListener("lostpointercapture", cancelPointer);
+  layer.addEventListener("keydown", event => {
+    if (event.key === "Escape" && drag) { event.preventDefault(); finish(true); return; }
+    const handle = event.target.closest("[data-edge]");
+    if (!handle || drag) return;
+    const keys = handle.dataset.axis === "column" ? ["ArrowLeft", "ArrowRight"] : ["ArrowUp", "ArrowDown"];
+    const direction = keys.indexOf(event.key);
+    if (direction < 0) return;
+    event.preventDefault();
+    const {positions, i} = limits(handle);
+    resize(handle, positions[i] + (direction === 0 ? -1 : 1) * pixelsPerMm * (event.shiftKey ? 5 : 1));
+    showHint(handle);
+  });
+  layer.addEventListener("focusout", () => { if (!drag) hint.setAttribute("visibility", "hidden"); });
+  window.addEventListener("hashchange", () => finish(true));
+
+  window.reportTable = {
+    minimumBandHeight, minimumWidth,
+    fitWidth({left,right,widthMm}) {
+      finish(true);
+      printWidthMm = widthMm;
+      const free = right-left-minimumWidth;
+      columns[0] = left;
+      freeShares.forEach((share,i) => columns[i+1] = columns[i] + minColumn + share*free);
+      columns[columns.length-1] = right;
+      render();
+      document.dispatchEvent(new CustomEvent("report-table-layout", {detail:this.geometry}));
+    },
+    get geometry() {
+      // Relative to the printable area, starting from the document's stored template geometry.
+      return {x: 0, y: 79.3 + (edges[0] - originalTop) / pixelsPerMm + 15 - (window.reportBounds?.margins.top ?? 15), width: printWidthMm,
+        height: 69.7 + (edges[edges.length - 1] - edges[0] - originalHeight) / pixelsPerMm};
+    },
+    fitBand(start, end) {
+      if (!Number.isFinite(start) || !Number.isFinite(end) || end - start < minimumBandHeight - 0.001) return;
+      finish(true);
+      bandStart = start;
+      bandEnd = end;
+      render();
+      document.dispatchEvent(new CustomEvent("report-table-layout", {detail: this.geometry}));
+    }
+  };
+  render();
+})();
+]]></script>
 </svg>

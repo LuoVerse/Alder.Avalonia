@@ -286,6 +286,7 @@ Find a control by class or Gallery example. References include usage from the sc
 | `AlderTreeView` | [Reference / 参考](generated/alder-tree-view.api.md) | TreeView |
 | `AlderTreeViewItem` | [Reference / 参考](generated/alder-tree-view-item.api.md) | TreeView |
 | `AlderWidget` | [Reference / 参考](generated/alder-widget.api.md) | Widget |
+| `AlderWorkflowApprovalObject` | [Reference / 参考](generated/alder-workflow-approval-object.api.md) | Workflow Editor / WorkflowEditor |
 | `AlderWorkflowAssignee` | [Reference / 参考](generated/alder-workflow-assignee.api.md) | Workflow Editor / WorkflowEditor |
 | `AlderWorkflowCondition` | [Reference / 参考](generated/alder-workflow-condition.api.md) | Workflow Editor / WorkflowEditor |
 | `AlderWorkflowDeadline` | [Reference / 参考](generated/alder-workflow-deadline.api.md) | Workflow Editor / WorkflowEditor |
@@ -297,11 +298,15 @@ Find a control by class or Gallery example. References include usage from the sc
 | `KanbanMoveRequest` | [Reference / 参考](generated/kanban-move-request.api.md) | Kanban |
 | `MapCoordinate` | [Reference / 参考](generated/map-coordinate.api.md) | Map |
 | `ReportBand` | [Reference / 参考](generated/report-band.api.md) | ReportDesign |
+| `ReportBandEdges` | [Reference / 参考](generated/report-band-edges.api.md) | ReportDesign |
 | `ReportColumn` | [Reference / 参考](generated/report-column.api.md) | ReportDesign |
 | `ReportElement` | [Reference / 参考](generated/report-element.api.md) | ReportDesign |
 | `ReportElementKind` | [Reference / 参考](generated/report-element-kind.api.md) | ReportDesign |
+| `ReportFontFamily` | [Reference / 参考](generated/report-font-family.api.md) | ReportDesign |
+| `ReportPageMargins` | [Reference / 参考](generated/report-page-margins.api.md) | ReportDesign |
 | `WorkflowAssigneeOption` | [Reference / 参考](generated/workflow-assignee-option.api.md) | Workflow Editor / WorkflowEditor |
 | `WorkflowConditionOption` | [Reference / 参考](generated/workflow-condition-option.api.md) | Workflow Editor / WorkflowEditor |
+| `WorkflowEnumOption` | [Reference / 参考](generated/workflow-enum-option.api.md) | Workflow Editor / WorkflowEditor |
 
 ## Charts & Metrics / 图表与指标
 

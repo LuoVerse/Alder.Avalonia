@@ -104,8 +104,8 @@ EXAMPLE_TYPES = {
     "TreeView": "AlderTreeView AlderTreeViewItem",
     "Typography": "AlderTypography AlderHeading AlderParagraph AlderTextBlock AlderSelectableTextBlock AlderCode AlderProse",
     "Widget": "AlderWidget AlderItemsControl",
-    "ReportDesign": "AlderReportDesign AlderReportDocument ReportElement ReportColumn ReportElementKind ReportBand",
-    "WorkflowEditor": "AlderWorkflowEditor AlderWorkflowAssignee AlderWorkflowCondition AlderWorkflowDeadline AlderWorkflowDefinition AlderWorkflowEdge AlderWorkflowNode WorkflowAssigneeOption WorkflowConditionOption",
+    "ReportDesign": "AlderReportDesign AlderReportDocument ReportElement ReportColumn ReportElementKind ReportBand ReportBandEdges ReportPageMargins ReportFontFamily",
+    "WorkflowEditor": "AlderWorkflowEditor AlderWorkflowApprovalObject AlderWorkflowAssignee AlderWorkflowCondition AlderWorkflowDeadline AlderWorkflowDefinition AlderWorkflowEdge AlderWorkflowNode WorkflowAssigneeOption WorkflowConditionOption WorkflowEnumOption",
 }
 TEMPLATE_PARTS = {
     "AlderAccordionPanel", "AlderCalendarDayButton", "AlderInputSpinner", "AlderMentionHighlights",

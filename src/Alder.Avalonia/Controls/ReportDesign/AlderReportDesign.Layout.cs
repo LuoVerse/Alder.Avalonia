@@ -100,7 +100,16 @@ public sealed partial class AlderReportDesign
         Place(header, Row(12, mark, Text("ReportDesign", 20, true)));
         Place(header, Separator(true), 0, 1);
         name = Text("", 20, true); description = Text("", 13, muted: true);
-        var titles = new StackPanel { Spacing = 2, VerticalAlignment = VerticalAlignment.Center, Children = { name, description } };
+        var titleLine = new Grid { ColumnDefinitions = new("*,Auto"), ColumnSpacing = 4, HorizontalAlignment = HorizontalAlignment.Left };
+        Place(titleLine, name);
+        var rename = Button("EditTemplate", "edit", iconOnly: true);
+        rename.Width = rename.Height = 24;
+        rename.MinHeight = 0;
+        rename.Padding = new Thickness(4);
+        rename.Flyout = TemplateDetailsPopover();
+        global::Avalonia.Controls.Chrome.WindowDecorationProperties.SetElementRole(rename, WindowDecorationsElementRole.User);
+        Place(titleLine, rename, 0, 1);
+        var titles = new StackPanel { Spacing = 2, VerticalAlignment = VerticalAlignment.Center, Children = { titleLine, description } };
         Place(header, titles, 0, 2);
         status = Text("", 12, muted: true); status.MaxWidth = 230;
         AutomationProperties.SetLiveSetting(status, AutomationLiveSetting.Polite);
@@ -117,26 +126,6 @@ public sealed partial class AlderReportDesign
         return strip;
     }
 
-    private Control BuildToolbar()
-    {
-        var g = new Grid { ColumnDefinitions = new("*,Auto"), ColumnSpacing = 8, Margin = new Thickness(12, 0) };
-        undoButton = Button("Undo", "undo", () => History(false), iconOnly: true);
-        redoButton = Button("Redo", "redo", () => History(true), iconOnly: true);
-        pointer = Button("Select", "select", () => { canvas.Hand = false; UpdateStatus(); });
-        hand = Button("Pan", "hand", () => { canvas.Hand = true; UpdateStatus(); });
-        align = Button("Align", "align");
-        align.Flyout = Menu(("AlignLeft", () => Align(0)), ("AlignCenter", () => Align(.5)), ("AlignRight", () => Align(1)));
-        layer = Button("Layers", "layers");
-        layer.Flyout = Menu(("Forward", () => Reorder(true)), ("Backward", () => Reorder(false)), ("Delete", RemoveSelected));
-        editTools = Row(5, pointer, hand, Separator(true), align, layer);
-        var tools = Row(7, Button("New", "new", () => _ = NewAsync()), Button("Open", "folder", () => _ = OpenAsync()),
-            Separator(true), undoButton, redoButton, Separator(true), editTools);
-        Place(g, Scroll(tools, true));
-        preview = Button("Preview", "eye", () => { canvas.Preview = !canvas.Preview; canvas.Page = 0; canvas.SetZoom(null); Refresh(); }, ButtonVariant.Outline);
-        Place(g, Row(8, preview, Button("Save", "save", () => _ = SaveAsync(), ButtonVariant.Primary)), 0, 1);
-        return Surface(g, new(0, 0, 0, 1));
-    }
-
     private AlderMenuFlyout Menu(params (string Key, Action Run)[] choices)
     {
         var menu = new AlderMenuFlyout();
@@ -151,7 +140,8 @@ public sealed partial class AlderReportDesign
 
     private void Align(double position)
     {
-        if (Current is { } n) EditNode(n with { X = (1 - n.Width) * position });
+        if (Current is { } n && !Document.IsBandCollapsed(n.Band))
+            EditNode(n with { X = (1 - n.Width) * position });
     }
 
     private void Reorder(bool forward)
@@ -214,6 +204,11 @@ public sealed partial class AlderReportDesign
         var button = Button(kind.ToString(), IconFor(kind), variant: ButtonVariant.Outline);
         Point? start = null;
         bool dragged = false;
+        Point? DropPoint(PointerEventArgs e)
+        {
+            var point = canvas.RelativePoint(e.GetPosition(canvas));
+            return point is { } p && FindInsertionBand(p) is not null ? p : null;
+        }
         button.AddHandler(PointerPressedEvent, (_, e) =>
         {
             if (e.GetCurrentPoint(button).Properties.IsLeftButtonPressed) { start = e.GetPosition(this); dragged = false; }
@@ -223,11 +218,11 @@ public sealed partial class AlderReportDesign
             if (start is not { } from || !e.GetCurrentPoint(button).Properties.IsLeftButtonPressed) return;
             if (!dragged && ((Vector)(e.GetPosition(this) - from)).Length < 5) return;
             if (!dragged) { dragged = true; if (e.Pointer.Captured is null) e.Pointer.Capture(button); }
-            canvas.SetInsertionPoint(canvas.RelativePoint(e.GetPosition(canvas)));
+            canvas.SetInsertionPoint(DropPoint(e));
         }, RoutingStrategies.Tunnel, handledEventsToo: true);
         button.AddHandler(PointerReleasedEvent, (_, e) =>
         {
-            var target = canvas.RelativePoint(e.GetPosition(canvas));
+            var target = DropPoint(e);
             start = null;
             canvas.SetInsertionPoint(null);
             if (dragged && target is { } position) Insert(kind, position);
@@ -238,10 +233,36 @@ public sealed partial class AlderReportDesign
         return button;
     }
 
+    private ReportBand? FindInsertionBand(Point? target)
+    {
+        var band = Current?.Band ?? insertionBand;
+        if (target is { } p)
+        {
+            var edges = Document.BandEdges;
+            if (p.Y < edges.HeaderTop || p.Y > edges.FooterBottom) return null;
+            band = p.Y < edges.HeaderBottom ? ReportBand.Header : p.Y < edges.FooterTop ? ReportBand.Body : ReportBand.Footer;
+        }
+        // A new node must occupy at least 0.1% of the printable height in the template format.
+        return !Document.IsBandCollapsed(band) && Document.GetBandBoundsMm(band).Height >= Document.PrintableMm.Height * .001 - 1e-9
+            ? band : null;
+    }
+
     private void Insert(ReportElementKind kind, Point? target = null)
     {
         var name = T(kind.ToString());
-        var band = Current?.Band ?? insertionBand;
+        var edges = Document.BandEdges;
+        if (FindInsertionBand(target) is not { } band)
+        {
+            feedback = T("BandNeedsSpace");
+            UpdateStatus();
+            return;
+        }
+        var (start, end) = band switch
+        {
+            ReportBand.Header => (edges.HeaderTop, edges.HeaderBottom),
+            ReportBand.Footer => (edges.FooterTop, edges.FooterBottom),
+            _ => (edges.HeaderBottom, edges.FooterTop)
+        };
         var item = new ReportElement(Guid.NewGuid(), kind, band, name, .12, .22, kind == ReportElementKind.Table ? .72 : .28,
             kind == ReportElementKind.Table ? .4 : kind is ReportElementKind.Image or ReportElementKind.QrCode ? .22 : .1)
         {
@@ -255,8 +276,13 @@ public sealed partial class AlderReportDesign
             },
             Columns = kind == ReportElementKind.Table ? [new(T("Column"), "Name")] : []
         };
-        if (target is { } position)
-            item = item with { X = Math.Clamp(position.X, 0, 1 - item.Width), Y = Math.Clamp(position.Y, 0, 1 - item.Height) };
+        double height = Math.Max(.001, Math.Min(item.Height, end - start));
+        item = item with
+        {
+            X = Math.Clamp(target?.X ?? item.X, 0, 1 - item.Width),
+            Y = Math.Min(1 - height, Math.Clamp(target?.Y ?? start + .025, start, Math.Max(start, end - height))),
+            Height = height
+        };
         selection = item.Id;
         collapsed.Remove(band); rootCollapsed = false;
         Change(Document with { Elements = Document.Elements.Add(item) });
@@ -297,7 +323,8 @@ public sealed partial class AlderReportDesign
         var g = new Grid { RowDefinitions = new("48,*") };
         var bar = new Grid { ColumnDefinitions = new("*,Auto"), Margin = new Thickness(16, 0) };
         canvasTitle = Text("", 15, true);
-        Place(bar, Row(8, new ReportIcon("file"), canvasTitle));
+        canvasPageLabel = Text("", 12, muted: true);
+        Place(bar, Row(8, new ReportIcon("file"), canvasTitle, Separator(true), canvasPageLabel));
         Place(bar, Button("Data", "database", () => _ = DataAsync()), 0, 1);
         Place(g, Surface(bar, new(0, 0, 0, 1)));
         AutomationProperties.SetName(canvas, T("Canvas"));
@@ -307,19 +334,22 @@ public sealed partial class AlderReportDesign
 
     private Control BuildFooter()
     {
-        var footer = new Grid { ColumnDefinitions = new("Auto,*,Auto"), ColumnSpacing = 10, Margin = new Thickness(12, 0) };
+        footerColumns = new Grid { ColumnDefinitions = new("254,*,294") };
+        var tools = new Grid { ColumnDefinitions = new("Auto,*,Auto"), Margin = new Thickness(12, 0) };
         file = Text("", 12, muted: true); file.MaxWidth = 194;
-        Place(footer, Row(6, new ReportIcon("file", 14), file));
+        var fileInfo = Row(6, new ReportIcon("file", 14), file);
+        fileInfo.Margin = new Thickness(14, 0);
+        Place(footerColumns, fileInfo);
         page = Text("", 13); zoom = Text("", 13);
         prev = Button("Previous", "right", () => Flip(-1), iconOnly: true);
         ((ReportIcon)prev.Content!).RenderTransform = new RotateTransform(180);
         next = Button("Next", "right", () => Flip(1), iconOnly: true);
-        var pages = Row(4, prev, page, next); pages.HorizontalAlignment = HorizontalAlignment.Center;
-        Place(footer, pages, 0, 1);
-        Place(footer, Row(4, Button("ZoomOut", "minus", () => canvas.SetZoom(canvas.Zoom / 1.2), iconOnly: true), zoom,
+        Place(tools, Row(4, prev, page, next));
+        Place(tools, Row(4, Button("ZoomOut", "minus", () => canvas.SetZoom(canvas.Zoom / 1.2), iconOnly: true), zoom,
             Button("ZoomIn", "plus", () => canvas.SetZoom(canvas.Zoom * 1.2), iconOnly: true), Separator(true),
             Button("Fit", "fit", () => canvas.SetZoom(null))), 0, 2);
-        return Surface(footer, new(0, 1, 0, 0));
+        Place(footerColumns, tools, 0, 1);
+        return Surface(footerColumns, new(0, 1, 0, 0));
     }
 
     private void Flip(int delta)

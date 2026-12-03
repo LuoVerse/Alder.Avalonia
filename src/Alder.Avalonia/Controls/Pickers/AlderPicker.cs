@@ -190,6 +190,9 @@ public abstract partial class AlderPicker : SelectingItemsControl
     /// <summary>Whether this picker has an editable text field.</summary>
     public bool IsEditable => this is AlderComboBox;
 
+    internal Action<AlderPicker, AlderPopover, AlderSearchField?>? StyleDropDown { get; set; }
+    internal bool UseCompactSelectionTags { get; set; }
+
     private Control? anchor;
     private Button? trigger;
     private Button? toggle;
@@ -502,8 +505,9 @@ public abstract partial class AlderPicker : SelectingItemsControl
     private void UpdateSelectionTags()
     {
         if (selectionTags is null) return;
-        bool show = IsMultiple && (UsesSelectionKeys ? SelectedKeys?.Count > 0 : Selection.Count > 0) &&
-                    this is AlderAutocomplete { ShowSelectionTags: true };
+        bool compact = UseCompactSelectionTags;
+        int count = UsesSelectionKeys ? SelectedKeys?.Count ?? 0 : Selection.Count;
+        bool show = IsMultiple && count > 0 && (compact || this is AlderAutocomplete { ShowSelectionTags: true });
         var focusedTag = selectionTags.IsKeyboardFocusWithin
             ? selectionTags.GetVisualDescendants().OfType<Button>().FirstOrDefault(button => button.IsFocused)
             : null;
@@ -512,25 +516,31 @@ public abstract partial class AlderPicker : SelectingItemsControl
         selectionTags.Children.Clear();
         if (show)
         {
+            int limit = compact ? 2 : int.MaxValue;
             if (UsesSelectionKeys)
             {
-                foreach (var key in SelectedKeys ?? [])
-                    selectionTags.Children.Add(CreateSelectionTag(KeyCaption(key), -1, key));
+                foreach (var key in (SelectedKeys ?? []).Take(limit))
+                    selectionTags.Children.Add(CreateSelectionTag(KeyCaption(key), -1, key, compact));
             }
             else
-                foreach (int index in Selection.SelectedIndexes)
-                    selectionTags.Children.Add(CreateSelectionTag(GetText(ItemsView[index]), index));
+                foreach (int index in Selection.SelectedIndexes.Take(limit))
+                    selectionTags.Children.Add(CreateSelectionTag(GetText(ItemsView[index]), index, null, compact));
+            if (count > limit)
+                selectionTags.Children.Add(new AlderChip { Content = $"+{count - limit}", Size = AlderSize.Small, FontSize = 10 });
         }
         if (focusedTag is not null &&
             selectionTags.GetVisualDescendants().OfType<Button>().FirstOrDefault()?.Focus(focusMethod) != true)
             FocusField(focusMethod);
     }
 
-    private Border CreateSelectionTag(string text, int index, object? key = null)
+    private Border CreateSelectionTag(string text, int index, object? key, bool compact)
     {
         var label = new AlderTextBlock
         {
-            Text = text, FontSize = 12, LineHeight = 16, TextWrapping = TextWrapping.Wrap,
+            Text = text, FontSize = compact ? 10 : 12, LineHeight = compact ? 13 : 16,
+            TextWrapping = compact ? TextWrapping.NoWrap : TextWrapping.Wrap,
+            TextTrimming = compact ? TextTrimming.CharacterEllipsis : TextTrimming.None,
+            MaxWidth = compact ? 90 : double.PositiveInfinity,
             VerticalAlignment = VerticalAlignment.Center
         };
         var contents = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 4, Children = { label } };
@@ -557,11 +567,13 @@ public abstract partial class AlderPicker : SelectingItemsControl
         }
         var tag = new Border
         {
-            MinHeight = 20, Padding = new Thickness(8, 2), CornerRadius = new CornerRadius(12),
+            MinHeight = compact ? 16 : 20, Padding = compact ? new Thickness(5, 0, 3, 0) : new Thickness(8, 2),
+            CornerRadius = new CornerRadius(compact ? 5 : 12),
             Child = contents
         };
         tag[!Border.BackgroundProperty] = new DynamicResourceExtension(
-            Variant == InputVariant.Secondary ? "AlderSurface" : "AlderNeutral");
+            compact ? "AlderSoft" : Variant == InputVariant.Secondary ? "AlderSurface" : "AlderNeutral");
+        if (compact) AlderToolTip.SetTip(tag, text);
         return tag;
     }
 
@@ -696,6 +708,7 @@ public abstract partial class AlderPicker : SelectingItemsControl
             OverlayDismissEventPassThrough = true,
             MaxContentWidth = double.PositiveInfinity
         };
+        StyleDropDown?.Invoke(this, flyout, search);
         flyout.Opened += (_, _) =>
         {
             Dispatcher.UIThread.Post(() =>
@@ -748,10 +761,10 @@ public abstract partial class AlderPicker : SelectingItemsControl
         SizePopup();
         panel!.FlowDirection = FlowDirection;
         keepDraftOnClose = false;
+        if (ItemContainerTheme is { } itemTheme) list!.ItemContainerTheme = itemTheme;
+        else list!.ClearValue(ItemContainerThemeProperty);
         if (UsesListBoxPopup)
         {
-            if (ItemContainerTheme is { } itemTheme) list!.ItemContainerTheme = itemTheme;
-            else list!.ClearValue(ItemContainerThemeProperty);
             list!.ShowKeyboardFocus(IsSelect && trigger?.Classes.Contains(":focus-visible") == true);
         }
         if (search is not null)
@@ -829,7 +842,8 @@ public abstract partial class AlderPicker : SelectingItemsControl
             // Reset the maximum first when switching to a wider trigger.
             panel.MaxWidth = Math.Max(panel.MinWidth, availableWidth);
             panel.MinWidth = contentWidth;
-            panel.Width = explicitWidth.HasValue ? contentWidth : double.NaN;
+            // A full-width search field otherwise requests all horizontal space offered by the popup.
+            panel.Width = explicitWidth.HasValue || IsSelect && HasSearch ? contentWidth : double.NaN;
             panel.MaxWidth = availableWidth;
             var height = root?.ClientSize.Height ?? double.PositiveInfinity;
             if (root is not null && field.TranslatePoint(default, root) is { } top)

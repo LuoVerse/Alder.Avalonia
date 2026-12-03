@@ -71,9 +71,9 @@ Defaults and binding modes come from Avalonia registration, before theme or styl
 | `ShowAvatarInMenu` | `bool` | Read/write | `true` | `OneWay` | Whether the menu header repeats the avatar. |
 | `ShowChevron` | `bool` | Read/write | `true` | `OneWay` | Whether the trigger displays the menu chevron. |
 | `ShowLabel` | `bool` | Read/write | `true` | `OneWay` | Whether the trigger shows its text label. |
-| `ShowLogOut` | `bool` | Read/write | `false` | `OneWay` | Whether the menu includes its built-in logout action. |
+| `ShowLogOut` | `bool` | Read/write | `false` | `OneWay` | Shows the built-in log out action. The default menu pins it below the scrolling custom entries. Defaults to false. |
 | `ShowLogOutSeparator` | `bool` | Read/write | `false` | `OneWay` | Separates the built-in log out action from preceding menu items. |
-| `ShowThemeSwitcher` | `bool` | Read/write | `false` | `OneWay` | Whether the menu includes its built-in theme chooser. |
+| `ShowThemeSwitcher` | `bool` | Read/write | `false` | `OneWay` | Shows the built-in theme chooser directly below the account header. |
 | `Size` | [`AlderSize`](../enums.md#aldersize) | Read/write | `Medium` | `OneWay` | The size preset used for the control. Values / 取值 `Small`, `Medium`, `Large`. |
 | `ThemeMode` | [`AlderUserThemeMode`](../enums.md#alderuserthememode) | Read/write | `System` | `TwoWay` | The theme preference represented by the menu's theme chooser. Values / 取值 `System`, `Light`, `Dark`. |
 | `Title` | `string?` | Read/write | `null` | `OneWay` | The primary text displayed for the content. |

@@ -1,0 +1,135 @@
+<Styles xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="Alder.Avalonia.Controls.WorkflowInspectorFieldStyles"
+        xmlns:alder="using:Alder.Avalonia.Controls">
+  <Style Selector="alder|AlderButton.workflow-action">
+    <Setter Property="Height" Value="28" />
+    <Setter Property="MinHeight" Value="28" />
+    <Setter Property="CornerRadius" Value="6" />
+    <Setter Property="FontSize" Value="11" />
+    <Setter Property="Padding" Value="8,0" />
+  </Style>
+  <Style Selector="alder|AlderButton.workflow-action[IsIconOnly=True]">
+    <Setter Property="Width" Value="28" />
+    <Setter Property="Padding" Value="0" />
+  </Style>
+  <Style Selector="alder|AlderButton.workflow-pane-close">
+    <Setter Property="Width" Value="22" />
+    <Setter Property="Height" Value="22" />
+    <Setter Property="MinHeight" Value="0" />
+    <Setter Property="Foreground" Value="{DynamicResource AlderMuted}" />
+  </Style>
+  <Style Selector="alder|AlderButton.workflow-pane-close /template/ alder|AlderIconPresenter#LeadingIcon">
+    <Setter Property="Width" Value="10" />
+    <Setter Property="Height" Value="10" />
+  </Style>
+  <Style Selector="alder|AlderButton.workflow-map.active">
+    <Setter Property="Foreground" Value="{DynamicResource AlderSoftInk}" />
+  </Style>
+
+  <Style Selector="alder|AlderRadioButton.workflow-copy-timing:not(:checked) /template/ Border#Indicator">
+    <Setter Property="BorderBrush" Value="{DynamicResource AlderMuted}" />
+    <Setter Property="BorderThickness" Value="1" />
+  </Style>
+
+  <Style Selector=":is(alder|AlderInput).workflow-field">
+    <Setter Property="Height" Value="26" />
+    <Setter Property="MinHeight" Value="0" />
+    <Setter Property="FontSize" Value="11" />
+    <Setter Property="LineHeight" Value="16" />
+    <Setter Property="Padding" Value="9,0" />
+    <Setter Property="BorderThickness" Value="1" />
+    <Setter Property="BorderBrush" Value="{DynamicResource AlderBorder}" />
+    <Setter Property="Background" Value="{DynamicResource WorkflowFieldSurface}" />
+  </Style>
+  <Style Selector="StackPanel.workflow-approval alder|AlderInput.workflow-field">
+    <Setter Property="Height" Value="24" />
+  </Style>
+  <Style Selector="alder|AlderSearchField.workflow-field /template/ :is(ScrollViewer)#PART_ScrollViewer">
+    <Setter Property="Margin" Value="5,0,4,0" />
+  </Style>
+
+  <Style Selector=":is(alder|AlderPicker).workflow-field">
+    <Setter Property="FontSize" Value="11" />
+    <Setter Property="Background" Value="{DynamicResource WorkflowFieldSurface}" />
+  </Style>
+  <Style Selector=":is(alder|AlderPicker).workflow-field /template/ Border#FieldFill,
+                   alder|AlderNumberField.workflow-field /template/ Border#FieldSurface,
+                   alder|AlderNumberField.workflow-zoom /template/ Border#FieldSurface">
+    <Setter Property="BorderThickness" Value="1" />
+    <Setter Property="BorderBrush" Value="{DynamicResource AlderBorder}" />
+  </Style>
+  <Style Selector=":is(alder|AlderPicker).workflow-field /template/ :is(Button)#PART_Trigger">
+    <Setter Property="Height" Value="26" />
+    <Setter Property="MinHeight" Value="0" />
+  </Style>
+  <Style Selector="StackPanel.workflow-approval :is(alder|AlderPicker).workflow-field /template/ :is(Button)#PART_Trigger">
+    <Setter Property="Height" Value="24" />
+  </Style>
+  <Style Selector=":is(alder|AlderPicker).workflow-field /template/ Grid#TriggerContent">
+    <Setter Property="Margin" Value="9,0,7,0" />
+  </Style>
+  <Style Selector=":is(alder|AlderPicker).workflow-field /template/ :is(TextBlock)#SelectedText,
+                   :is(alder|AlderPicker).workflow-field /template/ :is(TextBlock)#Placeholder">
+    <Setter Property="LineHeight" Value="16" />
+    <Setter Property="TextWrapping" Value="NoWrap" />
+    <Setter Property="TextTrimming" Value="CharacterEllipsis" />
+    <Setter Property="VerticalAlignment" Value="Center" />
+  </Style>
+  <Style Selector=":is(alder|AlderPicker).workflow-field /template/ :is(Button)#PART_Clear">
+    <Setter Property="Width" Value="16" />
+    <Setter Property="Height" Value="18" />
+    <Setter Property="Margin" Value="0,0,28,0" />
+  </Style>
+  <Style Selector=":is(alder|AlderPicker).workflow-field:clearable /template/ :is(TextBlock)#SelectedText,
+                   :is(alder|AlderPicker).workflow-field:clearable /template/ ContentPresenter#SelectedItem">
+    <Setter Property="Margin" Value="0,0,24,0" />
+  </Style>
+  <Style Selector="alder|AlderAutocomplete.workflow-compact-selection-tags /template/ WrapPanel#PART_SelectionTags">
+    <Setter Property="VerticalAlignment" Value="Center" />
+    <Setter Property="MaxHeight" Value="20" />
+    <Setter Property="ClipToBounds" Value="True" />
+  </Style>
+
+  <Style Selector="alder|AlderNumberField.workflow-field">
+    <Setter Property="Height" Value="26" />
+    <Setter Property="FontSize" Value="11" />
+    <Setter Property="Padding" Value="0" />
+    <Setter Property="Background" Value="{DynamicResource WorkflowFieldSurface}" />
+  </Style>
+  <Style Selector="alder|AlderNumberField.workflow-field /template/ alder|AlderInput#PART_TextBox,
+                   alder|AlderNumberField.workflow-zoom /template/ alder|AlderInput#PART_TextBox">
+    <Setter Property="Height" Value="NaN" />
+    <Setter Property="MinHeight" Value="0" />
+    <Setter Property="FontSize" Value="11" />
+    <Setter Property="LineHeight" Value="16" />
+  </Style>
+  <Style Selector="alder|AlderNumberField.workflow-zoom /template/ alder|AlderInput#PART_TextBox">
+    <Setter Property="FontSize" Value="12" />
+  </Style>
+
+  <Style Selector="alder|AlderSegment.workflow-field">
+    <Setter Property="Padding" Value="2" />
+    <Setter Property="CornerRadius" Value="6" />
+    <Setter Property="BorderThickness" Value="1" />
+    <Setter Property="BorderBrush" Value="{DynamicResource AlderBorder}" />
+    <Setter Property="Background" Value="{DynamicResource AlderSurfaceSecondary}" />
+  </Style>
+  <Style Selector="alder|AlderSegment.workflow-field /template/ Border#Indicator">
+    <Setter Property="CornerRadius" Value="4" />
+    <Setter Property="BoxShadow" Value="none" />
+  </Style>
+  <Style Selector="alder|AlderSegment.workflow-field alder|AlderSegmentItem">
+    <Setter Property="MinHeight" Value="20" />
+    <Setter Property="FontSize" Value="11" />
+    <Setter Property="Padding" Value="8,0" />
+    <Setter Property="CornerRadius" Value="4" />
+  </Style>
+
+  <Style Selector="alder|AlderRadioButton.workflow-inspector-choice /template/ Grid#IndicatorHost">
+    <Setter Property="Width" Value="12" />
+    <Setter Property="Height" Value="12" />
+    <Setter Property="Margin" Value="0,0,4,0" />
+    <Setter Property="VerticalAlignment" Value="Center" />
+  </Style>
+</Styles>

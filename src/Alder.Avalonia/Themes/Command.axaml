@@ -150,7 +150,7 @@
                           <alder:AlderTextBlock Text="{CompiledBinding Shortcut}" FontSize="12" FlowDirection="LeftToRight" TextWrapping="Wrap"
                                      Foreground="{DynamicResource AlderMuted}" />
                         </Border>
-                        <alder:AlderPathIcon Grid.Column="3" Width="14" Height="14" Margin="10,0,0,0" Data="{StaticResource AlderIconChevronRight}"
+                        <alder:AlderPathIcon Name="PageChevron" Grid.Column="3" Width="14" Height="14" Margin="10,0,0,0" Data="{StaticResource AlderIconChevronRight}"
                                   Foreground="{DynamicResource AlderMuted}" IsVisible="{CompiledBinding IsPage}" />
                       </Grid>
                     </Panel>

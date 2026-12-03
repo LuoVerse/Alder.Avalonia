@@ -12,17 +12,17 @@ An immutable workflow draft, including the graph, node settings, and canvas posi
 
 Related scenarios
 
-- **Edit workflow structure and branches** Use `AlderWorkflowEditor` for steps, approvals, and branching. Keep the workflow definition and validation in the app. Use `AlderStepper` when users simply move through predefined steps. [Scenario guide](../../scenarios/data-and-content.md)
+- **Edit workflow structure and branches** Use `AlderWorkflowEditor` to design and check templates with approval, copy, and conditional nodes. Bind `SaveCommand` to store a draft in the host. The host resolves assignees and executes the workflow. Use `AlderStepper` when users simply move through predefined steps. [Scenario guide](../../scenarios/data-and-content.md)
 
 ### 简体中文
 
 相关选型
 
-- **编辑流程结构和分支** 编辑步骤、审批和分支用 `AlderWorkflowEditor`。流程定义和校验由应用保存。用户只需沿固定步骤推进时用 `AlderStepper`。 [选型指南](../../scenarios/data-and-content.zh-CN.md)
+- **编辑流程结构和分支** 用 `AlderWorkflowEditor` 设计和检查包含审批、抄送和条件分支的模板。通过 `SaveCommand` 将草稿保存到宿主。宿主负责解析审批对象和执行流程。用户只需沿固定步骤推进时用 `AlderStepper`。 [选型指南](../../scenarios/data-and-content.zh-CN.md)
 
 ## Gallery examples / Gallery 示例
 
-- [Workflow Editor / WorkflowEditor AXAML](../../../samples/Alder.Avalonia.Gallery/Views/WorkflowEditorExample.axaml) · [ViewModel · WorkflowEditorViewModel.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/WorkflowEditorViewModel.cs) · [Sample data / 示例依赖 · WorkflowExampleData.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/WorkflowExampleData.cs) · [Code-behind / 视图代码 · WorkflowEditorExample.axaml.cs](../../../samples/Alder.Avalonia.Gallery/Views/WorkflowEditorExample.axaml.cs) · [Supporting files / 示例依赖](../examples/workflow-editor.md)
+- [Workflow Editor / WorkflowEditor AXAML](../../../samples/Alder.Avalonia.Gallery/Views/WorkflowEditorExample.axaml) · [ViewModel · WorkflowEditorViewModel.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/WorkflowEditorViewModel.cs) · [Sample data / 示例依赖 · WorkflowExampleData.cs](../../../samples/Alder.Avalonia.Gallery/ViewModels/WorkflowExampleData.cs) · [Code-behind / 视图代码 · WorkflowEditorExample.axaml.cs](../../../samples/Alder.Avalonia.Gallery/Views/WorkflowEditorExample.axaml.cs) · [Supporting files / 示例依赖](../examples/workflow-editor.md) (related example / 相关示例)
 
 [Theme](../../guides/theming.md) · [Motion](../../guides/motion.md) · [Feedback](../../guides/feedback.md) · [MVVM](../../guides/mvvm-integration.md)
 
@@ -34,10 +34,12 @@ Defaults and binding modes come from Avalonia registration, before theme or styl
 
 | Property / 属性 | Type / 类型 | Access / 访问 | Default / 默认值 | Binding / 绑定 | Notes / 说明 |
 | --- | --- | --- | --- | --- | --- |
+| `BusinessProcess` | `string?` | Init | — | — | The optional display name of the business process this workflow applies to. |
 | `Edges` | [`ImmutableArray<AlderWorkflowEdge>`](alder-workflow-edge.api.md) | Init | — | — | The connections between nodes. |
 | `Id` | `Guid` | Init | — | — | The stable workflow identifier. |
 | `Name` | `string` | Init | — | — | The workflow name. |
 | `Nodes` | [`ImmutableArray<AlderWorkflowNode>`](alder-workflow-node.api.md) | Init | — | — | The node definitions. |
+| `TemplateVersion` | `string?` | Init | — | — | The optional, host-assigned version label shown next to the workflow name. |
 
 ## Declared methods and constructors / 声明的方法与构造器
 

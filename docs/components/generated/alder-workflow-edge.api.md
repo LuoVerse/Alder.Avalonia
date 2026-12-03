@@ -12,13 +12,13 @@ A directed connection from a node's output to another node.
 
 Related scenarios
 
-- **Edit workflow structure and branches** Use `AlderWorkflowEditor` for steps, approvals, and branching. Keep the workflow definition and validation in the app. Use `AlderStepper` when users simply move through predefined steps. [Scenario guide](../../scenarios/data-and-content.md)
+- **Edit workflow structure and branches** Use `AlderWorkflowEditor` to design and check templates with approval, copy, and conditional nodes. Bind `SaveCommand` to store a draft in the host. The host resolves assignees and executes the workflow. Use `AlderStepper` when users simply move through predefined steps. [Scenario guide](../../scenarios/data-and-content.md)
 
 ### 简体中文
 
 相关选型
 
-- **编辑流程结构和分支** 编辑步骤、审批和分支用 `AlderWorkflowEditor`。流程定义和校验由应用保存。用户只需沿固定步骤推进时用 `AlderStepper`。 [选型指南](../../scenarios/data-and-content.zh-CN.md)
+- **编辑流程结构和分支** 用 `AlderWorkflowEditor` 设计和检查包含审批、抄送和条件分支的模板。通过 `SaveCommand` 将草稿保存到宿主。宿主负责解析审批对象和执行流程。用户只需沿固定步骤推进时用 `AlderStepper`。 [选型指南](../../scenarios/data-and-content.zh-CN.md)
 
 ## Gallery examples / Gallery 示例
 
@@ -34,9 +34,14 @@ Defaults and binding modes come from Avalonia registration, before theme or styl
 
 | Property / 属性 | Type / 类型 | Access / 访问 | Default / 默认值 | Binding / 绑定 | Notes / 说明 |
 | --- | --- | --- | --- | --- | --- |
+| `Code` | `string` | Init | — | — | Stable output code, unique within From. |
+| `Conditions` | [`ImmutableArray<AlderWorkflowCondition>`](alder-workflow-condition.api.md) | Init | — | — | Comparisons belonging to this output. A default array accepts the legacy node-level condition. |
 | `From` | `Guid` | Init | — | — | The origin node ID. |
-| `Route` | [`WorkflowRoute`](../enums.md#workflowroute) | Init | — | — | The output on the origin node. Values / 取值 `Next`, `Match`, `Otherwise`, `Approve`, `Reject`. |
-| `To` | `Guid` | Init | — | — | The destination node ID. |
+| `MatchMode` | [`WorkflowConditionMatch`](../enums.md#workflowconditionmatch) | Init | — | — | Whether all or any of the comparisons are required. Values / 取值 `All`, `Any`. |
+| `Name` | `string` | Init | — | — | Display name of this output. |
+| `Priority` | `int` | Init | — | — | Host-visible branch priority. Lower values come first. |
+| `Route` | [`WorkflowRoute`](../enums.md#workflowroute) | Init | — | — | The output on the origin node. Values / 取值 `Next`, `Match`, `Otherwise`, `Approve`, `Reject`, `Timeout`. |
+| `To` | `Guid` | Init | — | — | The destination node ID, or Empty for an unconnected draft output. |
 
 ## Declared methods and constructors / 声明的方法与构造器
 

@@ -65,7 +65,6 @@ public partial class NavigationPreviewAccount : UserControl
             AddSeparator();
             Add("NavDemoPrivacyPolicy", "AlderIconInfo", () => SelectPage("NavDemoPrivacyPolicy", model));
             Add("NavDemoShareFeedback", "NavPreviewIconChat", () => SelectPage("NavDemoShareFeedback", model));
-            AddSeparator();
         }
         else if (model.IsMeetingNotes)
         {

@@ -8,12 +8,14 @@ Read the scenario guide first when the request describes a page or workflow. Fol
 
 ## Component integration
 
-- [Sidebar account menu and theme selection](docs/guides/navigation-and-actions.md#sidebar-account-menu) · [侧栏账号菜单与主题切换](docs/guides/navigation-and-actions.zh-CN.md#侧栏账号菜单)
+- [Workflow editor binding and JSON](samples/Alder.Avalonia.WorkflowPrototype/README.md) · [工作流编辑器绑定与 JSON](samples/Alder.Avalonia.WorkflowPrototype/README.zh-CN.md) · [Gallery sources](docs/components/examples/workflow-editor.md)
+- [AI conversation integration and streaming](docs/guides/chat-and-markdown.md) · [AI 对话接入与流式输出](docs/guides/chat-and-markdown.zh-CN.md)
+- [Sidebar account menu, theme selection, and sign-out](docs/guides/navigation-and-actions.md#sidebar-account-menu) · [侧栏账号菜单、主题切换与退出](docs/guides/navigation-and-actions.zh-CN.md#侧栏账号菜单)
 - [Report designer and document model](docs/guides/data-controls.md#report-template-design) · [Template, record data and runnable example](docs/components/examples/report-design.md)
 - [Compact workspace tabs](docs/guides/navigation-and-actions.md#compact-workspace-tabs)
 - [Required-field validation](docs/components/alder-form.api.md) · [Paged selection and removable tags](docs/guides/forms.md#paged-search-and-persistent-selection)
 - [Checked trees and on-demand children](docs/guides/data-controls.md#tree-checks-and-on-demand-children)
-- [2.0.3 changes and distribution](docs/releases/2.0.3.md) · [简体中文发布说明](docs/releases/2.0.3.zh-CN.md)
+- [2.0.4 changes and distribution](docs/releases/2.0.4.md) · [简体中文发布说明](docs/releases/2.0.4.zh-CN.md)
 
 ## Start here
 

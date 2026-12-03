@@ -45,7 +45,7 @@
                   BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="{TemplateBinding CornerRadius}"
                   Padding="{TemplateBinding Padding}">
             <DockPanel>
-              <alder:AlderIconPresenter Content="{TemplateBinding Icon}" VerticalAlignment="Center" Width="12" Height="12"
+              <alder:AlderIconPresenter Name="LeadingIcon" Content="{TemplateBinding Icon}" VerticalAlignment="Center" Width="12" Height="12"
                                         DockPanel.Dock="Left" Margin="0,0,4,0"
                                         IsVisible="{TemplateBinding Icon, Converter={x:Static conv:ObjectConverters.IsNotNull}}"
                                         Foreground="{TemplateBinding Foreground}" IsHitTestVisible="False" />
@@ -63,6 +63,9 @@
       </ControlTemplate>
     </Setter>
     <Style Selector="^[Size=Small]"><Setter Property="MinHeight" Value="20" /></Style>
+    <Style Selector="^[Size=Small] /template/ alder|AlderIconPresenter#LeadingIcon">
+      <Setter Property="RenderTransform" Value="scale(0.8333333333)" />
+    </Style>
     <Style Selector="^[Size=Large]">
       <Setter Property="MinHeight" Value="32" />
       <Setter Property="Padding" Value="10,0" />

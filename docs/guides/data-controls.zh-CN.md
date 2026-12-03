@@ -10,6 +10,10 @@
 
 元素位置和尺寸是纸张边距内可用区域的比例。页眉、正文和页脚通过 `ReportBand` 分组。字段的 `Value` 指向根数据，表格的 `Value` 指向行集合，`ReportColumn.Path` 相对每条记录解析。纸张支持 A4、A5 和 Letter，可设置方向和毫米边距，再用编辑器预览分页效果。[API](../components/generated/alder-report-design.api.md) · [出库单模板、数据和绑定示例](../components/examples/report-design.md)
 
+在「页面布局」中分别设置上、下、左、右页边距。代码可调用 `document.WithMargins(new ReportPageMargins(left, top, right, bottom))`，单位为毫米。旧模板的 `MarginMm` 仍作为四边默认值。纵向标尺上的四个手柄分别控制页眉和页脚的上下沿。将同一区域的两条边拖到一起即可收起到 0 mm。区域内的组件保留在模板中，画布和预览会隐藏它们，重新拉开后即可看到。
+
+选中表格后可拖动行列分界，或用 F6 选择分界、方向键微调。表格的 `RowWeights` 依次记录表头和每页各行的相对高度，省略项默认为 1。属性栏的字号使用磅，模板中的 `FontSize` 使用 DIP，16.5 pt 对应 22 DIP。
+
 ## 树的勾选与按需加载
 
 用 `ShowCheckBoxes` 显示复选框，双向绑定 `CheckedKeys`。勾选与 `SelectedItem` 独立，聚焦行后按空格可切换勾选。通过 `NodeKeySelector` 为每个节点提供唯一的稳定键，通过 `ChildrenSelector` 返回子集合，使折叠分支也能参与父子联动。关闭 `CascadeChecks` 可逐节点独立勾选。

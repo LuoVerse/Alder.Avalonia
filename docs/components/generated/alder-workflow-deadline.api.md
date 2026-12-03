@@ -12,13 +12,13 @@ The deadline and timeout behavior of an approval node.
 
 Related scenarios
 
-- **Edit workflow structure and branches** Use `AlderWorkflowEditor` for steps, approvals, and branching. Keep the workflow definition and validation in the app. Use `AlderStepper` when users simply move through predefined steps. [Scenario guide](../../scenarios/data-and-content.md)
+- **Edit workflow structure and branches** Use `AlderWorkflowEditor` to design and check templates with approval, copy, and conditional nodes. Bind `SaveCommand` to store a draft in the host. The host resolves assignees and executes the workflow. Use `AlderStepper` when users simply move through predefined steps. [Scenario guide](../../scenarios/data-and-content.md)
 
 ### 简体中文
 
 相关选型
 
-- **编辑流程结构和分支** 编辑步骤、审批和分支用 `AlderWorkflowEditor`。流程定义和校验由应用保存。用户只需沿固定步骤推进时用 `AlderStepper`。 [选型指南](../../scenarios/data-and-content.zh-CN.md)
+- **编辑流程结构和分支** 用 `AlderWorkflowEditor` 设计和检查包含审批、抄送和条件分支的模板。通过 `SaveCommand` 将草稿保存到宿主。宿主负责解析审批对象和执行流程。用户只需沿固定步骤推进时用 `AlderStepper`。 [选型指南](../../scenarios/data-and-content.zh-CN.md)
 
 ## Gallery examples / Gallery 示例
 
@@ -34,8 +34,8 @@ Defaults and binding modes come from Avalonia registration, before theme or styl
 
 | Property / 属性 | Type / 类型 | Access / 访问 | Default / 默认值 | Binding / 绑定 | Notes / 说明 |
 | --- | --- | --- | --- | --- | --- |
-| `Action` | [`WorkflowTimeoutAction`](../enums.md#workflowtimeoutaction) | Init | — | — | What happens when the deadline passes. Values / 取值 `Remind`, `Escalate`, `Return`. |
-| `Enabled` | `bool` | Init | — | — | Whether the deadline applies. |
+| `Action` | [`WorkflowTimeoutAction`](../enums.md#workflowtimeoutaction) | Init | — | — | The host's timeout policy. RouteToNode uses the node's Timeout edge. Return links the node to the sole end node using its Reject edge. Values / 取值 `Remind`, `Escalate`, `Return`, `RouteToNode`. |
+| `Enabled` | `bool` | Init | — | — | Whether the deadline applies. Drafts retain configured destinations when the deadline is disabled. |
 | `Escalation` | [`AlderWorkflowAssignee?`](alder-workflow-assignee.api.md) | Init | — | — | The recipient when the timeout action escalates. |
 | `Hours` | `int` | Init | — | — | The deadline in hours. |
 

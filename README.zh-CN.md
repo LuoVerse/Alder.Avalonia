@@ -20,7 +20,7 @@ dotnet run
 
 浏览器项目和控件库的改动合并到 `main` 后，由 GitHub Actions 构建并部署到 GitHub Pages。[部署记录](https://github.com/LuoVerse/Alder.Avalonia/actions/workflows/gallery-pages.yml)
 
-NuGet 项目先读 `.alder-docs/<版本>/llms.txt`。使用 2.0.3 时也可直接打开[固定版本索引](https://luoverse.github.io/Alder.Avalonia/versions/2.0.3/llms.txt)。其他版本按[消费项目指南](docs/AI-USAGE.zh-CN.md#按项目实际引用查文档)定位。[Gallery 文本索引](https://luoverse.github.io/Alder.Avalonia/llms.txt)跟随开发版本。
+NuGet 项目先读 `.alder-docs/<版本>/llms.txt`。使用 2.0.4 时也可直接打开[固定版本索引](https://luoverse.github.io/Alder.Avalonia/versions/2.0.4/llms.txt)。其他版本按[消费项目指南](docs/AI-USAGE.zh-CN.md#按项目实际引用查文档)定位。[Gallery 文本索引](https://luoverse.github.io/Alder.Avalonia/llms.txt)跟随开发版本。
 
 ## 运行桌面 Gallery
 
@@ -32,15 +32,17 @@ dotnet run --project samples/Alder.Avalonia.Gallery
 
 Gallery 默认打开 Home。侧栏可以搜索组件，窗口支持浅色和深色切换，以及英文和简体中文。示例卡包含 Preview、AXAML 和 C# 标签。
 
-在 Gallery 的「数据视图 → 工作流编辑器」中，可以编辑审批、会签与条件分支，并通过预览页的按钮试跑流程或导入导出 JSON。
+在 Gallery 的「数据视图 → 工作流编辑器」中，可以设计角色会签和多条件分支，保存草稿或导出 JSON。宿主可将保存的定义重新绑定到编辑器。
 
 ## 在 Avalonia 应用中使用
 
-当前稳定版为 2.0.3。[NuGet 包](https://www.nuget.org/packages/Alder.Avalonia/2.0.3) · [2.0.3 发布说明](docs/releases/2.0.3.zh-CN.md)
+当前稳定版为 2.0.4。[发布与本地包下载](https://github.com/LuoVerse/Alder.Avalonia/releases/tag/v2.0.4) · [2.0.4 发布说明](docs/releases/2.0.4.zh-CN.md)
 
 ```sh
-dotnet package add Alder.Avalonia --version 2.0.3
+dotnet package add Alder.Avalonia --version 2.0.4
 ```
+
+本地包源和对应版本的离线文档用法见 [AI 接入指南](docs/AI-USAGE.zh-CN.md)。
 
 在 `App.axaml` 中加载 `AlderTheme`，桌面窗口使用 `AlderWindow`。如果应用也使用原生 Avalonia 窗口或控件，可以为它们添加宿主主题，并在宿主主题之后加载 `AlderTheme`。
 
@@ -101,7 +103,7 @@ dotnet publish tests/Alder.Avalonia.AotSmoke -c Release -r osx-arm64 -p:PublishA
 
 ## 文档
 
-- [2.0.3 发布说明](docs/releases/2.0.3.zh-CN.md)
+- [2.0.4 发布说明](docs/releases/2.0.4.zh-CN.md)
 - [2.0.0 发布与升级说明](docs/releases/2.0.0.zh-CN.md)
 - [NuGet 安装与配置](docs/NuGet.zh-CN.md)
 - [设计系统](DESIGN.zh-CN.md)

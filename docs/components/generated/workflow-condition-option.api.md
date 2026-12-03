@@ -12,13 +12,13 @@ A field available to condition nodes, identified by the host's stable field key.
 
 Related scenarios
 
-- **Edit workflow structure and branches** Use `AlderWorkflowEditor` for steps, approvals, and branching. Keep the workflow definition and validation in the app. Use `AlderStepper` when users simply move through predefined steps. [Scenario guide](../../scenarios/data-and-content.md)
+- **Edit workflow structure and branches** Use `AlderWorkflowEditor` to design and check templates with approval, copy, and conditional nodes. Bind `SaveCommand` to store a draft in the host. The host resolves assignees and executes the workflow. Use `AlderStepper` when users simply move through predefined steps. [Scenario guide](../../scenarios/data-and-content.md)
 
 ### 简体中文
 
 相关选型
 
-- **编辑流程结构和分支** 编辑步骤、审批和分支用 `AlderWorkflowEditor`。流程定义和校验由应用保存。用户只需沿固定步骤推进时用 `AlderStepper`。 [选型指南](../../scenarios/data-and-content.zh-CN.md)
+- **编辑流程结构和分支** 用 `AlderWorkflowEditor` 设计和检查包含审批、抄送和条件分支的模板。通过 `SaveCommand` 将草稿保存到宿主。宿主负责解析审批对象和执行流程。用户只需沿固定步骤推进时用 `AlderStepper`。 [选型指南](../../scenarios/data-and-content.zh-CN.md)
 
 ## Gallery examples / Gallery 示例
 
@@ -36,7 +36,9 @@ Defaults and binding modes come from Avalonia registration, before theme or styl
 | --- | --- | --- | --- | --- | --- |
 | `DisplayName` | `string` | Init | — | — | — |
 | `Id` | `string` | Init | — | — | — |
-| `ValueKind` | [`WorkflowConditionValueKind`](../enums.md#workflowconditionvaluekind) | Init | — | — | Values / 取值 `Auto`, `Number`, `Duration`, `DateTime`, `Text`. |
+| `Options` | [`ImmutableArray<WorkflowEnumOption>`](workflow-enum-option.api.md) | Init | — | — | Permitted values for an enum field, supplied by the host. |
+| `Unit` | `string?` | Init | — | — | Optional display unit for this field, such as CNY. |
+| `ValueKind` | [`WorkflowConditionValueKind`](../enums.md#workflowconditionvaluekind) | Init | — | — | Values / 取值 `Auto`, `Number`, `Duration`, `DateTime`, `Text`, `Enum`. |
 
 ## Declared methods and constructors / 声明的方法与构造器
 

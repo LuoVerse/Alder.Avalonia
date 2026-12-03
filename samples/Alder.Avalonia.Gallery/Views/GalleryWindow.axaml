@@ -5,7 +5,7 @@
         xmlns:vm="using:Alder.Avalonia.Gallery.ViewModels"
         x:Class="Alder.Avalonia.Gallery.Views.GalleryWindow"
         x:Name="MainWindow" x:DataType="vm:GalleryWindowViewModel"
-        Width="1340" Height="914" MinWidth="460" MinHeight="420"
+        WindowState="Maximized"
         WindowStartupLocation="CenterScreen" ShowTitleBar="False" CornerRadius="18"
         ToastSafePadding="16,76,16,16" FlowDirection="{DynamicResource GalleryFlowDirection}"
         TransparencyLevelHint="Transparent" Background="{DynamicResource GalleryPreviewSurface}"

@@ -151,13 +151,13 @@ public sealed class AlderUserMenu : AlderButton
     /// <summary>The distance between the trigger and menu surface.</summary>
     public double MenuGap { get => GetValue(MenuGapProperty); set => SetValue(MenuGapProperty, value); }
 
-    /// <summary>Whether the menu includes its built-in theme chooser.</summary>
+    /// <summary>Shows the built-in theme chooser directly below the account header.</summary>
     public bool ShowThemeSwitcher { get => GetValue(ShowThemeSwitcherProperty); set => SetValue(ShowThemeSwitcherProperty, value); }
     /// <summary>Applies the chosen theme to the application and current window. Disable to handle ThemeModeChanged yourself.</summary>
     public bool AutoApplyTheme { get => GetValue(AutoApplyThemeProperty); set => SetValue(AutoApplyThemeProperty, value); }
     /// <summary>The theme preference represented by the menu's theme chooser.</summary>
     public AlderUserThemeMode ThemeMode { get => GetValue(ThemeModeProperty); set => SetValue(ThemeModeProperty, value); }
-    /// <summary>Whether the menu includes its built-in logout action.</summary>
+    /// <summary>Shows the built-in log out action. The default menu pins it below the scrolling custom entries. Defaults to false.</summary>
     public bool ShowLogOut { get => GetValue(ShowLogOutProperty); set => SetValue(ShowLogOutProperty, value); }
     /// <summary>Separates the built-in log out action from preceding menu items.</summary>
     public bool ShowLogOutSeparator { get => GetValue(ShowLogOutSeparatorProperty); set => SetValue(ShowLogOutSeparatorProperty, value); }
@@ -186,8 +186,11 @@ public sealed class AlderUserMenu : AlderButton
 
     private readonly AlderMenuFlyout menu = new();
     private readonly AvaloniaList<object?> entries = [];
-    private readonly AlderMenuItem logOutSeparator = new() { Header = "-", Focusable = false };
-    private readonly AlderMenuItem logOutItem = new();
+    private readonly AlderMenuItem logOutSeparator = new()
+    {
+        Header = "-", Focusable = false, [AlderUserMenuItemsPanel.IsFooterProperty] = true
+    };
+    private readonly AlderMenuItem logOutItem = new() { [AlderUserMenuItemsPanel.IsFooterProperty] = true };
     private readonly LogOutAction logOutAction;
     private INotifyCollectionChanged? observedItems;
     private TopLevel? menuFocusRoot;

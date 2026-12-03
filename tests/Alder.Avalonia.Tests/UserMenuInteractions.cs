@@ -4,6 +4,7 @@ using Alder.Avalonia.Controls;
 using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Controls.Primitives;
+using Avalonia.Controls.Templates;
 using Avalonia.Data;
 using Avalonia.Headless;
 using Avalonia.Headless.XUnit;
@@ -411,11 +412,141 @@ public sealed class UserMenuInteractions
     }
 
     [AvaloniaFact]
-    public void BuiltInLogOutHonorsCanExecuteAndRaisesItsEventAfterTheCommand()
+    public void AccountThemeAndLogOutStayVisibleWhileCustomEntriesScroll()
+    {
+        var menu = new AlderUserMenu
+        {
+            Title = "Account", Initials = "AL", ShowThemeSwitcher = true, AutoApplyTheme = false,
+            LogOutText = "Sign out", HorizontalAlignment = HorizontalAlignment.Left, VerticalAlignment = VerticalAlignment.Top,
+            ItemsSource = Enumerable.Range(1, 30).Select(i => new MenuItem { Header = $"Action {i}" }).ToArray()
+        };
+        var window = Show(menu);
+        try
+        {
+            menu.Open();
+            Refresh(window);
+            var flyout = Assert.IsType<AlderMenuFlyout>(menu.Flyout);
+            var presenter = Assert.IsType<AlderMenuFlyoutPresenter>(flyout.Popup.Child);
+            Assert.False(menu.ShowLogOut);
+            Assert.Empty(VisibleLogOutLabels());
+
+            menu.ShowLogOut = true;
+            Refresh(window);
+            var avatar = presenter.GetVisualDescendants().OfType<AlderAvatar>().Single();
+            var segment = presenter.GetVisualDescendants().OfType<AlderSegment>().Single();
+            var scroll = presenter.GetVisualDescendants().OfType<AlderScrollViewer>().Single();
+            var logOut = Assert.Single(VisibleLogOutLabels());
+            var first = (MenuItem)presenter.Items[0]!;
+            var segmentTop = Top(segment);
+            var logOutTop = Top(logOut);
+            Assert.True(Top(avatar) + avatar.Bounds.Height <= segmentTop);
+            Assert.True(segmentTop + segment.Bounds.Height <= Top(first));
+            Assert.True(Top(scroll) + scroll.Bounds.Height <= logOutTop);
+            Assert.True(logOutTop + logOut.Bounds.Height <= presenter.Bounds.Height);
+
+            scroll.ScrollToEnd();
+            Refresh(window);
+            Assert.True(scroll.Offset.Y > 0);
+            Assert.Equal(segmentTop, Top(segment));
+            Assert.Equal(logOutTop, Top(logOut));
+            Assert.True(Top(first) < Top(scroll));
+
+            menu.ShowLogOut = false;
+            Refresh(window);
+            Assert.True(flyout.IsOpen);
+            Assert.Empty(VisibleLogOutLabels());
+
+            double Top(Control control) => control.TranslatePoint(default, presenter)!.Value.Y;
+            IEnumerable<TextBlock> VisibleLogOutLabels() => presenter.GetVisualDescendants().OfType<TextBlock>()
+                .Where(label => label.IsEffectivelyVisible && label.Text == menu.LogOutText);
+        }
+        finally { window.Close(); }
+    }
+
+    [AvaloniaFact]
+    public void CustomItemsPanelInheritsScrollingFromTheUserMenuPresenterTheme()
+    {
+        var menuTheme = new ControlTheme(typeof(MenuFlyoutPresenter))
+        {
+            BasedOn = (ControlTheme)Application.Current!.FindResource("AlderUserMenuPresenterTheme")!,
+            Setters = { new Setter(ItemsControl.ItemsPanelProperty, new FuncTemplate<Panel>(() => new StackPanel())) }
+        };
+        var command = new TestCommand();
+        var menu = new AlderUserMenu
+        {
+            MenuTheme = menuTheme, ShowLogOut = true, LogOutCommand = command, LogOutCommandParameter = "account",
+            ItemsSource = Enumerable.Range(1, 30).Select(i => $"Action {i}").ToArray(),
+            HorizontalAlignment = HorizontalAlignment.Left, VerticalAlignment = VerticalAlignment.Top
+        };
+        var window = Show(menu);
+        try
+        {
+            menu.Open();
+            Refresh(window);
+            var flyout = Assert.IsType<AlderMenuFlyout>(menu.Flyout);
+            var presenter = Assert.IsType<AlderMenuFlyoutPresenter>(flyout.Popup.Child);
+            Assert.IsType<StackPanel>(presenter.ItemsPanelRoot);
+            var logOut = Assert.IsType<AlderMenuItem>(presenter.ContainerFromIndex(presenter.ItemCount - 1));
+            var scroll = Assert.IsType<AlderScrollViewer>(logOut.FindAncestorOfType<ScrollViewer>());
+            Assert.True(logOut.TranslatePoint(default, scroll)!.Value.Y >= scroll.Bounds.Height);
+
+            scroll.ScrollToEnd();
+            Refresh(window);
+            Assert.True(scroll.Offset.Y > 0);
+            Assert.InRange(logOut.TranslatePoint(default, scroll)!.Value.Y, 0, scroll.Bounds.Height - logOut.Bounds.Height + 1);
+            Click(window, logOut);
+            Assert.Equal("account", command.LastParameter);
+            Assert.False(flyout.IsOpen);
+        }
+        finally { window.Close(); }
+    }
+
+    [AvaloniaFact]
+    public void ArrowKeysNavigateBetweenTheLastCustomEntryAndPinnedLogOut()
+    {
+        var actions = Enumerable.Range(1, 30).Select(i => new MenuItem { Header = $"Action {i}" }).ToArray();
+        var menu = new AlderUserMenu { ItemsSource = actions, ShowLogOut = true, ShowLogOutSeparator = true };
+        var window = Show(menu);
+        var invoked = 0;
+        menu.LogOutRequested += (_, _) => invoked++;
+        try
+        {
+            menu.Open();
+            Refresh(window);
+            var flyout = Assert.IsType<AlderMenuFlyout>(menu.Flyout);
+            var presenter = Assert.IsType<AlderMenuFlyoutPresenter>(flyout.Popup.Child);
+            var logOut = presenter.GetVisualDescendants().OfType<MenuItem>().Single(row => Equals(row.Header, menu.LogOutText));
+            var last = actions[^1];
+            Assert.True(last.Focus(NavigationMethod.Directional));
+            Press(PhysicalKey.ArrowDown);
+            Assert.True(logOut.IsFocused);
+            Press(PhysicalKey.ArrowUp);
+            Assert.True(last.IsFocused);
+            Press(PhysicalKey.ArrowDown);
+            Press(PhysicalKey.Enter);
+            Assert.Equal(1, invoked);
+            Assert.False(flyout.IsOpen);
+
+            void Press(PhysicalKey key)
+            {
+                window.KeyPressQwerty(key, RawInputModifiers.None);
+                window.KeyReleaseQwerty(key, RawInputModifiers.None);
+                Refresh(window);
+            }
+        }
+        finally { window.Close(); }
+    }
+
+    [AvaloniaTheory]
+    [InlineData(false)]
+    [InlineData(true)]
+    public void BuiltInLogOutHonorsCanExecuteAndRaisesItsEventAfterTheCommand(bool customPresenterTheme)
     {
         var command = new TestCommand();
         command.SetEnabled(false);
         var menu = new AlderUserMenu { ShowLogOut = true, LogOutCommand = command, LogOutCommandParameter = 7 };
+        if (customPresenterTheme)
+            menu.MenuTheme = (ControlTheme)Application.Current!.FindResource("AlderNavbarDropdownTheme")!;
         object? recorded = null;
         menu.LogOutRequested += (_, _) => recorded = command.LastParameter;
         var window = Show(menu);
@@ -426,6 +557,9 @@ public sealed class UserMenuInteractions
             var flyout = Assert.IsType<AlderMenuFlyout>(menu.Flyout);
             var row = Assert.IsType<AlderMenuItem>(Assert.Single(flyout.Items));
             Assert.False(row.IsEffectivelyEnabled);
+            Click(window, row);
+            Assert.True(flyout.IsOpen);
+            Assert.Null(recorded);
             command.SetEnabled(true);
             Refresh(window);
             Assert.True(row.IsEffectivelyEnabled);

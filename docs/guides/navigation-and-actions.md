@@ -20,7 +20,9 @@ Save the route key and separate sidebar preferences, such as whether the desktop
 
 Put `AlderUserMenu` in `AlderSidebar.Footer`, including inside an `AlderAppLayout` sidebar or its sidebar template. The sidebar theme supplies a divider above the trigger, the InlineSelect indicator, and a 188-DIP popup that opens to the right and aligns with the trigger's bottom edge. The popup can flip with its `MenuGap` preserved.
 
-The built-in `AlderSegment` offers Light, Dark, and System. Bind `ThemeMode` two-way to store the preference. With the default `AutoApplyTheme="True"`, the menu updates the app and its window. Use `AutoApplyTheme="False"` for a host-managed theme or a local `ThemeVariantScope`, and use `ShowThemeSwitcher="False"` for a menu without theme controls. Theme selection keeps the popup open. [Sidebar example](../../samples/Alder.Avalonia.Gallery/Views/SidebarBindingExample.axaml) · [AppLayout example](../../samples/Alder.Avalonia.Gallery/Views/AppLayoutExample.axaml)
+The built-in `AlderSegment` sits directly below the avatar and account details. Selecting Light, Dark, or System keeps the popup open. Bind `ThemeMode` two-way to store the preference. With the default `AutoApplyTheme="True"`, the menu updates the app and its window. Set `AutoApplyTheme="False"` when the host or a local `ThemeVariantScope` applies the theme. Set `ShowThemeSwitcher="False"` to hide the selector.
+
+Place custom actions in `Items` or `ItemsSource`. They scroll between the theme selector and the footer. Set `ShowLogOut="True"` to pin the built-in sign-out action at the bottom, even when the menu has no custom actions. This option defaults to `False`. Bind `LogOutCommand` and an optional `LogOutCommandParameter`, or handle `LogOutRequested`. Override `LogOutText` to change the label. [Sidebar example](../../samples/Alder.Avalonia.Gallery/Views/SidebarBindingExample.axaml) · [AppLayout example](../../samples/Alder.Avalonia.Gallery/Views/AppLayoutExample.axaml)
 
 ## Compact workspace tabs
 

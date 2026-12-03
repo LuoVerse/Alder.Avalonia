@@ -65,9 +65,13 @@
                 </alder:AlderButton.Flyout>
               </alder:AlderButton>
               <alder:AlderUserMenu x:Name="UsageAccount" Size="Medium" Padding="0" IsIconOnly="True"
-                                   Background="Transparent"
-                                   AutomationProperties.Name="{DynamicResource GalleryText.NavDemoAccount}"
-                                   MenuTheme="{StaticResource AlderNavbarDropdownTheme}">
+                                   Background="Transparent" Initials="AL" Title="{DynamicResource GalleryText.NavDemoAlderLabs}"
+                                   MenuWidth="200" ShowThemeSwitcher="True" ShowLogOut="True"
+                                   ShowLogOutSeparator="True" LogOutIsDestructive="False"
+                                   LogOutText="{DynamicResource GalleryText.NavbarLogOut}"
+                                   LogOutCommand="{CompiledBinding ShowMenuActionCommand}"
+                                   LogOutCommandParameter="{CompiledBinding $self.LogOutText}"
+                                   AutomationProperties.Name="{DynamicResource GalleryText.NavDemoAccount}">
                 <alder:AlderAvatar Width="28" Height="28" Fallback="AL" />
                 <alder:AlderUserMenu.Items>
                   <alder:AlderMenuItem Header="{DynamicResource GalleryText.NavbarYourAccount}" Classes="leading-icon"
@@ -90,12 +94,6 @@
                             DataContext="{CompiledBinding #UsageAccount.DataContext}"
                             Command="{CompiledBinding ShowMenuActionCommand}" CommandParameter="{CompiledBinding $self.Header}">
                     <MenuItem.Icon><alder:AlderPathIcon Width="16" Height="16" Data="{DynamicResource AlderIconEnvelope}" /></MenuItem.Icon>
-                  </alder:AlderMenuItem>
-                  <alder:AlderMenuItem Header="-" />
-                  <alder:AlderMenuItem Header="{DynamicResource GalleryText.NavbarLogOut}" Classes="leading-icon"
-                            DataContext="{CompiledBinding #UsageAccount.DataContext}"
-                            Command="{CompiledBinding ShowMenuActionCommand}" CommandParameter="{CompiledBinding $self.Header}">
-                    <MenuItem.Icon><alder:AlderPathIcon Width="16" Height="16" Data="{DynamicResource AlderUserMenuLogOutIcon}" /></MenuItem.Icon>
                   </alder:AlderMenuItem>
                 </alder:AlderUserMenu.Items>
               </alder:AlderUserMenu>
@@ -123,9 +121,18 @@
             Padding = new Thickness(0),
             Background = Brushes.Transparent,
             Content = avatar,
-            MenuTheme = navbarDropdownTheme,
+            Initials = "AL",
+            Title = "Alder Labs",
+            MenuWidth = 200,
+            ShowThemeSwitcher = true,
+            ShowLogOut = true,
+            ShowLogOutSeparator = true,
+            LogOutIsDestructive = false,
+            LogOutCommand = showMenuActionCommand,
+            LogOutCommandParameter = logOutText,
+            LogOutText = logOutText,
             Items = { yourAccount, preferences, new AlderMenuItem { Header = "-" },
-                      security, feedback, new AlderMenuItem { Header = "-" }, logOut }
+                      security, feedback }
         };
         var bar = new AlderNavbar
         {

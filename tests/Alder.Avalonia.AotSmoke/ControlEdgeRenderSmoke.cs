@@ -1,6 +1,7 @@
 using System.Diagnostics;
 using Alder.Avalonia.Controls;
 using Avalonia;
+using Avalonia.Automation;
 using Avalonia.Controls;
 using Avalonia.Controls.Presenters;
 using Avalonia.Controls.Primitives;
@@ -22,11 +23,13 @@ internal static class ControlEdgeRenderSmoke
 {
     public static void Run()
     {
+        VerifyWorkflowWireGeometry();
         foreach (var theme in new[] { ThemeVariant.Light, ThemeVariant.Dark })
         {
             foreach (double scale in new[] { 1d, 1.25d, 2d })
             {
                 VerifyRoundedWindow(theme, scale);
+                VerifyWorkflowWorkspaceCorners(theme, scale);
                 VerifySalashWindowFrame(theme, scale);
                 VerifyColorArea(theme, scale);
                 VerifyColorSlider(theme, scale);
@@ -56,6 +59,7 @@ internal static class ControlEdgeRenderSmoke
 
             foreach (double scale in new[] { 1d, 2d })
             {
+                VerifyWorkflowMiniMap(theme, scale);
                 VerifyIndicators(theme, scale);
                 VerifyChatSourcesChevron(theme, scale);
                 VerifyInputLoadingIndicator(theme, scale);
@@ -77,6 +81,8 @@ internal static class ControlEdgeRenderSmoke
             }
         }
         VerifyRowHover();
+        VerifyCollapsedReportBands(false, 1);
+        VerifyCollapsedReportBands(true, 2);
         foreach (double scale in new[] { 1d, 1.25d, 2d })
         {
             VerifyOpenColorPickerEdge(scale);
@@ -85,6 +91,61 @@ internal static class ControlEdgeRenderSmoke
             VerifyDataGridActionMenu(TableColumnPin.End, scale);
             VerifyDataGridActionMenu(TableColumnPin.None, scale);
         }
+    }
+
+    private static void VerifyCollapsedReportBands(bool preview, double scale)
+    {
+        var table = new ReportElement(Guid.NewGuid(), ReportElementKind.Table, ReportBand.Header,
+            "Header table", .12, .10, .7, .17) { Columns = [new("Item", "name")] };
+        var footer = new ReportElement(Guid.NewGuid(), ReportElementKind.Line, ReportBand.Footer,
+            "Signature", .12, .93, .65, .04) { Bold = true };
+        var document = new AlderReportDocument { Elements = [table, footer] };
+        var canvas = new ReportCanvas { Preview = preview };
+        var window = Show(canvas, ThemeVariant.Light, scale);
+        try
+        {
+            SKBitmap Frame(AlderReportDocument value)
+            {
+                canvas.SetDocument(value, null);
+                return Capture(window);
+            }
+            int ChangedPixels(SKBitmap content, SKBitmap blank, Rect region, (double Top, double Bottom)? skipRows = null)
+            {
+                var pixels = 0;
+                for (int y = (int)(region.Y * scale); y < (int)(region.Bottom * scale); y++)
+                {
+                    if (skipRows is { } rows && y >= rows.Top && y <= rows.Bottom) continue;
+                    for (int x = (int)(region.X * scale); x < (int)(region.Right * scale); x++)
+                        if (Difference(content.GetPixel(x, y), blank.GetPixel(x, y)) > 8) pixels++;
+                }
+                return pixels;
+            }
+            using var opened = Frame(document);
+            var inkBounds = canvas.OnScreen(table).Union(canvas.OnScreen(footer)).Inflate(4);
+            var offset = canvas.TranslatePoint(default, window)!.Value;
+            var area = new Rect(offset.X + inkBounds.X, offset.Y, inkBounds.Width, canvas.Bounds.Height);
+            using var empty = Frame(document with { Elements = [] });
+            if (ChangedPixels(opened, empty, area) < 20)
+                throw new InvalidOperationException("Expanded report content must be visible.");
+
+            var collapsed = document.WithEdge(ReportBandEdge.HeaderBottom, document.EdgeMm(ReportBandEdge.HeaderTop))
+                .WithEdge(ReportBandEdge.FooterTop, document.EdgeMm(ReportBandEdge.FooterBottom));
+            canvas.Selected = table.Id;
+            using var hidden = Frame(collapsed);
+            using var hiddenEmpty = Frame(collapsed with { Elements = [] });
+            if (ChangedPixels(hidden, hiddenEmpty, area) != 0)
+                throw new InvalidOperationException("Collapsed report bands still paint content or selection handles.");
+
+            canvas.Selected = null;
+            var narrow = collapsed.WithEdge(ReportBandEdge.HeaderBottom, collapsed.EdgeMm(ReportBandEdge.HeaderTop) + 1);
+            using var clipped = Frame(narrow);
+            using var clippedEmpty = Frame(narrow with { Elements = [] });
+            var top = (offset.Y + canvas.BandHandle(ReportBandEdge.HeaderTop).Y) * scale;
+            var bottom = (offset.Y + canvas.BandHandle(ReportBandEdge.HeaderBottom).Y) * scale;
+            if (ChangedPixels(clipped, clippedEmpty, area, (Math.Floor(top) - 1, Math.Ceiling(bottom) + 1)) != 0)
+                throw new InvalidOperationException("A narrow header paints outside its ruler boundaries.");
+        }
+        finally { window.Close(); }
     }
 
     private static void VerifyCompactTabFocus(ThemeVariant theme, double scale)
@@ -578,6 +639,150 @@ internal static class ControlEdgeRenderSmoke
             using var square = CaptureVisual(frame, scale);
             if (square.GetPixel(0, 0).Alpha != 255)
                 throw new InvalidOperationException($"Window did not clear its rounded clip ({theme.Key}, {scale}×).");
+        }
+        finally { window.Close(); }
+    }
+
+    private static void VerifyWorkflowWireGeometry()
+    {
+        var corner = new Point(90, 10);
+        var crossing = new Point(90, 65);
+        var path = new WorkflowWireRouter.Path([new(10, 10), corner, new(90, 95)],
+            [new(new(45, crossing.Y), new(125, crossing.Y))]);
+        path.RoundCorners([], [], []);
+        var drawn = path.BuildGeometry();
+        var pen = new Pen(Brushes.Black, 1.5);
+        if (drawn.StrokeContains(pen, corner) || drawn.StrokeContains(pen, crossing))
+            throw new InvalidOperationException("A workflow wire drew a sharp corner or filled a crossing gap.");
+
+        double distance = 48 + Math.PI * 8;
+        var head = path.At(distance);
+        var trail = path.BuildGeometry(distance - 4, distance);
+        if (!drawn.StrokeContains(pen, head) || !trail.StrokeContains(pen, path.At(distance - 2)))
+            throw new InvalidOperationException("The workflow check head and trail must follow the rendered wire around the arc.");
+
+        var direct = new WorkflowWireRouter.Path([new(10, 10), new(65, 10), new(65, 90), new(120, 90)], []);
+        direct.TryUseDirectCurve([]);
+        distance = direct.Length * .3;
+        drawn = direct.BuildGeometry();
+        trail = direct.BuildGeometry(distance - 4, distance);
+        if (!direct.IsDirectCurve || drawn.StrokeContains(pen, new Point(65, 25)) ||
+            !drawn.StrokeContains(pen, direct.At(distance)) || !trail.StrokeContains(pen, direct.At(distance - 2)))
+            throw new InvalidOperationException("A clear workflow wire should draw a single S curve that the check animation can follow.");
+    }
+
+    private static void VerifyWorkflowMiniMap(ThemeVariant theme, double scale)
+    {
+        var start = new AlderWorkflowNode(Guid.NewGuid(), WorkflowNodeKind.Start, "Intake", 92, 150);
+        var first = new AlderWorkflowNode(Guid.NewGuid(), WorkflowNodeKind.Copy, "Upper left", -720, -410);
+        var finish = new AlderWorkflowNode(Guid.NewGuid(), WorkflowNodeKind.End, "Finish", 1840, 710);
+        var editor = new AlderWorkflowEditor
+        {
+            Workflow = new AlderWorkflowDefinition(Guid.NewGuid(), "Mini map", [start, first, finish],
+                [new(start.Id, WorkflowRoute.Next, first.Id), new(first.Id, WorkflowRoute.Next, finish.Id)])
+        };
+        editor.Resources["WorkflowNodeSurface"] = Brushes.Magenta;
+        var window = Show(editor, theme, scale);
+        window.Width = 1050;
+        window.Height = 640;
+        try
+        {
+            using var initial = Capture(window);
+            var zoomField = editor.GetVisualDescendants().OfType<AlderNumberField>()
+                .Single(field => field.Name == "WorkflowCanvasZoom");
+            var zoom = zoomField.GetVisualDescendants().OfType<RepeatButton>()
+                .Single(button => button.Name == "PART_IncreaseButton");
+            for (int i = 0; i < 9; i++) Click(zoom);
+            var overview = editor.GetVisualDescendants().OfType<Control>().Single(control => control.Name == "WorkflowMiniMap");
+            var viewport = editor.GetVisualDescendants().OfType<AlderScrollViewer>().Single(control => control.Name == "GraphViewport");
+            var node = editor.GetVisualDescendants().OfType<Decorator>().Single(control =>
+                AutomationProperties.GetName(control)?.StartsWith("结束，Finish，", StringComparison.Ordinal) == true);
+            if (node.TranslatePoint(default, viewport) is not { } position || position.X <= viewport.Bounds.Width)
+                throw new InvalidOperationException("The mini map fixture must have a node outside the enlarged viewport.");
+            using var pink = Capture(window);
+            editor.Resources["WorkflowNodeSurface"] = Brushes.LimeGreen;
+            editor.GetVisualDescendants().OfType<AlderInput>()
+                .Single(field => AutomationProperties.GetName(field) == "节点名称").Text = "Updated intake";
+            using var green = Capture(window);
+            var scene = overview.GetVisualDescendants().OfType<WorkflowCanvas>().Single();
+            foreach (var edgeNode in new[] { first, finish })
+            {
+                var corner = new Point(edgeNode.X, edgeNode.Y);
+                var topLeft = scene.TranslatePoint(scene.ToCanvas(corner), window)!.Value;
+                var bottomRight = scene.TranslatePoint(scene.ToCanvas(corner + new Vector(WorkflowCanvas.NodeWidth, WorkflowCanvas.NodeHeight)), window)!.Value;
+                int pinkCount = 0, greenCount = 0;
+                for (int y = (int)Math.Ceiling(topLeft.Y * scale); y < bottomRight.Y * scale; y++)
+                for (int x = (int)Math.Ceiling(topLeft.X * scale); x < bottomRight.X * scale; x++)
+                {
+                    var p = pink.GetPixel(x, y);
+                    if (p.Red > 175 && p.Blue > 155 && p.Green < 100) pinkCount++;
+                    var g = green.GetPixel(x, y);
+                    if (g.Green > 135 && g.Red < 100 && g.Blue < 100) greenCount++;
+                }
+                if (pinkCount < 8 || greenCount < 8)
+                    throw new InvalidOperationException($"Workflow mini map did not mirror {edgeNode.Name} and its live surface ({theme}, {scale}×, {pinkCount}/{greenCount} pixels).");
+            }
+
+            void Click(Control control)
+            {
+                var point = control.TranslatePoint(new Rect(control.Bounds.Size).Center, window)!.Value;
+                window.MouseMove(point);
+                window.MouseDown(point, MouseButton.Left);
+                window.MouseUp(point, MouseButton.Left);
+                Dispatcher.UIThread.RunJobs();
+                window.UpdateLayout();
+            }
+        }
+        finally { window.Close(); }
+    }
+
+    private static void VerifyWorkflowWorkspaceCorners(ThemeVariant theme, double scale)
+    {
+        var editor = new AlderWorkflowEditor();
+        var host = new Border { Child = editor, Background = Brushes.Magenta, Padding = new Thickness(16) };
+        var window = Show(host, theme, scale);
+        window.Width = 400;
+        try
+        {
+            using var ready = Capture(window);
+            var card = (AlderCard)editor.Content!;
+            var frame = (Border)card.Content!;
+            if (card.Padding != default || card.ClipToBounds || !frame.ClipToBounds ||
+                card.BorderThickness != new Thickness(1) || frame.CornerRadius != new CornerRadius(card.CornerRadius.TopLeft - 1))
+                throw new InvalidOperationException("Workflow workspace must clip its interior at the card radius and leave the shadow outside.");
+
+            var origin = card.TranslatePoint(default, window)!.Value;
+            var corners = new[] { new Point(1, 1), new Point(card.Bounds.Width - 2, 1),
+                new Point(1, card.Bounds.Height - 2), new Point(card.Bounds.Width - 2, card.Bounds.Height - 2) };
+            var check = editor.GetVisualDescendants().OfType<AlderButton>()
+                .Single(item => AutomationProperties.GetName(item) == "检查模板");
+            AlderToolTip.SetTip(check, null);
+            check.Focus(NavigationMethod.Tab);
+            var action = new Rect(check.TranslatePoint(default, window)!.Value, check.Bounds.Size).Inflate(2);
+            using var rounded = Capture(window);
+            var color = ((ISolidColorBrush)card.BorderBrush!).Color;
+            var border = new SKColor(color.R, color.G, color.B);
+            var edges = new[] { new Point(.5, card.Bounds.Height / 2), new Point(card.Bounds.Width - .5, card.Bounds.Height / 2),
+                new Point(card.Bounds.Width / 2, .5), new Point(card.Bounds.Width / 2, card.Bounds.Height - .5) };
+            foreach (var edge in edges)
+            {
+                var point = origin + (Vector)edge;
+                if (Difference(Pixel(rounded, point, scale), border) > 8)
+                    throw new InvalidOperationException($"Workflow workspace outline is missing at {point} in {theme} at {scale}× ({Pixel(rounded, point, scale)} / {border}).");
+            }
+            card.CornerRadius = default;
+            using var square = Capture(window);
+            foreach (var corner in corners)
+            {
+                var point = origin + (Vector)corner;
+                if (Difference(Pixel(rounded, point, scale), Pixel(square, point, scale)) < 80)
+                    throw new InvalidOperationException($"Workflow workspace leaked a square corner at {point} in {theme} at {scale}× ({Pixel(rounded, point, scale)} / {Pixel(square, point, scale)}).");
+            }
+            // The rounded and square clips can antialias the same pill edge slightly differently.
+            for (int y = (int)(action.Top * scale); y < action.Bottom * scale; y++)
+            for (int x = (int)(action.Left * scale); x < action.Right * scale; x++)
+                if (Difference(rounded.GetPixel(x, y), square.GetPixel(x, y)) > 12)
+                    throw new InvalidOperationException($"Workflow workspace clipped its focused toolbar at ({x},{y}) in {theme} at {scale}×.");
         }
         finally { window.Close(); }
     }

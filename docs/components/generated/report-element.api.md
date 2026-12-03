@@ -34,18 +34,24 @@ Defaults and binding modes come from Avalonia registration, before theme or styl
 
 | Property / 属性 | Type / 类型 | Access / 访问 | Default / 默认值 | Binding / 绑定 | Notes / 说明 |
 | --- | --- | --- | --- | --- | --- |
+| `AlignCenter` | `bool` | Init | — | — | Centers primary text within the node when AlignRight is false. |
 | `AlignRight` | `bool` | Init | — | — | Right-aligns text inside the element. |
 | `Band` | [`ReportBand`](../enums.md#reportband) | Init | — | — | Values / 取值 `Header`, `Body`, `Footer`. |
 | `Bold` | `bool` | Init | — | — | Whether to emphasize the primary text. |
 | `Caption` | `string` | Init | — | — | Optional supporting text. |
 | `Columns` | [`ImmutableArray<ReportColumn>`](report-column.api.md) | Init | — | — | Columns in their printing order. |
+| `FontFamily` | [`ReportFontFamily`](../enums.md#reportfontfamily) | Init | — | — | Sets the family for primary text, bound values and page numbers. Values / 取值 `Theme`, `PuHuiTi`, `SansSerif`, `Serif`. |
 | `FontSize` | `double` | Init | — | — | Font size at 100% zoom, in DIPs. |
 | `Height` | `double` | Init | — | — | — |
 | `Id` | `Guid` | Init | — | — | — |
 | `ImageData` | `string?` | Init | — | — | Base64-encoded image bytes for an image node. |
+| `Italic` | `bool` | Init | — | — | Italicizes primary text. |
 | `Kind` | [`ReportElementKind`](../enums.md#reportelementkind) | Init | — | — | Values / 取值 `Text`, `Image`, `Table`, `Line`, `Barcode`, `QrCode`, `PageNumber`, `Field`. |
 | `Name` | `string` | Init | — | — | — |
 | `RepeatHeader` | `bool` | Init | — | — | Repeats the table header on subsequent pages. |
+| `RowWeights` | `ImmutableArray<double>` | Init | — | — | Relative heights of table rows on each page. The first entry sizes the header, followed by data row slots. Omitted slots use 1. |
+| `TextColor` | `string?` | Init | — | — | An optional text color in the color picker's hexadecimal format. |
+| `Underline` | `bool` | Init | — | — | Underlines primary text. |
 | `Value` | `string` | Init | — | — | Literal text or the path to a root value or collection. |
 | `Width` | `double` | Init | — | — | — |
 | `X` | `double` | Init | — | — | — |

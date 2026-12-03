@@ -4,6 +4,25 @@ internal static class ReportStrings
 {
     internal static string Get(string key, bool chinese) => key switch
     {
+        "File" => chinese ? "文件" : "File",
+        "Home" => chinese ? "开始" : "Home",
+        "PageLayout" => chinese ? "页面布局" : "Page layout",
+        "View" => chinese ? "视图" : "View",
+        "Bands" => chinese ? "分区" : "Bands",
+        "PageSetup" => chinese ? "页面设置" : "Page setup",
+        "Arrange" => chinese ? "排列" : "Arrange",
+        "CanvasTools" => chinese ? "画布工具" : "Canvas tools",
+        "EditTemplate" => chinese ? "编辑模板信息" : "Edit template details",
+        "AllMargins" => chinese ? "四边 {0} mm" : "All sides {0} mm",
+        "CustomMargins" => chinese ? "自定义" : "Custom",
+        "MarginTop" => chinese ? "上边距" : "Top margin",
+        "MarginBottom" => chinese ? "下边距" : "Bottom margin",
+        "MarginLeft" => chinese ? "左边距" : "Left margin",
+        "MarginRight" => chinese ? "右边距" : "Right margin",
+        "OK" => chinese ? "确定" : "OK",
+        "Zoom" => chinese ? "缩放" : "Zoom",
+        "Pages" => chinese ? "页面" : "Pages",
+        "PageLabel" => chinese ? "第 {0} 页" : "Page {0}",
         "PageFormat" => chinese ? "第 {0} 页  /  共 {1} 页" : "Page {0} of {1}",
         "ItemsFormat" => chinese ? "本页 {0} 项  /  共 {1} 项" : "{0} items on this page  /  {1} total",
         "New" => chinese ? "新建" : "New",
@@ -46,7 +65,7 @@ internal static class ReportStrings
         "ZoomOut" => chinese ? "缩小" : "Zoom out",
         "ZoomIn" => chinese ? "放大" : "Zoom in",
         "Fit" => chinese ? "适合画布" : "Fit page",
-        "Properties" => chinese ? "元素属性" : "Element properties",
+        "Properties" => chinese ? "组件属性" : "Component properties",
         "Dataset" => chinese ? "数据集合" : "Data collection",
         "Columns" => chinese ? "表格列" : "Table columns",
         "Column" => chinese ? "新列" : "New column",
@@ -67,7 +86,7 @@ internal static class ReportStrings
         "Orientation" => chinese ? "纸张方向" : "Orientation",
         "Portrait" => chinese ? "纵向" : "Portrait",
         "Landscape" => chinese ? "横向" : "Landscape",
-        "Margins" => chinese ? "四边页距" : "Page margins",
+        "Margins" => chinese ? "页边距" : "Page margins",
         "DocumentName" => chinese ? "模板名称" : "Template name",
         "Description" => chinese ? "模板描述" : "Description",
         "Untitled" => chinese ? "未命名报表" : "Untitled report",
@@ -80,6 +99,6 @@ internal static class ReportStrings
         "InvalidData" => chinese ? "请输入有效的 JSON 对象" : "Enter a valid JSON object",
         "ImageError" => chinese ? "无法读取该图片" : "Could not read the image",
         "StorageUnavailable" => chinese ? "当前宿主无法打开文件选择器" : "File selection is unavailable in this host",
-        _ => key
+        _ => ReportInspectorStrings.Get(key, chinese)
     };
 }

@@ -38,18 +38,19 @@ public sealed class ProDataDisplayInteractions
         Pump(window);
         try
         {
-            var original = FindButton("Start");
-            var target = FindButton("Notify");
+            var original = FindTool("添加开始节点");
+            var recipientTool = FindTool("添加抄送节点");
+            var target = WorkflowLayoutInteractions.CanvasNode(editor, "Notify");
             Click(window, Center(target, window));
-            Assert.Same(original, FindButton("Start"));
-            Assert.Same(target, FindButton("Notify"));
-            Assert.Equal(ButtonVariant.Secondary, target.Variant);
+            Assert.Same(original, FindTool("添加开始节点"));
+            Assert.Same(recipientTool, FindTool("添加抄送节点"));
+            Assert.Contains("active-node-kind", recipientTool.Classes);
             Assert.Contains(editor.GetVisualDescendants().OfType<TextBox>(), item => item.Text == "Notify");
         }
         finally { window.Close(); }
 
-        AlderButton FindButton(string name) => editor.GetVisualDescendants().OfType<AlderButton>()
-            .Single(button => AutomationProperties.GetName(button) == $"定位{name}");
+        AlderButton FindTool(string name) => editor.GetVisualDescendants().OfType<AlderButton>()
+            .Single(button => AutomationProperties.GetName(button) == name);
     }
 
     [AvaloniaTheory]

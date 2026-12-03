@@ -15,6 +15,35 @@ namespace Alder.Avalonia.Tests;
 public sealed class CompactNumberStepperInteractions
 {
     [AvaloniaFact]
+    public void StepperButtonIconsFollowSizeChanges()
+    {
+        var number = new AlderNumberStepper { Value = 5 };
+        var window = new AlderTestWindow { Width = 240, Height = 100, Content = number };
+        window.Show();
+        try
+        {
+            foreach (var (size, buttonExtent, iconExtent) in new[]
+            {
+                (AlderSize.Medium, 32, 14), (AlderSize.Small, 28, 12),
+                (AlderSize.Large, 36, 16), (AlderSize.Small, 28, 12)
+            })
+            {
+                number.Size = size;
+                Pump(window);
+
+                foreach (var name in new[] { "PART_DecreaseButton", "PART_IncreaseButton" })
+                {
+                    var button = Part<RepeatButton>(number, name);
+                    var icon = Assert.IsType<AlderPathIcon>(button.Content);
+                    Assert.Equal(new Size(buttonExtent, buttonExtent), button.Bounds.Size);
+                    Assert.Equal(new Size(iconExtent, iconExtent), icon.Bounds.Size);
+                }
+            }
+        }
+        finally { window.Close(); }
+    }
+
+    [AvaloniaFact]
     public async Task CompactStepperAnimatesBothDirectionsAndRestoresTheEditor()
     {
         var number = CreateStepper();

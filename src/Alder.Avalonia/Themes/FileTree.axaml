@@ -125,8 +125,12 @@
     <Style Selector="^ /template/ alder|AlderIconPresenter#CustomIcon">
       <Setter Property="Width" Value="16" /><Setter Property="Height" Value="16" />
     </Style>
-    <Style Selector="^[Size=Small] /template/ alder|AlderIconPresenter#CustomIcon">
+    <Style Selector="^[Size=Small] /template/ alder|AlderIconPresenter#CustomIcon,
+                     ^[Size=Small] /template/ :is(PathIcon)#DefaultIcon">
       <Setter Property="Width" Value="14" /><Setter Property="Height" Value="14" />
+    </Style>
+    <Style Selector="^[Size=Small] /template/ :is(PathIcon)#Indicator">
+      <Setter Property="Width" Value="10" /><Setter Property="Height" Value="10" />
     </Style>
     <Style Selector="^[Size=Large] /template/ alder|AlderIconPresenter#CustomIcon">
       <Setter Property="Width" Value="20" /><Setter Property="Height" Value="20" />

@@ -1376,6 +1376,38 @@ public class Interactions
     }
 
     [AvaloniaFact]
+    public void NumberFieldCentersTextByDefaultWithHorizontalStepperButtons()
+    {
+        var number = new AlderNumberField { Value = 12 };
+        var window = Show(new StackPanel { Children = { number } });
+        try
+        {
+            var editor = number.GetVisualDescendants().OfType<AlderInput>().Single();
+            var presenter = editor.GetVisualDescendants().OfType<TextPresenter>().Single();
+            Assert.Equal(TextAlignment.Center, presenter.TextAlignment);
+
+            Assert.True(editor.Focus());
+            editor.SelectAll();
+            window.KeyTextInput("34");
+            Press(window, PhysicalKey.Enter);
+            Assert.Equal(34m, number.Value);
+            Assert.Equal(TextAlignment.Center, presenter.TextAlignment);
+
+            number.ShowButtonSpinner = false;
+            Assert.Equal(TextAlignment.Start, presenter.TextAlignment);
+            number.ShowButtonSpinner = true;
+            number.VerticalStepper = true;
+            Assert.Equal(TextAlignment.Start, presenter.TextAlignment);
+            number.VerticalStepper = false;
+            Assert.Equal(TextAlignment.Center, presenter.TextAlignment);
+
+            number.TextAlignment = TextAlignment.Right;
+            Assert.Equal(TextAlignment.Right, presenter.TextAlignment);
+        }
+        finally { window.Close(); }
+    }
+
+    [AvaloniaFact]
     public void NumberFieldKeepsDecimalValuesAndPlacesVerticalStepsNextToEditor()
     {
         var number = new AlderNumberField

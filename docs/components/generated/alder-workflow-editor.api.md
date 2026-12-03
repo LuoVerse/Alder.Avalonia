@@ -12,11 +12,11 @@ Edits a workflow graph and sends immutable workflow snapshots to the host's save
 
 ### English
 
-- **Edit workflow structure and branches** Use `AlderWorkflowEditor` for steps, approvals, and branching. Keep the workflow definition and validation in the app. Use `AlderStepper` when users simply move through predefined steps. [Scenario guide](../../scenarios/data-and-content.md)
+- **Edit workflow structure and branches** Use `AlderWorkflowEditor` to design and check templates with approval, copy, and conditional nodes. Bind `SaveCommand` to store a draft in the host. The host resolves assignees and executes the workflow. Use `AlderStepper` when users simply move through predefined steps. [Scenario guide](../../scenarios/data-and-content.md)
 
 ### 简体中文
 
-- **编辑流程结构和分支** 编辑步骤、审批和分支用 `AlderWorkflowEditor`。流程定义和校验由应用保存。用户只需沿固定步骤推进时用 `AlderStepper`。 [选型指南](../../scenarios/data-and-content.zh-CN.md)
+- **编辑流程结构和分支** 用 `AlderWorkflowEditor` 设计和检查包含审批、抄送和条件分支的模板。通过 `SaveCommand` 将草稿保存到宿主。宿主负责解析审批对象和执行流程。用户只需沿固定步骤推进时用 `AlderStepper`。 [选型指南](../../scenarios/data-and-content.zh-CN.md)
 
 ## Standalone NuGet example / 独立 NuGet 示例
 
@@ -40,19 +40,24 @@ Defaults and binding modes come from Avalonia registration, before theme or styl
 | --- | --- | --- | --- | --- | --- |
 | `ConditionalDisplayMemberPath` | `string` | Read/write | `"DisplayName"` | `OneWay` | Gets or sets the property path for the field name shown by the editor. |
 | `ConditionalKey` | `string` | Read/write | `"Id"` | `OneWay` | Gets or sets the property path for the stable field key to store in JSON. |
+| `ConditionalOptionsMemberPath` | `string` | Read/write | `"Options"` | `OneWay` | Gets or sets the path to enum options. Each option provides an Id and DisplayName. |
 | `ConditionalTypes` | `IEnumerable?` | Read/write | `null` | `OneWay` | Supplies the fields that can be selected in a condition node. |
+| `ConditionalUnitMemberPath` | `string` | Read/write | `"Unit"` | `OneWay` | Gets or sets the path to the optional display unit on a condition field. |
 | `ConditionalValueKindMemberPath` | `string` | Read/write | `"ValueKind"` | `OneWay` | Gets or sets the property path for the optional comparison value type. Missing types use automatic interpretation. |
 | `Content` | `object?` | Read/write | `null` | `OneWay` | — |
 | `ContentTemplate` | `IDataTemplate?` | Read/write | `null` | `OneWay` | The value supplied to `Content`. / 模板的数据类型与传给 `Content` 的对象一致。 |
-| `RoleDisplayMemberBinding` | `BindingBase?` | Read/write | `null` | `OneWay` | Binds the display label against each role item. Takes precedence over RoleDisplayMemberPath. |
+| `ExportCommand` | `ICommand?` | Read/write | `null` | `OneWay` | Shows an Export action that invokes the host command with this editor as its parameter. |
+| `RoleDisplayMemberBinding` | `BindingBase?` | Read/write | `null` | `OneWay` | Binds the displayed and exported name of each role. Takes precedence over RoleDisplayMemberPath. |
 | `RoleDisplayMemberPath` | `string` | Read/write | `"DisplayName"` | `OneWay` | Gets or sets the property path for the role's display name. |
 | `RoleItems` | `IEnumerable?` | Read/write | `null` | `OneWay` | Supplies the role items shared by approval and copy nodes. |
-| `RoleKey` | `string` | Read/write | `"Id"` | `OneWay` | Gets or sets the property path for the stable role ID to store in JSON. |
+| `RoleKey` | `string` | Read/write | `"Id"` | `OneWay` | Gets or sets the property path for the stable role ID stored in the approval object. |
 | `SaveCommand` | `ICommand?` | Read/write | `null` | `OneWay` | Invoked by the Save button with the current AlderWorkflowDefinition as its parameter. Command argument / 命令参数 [`AlderWorkflowDefinition`](alder-workflow-definition.api.md). |
-| `UserDisplayMemberBinding` | `BindingBase?` | Read/write | `null` | `OneWay` | Binds the display label against each person item. Takes precedence over UserDisplayMemberPath. |
+| `ShowApprovalDeadlines` | `bool` | Read/write | `true` | `OneWay` | Shows deadline settings and enables deadlines on newly created approvals. |
+| `ShowRejectRoutes` | `bool` | Read/write | `true` | `OneWay` | Shows approval rejection outputs and includes them in completeness checks. Existing outputs are retained when hidden. |
+| `UserDisplayMemberBinding` | `BindingBase?` | Read/write | `null` | `OneWay` | Binds the displayed and exported name of each user. Takes precedence over UserDisplayMemberPath. |
 | `UserDisplayMemberPath` | `string` | Read/write | `"DisplayName"` | `OneWay` | Gets or sets the property path for the person's display name. |
 | `UserItems` | `IEnumerable?` | Read/write | `null` | `OneWay` | Supplies the person items shared by approval and copy nodes. |
-| `UserKey` | `string` | Read/write | `"Id"` | `OneWay` | Gets or sets the property path for the stable person ID to store in JSON. |
+| `UserKey` | `string` | Read/write | `"Id"` | `OneWay` | Gets or sets the property path for the stable user ID stored in the approval object. |
 | `Workflow` | [`AlderWorkflowDefinition?`](alder-workflow-definition.api.md) | Read/write | `null` | `TwoWay` | Gets or sets the loaded definition. Two-way bindings receive edits and completed node drags. |
 
 ## Declared methods and constructors / 声明的方法与构造器

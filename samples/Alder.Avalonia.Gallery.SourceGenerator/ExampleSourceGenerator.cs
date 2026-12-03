@@ -36,7 +36,7 @@ public sealed class ExampleSourceGenerator : IIncrementalGenerator
         var parsedSources = new Dictionary<string, CSharpExcerpt>(StringComparer.Ordinal);
         var fullFiles = new SortedSet<string>(files.Keys.Where(name =>
             name.StartsWith("NavigationPreview", StringComparison.Ordinal) ||
-            name is "NavigationBindingViewModel.cs" or "LayoutSamples.cs" or "AiExampleViewModel.Chain.cs" or "AiLivePreview.cs"),
+            name is "NavigationBindingViewModel.cs" or "LayoutSamples.cs" or "WorkflowExampleData.cs" or "AiExampleViewModel.Chain.cs" or "AiLivePreview.cs"),
             StringComparer.Ordinal);
         var names = new StringBuilder();
         var excerpts = new StringBuilder();
@@ -58,7 +58,7 @@ public sealed class ExampleSourceGenerator : IIncrementalGenerator
                     .Select(card => (Element: card, Name: ExampleMarkup.CardName(card)
                         ?? throw new InvalidOperationException("Every example card must have a name."))).ToArray();
                 bool navigation = view is "AppLayoutExample" or "SidebarExample";
-                bool wholeFile = ReadCSharp(codeBehindPath).AttachesFiles;
+                bool wholeFile = ReadCSharp(codeBehindPath).AttachesFiles || view == "WorkflowEditorExample";
 
                 if (navigation || wholeFile || cards.Length == 0)
                 {

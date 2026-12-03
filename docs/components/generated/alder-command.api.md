@@ -26,7 +26,7 @@ A searchable command palette that can be embedded or shown in a DialogHost.
 
 [主题](../../guides/theming.zh-CN.md) · [动效](../../guides/motion.zh-CN.md) · [反馈](../../guides/feedback.zh-CN.md) · [MVVM](../../guides/mvvm-integration.zh-CN.md)
 
-Theme source / 主题源码 · [Command.axaml](../../../src/Alder.Avalonia/Themes/Command.axaml)
+Theme source / 主题源码 · [AlderTheme.axaml](../../../src/Alder.Avalonia/Themes/AlderTheme.axaml) · [Command.axaml](../../../src/Alder.Avalonia/Themes/Command.axaml)
 
 ## Properties / 属性
 

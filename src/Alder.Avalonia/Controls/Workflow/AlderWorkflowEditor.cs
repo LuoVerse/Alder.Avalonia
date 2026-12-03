@@ -1,10 +1,10 @@
-using System.Globalization;
 using System.Windows.Input;
 using Avalonia;
 using Avalonia.Automation;
 using Avalonia.Controls;
 using Avalonia.Data;
 using Avalonia.Controls.Primitives;
+using Avalonia.Controls.Templates;
 using Avalonia.Input;
 using Avalonia.Layout;
 using Avalonia.Markup.Xaml.MarkupExtensions;
@@ -24,88 +24,145 @@ public sealed partial class AlderWorkflowEditor : UserControl
     public static readonly StyledProperty<ICommand?> SaveCommandProperty =
         AvaloniaProperty.Register<AlderWorkflowEditor, ICommand?>(nameof(SaveCommand));
 
+    /// <summary>Identifies the <see cref="ExportCommand"/> Avalonia property.</summary>
+    public static readonly StyledProperty<ICommand?> ExportCommandProperty =
+        AvaloniaProperty.Register<AlderWorkflowEditor, ICommand?>(nameof(ExportCommand));
+
+    /// <summary>Identifies the <see cref="ShowRejectRoutes"/> property.</summary>
+    public static readonly StyledProperty<bool> ShowRejectRoutesProperty =
+        AvaloniaProperty.Register<AlderWorkflowEditor, bool>(nameof(ShowRejectRoutes), true);
+
+    /// <summary>Identifies the <see cref="ShowApprovalDeadlines"/> property.</summary>
+    public static readonly StyledProperty<bool> ShowApprovalDeadlinesProperty =
+        AvaloniaProperty.Register<AlderWorkflowEditor, bool>(nameof(ShowApprovalDeadlines), true);
+
+    /// <summary>Shows approval rejection outputs and includes them in completeness checks. Existing outputs are retained when hidden.</summary>
+    public bool ShowRejectRoutes { get => GetValue(ShowRejectRoutesProperty); set => SetValue(ShowRejectRoutesProperty, value); }
+
+    /// <summary>Shows deadline settings and enables deadlines on newly created approvals.</summary>
+    public bool ShowApprovalDeadlines { get => GetValue(ShowApprovalDeadlinesProperty); set => SetValue(ShowApprovalDeadlinesProperty, value); }
+
     /// <summary>Gets or sets the loaded definition. Two-way bindings receive edits and completed node drags.</summary>
     public AlderWorkflowDefinition? Workflow { get => GetValue(WorkflowProperty); set => SetValue(WorkflowProperty, value); }
 
     /// <summary>Invoked by the Save button with the current <see cref="AlderWorkflowDefinition"/> as its parameter.</summary>
     public ICommand? SaveCommand { get => GetValue(SaveCommandProperty); set => SetValue(SaveCommandProperty, value); }
 
-    private readonly WorkflowCanvas canvas = new();
+    /// <summary>Shows an Export action that invokes the host command with this editor as its parameter.</summary>
+    public ICommand? ExportCommand { get => GetValue(ExportCommandProperty); set => SetValue(ExportCommandProperty, value); }
+
+    private readonly WorkflowCanvas canvas = new() { Name = "WorkflowCanvas" };
     private readonly AlderContentControl paletteHost = new();
     private readonly AlderContentControl inspectorHost = new();
-    private readonly TextBlock zoomLabel;
-    private readonly TextBlock summary;
+    private readonly AlderNumberField zoomField = new()
+    {
+        Name = "WorkflowCanvasZoom", Width = 116, Height = 32, FontSize = 12, Padding = new Thickness(0),
+        Minimum = 0, Maximum = 1.6m, Value = 1, Increment = .1m, FormatString = "P0",
+        ShowButtonSpinner = true, ClipValueToMinMax = true, TextAlignment = TextAlignment.Center
+    };
+    private readonly StackPanel rejectionLegend;
     private readonly LayoutTransformControl scaledCanvas;
     private readonly AlderScrollViewer viewport;
     private readonly AlderButton saveButton;
-    private readonly TextBlock workflowTitle = Text("", 22, weight: FontWeight.SemiBold);
+    private readonly TextBlock workflowTitle = Text("", 13, weight: FontWeight.SemiBold);
+    private readonly TextBlock workflowVersion = Text("", 11, "AlderMuted", FontWeight.Medium);
+    private readonly TextBlock workflowBusinessProcess = Text("", 12, "AlderMuted");
     private WorkflowAssigneeSources sources = new([], []);
     private WorkflowGraph workflow = WorkflowGraph.New();
     private WorkflowNode? selected;
     private bool attached;
     private bool publishing;
-    private bool compactLayout;
-    private bool stackedLayout;
     private bool fit = true;
+    private bool updatingZoomField;
     private double zoom = 1;
 
     /// <summary>Creates an editor that can be initialized by binding a workflow and the host's catalogs.</summary>
     public AlderWorkflowEditor()
     {
         Resources.MergedDictionaries.Add(WorkflowResources.Create());
-        this[!BackgroundProperty] = new DynamicResourceExtension("WorkflowShellBrush");
+        InstallWorkflowFieldStyles();
+        this[!ForegroundProperty] = new DynamicResourceExtension("AlderInk");
         selected = workflow.StartNode;
         UpdateWorkflowTitle();
 
-        summary = Text("", 12, "AlderMuted");
-        saveButton = new AlderButton { Content = "保存", Size = AlderSize.Small, IsVisible = false };
-        saveButton[!AlderButton.IconProperty] = new DynamicResourceExtension("AlderIconCheck");
-        zoomLabel = Text("100%", 12, "AlderMuted", FontWeight.Medium);
-        zoomLabel.Width = 47;
-        zoomLabel.TextAlignment = TextAlignment.Center;
+        saveButton = Action("保存", ButtonVariant.Primary, "AlderIconArchive", null);
+        saveButton.IsVisible = false;
+        saveButton.Click += (_, _) =>
+        {
+            if (catalogRefreshQueued) saveButton.CommandParameter = GetWorkflow();
+        };
+        zoomField.Classes.Add("workflow-zoom");
+        AutomationProperties.SetName(zoomField, "画布缩放");
+        var fitShortcut = OperatingSystem.IsMacOS() ? "⌘+0" : "Ctrl+0";
+        var zoomHelp = $"Ctrl + 滚轮缩放，{fitShortcut} 适应画布。";
+        AutomationProperties.SetHelpText(zoomField, zoomHelp);
+        AlderToolTip.SetTip(zoomField, zoomHelp);
+        zoomField.ValueChanged += (_, _) =>
+        {
+            if (!updatingZoomField && zoomField.Value is { } scale) ChangeZoom((double)scale);
+        };
+        zoomField.LostFocus += (_, _) =>
+        {
+            if (zoomField.Value is null) UpdateZoomField();
+        };
 
         scaledCanvas = new LayoutTransformControl
         {
-            Child = canvas, HorizontalAlignment = HorizontalAlignment.Center, VerticalAlignment = VerticalAlignment.Center,
+            Child = canvas, HorizontalAlignment = HorizontalAlignment.Left, VerticalAlignment = VerticalAlignment.Top,
             LayoutTransform = new ScaleTransform(1, 1)
         };
         viewport = Scroll(scaledCanvas, horizontal: true);
         viewport.Name = "GraphViewport";
+        viewport.HorizontalScrollBarVisibility = ScrollBarVisibility.Hidden;
+        viewport.VerticalScrollBarVisibility = ScrollBarVisibility.Hidden;
         viewport.SizeChanged += (_, _) => { if (fit) FitCanvas(); };
+        canvas.SizeChanged += (_, _) => { if (fit) FitCanvas(); };
+        scaledCanvas.SizeChanged += (_, _) => { if (fit) PositionFittedCanvas(); };
+        viewport.ScrollChanged += (_, e) =>
+        {
+            if (fit && (e.ExtentDelta != default || e.ViewportDelta != default)) PositionFittedCanvas();
+        };
 
-        var body = new Grid
+        rejectionLegend = Row(6, new LineMark { Rejected = true, VerticalAlignment = VerticalAlignment.Center }, Text("拒绝后结束", 11, "AlderMuted"));
+
+        historyCurrent = CaptureHistory();
+        const double frameStroke = 1;
+        var interior = new AlderRoundedFrame { Child = BuildWorkspace() };
+        var card = new AlderCard
         {
-            ColumnDefinitions = new ColumnDefinitions("194,*,320"), RowDefinitions = new RowDefinitions("*,0"),
-            ColumnSpacing = 12, Margin = new Thickness(14)
+            Name = "WorkflowWorkspaceCard", Content = interior, Padding = new Thickness(0), ClipToBounds = false,
+            BorderThickness = new Thickness(frameStroke),
+            HorizontalContentAlignment = HorizontalAlignment.Stretch, VerticalContentAlignment = VerticalAlignment.Stretch
         };
-        var inspector = PanelSurface(Scroll(inspectorHost), variant: SurfaceVariant.Secondary);
-        body.SizeChanged += (_, e) =>
+        card[!BorderBrushProperty] = new DynamicResourceExtension("AlderBorder");
+        card.PropertyChanged += (_, change) =>
         {
-            bool compact = e.NewSize.Width < 1150;
-            bool stacked = e.NewSize.Width < 740;
-            if (compactLayout == compact && stackedLayout == stacked) return;
-            compactLayout = compact;
-            stackedLayout = stacked;
-            body.ColumnDefinitions[0].Width = new GridLength(stacked ? 138 : compact ? 156 : 194);
-            body.ColumnDefinitions[2].Width = new GridLength(stacked ? 0 : compact ? 292 : 320);
-            body.RowDefinitions[1].Height = stacked ? new GridLength(.8, GridUnitType.Star) : new GridLength(0);
-            body.RowSpacing = stacked ? 12 : 0;
-            Grid.SetColumn(inspector, stacked ? 0 : 2);
-            Grid.SetRow(inspector, stacked ? 1 : 0);
-            Grid.SetColumnSpan(inspector, stacked ? 3 : 1);
-            foreach (var entry in paletteNodes.Values) entry.Label.MaxWidth = PaletteLabelWidth;
+            if (change.Property != AlderCard.CornerRadiusProperty) return;
+            var radius = change.GetNewValue<CornerRadius>();
+            interior.CornerRadius = new CornerRadius(
+                Math.Max(0, radius.TopLeft - frameStroke), Math.Max(0, radius.TopRight - frameStroke),
+                Math.Max(0, radius.BottomRight - frameStroke), Math.Max(0, radius.BottomLeft - frameStroke));
         };
-        Place(body, PanelSurface(Scroll(paletteHost)), 0);
-        Place(body, BuildCanvasPanel(), 1);
-        Place(body, inspector, 2);
-        var layout = new Grid { RowDefinitions = new RowDefinitions("Auto,*") };
-        layout.Children.Add(BuildHeader());
-        Grid.SetRow(body, 1);
-        layout.Children.Add(body);
-        Content = layout;
+        Content = card;
 
         canvas.NodeSelected += SelectNode;
-        canvas.NodeDragged += PublishWorkflow;
+        canvas.NodeMoving += _ =>
+        {
+            fit = false;
+            ResetTemplateCheck();
+        };
+        canvas.ExtentChanged += PreserveCanvasCamera;
+        canvas.NodeDragged += () => PublishWorkflow();
+    }
+
+    /// <inheritdoc />
+    protected override void OnKeyDown(KeyEventArgs e)
+    {
+        base.OnKeyDown(e);
+        var modifier = OperatingSystem.IsMacOS() ? KeyModifiers.Meta : KeyModifiers.Control;
+        if (e.Handled || e.KeyModifiers != modifier || e.Key is not (Key.D0 or Key.NumPad0)) return;
+        FitCanvas();
+        e.Handled = true;
     }
 
     /// <inheritdoc />
@@ -122,143 +179,39 @@ public sealed partial class AlderWorkflowEditor : UserControl
     protected override void OnDetachedFromVisualTree(VisualTreeAttachmentEventArgs e)
     {
         attached = false;
+        ResetTemplateCheck();
         StopObservingCatalogs();
         base.OnDetachedFromVisualTree(e);
     }
 
-    private Control BuildHeader()
-    {
-        var header = new Grid
-        {
-            ColumnDefinitions = new ColumnDefinitions("Auto,*,Auto"),
-            Margin = new Thickness(14, 10, 14, 0)
-        };
-        var mark = IconTile("WorkflowBranchIcon", "WorkflowBlueSurface", "AlderSoftInk", 32);
-        mark.IsHitTestVisible = false;
-        mark.VerticalAlignment = VerticalAlignment.Center;
-        workflowTitle.HorizontalAlignment = HorizontalAlignment.Left;
-        workflowTitle.TextTrimming = TextTrimming.CharacterEllipsis;
-        workflowTitle.Margin = new Thickness(10, 0, 0, 0);
-        saveButton.Margin = new Thickness(12, 0, 0, 0);
-        saveButton.VerticalAlignment = VerticalAlignment.Center;
-        // The button theme draws the keyboard focus ring outside the button bounds.
-        saveButton.ClipToBounds = false;
-        Place(header, mark, 0);
-        Place(header, workflowTitle, 1);
-        Place(header, saveButton, 2);
-        return header;
-    }
-
-    private AlderSurface BuildCanvasPanel()
-    {
-        var frame = new Grid { RowDefinitions = new RowDefinitions("52,*,48") };
-        var header = new Grid { ColumnDefinitions = new ColumnDefinitions("*,Auto"), Margin = new Thickness(18, 0, 15, 0) };
-        Place(header, Row(11, Text("流程画布", 15, weight: FontWeight.SemiBold), summary), 0);
-        frame.Children.Add(header);
-
-        var field = new Grid { ClipToBounds = true };
-        field.Children.Add(new DotField { IsHitTestVisible = false });
-        field.Children.Add(viewport);
-        var viewportSurface = new Border { Child = field, BorderThickness = new Thickness(0, 1) };
-        viewportSurface[!Border.BorderBrushProperty] = new DynamicResourceExtension("AlderBorder");
-        Grid.SetRow(viewportSurface, 1);
-        frame.Children.Add(viewportSurface);
-
-        var legend = Row(14,
-            Row(6, new LineMark { VerticalAlignment = VerticalAlignment.Center }, Text("正常流转", 11, "AlderMuted")),
-            Row(6, new LineMark { Rejected = true, VerticalAlignment = VerticalAlignment.Center }, Text("拒绝后结束", 11, "AlderMuted")));
-        var scale = Row(1, Action("缩小", ButtonVariant.Ghost, "AlderIconMinus", () => ChangeZoom(-.10), true),
-            zoomLabel, Action("放大", ButtonVariant.Ghost, "AlderIconPlus", () => ChangeZoom(.10), true),
-            Action("适应画布", ButtonVariant.Ghost, "AlderIconResize", FitCanvas, true));
-        var footer = new Grid { ColumnDefinitions = new ColumnDefinitions("*,Auto"), Margin = new Thickness(16, 0, 10, 0) };
-        Place(footer, legend, 0);
-        Place(footer, scale, 1);
-        footer.SizeChanged += (_, e) => legend.IsVisible = e.NewSize.Width >= 295;
-        Grid.SetRow(footer, 2);
-        frame.Children.Add(footer);
-        return PanelSurface(frame);
-    }
-
-    private readonly Dictionary<WorkflowNode, (AlderButton Button, TextBlock Label)> paletteNodes = [];
-    private double PaletteLabelWidth => stackedLayout ? 64 : compactLayout ? 80 : 114;
-
-    private void BuildPalette()
-    {
-        paletteNodes.Clear();
-        var body = new StackPanel { Spacing = 5, Margin = new Thickness(12, 16) };
-        body.Children.Add(Text("节点库", 15, weight: FontWeight.SemiBold));
-        var palette = new StackPanel { Spacing = 3, Margin = new Thickness(0, 5, 0, 2) };
-        foreach (var kind in new[]
-        {
-            WorkflowNodeKind.Start, WorkflowNodeKind.SingleApproval, WorkflowNodeKind.Countersign, WorkflowNodeKind.Condition, WorkflowNodeKind.Copy, WorkflowNodeKind.End
-        })
-        {
-            var button = Action("", ButtonVariant.Ghost, null, () => AddNode(kind));
-            button.Content = Row(8,
-                IconTile(WorkflowCanvas.IconKey(kind), WorkflowCanvas.Surface(kind), WorkflowCanvas.Tone(kind), 25),
-                Text(WorkflowCanvas.KindName(kind), 13, weight: FontWeight.Medium));
-            button.IsEnabled = kind != WorkflowNodeKind.Start || workflow.StartNode is null;
-            button.FullWidth = true;
-            button.HorizontalContentAlignment = HorizontalAlignment.Left;
-            AutomationProperties.SetName(button, $"添加{WorkflowCanvas.KindName(kind)}节点");
-            palette.Children.Add(button);
-        }
-        body.Children.Add(palette);
-
-        var divider = Separator();
-        divider.Margin = new Thickness(2, 8, 2, 8);
-        body.Children.Add(divider);
-        body.Children.Add(Text("流程节点", 13, weight: FontWeight.SemiBold));
-        foreach (var node in workflow.Nodes)
-        {
-            var button = Action("", node == selected ? ButtonVariant.Secondary : ButtonVariant.Ghost, null, () => SelectNode(node));
-            var label = Text(node.Name, 12, node == selected ? "AlderSoftInk" : "AlderInk");
-            label.MaxWidth = PaletteLabelWidth;
-            label.TextTrimming = TextTrimming.CharacterEllipsis;
-            button.Content = Row(7, Glyph(WorkflowCanvas.IconKey(node.Kind), WorkflowCanvas.Tone(node.Kind), 15), label);
-            AlderToolTip.SetTip(button, node.Name);
-            button.FullWidth = true;
-            button.HorizontalContentAlignment = HorizontalAlignment.Left;
-            AutomationProperties.SetName(button, $"定位{node.Name}");
-            paletteNodes.Add(node, (button, label));
-            body.Children.Add(button);
-        }
-        paletteHost.Content = body;
-    }
-
     private void BuildInspector()
     {
-        var body = new StackPanel { Spacing = 14, Margin = new Thickness(18, 18, 18, 20) };
+        UpdateInspectorHeading(selected);
+        var body = new StackPanel { Spacing = 9, Margin = new Thickness(14, 12, 14, 16) };
         if (selected is not { } node)
         {
-            body.Children.Add(Text("选择一个节点", 16));
+            body.Children.Add(Text("选中画布上的节点，即可编辑属性。", 13, "AlderMuted", wrap: true));
             ReplaceInspectorContent(inspectorHost, body);
             return;
         }
+        if (node.IsApproval) body.Classes.Add("workflow-approval");
 
-        body.Children.Add(Text("节点设置", 15, weight: FontWeight.SemiBold));
-        var nodeTitle = Text(node.Name, 18, weight: FontWeight.SemiBold);
-        nodeTitle.TextTrimming = TextTrimming.CharacterEllipsis;
-        var nodeHeading = new Grid { ColumnDefinitions = new ColumnDefinitions("Auto,*"), ColumnSpacing = 10 };
-        Place(nodeHeading, IconTile(WorkflowCanvas.IconKey(node.Kind), WorkflowCanvas.Surface(node.Kind), WorkflowCanvas.Tone(node.Kind), 38), 0);
-        Place(nodeHeading, new StackPanel
-        {
-            Spacing = 2, VerticalAlignment = VerticalAlignment.Center,
-            Children = { nodeTitle, Text(WorkflowCanvas.KindName(node.Kind) + "节点", 12, "AlderMuted") }
-        }, 1);
-        body.Children.Add(nodeHeading);
-        body.Children.Add(Field("节点名称", Input(node.Name, "输入节点名称", text =>
+        var title = Input(node.Name, "节点名称", text =>
         {
             Edit(() => node.Name = text);
-            nodeTitle.Text = text;
-            if (paletteNodes.TryGetValue(node, out var row))
-            {
-                row.Label.Text = text;
-                AlderToolTip.SetTip(row.Button, text);
-                AutomationProperties.SetName(row.Button, $"定位{text}");
-            }
-        })));
+            UpdateInspectorSubtitle(node);
+        });
+        var description = Input(node.Description ?? "", "输入节点描述", text =>
+            Edit(() => node.Description = text.Length == 0 ? null : text), maxLength: 500);
+        body.Children.Add(Text("基础信息", 13, weight: FontWeight.SemiBold));
+        body.Children.Add(Field("节点名称", title, stacked: true));
+        body.Children.Add(Field("节点描述", description, stacked: true));
+        BuildNodeSettings(body, node);
+        ReplaceInspectorContent(inspectorHost, body);
+    }
 
+    private void BuildNodeSettings(StackPanel body, WorkflowNode node)
+    {
         switch (node.Kind)
         {
             case WorkflowNodeKind.SingleApproval:
@@ -266,79 +219,20 @@ public sealed partial class AlderWorkflowEditor : UserControl
                 BuildApproval(body, node);
                 break;
             case WorkflowNodeKind.Condition: BuildCondition(body, node); break;
-            case WorkflowNodeKind.Copy:
-                BuildCopyRecipients(body, node);
-                break;
+            case WorkflowNodeKind.Copy: BuildCopyRecipients(body, node); break;
             case WorkflowNodeKind.Start:
-                body.Children.Add(Field("流程名称", Input(workflow.Name, "输入流程名称", value =>
-                {
-                    Edit(() => workflow.Name = value);
-                    UpdateWorkflowTitle();
-                })));
-                body.Children.Add(Note("由提交者发起，并将申请表单数据传给条件分支。"));
-                break;
-            case WorkflowNodeKind.End:
-                body.Children.Add(Note("结束本次流程并记录审批结果。"));
+                AddSection(body, "流转链路配置");
+                body.Children.Add(Field("下一步", RoutePicker(node, WorkflowRoute.Next)));
                 break;
         }
-
-        if (node.EditableRoutes.Length > 0)
-        {
-            AddSection(body, "流转设置");
-            foreach (var route in node.EditableRoutes)
-                body.Children.Add(Field(WorkflowGraph.PortName(route), RoutePicker(node, route)));
-        }
-
-        var remove = Action("删除节点", ButtonVariant.DangerSoft, "AlderIconTrash", () => DeleteNode(node));
-        remove.HorizontalAlignment = HorizontalAlignment.Left;
-        body.Children.Add(remove);
-        ReplaceInspectorContent(inspectorHost, body);
-    }
-
-    private void BuildApproval(StackPanel body, WorkflowNode node)
-    {
-        bool countersign = node.Kind == WorkflowNodeKind.Countersign;
-        if (countersign)
-        {
-            body.Children.Add(Field("会签人员", MultiAssigneePicker(WorkflowAssigneeKind.Person, node.Signers, "选择会签人员",
-                signers => node.Signers = signers), "至少选择两人。全部同意后继续，任一人拒绝即结束流程。"));
-        }
-        else
-        {
-            AddAssigneeFields(body, false, node.Assignee, selection => node.Assignee = selection);
-        }
-
-        AddSection(body, "审批时限");
-        var deadline = new AlderSwitch { Content = "启用审批时限", IsChecked = node.HasDeadline, Size = AlderSize.Small };
-        deadline.IsCheckedChanged += (_, _) => Edit(() => node.HasDeadline = deadline.IsChecked == true, rebuild: true);
-        body.Children.Add(deadline);
-        if (!node.HasDeadline) return;
-        var hours = new AlderNumberField
-        {
-            Minimum = 1, Maximum = 720, Increment = 1, Value = node.Hours, FormatString = "0",
-            ParsingNumberStyle = NumberStyles.Integer, FullWidth = true
-        };
-        hours.ValueChanged += (_, _) =>
-        {
-            if (hours.Value is { } value) Edit(() => node.Hours = (int)value);
-        };
-        body.Children.Add(Field("处理时限（小时）", hours));
-        WorkflowTimeoutAction[] actions = countersign ? [WorkflowTimeoutAction.Remind, WorkflowTimeoutAction.Return] : [WorkflowTimeoutAction.Remind, WorkflowTimeoutAction.Escalate, WorkflowTimeoutAction.Return];
-        body.Children.Add(Field("超时处理", Picker(actions.Select(action => action switch
-        {
-            WorkflowTimeoutAction.Remind => "提醒并继续等待",
-            WorkflowTimeoutAction.Escalate => "转交指定审批对象",
-            _ => "结束流程"
-        }).ToArray(), Array.IndexOf(actions, node.TimeoutAction),
-            index => Edit(() => node.TimeoutAction = actions[index], rebuild: true))));
-        if (node.TimeoutAction == WorkflowTimeoutAction.Escalate)
-            AddAssigneeFields(body, true, node.Escalation, selection => node.Escalation = selection);
     }
 
     private void BuildCopyRecipients(StackPanel body, WorkflowNode node)
     {
+        body.Spacing = 6;
+        AddSection(body, "抄送对象设置");
         var recipientField = new AlderContentControl();
-        var kinds = AssigneeKindPicker(node.CopyRecipientKind, kind =>
+        var kinds = RecipientKindChoices(node.CopyRecipientKind, kind =>
         {
             if (node.CopyRecipientKind == kind) return;
             Edit(() =>
@@ -348,7 +242,7 @@ public sealed partial class AlderWorkflowEditor : UserControl
             });
             RefreshRecipients();
         });
-        body.Children.Add(Field("抄送对象类型", kinds));
+        body.Children.Add(InspectorField("抄送对象类型", "抄送对象类型", kinds));
         body.Children.Add(recipientField);
         RefreshRecipients();
 
@@ -359,6 +253,29 @@ public sealed partial class AlderWorkflowEditor : UserControl
                 () => Edit(() => node.LegacyRecipients = null, rebuild: true));
             clear.HorizontalAlignment = HorizontalAlignment.Left;
             body.Children.Add(clear);
+        }
+
+        var timing = new AlderRadioGroup { Orientation = Orientation.Vertical, Spacing = 5 };
+        timing.Children.Add(TimingChoice(WorkflowCopyTiming.OnArrival, "即时抄送（到达此节点立即发送）"));
+        timing.Children.Add(TimingChoice(WorkflowCopyTiming.AfterPreviousNode, "前置节点完成后发送"));
+        timing.SelectedKeys = [(node.CopyTiming ?? WorkflowCopyTiming.OnArrival).ToString()];
+        timing.PropertyChanged += (_, change) =>
+        {
+            if (change.Property == AlderChoiceGroup.SelectedKeysProperty &&
+                Enum.TryParse<WorkflowCopyTiming>(timing.SelectedKeys.FirstOrDefault(), out var value) && value != node.CopyTiming)
+                Edit(() => node.CopyTiming = value);
+        };
+        body.Children.Add(InspectorField("抄送时机", "抄送时机", timing));
+
+        AddSection(body, "流转链路配置");
+        body.Children.Add(InspectorField("下一步", "抄送完成后流转至", RoutePicker(node, WorkflowRoute.Next)));
+
+        static AlderRadioButton TimingChoice(WorkflowCopyTiming key, string text)
+        {
+            var item = new AlderRadioButton { Content = text, FontSize = 11 };
+            item.Classes.Add("workflow-copy-timing");
+            AlderChoiceGroup.SetKey(item, key.ToString());
+            return item;
         }
 
         void RefreshRecipients()
@@ -372,18 +289,53 @@ public sealed partial class AlderWorkflowEditor : UserControl
             }
 
             string label = kind == WorkflowAssigneeKind.Role ? "抄送角色" : "抄送人员";
-            var picker = MultiAssigneePicker(kind, node.Recipients, "选择" + label, recipients => node.Recipients = recipients);
-            ReplaceInspectorContent(recipientField, Field(label, picker, picker.Items.Count == 0 ? "此目录暂无可选对象。" : null));
+            var picker = MultiAssigneePicker(kind, node.Recipients, "选择" + label, recipients => node.Recipients = recipients,
+                showTags: true);
+            ReplaceInspectorContent(recipientField, InspectorField(label, "抄送人员／角色选择", picker,
+                picker.Items.Count == 0 ? "此目录暂无可选对象。" : null));
         }
     }
 
-    private AlderSelect MultiAssigneePicker(WorkflowAssigneeKind kind, AlderWorkflowAssignee[] selections, string placeholder,
-        Action<AlderWorkflowAssignee[]> update)
+    private void AddSignerFields(StackPanel body, WorkflowNode node)
+    {
+        var field = new AlderContentControl();
+        var initial = node.SignerKind ?? sources.DefaultSignerKind;
+        body.Children.Add(InspectorField("会签对象类型", "会签对象类型", RecipientKindChoices(initial, kind =>
+        {
+            if (node.SignerKind == kind) return;
+            Edit(() =>
+            {
+                node.SignerKind = kind;
+                node.Signers = [];
+            });
+            ShowDirectory(kind);
+        })));
+        body.Children.Add(field);
+        ShowDirectory(initial);
+
+        void ShowDirectory(WorkflowAssigneeKind kind)
+        {
+            var label = kind == WorkflowAssigneeKind.Role ? "会签角色" : "会签人员";
+            var picker = MultiAssigneePicker(kind, node.Signers, "选择" + label, updated =>
+            {
+                if (node.SignerKind is { } selectedKind && selectedKind != kind) return;
+                node.SignerKind = kind;
+                node.Signers = updated;
+            });
+            ReplaceInspectorContent(field, InspectorField(label, "会签人员或角色", picker, picker.Items.Count == 0 ? "此目录暂无可选对象。" : null));
+        }
+    }
+
+    private AlderAutocomplete MultiAssigneePicker(WorkflowAssigneeKind kind, AlderWorkflowAssignee[] selections, string placeholder,
+        Action<AlderWorkflowAssignee[]> update, bool showTags = false)
     {
         var options = AssigneeOptions(kind, selections);
         var byId = options.ToDictionary(option => option.Id, StringComparer.Ordinal);
         var previous = selections.ToDictionary(selection => selection.Id!, StringComparer.Ordinal);
-        var picker = AssigneePicker(options, placeholder, out var items);
+        var picker = AssigneePicker(kind, options, placeholder, out var items);
+        picker.ShowSelectionTags = showTags;
+        picker.UseCompactSelectionTags = showTags;
+        if (showTags) picker.Classes.Add("workflow-compact-selection-tags");
         picker.SelectionMode = SelectionMode.Multiple;
         picker.SelectedItems = selections.Select(selection => byId[selection.Id!].PickerItem).ToList();
         picker.ShowClearButton = true;
@@ -401,13 +353,16 @@ public sealed partial class AlderWorkflowEditor : UserControl
     private void AddAssigneeFields(StackPanel body, bool escalation, AlderWorkflowAssignee selection, Action<AlderWorkflowAssignee> update)
     {
         var assigneeField = new AlderContentControl();
-        var kinds = AssigneeKindPicker(selection.Kind, kind =>
+        Action<WorkflowAssigneeKind> changeKind = kind =>
         {
             if (selection.Kind == kind) return;
             SaveSelection(new(kind));
             RefreshAssignee();
-        });
-        body.Children.Add(Field(escalation ? "转交对象类型" : "审批对象类型", kinds));
+        };
+        if (escalation)
+            body.Children.Add(Field("转交对象类型", AssigneeKindPicker(selection.Kind, changeKind)));
+        else
+            body.Children.Add(InspectorField("审批对象类型", "审批主体类型", RecipientKindChoices(selection.Kind, changeKind)));
         body.Children.Add(assigneeField);
         RefreshAssignee();
 
@@ -422,7 +377,7 @@ public sealed partial class AlderWorkflowEditor : UserControl
             var kind = selection.Kind;
             string kindLabel = kind == WorkflowAssigneeKind.Role ? "角色" : "人员";
             var options = AssigneeOptions(kind, selection.Id is null ? [] : [selection]);
-            var picker = AssigneePicker(options, "选择" + kindLabel, out var optionsByItem);
+            var picker = AssigneePicker(kind, options, "选择" + kindLabel, out var optionsByItem);
             picker.ShowClearButton = true;
             picker.SelectedItem = options.FirstOrDefault(option => option.Id == selection.Id)?.PickerItem;
             picker.SelectionChanged += (_, e) =>
@@ -436,8 +391,10 @@ public sealed partial class AlderWorkflowEditor : UserControl
                     _ => new AlderWorkflowAssignee(kind, option.Id, option.DisplayName)
                 });
             };
-            ReplaceInspectorContent(assigneeField, Field((escalation ? "转交" : "审批") + kindLabel, picker,
-                options.Length == 0 ? $"目录中没有可选{kindLabel}。" : null));
+            var name = (escalation ? "转交" : "审批") + kindLabel;
+            string? description = options.Length == 0 ? $"目录中没有可选{kindLabel}。" : null;
+            ReplaceInspectorContent(assigneeField, escalation ? Field(name, picker, description)
+                : InspectorField(name, "审批人员或角色", picker, description));
         }
     }
 
@@ -448,19 +405,32 @@ public sealed partial class AlderWorkflowEditor : UserControl
         return [.. catalog, .. missing.Select(selection => new WorkflowAssigneeOption(selection.Id!, selection.Label ?? selection.Id!) { IsUnavailable = true })];
     }
 
-    private static AlderSelect AssigneePicker(IReadOnlyList<WorkflowAssigneeOption> options, string placeholder,
+    private static AlderAutocomplete AssigneePicker(WorkflowAssigneeKind kind, IReadOnlyList<WorkflowAssigneeOption> options, string placeholder,
         out Dictionary<object, WorkflowAssigneeOption> optionsByItem)
     {
         var repeatedNames = options.GroupBy(option => option.DisplayName).Where(group => group.Count() > 1).Select(group => group.Key).ToHashSet();
         var items = options.ToDictionary(option => option.PickerItem, ReferenceEqualityComparer.Instance);
         optionsByItem = items;
-        return new AlderSelect
+        var optionTemplate = new FuncDataTemplate<object>((item, _) =>
+            item is not null && items.TryGetValue(item, out var option)
+                ? PickerIdentity(new AlderAvatar
+                {
+                    Width = 20, Height = 20, Variant = AvatarVariant.Soft,
+                    Color = kind == WorkflowAssigneeKind.Person ? AvatarColor.Accent : AvatarColor.Default,
+                    Fallback = Glyph("AlderIconAvatarPerson", "AlderMuted", 11), IsHitTestVisible = false
+                }, OptionLabel(option))
+                : null);
+        return new AlderAutocomplete
         {
             ItemsSource = options.Select(option => option.PickerItem).ToArray(),
+            ItemTemplate = optionTemplate,
+            SelectionTemplate = optionTemplate,
             TextSelector = item => item is not null && items.TryGetValue(item, out var option)
                 ? OptionLabel(option)
                 : null,
             PlaceholderText = placeholder,
+            SearchPlaceholderText = "搜索人员或角色",
+            MaxDropDownHeight = 160,
             FullWidth = true
         };
 
@@ -471,48 +441,14 @@ public sealed partial class AlderWorkflowEditor : UserControl
         }
     }
 
-    private void BuildCondition(StackPanel body, WorkflowNode node)
+    private static Control PickerIdentity(Control icon, string label)
     {
-        var rule = node.Rule;
-        var fields = conditions.Values.ToList();
-        if (rule.FieldKey is { } key && !conditions.ContainsKey(key))
-            fields.Add(new WorkflowConditionOption(key, ConditionName(key), rule.ValueKind));
-
-        var repeatedNames = fields.GroupBy(field => field.DisplayName).Where(group => group.Count() > 1).Select(group => group.Key).ToHashSet();
-        var fieldPicker = new AlderSelect
-        {
-            ItemsSource = fields,
-            TextSelector = item => item is WorkflowConditionOption field
-                ? repeatedNames.Contains(field.DisplayName) ? $"{field.DisplayName}（{field.Id}）" : field.DisplayName : null,
-            SelectedItem = fields.FirstOrDefault(field => field.Id == rule.FieldKey),
-            PlaceholderText = "选择判断字段",
-            ShowClearButton = true,
-            FullWidth = true
-        };
-        var comparisonFields = new StackPanel { Spacing = body.Spacing };
-        fieldPicker.SelectionChanged += (_, e) =>
-        {
-            if (!ReferenceEquals(e.Source, fieldPicker)) return;
-            Edit(() => node.Rule = fieldPicker.SelectedItem is WorkflowConditionOption field ? ConditionRule.For(field) : ConditionRule.Empty);
-            BuildComparisonFields(comparisonFields, node);
-        };
-        body.Children.Add(Field("判断字段", fieldPicker, fields.Count == 0 ? "请先由宿主提供条件字段。" : null));
-        body.Children.Add(comparisonFields);
-        BuildComparisonFields(comparisonFields, node);
-    }
-
-    private void BuildComparisonFields(StackPanel body, WorkflowNode node)
-    {
-        var rule = node.Rule;
-        var operators = rule.Operators.ToArray();
-        var operatorPicker = Picker(operators.Select(ConditionRule.OperatorName).ToArray(), Array.IndexOf(operators, rule.Operator),
-            index => Edit(() => node.Rule = node.Rule with { Operator = operators[index] }));
-        var comparison = Input(rule.ExpectedValue, ConditionRule.ValueHint(rule.ValueKind),
-            value => Edit(() => node.Rule = node.Rule with { ExpectedValue = value }), maxLength: 0);
-        operatorPicker.IsEnabled = comparison.IsEnabled = rule.FieldKey is not null;
-        body.Children.Clear();
-        body.Children.Add(Field("比较方式", operatorPicker));
-        body.Children.Add(Field("比较值", comparison));
+        var row = new Grid { ColumnDefinitions = new("Auto,*"), ColumnSpacing = 6, VerticalAlignment = VerticalAlignment.Center };
+        var caption = Text(label, 11);
+        caption.TextTrimming = TextTrimming.CharacterEllipsis;
+        Place(row, icon, 0);
+        Place(row, caption, 1);
+        return row;
     }
 
     private void Edit(Action apply, bool rebuild = false)
@@ -526,51 +462,58 @@ public sealed partial class AlderWorkflowEditor : UserControl
     private void SelectNode(WorkflowNode node)
     {
         if (ReferenceEquals(selected, node)) return;
-        var previous = selected;
         selected = node;
         canvas.SelectCard(node);
-        SetPaletteSelection(previous, false);
-        SetPaletteSelection(node, true);
+        overviewSurface?.SelectNode(node);
+        UpdatePaletteToolState();
         BuildInspector();
-    }
-
-    private void SetPaletteSelection(WorkflowNode? node, bool isSelected)
-    {
-        if (node is null || !paletteNodes.TryGetValue(node, out var row)) return;
-        row.Button.Variant = isSelected ? ButtonVariant.Secondary : ButtonVariant.Ghost;
-        row.Label[!TextBlock.ForegroundProperty] = new DynamicResourceExtension(isSelected ? "AlderSoftInk" : "AlderInk");
     }
 
     private void RefreshAll() { UpdateCanvas(); BuildPalette(); BuildInspector(); }
     private void UpdateCanvas()
     {
-        canvas.Update(workflow, selected, ConditionName, sources);
-        summary.Text = $"{workflow.Nodes.Count} 个节点 · {workflow.Nodes.Sum(n => n.Links.Count)} 条连线";
+        ResetTemplateCheck();
+        rejectionLegend.IsVisible = ShowRejectRoutes;
+        canvas.Update(workflow, selected, sources, ShowRejectRoutes, ShowApprovalDeadlines, inspectedOutput, conditions);
+        overviewSurface?.UpdateScene();
     }
 
-    private void AddNode(WorkflowNodeKind kind)
+    private void AddNode(WorkflowNodeKind kind, Point position)
     {
+        if (!workflow.CanAddNode(kind)) return;
         var node = new WorkflowNode(kind, kind switch
         {
             WorkflowNodeKind.Start => "提交申请",
             WorkflowNodeKind.End => "流程结束",
             _ => $"新{WorkflowCanvas.KindName(kind)}节点"
-        }, canvas.FreePosition());
+        }, position)
+        {
+            HasDeadline = ShowApprovalDeadlines,
+            SignerKind = kind == WorkflowNodeKind.Countersign ? sources.DefaultSignerKind : null
+        };
         if (selected is { ContinuationRoute: { } route } previous && kind != WorkflowNodeKind.Start)
         {
-            if (node.ContinuationRoute is { } continuation && previous.Links.TryGetValue(route, out var next))
-                node.Links[continuation] = next;
-            if (node.ContinuationRoute is not null || !previous.Links.ContainsKey(route)) previous.Links[route] = node;
+            var output = previous.EnsureOutput(route);
+            if (node.ContinuationRoute is { } continuation && output.To != Guid.Empty)
+                node.EnsureOutput(continuation).To = output.To;
+            if (node.ContinuationRoute is not null || output.To == Guid.Empty) output.To = node.Id;
         }
         workflow.Nodes.Add(node);
-        var ends = workflow.Nodes.Where(candidate => candidate.Kind == WorkflowNodeKind.End).ToArray();
-        if (ends.Length == 1 && kind == WorkflowNodeKind.End)
-            foreach (var approval in workflow.Nodes.Where(candidate => candidate.IsApproval))
-                approval.Links.TryAdd(WorkflowRoute.Reject, ends[0]);
-        else if (ends.Length == 1 && node.IsApproval)
-            node.Links[WorkflowRoute.Reject] = ends[0];
-        PublishWorkflow();
+        if (ShowRejectRoutes && workflow.UniqueEndNode is { } end)
+        {
+            if (kind == WorkflowNodeKind.End)
+            {
+                foreach (var approval in workflow.Nodes.Where(candidate => candidate.IsApproval))
+                {
+                    var reject = approval.EnsureOutput(WorkflowRoute.Reject);
+                    if (reject.To == Guid.Empty) reject.To = node.Id;
+                }
+            }
+            else if (node.IsApproval)
+                node.EnsureOutput(WorkflowRoute.Reject).To = end.Id;
+        }
         selected = node;
+        PublishWorkflow();
         RefreshAll();
     }
 
@@ -578,17 +521,15 @@ public sealed partial class AlderWorkflowEditor : UserControl
     {
         workflow.Nodes.Remove(node);
         foreach (var candidate in workflow.Nodes)
-            foreach (var link in candidate.Links.Where(link => link.Value == node).ToArray())
-                candidate.Links.Remove(link.Key);
+            foreach (var output in candidate.Outputs.Where(output => output.To == node.Id))
+                output.To = Guid.Empty;
         selected = workflow.Nodes.FirstOrDefault();
         PublishWorkflow();
         RefreshAll();
     }
 
     /// <summary>Checks graph completeness against the catalogs currently supplied by the host.</summary>
-    public IReadOnlyList<string> ValidateWorkflow() => workflow.Validate(
-        attached && !catalogRefreshQueued ? sources : ReadAssigneeSources(observeLabels: false),
-        attached && !catalogRefreshQueued ? conditions : ReadConditionCatalog());
+    public IReadOnlyList<string> ValidateWorkflow() => ReadTemplateIssues().Select(issue => issue.Message).ToArray();
 
     /// <summary>Returns the current draft with the latest display labels from the bound catalogs.</summary>
     public AlderWorkflowDefinition GetWorkflow() => WorkflowPersistence.Capture(workflow,
@@ -596,8 +537,12 @@ public sealed partial class AlderWorkflowEditor : UserControl
 
     private void ApplyWorkflow(AlderWorkflowDefinition? definition)
     {
+        advancedCondition = null;
+        inspectedOutput = null;
         workflow = definition is { } value ? WorkflowPersistence.Restore(value) : WorkflowGraph.New();
+        if (attached && !catalogRefreshQueued) sources.RefreshLabels(workflow.Nodes);
         selected = workflow.Nodes.FirstOrDefault(node => node.IsApproval) ?? workflow.StartNode ?? workflow.Nodes.FirstOrDefault();
+        ResetHistory();
         UpdateWorkflowTitle();
         UpdateSaveButton();
         if (!attached) return;
@@ -605,9 +550,11 @@ public sealed partial class AlderWorkflowEditor : UserControl
         RefreshAll();
     }
 
-    private void PublishWorkflow()
+    private void PublishWorkflow(bool recordHistory = true)
     {
+        workflow.ConnectTimeoutEnds();
         var snapshot = WorkflowPersistence.Capture(workflow, sources);
+        if (recordHistory) RecordHistory(snapshot);
         publishing = true;
         try { SetCurrentValue(WorkflowProperty, snapshot); }
         finally { publishing = false; }
@@ -624,46 +571,97 @@ public sealed partial class AlderWorkflowEditor : UserControl
     private void UpdateWorkflowTitle()
     {
         string title = string.IsNullOrWhiteSpace(workflow.Name) ? "未命名流程" : workflow.Name;
+        string? version = workflow.TemplateVersion?.Trim();
+        string? businessProcess = workflow.BusinessProcess?.Trim();
         workflowTitle.Text = title;
-        AlderToolTip.SetTip(workflowTitle, title);
+        workflowVersion.Text = version;
+        workflowVersion.IsVisible = !string.IsNullOrEmpty(version);
+        workflowBusinessProcess.Text = businessProcess;
+        workflowBusinessProcess.IsVisible = !string.IsNullOrEmpty(businessProcess);
+        AlderToolTip.SetTip(workflowTitle, workflowVersion.IsVisible ? $"{title} · {version}" : title);
+        AlderToolTip.SetTip(workflowVersion, workflowVersion.IsVisible ? version : null);
+        AlderToolTip.SetTip(workflowBusinessProcess, workflowBusinessProcess.IsVisible ? businessProcess : null);
     }
 
     private void FitCanvas()
     {
+        if (cancelCanvasFocus is not null) ResetCanvasPaneMotion();
+        FinishCanvasPan();
         fit = true;
-        if (viewport.Bounds.Width <= 0 || viewport.Bounds.Height <= 0) return;
-        SetZoom(Math.Min(1, Math.Min((viewport.Bounds.Width - 14) / WorkflowCanvas.GraphWidth,
-            (viewport.Bounds.Height - 12) / WorkflowCanvas.GraphHeight)));
-        viewport.Offset = default;
+        if (viewport.Bounds.Width <= libraryInset + 14 || viewport.Bounds.Height <= 12) return;
+        SetZoom(Math.Min(1, FitScale()));
+        PositionFittedCanvas();
     }
 
-    private void ChangeZoom(double step) { fit = false; SetZoom(zoom + step); }
+    private void PositionFittedCanvas()
+    {
+        if (viewport.Bounds.Width <= libraryInset + 14 || viewport.Bounds.Height <= 12) return;
+        var center = new Point((viewport.Bounds.Width + libraryInset) / 2, viewport.Bounds.Height / 2);
+        var scaledContentCenter = canvas.ToCanvas(canvas.ContentExtent.Center) * zoom +
+            new Vector(scaledCanvas.Margin.Left, scaledCanvas.Margin.Top);
+        var requested = (Vector)(scaledContentCenter - center);
+        viewport.Offset = requested;
+        SetCanvasPan(viewport.Offset - requested);
+    }
+
+    private double FitScale() => Math.Min((viewport.Bounds.Width - libraryInset - 14) / canvas.ContentExtent.Width,
+        (viewport.Bounds.Height - 12) / canvas.ContentExtent.Height);
+
+    private void ChangeZoom(double scale, Point? anchor = null)
+    {
+        if (viewport.Bounds.Width <= libraryInset + 14 || viewport.Bounds.Height <= 12)
+        {
+            UpdateZoomField();
+            return;
+        }
+        scale = Math.Clamp(scale, Math.Min(.45, FitScale()), (double)zoomField.Maximum);
+        if (scale == zoom)
+        {
+            UpdateZoomField();
+            return;
+        }
+
+        InterruptCanvasFocus();
+        var canvasPoint = anchor is { } pointer ? viewport.TranslatePoint(pointer, canvas) : null;
+        fit = false;
+        SetZoom(scale);
+
+        if (anchor is { } target && canvasPoint is { } point)
+        {
+            // Layout can realign the scaled sheet or clamp its scroll offset at a new zoom.
+            viewport.UpdateLayout();
+            if (canvas.TranslatePoint(point, viewport) is { } position) MoveCanvasBy(target - position);
+        }
+    }
+
     private void SetZoom(double scale)
     {
-        zoom = Math.Clamp(scale, .45, 1.6);
+        zoom = scale;
         scaledCanvas.LayoutTransform = new ScaleTransform(zoom, zoom);
-        zoomLabel.Text = $"{zoom:P0}";
+        UpdateZoomField();
+        overviewSurface?.InvalidateViewport();
     }
 
-    private Control RoutePicker(WorkflowNode from, WorkflowRoute route)
+    private void UpdateZoomField()
     {
-        var candidates = workflow.Nodes.Where(node => node != from &&
-            (route == WorkflowRoute.Reject ? node.Kind == WorkflowNodeKind.End : node.Kind != WorkflowNodeKind.Start)).ToArray();
-        int index = Array.IndexOf(candidates, from.Links.GetValueOrDefault(route));
-        return Picker([route == WorkflowRoute.Reject ? "请选择结束节点" : "请选择节点", .. candidates.Select(node => node.Name)], index + 1, selectedIndex =>
-            Edit(() =>
-            {
-                if (selectedIndex == 0) from.Links.Remove(route);
-                else from.Links[route] = candidates[selectedIndex - 1];
-            }));
+        updatingZoomField = true;
+        try
+        {
+            var value = Math.Clamp((decimal)zoom, zoomField.Minimum, zoomField.Maximum);
+            zoomField.SetCurrentValue(AlderNumberField.ValueProperty, value);
+        }
+        finally { updatingZoomField = false; }
     }
+
+    private Control RoutePicker(WorkflowNode from, WorkflowRoute route) =>
+        OutputTargetPicker(from, route, from.Output(route)?.To ?? Guid.Empty, to => Edit(() => from.EnsureOutput(route).To = to));
 
     private static AlderInput Input(string value, string placeholder, Action<string> onChange, int maxLength = 100)
     {
-        var input = new AlderInput { Text = value, PlaceholderText = placeholder, FullWidth = true, MaxLength = maxLength };
+        var input = new AlderInput { Text = value, PlaceholderText = placeholder, MaxLength = maxLength, FullWidth = true };
         input.PropertyChanged += (_, change) =>
         {
-            if (change.Property == TextBox.TextProperty) onChange(change.GetNewValue<string?>() ?? "");
+            if (change.Property == AlderInput.TextProperty) onChange(change.GetNewValue<string?>() ?? "");
         };
         return input;
     }
@@ -675,31 +673,16 @@ public sealed partial class AlderWorkflowEditor : UserControl
         return picker;
     }
 
-    private static AlderRadioButtonGroup AssigneeKindPicker(WorkflowAssigneeKind? selected, Action<WorkflowAssigneeKind> onChange)
+    private static AlderSegment AssigneeKindPicker(WorkflowAssigneeKind? selected, Action<WorkflowAssigneeKind> onChange)
     {
-        var group = new AlderRadioButtonGroup
-        {
-            Layout = RadioButtonGroupLayout.Grid, Columns = 2, MinColumnWidth = 92, Spacing = 8,
-            Orientation = Orientation.Horizontal
-        };
-        var person = new AlderRadioButtonGroupItem
-        {
-            Content = "人员", Padding = new Thickness(12, 8), IndicatorVerticalAlignment = VerticalAlignment.Center
-        };
-        var role = new AlderRadioButtonGroupItem
-        {
-            Content = "角色", Padding = new Thickness(12, 8), IndicatorVerticalAlignment = VerticalAlignment.Center
-        };
-        AlderChoiceGroup.SetKey(person, nameof(WorkflowAssigneeKind.Person));
-        AlderChoiceGroup.SetKey(role, nameof(WorkflowAssigneeKind.Role));
-        group.Children.Add(person);
-        group.Children.Add(role);
+        var group = new AlderSegment { Size = AlderSegmentSize.Small, HorizontalAlignment = HorizontalAlignment.Left };
+        group.Items.Add(new AlderSegmentItem { Content = "人员", Key = nameof(WorkflowAssigneeKind.Person) });
+        group.Items.Add(new AlderSegmentItem { Content = "角色", Key = nameof(WorkflowAssigneeKind.Role) });
         group.SelectedKey = selected?.ToString();
         group.PropertyChanged += (_, change) =>
         {
-            if (change.Property != AlderRadioButtonGroup.SelectedKeyProperty) return;
-            if (group.SelectedKey == nameof(WorkflowAssigneeKind.Person)) onChange(WorkflowAssigneeKind.Person);
-            else if (group.SelectedKey == nameof(WorkflowAssigneeKind.Role)) onChange(WorkflowAssigneeKind.Role);
+            if (change.Property == AlderSegment.SelectedKeyProperty &&
+                Enum.TryParse<WorkflowAssigneeKind>(group.SelectedKey?.ToString(), out var kind)) onChange(kind);
         };
         return group;
     }
@@ -715,52 +698,66 @@ public sealed partial class AlderWorkflowEditor : UserControl
         host.Content = content;
     }
 
-    private static Control Field(string label, Control input, string? description = null)
+    private static Grid Field(string label, Control input, string? description = null, bool stacked = false, bool showDescription = true)
     {
-        AutomationProperties.SetName(input, label);
-        if (input is AlderPicker picker)
+        var row = new Grid();
+        StyleWorkflowField(input);
+        var caption = new AlderLabel
         {
-            picker.Label = label;
-            picker.Description = description;
-            return picker;
-        }
-
-        var caption = new AlderLabel { Content = label, Target = input };
+            Content = new AccessText { Text = label, TextWrapping = TextWrapping.Wrap },
+            Target = input, FontSize = 11, VerticalAlignment = VerticalAlignment.Center
+        };
+        AutomationProperties.SetName(caption, label);
+        AutomationProperties.SetName(input, label);
         AutomationProperties.SetLabeledBy(input, caption);
-        var panel = new StackPanel { Spacing = 4, Children = { caption, input } };
-        if (description is not null) panel.Children.Add(Text(description, 12, "AlderMuted", wrap: true));
-        return panel;
+        input.VerticalAlignment = VerticalAlignment.Center;
+        row.Children.Add(caption);
+        row.Children.Add(input);
+
+        // Associate the label with the native control that receives keyboard focus.
+        var part = input switch { AlderPicker => "PART_Trigger", AlderNumberField => "PART_TextBox", _ => null };
+        if (part is not null && input is TemplatedControl templated)
+            templated.TemplateApplied += (_, e) =>
+            {
+                var target = e.NameScope.Find<Control>(part) ?? input;
+                caption.Target = target;
+                AutomationProperties.SetLabeledBy(target, caption);
+                if (description is not null) AutomationProperties.SetHelpText(target, description);
+            };
+
+        if (description is not null)
+        {
+            AutomationProperties.SetHelpText(input, description);
+            if (showDescription) row.Children.Add(new AlderDescription { Text = description });
+        }
+        ArrangeField(row, stacked);
+        return row;
+    }
+
+    private static void ArrangeField(Grid row, bool stacked)
+    {
+        var hasHelp = row.Children.Count > 2;
+        row.ColumnSpacing = stacked ? 0 : 9;
+        row.RowSpacing = stacked || hasHelp ? 4 : 0;
+        row.ColumnDefinitions = stacked ? new("*") : new("*,*");
+        if (!stacked) row.ColumnDefinitions[0].MaxWidth = 108;
+        row.RowDefinitions = hasHelp
+            ? new(stacked ? "Auto,Auto,Auto" : "Auto,Auto")
+            : new(stacked ? "Auto,Auto" : "Auto");
+        Grid.SetRow(row.Children[1], stacked ? 1 : 0);
+        Grid.SetColumn(row.Children[1], stacked ? 0 : 1);
+        if (!hasHelp) return;
+        Grid.SetRow(row.Children[2], stacked ? 2 : 1);
+        Grid.SetColumn(row.Children[2], stacked ? 0 : 1);
     }
 
     private static void AddSection(StackPanel body, string title)
     {
         body.Children.Add(Separator());
-        body.Children.Add(Text(title, 14, weight: FontWeight.SemiBold));
+        body.Children.Add(Text(title, 13, weight: FontWeight.SemiBold));
     }
 
-    private static AlderSurface Note(string text, string color = "AlderMuted") =>
-        PanelSurface(Text(text, 12, color, wrap: true), 12, new Thickness(10, 8));
-
-    private static AlderSurface PanelSurface(Control child, double radius = 20, Thickness padding = default, SurfaceVariant variant = SurfaceVariant.Default)
-    {
-        var surface = new AlderSurface
-        {
-            Content = child, Variant = variant, CornerRadius = new CornerRadius(radius), BorderThickness = new Thickness(1), Padding = padding
-        };
-        surface[!Border.BorderBrushProperty] = new DynamicResourceExtension("AlderBorder");
-        return surface;
-    }
-
-    private static Border IconTile(string icon, string fill, string color, double size)
-    {
-        var tile = new Border
-        {
-            Width = size, Height = size, CornerRadius = new CornerRadius(size > 36 ? 13 : 8),
-            Child = Glyph(icon, color, size > 36 ? 21 : 15)
-        };
-        tile[!Border.BackgroundProperty] = new DynamicResourceExtension(fill);
-        return tile;
-    }
+    private static AlderAlert Note(string text) => new() { Description = text, Color = FeedbackColor.Warning };
 
     private static AlderPathIcon Glyph(string key, string color, double size)
     {
@@ -771,13 +768,13 @@ public sealed partial class AlderWorkflowEditor : UserControl
         return icon;
     }
 
-    private AlderButton Action(string label, ButtonVariant variant, string? icon, Action action, bool iconOnly = false)
+    private AlderButton Action(string label, ButtonVariant variant, string? icon, Action? action, bool iconOnly = false)
     {
         var button = new AlderButton { Content = iconOnly ? null : label, Variant = variant, Size = AlderSize.Small, IsIconOnly = iconOnly, VerticalAlignment = VerticalAlignment.Center };
         if (icon is not null) button[!AlderButton.IconProperty] = new DynamicResourceExtension(icon);
         if (label.Length > 0) AutomationProperties.SetName(button, label);
         if (iconOnly) AlderToolTip.SetTip(button, label);
-        button.Click += (_, _) => action();
+        if (action is not null) button.Click += (_, _) => action();
         return button;
     }
 
@@ -837,15 +834,26 @@ public sealed partial class AlderWorkflowEditor : UserControl
 
     private sealed class DotField : Control
     {
+        private const double Pitch = 17;
+        private Vector phase = new(9, 9);
+
         public DotField() => ActualThemeVariantChanged += (_, _) => InvalidateVisual();
+
+        public void SetPhase(Vector offset)
+        {
+            phase = new Vector(Shift(offset.X), Shift(offset.Y));
+            InvalidateVisual();
+        }
+
+        private static double Shift(double offset) => ((9 + offset) % Pitch + Pitch) % Pitch;
 
         public override void Render(DrawingContext context)
         {
             context.FillRectangle(WorkflowCanvas.Brush(this, "WorkflowCanvasBrush"), new Rect(Bounds.Size));
             var dot = WorkflowCanvas.Brush(this, "WorkflowDots");
-            for (int y = 12; y < Bounds.Height; y += 22)
-            for (int x = 12; x < Bounds.Width; x += 22)
-                context.DrawEllipse(dot, null, new Point(x, y), .75, .75);
+            for (double y = phase.Y; y < Bounds.Height; y += Pitch)
+            for (double x = phase.X; x < Bounds.Width; x += Pitch)
+                context.DrawEllipse(dot, null, new Point(x, y), .72, .72);
         }
     }
 }

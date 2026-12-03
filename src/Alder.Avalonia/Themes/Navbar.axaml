@@ -124,6 +124,9 @@
       <Style Selector="^ /template/ Grid#HeaderLayout"><Setter Property="ColumnSpacing" Value="10" /></Style>
     </Style>
     <Style Selector="^[Size=Large]"><Setter Property="HeaderHeight" Value="80" /></Style>
+    <Style Selector="^[Size=Small] /template/ Grid#MenuToggleGlyph">
+      <Setter Property="RenderTransform" Value="scale(0.875)" />
+    </Style>
     <Style Selector="^:backdrop-blur /template/ Panel#HeaderBackdrop"><Setter Property="IsVisible" Value="True" /></Style>
     <Style Selector="^:backdrop-blur /template/ Border#PART_Header"><Setter Property="Background" Value="Transparent" /></Style>
     <Style Selector="^[Position=Static]"><Setter Property="ZIndex" Value="0" /></Style>

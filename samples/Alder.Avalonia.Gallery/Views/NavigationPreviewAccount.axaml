@@ -24,9 +24,9 @@
   <alder:AlderUserMenu x:Name="AccountTrigger" HorizontalAlignment="Stretch"
                       Title="{Binding AccountDisplayName}" TriggerTitle="{Binding Account}" Description="{Binding AccountEmail}"
                       Initials="{Binding AccountMark}" AvatarData="{Binding}" AvatarTemplate="{StaticResource PreviewAccountAvatar}"
-                      ShowAvatarInMenu="{Binding !AccountInNavbarOnly}" Classes.navbar-account-only="{Binding AccountInNavbarOnly}"
+                      Classes.navbar-account-only="{Binding AccountInNavbarOnly}"
                       ShowLabel="{Binding #Account.ShowLabel}" ShowThemeSwitcher="{Binding #Account.ShowThemeSwitcher}"
-                      ShowLogOut="True">
+                      ShowLogOut="True" ShowLogOutSeparator="{Binding AccountInNavbarOnly}">
     <alder:AlderUserMenu.Styles>
       <Style Selector="alder|AlderUserMenu.navbar-account-only">
         <Setter Property="MenuWidth" Value="240" />

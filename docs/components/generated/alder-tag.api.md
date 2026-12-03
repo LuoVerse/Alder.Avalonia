@@ -26,7 +26,7 @@ A compact label with optional icon and removal, selectable when hosted in a tag 
 
 [主题](../../guides/theming.zh-CN.md) · [动效](../../guides/motion.zh-CN.md) · [反馈](../../guides/feedback.zh-CN.md) · [MVVM](../../guides/mvvm-integration.zh-CN.md)
 
-Theme source / 主题源码 · [Tags.axaml](../../../src/Alder.Avalonia/Themes/Tags.axaml)
+Theme source / 主题源码 · [AlderTheme.axaml](../../../src/Alder.Avalonia/Themes/AlderTheme.axaml) · [Tags.axaml](../../../src/Alder.Avalonia/Themes/Tags.axaml)
 
 [Typed templates and page commands](../../guides/template-bindings.md) · [模板类型与页面命令](../../guides/template-bindings.zh-CN.md)
 

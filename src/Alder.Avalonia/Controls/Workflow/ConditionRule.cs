@@ -1,3 +1,4 @@
+using System.Collections.Immutable;
 using System.Globalization;
 
 namespace Alder.Avalonia.Controls;
@@ -14,11 +15,22 @@ public enum WorkflowConditionValueKind
     /// <summary>Compares local dates and times.</summary>
     DateTime,
     /// <summary>Compares text for equality.</summary>
-    Text
+    Text,
+    /// <summary>Selects one or more stable option IDs supplied by the field catalog.</summary>
+    Enum
 }
 
 /// <summary>A field available to condition nodes, identified by the host's stable field key.</summary>
-public sealed record WorkflowConditionOption(string Id, string DisplayName, WorkflowConditionValueKind ValueKind = WorkflowConditionValueKind.Auto);
+public sealed record WorkflowConditionOption(string Id, string DisplayName, WorkflowConditionValueKind ValueKind = WorkflowConditionValueKind.Auto)
+{
+    /// <summary>Optional display unit for this field, such as CNY.</summary>
+    public string? Unit { get; init; }
+    /// <summary>Permitted values for an enum field, supplied by the host.</summary>
+    public ImmutableArray<WorkflowEnumOption> Options { get; init; } = [];
+}
+
+/// <summary>A host-defined enum value with a stable code and a display label.</summary>
+public sealed record WorkflowEnumOption(string Id, string DisplayName);
 
 /// <summary>The operator for a condition rule.</summary>
 public enum WorkflowConditionOperator
@@ -34,13 +46,17 @@ public enum WorkflowConditionOperator
     /// <summary>Equal to.</summary>
     Equal,
     /// <summary>Not equal to.</summary>
-    NotEqual
+    NotEqual,
+    /// <summary>The field is one of the selected enum values.</summary>
+    In
 }
 
 internal sealed record ConditionRule(string? FieldKey, WorkflowConditionValueKind ValueKind, WorkflowConditionOperator Operator, string ExpectedValue)
 {
-    private static readonly WorkflowConditionOperator[] AllOperators = Enum.GetValues<WorkflowConditionOperator>();
+    private static readonly WorkflowConditionOperator[] OrderedOperators = [WorkflowConditionOperator.Greater, WorkflowConditionOperator.AtLeast,
+        WorkflowConditionOperator.Less, WorkflowConditionOperator.AtMost, WorkflowConditionOperator.Equal, WorkflowConditionOperator.NotEqual];
     private static readonly WorkflowConditionOperator[] EqualityOperators = [WorkflowConditionOperator.Equal, WorkflowConditionOperator.NotEqual];
+    private static readonly WorkflowConditionOperator[] EnumOperators = [WorkflowConditionOperator.Equal, WorkflowConditionOperator.NotEqual, WorkflowConditionOperator.In];
     private static readonly string[] TimestampFormats =
     [
         "yyyy-MM-dd HH:mm", "yyyy-MM-dd HH:mm:ss", "yyyy-MM-dd HH:mm:ss.FFFFFFF",
@@ -48,15 +64,37 @@ internal sealed record ConditionRule(string? FieldKey, WorkflowConditionValueKin
     ];
 
     public static ConditionRule Empty { get; } = new(null, WorkflowConditionValueKind.Auto, WorkflowConditionOperator.Equal, "");
-    public IReadOnlyList<WorkflowConditionOperator> Operators => ValueKind == WorkflowConditionValueKind.Text ? EqualityOperators : AllOperators;
-    public bool IsConfigured => FieldKey is not null && TryMatch(ExpectedValue, out _);
+    public ImmutableArray<string> Values { get; init; } = [];
+    public IReadOnlyList<WorkflowConditionOperator> Operators => ValueKind switch
+    {
+        WorkflowConditionValueKind.Text => EqualityOperators,
+        WorkflowConditionValueKind.Enum => EnumOperators,
+        _ => OrderedOperators
+    };
+    public bool IsConfigured
+    {
+        get
+        {
+            if (string.IsNullOrWhiteSpace(FieldKey) || !Operators.Contains(Operator)) return false;
+            if (Operator == WorkflowConditionOperator.In) return !Values.IsDefaultOrEmpty && Values.All(id => !string.IsNullOrWhiteSpace(id));
+            var value = ExpectedValue.Trim();
+            if (value.Length == 0) return false;
+            return ResolveKind(value) switch
+            {
+                WorkflowConditionValueKind.Number => TryNumber(value, out _),
+                WorkflowConditionValueKind.Duration => TryDuration(value, out _),
+                WorkflowConditionValueKind.DateTime => TryTimestamp(value, out _),
+                _ => EqualityOperators.Contains(Operator)
+            };
+        }
+    }
 
     public static ConditionRule For(WorkflowConditionOption option) => new(option.Id, option.ValueKind, WorkflowConditionOperator.Equal, "");
 
     public bool TryMatch(string? actual, out bool matches)
     {
         matches = false;
-        if (string.IsNullOrWhiteSpace(actual) || string.IsNullOrWhiteSpace(ExpectedValue) || !Operators.Contains(Operator))
+        if (ValueKind == WorkflowConditionValueKind.Enum || string.IsNullOrWhiteSpace(actual) || string.IsNullOrWhiteSpace(ExpectedValue) || !Operators.Contains(Operator))
             return false;
 
         var left = actual.Trim();
@@ -103,8 +141,9 @@ internal sealed record ConditionRule(string? FieldKey, WorkflowConditionValueKin
         return WorkflowConditionValueKind.Text;
     }
 
-    private static bool TryNumber(string value, out decimal number) =>
-        decimal.TryParse(value, NumberStyles.AllowLeadingSign | NumberStyles.AllowDecimalPoint, CultureInfo.InvariantCulture, out number);
+    internal static bool TryNumber(string value, out decimal number) =>
+        decimal.TryParse(value, NumberStyles.AllowLeadingSign | NumberStyles.AllowDecimalPoint, CultureInfo.InvariantCulture, out number) &&
+        !value.Contains('\0');
 
     private static bool TryDuration(string value, out decimal hours)
     {
@@ -133,10 +172,6 @@ internal sealed record ConditionRule(string? FieldKey, WorkflowConditionValueKin
         _ => "输入数字、时长、日期时间或文本"
     };
 
-    public string DescribeBranch(bool matches) => !IsConfigured
-        ? (matches ? "满足条件" : "不满足条件")
-        : $"{Symbol(matches ? Operator : Complement(Operator))} {ExpectedValue.Trim()}";
-
     public static string OperatorName(WorkflowConditionOperator comparison)
     {
         var label = comparison switch
@@ -146,6 +181,7 @@ internal sealed record ConditionRule(string? FieldKey, WorkflowConditionValueKin
             WorkflowConditionOperator.Less => "小于",
             WorkflowConditionOperator.AtMost => "小于等于",
             WorkflowConditionOperator.Equal => "等于",
+            WorkflowConditionOperator.In => "属于集合",
             _ => "不等于"
         };
         return $"{label}（{Symbol(comparison)}）";
@@ -158,16 +194,8 @@ internal sealed record ConditionRule(string? FieldKey, WorkflowConditionValueKin
         WorkflowConditionOperator.Less => "<",
         WorkflowConditionOperator.AtMost => "≤",
         WorkflowConditionOperator.Equal => "=",
+        WorkflowConditionOperator.In => "∈",
         _ => "≠"
     };
 
-    private static WorkflowConditionOperator Complement(WorkflowConditionOperator comparison) => comparison switch
-    {
-        WorkflowConditionOperator.Greater => WorkflowConditionOperator.AtMost,
-        WorkflowConditionOperator.AtLeast => WorkflowConditionOperator.Less,
-        WorkflowConditionOperator.Less => WorkflowConditionOperator.AtLeast,
-        WorkflowConditionOperator.AtMost => WorkflowConditionOperator.Greater,
-        WorkflowConditionOperator.Equal => WorkflowConditionOperator.NotEqual,
-        _ => WorkflowConditionOperator.Equal
-    };
 }

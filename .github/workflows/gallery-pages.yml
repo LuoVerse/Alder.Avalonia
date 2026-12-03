@@ -98,6 +98,6 @@ jobs:
           persist-credentials: false
       - name: Follow the public index through the example sources
         run: |
-          version=2.0.3
+          version=$(python3 -c 'import xml.etree.ElementTree as ET; print(ET.parse("Directory.Build.props").findtext(".//Version"))')
           if [[ "$GITHUB_REF_TYPE" == tag ]]; then version="${GITHUB_REF_NAME#v}"; fi
           python3 tools/verify_published_docs.py https://luoverse.github.io/Alder.Avalonia/ --version "$version"

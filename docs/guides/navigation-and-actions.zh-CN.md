@@ -20,7 +20,9 @@
 
 将 `AlderUserMenu` 放在 `AlderSidebar.Footer`，也适用于 `AlderAppLayout` 内的侧栏或侧栏模板。侧栏主题在入口上方添加分隔线，尾部复用 InlineSelect 图标。弹层宽 188 DIP，优先在按钮右侧打开并对齐底边。空间不足时，弹层翻转并保留 `MenuGap`。
 
-内置 `AlderSegment` 提供浅色、深色和跟随系统三种选项。双向绑定 `ThemeMode` 可保存用户偏好。默认 `AutoApplyTheme="True"` 会更新应用和所属窗口。由宿主或局部 `ThemeVariantScope` 管理主题时设置 `AutoApplyTheme="False"`。设置 `ShowThemeSwitcher="False"` 可隐藏主题切换。切换主题后菜单保持打开。[Sidebar 示例](../../samples/Alder.Avalonia.Gallery/Views/SidebarBindingExample.axaml) · [AppLayout 示例](../../samples/Alder.Avalonia.Gallery/Views/AppLayoutExample.axaml)
+内置 `AlderSegment` 紧接在头像和账号信息下方。选择浅色、深色或跟随系统后，弹层保持打开。双向绑定 `ThemeMode` 可保存主题偏好。默认的 `AutoApplyTheme="True"` 会更新应用和所属窗口的主题。由宿主或局部 `ThemeVariantScope` 管理主题时，设置 `AutoApplyTheme="False"`。设置 `ShowThemeSwitcher="False"` 可隐藏主题切换器。
+
+自定义操作通过 `Items` 或 `ItemsSource` 提供，在弹层中部滚动。`ShowLogOut` 默认为 `False`。设置 `ShowLogOut="True"` 后，内置退出按钮固定在弹层底部，即使没有自定义操作也会显示。可绑定 `LogOutCommand` 和可选的 `LogOutCommandParameter`，或处理 `LogOutRequested` 事件。通过 `LogOutText` 可修改按钮文案。[Sidebar 示例](../../samples/Alder.Avalonia.Gallery/Views/SidebarBindingExample.axaml) · [AppLayout 示例](../../samples/Alder.Avalonia.Gallery/Views/AppLayoutExample.axaml)
 
 ## 紧凑工作区页签
 

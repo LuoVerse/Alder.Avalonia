@@ -30,10 +30,13 @@ Defaults and binding modes come from Avalonia registration, before theme or styl
 
 | Property / 属性 | Type / 类型 | Access / 访问 | Default / 默认值 | Binding / 绑定 | Notes / 说明 |
 | --- | --- | --- | --- | --- | --- |
+| `BandEdges` | [`ReportBandEdges`](report-band-edges.api.md) | Init | — | — | Header and footer edges as fractions of the printable height. |
 | `Description` | `string` | Init | — | — | Optional description below the title. |
+| `EffectiveMargins` | [`ReportPageMargins`](report-page-margins.api.md) | Read-only | — | — | The resolved per-edge insets, including those supplied by legacy uniform-margin templates. |
 | `Elements` | [`ImmutableArray<ReportElement>`](report-element.api.md) | Init | — | — | Elements in back-to-front order. |
 | `Landscape` | `bool` | Init | — | — | Uses the long edge as the page width. |
 | `MarginMm` | `double` | Init | — | — | Inset on all four sides in millimetres. |
+| `Margins` | [`ReportPageMargins?`](report-page-margins.api.md) | Init | — | — | Independent page margins in millimetres. When omitted, MarginMm applies to each edge. |
 | `Name` | `string` | Init | — | — | Template title displayed by the editor. |
 | `Paper` | `string` | Init | — | — | Paper format, one of A4, A5 or Letter. |
 | `Version` | `int` | Init | — | — | Current file format version. |
@@ -43,6 +46,8 @@ Defaults and binding modes come from Avalonia registration, before theme or styl
 | Signature / 签名 | Notes / 说明 |
 | --- | --- |
 | [`AlderReportDocument <Clone>$()`](alder-report-document.api.md) | — |
+| `AlderReportDocument WithMargins(ReportPageMargins margins)` · [`AlderReportDocument`](alder-report-document.api.md) · [`ReportPageMargins`](report-page-margins.api.md) | Changes the printable area, keeping detached band edges in place where space permits. |
+| [`AlderReportDocument WithPaper(string paper, bool landscape)`](alder-report-document.api.md) | Changes paper size and orientation, fitting existing margins to the available paper. |
 | [`bool Equals(AlderReportDocument? other)`](alder-report-document.api.md) | — |
 | [`static AlderReportDocument FromJson(string json)`](alder-report-document.api.md) | Reads and validates a versioned report template. |
 | `string ToJson()` | Writes a versioned template without including runtime data. |

@@ -32,7 +32,7 @@
                             FontSize="{TemplateBinding FontSize}" Padding="10,0"
                             AutomationProperties.Name="{TemplateBinding PreviousText}" alder:AlderToolTip.Tip="{TemplateBinding PreviousText}">
                 <StackPanel Orientation="Horizontal" Spacing="6">
-                  <alder:AlderPathIcon Data="{TemplateBinding PreviousIcon}" Width="{TemplateBinding NavigationIconSize}"
+                  <alder:AlderPathIcon Name="PreviousGlyph" Data="{TemplateBinding PreviousIcon}" Width="{TemplateBinding NavigationIconSize}"
                                        Height="{TemplateBinding NavigationIconSize}" VerticalAlignment="Center" />
                   <alder:AlderTextBlock Name="PreviousLabel" Text="{TemplateBinding PreviousText}"
                                         IsVisible="{TemplateBinding ShowNavigationLabels}" VerticalAlignment="Center" />
@@ -46,7 +46,7 @@
                 <StackPanel Orientation="Horizontal" Spacing="6">
                   <alder:AlderTextBlock Name="NextLabel" Text="{TemplateBinding NextText}"
                                         IsVisible="{TemplateBinding ShowNavigationLabels}" VerticalAlignment="Center" />
-                  <alder:AlderPathIcon Data="{TemplateBinding NextIcon}" Width="{TemplateBinding NavigationIconSize}"
+                  <alder:AlderPathIcon Name="NextGlyph" Data="{TemplateBinding NextIcon}" Width="{TemplateBinding NavigationIconSize}"
                                        Height="{TemplateBinding NavigationIconSize}" VerticalAlignment="Center" />
                 </StackPanel>
               </alder:AlderButton>
@@ -61,6 +61,10 @@
     <Style Selector="^:wide-summary[NavigationAlignment=Left] /template/ Border#NavigationFrame"><Setter Property="HorizontalAlignment" Value="Right" /></Style>
     <Style Selector="^[Size=Small]">
       <Setter Property="FontSize" Value="12" />
+      <Style Selector="^ /template/ alder|AlderPathIcon#PreviousGlyph, ^ /template/ alder|AlderPathIcon#NextGlyph">
+        <!-- Keep the icon slot reserved when navigation labels contribute to the button width. -->
+        <Setter Property="RenderTransform" Value="scale(0.875)" />
+      </Style>
       <Style Selector="^ /template/ alder|AlderButton#PART_Previous, ^ /template/ alder|AlderButton#PART_Next">
         <Setter Property="Height" Value="28" /><Setter Property="Padding" Value="8,0" />
       </Style>

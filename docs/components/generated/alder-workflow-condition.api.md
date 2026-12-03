@@ -12,13 +12,13 @@ A comparison against a field from the host's condition catalog.
 
 Related scenarios
 
-- **Edit workflow structure and branches** Use `AlderWorkflowEditor` for steps, approvals, and branching. Keep the workflow definition and validation in the app. Use `AlderStepper` when users simply move through predefined steps. [Scenario guide](../../scenarios/data-and-content.md)
+- **Edit workflow structure and branches** Use `AlderWorkflowEditor` to design and check templates with approval, copy, and conditional nodes. Bind `SaveCommand` to store a draft in the host. The host resolves assignees and executes the workflow. Use `AlderStepper` when users simply move through predefined steps. [Scenario guide](../../scenarios/data-and-content.md)
 
 ### 简体中文
 
 相关选型
 
-- **编辑流程结构和分支** 编辑步骤、审批和分支用 `AlderWorkflowEditor`。流程定义和校验由应用保存。用户只需沿固定步骤推进时用 `AlderStepper`。 [选型指南](../../scenarios/data-and-content.zh-CN.md)
+- **编辑流程结构和分支** 用 `AlderWorkflowEditor` 设计和检查包含审批、抄送和条件分支的模板。通过 `SaveCommand` 将草稿保存到宿主。宿主负责解析审批对象和执行流程。用户只需沿固定步骤推进时用 `AlderStepper`。 [选型指南](../../scenarios/data-and-content.zh-CN.md)
 
 ## Gallery examples / Gallery 示例
 
@@ -35,9 +35,10 @@ Defaults and binding modes come from Avalonia registration, before theme or styl
 | Property / 属性 | Type / 类型 | Access / 访问 | Default / 默认值 | Binding / 绑定 | Notes / 说明 |
 | --- | --- | --- | --- | --- | --- |
 | `FieldKey` | `string?` | Init | — | — | The stable key of the request field. |
-| `Operator` | [`WorkflowConditionOperator`](../enums.md#workflowconditionoperator) | Init | — | — | The comparison operation. Values / 取值 `Greater`, `AtLeast`, `Less`, `AtMost`, `Equal`, `NotEqual`. |
+| `Operator` | [`WorkflowConditionOperator`](../enums.md#workflowconditionoperator) | Init | — | — | The comparison operation. Values / 取值 `Greater`, `AtLeast`, `Less`, `AtMost`, `Equal`, `NotEqual`, `In`. |
 | `Value` | `string` | Init | — | — | The comparison value in text form. |
-| `ValueKind` | [`WorkflowConditionValueKind`](../enums.md#workflowconditionvaluekind) | Init | — | — | How the input and expected values are interpreted. Values / 取值 `Auto`, `Number`, `Duration`, `DateTime`, `Text`. |
+| `ValueKind` | [`WorkflowConditionValueKind`](../enums.md#workflowconditionvaluekind) | Init | — | — | How the input and expected values are interpreted. Values / 取值 `Auto`, `Number`, `Duration`, `DateTime`, `Text`, `Enum`. |
+| `Values` | `ImmutableArray<string>` | Init | — | — | Stable enum option IDs for a set comparison. |
 
 ## Declared methods and constructors / 声明的方法与构造器
 
@@ -45,6 +46,6 @@ Defaults and binding modes come from Avalonia registration, before theme or styl
 | --- | --- |
 | [`AlderWorkflowCondition <Clone>$()`](alder-workflow-condition.api.md) | — |
 | [`bool Equals(AlderWorkflowCondition? other)`](alder-workflow-condition.api.md) | — |
-| `bool TryMatch(string? actual, out bool matches)` | Evaluates the comparison. Returns false when either value cannot be interpreted for the requested operation. |
+| `bool TryMatch(string? actual, out bool matches)` | Legacy scalar comparison helper for the original number, duration, timestamp and text formats. Hosts interpret branch groups and enums. |
 | `new AlderWorkflowCondition(WorkflowConditionOperator Operator, string? FieldKey, WorkflowConditionValueKind ValueKind, string Value)` · [`WorkflowConditionOperator`](../enums.md#workflowconditionoperator) · [`WorkflowConditionValueKind`](../enums.md#workflowconditionvaluekind) | — |
 | `void Deconstruct(out WorkflowConditionOperator Operator, out string? FieldKey, out WorkflowConditionValueKind ValueKind, out string Value)` · [`WorkflowConditionOperator`](../enums.md#workflowconditionoperator) · [`WorkflowConditionValueKind`](../enums.md#workflowconditionvaluekind) | — |

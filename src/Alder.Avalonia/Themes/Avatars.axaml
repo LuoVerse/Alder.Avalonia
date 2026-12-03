@@ -44,7 +44,7 @@
                      IsVisible="{CompiledBinding !#Portrait.IsVisible}">
                 <Border Padding="{TemplateBinding GroupFallbackInset}" IsVisible="{TemplateBinding IsFallbackVisible}">
                   <Panel>
-                    <alder:AlderPathIcon Width="14" Height="14" HorizontalAlignment="Center" VerticalAlignment="Center"
+                    <alder:AlderPathIcon Name="FallbackGlyph" Width="14" Height="14" HorizontalAlignment="Center" VerticalAlignment="Center"
                               Foreground="{TemplateBinding Foreground}" Data="{DynamicResource AlderIconAvatarPerson}"
                               IsVisible="{CompiledBinding !#FallbackContent.IsVisible}" />
                     <ContentPresenter Name="FallbackContent" Content="{TemplateBinding Fallback}" ContentTemplate="{TemplateBinding FallbackTemplate}"
@@ -77,6 +77,9 @@
     <Style Selector="^[Size=Large]">
       <Setter Property="Width" Value="48" /><Setter Property="Height" Value="48" />
       <Setter Property="CornerRadius" Value="24" /><Setter Property="FontSize" Value="16" />
+    </Style>
+    <Style Selector="^[Size=Small] /template/ alder|AlderPathIcon#FallbackGlyph">
+      <Setter Property="Width" Value="12" /><Setter Property="Height" Value="12" />
     </Style>
     <Style Selector="^[Color=Accent]"><Setter Property="Foreground" Value="{DynamicResource AlderSoftInk}" /></Style>
     <Style Selector="^[Color=Success]"><Setter Property="Foreground" Value="{DynamicResource AlderAvatarSuccessInk}" /></Style>

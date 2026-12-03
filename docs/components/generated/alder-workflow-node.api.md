@@ -12,13 +12,13 @@ One node in a workflow, with the settings that apply to its kind.
 
 Related scenarios
 
-- **Edit workflow structure and branches** Use `AlderWorkflowEditor` for steps, approvals, and branching. Keep the workflow definition and validation in the app. Use `AlderStepper` when users simply move through predefined steps. [Scenario guide](../../scenarios/data-and-content.md)
+- **Edit workflow structure and branches** Use `AlderWorkflowEditor` to design and check templates with approval, copy, and conditional nodes. Bind `SaveCommand` to store a draft in the host. The host resolves assignees and executes the workflow. Use `AlderStepper` when users simply move through predefined steps. [Scenario guide](../../scenarios/data-and-content.md)
 
 ### 简体中文
 
 相关选型
 
-- **编辑流程结构和分支** 编辑步骤、审批和分支用 `AlderWorkflowEditor`。流程定义和校验由应用保存。用户只需沿固定步骤推进时用 `AlderStepper`。 [选型指南](../../scenarios/data-and-content.zh-CN.md)
+- **编辑流程结构和分支** 用 `AlderWorkflowEditor` 设计和检查包含审批、抄送和条件分支的模板。通过 `SaveCommand` 将草稿保存到宿主。宿主负责解析审批对象和执行流程。用户只需沿固定步骤推进时用 `AlderStepper`。 [选型指南](../../scenarios/data-and-content.zh-CN.md)
 
 ## Gallery examples / Gallery 示例
 
@@ -34,16 +34,22 @@ Defaults and binding modes come from Avalonia registration, before theme or styl
 
 | Property / 属性 | Type / 类型 | Access / 访问 | Default / 默认值 | Binding / 绑定 | Notes / 说明 |
 | --- | --- | --- | --- | --- | --- |
+| `ApprovalCategory` | `string?` | Init | — | — | Optional approval category metadata retained for existing workflow definitions. |
+| `ApprovalObject` | [`AlderWorkflowApprovalObject?`](alder-workflow-approval-object.api.md) | Read-only | — | — | The selected user's or role's ID and display name for a single approval. |
+| `ApprovalType` | [`WorkflowApprovalType?`](../enums.md#workflowapprovaltype) | Read-only | — | — | The directory shared by the approval node's selected objects. Values / 取值 `User`, `Role`. |
 | `Assignee` | [`AlderWorkflowAssignee?`](alder-workflow-assignee.api.md) | Init | — | — | The selection for a single approval node. |
-| `Condition` | [`AlderWorkflowCondition?`](alder-workflow-condition.api.md) | Init | — | — | The rule for a condition node. |
+| `Condition` | [`AlderWorkflowCondition?`](alder-workflow-condition.api.md) | Init | — | — | The first comparison on the first matching output, for compatibility with single-rule definitions. |
 | `CopyRecipientKind` | [`WorkflowAssigneeKind?`](../enums.md#workflowassigneekind) | Init | — | — | The directory used by a copy node. Values / 取值 `Role`, `Person`. |
 | `CopyRecipients` | [`ImmutableArray<AlderWorkflowAssignee>`](alder-workflow-assignee.api.md) | Init | — | — | Recipients selected for a copy node. |
+| `CopyTiming` | [`WorkflowCopyTiming?`](../enums.md#workflowcopytiming) | Init | — | — | When the host sends this copy notification. An absent setting uses OnArrival. Values / 取值 `OnArrival`, `AfterPreviousNode`. |
 | `Deadline` | [`AlderWorkflowDeadline?`](alder-workflow-deadline.api.md) | Init | — | — | The deadline settings for an approval node. |
+| `Description` | `string?` | Init | — | — | An optional description of the node in the design. |
 | `Id` | `Guid` | Init | — | — | The stable node identifier used by edges. |
 | `Kind` | [`WorkflowNodeKind`](../enums.md#workflownodekind) | Init | — | — | The node's role in the graph. Values / 取值 `Start`, `SingleApproval`, `Countersign`, `Condition`, `Copy`, `End`. |
 | `LegacyRecipients` | `string?` | Init | — | — | An unresolved free-text recipient list from an older definition. |
 | `Name` | `string` | Init | — | — | The node's display name. |
-| `Signers` | [`ImmutableArray<AlderWorkflowAssignee>`](alder-workflow-assignee.api.md) | Init | — | — | The individual signers of a countersign node. |
+| `SignerKind` | [`WorkflowAssigneeKind?`](../enums.md#workflowassigneekind) | Init | — | — | The countersignature directory, including when the draft has no selected signers. Values / 取值 `Role`, `Person`. |
+| `Signers` | [`ImmutableArray<AlderWorkflowAssignee>`](alder-workflow-assignee.api.md) | Init | — | — | References from the selected countersignature directory. Each role is stored as a single reference. |
 | `X` | `double` | Init | — | — | The horizontal canvas position in DIPs. |
 | `Y` | `double` | Init | — | — | The vertical canvas position in DIPs. |
 

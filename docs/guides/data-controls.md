@@ -10,6 +10,10 @@ Use `AlderReportDesign` to edit a paginated template. Bind `Document` two-way to
 
 Element bounds are fractions of the area inside the paper margins. `ReportBand` groups the header, body and footer. Field values address the root data, table values address a collection, and `ReportColumn.Path` resolves relative to each row. Choose A4, A5 or Letter, set orientation and margins in millimetres, then preview pagination. [API](../components/generated/alder-report-design.api.md) · [Dispatch template, data and bindings](../components/examples/report-design.md)
 
+Use **Page layout** to set the four margins individually, or call `document.WithMargins(new ReportPageMargins(left, top, right, bottom))` with millimetres. Existing templates use `MarginMm` as the default for all four sides. The vertical ruler has two handles for the header and two for the footer. Drag either edge to the other to collapse that band to 0 mm. Its elements stay in the template, are hidden in the canvas and preview, and reappear when you drag the edges apart.
+
+Select a table to drag its row and column dividers, or use F6 to select a divider and the arrow keys to adjust it. The optional `RowWeights` entries give the relative heights of the header and successive row positions on each page. Omitted entries default to 1. The inspector displays font size in points and the template stores `FontSize` in DIPs, so 16.5 pt is 22 DIPs.
+
 ## Tree checks and on-demand children
 
 Enable `ShowCheckBoxes` and bind `CheckedKeys` two-way. Checking a node or pressing Space on a focused row operates independently of `SelectedItem`. Supply a unique stable `NodeKeySelector` and use `ChildrenSelector` to expose known children even when collapsed. Set `CascadeChecks` to false for independent checks.
