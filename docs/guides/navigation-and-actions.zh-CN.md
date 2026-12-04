@@ -145,7 +145,7 @@ static async Task<bool> ConfirmAsync(Control owner)
 
 用 `AlderRadialMenuItem` 定义一组短操作。使用标准按钮的 `Command` 和 `CommandParameter`，`Icon` 可接收几何图形或图标控件。操作来自视图模型时可绑定 `ItemsSource` 和 `ItemTemplate`。通过 `OpenLabel` 和 `CloseLabel` 设置本地化名称。
 
-`OpenDuration` 接受非负 `TimeSpan`，默认 600 毫秒。设为零可立即展开，也可绑定应用设置。修改在下一次展开生效。菜单顺时针旋出、逆时针旋回。完全展开后收起用时 480 毫秒。`AlderMotion.Reduced` 会跳过开合过渡。
+`OpenDuration` 接受非负 `TimeSpan`，默认 600 毫秒。设为零可立即展开，也可绑定应用设置。修改在下一次展开生效。菜单顺时针旋出、逆时针旋回。完全展开后收起用时 480 毫秒。中心按钮回到触发位置时持续显示底色。`AlderMotion.Reduced` 会跳过开合过渡。
 
 `IsOpen` 默认双向绑定。方向键在可用操作间循环，Enter 或空格执行当前操作，Esc 关闭浮层。点击高亮仅用于当次反馈。当前工具等业务状态由视图模型保存。
 

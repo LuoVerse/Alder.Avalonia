@@ -145,7 +145,7 @@ static async Task<bool> ConfirmAsync(Control owner)
 
 Add `AlderRadialMenuItem` entries for a compact group of actions. Use the standard button `Command` and `CommandParameter`, and set `Icon` to a geometry or an icon control. Use `ItemsSource` and `ItemTemplate` when the action list comes from a view model. Set `OpenLabel` and `CloseLabel` for localized names.
 
-`OpenDuration` is a non-negative `TimeSpan` and defaults to 600 ms. Set it to zero to open immediately, or bind it to an application setting. A change applies on the next opening. The menu rotates clockwise as it expands and counterclockwise as it closes. Closing a fully open menu takes 480 ms. `AlderMotion.Reduced` skips both transitions.
+`OpenDuration` is a non-negative `TimeSpan` and defaults to 600 ms. Set it to zero to open immediately, or bind it to an application setting. A change applies on the next opening. The menu rotates clockwise as it expands and counterclockwise as it closes. Closing a fully open menu takes 480 ms. The center button keeps its solid surface as it returns to the trigger. `AlderMotion.Reduced` skips both transitions.
 
 `IsOpen` binds two-way. Arrow keys cycle through enabled actions, Enter or Space invokes the focused action, and Esc dismisses the overlay. Action confirmation is transient. Keep any active tool or other application state in the view model.
 

@@ -8,7 +8,7 @@ Read the scenario guide first when the request describes a page or workflow. Fol
 
 ## Component integration
 
-- [Radial Menu commands and opening duration](docs/guides/navigation-and-actions.md#radial-menu) · [放射菜单的命令与展开时长](docs/guides/navigation-and-actions.zh-CN.md#放射菜单)
+- [Radial Menu commands and open/close motion](docs/guides/navigation-and-actions.md#radial-menu) · [放射菜单的命令与开合动效](docs/guides/navigation-and-actions.zh-CN.md#放射菜单)
 
 - [Workflow editor binding and JSON](samples/Alder.Avalonia.WorkflowPrototype/README.md) · [工作流编辑器绑定与 JSON](samples/Alder.Avalonia.WorkflowPrototype/README.zh-CN.md) · [Gallery sources](docs/components/examples/workflow-editor.md)
 - [AI conversation integration and streaming](docs/guides/chat-and-markdown.md) · [AI 对话接入与流式输出](docs/guides/chat-and-markdown.zh-CN.md)
@@ -17,7 +17,7 @@ Read the scenario guide first when the request describes a page or workflow. Fol
 - [Compact workspace tabs](docs/guides/navigation-and-actions.md#compact-workspace-tabs)
 - [Required-field validation](docs/components/alder-form.api.md) · [Paged selection and removable tags](docs/guides/forms.md#paged-search-and-persistent-selection)
 - [Checked trees and on-demand children](docs/guides/data-controls.md#tree-checks-and-on-demand-children)
-- [2.1.0 changes and distribution](docs/releases/2.1.0.md) · [简体中文发布说明](docs/releases/2.1.0.zh-CN.md)
+- [2.1.1 changes and distribution](docs/releases/2.1.1.md) · [简体中文发布说明](docs/releases/2.1.1.zh-CN.md)
 
 ## Start here
 

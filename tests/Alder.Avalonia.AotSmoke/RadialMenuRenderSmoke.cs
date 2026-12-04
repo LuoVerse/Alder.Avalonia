@@ -4,6 +4,8 @@ using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Headless;
 using Avalonia.Input;
+using Avalonia.Layout;
+using Avalonia.Media;
 using Avalonia.Media.Imaging;
 using Avalonia.Styling;
 using Avalonia.Threading;
@@ -18,7 +20,9 @@ internal static class RadialMenuRenderSmoke
     {
         Verify(ThemeVariant.Light, 1.5, 540);
         Verify(ThemeVariant.Dark, 2, 300);
-        Console.WriteLine("Radial Menu action, shadow, and reopening render checks passed.");
+        VerifyCloseFace(ThemeVariant.Light, 1.5, 540, HorizontalAlignment.Center);
+        VerifyCloseFace(ThemeVariant.Dark, 2, 300, HorizontalAlignment.Left);
+        Console.WriteLine("Radial Menu action, shadow, reopening, and close transition render checks passed.");
     }
 
     private static void Verify(ThemeVariant theme, double scale, int width)
@@ -57,6 +61,54 @@ internal static class RadialMenuRenderSmoke
             var reopened = Pixel(window, face, scale);
             Check(Math.Abs(Lightness(first) - Lightness(reopened)) <= 2 && Math.Abs(first.Blue - reopened.Blue) <= 2,
                 $"Reopening must restore the action's resting color. First {first}, reopened {reopened}.");
+        }
+        finally { window.Close(); }
+    }
+
+    private static void VerifyCloseFace(ThemeVariant theme, double scale, int width, HorizontalAlignment alignment)
+    {
+        var menu = new AlderRadialMenu
+        {
+            OpenDuration = TimeSpan.Zero,
+            HorizontalAlignment = alignment,
+            Margin = new Thickness(20, 0, 20, 0),
+            Items = { "Select", "Brush", "Eraser", "Hand", "Zoom", "Eyedropper" },
+        };
+        var background = new SolidColorBrush(Color.Parse("#657386"));
+        var content = new Border { Background = background, Child = menu };
+        var window = new AlderTestWindow { Width = width, Height = 420, Content = content, RequestedThemeVariant = theme };
+        window.Show();
+        window.SetRenderScaling(scale);
+        try
+        {
+            Pump(window);
+            var trigger = menu.GetVisualDescendants().OfType<Control>().Single(part => part.Name == "PART_Trigger");
+            var face = trigger.TranslatePoint(new Point(56, 30), window)!.Value;
+            window.MouseMove(new Point(4, 4));
+            var restingFace = Pixel(window, face, scale);
+            Check(Math.Abs(Lightness(restingFace) - Lightness(new SKColor(101, 115, 134))) > 30,
+                "The test backdrop must make a fading button face visible.");
+            menu.IsOpen = true;
+            Wait(window, () => trigger.Opacity == 0 && menu.ContainerFromIndex(1) is { Opacity: 1 });
+            var tray = window.GetVisualDescendants().OfType<Border>().Single(part => part.Name == "PART_Tray");
+            if (alignment == HorizontalAlignment.Center)
+            {
+                var close = window.GetVisualDescendants().OfType<Control>().Single(part => part.Name == "PART_Close");
+                Click(window, close.TranslatePoint(new Rect(close.Bounds.Size).Center, window)!.Value);
+                window.MouseMove(new Point(4, 4));
+                Check(!menu.IsOpen, "Clicking the popup hub starts the closing transition.");
+            }
+            else menu.IsOpen = false;
+            Wait(window, () => tray.Opacity <= .10);
+            Check(tray.IsAttachedToVisualTree() && tray.Opacity > 0, "Sample the closing frame before the popup detaches.");
+            var closingFace = Pixel(window, face, scale);
+            Check(Math.Abs(Lightness(restingFace) - Lightness(closingFace)) < 8,
+                $"{theme.Key} / {scale}x: button fill flashed during the closing handoff. Resting {restingFace}, closing {closingFace}.");
+            Wait(window, () => !tray.IsAttachedToVisualTree());
+            Check(trigger.Opacity == 1, "The original trigger is visible after the popup closes.");
+            var restoredFace = Pixel(window, face, scale);
+            Check(Math.Abs(Lightness(restingFace) - Lightness(restoredFace)) < 2,
+                "The trigger surface returns to its resting fill when the popup detaches.");
         }
         finally { window.Close(); }
     }

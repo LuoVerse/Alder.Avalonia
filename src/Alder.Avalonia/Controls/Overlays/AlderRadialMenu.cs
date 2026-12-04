@@ -53,6 +53,7 @@ public sealed class AlderRadialMenu : ItemsControl
     private readonly ScaleTransform trayScale = new();
     private readonly RotateTransform glyphTurn = new();
     private readonly TranslateTransform glyphOffset = new();
+    private readonly ScaleTransform closeScale = new();
     private readonly TranslateTransform closeOffset = new();
     private AlderButton? trigger;
     private AlderButton? close;
@@ -131,7 +132,7 @@ public sealed class AlderRadialMenu : ItemsControl
         if (e.NameScope.Find<Control>("PART_CloseGlyph") is { } glyph)
             glyph.RenderTransform = new TransformGroup { Children = { glyphTurn, glyphOffset } };
         if (tray is not null) tray.RenderTransform = trayScale;
-        if (close is not null) close.RenderTransform = closeOffset;
+        if (close is not null) close.RenderTransform = new TransformGroup { Children = { closeScale, closeOffset } };
         if (trigger is null || popup is null || surface is null) return;
         trigger.Click += OpenClicked;
         trigger.AddHandler(PointerPressedEvent, OnPointer, RoutingStrategies.Tunnel);
@@ -218,6 +219,7 @@ public sealed class AlderRadialMenu : ItemsControl
         progress = from = destination = 0;
         durationMs = 0;
         entering = true;
+        if (close is not null) close.Opacity = 0;
         FitViewport();
         Draw();
         StartTracking();
@@ -265,6 +267,8 @@ public sealed class AlderRadialMenu : ItemsControl
         {
             if (surface is not { IsArrangeValid: true, Bounds.Width: > 0 } || !surface.IsAttachedToVisualTree()) return;
             entering = false;
+            // Swap the hub visuals together. The popup hub stays painted until PopupClosed reveals the trigger.
+            if (close is not null) close.ClearValue(OpacityProperty);
             if (trigger is not null) trigger.Opacity = 0;
             StartMotion(true, OpenDuration);
             QueueInitialFocus();
@@ -285,21 +289,36 @@ public sealed class AlderRadialMenu : ItemsControl
         if (tray is not null) tray.Opacity = Piece(progress, 0, .67);
         trayScale.ScaleX = trayScale.ScaleY = reduced ? 1 : .69 + .31 * EaseOut(Piece(progress, 0, .82));
         double glyph = Piece(progress, .16, .76);
-        var shift = trigger?.TranslatePoint(new Point(trigger.Bounds.Width / 2, trigger.Bounds.Height / 2), surface!)
-            is { } center ? center - new Point(AlderRadialMenuPanel.Center, AlderRadialMenuPanel.Center) : default;
-        if (close is not null)
-        {
-            close.IsHitTestVisible = IsOpen || progress > 0;
-            closeOffset.X = reduced ? 0 : shift.X * (1 - glyph);
-            closeOffset.Y = reduced ? 0 : shift.Y * (1 - glyph);
-            close.Opacity = reduced ? 1 : Piece(progress, 0, .11);
-        }
+        if (close is not null) close.IsHitTestVisible = IsOpen || progress > 0;
+        PositionHub(glyph, reduced);
         glyphTurn.Angle = 45 * glyph;
         glyphOffset.Y = -7 * glyph;
         if (closeCaption is not null) closeCaption.Opacity = Piece(glyph, .30, .88);
         int index = 0;
         foreach (var item in GetRealizedContainers().OfType<AlderRadialMenuItem>())
             ApplyItemPose(item, index++, turn, reduced);
+    }
+
+    private void PositionHub(double glyph, bool reduced)
+    {
+        Vector offset = default;
+        double scaleX = 1;
+        double scaleY = 1;
+        double atTrigger = 1 - glyph;
+        if (!reduced && atTrigger > 0 && host is { } top && trigger?.TransformToVisual(top) is { } triggerToHost &&
+            surface?.TransformToVisual(top) is { } surfaceToHost && surfaceToHost.TryInvert(out var hostToSurface))
+        {
+            // Use the shared host coordinates so the Viewbox scale and popup slide are both accounted for.
+            var triggerToSurface = triggerToHost * hostToSurface;
+            var home = new Rect(trigger.Bounds.Size).Center.Transform(triggerToSurface);
+            offset = (home - new Point(AlderRadialMenuPanel.Center, AlderRadialMenuPanel.Center)) * atTrigger;
+            scaleX += (new Vector(triggerToSurface.M11, triggerToSurface.M12).Length - 1) * atTrigger;
+            scaleY += (new Vector(triggerToSurface.M21, triggerToSurface.M22).Length - 1) * atTrigger;
+        }
+        closeOffset.X = offset.X;
+        closeOffset.Y = offset.Y;
+        closeScale.ScaleX = scaleX;
+        closeScale.ScaleY = scaleY;
     }
 
     private double RotationForProgress(bool reduced)
@@ -426,7 +445,7 @@ public sealed class AlderRadialMenu : ItemsControl
     {
         StopTracking();
         entering = false;
-        if (trigger is not null) trigger.Opacity = 1;
+        if (trigger is not null) trigger.ClearValue(OpacityProperty);
         if (IsOpen) SetCurrentValue(IsOpenProperty, false);
     }
 

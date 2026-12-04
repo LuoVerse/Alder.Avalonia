@@ -92,7 +92,7 @@ Fields typically use 12 DIP corners, Gallery previews use 14 DIP, and Sidebar na
 - Host overlays in Alder menus, pickers, dialogs, or Popover. Check first open, content scrolling, focus after dismissal, the rounded inner edge, and the outer shadow.
 - Short background and opacity transitions commonly use 150 ms. Some layout, slider position, and expansion transitions use 200 ms. Refer to the component for its exact duration and easing. Interaction tests cover the effective `AlderMotion.Reduced` setting.
 - Maintain the component catalog and keep the Gallery's AXAML and C# source in sync with its previews. [Component catalog](docs/COMPONENTS.md)
-- Radial Menu follows the trigger-centered motion of Bloom Menu. Its tray, individually shadowed sectors, and neutral center button form the surface hierarchy. The sectors rotate clockwise on open and counterclockwise on close while captions stay upright.
+- Radial Menu follows the trigger-centered motion of Bloom Menu. Its tray, individually shadowed sectors, and neutral center button form the surface hierarchy. The sectors rotate clockwise on open and counterclockwise on close while captions stay upright. The center face stays painted until the trigger takes over.
 
 ## Do's and Don'ts
 

@@ -4,7 +4,7 @@
 
 给 Agent 提供业务项目的 `.csproj` 路径、目标页面和期望行为，并从 [Alder 文档索引](../llms.txt) 开始。已还原的项目以目标框架在 `obj/project.assets.json` 中解析出的版本为准。依赖还未还原时，可以先按项目声明的版本阅读固定文档，构建后再核对实际版本。用项目指令或单次任务提供下文的约定。
 
-## 2.1.0 组件入口
+## 2.1.1 组件入口
 
 | 消费端任务 | 接入点 |
 | --- | --- |
@@ -17,7 +17,7 @@
 | 跨页多选、按需加载树节点 | 用 `SelectedKeys` 提交完整选择，用 `CheckedKeys` 记录树的勾选状态，向树的异步加载器传递取消标记。[选择器](guides/forms.zh-CN.md) · [树控件](guides/data-controls.zh-CN.md) |
 | 校验编辑表单 | 通过表单的 `Submit` 或 `TrySubmit()` 运行必填校验。宿主管理业务校验和持久化。[表单契约](components/alder-form.api.zh-CN.md) |
 
-[本版完整变更](releases/2.1.0.zh-CN.md)
+[本版完整变更](releases/2.1.1.zh-CN.md)
 
 ## 新电脑接入
 
@@ -28,8 +28,8 @@
 如果需要运行离线 Gallery，可把同一发布页的 `.nupkg` 放入本地包源，与已有依赖缓存一起还原。下面的命令在 ZIP 解压目录运行，把本地目录和版本换成实际值。版本记录在 `docs/source.json` 的 `packageVersion`。
 
 ~~~sh
-dotnet restore samples/Alder.Avalonia.Gallery -p:AlderPackageVersion=2.1.0 --source /path/to/release-packages --source /path/to/cached-dependencies
-dotnet run --project samples/Alder.Avalonia.Gallery -p:AlderPackageVersion=2.1.0 --no-restore
+dotnet restore samples/Alder.Avalonia.Gallery -p:AlderPackageVersion=2.1.1 --source /path/to/release-packages --source /path/to/cached-dependencies
+dotnet run --project samples/Alder.Avalonia.Gallery -p:AlderPackageVersion=2.1.1 --no-restore
 ~~~
 
 按[示例依赖索引](components/examples.md)定位视图、数据和辅助类型。组件 API 中的命令行会说明传给 `ICommand.Execute` 的参数，类型链接可继续查构造器和返回值。
@@ -95,6 +95,6 @@ PackageReference 先查 .alder-docs/<版本>/llms.txt 或对应版本的 Pages �
 
 > 在 `MyApp.csproj` 中做一个工作项管理页，支持按状态和文本筛选，单选时显示行详情，多选时批量完成。滚动表格时保留筛选区，在最小支持窗口宽度下验证页面。
 
-> 给 `MyApp.csproj` 接入审批模板设计页，从 `.alder-docs/2.1.0/llms.txt` 查 `AlderWorkflowEditor`。沿用现有人员和角色目录的稳定 ID，用 `SaveCommand` 保存草稿，并单独提供完整性检查。验证单条件金额分支、角色会签、独立超时转审出线，以及保存重开后的目标和坐标。
+> 给 `MyApp.csproj` 接入审批模板设计页，从 `.alder-docs/2.1.1/llms.txt` 查 `AlderWorkflowEditor`。沿用现有人员和角色目录的稳定 ID，用 `SaveCommand` 保存草稿，并单独提供完整性检查。验证单条件金额分支、角色会签、独立超时转审出线，以及保存重开后的目标和坐标。
 
 [场景指南](SCENARIOS.zh-CN.md#筛选管理页) 可定位到表格、选中和布局的实现。[独立示例项目](../samples/Alder.Avalonia.Scenarios/README.md) 支持引用库源码运行，也可以复制到其他工作区后引用 NuGet 包构建。
