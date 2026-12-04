@@ -136,11 +136,14 @@ var select = new AlderSelect
 | Menu | [Menu](../samples/Alder.Avalonia.Gallery/Views/MenuExample.axaml) |
 | Context Menu | [ContextMenu](../samples/Alder.Avalonia.Gallery/Views/ContextMenuExample.axaml) |
 | Bloom Menu | [BloomMenu](../samples/Alder.Avalonia.Gallery/Views/BloomMenuExample.axaml) |
+| 放射菜单 | [放射菜单](../samples/Alder.Avalonia.Gallery/Views/RadialMenuExample.axaml) |
 | Emoji Reaction Button | [EmojiReactionButton](../samples/Alder.Avalonia.Gallery/Views/EmojiReactionButtonExample.axaml) |
 
 `AlderMenu` 提供桌面菜单栏。用 `AlderMenuItem` 添加菜单项及子菜单，绑定 `Command` 和 `CommandParameter` 执行操作。`Header` 中的下划线标记访问键，`ToggleType` 支持勾选和单选菜单项。菜单栏的下拉和嵌套菜单使用贴近触发项的合成入场，切换菜单和按 Esc 仍立即关闭当前菜单。上下文子菜单使用同一套入场。
 
 `AlderBloomMenu` 将触发按钮从中心展开为三列菜单。通过 `Items` 添加 `AlderBloomMenuItem`，或通过 `ItemsSource` 和 `ItemTemplate` 绑定数据。每个操作可绑定 `Command` 和 `CommandParameter`，并通过 `Icon` 指定图标。
+
+`AlderRadialMenu` 将临时操作围绕圆形触发器排布。把 `OpenDuration` 绑定到非负 `TimeSpan` 可控制完整顺时针展开的时长，默认为 600 毫秒。`AlderRadialMenuItem` 支持 `Icon`、`Command` 和 `CommandParameter`。[用法](guides/navigation-and-actions.zh-CN.md#放射菜单)
 
 `IsOpen` 默认双向绑定。将 `Header` 绑定到触发按钮与展开标题共用的文案，将 `Icon` 绑定到触发按钮的 `Geometry`。默认主题显示加号，显式设置 `Icon="{x:Null}"` 可隐藏图标。通过 `CloseLabel` 设置关闭按钮的无障碍名称。动效参考 [beUI Web 预览](https://beui.dev/components/blocks/bloom-menu) 和 [组件文档](https://beui.dev/components/blocks/bloom-menu.md)，外观采用 Alder 浮层资源。
 

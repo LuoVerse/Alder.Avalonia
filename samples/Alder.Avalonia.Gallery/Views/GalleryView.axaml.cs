@@ -130,6 +130,7 @@ public partial class GalleryView : UserControl
         ["MessageBox"] = () => CreatePage(CreateExamples(new MessageBoxExample(), new MessageBoxViewModel())),
         ["Popover"] = () => CreatePage(CreateExamples(new PopoverExample(), new PopoverViewModel())),
         ["BloomMenu"] = () => CreatePage(CreateExamples(new BloomMenuExample(), new BloomMenuViewModel())),
+        ["RadialMenu"] = () => CreatePage(CreateExamples(new RadialMenuExample(), new RadialMenuViewModel())),
         ["Sheet"] = () => CreatePage(CreateExamples(new SheetExample(), new SheetViewModel())),
         ["Toast"] = () => CreatePage(CreateExamples(new ToastExample(), new ToastViewModel())),
         ["ToolTip"] = () => CreatePage(CreateExamples(new ToolTipExample(), new ToolTipViewModel())),

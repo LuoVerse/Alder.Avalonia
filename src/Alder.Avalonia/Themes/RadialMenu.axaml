@@ -1,0 +1,150 @@
+<ResourceDictionary xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:a="using:Alder.Avalonia.Controls">
+  <ResourceDictionary.ThemeDictionaries>
+    <ResourceDictionary x:Key="Light">
+      <LinearGradientBrush x:Key="AlderRadialMenuTray" StartPoint="50%,0%" EndPoint="50%,100%">
+        <GradientStop Color="#E4E5E8" Offset="0" /><GradientStop Color="#ECECEF" Offset="1" />
+      </LinearGradientBrush>
+      <LinearGradientBrush x:Key="AlderRadialMenuFace" StartPoint="50%,0%" EndPoint="50%,100%">
+        <GradientStop Color="#FFFFFF" Offset="0" /><GradientStop Color="#F9F9FB" Offset="1" />
+      </LinearGradientBrush>
+      <LinearGradientBrush x:Key="AlderRadialMenuConfirmed" StartPoint="50%,0%" EndPoint="50%,100%">
+        <GradientStop Color="#E4F3FF" Offset="0" /><GradientStop Color="#CDE6FF" Offset="1" />
+      </LinearGradientBrush>
+      <SolidColorBrush x:Key="AlderRadialMenuRim" Color="#D1D3D9" />
+      <SolidColorBrush x:Key="AlderRadialMenuEdge" Color="#FDFDFE" />
+      <SolidColorBrush x:Key="AlderRadialMenuShadow" Color="#500F1729" />
+      <SolidColorBrush x:Key="AlderRadialMenuIcon" Color="#454B56" />
+      <SolidColorBrush x:Key="AlderRadialMenuHover" Color="#100485F7" />
+      <SolidColorBrush x:Key="AlderRadialMenuHubHover" Color="#1318181B" />
+    </ResourceDictionary>
+    <ResourceDictionary x:Key="Dark">
+      <LinearGradientBrush x:Key="AlderRadialMenuTray" StartPoint="50%,0%" EndPoint="50%,100%">
+        <GradientStop Color="#18181B" Offset="0" /><GradientStop Color="#121215" Offset="1" />
+      </LinearGradientBrush>
+      <LinearGradientBrush x:Key="AlderRadialMenuFace" StartPoint="50%,0%" EndPoint="50%,100%">
+        <GradientStop Color="#303036" Offset="0" /><GradientStop Color="#26262B" Offset="1" />
+      </LinearGradientBrush>
+      <LinearGradientBrush x:Key="AlderRadialMenuConfirmed" StartPoint="50%,0%" EndPoint="50%,100%">
+        <GradientStop Color="#254569" Offset="0" /><GradientStop Color="#1A314D" Offset="1" />
+      </LinearGradientBrush>
+      <SolidColorBrush x:Key="AlderRadialMenuRim" Color="#38383F" />
+      <SolidColorBrush x:Key="AlderRadialMenuEdge" Color="#44444C" />
+      <SolidColorBrush x:Key="AlderRadialMenuShadow" Color="#D0000000" />
+      <SolidColorBrush x:Key="AlderRadialMenuIcon" Color="#D3D5DD" />
+      <SolidColorBrush x:Key="AlderRadialMenuHover" Color="#16E6EEFF" />
+      <SolidColorBrush x:Key="AlderRadialMenuHubHover" Color="#17FFFFFF" />
+    </ResourceDictionary>
+  </ResourceDictionary.ThemeDictionaries>
+
+  <ControlTheme x:Key="AlderRadialMenuHubTheme" TargetType="a:AlderButton">
+    <Setter Property="Width" Value="60" />
+    <Setter Property="Height" Value="60" />
+    <Setter Property="CornerRadius" Value="30" />
+    <Setter Property="ClipToBounds" Value="False" />
+    <Setter Property="Foreground" Value="{DynamicResource AlderInk}" />
+    <Setter Property="FocusAdorner" Value="{x:Null}" />
+    <Setter Property="Template">
+      <ControlTemplate>
+        <a:ButtonFeedback Name="Face" Background="{DynamicResource AlderRadialMenuFace}" BoxShadow="{DynamicResource AlderFieldShadow}"
+                          CornerRadius="{TemplateBinding CornerRadius}" ClipToBounds="False">
+          <Grid>
+            <Border Name="Hover" CornerRadius="{TemplateBinding CornerRadius}" IsHitTestVisible="False" />
+            <ContentPresenter Name="PART_ContentPresenter" Content="{TemplateBinding Content}" ContentTemplate="{TemplateBinding ContentTemplate}"
+                              HorizontalContentAlignment="Stretch" VerticalContentAlignment="Stretch" />
+            <Border Name="Focus" CornerRadius="32" BorderThickness="1.5" Margin="-2" IsHitTestVisible="False" />
+          </Grid>
+        </a:ButtonFeedback>
+      </ControlTemplate>
+    </Setter>
+    <Style Selector="^:pointerover /template/ Border#Hover">
+      <Setter Property="Background" Value="{DynamicResource AlderRadialMenuHubHover}" />
+    </Style>
+    <Style Selector="^:focus-visible /template/ Border#Focus">
+      <Setter Property="BorderBrush" Value="{DynamicResource AlderAccentHover}" />
+    </Style>
+    <Style Selector="^:pressed /template/ a|ButtonFeedback#Face">
+      <Setter Property="PressScale" Value="0.948" />
+    </Style>
+    <Style Selector="^:disabled"><Setter Property="Opacity" Value="0.45" /></Style>
+  </ControlTheme>
+
+  <ControlTheme x:Key="{x:Type a:AlderRadialMenuItem}" TargetType="a:AlderRadialMenuItem">
+    <Setter Property="ClipToBounds" Value="False" />
+    <Setter Property="UseLayoutRounding" Value="False" />
+    <Setter Property="Foreground" Value="{DynamicResource AlderInk}" />
+    <Setter Property="FontSize" Value="13" />
+    <Setter Property="FontWeight" Value="Medium" />
+    <Setter Property="FocusAdorner" Value="{x:Null}" />
+    <Setter Property="KeyboardNavigation.IsTabStop" Value="False" />
+    <Setter Property="Cursor" Value="Hand" />
+    <Setter Property="Template">
+      <ControlTemplate>
+        <Grid>
+          <Canvas Name="PART_Face" Width="364" Height="364" IsHitTestVisible="False">
+            <Path Name="PART_Shadow" Fill="{DynamicResource AlderRadialMenuShadow}" />
+            <Path Name="PART_Fill" Fill="{DynamicResource AlderRadialMenuFace}" Stroke="{DynamicResource AlderRadialMenuEdge}" StrokeThickness="0.8" />
+            <Path Name="PART_Hover" Fill="{DynamicResource AlderRadialMenuHover}" Opacity="0" />
+            <Path Name="PART_Confirmation" Fill="{DynamicResource AlderRadialMenuConfirmed}" Opacity="0" />
+            <Path Name="PART_Outline" Stroke="{DynamicResource AlderAccentHover}" StrokeThickness="1.65" Opacity="0" />
+            <Canvas Name="PART_CaptionLayer" Width="364" Height="364">
+              <StackPanel Name="PART_Caption" Height="45" Spacing="4">
+                <a:AlderIconPresenter Width="22" Height="22" Foreground="{DynamicResource AlderRadialMenuIcon}"
+                                     Content="{TemplateBinding Icon}" />
+                <ContentPresenter Name="PART_ContentPresenter" Content="{TemplateBinding Content}" ContentTemplate="{TemplateBinding ContentTemplate}"
+                                  HorizontalContentAlignment="Center" TextBlock.TextTrimming="CharacterEllipsis" />
+              </StackPanel>
+            </Canvas>
+          </Canvas>
+          <Border Name="PART_Hit" Background="Transparent" />
+        </Grid>
+      </ControlTemplate>
+    </Setter>
+    <Style Selector="^:pointerover:not(:disabled) /template/ Path#PART_Hover, ^:focus-visible:not(:disabled) /template/ Path#PART_Hover">
+      <Setter Property="Opacity" Value="1" />
+    </Style>
+    <Style Selector="^:pressed:not(:disabled) /template/ Path#PART_Confirmation"><Setter Property="Opacity" Value="0.38" /></Style>
+    <Style Selector="^:confirmed /template/ Path#PART_Confirmation"><Setter Property="Opacity" Value="1" /></Style>
+    <Style Selector="^:focus-visible /template/ Path#PART_Outline, ^:confirmed /template/ Path#PART_Outline">
+      <Setter Property="Opacity" Value="1" />
+    </Style>
+    <Style Selector="^:disabled /template/ Canvas#PART_Face"><Setter Property="Opacity" Value="0.45" /></Style>
+  </ControlTheme>
+
+  <ControlTheme x:Key="{x:Type a:AlderRadialMenu}" TargetType="a:AlderRadialMenu">
+    <Setter Property="HorizontalAlignment" Value="Center" />
+    <Setter Property="VerticalAlignment" Value="Center" />
+    <Setter Property="ClipToBounds" Value="False" />
+    <Setter Property="ItemsPanel"><ItemsPanelTemplate><a:AlderRadialMenuPanel /></ItemsPanelTemplate></Setter>
+    <Setter Property="Template">
+      <ControlTemplate>
+        <Grid>
+          <a:AlderButton Name="PART_Trigger" Theme="{StaticResource AlderRadialMenuHubTheme}" AutomationProperties.Name="{TemplateBinding OpenLabel}">
+            <a:AlderPathIcon Width="16" Height="16" Data="{StaticResource AlderIconPlus}" />
+          </a:AlderButton>
+          <a:AlderPopup Name="PART_Popup" Placement="Center" PlacementConstraintAdjustment="SlideX, SlideY"
+                        ShouldUseOverlayLayer="True" TakesFocusFromNativeControl="False">
+            <Viewbox Name="PART_Viewport" Stretch="Uniform" StretchDirection="DownOnly" ClipToBounds="False">
+              <Grid Name="PART_Surface" Width="364" Height="364" ClipToBounds="False" UseLayoutRounding="False">
+                <Border Name="PART_Tray" Width="324" Height="324" CornerRadius="162" BorderThickness="1" IsHitTestVisible="False"
+                        Background="{DynamicResource AlderRadialMenuTray}" BorderBrush="{DynamicResource AlderRadialMenuRim}"
+                        BoxShadow="{DynamicResource AlderToolbarShadow}" ClipToBounds="False" />
+                <ItemsPresenter Name="PART_ItemsPresenter" ItemsPanel="{TemplateBinding ItemsPanel}" />
+                <a:AlderButton Name="PART_Close" Theme="{StaticResource AlderRadialMenuHubTheme}" HorizontalAlignment="Center" VerticalAlignment="Center"
+                               AutomationProperties.Name="{TemplateBinding CloseLabel}">
+                  <Grid>
+                    <a:AlderPathIcon Name="PART_CloseGlyph" Width="16" Height="16" Data="{StaticResource AlderIconPlus}" />
+                    <a:AlderTextBlock Name="PART_CloseCaption" Text="{TemplateBinding CloseLabel}" FontSize="11" FontWeight="Medium"
+                                      HorizontalAlignment="Center" VerticalAlignment="Bottom" Margin="5,0,5,9" TextTrimming="CharacterEllipsis"
+                                      Foreground="{DynamicResource AlderMuted}" />
+                  </Grid>
+                </a:AlderButton>
+              </Grid>
+            </Viewbox>
+          </a:AlderPopup>
+        </Grid>
+      </ControlTemplate>
+    </Setter>
+  </ControlTheme>
+</ResourceDictionary>

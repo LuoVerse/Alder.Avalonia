@@ -111,6 +111,7 @@ Each entry links the view to its model, supporting source and local assets. Ever
 - [PromptSuggestion](examples/prompt-suggestion.md)
 - [RadarChart](examples/radar-chart.md)
 - [RadialChart](examples/radial-chart.md)
+- [Radial Menu / 放射菜单](examples/radial-menu.md)
 - [RadioButtonGroup](examples/radio-button-group.md)
 - [RadioGroup](examples/radio-group.md)
 - [RangeCalendar](examples/range-calendar.md)

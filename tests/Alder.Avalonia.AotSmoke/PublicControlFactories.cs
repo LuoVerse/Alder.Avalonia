@@ -160,6 +160,8 @@ internal static class PublicControlFactories
         Factory<AlderProse>(),
         Factory<AlderRadarChart>(),
         Factory<AlderRadialChart>(),
+        Factory<AlderRadialMenu>(),
+        Factory<AlderRadialMenuItem>(),
         Factory<AlderRadioButton>(),
         Factory<AlderRadioButtonGroup>(),
         Factory<AlderRadioButtonGroupItem>(),

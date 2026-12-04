@@ -33,6 +33,8 @@ Find a control by class or Gallery example. References include usage from the sc
 | `AlderOverflowActionInvokedEventArgs` | [Reference / 参考](generated/alder-overflow-action-invoked-event-args.api.md) | OverflowActions |
 | `AlderOverflowActions` | [Reference / 参考](generated/alder-overflow-actions.api.md) | OverflowActions |
 | `AlderPathIcon` | [Reference / 参考](generated/alder-path-icon.api.md) | Button |
+| `AlderRadialMenu` | [Reference / 参考](generated/alder-radial-menu.api.md) | Radial Menu / 放射菜单 |
+| `AlderRadialMenuItem` | [Reference / 参考](generated/alder-radial-menu-item.api.md) | Radial Menu / 放射菜单 |
 | `AlderToggleButton` | [Reference / 参考](generated/alder-toggle-button.api.md) | ToggleButton |
 | `AlderToggleButtonGroup` | [Reference / 参考](generated/alder-toggle-button-group.api.md) | ToggleButton |
 | `AlderToolbar` | [Reference / 参考](generated/alder-toolbar.api.md) | Toolbar |

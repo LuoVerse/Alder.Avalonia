@@ -30,6 +30,12 @@ AppBuilder.Configure<SmokeApp>().UseSkia()
     .UseHeadless(new AvaloniaHeadlessPlatformOptions { UseHeadlessDrawing = false })
     .SetupWithoutStarting();
 
+if (args.Contains("--radial-menu", StringComparer.Ordinal))
+{
+    RadialMenuRenderSmoke.Run();
+    return;
+}
+
 if (Array.IndexOf(args, "--all-controls") is int option and >= 0)
 {
     var theme = args.ElementAtOrDefault(option + 1) switch
@@ -64,6 +70,7 @@ try
     VerifyPickers();
     VerifyFormControls();
     ControlEdgeRenderSmoke.Run();
+    RadialMenuRenderSmoke.Run();
     VerifyEmojiControls();
     AiTraceButtonRenderSmoke.Run();
     AiStreamingRenderSmoke.Run();

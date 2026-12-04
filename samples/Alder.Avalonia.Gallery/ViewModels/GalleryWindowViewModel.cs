@@ -89,6 +89,7 @@ public sealed class GalleryWindowViewModel : GalleryViewModel
             ("Menu", "GalleryNavNavbarIcon"),
             ("ContextMenu", "AlderIconEllipsis"),
             ("BloomMenu", "AlderIconPlus"),
+            ("RadialMenu", "AlderIconPlus"),
             ("EmojiReactionButton", "AlderIconHeartFill")),
         new("NavGroupInputAndEditing",
             ("Input", "GalleryNavInputIcon"),

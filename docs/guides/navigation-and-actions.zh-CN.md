@@ -141,6 +141,24 @@ static async Task<bool> ConfirmAsync(Control owner)
 | Emoji Picker | 绑定 `SelectedEmoji`，用 `RecentEmojis` 提供最近选择的可写列表。保存 Emoji 字符串，重新打开时填充该列表。[示例](../../samples/Alder.Avalonia.Gallery/Views/EmojiPickerExample.axaml) |
 | Toast、Tooltip、Hover Card | Toast 由操作结果触发，Tooltip 与 Hover Card 从当前元素及其数据生成提示内容。[Toast](../../samples/Alder.Avalonia.Gallery/Views/ToastExample.axaml) · [Tooltip](../../samples/Alder.Avalonia.Gallery/Views/ToolTipExample.axaml) · [Hover Card](../../samples/Alder.Avalonia.Gallery/Views/HoverCardExample.axaml) |
 
+## 放射菜单
+
+用 `AlderRadialMenuItem` 定义一组短操作。使用标准按钮的 `Command` 和 `CommandParameter`，`Icon` 可接收几何图形或图标控件。操作来自视图模型时可绑定 `ItemsSource` 和 `ItemTemplate`。通过 `OpenLabel` 和 `CloseLabel` 设置本地化名称。
+
+`OpenDuration` 接受非负 `TimeSpan`，默认 600 毫秒。设为零可立即展开，也可绑定应用设置。修改在下一次展开生效。菜单顺时针旋出、逆时针旋回。完全展开后收起用时 480 毫秒。`AlderMotion.Reduced` 会跳过开合过渡。
+
+`IsOpen` 默认双向绑定。方向键在可用操作间循环，Enter 或空格执行当前操作，Esc 关闭浮层。点击高亮仅用于当次反馈。当前工具等业务状态由视图模型保存。
+
+```xml
+<a:AlderRadialMenu OpenDuration="0:0:0.8" OpenLabel="工具" CloseLabel="收起">
+  <a:AlderRadialMenuItem Content="画笔" Command="{CompiledBinding UseBrush}" />
+  <a:AlderRadialMenuItem Content="橡皮擦" Command="{CompiledBinding UseEraser}" />
+  <a:AlderRadialMenuItem Content="缩放" Command="{CompiledBinding Zoom}" />
+</a:AlderRadialMenu>
+```
+
+[Gallery](../../samples/Alder.Avalonia.Gallery/Views/RadialMenuExample.axaml) · [AlderRadialMenu API](../components/generated/alder-radial-menu.api.md)
+
 ## Action Bar、Expandable Action Bar 与 Overflow Actions
 
 - `AlderActionBar` 适用于选中行后的批量操作。由业务选中项决定 `IsOpen` 和操作可用性，`Prefix` 可以显示选中数量。恢复后根据加载的选择键重新计算操作状态。[示例](../../samples/Alder.Avalonia.Gallery/Views/ActionBarExample.axaml) · [操作 ViewModel](../../samples/Alder.Avalonia.Gallery/ViewModels/ActionBarViewModel.cs)

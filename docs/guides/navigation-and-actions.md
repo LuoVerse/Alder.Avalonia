@@ -141,6 +141,24 @@ static async Task<bool> ConfirmAsync(Control owner)
 | Emoji Picker | Bind `SelectedEmoji` and supply a writable list of recent choices through `RecentEmojis`. Persist emoji strings and populate the list on reopen. [Example](../../samples/Alder.Avalonia.Gallery/Views/EmojiPickerExample.axaml) |
 | Toast, Tooltip, Hover Card | Show a toast based on an action's result. Use the current element and its data to populate tooltips and hover cards. [Toast](../../samples/Alder.Avalonia.Gallery/Views/ToastExample.axaml) · [Tooltip](../../samples/Alder.Avalonia.Gallery/Views/ToolTipExample.axaml) · [Hover Card](../../samples/Alder.Avalonia.Gallery/Views/HoverCardExample.axaml) |
 
+## Radial Menu
+
+Add `AlderRadialMenuItem` entries for a compact group of actions. Use the standard button `Command` and `CommandParameter`, and set `Icon` to a geometry or an icon control. Use `ItemsSource` and `ItemTemplate` when the action list comes from a view model. Set `OpenLabel` and `CloseLabel` for localized names.
+
+`OpenDuration` is a non-negative `TimeSpan` and defaults to 600 ms. Set it to zero to open immediately, or bind it to an application setting. A change applies on the next opening. The menu rotates clockwise as it expands and counterclockwise as it closes. Closing a fully open menu takes 480 ms. `AlderMotion.Reduced` skips both transitions.
+
+`IsOpen` binds two-way. Arrow keys cycle through enabled actions, Enter or Space invokes the focused action, and Esc dismisses the overlay. Action confirmation is transient. Keep any active tool or other application state in the view model.
+
+```xml
+<a:AlderRadialMenu OpenDuration="0:0:0.8" OpenLabel="Tools" CloseLabel="Close">
+  <a:AlderRadialMenuItem Content="Brush" Command="{CompiledBinding UseBrush}" />
+  <a:AlderRadialMenuItem Content="Eraser" Command="{CompiledBinding UseEraser}" />
+  <a:AlderRadialMenuItem Content="Zoom" Command="{CompiledBinding Zoom}" />
+</a:AlderRadialMenu>
+```
+
+[Gallery](../../samples/Alder.Avalonia.Gallery/Views/RadialMenuExample.axaml) · [AlderRadialMenu API](../components/generated/alder-radial-menu.api.md)
+
 ## Action Bar, Expandable Action Bar, and Overflow Actions
 
 - Use `AlderActionBar` for bulk actions on selected rows. Derive `IsOpen` and action availability from the application selection, and use `Prefix` to show the selected count. Recompute action state from the restored selection keys. [Example](../../samples/Alder.Avalonia.Gallery/Views/ActionBarExample.axaml) · [Action ViewModel](../../samples/Alder.Avalonia.Gallery/ViewModels/ActionBarViewModel.cs)

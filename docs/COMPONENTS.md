@@ -136,11 +136,14 @@ The Gallery home page brings together basic and advanced controls. The sidebar c
 | Menu | [Menu](../samples/Alder.Avalonia.Gallery/Views/MenuExample.axaml) |
 | Context Menu | [ContextMenu](../samples/Alder.Avalonia.Gallery/Views/ContextMenuExample.axaml) |
 | Bloom Menu | [BloomMenu](../samples/Alder.Avalonia.Gallery/Views/BloomMenuExample.axaml) |
+| Radial Menu | [Radial Menu](../samples/Alder.Avalonia.Gallery/Views/RadialMenuExample.axaml) |
 | Emoji Reaction Button | [EmojiReactionButton](../samples/Alder.Avalonia.Gallery/Views/EmojiReactionButtonExample.axaml) |
 
 `AlderMenu` provides a desktop menu bar. Add `AlderMenuItem` entries and submenus, and bind `Command` and `CommandParameter` for actions. An underscore in `Header` marks an access key. `ToggleType` supports checkable and radio items. Dropdowns and submenus enter with a composition animation near their trigger. Switching menus or pressing Esc closes the current menu immediately. Context submenus use the same entrance.
 
 `AlderBloomMenu` expands the trigger button from its center into a three-column menu. Add `AlderBloomMenuItem` objects through `Items` or bind data through `ItemsSource` and `ItemTemplate`. Each action accepts `Command`, `CommandParameter`, and `Icon`.
+
+Use `AlderRadialMenu` for transient actions arranged around a circular trigger. Bind `OpenDuration` to a non-negative `TimeSpan` to set the full clockwise opening duration. It defaults to 600 ms. Each `AlderRadialMenuItem` accepts `Icon`, `Command`, and `CommandParameter`. [Usage](guides/navigation-and-actions.md#radial-menu)
 
 `IsOpen` binds two-way by default. Bind `Header` to the label shared by the trigger and expanded heading, and `Icon` to the trigger's `Geometry`. The default theme shows a plus sign. Set `Icon="{x:Null}"` to hide it. Use `CloseLabel` to name the close button for assistive technology. The animation follows beUI and the surface uses Alder overlay resources. [beUI web preview](https://beui.dev/components/blocks/bloom-menu) · [Component documentation](https://beui.dev/components/blocks/bloom-menu.md)
 

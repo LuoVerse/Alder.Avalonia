@@ -34,6 +34,7 @@ EXAMPLE_TYPES = {
     "AppLayout": "AlderAppLayout AlderWindow AlderScrollViewer",
     "Badge": "AlderBadge AlderBadgeAnchor",
     "BloomMenu": "AlderBloomMenu AlderBloomMenuItem",
+    "RadialMenu": "AlderRadialMenu AlderRadialMenuItem",
     "Breadcrumbs": "AlderBreadcrumbs AlderBreadcrumbItem",
     "Button": "AlderButton AlderPathIcon ButtonFeedback ButtonSpinner ButtonTint",
     "Calendar": "AlderCalendar AlderCalendarBase AlderCalendarDayButton",

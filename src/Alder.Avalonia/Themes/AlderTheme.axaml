@@ -171,6 +171,7 @@
         <ResourceInclude Source="avares://Alder.Avalonia/Themes/ActionBar.axaml" />
         <ResourceInclude Source="avares://Alder.Avalonia/Themes/ExpandableActionBar.axaml" />
         <ResourceInclude Source="avares://Alder.Avalonia/Themes/BloomMenu.axaml" />
+        <ResourceInclude Source="avares://Alder.Avalonia/Themes/RadialMenu.axaml" />
         <ResourceInclude Source="avares://Alder.Avalonia/Themes/OverflowActions.axaml" />
         <ResourceInclude Source="avares://Alder.Avalonia/Themes/EmptyState.axaml" />
         <ResourceInclude Source="avares://Alder.Avalonia/Themes/FileTree.axaml" />
