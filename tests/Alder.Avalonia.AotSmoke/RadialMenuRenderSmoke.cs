@@ -1,3 +1,4 @@
+using System.Runtime.CompilerServices;
 using System.Windows.Input;
 using Alder.Avalonia.Controls;
 using Avalonia;
@@ -99,11 +100,16 @@ internal static class RadialMenuRenderSmoke
                 Check(!menu.IsOpen, "Clicking the popup hub starts the closing transition.");
             }
             else menu.IsOpen = false;
-            Wait(window, () => tray.Opacity <= .10);
-            Check(tray.IsAttachedToVisualTree() && tray.Opacity > 0, "Sample the closing frame before the popup detaches.");
+            var timer = GetMotionTimer(menu);
+            timer.Stop();
+            Check(tray.IsAttachedToVisualTree(), $"{theme.Key} / {scale}x: the popup must stay attached during closing.");
+            // Sample the last part of the close independently of the CI host's dispatcher timing.
+            GetMotionProgress(menu) = .06;
+            DrawMotionFrame(menu);
             var closingFace = Pixel(window, face, scale);
             Check(Math.Abs(Lightness(restingFace) - Lightness(closingFace)) < 8,
                 $"{theme.Key} / {scale}x: button fill flashed during the closing handoff. Resting {restingFace}, closing {closingFace}.");
+            timer.Start();
             Wait(window, () => !tray.IsAttachedToVisualTree());
             Check(trigger.Opacity == 1, "The original trigger is visible after the popup closes.");
             var restoredFace = Pixel(window, face, scale);
@@ -112,6 +118,15 @@ internal static class RadialMenuRenderSmoke
         }
         finally { window.Close(); }
     }
+
+    [UnsafeAccessor(UnsafeAccessorKind.Field, Name = "timer")]
+    private static extern ref DispatcherTimer GetMotionTimer(AlderRadialMenu menu);
+
+    [UnsafeAccessor(UnsafeAccessorKind.Field, Name = "progress")]
+    private static extern ref double GetMotionProgress(AlderRadialMenu menu);
+
+    [UnsafeAccessor(UnsafeAccessorKind.Method, Name = "Draw")]
+    private static extern void DrawMotionFrame(AlderRadialMenu menu);
 
     private static double Lightness(SKColor color) => (color.Red + color.Green + color.Blue) / 3d;
 
