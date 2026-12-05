@@ -37,8 +37,12 @@ internal static class ControlEdgeRenderSmoke
                 VerifyChartTooltipShadow(theme, scale);
                 VerifyPromptStarterShadow(theme, scale);
                 VerifyGhostToggleHover(theme, scale);
+                VerifyPaginationCurrentPage(theme, scale);
+                VerifyCompactTabSurfaces(theme, scale);
                 VerifyCompactTabFocus(theme, scale);
+                VerifyCompactTabSwitch(theme, scale);
                 VerifyCompactTabCloseHover(theme, scale);
+                VerifyAutoColumnText(theme, scale);
                 VerifyPopoverBackdrop(theme, scale);
                 VerifyHoverCardBackdrop(theme, scale);
                 VerifyNavbarBackdrop(theme, scale);
@@ -64,6 +68,7 @@ internal static class ControlEdgeRenderSmoke
                 VerifyChatSourcesChevron(theme, scale);
                 VerifyInputLoadingIndicator(theme, scale);
                 VerifyButtonFocus(theme, scale);
+                VerifyButtonStyles(theme, scale);
                 VerifyPopoverFocusReturn(theme, scale);
                 VerifySegmentFocus(theme, scale);
                 VerifyFieldActionFocus(theme, scale);
@@ -75,8 +80,10 @@ internal static class ControlEdgeRenderSmoke
                 VerifyCellSliderDrag(theme, scale);
                 VerifyPickerChartAndMarkdownFocus(theme, scale);
                 VerifyInlineSelectScrollBar(theme, scale);
+                VerifyAutocompleteSelectionScrollbar(theme, scale);
                 VerifyAgendaCorners(theme, scale);
                 VerifyBloomMenuEdges(theme, scale);
+                VerifyTagVariantsAndSizes(theme, scale);
                 VerifyApprovalDismissIcon(theme, scale);
             }
         }
@@ -148,6 +155,45 @@ internal static class ControlEdgeRenderSmoke
         finally { window.Close(); }
     }
 
+    private static void VerifyCompactTabSurfaces(ThemeVariant theme, double scale)
+    {
+        var card = new AlderCard { Title = "Stock", Height = 70, BoxShadow = default };
+        var tabs = new AlderTabs
+        {
+            Variant = AlderTabsVariant.Compact, SelectedIndex = 0, Margin = new Thickness(12),
+            Items = { new AlderTabItem { Header = "Overview", Content = card }, new AlderTabItem { Header = "History" } }
+        };
+        var window = Show(tabs, theme, scale);
+        try
+        {
+            var dark = theme == ThemeVariant.Dark;
+            var cardSurface = SKColor.Parse(dark ? "#1D1D20" : "#FBFBFB");
+            VerifyColors(SKColor.Parse(dark ? "#202024" : "#E9E9EC"), SKColor.Parse(dark ? "#0C0C0F" : "#F1F1F3"));
+
+            tabs.Background = Brushes.SlateGray;
+            tabs.IndicatorBrush = Brushes.LightSlateGray;
+            VerifyColors(SKColors.SlateGray, SKColors.LightSlateGray);
+
+            void VerifyColors(SKColor header, SKColor content)
+            {
+                using var frame = Capture(window);
+                var strip = tabs.GetVisualDescendants().OfType<Border>().Single(part => part.Name == "StripFrame");
+                var indicator = tabs.GetVisualDescendants().OfType<AlderCompactTabIndicator>().Single();
+                var stripSample = strip.TranslatePoint(new Point(strip.Bounds.Width - 12, strip.Bounds.Height / 2), window)!.Value;
+                var selectedSample = indicator.TranslatePoint(new Point(indicator.Bounds.Width / 2, 4), window)!.Value;
+                var cardTop = card.TranslatePoint(new Point(card.Bounds.Width / 2, 0), window)!.Value;
+                var pageSample = cardTop + new Vector(0, -3);
+                var cardSample = cardTop + new Vector(0, 3);
+                if (Pixel(frame, stripSample, scale) != header ||
+                    Pixel(frame, selectedSample, scale) != content ||
+                    Pixel(frame, pageSample, scale) != content ||
+                    Pixel(frame, cardSample, scale) != cardSurface)
+                    throw new InvalidOperationException($"Compact Tabs lost the selected tab and card surface separation ({theme.Key}, {scale}×).");
+            }
+        }
+        finally { window.Close(); }
+    }
+
     private static void VerifyCompactTabFocus(ThemeVariant theme, double scale)
     {
         var selected = new AlderTabItem { Header = "Overview" };
@@ -175,6 +221,64 @@ internal static class ControlEdgeRenderSmoke
             for (int x = (int)(origin.X * scale); x < (origin.X + header.Bounds.Width) * scale; x++)
                 if (Difference(hovered.GetPixel(x, y), focused.GetPixel(x, y)) > 2)
                     throw new InvalidOperationException($"Compact tab focus differs from hover at ({x},{y}), {theme.Key}, {scale}×.");
+        }
+        finally { window.Close(); }
+    }
+
+    private static void VerifyCompactTabSwitch(ThemeVariant theme, double scale)
+    {
+        var tabs = new AlderTabs
+        {
+            Variant = AlderTabsVariant.Compact, Margin = new Thickness(12),
+            ReorderTabCommand = new SmokeModel().Activate
+        };
+        var items = Enumerable.Range(1, 30).Select(i => new AlderTabItem
+        {
+            Header = $"Document {i:00}", Content = new AlderTextBlock { Text = $"Page {i:00}" }
+        }).ToArray();
+        foreach (var item in items) tabs.Items.Add(item);
+        tabs.SelectedIndex = 0;
+        var window = Show(tabs, theme, scale);
+        try
+        {
+            var viewport = tabs.GetVisualDescendants().OfType<ScrollContentPresenter>()
+                .Single(p => p.TemplatedParent is AlderScrollViewer { Name: "PART_TabScroller" });
+            var viewer = (ScrollViewer)viewport.TemplatedParent!;
+            var selectedColor = SKColor.Parse(theme == ThemeVariant.Dark ? "#0C0C0F" : "#F1F1F3");
+
+            ClickVisibleTab(items[1], previousIsOffscreen: false);
+            foreach (int index in new[] { 19, 8 })
+            {
+                var target = items[index];
+                var center = target.TranslatePoint(new Rect(target.Bounds.Size).Center, viewport)!.Value;
+                viewer.Offset += new Vector(center.X - viewport.Bounds.Width / 2, 0);
+                ClickVisibleTab(target, previousIsOffscreen: true);
+            }
+
+            void ClickVisibleTab(AlderTabItem target, bool previousIsOffscreen)
+            {
+                using var before = Capture(window);
+                var old = (TabItem)tabs.SelectedItem!;
+                var oldBounds = new Rect(old.TranslatePoint(default, viewport)!.Value, old.Bounds.Size);
+                if (new Rect(viewport.Bounds.Size).Intersects(oldBounds) == previousIsOffscreen)
+                    throw new InvalidOperationException($"Compact Tabs did not start with the expected header in view ({theme.Key}, {scale}×).");
+                var offset = viewer.Offset;
+                var hit = target.TranslatePoint(new Rect(target.Bounds.Size).Center, window)!.Value;
+                var sample = target.TranslatePoint(new Point(target.Bounds.Width / 2, 4), window)!.Value;
+                if (Difference(Pixel(before, sample, scale), selectedColor) <= 2)
+                    throw new InvalidOperationException("Compact Tabs sampled an already-selected header.");
+                AlderMotion.SetReduced(window, false);
+                window.MouseMove(hit);
+                window.MouseDown(hit, MouseButton.Left);
+                window.MouseUp(hit, MouseButton.Left);
+                using var firstFrame = Capture(window);
+                if (!ReferenceEquals(tabs.SelectedItem, target) || Math.Abs(viewer.Offset.X - offset.X) > .5)
+                    throw new InvalidOperationException($"Compact Tabs scrolled while selecting a visible header ({theme.Key}, {scale}×).");
+                var actualColor = Pixel(firstFrame, sample, scale);
+                if (previousIsOffscreen && Difference(actualColor, selectedColor) > 2)
+                    throw new InvalidOperationException($"Compact Tabs drew {actualColor} at {sample} on the clicked header on the first frame, expected {selectedColor} ({theme.Key}, {scale}×).");
+                AlderMotion.SetReduced(window, true);
+            }
         }
         finally { window.Close(); }
     }
@@ -266,9 +370,91 @@ internal static class ControlEdgeRenderSmoke
                 throw new InvalidOperationException($"Bloom Menu lost its panel edge in {theme} at {scale}×.");
             VerifyBackdropShadow("Bloom Menu", before, after, bounds, theme, scale);
 
-            menu.IsOpen = false;
+            var close = surface.GetVisualDescendants().OfType<AlderButton>().Single(part => part.Name == "PART_Close");
+            var glyphView = (AlderPathIcon)close.Content!;
+            var origin = close.TranslatePoint(default, window)!.Value;
+            var sample = origin + new Vector(3, 10);
+            var header = origin + new Vector(-4, 10);
+            var center = origin + new Vector(10, 10);
+            if (close.Bounds.Size != new Size(20, 20) || glyphView.Bounds.Size != new Size(12, 12) ||
+                Pixel(after, sample, scale) != Pixel(after, header, scale))
+                throw new InvalidOperationException($"Bloom Menu needs a compact, transparent close button in {theme} at {scale}×.");
+
+            AlderMotion.SetReduced(window, true);
+            window.MouseMove(center);
+            using var hovered = Capture(window);
+            window.MouseMove(header);
+            close.Focus(NavigationMethod.Tab);
+            using var focused = Capture(window);
+            if (!close.IsFocused || Pixel(hovered, sample, scale) == Pixel(after, sample, scale) ||
+                Pixel(focused, sample, scale) != Pixel(hovered, sample, scale))
+                throw new InvalidOperationException($"Bloom Menu lost its hover or keyboard focus fill in {theme} at {scale}×.");
+
+            AlderMotion.SetReduced(window, false);
+            window.MouseDown(center, MouseButton.Left);
+            window.MouseUp(center, MouseButton.Left);
+            var trigger = menu.GetVisualDescendants().OfType<Button>().Single(part => part.Name == "PART_Trigger");
+            if (menu.IsOpen || !trigger.IsFocused)
+                throw new InvalidOperationException("Bloom Menu's close button must dismiss the menu and return focus.");
             VerifyBloomMenuHandoff(window, menu, scale);
             surface.FinishMotion();
+        }
+        finally { window.Close(); }
+    }
+
+    private static void VerifyTagVariantsAndSizes(ThemeVariant theme, double scale)
+    {
+        var color = Color.Parse("#356C62");
+        var sizes = new[] { (AlderSize.Small, 20, 11, 10, 6), (AlderSize.Medium, 24, 12, 12, 8), (AlderSize.Large, 32, 14, 16, 10) };
+        var sizesRow = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 8 };
+        var tags = sizes.Select(s => new AlderTag
+        {
+            Size = s.Item1, Color = color, Variant = TagVariant.Solid, IsRemovable = true, Content = "Tag",
+            Icon = Geometry.Parse("M0 0 H16 V16 H0 Z"),
+        }).ToArray();
+        foreach (var tag in tags) sizesRow.Children.Add(tag);
+        var semantic = new AlderTag { Content = "Approved", Color = TagColorPreset.Success, Variant = TagVariant.Filled };
+        var outlined = new AlderTag { Content = "Outlined", Color = color, Variant = TagVariant.Outlined };
+        var panel = new StackPanel { Margin = new Thickness(16), Spacing = 8, Children = { sizesRow, semantic, outlined } };
+        var window = Show(new Border { Child = panel, Background = theme == ThemeVariant.Light ? Brushes.White :
+            new SolidColorBrush(Color.Parse("#18181B")) }, theme, scale);
+        window.Width = 300;
+        try
+        {
+            using var frame = Capture(window);
+            for (int i = 0; i < tags.Length; i++)
+            {
+                var tag = tags[i];
+                var (_, height, fontSize, iconSize, removeSize) = sizes[i];
+                var icon = tag.GetVisualDescendants().OfType<AlderIconPresenter>().Single();
+                var remove = tag.GetVisualDescendants().OfType<Button>().Single(x => x.Name == "PART_RemoveButton");
+                var removeIcon = remove.GetVisualDescendants().OfType<AlderPathIcon>().Single();
+                var label = tag.GetVisualDescendants().OfType<TextBlock>().Single();
+                if (tag.Bounds.Height != height || label.FontSize != fontSize || icon.Bounds.Size != new Size(iconSize, iconSize) ||
+                    remove.Bounds.Width != Math.Min(height, 28) ||
+                    removeIcon.Bounds.Size != new Size(removeSize, removeSize) || Sample(tag, 3) != SKColor.Parse("#356C62") ||
+                    Sample(tag, .25) == Sample(tag, 3))
+                    throw new InvalidOperationException($"The {tag.Size} tag lost its scale, solid fill or border ({theme.Key}, {scale}×).");
+            }
+
+            var surface = SKColor.Parse(theme == ThemeVariant.Light ? "#FFFFFF" : "#18181B");
+            var success = SKColor.Parse(theme == ThemeVariant.Light ? "#EDF3EF" : "#222D28");
+            if (Sample(semantic, 3) != success || Sample(outlined, 3) != surface || Sample(outlined, .25) == surface)
+                throw new InvalidOperationException($"Tag variants lost the semantic tint or transparent outline ({theme.Key}, {scale}×).");
+
+            var first = tags[0];
+            var removeButton = first.GetVisualDescendants().OfType<Button>().Single(x => x.Name == "PART_RemoveButton");
+            var target = removeButton.TranslatePoint(new Point(4, removeButton.Bounds.Height / 2), window)!.Value;
+            var requests = 0;
+            first.RemoveRequested += (_, _) => requests++;
+            window.MouseMove(target);
+            window.MouseDown(target, MouseButton.Left);
+            window.MouseUp(target, MouseButton.Left);
+            Dispatcher.UIThread.RunJobs();
+            if (requests != 1) throw new InvalidOperationException("The small tag's remove glyph must be clickable.");
+
+            SKColor Sample(AlderTag tag, double y) =>
+                Pixel(frame, tag.TranslatePoint(new Point(tag.Bounds.Width / 2, y), window)!.Value, scale);
         }
         finally { window.Close(); }
     }
@@ -458,6 +644,91 @@ internal static class ControlEdgeRenderSmoke
             }
         }
         finally { window.Close(); }
+    }
+
+    private static void VerifyPaginationCurrentPage(ThemeVariant theme, double scale)
+    {
+        var pager = new AlderPagination { PageCount = 3, CurrentPage = 2, ShowNavigationLabels = false };
+        var window = Show(new Border { Padding = new Thickness(16), Child = pager }, theme, scale);
+        try
+        {
+            using var initial = Capture(window);
+            var buttons = pager.GetVisualDescendants().OfType<AlderButton>().Where(button => button.Tag is int).ToArray();
+            var first = buttons.Single(button => Equals(button.Tag, 1));
+            var current = buttons.Single(button => Equals(button.Tag, 2));
+            Point Sample(AlderButton button) => button.TranslatePoint(new Point(7, button.Bounds.Height / 2), window)!.Value;
+            window.MouseMove(first.TranslatePoint(new Rect(first.Bounds.Size).Center, window)!.Value);
+            using var hovered = Capture(window);
+            var active = Pixel(hovered, Sample(current), scale);
+            var hover = Pixel(hovered, Sample(first), scale);
+            var idle = Pixel(initial, Sample(first), scale);
+            if (!first.IsPointerOver || Difference(active, hover) < 8 || Difference(hover, idle) < 2 ||
+                Difference(active, Pixel(initial, Sample(current), scale)) > 2)
+                throw new InvalidOperationException($"The current page must remain distinct from a hovered page in {theme} at {scale}×. " +
+                    $"Current {active}, hovered {hover}, idle {idle}.");
+        }
+        finally { window.Close(); }
+    }
+
+    private static void VerifyAutoColumnText(ThemeVariant theme, double scale)
+    {
+        foreach (bool useGrid in new[] { false, true })
+        {
+            AlderTable table = useGrid ? new AlderDataGrid() : new AlderTable();
+            table.ItemsSource = new[] { "Quarterly reconciliation completed " };
+            table.RowHeight = 48;
+            for (int i = 0; i < 5; i++)
+                table.Columns.Add(new AlderTableColumn { Header = $"Field {i}", Width = new GridLength(92) });
+            var details = new AlderTableColumn
+            {
+                Header = "Details", Width = GridLength.Auto,
+                CellTemplate = new FuncDataTemplate<string>((value, _) => new TextBlock
+                {
+                    TextTrimming = TextTrimming.CharacterEllipsis,
+                    Inlines = new global::Avalonia.Controls.Documents.InlineCollection
+                    {
+                        new global::Avalonia.Controls.Documents.Run(value),
+                        new global::Avalonia.Controls.Documents.Run("W") { Foreground = Brushes.Magenta }
+                    }
+                })
+            };
+            table.Columns.Add(details);
+            var window = Show(table, theme, scale);
+            try
+            {
+                using var initial = Capture(window);
+                var scroll = table.GetVisualDescendants().OfType<AlderScrollViewer>().Single();
+                scroll.Offset = new Vector(scroll.ScrollBarMaximum.X, 0);
+                int normalHeight = ReadTailInkHeight();
+                table.RowHeight = 36;
+                if (ReadTailInkHeight() < normalHeight - 1)
+                    throw new InvalidOperationException($"{table.GetType().Name} clipped text vertically in a 36 DIP row ({theme.Key}, {scale}×).");
+
+                int ReadTailInkHeight()
+                {
+                    using var frame = Capture(window);
+                    var cell = table.GetVisualDescendants().OfType<TableViewCell>().Single(part => part.Column == details);
+                    double right = cell.Bounds.Width;
+                    var nearTail = cell.TranslatePoint(new Point(Math.Max(0, right - 30), 4), window)!.Value;
+                    var edge = cell.TranslatePoint(new Point(right, cell.Bounds.Height - 4), window)!.Value;
+                    int first = frame.Height, last = -1;
+                    bool paddingClear = true;
+                    for (int x = (int)Math.Ceiling(nearTail.X * scale); x < Math.Min(frame.Width, (int)(edge.X * scale)); x++)
+                    for (int y = (int)Math.Ceiling(nearTail.Y * scale); y < Math.Min(frame.Height, (int)(edge.Y * scale)); y++)
+                    {
+                        var pixel = frame.GetPixel(x, y);
+                        if (pixel.Red < 170 || pixel.Blue < 170 || pixel.Green > 110) continue;
+                        first = Math.Min(first, y);
+                        last = Math.Max(last, y);
+                        if (x >= (edge.X - 5) * scale) paddingClear = false;
+                    }
+                    if (last < first || !paddingClear || scroll.Offset.X <= 0)
+                        throw new InvalidOperationException($"{table.GetType().Name} clipped the tail of an Auto cell or its inset ({theme.Key}, {scale}×).");
+                    return last - first + 1;
+                }
+            }
+            finally { window.Close(); }
+        }
     }
 
     private static void VerifyDataGridRowBoundary(TableVariant variant, double scale)
@@ -1505,6 +1776,103 @@ internal static class ControlEdgeRenderSmoke
         }
     }
 
+    private static void VerifyButtonStyles(ThemeVariant theme, double scale)
+    {
+        var icon = Geometry.Parse("M0 0 H16 V16 H0 Z");
+        var horizontal = new AlderButton
+        {
+            Content = "Review", Icon = icon, Color = ButtonColor.Warning, Variant = ButtonVariant.Solid,
+            Shape = ButtonShape.SmallRadius,
+        };
+        var vertical = new AlderButton
+        {
+            Content = "Create request", Icon = icon, Layout = ButtonLayout.Vertical,
+            Color = ButtonColor.Info, Variant = ButtonVariant.Soft, Size = AlderSize.Small,
+        };
+        var panel = new StackPanel { Margin = new Thickness(16), Spacing = 12, Children = { horizontal, vertical } };
+        var window = Show(new ScrollViewer { Content = panel, HorizontalScrollBarVisibility = ScrollBarVisibility.Disabled }, theme, scale);
+        window.Width = 190;
+        try
+        {
+            horizontal.Focus();
+            using var rest = Capture(window);
+            var tile = Part<Border>("IconTile");
+            var label = Part<ContentPresenter>("PART_ContentPresenter");
+            var tileOrigin = tile.TranslatePoint(default, window)!.Value;
+            var labelOrigin = label.TranslatePoint(default, window)!.Value;
+            var tilePoint = tileOrigin + new Vector(20, 3);
+            var gap = tileOrigin + new Vector(20, 42);
+            var dark = theme == ThemeVariant.Dark;
+            if (horizontal.Bounds.Height != 36 || horizontal.CornerRadius != new CornerRadius(6) ||
+                tile.Bounds.Size != new Size(40, 40) || tile.CornerRadius != new CornerRadius(12) ||
+                labelOrigin.Y - tileOrigin.Y - tile.Bounds.Height != 5 ||
+                Math.Abs(tileOrigin.X + 20 - (labelOrigin.X + label.Bounds.Width / 2)) > 1 ||
+                Pixel(rest, tilePoint, scale) != SKColor.Parse(dark ? "#232B35" : "#EDF1F6") ||
+                Pixel(rest, gap, scale) != Pixel(rest, gap + new Vector(100, 0), scale))
+                throw new InvalidOperationException($"Button size, radius or separated tile differs at {theme.Key}, {scale}×.");
+
+            var clicks = 0;
+            vertical.Click += (_, _) => clicks++;
+            Click(tileOrigin + new Vector(20, 20));
+            Click(labelOrigin + new Vector(label.Bounds.Width / 2, label.Bounds.Height / 2));
+            if (clicks != 2) throw new InvalidOperationException("The tile and label must activate the same button.");
+
+            window.MouseMove(tilePoint);
+            using var hover = Capture(window);
+            window.MouseDown(tilePoint, MouseButton.Left);
+            using var pressed = Capture(window);
+            window.MouseUp(tilePoint, MouseButton.Left);
+            if (Pixel(hover, tilePoint, scale) != SKColor.Parse(dark ? "#2A3544" : "#E4EBF3") ||
+                Pixel(pressed, tilePoint, scale) != SKColor.Parse(dark ? "#324054" : "#D7E2EF"))
+                throw new InvalidOperationException($"Button palette does not resolve hover and press at {theme.Key}, {scale}×.");
+
+            window.MouseMove(new Point(2, 2));
+            horizontal.Focus();
+            Tab(window);
+            using var focused = Capture(window);
+            var ring = vertical.TranslatePoint(new Point(vertical.Bounds.Width / 2, -1), window)!.Value;
+            var expectedRing = SKColor.Parse(dark ? "#FCFCFC" : "#18181B");
+            if (!vertical.IsFocused || Pixel(focused, ring, scale) != expectedRing || Pixel(rest, ring, scale) == expectedRing)
+                throw new InvalidOperationException($"Vertical button focus is clipped at {theme.Key}, {scale}×.");
+
+            vertical.IsEnabled = false;
+            using var disabled = Capture(window);
+            if (Pixel(disabled, tilePoint, scale) != SKColor.Parse(dark ? "#28282B" : "#F2F2F3"))
+                throw new InvalidOperationException("Disabled semantic buttons must use the neutral fill.");
+
+            vertical.IsEnabled = true;
+            vertical.Shape = ButtonShape.Capsule;
+            vertical.IsPending = true;
+            vertical.Icon = null;
+            using var pending = Capture(window);
+            if (tile.CornerRadius != new CornerRadius(20) || !tile.IsVisible ||
+                !Part<Control>("Spinner").IsVisible || Part<AlderIconPresenter>("LeadingIcon").IsVisible)
+                throw new InvalidOperationException("The pending spinner must keep the circular tile visible.");
+            vertical.IsPending = false;
+            vertical.UpdateLayout();
+            if (tile.IsVisible) throw new InvalidOperationException("An empty icon tile must collapse.");
+            vertical.Layout = ButtonLayout.Horizontal;
+            vertical.Size = AlderSize.Small;
+            vertical.CornerRadius = new CornerRadius(9);
+            using var switched = Capture(window);
+            if (vertical.Bounds.Height != 32 || vertical.CornerRadius != new CornerRadius(9) ||
+                vertical.GetVisualDescendants().OfType<Border>().Any(part => part.Name == "IconTile"))
+                throw new InvalidOperationException("Switching layout must preserve the custom radius and native Small height.");
+        }
+        finally { window.Close(); }
+
+        T Part<T>(string name) where T : Control =>
+            vertical.GetVisualDescendants().OfType<T>().Single(part => part.Name == name);
+
+        void Click(Point point)
+        {
+            window.MouseMove(point);
+            window.MouseDown(point, MouseButton.Left);
+            window.MouseUp(point, MouseButton.Left);
+            Dispatcher.UIThread.RunJobs();
+        }
+    }
+
     private static void VerifySegmentFocus(ThemeVariant theme, double scale)
     {
         var light = new AlderSegmentItem { Key = "light", Content = "Light" };
@@ -2036,6 +2404,50 @@ internal static class ControlEdgeRenderSmoke
                 window.MouseUp(start + new Vector(54, 26), MouseButton.Left);
                 if (slider.Value <= .5) throw new InvalidOperationException("Cell Slider lost its drag value.");
             }
+        }
+        finally { window.Close(); }
+    }
+
+    private static void VerifyAutocompleteSelectionScrollbar(ThemeVariant theme, double scale)
+    {
+        var picker = new AlderAutocomplete
+        {
+            Width = 190, SelectionMode = SelectionMode.Multiple, ShowSelectionTags = true,
+            ItemsSource = new[] { "New Hampshire", "North Carolina", "Washington", "Massachusetts" }
+        };
+        var window = Show(new Border { Padding = new Thickness(12), Child = picker }, theme, scale);
+        try
+        {
+            foreach (var item in picker.Items) picker.SelectedItems!.Add(item);
+            using var frame = Capture(window);
+            var field = picker.GetVisualDescendants().OfType<Button>().Single(button => button.Name == "PART_Trigger");
+            var scroll = picker.GetVisualDescendants().OfType<AlderScrollViewer>().Single();
+            var viewport = scroll.GetVisualDescendants().OfType<ScrollContentPresenter>().Single();
+            var bar = scroll.GetVisualDescendants().OfType<AlderScrollBar>().Single(part => part.Orientation == Orientation.Horizontal);
+            var thumb = bar.GetVisualDescendants().OfType<Thumb>().Single();
+            var thumbFill = thumb.GetVisualDescendants().OfType<Border>().Single(border => border.Name == "ThumbFill");
+            var tags = scroll.FindDescendantOfType<StackPanel>()!;
+            var fieldCenter = field.TranslatePoint(new Rect(field.Bounds.Size).Center, window)!.Value.Y;
+            var tagCenter = tags.TranslatePoint(new Rect(tags.Bounds.Size).Center, window)!.Value.Y;
+            var inkPoint = thumbFill.TranslatePoint(new Rect(thumbFill.Bounds.Size).Center, window)!.Value;
+            var paddingPoint = new Point(inkPoint.X, bar.TranslatePoint(default, window)!.Value.Y - .5);
+            var background = Pixel(frame, paddingPoint, scale);
+            if (field.Bounds.Height != 36 || !bar.IsEffectivelyVisible || !viewport.ClipToBounds ||
+                Math.Abs(tagCenter - fieldCenter) > .5 ||
+                Math.Abs(bar.TranslatePoint(new Point(0, bar.Bounds.Height), field)!.Value.Y - field.Bounds.Height) > .5 ||
+                Math.Abs(thumbFill.TranslatePoint(new Point(0, thumbFill.Bounds.Height), field)!.Value.Y - (field.Bounds.Height - 2)) > .5 ||
+                scroll.Extent.Width <= scroll.Viewport.Width ||
+                Difference(background, Pixel(frame, inkPoint, scale)) < 20)
+                throw new InvalidOperationException($"Autocomplete did not paint its scrollbar below a single clipped row ({theme.Key}, {scale}×).");
+
+            window.MouseDown(inkPoint, MouseButton.Left);
+            window.MouseMove(inkPoint + new Vector(bar.Bounds.Width, 0), RawInputModifiers.LeftMouseButton);
+            window.MouseUp(inkPoint + new Vector(bar.Bounds.Width, 0), MouseButton.Left);
+            using var scrolled = Capture(window);
+            if (scroll.Offset.X <= 0 || picker.IsDropDownOpen ||
+                Difference(background, Pixel(scrolled, paddingPoint, scale)) > 3 ||
+                Difference(background, Pixel(scrolled, inkPoint, scale)) > 3)
+                throw new InvalidOperationException($"Dragging the scrollbar did not leave the gutter clear ({theme.Key}, {scale}×).");
         }
         finally { window.Close(); }
     }

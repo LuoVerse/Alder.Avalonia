@@ -26,8 +26,6 @@ A horizontal or vertical divider with optional decorative semantics.
 
 [主题](../../guides/theming.zh-CN.md) · [动效](../../guides/motion.zh-CN.md) · [反馈](../../guides/feedback.zh-CN.md) · [MVVM](../../guides/mvvm-integration.zh-CN.md)
 
-Theme source / 主题源码 · [ContextMenu.axaml](../../../src/Alder.Avalonia/Themes/ContextMenu.axaml) · [Layout.axaml](../../../src/Alder.Avalonia/Themes/Layout.axaml)
-
 ## Properties / 属性
 
 Defaults and binding modes come from Avalonia registration, before theme or style setters. A dash indicates no displayed registration value. / 默认值和绑定方向取自属性注册，主题和样式仍可能改变实际值。横线表示未列出注册值。
@@ -39,6 +37,22 @@ Defaults and binding modes come from Avalonia registration, before theme or styl
 | `Orientation` | `Orientation` | Read/write | `Horizontal` | `OneWay` | Whether the control is laid out horizontally or vertically. Values / 取值 `Horizontal`, `Vertical`. |
 | `Thickness` | `double` | Read/write | `1` | `OneWay` | The line thickness in device-independent pixels. |
 | `Variant` | [`SeparatorVariant`](../enums.md#separatorvariant) | Read/write | `Default` | `OneWay` | The visual treatment applied to the control. Values / 取值 `Default`, `Secondary`, `Tertiary`. |
+
+## Appearance and motion / 外观与动效
+
+Theme source / 主题源码 · [AlderTheme.axaml](../../../src/Alder.Avalonia/Themes/AlderTheme.axaml) · [Layout.axaml](../../../src/Alder.Avalonia/Themes/Layout.axaml)
+
+Implementation / 控件实现 · [AlderSeparator.cs](../../../src/Alder.Avalonia/Controls/Layout/AlderSeparator.cs)
+
+The declarations below are theme inputs. Selectors identify variants, states, or template parts. Light and Dark show resolvable resource literals. / 下表为主题声明，选择器对应变体、交互状态或模板部件，深浅主题列给出可追溯的资源值。
+
+| Source / 来源 | Scope / 范围 | Property / 属性 | Declaration / 声明 | Light | Dark |
+| --- | --- | --- | --- | --- | --- |
+| [Layout.axaml](../../../src/Alder.Avalonia/Themes/Layout.axaml) | Theme / 主题 | `Background` | `{DynamicResource AlderSeparator}` | `#E4E4E7` | `#212124` |
+| [Layout.axaml](../../../src/Alder.Avalonia/Themes/Layout.axaml) | `^[Variant=Secondary]` | `Background` | `{DynamicResource AlderSeparatorSecondary}` | `#D8D8D8` | `#343437` |
+| [Layout.axaml](../../../src/Alder.Avalonia/Themes/Layout.axaml) | `^[Variant=Tertiary]` | `Background` | `{DynamicResource AlderSeparatorTertiary}` | `#CDCDCE` | `#3C3C3F` |
+
+[Render a version-matched preview / 按实际版本构建预览](../appearance.md)
 
 ## Declared methods and constructors / 声明的方法与构造器
 

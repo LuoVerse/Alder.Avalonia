@@ -6,5 +6,5 @@
 
 ## Values / 取值
 
-- `Protocol` 用 IncompleteLinkUrl 占位 URL 补全链接（默认）。
-- `TextOnly` 只显示链接文本，去掉链接语法。
+- `Protocol = 0` 用 IncompleteLinkUrl 占位 URL 补全链接（默认）。
+- `TextOnly = 1` 只显示链接文本，去掉链接语法。

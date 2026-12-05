@@ -26,8 +26,6 @@ A virtualized list with native selection, row activation and independent embedde
 
 [主题](../../guides/theming.zh-CN.md) · [动效](../../guides/motion.zh-CN.md) · [反馈](../../guides/feedback.zh-CN.md) · [MVVM](../../guides/mvvm-integration.zh-CN.md)
 
-Theme source / 主题源码 · [AlderTheme.axaml](../../../src/Alder.Avalonia/Themes/AlderTheme.axaml) · [ProDataDisplay.axaml](../../../src/Alder.Avalonia/Themes/ProDataDisplay.axaml)
-
 ## Properties / 属性
 
 Defaults and binding modes come from Avalonia registration, before theme or style setters. A dash indicates no displayed registration value. / 默认值和绑定方向取自属性注册，主题和样式仍可能改变实际值。横线表示未列出注册值。
@@ -35,11 +33,20 @@ Defaults and binding modes come from Avalonia registration, before theme or styl
 | Property / 属性 | Type / 类型 | Access / 访问 | Default / 默认值 | Binding / 绑定 | Notes / 说明 |
 | --- | --- | --- | --- | --- | --- |
 | `ActivateCommand` | `ICommand?` | Read/write | `null` | `OneWay` | Gets or sets the activate command. Command argument / 命令参数 `activated item / 激活的数据项`. |
+| `Background` | `IBrush?` | Read/write | `null` | `OneWay` | — |
+| `BorderBrush` | `IBrush?` | Read/write | `null` | `OneWay` | — |
+| `BorderThickness` | `Thickness` | Read/write | — | `OneWay` | — |
+| `CornerRadius` | `CornerRadius` | Read/write | — | `OneWay` | — |
+| `FontFamily` | `FontFamily` | Read/write | — | `OneWay` | — |
+| `FontSize` | `double` | Read/write | `12` | `OneWay` | — |
+| `FontWeight` | `FontWeight` | Read/write | `Normal` | `OneWay` | Values / 取值 `Thin`, `ExtraLight`, `UltraLight`, `Light`, `SemiLight`, `Normal`, `Regular`, `Medium`, `DemiBold`, `SemiBold`, `Bold`, `ExtraBold`, `UltraBold`, `Black`, `Heavy`, `Solid`, `ExtraBlack`, `UltraBlack`. |
+| `Foreground` | `IBrush?` | Read/write | — | `OneWay` | — |
 | `IsItemEnabled` | `Func<object, bool>?` | Read/write | `null` | `OneWay` | Gets or sets the is item enabled. |
 | `ItemTemplate` | `IDataTemplate?` | Read/write | `null` | `OneWay` | — |
 | `Items` | `ItemCollection` | Read-only | — | — | — |
 | `ItemsPanel` | `ITemplate<Panel?>` | Read/write | — | `OneWay` | — |
 | `ItemsSource` | `IEnumerable?` | Read/write | `null` | `OneWay` | — |
+| `Padding` | `Thickness` | Read/write | — | `OneWay` | — |
 | `SelectedIndex` | `int` | Read/write | — | `TwoWay` | — |
 | `SelectedItem` | `object?` | Read/write | — | `TwoWay` | — |
 | `SelectedItems` | `IList?` | Read/write | — | `OneWay` | — |
@@ -48,6 +55,29 @@ Defaults and binding modes come from Avalonia registration, before theme or styl
 | `SelectionMode` | `SelectionMode` | Read/write | `Single` | `OneWay` | Values / 取值 `Single`, `Multiple`, `Toggle`, `AlwaysSelected`. |
 | `ShowSelectionIndicator` | `bool` | Read/write | `true` | `OneWay` | Gets or sets the show selection indicator. |
 | `Variant` | [`ListViewVariant`](../enums.md#listviewvariant) | Read/write | `Primary` | `OneWay` | Gets or sets the variant. Values / 取值 `Primary`, `Secondary`. |
+
+## Appearance and motion / 外观与动效
+
+Theme source / 主题源码 · [AlderTheme.axaml](../../../src/Alder.Avalonia/Themes/AlderTheme.axaml) · [ProDataDisplay.axaml](../../../src/Alder.Avalonia/Themes/ProDataDisplay.axaml)
+
+Implementation / 控件实现 · [AlderListView.cs](../../../src/Alder.Avalonia/Controls/DataDisplay/AlderListView.cs)
+
+The declarations below are theme inputs. Selectors identify variants, states, or template parts. Light and Dark show resolvable resource literals. / 下表为主题声明，选择器对应变体、交互状态或模板部件，深浅主题列给出可追溯的资源值。
+
+| Source / 来源 | Scope / 范围 | Property / 属性 | Declaration / 声明 | Light | Dark |
+| --- | --- | --- | --- | --- | --- |
+| [ProDataDisplay.axaml](../../../src/Alder.Avalonia/Themes/ProDataDisplay.axaml) | Theme / 主题 | `Background` | `{DynamicResource AlderSurfaceSecondary}` | `#EFEFF0` | `#232325` |
+| [ProDataDisplay.axaml](../../../src/Alder.Avalonia/Themes/ProDataDisplay.axaml) | Theme / 主题 | `CornerRadius` | `20` | — | — |
+| [ProDataDisplay.axaml](../../../src/Alder.Avalonia/Themes/ProDataDisplay.axaml) | Theme / 主题 | `Padding` | `4` | — | — |
+| [ProDataDisplay.axaml](../../../src/Alder.Avalonia/Themes/ProDataDisplay.axaml) | `Template #ListSurface` | `Background` | `{DynamicResource AlderSurface}` | `White` | `#18181B` |
+| [ProDataDisplay.axaml](../../../src/Alder.Avalonia/Themes/ProDataDisplay.axaml) | `Template #ListSurface` | `CornerRadius` | `16` | — | — |
+| [ProDataDisplay.axaml](../../../src/Alder.Avalonia/Themes/ProDataDisplay.axaml) | `^[Variant=Secondary]` | `Background` | `Transparent` | — | — |
+| [ProDataDisplay.axaml](../../../src/Alder.Avalonia/Themes/ProDataDisplay.axaml) | `^[Variant=Secondary]` | `Padding` | `0` | — | — |
+| [ProDataDisplay.axaml](../../../src/Alder.Avalonia/Themes/ProDataDisplay.axaml) | `^[Variant=Secondary]` | `CornerRadius` | `0` | — | — |
+| [ProDataDisplay.axaml](../../../src/Alder.Avalonia/Themes/ProDataDisplay.axaml) | `^[Variant=Secondary] /template/ Border#ListSurface` | `Background` | `Transparent` | — | — |
+| [ProDataDisplay.axaml](../../../src/Alder.Avalonia/Themes/ProDataDisplay.axaml) | `^[Variant=Secondary] /template/ Border#ListSurface` | `CornerRadius` | `0` | — | — |
+
+[Render a version-matched preview / 按实际版本构建预览](../appearance.md)
 
 ## Events / 事件
 

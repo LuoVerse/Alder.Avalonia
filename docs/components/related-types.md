@@ -108,11 +108,11 @@ Types reached through public signatures, including concrete implementations. / �
 
 ## Alder.NativeMarkdown.Core.Diff.DiffLineKind
 
-[`Alder.NativeMarkdown.Core.Diff.DiffLineKind`](related/Alder.NativeMarkdown.Core.Diff.DiffLineKind.md) · API
+[`Alder.NativeMarkdown.Core.Diff.DiffLineKind`](related/Alder.NativeMarkdown.Core.Diff.DiffLineKind.md) · 统一差异视图中的行类型。
 
 ## Alder.NativeMarkdown.Core.Highlighting.HighlightFontStyle
 
-[`Alder.NativeMarkdown.Core.Highlighting.HighlightFontStyle`](related/Alder.NativeMarkdown.Core.Highlighting.HighlightFontStyle.md) · API
+[`Alder.NativeMarkdown.Core.Highlighting.HighlightFontStyle`](related/Alder.NativeMarkdown.Core.Highlighting.HighlightFontStyle.md) · 可组合的代码高亮字体样式。
 
 ## Alder.NativeMarkdown.Core.Highlighting.HighlightThemeKind
 
@@ -208,7 +208,7 @@ Types reached through public signatures, including concrete implementations. / �
 
 ## Alder.NativeMarkdown.Core.Model.InlineObjectKind
 
-[`Alder.NativeMarkdown.Core.Model.InlineObjectKind`](related/Alder.NativeMarkdown.Core.Model.InlineObjectKind.md) · API
+[`Alder.NativeMarkdown.Core.Model.InlineObjectKind`](related/Alder.NativeMarkdown.Core.Model.InlineObjectKind.md) · 占据行内位置的嵌入对象类型。
 
 ## Alder.NativeMarkdown.Core.Model.InlineSpan
 
@@ -252,7 +252,7 @@ Types reached through public signatures, including concrete implementations. / �
 
 ## Alder.NativeMarkdown.Core.Model.TableAlignment
 
-[`Alder.NativeMarkdown.Core.Model.TableAlignment`](related/Alder.NativeMarkdown.Core.Model.TableAlignment.md) · API
+[`Alder.NativeMarkdown.Core.Model.TableAlignment`](related/Alder.NativeMarkdown.Core.Model.TableAlignment.md) · Markdown 表格列声明的水平对齐方式。
 
 ## Alder.NativeMarkdown.Core.Model.TableBlock
 

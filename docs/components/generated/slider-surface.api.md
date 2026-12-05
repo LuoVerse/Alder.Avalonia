@@ -32,8 +32,6 @@ Related scenarios
 
 [主题](../../guides/theming.zh-CN.md) · [动效](../../guides/motion.zh-CN.md) · [反馈](../../guides/feedback.zh-CN.md) · [MVVM](../../guides/mvvm-integration.zh-CN.md)
 
-Theme source / 主题源码 · [Sliders.axaml](../../../src/Alder.Avalonia/Themes/Sliders.axaml)
-
 ## Properties / 属性
 
 Defaults and binding modes come from Avalonia registration, before theme or style setters. A dash indicates no displayed registration value. / 默认值和绑定方向取自属性注册，主题和样式仍可能改变实际值。横线表示未列出注册值。
@@ -52,6 +50,14 @@ Defaults and binding modes come from Avalonia registration, before theme or styl
 | `TickFrequency` | `double` | Read/write | `0` | `OneWay` | The spacing between numeric tick values. |
 | `TrackBrush` | `IBrush?` | Read/write | `null` | `OneWay` | The brush used to draw the track. |
 | `Value` | `double` | Read/write | `0` | `OneWay` | The value used to position the primary thumb and fill the track. |
+
+## Appearance and motion / 外观与动效
+
+Theme source / 主题源码 · [AlderTheme.axaml](../../../src/Alder.Avalonia/Themes/AlderTheme.axaml) · [Sliders.axaml](../../../src/Alder.Avalonia/Themes/Sliders.axaml)
+
+Implementation / 控件实现 · [SliderSurface.cs](../../../src/Alder.Avalonia/Controls/SliderSurface.cs)
+
+[Render a version-matched preview / 按实际版本构建预览](../appearance.md)
 
 ## Declared methods and constructors / 声明的方法与构造器
 

@@ -26,8 +26,6 @@ A compact label with optional icon and removal, selectable when hosted in a tag 
 
 [主题](../../guides/theming.zh-CN.md) · [动效](../../guides/motion.zh-CN.md) · [反馈](../../guides/feedback.zh-CN.md) · [MVVM](../../guides/mvvm-integration.zh-CN.md)
 
-Theme source / 主题源码 · [AlderTheme.axaml](../../../src/Alder.Avalonia/Themes/AlderTheme.axaml) · [Tags.axaml](../../../src/Alder.Avalonia/Themes/Tags.axaml)
-
 [Typed templates and page commands](../../guides/template-bindings.md) · [模板类型与页面命令](../../guides/template-bindings.zh-CN.md)
 
 ## Properties / 属性
@@ -36,13 +34,92 @@ Defaults and binding modes come from Avalonia registration, before theme or styl
 
 | Property / 属性 | Type / 类型 | Access / 访问 | Default / 默认值 | Binding / 绑定 | Notes / 说明 |
 | --- | --- | --- | --- | --- | --- |
+| `Background` | `IBrush?` | Read/write | `null` | `OneWay` | — |
+| `BorderBrush` | `IBrush?` | Read/write | `null` | `OneWay` | — |
+| `BorderThickness` | `Thickness` | Read/write | — | `OneWay` | — |
+| `Color` | [`TagColor`](tag-color.api.md) | Read/write | — | `OneWay` | Gets or sets a theme-aware preset or a custom hexadecimal tag color. |
 | `Content` | `object?` | Read/write | `null` | `OneWay` | — |
 | `ContentTemplate` | `IDataTemplate?` | Read/write | `null` | `OneWay` | The value supplied to `Content`. / 模板的数据类型与传给 `Content` 的对象一致。 |
+| `CornerRadius` | `CornerRadius` | Read/write | — | `OneWay` | — |
+| `FontFamily` | `FontFamily` | Read/write | — | `OneWay` | — |
+| `FontSize` | `double` | Read/write | `12` | `OneWay` | — |
+| `FontWeight` | `FontWeight` | Read/write | `Normal` | `OneWay` | Values / 取值 `Thin`, `ExtraLight`, `UltraLight`, `Light`, `SemiLight`, `Normal`, `Regular`, `Medium`, `DemiBold`, `SemiBold`, `Bold`, `ExtraBold`, `UltraBold`, `Black`, `Heavy`, `Solid`, `ExtraBlack`, `UltraBlack`. |
+| `Foreground` | `IBrush?` | Read/write | — | `OneWay` | — |
 | `Icon` | `object?` | Read/write | `null` | `OneWay` | Gets or sets the optional leading icon. |
 | `IsRemovable` | `bool` | Read/write | `false` | `OneWay` | Gets or sets whether the tag offers a remove button and keyboard removal. |
+| `Padding` | `Thickness` | Read/write | — | `OneWay` | — |
 | `RemoveButtonLabel` | `string?` | Read/write | `"Remove tag"` | `OneWay` | Gets or sets the accessible name of the remove button. |
 | `Size` | [`AlderSize`](../enums.md#aldersize) | Read/write | `Medium` | `OneWay` | Gets or sets the size preset. Values / 取值 `Small`, `Medium`, `Large`. |
-| `Variant` | [`TagVariant`](../enums.md#tagvariant) | Read/write | `Default` | `OneWay` | Gets or sets the surface treatment. Values / 取值 `Default`, `Surface`. |
+| `Variant` | [`TagVariant`](../enums.md#tagvariant) | Read/write | `Default` | `OneWay` | Gets or sets the surface treatment. Values / 取值 `Default`, `Surface`, `Solid`, `Filled`, `Outlined`. |
+
+## Appearance and motion / 外观与动效
+
+Theme source / 主题源码 · [AlderTheme.axaml](../../../src/Alder.Avalonia/Themes/AlderTheme.axaml) · [Tags.axaml](../../../src/Alder.Avalonia/Themes/Tags.axaml)
+
+Implementation / 控件实现 · [AlderTag.cs](../../../src/Alder.Avalonia/Controls/DataDisplay/AlderTag.cs)
+
+The declarations below are theme inputs. Selectors identify variants, states, or template parts. Light and Dark show resolvable resource literals. / 下表为主题声明，选择器对应变体、交互状态或模板部件，深浅主题列给出可追溯的资源值。
+
+| Source / 来源 | Scope / 范围 | Property / 属性 | Declaration / 声明 | Light | Dark |
+| --- | --- | --- | --- | --- | --- |
+| [AlderTheme.axaml](../../../src/Alder.Avalonia/Themes/AlderTheme.axaml) | `alder\|AlderTag[Size=Small] /template/ Button#PART_RemoveButton /template/ alder\|AlderPathIcon` | `Width` | `8` | — | — |
+| [AlderTheme.axaml](../../../src/Alder.Avalonia/Themes/AlderTheme.axaml) | `alder\|AlderTag[Size=Small] /template/ Button#PART_RemoveButton /template/ alder\|AlderPathIcon` | `Height` | `8` | — | — |
+| [Tags.axaml](../../../src/Alder.Avalonia/Themes/Tags.axaml) | Theme / 主题 | `Background` | `{DynamicResource AlderNeutral}` | `#EBEBEC` | `#27272A` |
+| [Tags.axaml](../../../src/Alder.Avalonia/Themes/Tags.axaml) | Theme / 主题 | `Foreground` | `{DynamicResource AlderInk}` | `#18181B` | `#FCFCFC` |
+| [Tags.axaml](../../../src/Alder.Avalonia/Themes/Tags.axaml) | Theme / 主题 | `Padding` | `8,0` | — | — |
+| [Tags.axaml](../../../src/Alder.Avalonia/Themes/Tags.axaml) | Theme / 主题 | `MinHeight` | `24` | — | — |
+| [Tags.axaml](../../../src/Alder.Avalonia/Themes/Tags.axaml) | Theme / 主题 | `CornerRadius` | `12` | — | — |
+| [Tags.axaml](../../../src/Alder.Avalonia/Themes/Tags.axaml) | Theme / 主题 | `FontSize` | `12` | — | — |
+| [Tags.axaml](../../../src/Alder.Avalonia/Themes/Tags.axaml) | Theme / 主题 | `FontWeight` | `Medium` | — | — |
+| [Tags.axaml](../../../src/Alder.Avalonia/Themes/Tags.axaml) | `Template #LeadingIcon` | `Foreground` | `{TemplateBinding Foreground}` | — | — |
+| [Tags.axaml](../../../src/Alder.Avalonia/Themes/Tags.axaml) | `Template #LeadingIcon` | `Height` | `12` | — | — |
+| [Tags.axaml](../../../src/Alder.Avalonia/Themes/Tags.axaml) | `Template #LeadingIcon` | `Margin` | `0,0,4,0` | — | — |
+| [Tags.axaml](../../../src/Alder.Avalonia/Themes/Tags.axaml) | `Template #LeadingIcon` | `Width` | `12` | — | — |
+| [Tags.axaml](../../../src/Alder.Avalonia/Themes/Tags.axaml) | `Template #PART_RemoveButton` | `Foreground` | `{TemplateBinding Foreground}` | — | — |
+| [Tags.axaml](../../../src/Alder.Avalonia/Themes/Tags.axaml) | `Template #PART_RemoveButton` | `Margin` | `4,0,-4,0` | — | — |
+| [Tags.axaml](../../../src/Alder.Avalonia/Themes/Tags.axaml) | `Template #PART_RemoveButton` | `Theme` | `{StaticResource AlderTagRemoveButtonTheme}` | — | — |
+| [Tags.axaml](../../../src/Alder.Avalonia/Themes/Tags.axaml) | `Template #PART_RemoveButton` | `Width` | `24` | — | — |
+| [Tags.axaml](../../../src/Alder.Avalonia/Themes/Tags.axaml) | `Template #RemoveGlyph` | `Foreground` | `{TemplateBinding Foreground}` | — | — |
+| [Tags.axaml](../../../src/Alder.Avalonia/Themes/Tags.axaml) | `Template #RemoveGlyph` | `Height` | `8` | — | — |
+| [Tags.axaml](../../../src/Alder.Avalonia/Themes/Tags.axaml) | `Template #RemoveGlyph` | `Width` | `8` | — | — |
+| [Tags.axaml](../../../src/Alder.Avalonia/Themes/Tags.axaml) | `Template #SelectionRing` | `BorderBrush` | `{TemplateBinding Foreground}` | — | — |
+| [Tags.axaml](../../../src/Alder.Avalonia/Themes/Tags.axaml) | `Template #SelectionRing` | `CornerRadius` | `{TemplateBinding CornerRadius}` | — | — |
+| [Tags.axaml](../../../src/Alder.Avalonia/Themes/Tags.axaml) | `Template #SelectionRing` | `Margin` | `2` | — | — |
+| [Tags.axaml](../../../src/Alder.Avalonia/Themes/Tags.axaml) | `Template #FocusRing` | `CornerRadius` | `{TemplateBinding CornerRadius}` | — | — |
+| [Tags.axaml](../../../src/Alder.Avalonia/Themes/Tags.axaml) | `^[Size=Small]` | `MinHeight` | `20` | — | — |
+| [Tags.axaml](../../../src/Alder.Avalonia/Themes/Tags.axaml) | `^[Size=Small]` | `Padding` | `6,0` | — | — |
+| [Tags.axaml](../../../src/Alder.Avalonia/Themes/Tags.axaml) | `^[Size=Small]` | `FontSize` | `11` | — | — |
+| [Tags.axaml](../../../src/Alder.Avalonia/Themes/Tags.axaml) | `^[Size=Small]` | `CornerRadius` | `10` | — | — |
+| [Tags.axaml](../../../src/Alder.Avalonia/Themes/Tags.axaml) | `^[Size=Small] /template/ alder\|AlderIconPresenter#LeadingIcon` | `Width` | `10` | — | — |
+| [Tags.axaml](../../../src/Alder.Avalonia/Themes/Tags.axaml) | `^[Size=Small] /template/ alder\|AlderIconPresenter#LeadingIcon` | `Height` | `10` | — | — |
+| [Tags.axaml](../../../src/Alder.Avalonia/Themes/Tags.axaml) | `^[Size=Small] /template/ Button#PART_RemoveButton` | `Width` | `20` | — | — |
+| [Tags.axaml](../../../src/Alder.Avalonia/Themes/Tags.axaml) | `^[Size=Small] /template/ alder\|AlderPathIcon#RemoveGlyph` | `Width` | `6` | — | — |
+| [Tags.axaml](../../../src/Alder.Avalonia/Themes/Tags.axaml) | `^[Size=Small] /template/ alder\|AlderPathIcon#RemoveGlyph` | `Height` | `6` | — | — |
+| [Tags.axaml](../../../src/Alder.Avalonia/Themes/Tags.axaml) | `^[Size=Large]` | `MinHeight` | `32` | — | — |
+| [Tags.axaml](../../../src/Alder.Avalonia/Themes/Tags.axaml) | `^[Size=Large]` | `Padding` | `10,0` | — | — |
+| [Tags.axaml](../../../src/Alder.Avalonia/Themes/Tags.axaml) | `^[Size=Large]` | `FontSize` | `14` | — | — |
+| [Tags.axaml](../../../src/Alder.Avalonia/Themes/Tags.axaml) | `^[Size=Large]` | `CornerRadius` | `16` | — | — |
+| [Tags.axaml](../../../src/Alder.Avalonia/Themes/Tags.axaml) | `^[Size=Large] /template/ alder\|AlderIconPresenter#LeadingIcon` | `Width` | `16` | — | — |
+| [Tags.axaml](../../../src/Alder.Avalonia/Themes/Tags.axaml) | `^[Size=Large] /template/ alder\|AlderIconPresenter#LeadingIcon` | `Height` | `16` | — | — |
+| [Tags.axaml](../../../src/Alder.Avalonia/Themes/Tags.axaml) | `^[Size=Large] /template/ Button#PART_RemoveButton` | `Width` | `28` | — | — |
+| [Tags.axaml](../../../src/Alder.Avalonia/Themes/Tags.axaml) | `^[Size=Large] /template/ alder\|AlderPathIcon#RemoveGlyph` | `Width` | `10` | — | — |
+| [Tags.axaml](../../../src/Alder.Avalonia/Themes/Tags.axaml) | `^[Size=Large] /template/ alder\|AlderPathIcon#RemoveGlyph` | `Height` | `10` | — | — |
+| [Tags.axaml](../../../src/Alder.Avalonia/Themes/Tags.axaml) | `^[Variant=Surface]` | `Background` | `{DynamicResource AlderSurface}` | `White` | `#18181B` |
+| [Tags.axaml](../../../src/Alder.Avalonia/Themes/Tags.axaml) | `^[Variant=Surface]` | `BorderBrush` | `{DynamicResource AlderBorder}` | `#DDDEE0` | `#28282C` |
+| [Tags.axaml](../../../src/Alder.Avalonia/Themes/Tags.axaml) | `^[Variant=Surface]` | `BorderThickness` | `1` | — | — |
+| [Tags.axaml](../../../src/Alder.Avalonia/Themes/Tags.axaml) | `^:colored` | `Background` | `{CompiledBinding Paint?.Background, RelativeSource={RelativeSource Self}, x:DataType=alder:AlderTag}` | — | — |
+| [Tags.axaml](../../../src/Alder.Avalonia/Themes/Tags.axaml) | `^:colored` | `Foreground` | `{CompiledBinding Paint?.Ink, RelativeSource={RelativeSource Self}, x:DataType=alder:AlderTag}` | — | — |
+| [Tags.axaml](../../../src/Alder.Avalonia/Themes/Tags.axaml) | `^:colored` | `BorderBrush` | `{CompiledBinding Paint?.Border, RelativeSource={RelativeSource Self}, x:DataType=alder:AlderTag}` | — | — |
+| [Tags.axaml](../../../src/Alder.Avalonia/Themes/Tags.axaml) | `^:colored[Variant=Solid], ^:colored[Variant=Outlined]` | `BorderThickness` | `1` | — | — |
+| [Tags.axaml](../../../src/Alder.Avalonia/Themes/Tags.axaml) | `^:colored:selected /template/ Border#SelectionRing` | `BorderThickness` | `1.5` | — | — |
+| [Tags.axaml](../../../src/Alder.Avalonia/Themes/Tags.axaml) | `^:selected:not(:colored)` | `Background` | `{DynamicResource AlderSoft}` | `#260485F7` | `#1F0485F7` |
+| [Tags.axaml](../../../src/Alder.Avalonia/Themes/Tags.axaml) | `^:selected:not(:colored)` | `Foreground` | `{DynamicResource AlderSoftInk}` | `#1E63AE` | `#61A8FB` |
+| [Tags.axaml](../../../src/Alder.Avalonia/Themes/Tags.axaml) | `^:selected:not(:colored)` | `BorderBrush` | `Transparent` | — | — |
+| [Tags.axaml](../../../src/Alder.Avalonia/Themes/Tags.axaml) | `^:focus-visible /template/ Border#FocusRing` | `BorderBrush` | `{DynamicResource AlderAccent}` | `#0485F7` | `#0485F7` |
+| [Tags.axaml](../../../src/Alder.Avalonia/Themes/Tags.axaml) | `^:focus-visible /template/ Border#FocusRing` | `BorderThickness` | `1.5` | — | — |
+| [Tags.axaml](../../../src/Alder.Avalonia/Themes/Tags.axaml) | `^:disabled` | `Opacity` | `0.5` | — | — |
+
+[Render a version-matched preview / 按实际版本构建预览](../appearance.md)
 
 ## Events / 事件
 

@@ -185,7 +185,7 @@ public class WindowInteractions
         try
         {
             var defaultDialog = Part<DialogHost>(window, "PART_DialogHost");
-            var defaultToast = Assert.Single(window.GetVisualDescendants().OfType<ToastHost>());
+            var defaultToast = Assert.Single(window.GetVisualDescendants().OfType<ToastHost>(), host => host.HostId is null);
             Assert.Same(defaultToast, Toast.Register(window));
             var namedToast = Toast.Register(window, "secondary");
             Assert.NotSame(defaultToast, namedToast);

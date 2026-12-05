@@ -4,6 +4,8 @@
 
 用 `AlderMarkdown` 渲染 Markdown 文稿，用 `AlderChatConversation` 组织可滚动的会话。消息发送、模型调用、工具批准和附件上传由宿主实现。需要带格式的可编辑正文时，参见 [Rich Text Editor](rich-text-editor.zh-CN.md)。
 
+从应用实际解析版本的会话示例开始，按同一版本核对 AXAML、ViewModel、主题与公开 API。覆盖渲染行为前，可先查 Markdown 排版、高亮和选区相关枚举。[会话示例](../components/examples/chat-conversation.md) · [枚举参考](../components/related/Alder.NativeMarkdown.UI.MarkdownTypography.md) · [AI 接入](../AI-USAGE.zh-CN.md#接入真实-ai-请求)
+
 ## 静态内容与流式响应
 
 已经完整的 Markdown 可直接绑定 `Markdown`。有代码源码时，`AlderCodeBlock.Code` 和 `Language` 可以直接接收源代码和语言名。

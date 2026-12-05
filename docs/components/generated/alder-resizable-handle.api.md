@@ -30,20 +30,53 @@ Related scenarios
 
 [主题](../../guides/theming.zh-CN.md) · [动效](../../guides/motion.zh-CN.md) · [反馈](../../guides/feedback.zh-CN.md) · [MVVM](../../guides/mvvm-integration.zh-CN.md)
 
-Theme source / 主题源码 · [Resizable.axaml](../../../src/Alder.Avalonia/Themes/Resizable.axaml)
-
 ## Properties / 属性
 
 Defaults and binding modes come from Avalonia registration, before theme or style setters. A dash indicates no displayed registration value. / 默认值和绑定方向取自属性注册，主题和样式仍可能改变实际值。横线表示未列出注册值。
 
 | Property / 属性 | Type / 类型 | Access / 访问 | Default / 默认值 | Binding / 绑定 | Notes / 说明 |
 | --- | --- | --- | --- | --- | --- |
+| `Background` | `IBrush?` | Read/write | `null` | `OneWay` | — |
+| `BorderBrush` | `IBrush?` | Read/write | `null` | `OneWay` | — |
+| `BorderThickness` | `Thickness` | Read/write | — | `OneWay` | — |
+| `CornerRadius` | `CornerRadius` | Read/write | — | `OneWay` | — |
+| `FontFamily` | `FontFamily` | Read/write | — | `OneWay` | — |
+| `FontSize` | `double` | Read/write | `12` | `OneWay` | — |
+| `FontWeight` | `FontWeight` | Read/write | `Normal` | `OneWay` | Values / 取值 `Thin`, `ExtraLight`, `UltraLight`, `Light`, `SemiLight`, `Normal`, `Regular`, `Medium`, `DemiBold`, `SemiBold`, `Bold`, `ExtraBold`, `UltraBold`, `Black`, `Heavy`, `Solid`, `ExtraBlack`, `UltraBlack`. |
+| `Foreground` | `IBrush?` | Read/write | — | `OneWay` | — |
 | `Indicator` | `object?` | Read/write | `null` | `OneWay` | Optional custom grip content. Use an AlderResizableIndicator to compose a built-in grip. |
 | `IsDragging` | `bool` | Read-only | — | — | Whether this handle currently owns a pointer resize gesture. |
 | `Orientation` | `Orientation` | Read-only | — | — | The orientation of the owning group. Values / 取值 `Horizontal`, `Vertical`. |
+| `Padding` | `Thickness` | Read/write | — | `OneWay` | — |
 | `Type` | [`ResizableHandleType`](../enums.md#resizablehandletype) | Read/write | `Line` | `OneWay` | The line and grip style. Values / 取值 `Line`, `Drag`, `Pill`, `Handle`. |
 | `Variant` | [`SeparatorVariant`](../enums.md#separatorvariant) | Read/write | `Default` | `OneWay` | The separator's contrast against its surface. Values / 取值 `Default`, `Secondary`, `Tertiary`. |
 | `WithIndicator` | `bool` | Read/write | `false` | `OneWay` | Displays a pill grip on a line separator. |
+
+## Appearance and motion / 外观与动效
+
+Theme source / 主题源码 · [AlderTheme.axaml](../../../src/Alder.Avalonia/Themes/AlderTheme.axaml) · [Resizable.axaml](../../../src/Alder.Avalonia/Themes/Resizable.axaml)
+
+Implementation / 控件实现 · [AlderResizableHandle.cs](../../../src/Alder.Avalonia/Controls/Layout/AlderResizableHandle.cs)
+
+The declarations below are theme inputs. Selectors identify variants, states, or template parts. Light and Dark show resolvable resource literals. / 下表为主题声明，选择器对应变体、交互状态或模板部件，深浅主题列给出可追溯的资源值。
+
+| Source / 来源 | Scope / 范围 | Property / 属性 | Declaration / 声明 | Light | Dark |
+| --- | --- | --- | --- | --- | --- |
+| [Resizable.axaml](../../../src/Alder.Avalonia/Themes/Resizable.axaml) | `Template #SeparatorLine` | `Background` | `{DynamicResource AlderSeparator}` | `#E4E4E7` | `#212124` |
+| [Resizable.axaml](../../../src/Alder.Avalonia/Themes/Resizable.axaml) | `Template #SeparatorLine` | `Width` | `1` | — | — |
+| [Resizable.axaml](../../../src/Alder.Avalonia/Themes/Resizable.axaml) | `Template #SeparatorLine` | `Transitions` | `BrushTransition Property=Background Duration=0:0:0.12` | — | — |
+| [Resizable.axaml](../../../src/Alder.Avalonia/Themes/Resizable.axaml) | `^[Orientation=Vertical] /template/ Border#SeparatorLine` | `Width` | `NaN` | — | — |
+| [Resizable.axaml](../../../src/Alder.Avalonia/Themes/Resizable.axaml) | `^[Orientation=Vertical] /template/ Border#SeparatorLine` | `Height` | `1` | — | — |
+| [Resizable.axaml](../../../src/Alder.Avalonia/Themes/Resizable.axaml) | `^[Variant=Secondary] /template/ Border#SeparatorLine,                      ^:pointerover:not(:disabled) /template/ Border#SeparatorLine` | `Background` | `{DynamicResource AlderResizableSecondaryLine}` | `#D8D8D8` | `#343437` |
+| [Resizable.axaml](../../../src/Alder.Avalonia/Themes/Resizable.axaml) | `^[Variant=Tertiary]:not(:pointerover) /template/ Border#SeparatorLine` | `Background` | `{DynamicResource AlderResizableTertiaryLine}` | `#CDCDCE` | `#3C3C3F` |
+| [Resizable.axaml](../../../src/Alder.Avalonia/Themes/Resizable.axaml) | `^:dragging /template/ Border#SeparatorLine` | `Background` | `{DynamicResource AlderSoft}` | `#260485F7` | `#1F0485F7` |
+| [Resizable.axaml](../../../src/Alder.Avalonia/Themes/Resizable.axaml) | `^[Type=Pill]:pointerover:not(:disabled) /template/ alder\|AlderResizableIndicator#DefaultIndicator,                      ^[Type=Handle]:pointerover:not(:disabled) /template/ alder\|AlderResizableIndicator#DefaultIndicator,                      ^[Type=Drag]:pointerover:not(:disabled) /template/ alder\|AlderResizableIndicator#DefaultIndicator,                      ^[Type=Pill]:dragging /template/ alder\|AlderResizableIndicator#DefaultIndicator,                      ^[Type=Handle]:dragging /template/ alder\|AlderResizableIndicator#DefaultIndicator` | `Background` | `{DynamicResource AlderNeutralHover}` | `#E1E1E2` | `#2E2E31` |
+| [Resizable.axaml](../../../src/Alder.Avalonia/Themes/Resizable.axaml) | `^:focus-visible:not(:disabled) /template/ Border#SeparatorLine` | `Background` | `{DynamicResource AlderAccent}` | `#0485F7` | `#0485F7` |
+| [Resizable.axaml](../../../src/Alder.Avalonia/Themes/Resizable.axaml) | `^:focus-visible:not(:disabled) /template/ alder\|AlderResizableIndicator#DefaultIndicator` | `Background` | `{DynamicResource AlderNeutralHover}` | `#E1E1E2` | `#2E2E31` |
+| [Resizable.axaml](../../../src/Alder.Avalonia/Themes/Resizable.axaml) | `^:disabled` | `Opacity` | `0.5` | — | — |
+| [Resizable.axaml](../../../src/Alder.Avalonia/Themes/Resizable.axaml) | `^[(alder\|AlderMotion.Reduced)=True] /template/ Border#SeparatorLine` | `Transitions` | `{x:Null}` | — | — |
+
+[Render a version-matched preview / 按实际版本构建预览](../appearance.md)
 
 ## Events / 事件
 

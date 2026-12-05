@@ -30,12 +30,40 @@ Related scenarios
 
 [主题](../../guides/theming.zh-CN.md) · [动效](../../guides/motion.zh-CN.md) · [反馈](../../guides/feedback.zh-CN.md) · [MVVM](../../guides/mvvm-integration.zh-CN.md)
 
-Theme source / 主题源码 · [Typography.axaml](../../../src/Alder.Avalonia/Themes/Typography.axaml) · [TypographyProse.axaml](../../../src/Alder.Avalonia/Themes/TypographyProse.axaml)
-
 ## Properties / 属性
 
 Defaults and binding modes come from Avalonia registration, before theme or style setters. A dash indicates no displayed registration value. / 默认值和绑定方向取自属性注册，主题和样式仍可能改变实际值。横线表示未列出注册值。
 
 | Property / 属性 | Type / 类型 | Access / 访问 | Default / 默认值 | Binding / 绑定 | Notes / 说明 |
 | --- | --- | --- | --- | --- | --- |
+| `Background` | `IBrush?` | Read/write | `null` | `OneWay` | — |
 | `Orientation` | `Orientation` | Read/write | `Vertical` | `OneWay` | Values / 取值 `Horizontal`, `Vertical`. |
+
+## Appearance and motion / 外观与动效
+
+Theme source / 主题源码 · [AlderTheme.axaml](../../../src/Alder.Avalonia/Themes/AlderTheme.axaml) · [Typography.axaml](../../../src/Alder.Avalonia/Themes/Typography.axaml) · [TypographyProse.axaml](../../../src/Alder.Avalonia/Themes/TypographyProse.axaml)
+
+Implementation / 控件实现 · [AlderTypography.cs](../../../src/Alder.Avalonia/Controls/Typography/AlderTypography.cs)
+
+The declarations below are theme inputs. Selectors identify variants, states, or template parts. Light and Dark show resolvable resource literals. / 下表为主题声明，选择器对应变体、交互状态或模板部件，深浅主题列给出可追溯的资源值。
+
+| Source / 来源 | Scope / 范围 | Property / 属性 | Declaration / 声明 | Light | Dark |
+| --- | --- | --- | --- | --- | --- |
+| [TypographyProse.axaml](../../../src/Alder.Avalonia/Themes/TypographyProse.axaml) | `alder\|AlderProse > TextBlock, alder\|AlderProse .prose-list TextBlock` | `FontSize` | `16` | — | — |
+| [TypographyProse.axaml](../../../src/Alder.Avalonia/Themes/TypographyProse.axaml) | `alder\|AlderProse Border.prose-pre` | `Background` | `{DynamicResource AlderNeutral}` | `#EBEBEC` | `#27272A` |
+| [TypographyProse.axaml](../../../src/Alder.Avalonia/Themes/TypographyProse.axaml) | `alder\|AlderProse Border.prose-pre` | `Padding` | `16` | — | — |
+| [TypographyProse.axaml](../../../src/Alder.Avalonia/Themes/TypographyProse.axaml) | `alder\|AlderProse Border.prose-pre :is(TextBlock)` | `FontSize` | `14` | — | — |
+| [TypographyProse.axaml](../../../src/Alder.Avalonia/Themes/TypographyProse.axaml) | `alder\|AlderProse Border.prose-pre, alder\|AlderProse Border.prose-image` | `Margin` | `0,16` | — | — |
+| [TypographyProse.axaml](../../../src/Alder.Avalonia/Themes/TypographyProse.axaml) | `alder\|AlderProse Border.prose-pre, alder\|AlderProse Border.prose-image` | `CornerRadius` | `12` | — | — |
+| [TypographyProse.axaml](../../../src/Alder.Avalonia/Themes/TypographyProse.axaml) | `alder\|AlderProse Border.prose-quote` | `Margin` | `0,16,0,0` | — | — |
+| [TypographyProse.axaml](../../../src/Alder.Avalonia/Themes/TypographyProse.axaml) | `alder\|AlderProse Border.prose-quote` | `Padding` | `16,0,0,0` | — | — |
+| [TypographyProse.axaml](../../../src/Alder.Avalonia/Themes/TypographyProse.axaml) | `alder\|AlderProse Border.prose-quote` | `BorderThickness` | `4,0,0,0` | — | — |
+| [TypographyProse.axaml](../../../src/Alder.Avalonia/Themes/TypographyProse.axaml) | `alder\|AlderProse Border.prose-quote` | `BorderBrush` | `{DynamicResource AlderBorder}` | `#DDDEE0` | `#28282C` |
+| [TypographyProse.axaml](../../../src/Alder.Avalonia/Themes/TypographyProse.axaml) | `alder\|AlderProse StackPanel.prose-list` | `Spacing` | `8` | — | — |
+| [TypographyProse.axaml](../../../src/Alder.Avalonia/Themes/TypographyProse.axaml) | `alder\|AlderProse StackPanel.prose-list` | `Margin` | `24,16,0,16` | — | — |
+| [TypographyProse.axaml](../../../src/Alder.Avalonia/Themes/TypographyProse.axaml) | `alder\|AlderProse alder\|AlderLink` | `Foreground` | `{DynamicResource AlderInk}` | `#18181B` | `#FCFCFC` |
+| [TypographyProse.axaml](../../../src/Alder.Avalonia/Themes/TypographyProse.axaml) | `alder\|AlderProse alder\|AlderLink` | `FontSize` | `16` | — | — |
+| [TypographyProse.axaml](../../../src/Alder.Avalonia/Themes/TypographyProse.axaml) | `alder\|AlderProse alder\|AlderLink[Underline=Always] :is(TextBlock)` | `Padding` | `0,0,0,4` | — | — |
+| [TypographyProse.axaml](../../../src/Alder.Avalonia/Themes/TypographyProse.axaml) | `alder\|AlderProse alder\|AlderSeparator.prose-rule` | `Margin` | `0,32` | — | — |
+
+[Render a version-matched preview / 按实际版本构建预览](../appearance.md)

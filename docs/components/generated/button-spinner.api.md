@@ -38,4 +38,19 @@ Defaults and binding modes come from Avalonia registration, before theme or styl
 
 | Property / 属性 | Type / 类型 | Access / 访问 | Default / 默认值 | Binding / 绑定 | Notes / 说明 |
 | --- | --- | --- | --- | --- | --- |
+| `Background` | `IBrush?` | Read/write | `null` | `OneWay` | — |
+| `BorderBrush` | `IBrush?` | Read/write | `null` | `OneWay` | — |
+| `BorderThickness` | `Thickness` | Read/write | — | `OneWay` | — |
+| `CornerRadius` | `CornerRadius` | Read/write | — | `OneWay` | — |
+| `FontFamily` | `FontFamily` | Read/write | — | `OneWay` | — |
+| `FontSize` | `double` | Read/write | `12` | `OneWay` | — |
+| `FontWeight` | `FontWeight` | Read/write | `Normal` | `OneWay` | Values / 取值 `Thin`, `ExtraLight`, `UltraLight`, `Light`, `SemiLight`, `Normal`, `Regular`, `Medium`, `DemiBold`, `SemiBold`, `Bold`, `ExtraBold`, `UltraBold`, `Black`, `Heavy`, `Solid`, `ExtraBlack`, `UltraBlack`. |
+| `Foreground` | `IBrush?` | Read/write | — | `OneWay` | — |
+| `Padding` | `Thickness` | Read/write | — | `OneWay` | — |
 | `SpinDuration` | `TimeSpan` | Read/write | `00:00:00.7500000` | `OneWay` | The duration of one full rotation. |
+
+## Appearance and motion / 外观与动效
+
+Implementation / 控件实现 · [ButtonSpinner.cs](../../../src/Alder.Avalonia/Controls/ButtonSpinner.cs)
+
+[Render a version-matched preview / 按实际版本构建预览](../appearance.md)

@@ -34,13 +34,40 @@ Defaults and binding modes come from Avalonia registration, before theme or styl
 
 | Property / 属性 | Type / 类型 | Access / 访问 | Default / 默认值 | Binding / 绑定 | Notes / 说明 |
 | --- | --- | --- | --- | --- | --- |
+| `Background` | `IBrush?` | Read/write | `null` | `OneWay` | — |
+| `BorderBrush` | `IBrush?` | Read/write | `null` | `OneWay` | — |
+| `BorderThickness` | `Thickness` | Read/write | — | `OneWay` | — |
 | `CommandParameter` | `object?` | Read/write | `null` | `OneWay` | The message passed to each action. |
 | `Content` | `object?` | Read/write | `null` | `OneWay` | — |
 | `ContentTemplate` | `IDataTemplate?` | Read/write | `null` | `OneWay` | The value supplied to `Content`. / 模板的数据类型与传给 `Content` 的对象一致。 |
 | `CopyCommand` | `ICommand?` | Read/write | `null` | `OneWay` | Copies the message. Command argument / 命令参数 `CommandParameter (object?)`. |
 | `CopyIcon` | `Geometry?` | Read/write | `null` | `OneWay` | Optional replacement for the copy glyph. |
+| `CornerRadius` | `CornerRadius` | Read/write | — | `OneWay` | — |
 | `DislikeCommand` | `ICommand?` | Read/write | `null` | `OneWay` | Marks the response as unhelpful. Command argument / 命令参数 `CommandParameter (object?)`. |
+| `FontFamily` | `FontFamily` | Read/write | — | `OneWay` | — |
+| `FontSize` | `double` | Read/write | `12` | `OneWay` | — |
+| `FontWeight` | `FontWeight` | Read/write | `Normal` | `OneWay` | Values / 取值 `Thin`, `ExtraLight`, `UltraLight`, `Light`, `SemiLight`, `Normal`, `Regular`, `Medium`, `DemiBold`, `SemiBold`, `Bold`, `ExtraBold`, `UltraBold`, `Black`, `Heavy`, `Solid`, `ExtraBlack`, `UltraBlack`. |
+| `Foreground` | `IBrush?` | Read/write | — | `OneWay` | — |
 | `IsHelpful` | `bool?` | Read/write | `null` | `TwoWay` | Positive, negative, or no rating on this response. |
 | `LikeCommand` | `ICommand?` | Read/write | `null` | `OneWay` | Marks the response as helpful. Command argument / 命令参数 `CommandParameter (object?)`. |
 | `LikeIcon` | `Geometry?` | Read/write | `null` | `OneWay` | Optional replacement for the helpful-response glyph. |
+| `Padding` | `Thickness` | Read/write | — | `OneWay` | — |
 | `RetryCommand` | `ICommand?` | Read/write | `null` | `OneWay` | Requests a new response. Command argument / 命令参数 `CommandParameter (object?)`. |
+
+## Appearance and motion / 外观与动效
+
+Theme source / 主题源码 · [AI.axaml](../../../src/Alder.Avalonia/Themes/AI.axaml) · [AlderTheme.axaml](../../../src/Alder.Avalonia/Themes/AlderTheme.axaml)
+
+Implementation / 控件实现 · [AlderChatMessageActions.cs](../../../src/Alder.Avalonia/Controls/AI/AlderChatMessageActions.cs)
+
+The declarations below are theme inputs. Selectors identify variants, states, or template parts. Light and Dark show resolvable resource literals. / 下表为主题声明，选择器对应变体、交互状态或模板部件，深浅主题列给出可追溯的资源值。
+
+| Source / 来源 | Scope / 范围 | Property / 属性 | Declaration / 声明 | Light | Dark |
+| --- | --- | --- | --- | --- | --- |
+| [AI.axaml](../../../src/Alder.Avalonia/Themes/AI.axaml) | `Template #Copy` | `Theme` | `{StaticResource AlderChatMessageActionTheme}` | — | — |
+| [AI.axaml](../../../src/Alder.Avalonia/Themes/AI.axaml) | `Template #Like` | `Theme` | `{StaticResource AlderChatMessageActionTheme}` | — | — |
+| [AI.axaml](../../../src/Alder.Avalonia/Themes/AI.axaml) | `Template #Dislike` | `Theme` | `{StaticResource AlderChatMessageDislikeTheme}` | — | — |
+| [AI.axaml](../../../src/Alder.Avalonia/Themes/AI.axaml) | `Template #Retry` | `Theme` | `{StaticResource AlderChatMessageActionTheme}` | — | — |
+| [AI.axaml](../../../src/Alder.Avalonia/Themes/AI.axaml) | `^[IsHelpful=True] /template/ a\|AlderButton#Like, ^[IsHelpful=False] /template/ a\|AlderButton#Dislike` | `Foreground` | `{DynamicResource AlderAccent}` | `#0485F7` | `#0485F7` |
+
+[Render a version-matched preview / 按实际版本构建预览](../appearance.md)

@@ -30,8 +30,6 @@ Related scenarios
 
 [主题](../../guides/theming.zh-CN.md) · [动效](../../guides/motion.zh-CN.md) · [反馈](../../guides/feedback.zh-CN.md) · [MVVM](../../guides/mvvm-integration.zh-CN.md)
 
-Theme source / 主题源码 · [Navbar.axaml](../../../src/Alder.Avalonia/Themes/Navbar.axaml)
-
 [Typed templates and page commands](../../guides/template-bindings.md) · [模板类型与页面命令](../../guides/template-bindings.zh-CN.md)
 
 ## Properties / 属性
@@ -40,14 +38,86 @@ Defaults and binding modes come from Avalonia registration, before theme or styl
 
 | Property / 属性 | Type / 类型 | Access / 访问 | Default / 默认值 | Binding / 绑定 | Notes / 说明 |
 | --- | --- | --- | --- | --- | --- |
+| `Background` | `IBrush?` | Read/write | `null` | `OneWay` | — |
+| `BorderBrush` | `IBrush?` | Read/write | `null` | `OneWay` | — |
+| `BorderThickness` | `Thickness` | Read/write | — | `OneWay` | — |
 | `Command` | `ICommand?` | Read/write | `null` | `OneWay` | Command argument / 命令参数 `CommandParameter (object?)`. |
 | `CommandParameter` | `object?` | Read/write | `null` | `OneWay` | — |
 | `Content` | `object?` | Read/write | `null` | `OneWay` | — |
 | `ContentTemplate` | `IDataTemplate?` | Read/write | `null` | `OneWay` | The value supplied to `Content`. / 模板的数据类型与传给 `Content` 的对象一致。 |
+| `CornerRadius` | `CornerRadius` | Read/write | — | `OneWay` | — |
+| `FontFamily` | `FontFamily` | Read/write | — | `OneWay` | — |
+| `FontSize` | `double` | Read/write | `12` | `OneWay` | — |
+| `FontWeight` | `FontWeight` | Read/write | `Normal` | `OneWay` | Values / 取值 `Thin`, `ExtraLight`, `UltraLight`, `Light`, `SemiLight`, `Normal`, `Regular`, `Medium`, `DemiBold`, `SemiBold`, `Bold`, `ExtraBold`, `UltraBold`, `Black`, `Heavy`, `Solid`, `ExtraBlack`, `UltraBlack`. |
+| `Foreground` | `IBrush?` | Read/write | — | `OneWay` | — |
 | `Icon` | `object?` | Read/write | `null` | `OneWay` | An optional geometry or icon control displayed with the content. |
 | `IsCurrent` | `bool` | Read/write | `false` | `OneWay` | Whether this item matches the current route. |
 | `IsMenuItem` | `bool` | Read/write | `false` | `OneWay` | Whether this item uses the compact menu presentation. |
+| `Padding` | `Thickness` | Read/write | — | `OneWay` | — |
 | `Route` | `string?` | Read/write | `null` | `OneWay` | The route associated with this navigation item. |
+
+## Appearance and motion / 外观与动效
+
+Theme source / 主题源码 · [AlderTheme.axaml](../../../src/Alder.Avalonia/Themes/AlderTheme.axaml) · [Buttons.axaml](../../../src/Alder.Avalonia/Themes/Buttons.axaml) · [Navbar.axaml](../../../src/Alder.Avalonia/Themes/Navbar.axaml)
+
+Implementation / 控件实现 · [AlderNavbar.cs](../../../src/Alder.Avalonia/Controls/Navigation/AlderNavbar.cs)
+
+The declarations below are theme inputs. Selectors identify variants, states, or template parts. Light and Dark show resolvable resource literals. / 下表为主题声明，选择器对应变体、交互状态或模板部件，深浅主题列给出可追溯的资源值。
+
+| Source / 来源 | Scope / 范围 | Property / 属性 | Declaration / 声明 | Light | Dark |
+| --- | --- | --- | --- | --- | --- |
+| [Buttons.axaml](../../../src/Alder.Avalonia/Themes/Buttons.axaml) | `BasedOn AlderButtonTheme` | `Background` | `{DynamicResource AlderAccent}` | `#0485F7` | `#0485F7` |
+| [Buttons.axaml](../../../src/Alder.Avalonia/Themes/Buttons.axaml) | `BasedOn AlderButtonTheme` | `Foreground` | `{DynamicResource AlderOnAccent}` | `#FCFCFC` | `#FCFCFC` |
+| [Buttons.axaml](../../../src/Alder.Avalonia/Themes/Buttons.axaml) | `BasedOn AlderButtonTheme` | `FontSize` | `14` | — | — |
+| [Buttons.axaml](../../../src/Alder.Avalonia/Themes/Buttons.axaml) | `BasedOn AlderButtonTheme` | `FontWeight` | `Medium` | — | — |
+| [Buttons.axaml](../../../src/Alder.Avalonia/Themes/Buttons.axaml) | `BasedOn AlderButtonTheme` | `MinHeight` | `36` | — | — |
+| [Buttons.axaml](../../../src/Alder.Avalonia/Themes/Buttons.axaml) | `BasedOn AlderButtonTheme` | `CornerRadius` | `24` | — | — |
+| [Buttons.axaml](../../../src/Alder.Avalonia/Themes/Buttons.axaml) | `BasedOn AlderButtonTheme` | `Padding` | `16,4` | — | — |
+| [Buttons.axaml](../../../src/Alder.Avalonia/Themes/Buttons.axaml) | `BasedOn AlderButtonTheme` → `Template #Face` | `Background` | `{TemplateBinding Background}` | — | — |
+| [Buttons.axaml](../../../src/Alder.Avalonia/Themes/Buttons.axaml) | `BasedOn AlderButtonTheme` → `Template #Face` | `BorderBrush` | `{TemplateBinding BorderBrush}` | — | — |
+| [Buttons.axaml](../../../src/Alder.Avalonia/Themes/Buttons.axaml) | `BasedOn AlderButtonTheme` → `Template #Face` | `BorderThickness` | `{TemplateBinding BorderThickness}` | — | — |
+| [Buttons.axaml](../../../src/Alder.Avalonia/Themes/Buttons.axaml) | `BasedOn AlderButtonTheme` → `Template #Face` | `CornerRadius` | `{TemplateBinding CornerRadius}` | — | — |
+| [Buttons.axaml](../../../src/Alder.Avalonia/Themes/Buttons.axaml) | `BasedOn AlderButtonTheme` → `Template #Tint` | `CornerRadius` | `{TemplateBinding CornerRadius}` | — | — |
+| [Buttons.axaml](../../../src/Alder.Avalonia/Themes/Buttons.axaml) | `BasedOn AlderButtonTheme` → `Template #RippleClip` | `CornerRadius` | `{TemplateBinding CornerRadius}` | — | — |
+| [Buttons.axaml](../../../src/Alder.Avalonia/Themes/Buttons.axaml) | `BasedOn AlderButtonTheme` → `Template #LeadingIcon` | `Foreground` | `{TemplateBinding Foreground}` | — | — |
+| [Buttons.axaml](../../../src/Alder.Avalonia/Themes/Buttons.axaml) | `BasedOn AlderButtonTheme` → `Template #LeadingIcon` | `Margin` | `-2,0` | — | — |
+| [Buttons.axaml](../../../src/Alder.Avalonia/Themes/Buttons.axaml) | `BasedOn AlderButtonTheme` → `Template #Spinner` | `Foreground` | `{TemplateBinding Foreground}` | — | — |
+| [Buttons.axaml](../../../src/Alder.Avalonia/Themes/Buttons.axaml) | `BasedOn AlderButtonTheme` → `Template #Spinner` | `Height` | `16` | — | — |
+| [Buttons.axaml](../../../src/Alder.Avalonia/Themes/Buttons.axaml) | `BasedOn AlderButtonTheme` → `Template #Spinner` | `Width` | `16` | — | — |
+| [Buttons.axaml](../../../src/Alder.Avalonia/Themes/Buttons.axaml) | `BasedOn AlderButtonTheme` → `Template #Divider` | `Background` | `{TemplateBinding Foreground}` | — | — |
+| [Buttons.axaml](../../../src/Alder.Avalonia/Themes/Buttons.axaml) | `BasedOn AlderButtonTheme` → `Template #Divider` | `CornerRadius` | `1` | — | — |
+| [Buttons.axaml](../../../src/Alder.Avalonia/Themes/Buttons.axaml) | `BasedOn AlderButtonTheme` → `Template #Divider` | `Opacity` | `0.15` | — | — |
+| [Buttons.axaml](../../../src/Alder.Avalonia/Themes/Buttons.axaml) | `BasedOn AlderButtonTheme` → `^ /template/ alder\|ButtonTint#Tint` | `Background` | `{DynamicResource AlderOnAccent}` | `#FCFCFC` | `#FCFCFC` |
+| [Buttons.axaml](../../../src/Alder.Avalonia/Themes/Buttons.axaml) | `BasedOn AlderButtonTheme` → `^ /template/ alder\|ButtonTint#Tint` | `Opacity` | `0` | — | — |
+| [Buttons.axaml](../../../src/Alder.Avalonia/Themes/Buttons.axaml) | `BasedOn AlderButtonTheme` → `^:pointerover /template/ alder\|ButtonTint#Tint, ^:focus-visible /template/ alder\|ButtonTint#Tint, ^:pressed /template/ alder\|ButtonTint#Tint` | `Opacity` | `0.1` | — | — |
+| [Buttons.axaml](../../../src/Alder.Avalonia/Themes/Buttons.axaml) | `BasedOn AlderButtonTheme` → `^:disabled` | `Opacity` | `0.5` | — | — |
+| [Buttons.axaml](../../../src/Alder.Avalonia/Themes/Buttons.axaml) | `BasedOn AlderButtonTheme` → `^.alder-divider-x /template/ Border#Divider` | `Width` | `1` | — | — |
+| [Buttons.axaml](../../../src/Alder.Avalonia/Themes/Buttons.axaml) | `BasedOn AlderButtonTheme` → `^.alder-divider-x /template/ Border#Divider` | `RenderTransform` | `scaleY(0.5)` | — | — |
+| [Buttons.axaml](../../../src/Alder.Avalonia/Themes/Buttons.axaml) | `BasedOn AlderButtonTheme` → `^.alder-divider-y /template/ Border#Divider` | `Height` | `1` | — | — |
+| [Buttons.axaml](../../../src/Alder.Avalonia/Themes/Buttons.axaml) | `BasedOn AlderButtonTheme` → `^.alder-divider-y /template/ Border#Divider` | `RenderTransform` | `scaleX(0.5)` | — | — |
+| [Buttons.axaml](../../../src/Alder.Avalonia/Themes/Buttons.axaml) | `BasedOn AlderButtonTheme` → `^.alder-group-full` | `Width` | `NaN` | — | — |
+| [Buttons.axaml](../../../src/Alder.Avalonia/Themes/Buttons.axaml) | `BasedOn AlderButtonTheme` → `^.alder-leading` | `CornerRadius` | `24,0,0,24` | — | — |
+| [Buttons.axaml](../../../src/Alder.Avalonia/Themes/Buttons.axaml) | `BasedOn AlderButtonTheme` → `^.alder-trailing` | `CornerRadius` | `0,24,24,0` | — | — |
+| [Buttons.axaml](../../../src/Alder.Avalonia/Themes/Buttons.axaml) | `BasedOn AlderButtonTheme` → `^.alder-top` | `CornerRadius` | `24,24,0,0` | — | — |
+| [Buttons.axaml](../../../src/Alder.Avalonia/Themes/Buttons.axaml) | `BasedOn AlderButtonTheme` → `^.alder-bottom` | `CornerRadius` | `0,0,24,24` | — | — |
+| [Buttons.axaml](../../../src/Alder.Avalonia/Themes/Buttons.axaml) | `BasedOn AlderButtonTheme` → `^.alder-middle` | `CornerRadius` | `0` | — | — |
+| [Navbar.axaml](../../../src/Alder.Avalonia/Themes/Navbar.axaml) | Theme / 主题 | `Background` | `Transparent` | — | — |
+| [Navbar.axaml](../../../src/Alder.Avalonia/Themes/Navbar.axaml) | Theme / 主题 | `Foreground` | `{DynamicResource AlderMuted}` | `#71717A` | `#9F9FA9` |
+| [Navbar.axaml](../../../src/Alder.Avalonia/Themes/Navbar.axaml) | Theme / 主题 | `CornerRadius` | `8` | — | — |
+| [Navbar.axaml](../../../src/Alder.Avalonia/Themes/Navbar.axaml) | Theme / 主题 | `Padding` | `8,4` | — | — |
+| [Navbar.axaml](../../../src/Alder.Avalonia/Themes/Navbar.axaml) | Theme / 主题 | `MinHeight` | `32` | — | — |
+| [Navbar.axaml](../../../src/Alder.Avalonia/Themes/Navbar.axaml) | Theme / 主题 | `FontSize` | `14` | — | — |
+| [Navbar.axaml](../../../src/Alder.Avalonia/Themes/Navbar.axaml) | Theme / 主题 | `FontWeight` | `Medium` | — | — |
+| [Navbar.axaml](../../../src/Alder.Avalonia/Themes/Navbar.axaml) | `^:pointerover, ^:current` | `Foreground` | `{DynamicResource AlderInk}` | `#18181B` | `#FCFCFC` |
+| [Navbar.axaml](../../../src/Alder.Avalonia/Themes/Navbar.axaml) | `^[IsMenuItem=True]` | `Foreground` | `{DynamicResource AlderInk}` | `#18181B` | `#FCFCFC` |
+| [Navbar.axaml](../../../src/Alder.Avalonia/Themes/Navbar.axaml) | `^[IsMenuItem=True]` | `Padding` | `12,10` | — | — |
+| [Navbar.axaml](../../../src/Alder.Avalonia/Themes/Navbar.axaml) | `^[IsMenuItem=True]` | `FontSize` | `16` | — | — |
+| [Navbar.axaml](../../../src/Alder.Avalonia/Themes/Navbar.axaml) | `^[IsMenuItem=True]` | `MinHeight` | `44` | — | — |
+| [Navbar.axaml](../../../src/Alder.Avalonia/Themes/Navbar.axaml) | `^[IsMenuItem=True]:pointerover, ^[IsMenuItem=True]:current` | `Background` | `{DynamicResource AlderNeutral}` | `#EBEBEC` | `#27272A` |
+| [Navbar.axaml](../../../src/Alder.Avalonia/Themes/Navbar.axaml) | `^ /template/ alder\|AlderIconPresenter#LeadingIcon` | `Width` | `{CompiledBinding Size, RelativeSource={RelativeSource AncestorType=alder:AlderNavbarItem}, Converter={x:Static alder:AlderIconPresenter.SizeToExtent}}` | — | — |
+| [Navbar.axaml](../../../src/Alder.Avalonia/Themes/Navbar.axaml) | `^ /template/ alder\|AlderIconPresenter#LeadingIcon` | `Height` | `{CompiledBinding Size, RelativeSource={RelativeSource AncestorType=alder:AlderNavbarItem}, Converter={x:Static alder:AlderIconPresenter.SizeToExtent}}` | — | — |
+
+[Render a version-matched preview / 按实际版本构建预览](../appearance.md)
 
 ## Events / 事件
 

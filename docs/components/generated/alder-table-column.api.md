@@ -6,6 +6,8 @@
 
 A typed-binding column with an optional sort key and local comparison.
 
+Auto width fits the header and measured row content. The requested Width stays Auto while ActualWidth describes the layout.
+
 **Base type / 基类** `TableViewColumn`
 
 ## Choose and integrate / 选型与接入
@@ -32,8 +34,6 @@ Related scenarios
 
 [主题](../../guides/theming.zh-CN.md) · [动效](../../guides/motion.zh-CN.md) · [反馈](../../guides/feedback.zh-CN.md) · [MVVM](../../guides/mvvm-integration.zh-CN.md)
 
-Theme source / 主题源码 · [Tables.axaml](../../../src/Alder.Avalonia/Themes/Tables.axaml)
-
 [Typed templates and page commands](../../guides/template-bindings.md) · [模板类型与页面命令](../../guides/template-bindings.zh-CN.md)
 
 ## Properties / 属性
@@ -42,13 +42,27 @@ Defaults and binding modes come from Avalonia registration, before theme or styl
 
 | Property / 属性 | Type / 类型 | Access / 访问 | Default / 默认值 | Binding / 绑定 | Notes / 说明 |
 | --- | --- | --- | --- | --- | --- |
+| `ActualWidth` | `double` | Read-only | — | — | The width resolved by the current table layout, in device-independent pixels. |
 | `Binding` | `BindingBase?` | Read/write | `null` | `OneWay` | — |
 | `CanSort` | `bool` | Read/write | `false` | `OneWay` | Whether the header can request a sort on this column. |
+| `CanUserResize` | `bool?` | Read/write | `null` | `OneWay` | — |
 | `CellTemplate` | `IDataTemplate?` | Read/write | `null` | `OneWay` | The whole row from the table’s `ItemsSource`; takes precedence over column Binding. / 表格数据源中的整行对象，优先于列的 Binding。 |
 | `Header` | `object?` | Read/write | `null` | `OneWay` | — |
 | `HeaderTemplate` | `IDataTemplate?` | Read/write | `null` | `OneWay` | The value supplied to `Header`. / 模板的数据类型与传给 `Header` 的对象一致。 |
+| `HorizontalContentAlignment` | `HorizontalAlignment` | Read/write | `Center` | `OneWay` | Values / 取值 `Stretch`, `Left`, `Center`, `Right`. |
+| `IsVisible` | `bool` | Read/write | `true` | `OneWay` | — |
 | `Key` | `string?` | Read/write | `null` | `OneWay` | The stable key used to identify this column in sort and tree configuration. |
+| `MaxWidth` | `double` | Read/write | `PositiveInfinity` | `OneWay` | — |
+| `MinWidth` | `double` | Read/write | `0` | `OneWay` | — |
 | `Pin` | [`TableColumnPin`](../enums.md#tablecolumnpin) | Read/write | `None` | `OneWay` | Fixes this column to a logical edge when displayed in an AlderDataGrid. Values / 取值 `None`, `Start`, `End`. |
 | `SortComparison` | `Comparison<object>?` | Read/write | `null` | `OneWay` | An optional comparison function for ordering rows by this column. |
-| `SortDirection` | [`TableSortDirection?`](../enums.md#tablesortdirection) | Read-only | — | — | The active direction displayed by this column's header, or null for an unsorted column. Values / 取值 `Ascending`, `Descending`. |
+| `SortDirection` | [`TableSortDirection?`](../enums.md#tablesortdirection) | Read-only | — | — | The active direction displayed by this column's header, or null for an unsorted column. Values / 取值 `Ascending`, `Descending`, `null`. |
 | `Width` | `GridLength` | Read/write | — | `OneWay` | — |
+
+## Appearance and motion / 外观与动效
+
+Theme source / 主题源码 · [AlderTheme.axaml](../../../src/Alder.Avalonia/Themes/AlderTheme.axaml) · [Tables.axaml](../../../src/Alder.Avalonia/Themes/Tables.axaml)
+
+Implementation / 控件实现 · [AlderTableColumn.cs](../../../src/Alder.Avalonia/Controls/DataDisplay/AlderTableColumn.cs)
+
+[Render a version-matched preview / 按实际版本构建预览](../appearance.md)

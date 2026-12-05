@@ -205,6 +205,7 @@ public partial class AlderTable : TemplatedControl
     }
 
     internal bool HasSelectableRows => selectableRowCount > 0;
+    internal bool HasItemContainers { get; private set; }
     private int selectableRowCount;
 
     /// <summary>Initializes a new instance of <see cref="AlderTable"/>.</summary>
@@ -268,6 +269,7 @@ public partial class AlderTable : TemplatedControl
         }
         else if (change.Property == RowHeightProperty && view is AlderTableView tableView)
         {
+            tableView.UpdateRowPanel();
             tableView.RefreshRealizedRows(clearRowHeight: this is not AlderDataGrid && double.IsNaN(RowHeight));
         }
         else if (change.Property == SelectedKeysProperty)
@@ -297,6 +299,8 @@ public partial class AlderTable : TemplatedControl
 
     private protected void RebuildColumns()
     {
+        if (view is AlderTableView native)
+            foreach (var column in observedColumns) native.ResetAutoCellWidth(column);
         foreach (var column in observedColumns) column.PropertyChanged -= OnColumnChanged;
         observedColumns.Clear();
         if (view is null) return;
@@ -334,6 +338,10 @@ public partial class AlderTable : TemplatedControl
     private void OnColumnChanged(object? sender, AvaloniaPropertyChangedEventArgs change)
     {
         OnColumnUpdated(change);
+        if (sender is AlderTableColumn column && view is AlderTableView native &&
+            (change.Property == TableViewColumn.BindingProperty || change.Property == TableViewColumn.CellTemplateProperty ||
+             change.Property == TableViewColumn.CellThemeProperty || change.Property == TableViewColumn.WidthProperty))
+            native.ResetAutoCellWidth(column);
         if (change.Property == AlderTableColumn.KeyProperty || change.Property == AlderTableColumn.SortComparisonProperty)
         {
             UpdateSortIndicators();
@@ -373,6 +381,7 @@ public partial class AlderTable : TemplatedControl
         var comparer = compare is null ? null : Comparer<object>.Create(compare);
         if (ItemsSource is { } source)
             AppendRows(source, 0, null, output, comparer, sort?.Direction == TableSortDirection.Descending);
+        UpdateItemContainerMode(output.Exists(item => item is TableViewRow));
         selectableRowCount = rows.Keys.Count(key => !disabledKeys.Contains(key));
 
         applyingSelection = true;
@@ -386,6 +395,7 @@ public partial class AlderTable : TemplatedControl
             applyingSelection = false;
         }
         VisibleRowCount = output.Count;
+        (view as AlderTableView)?.UpdateRowPanel();
         PseudoClasses.Set(":empty", output.Count == 0);
         ApplySelection();
         QueueLoadCheck();
@@ -410,7 +420,11 @@ public partial class AlderTable : TemplatedControl
 
         if (oldEnd == start && newEnd == start) return;
         OnVisibleRowsChanging(output);
-        if (oldEnd > start) visibleItems.RemoveRange(start, oldEnd - start);
+        if (oldEnd > start)
+        {
+            (view as AlderTableView)?.ResetAutoCellWidths();
+            visibleItems.RemoveRange(start, oldEnd - start);
+        }
         if (newEnd > start) visibleItems.InsertRange(start, output.GetRange(start, newEnd - start));
     }
 
@@ -511,13 +525,22 @@ public partial class AlderTable : TemplatedControl
             added.Add(item);
             if (!disabledKeys.Contains(key)) selectableRowCount++;
         }
+        if (!HasItemContainers && added.Exists(item => item is TableViewRow)) UpdateItemContainerMode(true);
         applyingSelection = true;
         try { visibleItems.AddRange(added); }
         finally { applyingSelection = false; }
         VisibleRowCount = visibleItems.Count;
+        (view as AlderTableView)?.UpdateRowPanel();
         PseudoClasses.Set(":empty", VisibleRowCount == 0);
         ApplySelection();
         QueueLoadCheck();
+    }
+
+    private void UpdateItemContainerMode(bool hasItemContainers)
+    {
+        if (HasItemContainers == hasItemContainers) return;
+        HasItemContainers = hasItemContainers;
+        (view as AlderTableView)?.UpdateRowPanel();
     }
 
     internal object? GetRowParentKey(object key) => rows.TryGetValue(key, out var row) ? row.ParentKey : null;
@@ -634,6 +657,7 @@ public partial class AlderTable : TemplatedControl
     private void OnScrollChanged(object? sender, ScrollChangedEventArgs e)
     {
         if (!ReferenceEquals(e.Source, view?.Scroll)) return;
+        if (e.ViewportDelta.Y != 0) (view as AlderTableView)?.UpdateRowPanel();
         OnTableScrollChanged(e);
         QueueLoadCheck();
     }

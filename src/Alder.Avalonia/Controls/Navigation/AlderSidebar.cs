@@ -134,12 +134,15 @@ public sealed class AlderSidebar : HeaderedContentControl
     private readonly List<AlderSidebarMenu> menus = [];
     private AlderSidebarMenu? selectedMenu;
     private bool synchronizingSelection;
+    internal AlderSidebarTrack? SelectionTrack { get; private set; }
+    internal AlderSidebarMenu? SelectedMenu => selectedMenu;
 
     /// <inheritdoc />
     protected override void OnApplyTemplate(TemplateAppliedEventArgs e)
     {
         if (railButton is not null) railButton.Click -= OnRailClick;
         if (searchButton is not null) searchButton.Click -= OnSearchClick;
+        SelectionTrack = e.NameScope.Find<AlderSidebarTrack>("PART_SelectionTrack");
         base.OnApplyTemplate(e);
         railButton = e.NameScope.Find<Button>("PART_Rail");
         if (railButton is not null) railButton.Click += OnRailClick;
@@ -204,6 +207,7 @@ public sealed class AlderSidebar : HeaderedContentControl
     {
         menus.Remove(menu);
         if (selectedMenu == menu) selectedMenu = null;
+        SelectionTrack?.InvalidateArrange();
     }
 
     internal void OnMenuSelectionChanged(AlderSidebarMenu menu)
@@ -234,6 +238,7 @@ public sealed class AlderSidebar : HeaderedContentControl
             }
         }
         finally { synchronizingSelection = false; }
+        SelectionTrack?.InvalidateArrange();
     }
 
     private void OnHostChanged(object? sender, AvaloniaPropertyChangedEventArgs e)
@@ -406,7 +411,16 @@ public sealed class AlderSidebar : HeaderedContentControl
 }
 
 /// <summary>Groups related sidebar content under a header.</summary>
-public sealed class AlderSidebarGroup : HeaderedContentControl;
+public sealed class AlderSidebarGroup : HeaderedContentControl
+{
+    /// <inheritdoc />
+    protected override void OnPropertyChanged(AvaloniaPropertyChangedEventArgs change)
+    {
+        base.OnPropertyChanged(change);
+        if (change.Property == HeaderProperty)
+            PseudoClasses.Set(":has-header", Header is not null);
+    }
+}
 
 /// <summary>Controls when nested sidebar rows show indentation guides.</summary>
 public enum AlderSidebarGuideLines
@@ -424,7 +438,7 @@ public sealed class AlderSidebarMenu : TreeView, ICustomKeyboardNavigation
 {
     /// <summary>Identifies the <see cref="GuideLines"/> Avalonia property.</summary>
     public static readonly AttachedProperty<AlderSidebarGuideLines> GuideLinesProperty =
-        AvaloniaProperty.RegisterAttached<AlderSidebarMenu, StyledElement, AlderSidebarGuideLines>("GuideLines", inherits: true);
+        AvaloniaProperty.RegisterAttached<AlderSidebarMenu, StyledElement, AlderSidebarGuideLines>("GuideLines", AlderSidebarGuideLines.Hidden, inherits: true);
     /// <summary>Identifies the <see cref="SearchTextSelector"/> Avalonia property.</summary>
     public static readonly StyledProperty<Func<object, string?>?> SearchTextSelectorProperty =
         AvaloniaProperty.Register<AlderSidebarMenu, Func<object, string?>?>(nameof(SearchTextSelector));
@@ -443,14 +457,24 @@ public sealed class AlderSidebarMenu : TreeView, ICustomKeyboardNavigation
     private AlderSidebar? sidebar;
     private bool reconcilingSelection;
     private bool refreshPending;
+    private AlderSidebarTrack? selectionTrack;
+    private object[]? selectionPath;
     private readonly ConditionalWeakTable<object, object> expandedItems = new();
     private static readonly object ExpandedMarker = new();
+    internal bool UsesSidebarTrack => sidebar?.SelectionTrack?.IsVisualAncestorOf(this) == true;
 
     static AlderSidebarMenu() => SelectionModeProperty.OverrideMetadata<AlderSidebarMenu>(
         new StyledPropertyMetadata<SelectionMode>(SelectionMode.Single, coerce: (_, _) => SelectionMode.Single));
 
     /// <summary>Initializes a new instance of <see cref="AlderSidebarMenu"/>.</summary>
     public AlderSidebarMenu() => SelectionChanged += OnSelectionChanged;
+
+    /// <inheritdoc />
+    protected override void OnApplyTemplate(TemplateAppliedEventArgs e)
+    {
+        base.OnApplyTemplate(e);
+        selectionTrack = e.NameScope.Find<AlderSidebarTrack>("PART_SelectionTrack");
+    }
 
     /// <inheritdoc />
     protected override void OnAttachedToVisualTree(VisualTreeAttachmentEventArgs e)
@@ -523,7 +547,7 @@ public sealed class AlderSidebarMenu : TreeView, ICustomKeyboardNavigation
         }
     }
 
-    private object[] ReadChildren(object item)
+    internal object[] ReadChildren(object item)
     {
         if (item is AlderSidebarItem row) return row.ItemsView.OfType<object>().ToArray();
         if (this.FindDataTemplate(item, ItemTemplate) is not ITreeDataTemplate tree) return [];
@@ -573,6 +597,70 @@ public sealed class AlderSidebarMenu : TreeView, ICustomKeyboardNavigation
         if (index >= 0) return Realize(this, index);
         var path = Paths(ItemsView, [], leavesOnly: false).FirstOrDefault(path => Equals(path[^1], item));
         return path is null ? null : RevealPath(path, expand: false);
+    }
+
+    internal object[]? FindPath(object item) =>
+        Paths(ItemsView, [], leavesOnly: false).FirstOrDefault(path => Equals(path[^1], item));
+
+    internal AlderSidebarItem? GetSelectionRow()
+    {
+        if (SelectedItem is not { } item) return null;
+        if (TreeContainerFromItem(item) is AlderSidebarItem realized)
+        {
+            var visible = realized;
+            for (var child = realized; child.Parent is AlderSidebarItem parent; child = parent)
+                if (!parent.ShowsChildRow(child)) visible = parent;
+            return visible;
+        }
+        selectionPath ??= FindPath(item) ?? [];
+        ItemsControl owner = this;
+        foreach (var member in selectionPath)
+        {
+            if (owner is AlderSidebarItem branch && !branch.IsSubmenuOpen) return branch;
+            int index = owner.ItemsView.IndexOf(member);
+            if (index < 0 || owner.ContainerFromIndex(index) is not AlderSidebarItem row) return null;
+            owner = row;
+        }
+        return owner as AlderSidebarItem;
+    }
+
+    internal void InvokeFromRail(AlderSidebarItem branch, IReadOnlyList<object> path)
+    {
+        if (!branch.IsEffectivelyEnabled) return;
+        var ancestors = new List<AlderSidebarItem> { branch };
+        AlderSidebarItem owner = branch;
+        for (int i = 0; i < path.Count; i++)
+        {
+            var item = path[i];
+            int index = owner.ItemsView.IndexOf(item);
+            if (index < 0 || !owner.IsEnabled || !owner.IsVisible) return;
+            owner.ApplyTemplate();
+            owner.Presenter?.ApplyTemplate();
+            var next = owner.ContainerFromIndex(index) as AlderSidebarItem ??
+                (owner.ItemsPanelRoot as AlderNavigationPanel)?.RealizeForInvocation(index) ?? item as AlderSidebarItem;
+            if (next is null)
+            {
+                if (i == path.Count - 1)
+                {
+                    SetCurrentValue(SelectedItemProperty, item);
+                    RememberPath();
+                }
+                return;
+            }
+            if (i == path.Count - 1)
+            {
+                if (next.InvokeLeaf(this, item) && next.SelectOnInvoke) RememberPath();
+                return;
+            }
+            ancestors.Add(next);
+            owner = next;
+        }
+
+        void RememberPath()
+        {
+            foreach (var ancestor in ancestors)
+                ancestor.SetCurrentValue(TreeViewItem.IsExpandedProperty, true);
+        }
     }
 
     (bool handled, IInputElement? next) ICustomKeyboardNavigation.GetNext(IInputElement element, NavigationDirection direction)
@@ -644,6 +732,8 @@ public sealed class AlderSidebarMenu : TreeView, ICustomKeyboardNavigation
     private void OnSelectionChanged(object? sender, SelectionChangedEventArgs e)
     {
         if (e.Source != this || reconcilingSelection) return;
+        selectionPath = null;
+        selectionTrack?.InvalidateArrange();
         // Avalonia's container IsSelected changes can add to SelectedItems directly.
         if (SelectedItems.Count > 1)
         {
@@ -672,15 +762,24 @@ public sealed class AlderSidebarMenu : TreeView, ICustomKeyboardNavigation
     /// <inheritdoc />
     protected override void ContainerForItemPreparedOverride(Control container, object? item, int index)
     {
-        // A reattached item can already reflect the current selection. Letting TreeView interpret
-        // that value as a new toggle would remove the selection.
-        if (container is AlderSidebarItem { IsSelected: true } && SelectedItems.Contains(item)) return;
+        // A retained row can still have the IsSelected value from when it left the viewport.
+        // Restore it from the menu before TreeView can treat that value as a new toggle.
+        if (container is AlderSidebarItem row)
+        {
+            bool selected = SelectedItems.Contains(item);
+            if (selected || row.RestoreSelectionOnRealization)
+            {
+                row.RestoreSelectionOnRealization = false;
+                row.SetCurrentValue(TreeViewItem.IsSelectedProperty, selected);
+                return;
+            }
+        }
         base.ContainerForItemPreparedOverride(container, item, index);
     }
 }
 
 /// <summary>Presents an actionable sidebar row with optional navigation content, badges, and row actions.</summary>
-public sealed class AlderSidebarItem : TreeViewItem
+public sealed partial class AlderSidebarItem : TreeViewItem
 {
     /// <summary>Identifies the <see cref="Icon"/> Avalonia property.</summary>
     public static readonly StyledProperty<object?> IconProperty = AvaloniaProperty.Register<AlderSidebarItem, object?>(nameof(Icon));
@@ -736,6 +835,9 @@ public sealed class AlderSidebarItem : TreeViewItem
 
     private Button? row;
     private AlderAccordionPanel? submenu;
+    internal bool IsNested { get; private set; }
+    internal bool RestoreSelectionOnRealization { get; set; }
+    internal Border? RowSurface { get; private set; }
     internal bool IsSubmenuOpen => IsExpanded && !AlderSidebar.GetRail(this);
     internal bool AreChildrenVisible => IsSubmenuOpen || submenu?.Progress > 0;
     internal bool IsSubmenuAnimating => submenu?.Progress is > 0 and < 1 || IsSubmenuOpen && submenu?.Progress == 0;
@@ -751,18 +853,44 @@ public sealed class AlderSidebarItem : TreeViewItem
     protected override void OnAttachedToVisualTree(VisualTreeAttachmentEventArgs e)
     {
         base.OnAttachedToVisualTree(e);
+        IsNested = this.FindAncestorOfType<AlderSidebarItem>() is not null;
+        PseudoClasses.Set(":tracked-selection", this.FindAncestorOfType<AlderSidebarTrack>() is not null);
         this.FindAncestorOfType<AlderSidebarMenu>()?.QueueSelectionRefresh();
     }
 
     /// <inheritdoc />
     protected override void OnApplyTemplate(TemplateAppliedEventArgs e)
     {
+        CloseRailSubmenu();
         if (row is not null) row.Click -= OnRowClick;
         base.OnApplyTemplate(e);
         row = e.NameScope.Find<Button>("PART_Row");
         submenu = e.NameScope.Find<AlderAccordionPanel>("Submenu");
+        RowSurface = e.NameScope.Find<Border>("RowSurface");
         if (row is not null) row.Click += OnRowClick;
     }
+
+    /// <inheritdoc />
+    protected override void OnDetachedFromVisualTree(VisualTreeAttachmentEventArgs e)
+    {
+        CloseRailSubmenu();
+        base.OnDetachedFromVisualTree(e);
+    }
+
+    internal void SetCurrentRow(bool current) => PseudoClasses.Set(":current-row", current);
+
+    internal bool ShowsChildRow(AlderSidebarItem child) => IsSubmenuOpen &&
+        (submenu is null || child.TranslatePoint(default, submenu) is { } point &&
+            point.Y + (child.RowSurface?.Bounds.Height ?? 0) * .5 <= submenu.Bounds.Height);
+
+    internal void SetSubmenuReveal(double progress, int index)
+    {
+        if (RowSurface is not { } surface) return;
+        double delay = Math.Min(index, 4) * .10;
+        surface.Opacity = AlderMotion.GetReduced(this) ? 1 : Math.Clamp((progress - delay) / .45, 0, 1);
+    }
+
+    internal double SubmenuProgress => submenu?.Progress ?? 1;
 
     /// <inheritdoc />
     protected override void OnKeyDown(KeyEventArgs e)
@@ -770,7 +898,12 @@ public sealed class AlderSidebarItem : TreeViewItem
         if (!e.Handled && IsFocused)
         {
             if (AlderSidebar.GetRail(this) && e.Key is Key.Left or Key.Right)
+            {
+                bool opensRight = (GetRailPlacement() == AppLayoutSidebarPlacement.Start) != (FlowDirection == FlowDirection.RightToLeft);
+                if (e.Key == (opensRight ? Key.Right : Key.Left) && ItemCount > 0)
+                    ShowRailSubmenu(toggle: false);
                 e.Handled = true;
+            }
             else if (e.Key is Key.Enter or Key.Space && Invoke())
             {
                 if (IsFocused && row is AlderButton button)
@@ -804,6 +937,9 @@ public sealed class AlderSidebarItem : TreeViewItem
             Focus(NavigationMethod.Tab);
         base.OnPropertyChanged(change);
         if (change.Property == IconProperty) PseudoClasses.Set(":has-icon", Icon is not null);
+        if (change.Property == AlderSidebar.RailProperty && !AlderSidebar.GetRail(this) ||
+            change.Property == IsEffectivelyEnabledProperty && !IsEffectivelyEnabled)
+            CloseRailSubmenu();
         if (change.Property == IsExpandedProperty)
             ItemsPanelRoot?.InvalidateMeasure();
         if (change.Property == IsCurrentProperty && this.FindAncestorOfType<AlderSidebarMenu>() is { } menu)
@@ -826,18 +962,28 @@ public sealed class AlderSidebarItem : TreeViewItem
         if (!IsEffectivelyEnabled) return false;
         if (ItemCount > 0)
         {
-            if (AlderSidebar.GetRail(this)) return false;
+            if (AlderSidebar.GetRail(this)) return ShowRailSubmenu(toggle: true);
             SetCurrentValue(IsExpandedProperty, !IsExpanded);
             return true;
         }
 
+        return InvokeLeaf(this.FindAncestorOfType<AlderSidebarMenu>());
+    }
+
+    internal bool InvokeLeaf(AlderSidebarMenu? menu, object? railItem = null)
+    {
+        // A rail action addresses its original row while the inline submenu is disabled.
+        if (railItem is null ? !IsEffectivelyEnabled : !IsEnabled || !IsVisible) return false;
         var command = Command;
         var parameter = CommandParameter;
         if (command is not null && !command.CanExecute(parameter)) return false;
         if (SelectOnInvoke)
         {
-            if (this.FindAncestorOfType<AlderSidebarMenu>() is { } menu)
-                menu.SelectContainer(this);
+            if (menu is not null)
+            {
+                if (railItem is null) menu.SelectContainer(this);
+                else menu.SetCurrentValue(AlderSidebarMenu.SelectedItemProperty, railItem);
+            }
             else
                 SetCurrentValue(IsSelectedProperty, true);
         }

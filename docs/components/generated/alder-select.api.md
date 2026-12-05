@@ -26,8 +26,6 @@ Presents an options list for choosing values without a text editor.
 
 [主题](../../guides/theming.zh-CN.md) · [动效](../../guides/motion.zh-CN.md) · [反馈](../../guides/feedback.zh-CN.md) · [MVVM](../../guides/mvvm-integration.zh-CN.md)
 
-Theme source / 主题源码 · [Pickers.axaml](../../../src/Alder.Avalonia/Themes/Pickers.axaml)
-
 [Typed templates and page commands](../../guides/template-bindings.md) · [模板类型与页面命令](../../guides/template-bindings.zh-CN.md)
 
 ## Properties / 属性
@@ -38,6 +36,10 @@ Defaults and binding modes come from Avalonia registration, before theme or styl
 | --- | --- | --- | --- | --- | --- |
 | `AllowsCustomValue` | `bool` | Read/write | `false` | `OneWay` | Whether an editable picker accepts text outside the supplied options. |
 | `AllowsEmptyCollection` | `bool` | Read/write | `false` | `OneWay` | Whether the drop-down can open with no available options. |
+| `Background` | `IBrush?` | Read/write | `null` | `OneWay` | — |
+| `BorderBrush` | `IBrush?` | Read/write | `null` | `OneWay` | — |
+| `BorderThickness` | `Thickness` | Read/write | — | `OneWay` | — |
+| `CornerRadius` | `CornerRadius` | Read/write | — | `OneWay` | — |
 | `Description` | `string?` | Read/write | `null` | `OneWay` | The optional supporting text displayed with the content. |
 | `DropDownBorderBrush` | `IBrush?` | Read/write | `null` | `OneWay` | The brush used for the options popup border. |
 | `DropDownBorderThickness` | `Thickness` | Read/write | — | `OneWay` | The thickness of the options popup border. |
@@ -51,6 +53,10 @@ Defaults and binding modes come from Avalonia registration, before theme or styl
 | `EmptyText` | `string?` | Read/write | `null` | `OneWay` | The message displayed when there are no options to show. |
 | `ErrorText` | `string?` | Read/write | `null` | `OneWay` | The text shown when the field is marked invalid. |
 | `Filter` | `Func<string, object?, bool>?` | Read/write | `null` | `OneWay` | The predicate used to decide whether an item matches the active filter. |
+| `FontFamily` | `FontFamily` | Read/write | — | `OneWay` | — |
+| `FontSize` | `double` | Read/write | `12` | `OneWay` | — |
+| `FontWeight` | `FontWeight` | Read/write | `Normal` | `OneWay` | Values / 取值 `Thin`, `ExtraLight`, `UltraLight`, `Light`, `SemiLight`, `Normal`, `Regular`, `Medium`, `DemiBold`, `SemiBold`, `Bold`, `ExtraBold`, `UltraBold`, `Black`, `Heavy`, `Solid`, `ExtraBlack`, `UltraBlack`. |
+| `Foreground` | `IBrush?` | Read/write | — | `OneWay` | — |
 | `FullWidth` | `bool` | Read/write | `false` | `OneWay` | Whether the control stretches to fill the available width. |
 | `Indicator` | `Geometry?` | Read/write | `null` | `OneWay` | The optional indicator displayed alongside the main content. |
 | `IsDropDownOpen` | `bool` | Read/write | `false` | `TwoWay` | Whether the options popup is requested open. |
@@ -71,6 +77,7 @@ Defaults and binding modes come from Avalonia registration, before theme or styl
 | `LoadingText` | `string?` | Read/write | `null` | `OneWay` | The message displayed while options are loading. |
 | `MaxDropDownHeight` | `double` | Read/write | `PositiveInfinity` | `OneWay` | The maximum height of the options popup in device-independent pixels. |
 | `MenuTrigger` | [`PickerMenuTrigger`](../enums.md#pickermenutrigger) | Read/write | `Focus` | `OneWay` | The interaction that automatically opens the options popup. Values / 取值 `Focus`, `Input`, `Manual`. |
+| `Padding` | `Thickness` | Read/write | — | `OneWay` | — |
 | `PlaceholderText` | `string?` | Read/write | `null` | `OneWay` | The placeholder for the main input when it is empty. |
 | `SearchPlaceholderText` | `string?` | Read/write | `null` | `OneWay` | The placeholder for the drop-down's search box. |
 | `SelectedIndex` | `int` | Read/write | — | `TwoWay` | — |
@@ -86,6 +93,95 @@ Defaults and binding modes come from Avalonia registration, before theme or styl
 | `Text` | `string?` | Read/write | `null` | `TwoWay` | The editable text used by text-entry pickers and filters. |
 | `TextSelector` | `Func<object?, string?>?` | Read/write | `null` | `OneWay` | A function that extracts the display and search text from an item. |
 | `Variant` | [`InputVariant`](../enums.md#inputvariant) | Read/write | `Primary` | `OneWay` | The visual treatment applied to the control. Values / 取值 `Primary`, `Secondary`. |
+
+## Appearance and motion / 外观与动效
+
+Theme source / 主题源码 · [AlderTheme.axaml](../../../src/Alder.Avalonia/Themes/AlderTheme.axaml) · [Pickers.axaml](../../../src/Alder.Avalonia/Themes/Pickers.axaml)
+
+Implementation / 控件实现 · [AlderPicker.cs](../../../src/Alder.Avalonia/Controls/Pickers/AlderPicker.cs)
+
+[Visual behavior / 视觉行为](../appearance.md#alderbutton-and-fields)
+
+The declarations below are theme inputs. Selectors identify variants, states, or template parts. Light and Dark show resolvable resource literals. / 下表为主题声明，选择器对应变体、交互状态或模板部件，深浅主题列给出可追溯的资源值。
+
+| Source / 来源 | Scope / 范围 | Property / 属性 | Declaration / 声明 | Light | Dark |
+| --- | --- | --- | --- | --- | --- |
+| [Pickers.axaml](../../../src/Alder.Avalonia/Themes/Pickers.axaml) | `BasedOn {x:Type alder:AlderPicker}` | `Width` | `256` | — | — |
+| [Pickers.axaml](../../../src/Alder.Avalonia/Themes/Pickers.axaml) | `BasedOn {x:Type alder:AlderPicker}` | `FontSize` | `14` | — | — |
+| [Pickers.axaml](../../../src/Alder.Avalonia/Themes/Pickers.axaml) | `BasedOn {x:Type alder:AlderPicker}` | `CornerRadius` | `12` | — | — |
+| [Pickers.axaml](../../../src/Alder.Avalonia/Themes/Pickers.axaml) | `BasedOn {x:Type alder:AlderPicker}` | `Background` | `{DynamicResource AlderSurface}` | `White` | `#18181B` |
+| [Pickers.axaml](../../../src/Alder.Avalonia/Themes/Pickers.axaml) | `BasedOn {x:Type alder:AlderPicker}` | `Foreground` | `{DynamicResource AlderInk}` | `#18181B` | `#FCFCFC` |
+| [Pickers.axaml](../../../src/Alder.Avalonia/Themes/Pickers.axaml) | `BasedOn {x:Type alder:AlderPicker}` → `Template #PickerLabel` | `Theme` | `{StaticResource AlderLabelTheme}` | — | — |
+| [Pickers.axaml](../../../src/Alder.Avalonia/Themes/Pickers.axaml) | `BasedOn {x:Type alder:AlderPicker}` → `Template #FieldFill` | `Background` | `{TemplateBinding Background}` | — | — |
+| [Pickers.axaml](../../../src/Alder.Avalonia/Themes/Pickers.axaml) | `BasedOn {x:Type alder:AlderPicker}` → `Template #FieldFill` | `CornerRadius` | `{TemplateBinding CornerRadius}` | — | — |
+| [Pickers.axaml](../../../src/Alder.Avalonia/Themes/Pickers.axaml) | `BasedOn {x:Type alder:AlderPicker}` → `Template #PART_Trigger` | `CornerRadius` | `{TemplateBinding CornerRadius}` | — | — |
+| [Pickers.axaml](../../../src/Alder.Avalonia/Themes/Pickers.axaml) | `BasedOn {x:Type alder:AlderPicker}` → `Template #PART_Trigger` | `Height` | `36` | — | — |
+| [Pickers.axaml](../../../src/Alder.Avalonia/Themes/Pickers.axaml) | `BasedOn {x:Type alder:AlderPicker}` → `Template #PART_Trigger` | `Theme` | `{StaticResource AlderPickerButtonTheme}` | — | — |
+| [Pickers.axaml](../../../src/Alder.Avalonia/Themes/Pickers.axaml) | `BasedOn {x:Type alder:AlderPicker}` → `Template #TriggerContent` | `Margin` | `12,8,8,8` | — | — |
+| [Pickers.axaml](../../../src/Alder.Avalonia/Themes/Pickers.axaml) | `BasedOn {x:Type alder:AlderPicker}` → `Template #Placeholder` | `Foreground` | `{DynamicResource AlderMuted}` | `#71717A` | `#9F9FA9` |
+| [Pickers.axaml](../../../src/Alder.Avalonia/Themes/Pickers.axaml) | `BasedOn {x:Type alder:AlderPicker}` → `Template #SelectedText` | `Foreground` | `{TemplateBinding Foreground}` | — | — |
+| [Pickers.axaml](../../../src/Alder.Avalonia/Themes/Pickers.axaml) | `BasedOn {x:Type alder:AlderPicker}` → `Template #PART_SelectionScroll` | `Theme` | `{StaticResource AlderAutocompleteSelectionScrollTheme}` | — | — |
+| [Pickers.axaml](../../../src/Alder.Avalonia/Themes/Pickers.axaml) | `BasedOn {x:Type alder:AlderPicker}` → `Template #PART_SelectionTags` | `Spacing` | `4` | — | — |
+| [Pickers.axaml](../../../src/Alder.Avalonia/Themes/Pickers.axaml) | `BasedOn {x:Type alder:AlderPicker}` → `Template #MultipleSelectionText` | `FontSize` | `12` | — | — |
+| [Pickers.axaml](../../../src/Alder.Avalonia/Themes/Pickers.axaml) | `BasedOn {x:Type alder:AlderPicker}` → `Template #MultipleSelectionText` | `Foreground` | `{TemplateBinding Foreground}` | — | — |
+| [Pickers.axaml](../../../src/Alder.Avalonia/Themes/Pickers.axaml) | `BasedOn {x:Type alder:AlderPicker}` → `Template #SelectArrow` | `Foreground` | `{DynamicResource AlderMuted}` | `#71717A` | `#9F9FA9` |
+| [Pickers.axaml](../../../src/Alder.Avalonia/Themes/Pickers.axaml) | `BasedOn {x:Type alder:AlderPicker}` → `Template #SelectArrow` | `Height` | `8` | — | — |
+| [Pickers.axaml](../../../src/Alder.Avalonia/Themes/Pickers.axaml) | `BasedOn {x:Type alder:AlderPicker}` → `Template #SelectArrow` | `Width` | `12` | — | — |
+| [Pickers.axaml](../../../src/Alder.Avalonia/Themes/Pickers.axaml) | `BasedOn {x:Type alder:AlderPicker}` → `Template #PickerFocusRing` | `CornerRadius` | `{TemplateBinding CornerRadius}` | — | — |
+| [Pickers.axaml](../../../src/Alder.Avalonia/Themes/Pickers.axaml) | `BasedOn {x:Type alder:AlderPicker}` → `Template #PART_Editor` | `Background` | `{TemplateBinding Background}` | — | — |
+| [Pickers.axaml](../../../src/Alder.Avalonia/Themes/Pickers.axaml) | `BasedOn {x:Type alder:AlderPicker}` → `Template #PART_Editor` | `BorderBrush` | `{TemplateBinding BorderBrush}` | — | — |
+| [Pickers.axaml](../../../src/Alder.Avalonia/Themes/Pickers.axaml) | `BasedOn {x:Type alder:AlderPicker}` → `Template #PART_Editor` | `BorderThickness` | `{TemplateBinding BorderThickness}` | — | — |
+| [Pickers.axaml](../../../src/Alder.Avalonia/Themes/Pickers.axaml) | `BasedOn {x:Type alder:AlderPicker}` → `Template #PART_Editor` | `CornerRadius` | `{TemplateBinding CornerRadius}` | — | — |
+| [Pickers.axaml](../../../src/Alder.Avalonia/Themes/Pickers.axaml) | `BasedOn {x:Type alder:AlderPicker}` → `Template #PART_Editor` | `FontSize` | `{TemplateBinding FontSize}` | — | — |
+| [Pickers.axaml](../../../src/Alder.Avalonia/Themes/Pickers.axaml) | `BasedOn {x:Type alder:AlderPicker}` → `Template #PART_Editor` | `Foreground` | `{TemplateBinding Foreground}` | — | — |
+| [Pickers.axaml](../../../src/Alder.Avalonia/Themes/Pickers.axaml) | `BasedOn {x:Type alder:AlderPicker}` → `Template #PART_Editor` | `Padding` | `12,8,28,8` | — | — |
+| [Pickers.axaml](../../../src/Alder.Avalonia/Themes/Pickers.axaml) | `BasedOn {x:Type alder:AlderPicker}` → `Template #PART_Toggle` | `Height` | `36` | — | — |
+| [Pickers.axaml](../../../src/Alder.Avalonia/Themes/Pickers.axaml) | `BasedOn {x:Type alder:AlderPicker}` → `Template #PART_Toggle` | `Theme` | `{StaticResource AlderComboBoxToggleTheme}` | — | — |
+| [Pickers.axaml](../../../src/Alder.Avalonia/Themes/Pickers.axaml) | `BasedOn {x:Type alder:AlderPicker}` → `Template #PART_Toggle` | `Width` | `24` | — | — |
+| [Pickers.axaml](../../../src/Alder.Avalonia/Themes/Pickers.axaml) | `BasedOn {x:Type alder:AlderPicker}` → `Template #ComboArrow` | `Foreground` | `{CompiledBinding #PART_Toggle.Foreground}` | — | — |
+| [Pickers.axaml](../../../src/Alder.Avalonia/Themes/Pickers.axaml) | `BasedOn {x:Type alder:AlderPicker}` → `Template #ComboArrow` | `Height` | `6` | — | — |
+| [Pickers.axaml](../../../src/Alder.Avalonia/Themes/Pickers.axaml) | `BasedOn {x:Type alder:AlderPicker}` → `Template #ComboArrow` | `Margin` | `0,0,8,0` | — | — |
+| [Pickers.axaml](../../../src/Alder.Avalonia/Themes/Pickers.axaml) | `BasedOn {x:Type alder:AlderPicker}` → `Template #ComboArrow` | `Width` | `10.5` | — | — |
+| [Pickers.axaml](../../../src/Alder.Avalonia/Themes/Pickers.axaml) | `BasedOn {x:Type alder:AlderPicker}` → `Template #PART_Clear` | `CornerRadius` | `12` | — | — |
+| [Pickers.axaml](../../../src/Alder.Avalonia/Themes/Pickers.axaml) | `BasedOn {x:Type alder:AlderPicker}` → `Template #PART_Clear` | `Height` | `24` | — | — |
+| [Pickers.axaml](../../../src/Alder.Avalonia/Themes/Pickers.axaml) | `BasedOn {x:Type alder:AlderPicker}` → `Template #PART_Clear` | `Margin` | `0,0,26,0` | — | — |
+| [Pickers.axaml](../../../src/Alder.Avalonia/Themes/Pickers.axaml) | `BasedOn {x:Type alder:AlderPicker}` → `Template #PART_Clear` | `Theme` | `{StaticResource AlderPickerButtonTheme}` | — | — |
+| [Pickers.axaml](../../../src/Alder.Avalonia/Themes/Pickers.axaml) | `BasedOn {x:Type alder:AlderPicker}` → `Template #PART_Clear` | `Width` | `24` | — | — |
+| [Pickers.axaml](../../../src/Alder.Avalonia/Themes/Pickers.axaml) | `BasedOn {x:Type alder:AlderPicker}` → `Template #MultipleValue` | `FontSize` | `{TemplateBinding FontSize}` | — | — |
+| [Pickers.axaml](../../../src/Alder.Avalonia/Themes/Pickers.axaml) | `BasedOn {x:Type alder:AlderPicker}` → `Template #MultipleValue` | `Foreground` | `{TemplateBinding Foreground}` | — | — |
+| [Pickers.axaml](../../../src/Alder.Avalonia/Themes/Pickers.axaml) | `BasedOn {x:Type alder:AlderPicker}` → `Template #MultiplePlaceholder` | `FontSize` | `{TemplateBinding FontSize}` | — | — |
+| [Pickers.axaml](../../../src/Alder.Avalonia/Themes/Pickers.axaml) | `BasedOn {x:Type alder:AlderPicker}` → `Template #MultiplePlaceholder` | `Foreground` | `{DynamicResource AlderMuted}` | `#71717A` | `#9F9FA9` |
+| [Pickers.axaml](../../../src/Alder.Avalonia/Themes/Pickers.axaml) | `BasedOn {x:Type alder:AlderPicker}` → `Template #PickerDescription` | `FontSize` | `12` | — | — |
+| [Pickers.axaml](../../../src/Alder.Avalonia/Themes/Pickers.axaml) | `BasedOn {x:Type alder:AlderPicker}` → `Template #PickerDescription` | `Foreground` | `{DynamicResource AlderMuted}` | `#71717A` | `#9F9FA9` |
+| [Pickers.axaml](../../../src/Alder.Avalonia/Themes/Pickers.axaml) | `BasedOn {x:Type alder:AlderPicker}` → `Template #PickerError` | `FontSize` | `12` | — | — |
+| [Pickers.axaml](../../../src/Alder.Avalonia/Themes/Pickers.axaml) | `BasedOn {x:Type alder:AlderPicker}` → `Template #PickerError` | `Foreground` | `{DynamicResource AlderDangerInk}` | `#A43533` | `#EB7872` |
+| [Pickers.axaml](../../../src/Alder.Avalonia/Themes/Pickers.axaml) | `BasedOn {x:Type alder:AlderPicker}` → `^[FullWidth=True]` | `Width` | `NaN` | — | — |
+| [Pickers.axaml](../../../src/Alder.Avalonia/Themes/Pickers.axaml) | `BasedOn {x:Type alder:AlderPicker}` → `^ /template/ Border#FieldFill` | `BoxShadow` | `{DynamicResource AlderFieldShadow}` | `0 2 4 0 #0A000000, 0 1 2 0 #0F000000, 0 0 1 0 #0F000000` | `0 3 7 0 #52000000, 0 1 4 0 #80303036` |
+| [Pickers.axaml](../../../src/Alder.Avalonia/Themes/Pickers.axaml) | `BasedOn {x:Type alder:AlderPicker}` → `^ /template/ Border#FieldFill` | `Transitions` | `BrushTransition Property=Background Duration=0:0:0.15 Easing=0.25,0.1,0.25,1` | — | — |
+| [Pickers.axaml](../../../src/Alder.Avalonia/Themes/Pickers.axaml) | `BasedOn {x:Type alder:AlderPicker}` → `^[Variant=Primary][IsReadOnly=False]:pointerover:not(:open):not(alder\|AlderInlineSelect):not(alder\|AlderNativeSelect) /template/ Border#FieldFill` | `Background` | `{DynamicResource AlderFieldHover}` | `#EBF7F7F7` | `#EB1B1B1F` |
+| [Pickers.axaml](../../../src/Alder.Avalonia/Themes/Pickers.axaml) | `BasedOn {x:Type alder:AlderPicker}` → `^[Variant=Secondary]` | `Background` | `{DynamicResource AlderNeutral}` | `#EBEBEC` | `#27272A` |
+| [Pickers.axaml](../../../src/Alder.Avalonia/Themes/Pickers.axaml) | `BasedOn {x:Type alder:AlderPicker}` → `^[Variant=Secondary] /template/ Border#FieldFill` | `BoxShadow` | `none` | — | — |
+| [Pickers.axaml](../../../src/Alder.Avalonia/Themes/Pickers.axaml) | `BasedOn {x:Type alder:AlderPicker}` → `^[Variant=Secondary][IsReadOnly=False]:pointerover:not(:open):not(alder\|AlderInlineSelect):not(alder\|AlderNativeSelect) /template/ Border#FieldFill` | `Background` | `{DynamicResource AlderNeutralHover}` | `#E1E1E2` | `#2E2E31` |
+| [Pickers.axaml](../../../src/Alder.Avalonia/Themes/Pickers.axaml) | `BasedOn {x:Type alder:AlderPicker}` → `^:clearable /template/ TextBlock#SelectedText, ^:clearable /template/ ContentPresenter#SelectedItem,                      ^:clearable /template/ alder\|AlderScrollViewer#PART_SelectionScroll` | `Margin` | `0,0,24,0` | — | — |
+| [Pickers.axaml](../../../src/Alder.Avalonia/Themes/Pickers.axaml) | `BasedOn {x:Type alder:AlderPicker}` → `^:clearable /template/ alder\|AlderInput#PART_Editor` | `Padding` | `12,8,52,8` | — | — |
+| [Pickers.axaml](../../../src/Alder.Avalonia/Themes/Pickers.axaml) | `BasedOn {x:Type alder:AlderPicker}` → `^ /template/ :is(Button)#PART_Clear:pointerover` | `Background` | `{DynamicResource AlderNeutralHover}` | `#E1E1E2` | `#2E2E31` |
+| [Pickers.axaml](../../../src/Alder.Avalonia/Themes/Pickers.axaml) | `BasedOn {x:Type alder:AlderPicker}` → `^ /template/ :is(PathIcon)#SelectArrow, ^ /template/ :is(PathIcon)#ComboArrow` | `RenderTransform` | `rotate(0deg)` | — | — |
+| [Pickers.axaml](../../../src/Alder.Avalonia/Themes/Pickers.axaml) | `BasedOn {x:Type alder:AlderPicker}` → `^ /template/ :is(PathIcon)#SelectArrow, ^ /template/ :is(PathIcon)#ComboArrow` | `Transitions` | `TransformOperationsTransition Property=RenderTransform Duration=0:0:0.15 Easing=CubicEaseOut` | — | — |
+| [Pickers.axaml](../../../src/Alder.Avalonia/Themes/Pickers.axaml) | `BasedOn {x:Type alder:AlderPicker}` → `^:open /template/ :is(PathIcon)#SelectArrow, ^:open /template/ :is(PathIcon)#ComboArrow` | `RenderTransform` | `rotate(180deg)` | — | — |
+| [Pickers.axaml](../../../src/Alder.Avalonia/Themes/Pickers.axaml) | `BasedOn {x:Type alder:AlderPicker}` → `^ /template/ alder\|InputFocusRing#PickerFocusRing` | `BoxShadow` | `0 0 0 0 #00000000` | — | — |
+| [Pickers.axaml](../../../src/Alder.Avalonia/Themes/Pickers.axaml) | `BasedOn {x:Type alder:AlderPicker}` → `^ /template/ alder\|InputFocusRing#PickerFocusRing` | `Transitions` | `BoxShadowsTransition Property=BoxShadow Duration=0:0:0.15 Easing=0,0,0.2,1` | — | — |
+| [Pickers.axaml](../../../src/Alder.Avalonia/Themes/Pickers.axaml) | `BasedOn {x:Type alder:AlderPicker}` → `^:not(:autocomplete):not(:select):open /template/ alder\|InputFocusRing#PickerFocusRing,                      ^:not(:autocomplete):not(:select):focus-within /template/ alder\|InputFocusRing#PickerFocusRing` | `BoxShadow` | `{DynamicResource AlderButtonFocusShadow}` | `0 0 0 2 #18181B` | `0 0 0 2 #FCFCFC` |
+| [Pickers.axaml](../../../src/Alder.Avalonia/Themes/Pickers.axaml) | `BasedOn {x:Type alder:AlderPicker}` → `^:alder-invalid /template/ alder\|InputFocusRing#PickerFocusRing` | `BoxShadow` | `{DynamicResource AlderFieldInvalidOutline}` | `0 0 0 1 #FF383C` | `0 0 0 1 #DB3B3E` |
+| [Pickers.axaml](../../../src/Alder.Avalonia/Themes/Pickers.axaml) | `BasedOn {x:Type alder:AlderPicker}` → `^[IsEditable=False]:disabled` | `Opacity` | `0.5` | — | — |
+| [Pickers.axaml](../../../src/Alder.Avalonia/Themes/Pickers.axaml) | `BasedOn {x:Type alder:AlderPicker}` → `^[(alder\|AlderMotion.Reduced)=True] /template/ :is(PathIcon)#SelectArrow, ^[(alder\|AlderMotion.Reduced)=True] /template/ :is(PathIcon)#ComboArrow,                      ^[(alder\|AlderMotion.Reduced)=True] /template/ Border#FieldFill, ^[(alder\|AlderMotion.Reduced)=True] /template/ alder\|InputFocusRing#PickerFocusRing` | `Transitions` | `{x:Null}` | — | — |
+| [Pickers.axaml](../../../src/Alder.Avalonia/Themes/Pickers.axaml) | `BasedOn {x:Type alder:AlderPicker}` → `^:select /template/ :is(Button)#PART_Trigger, ^:autocomplete /template/ :is(Button)#PART_Trigger` | `Height` | `NaN` | — | — |
+| [Pickers.axaml](../../../src/Alder.Avalonia/Themes/Pickers.axaml) | `BasedOn {x:Type alder:AlderPicker}` → `^:select /template/ :is(Button)#PART_Trigger, ^:autocomplete /template/ :is(Button)#PART_Trigger` | `MinHeight` | `36` | — | — |
+| [Pickers.axaml](../../../src/Alder.Avalonia/Themes/Pickers.axaml) | `BasedOn {x:Type alder:AlderPicker}` → `^:select /template/ :is(PathIcon)#SelectArrow, ^:autocomplete /template/ :is(PathIcon)#SelectArrow` | `Width` | `10.5` | — | — |
+| [Pickers.axaml](../../../src/Alder.Avalonia/Themes/Pickers.axaml) | `BasedOn {x:Type alder:AlderPicker}` → `^:select /template/ :is(PathIcon)#SelectArrow, ^:autocomplete /template/ :is(PathIcon)#SelectArrow` | `Height` | `6` | — | — |
+| [Pickers.axaml](../../../src/Alder.Avalonia/Themes/Pickers.axaml) | `BasedOn {x:Type alder:AlderPicker}` → `^:select.custom-indicator /template/ :is(PathIcon)#SelectArrow, ^:autocomplete.custom-indicator /template/ :is(PathIcon)#SelectArrow` | `Width` | `12` | — | — |
+| [Pickers.axaml](../../../src/Alder.Avalonia/Themes/Pickers.axaml) | `BasedOn {x:Type alder:AlderPicker}` → `^:select.custom-indicator /template/ :is(PathIcon)#SelectArrow, ^:autocomplete.custom-indicator /template/ :is(PathIcon)#SelectArrow` | `Height` | `12` | — | — |
+
+[Render a version-matched preview / 按实际版本构建预览](../appearance.md)
 
 ## Events / 事件
 

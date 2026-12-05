@@ -30,13 +30,13 @@
         <Border Padding="8,12" MinHeight="344" TextElement.FontFamily="fonts:Inter#Inter">
           <alder:AlderTable x:Name="BasicTable" ItemsSource="{CompiledBinding BasicRows}" RowKeySelector="{CompiledBinding RowKey}"
                        VerticalAlignment="Center" AutomationProperties.Name="{DynamicResource GalleryText.Table}">
-            <alder:AlderTableColumn Key="name" Header="{DynamicResource GalleryText.TableName}" Width="2*" MinWidth="134"
+            <alder:AlderTableColumn Key="name" Header="{DynamicResource GalleryText.TableName}" Width="Auto" MinWidth="134"
                                x:DataType="vm:TableExampleRow" Binding="{CompiledBinding Name}" />
             <alder:AlderTableColumn Key="role" Header="{DynamicResource GalleryText.TableRole}" Width="*" MinWidth="82"
                                x:DataType="vm:TableExampleRow" Binding="{CompiledBinding Role}" />
             <alder:AlderTableColumn Key="status" Header="{DynamicResource GalleryText.TableStatus}" Width="1.45*" MinWidth="105"
                                x:DataType="vm:TableExampleRow" Binding="{CompiledBinding Status}" />
-            <alder:AlderTableColumn Key="email" Header="{DynamicResource GalleryText.TableEmail}" Width="2.55*" MinWidth="164"
+            <alder:AlderTableColumn Key="email" Header="{DynamicResource GalleryText.TableEmail}" Width="Auto" MinWidth="164"
                                x:DataType="vm:TableExampleRow" Binding="{CompiledBinding Email}" />
           </alder:AlderTable>
         </Border>
@@ -48,7 +48,8 @@
         {
             Key = "name",
             Header = "Name",
-            Width = new GridLength(2, GridUnitType.Star),
+            Width = GridLength.Auto,
+            MinWidth = 134,
             Binding = CompiledBinding.Create((TableExampleRow row) => row.Name)
         });
       ]]></g:ExampleCard.CSharpSource>

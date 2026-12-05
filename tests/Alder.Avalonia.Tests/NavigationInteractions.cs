@@ -268,6 +268,43 @@ public class NavigationInteractions
     }
 
     [AvaloniaFact]
+    public void SidebarGroupIndentsMenuRowsWhileKeepingTheRailCentered()
+    {
+        var child = new AlderSidebarItem { Header = "Detail" };
+        var branch = new AlderSidebarItem
+        {
+            Header = "Reports", Icon = Geometry.Parse("M0,0 H8 V8 H0 Z"), Items = { child }, IsExpanded = true
+        };
+        var group = new AlderSidebarGroup { Header = "Workspace", Content = new AlderSidebarMenu { Items = { branch } } };
+        var sidebar = new AlderSidebar { Content = group };
+        var host = new AlderSidebarHost { Sidebar = sidebar, Content = "Page" };
+        AlderMotion.SetReduced(host, true);
+        using var view = new NavigationWindow(host, 1000);
+
+        var heading = Find<ContentPresenter>(group, "GroupLabel");
+        var row = Find<Border>(branch, "RowSurface");
+        var childRow = Find<Border>(child, "RowSurface");
+        Assert.Equal(8, row.TranslatePoint(default, group)!.Value.X);
+        Assert.Equal(heading.TranslatePoint(default, group)!.Value.X, row.TranslatePoint(default, group)!.Value.X);
+        Assert.Equal(16, childRow.TranslatePoint(default, group)!.Value.X - row.TranslatePoint(default, group)!.Value.X);
+
+        host.ToggleSidebar();
+        view.Pump();
+        Assert.False(heading.IsVisible);
+        var center = row.TranslatePoint(new Rect(row.Bounds.Size).Center, sidebar)!.Value;
+        Assert.InRange(center.X - sidebar.Bounds.Width / 2, -.5, .5);
+
+        host.ToggleSidebar();
+        view.Pump();
+        Assert.True(heading.IsVisible);
+        Assert.Equal(8, row.TranslatePoint(default, group)!.Value.X);
+
+        group.Header = null;
+        view.Pump();
+        Assert.Equal(0, row.TranslatePoint(default, group)!.Value.X);
+    }
+
+    [AvaloniaFact]
     public void SidebarSubmenuSupportsKeyboardAndInheritedMobilePolicy()
     {
         var child = new AlderSidebarItem { Header = "Child" };
@@ -318,6 +355,113 @@ public class NavigationInteractions
         Assert.Empty(tools.SelectedItems);
     }
 
+    [AvaloniaTheory]
+    [InlineData(false)]
+    [InlineData(true)]
+    public async Task SidebarMarkerSlidesBetweenRowsAndContinuesFromAnInterruptedPosition(bool acrossGroup)
+    {
+        var first = new AlderSidebarItem { Header = "Dashboard", IsCurrent = true };
+        var middle = new AlderSidebarItem { Header = "Activity" };
+        var last = new AlderSidebarItem { Header = "Settings" };
+        var main = new AlderSidebarMenu { Items = { first, middle } };
+        var content = new StackPanel { Spacing = 12, Children = { main } };
+        if (acrossGroup)
+            content.Children.Add(new AlderSidebarGroup { Header = "Tools", Content = new AlderSidebarMenu { Items = { last } } });
+        else
+            main.Items.Add(last);
+        var sidebar = new AlderSidebar { Content = content };
+        using var view = new NavigationWindow(sidebar);
+        var marker = Find<Border>(sidebar, "PART_SelectionMarker");
+        double firstY = Y(Find<Border>(first, "RowSurface"));
+        double middleY = Y(Find<Border>(middle, "RowSurface"));
+        double lastY = Y(Find<Border>(last, "RowSurface"));
+        Assert.Equal(firstY, Y(marker), precision: 4);
+
+        var clickedRow = Find<Border>(last, "RowSurface");
+        var point = clickedRow.TranslatePoint(new Rect(clickedRow.Bounds.Size).Center, view.Window)!.Value;
+        view.Window.MouseMove(point);
+        view.Window.MouseDown(point, MouseButton.Left);
+        view.Window.MouseUp(point, MouseButton.Left);
+        view.Pump();
+        Assert.Same(last, sidebar.SelectedItem);
+        Assert.Same(marker, Assert.Single(sidebar.GetVisualDescendants().OfType<Border>(),
+            border => border.Name == "PART_SelectionMarker" && border.IsVisible));
+        Assert.InRange(Y(marker), firstY, lastY - 1);
+        await Task.Delay(45);
+        Tick();
+        double between = Y(marker);
+        Assert.InRange(between, firstY + 1, lastY - 1);
+
+        Assert.True(middle.Invoke());
+        view.Pump();
+        Assert.InRange(Y(marker), between - 4, between + 4);
+        await Task.Delay(300);
+        Tick();
+        Assert.Equal(middleY, Y(marker), precision: 4);
+
+        AlderMotion.SetReduced(sidebar, true);
+        Assert.True(last.Invoke());
+        view.Pump();
+        Assert.Equal(lastY, Y(marker), precision: 4);
+
+        double Y(Visual control) => control.TranslatePoint(default, view.Window)!.Value.Y;
+        void Tick()
+        {
+            AvaloniaHeadlessPlatform.ForceRenderTimerTick(1);
+            view.Pump();
+        }
+    }
+
+    [AvaloniaTheory]
+    [InlineData(false)]
+    [InlineData(true)]
+    public async Task SidebarMarkerSlidesIntoViewWhenTheSelectedRowIsRealized(bool autoScroll)
+    {
+        var items = Enumerable.Range(0, 40).Select(i => new AlderSidebarItem { Header = $"Page {i}" }).ToArray();
+        var menu = new AlderSidebarMenu { ItemsSource = items, AutoScrollToSelectedItem = autoScroll };
+        var sidebar = new AlderSidebar { Content = menu, SelectedItem = items[0] };
+        using var view = new NavigationWindow(sidebar);
+        var viewport = sidebar.GetVisualDescendants().OfType<ScrollContentPresenter>().First();
+        var marker = Find<Border>(sidebar, "PART_SelectionMarker");
+        Assert.True(marker.IsVisible);
+        Assert.Null(menu.ContainerFromIndex(39));
+
+        sidebar.SelectedItem = items[39];
+        if (!autoScroll) menu.ScrollIntoView(39);
+        view.Pump();
+        var last = Find<Border>(items[39], "RowSurface");
+        Assert.True(marker.IsVisible);
+        double lastY = Y(last);
+        Assert.InRange(lastY, 0, viewport.Bounds.Height);
+        Assert.InRange(Y(marker), -marker.Bounds.Height - 1, lastY - 1);
+
+        await Task.Delay(300);
+        AvaloniaHeadlessPlatform.ForceRenderTimerTick(1);
+        view.Pump();
+        Assert.Equal(lastY, Y(marker), precision: 4);
+
+        sidebar.SelectedItem = items[0];
+        if (!autoScroll) menu.ScrollIntoView(0);
+        view.Pump();
+        var first = Find<Border>(items[0], "RowSurface");
+        Assert.Same(items[0], sidebar.SelectedItem);
+        Assert.True(marker.IsVisible);
+        Assert.InRange(Y(marker), Y(first) + 1, viewport.Bounds.Height + 1);
+
+        // Select a visible row after scrolling the old selection out of the realized range.
+        menu.ScrollIntoView(39);
+        view.Pump();
+        Assert.Null(menu.ContainerFromIndex(0));
+        Assert.True(items[39].Invoke());
+        view.Pump();
+        menu.ScrollIntoView(0);
+        view.Pump();
+        Assert.Same(items[39], sidebar.SelectedItem);
+        Assert.False(items[0].IsSelected);
+
+        double Y(Visual control) => control.TranslatePoint(default, viewport)!.Value.Y;
+    }
+
     [AvaloniaFact]
     public void SidebarResolvesDataBoundChildrenAndUpdatesTheSelectedModel()
     {
@@ -342,6 +486,74 @@ public class NavigationInteractions
         Assert.True(child.Invoke());
         Assert.Same(detail, sidebar.SelectedItem);
         Assert.Single(menu.SelectedItems);
+    }
+
+    [AvaloniaTheory]
+    [InlineData(false)]
+    [InlineData(true)]
+    public void SidebarRailOpensAChildMenuAndKeepsTheRailCollapsedAfterSelection(bool fromItemsSource)
+    {
+        var child = new AlderSidebarItem { Header = "Details" };
+        int invocations = 0;
+        child.Invoked += (_, _) => invocations++;
+        var folder = new AlderSidebarItem { Header = "Projects", Items = { child } };
+        var childData = new SidebarNode("Details");
+        var menu = new AlderSidebarMenu();
+        if (fromItemsSource)
+        {
+            menu.ItemsSource = new[] { new SidebarNode("Projects", childData) };
+            menu.ItemTemplate = new FuncTreeDataTemplate<SidebarNode>(
+                (item, _) => new TextBlock { Text = item.Title }, item => item.Children);
+        }
+        else menu.Items.Add(folder);
+
+        var sidebar = new AlderSidebar { Content = menu };
+        var host = new AlderSidebarHost { Sidebar = sidebar, IsSidebarOpen = false, Content = "Main" };
+        AlderMotion.SetReduced(host, true);
+        using var view = new NavigationWindow(host, 900);
+        var branch = Assert.IsType<AlderSidebarItem>(menu.ContainerFromIndex(0));
+        var anchor = Find<Border>(branch, "RowSurface");
+        Click(anchor);
+
+        var presenter = Assert.Single(view.Window.GetVisualDescendants().OfType<AlderMenuFlyoutPresenter>());
+        Assert.True(presenter.TranslatePoint(default, view.Window)!.Value.X > branch.TranslatePoint(default, view.Window)!.Value.X + branch.Bounds.Width);
+        Assert.True(sidebar.IsRail);
+        Click(Assert.Single(presenter.GetVisualDescendants().OfType<AlderMenuItem>()));
+
+        Assert.Same(fromItemsSource ? childData : (object)child, sidebar.SelectedItem);
+        if (!fromItemsSource) Assert.Equal(1, invocations);
+        Assert.True(host.IsSidebarCollapsed);
+        Assert.False(host.IsSidebarOpen);
+        Assert.Empty(view.Window.GetVisualDescendants().OfType<AlderMenuFlyoutPresenter>());
+        var marker = Find<Border>(sidebar, "PART_SelectionMarker");
+        Assert.True(marker.IsVisible);
+        Assert.Equal(new Size(36, 36), marker.Bounds.Size);
+        Assert.Equal(anchor.TranslatePoint(default, view.Window), marker.TranslatePoint(default, view.Window));
+        Assert.False(Find<Border>(branch, "Guide").IsVisible);
+
+        Assert.True(branch.Focus());
+        view.Press(PhysicalKey.ArrowRight);
+        Assert.Single(view.Window.GetVisualDescendants().OfType<AlderMenuFlyoutPresenter>());
+        view.Press(PhysicalKey.Escape);
+        Assert.Empty(view.Window.GetVisualDescendants().OfType<AlderMenuFlyoutPresenter>());
+        Assert.True(sidebar.IsRail);
+
+        host.ToggleSidebar();
+        view.Pump();
+        Assert.True(branch.IsExpanded);
+        Assert.False(sidebar.IsRail);
+        var selectedRow = Assert.IsType<AlderSidebarItem>(menu.TreeContainerFromItem(sidebar.SelectedItem!));
+        Assert.Equal(Find<Border>(selectedRow, "RowSurface").TranslatePoint(default, view.Window),
+            marker.TranslatePoint(default, view.Window));
+
+        void Click(Control control)
+        {
+            var point = control.TranslatePoint(new Rect(control.Bounds.Size).Center, view.Window)!.Value;
+            view.Window.MouseMove(point);
+            view.Window.MouseDown(point, MouseButton.Left);
+            view.Window.MouseUp(point, MouseButton.Left);
+            view.Pump();
+        }
     }
 
     private sealed class SidebarNode(string title, params SidebarNode[] children)
@@ -586,15 +798,18 @@ public class NavigationInteractions
 
         Assert.True(branch.IsFocused);
         Assert.True(branch.IsExpanded);
-        Assert.False(branch.Invoke());
+        Assert.True(branch.Invoke());
+        view.Pump();
+        Assert.Single(view.Window.GetVisualDescendants().OfType<AlderMenuFlyoutPresenter>());
+        view.Press(PhysicalKey.Escape);
         view.Press(PhysicalKey.ArrowLeft);
         Assert.True(branch.IsExpanded);
         var surface = Find<Border>(branch, "RowSurface");
         var icon = Find<AlderIconPresenter>(branch, "RowIcon");
         Assert.Equal(new Size(36, 36), surface.Bounds.Size);
-        Assert.Equal(new CornerRadius(16), surface.CornerRadius);
+        Assert.Equal(new CornerRadius(8), surface.CornerRadius);
         Assert.Equal(new Rect(surface.Bounds.Size).Center, icon.TranslatePoint(new Rect(icon.Bounds.Size).Center, surface));
-        Assert.Equal(branch.FindResource(branch.ActualThemeVariant, "AlderNeutralHover"), surface.Background);
+        Assert.True(Find<Border>(branch, "KeyboardFocusRing").IsVisible);
 
         host.FlowDirection = FlowDirection.RightToLeft;
         host.SidebarPlacement = AppLayoutSidebarPlacement.End;

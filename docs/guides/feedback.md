@@ -40,3 +40,27 @@ static ToastHandle ShowSaved(Control owner) =>
 ~~~
 
 For a toast that tracks a background operation, keep the returned `ToastHandle`; `TryUpdate` replaces a still-active toast and restarts its duration. `Completion` reports why the notification closed. The application task still determines whether the operation succeeded. In MVVM, call this through a view or notification presenter that has the correct owner control. [Toast source](../../src/Alder.Avalonia/Controls/Overlays/Toast.cs) · [Toast usage and host examples](../../samples/Alder.Avalonia.Gallery/ViewModels/ToastViewModel.cs)
+
+## Notification center and window notifications
+
+Bind `AlderNotificationCenter.ItemsSource` to an observable collection of `AlderNotificationItem` in display order. Items provide a title, description, group heading, time, severity, and optional command. Opening an item marks it read and invokes its command. The unread filter and Mark all as read use the same items. The application can persist `IsRead` and supply an `OpenInboxCommand` for a full history page.
+
+`AlderWindowNotification.Show` displays a compact 304 DIP message. `NotificationType` selects its icon and color. Plain text appears as a title and message. Use `WindowNotificationOptions.Content` and optionally `ContentTemplate` to provide the body for a rich notification.
+
+~~~csharp
+using Alder.Avalonia.Controls;
+using Avalonia.Controls.Notifications;
+
+var handle = AlderWindowNotification.Show("Build failed", NotificationType.Error,
+    "The Gallery preview could not be built.", new WindowNotificationOptions
+    {
+        Owner = ownerControl,
+        Key = "gallery-build",
+        Position = NotificationPosition.BottomRight
+    });
+handle.TryUpdate("Build completed", NotificationType.Success);
+~~~
+
+The default position is `BottomRight`. All six `NotificationPosition` values are supported. The default `Expiration` is zero, which keeps the message until dismissal. A handle or a repeated key updates a visible message in its existing slot. The default limit is three messages per position. Set `this.WindowNotification.MaxCount = 5` on an `AlderWindow`, bind its `WindowNotificationMaxCount` property, or call `AlderWindowNotification.SetMaxCount(5, owner: ownerControl)`. At the limit, each new message enters while the oldest at that position exits with `ToastCloseReason.Evicted`. Lowering the limit dismisses the oldest excess messages. As a new message enters, existing messages slide down from a top anchor or up from a bottom anchor. The stack closes the gap on dismissal. Reduced motion settles the stack immediately. `Close` and `CloseAll` dismiss the window messages. The inbox remains available with the application's read state.
+
+An `AlderWindow` mounts and disposes its host automatically. With a single-view host, call `AlderWindowNotification.Register(topLevel)` after attaching the view. Set `Owner` explicitly when routing a message to a particular window. [Gallery examples](../../samples/Alder.Avalonia.Gallery/Views/NotificationCenterExample.axaml)

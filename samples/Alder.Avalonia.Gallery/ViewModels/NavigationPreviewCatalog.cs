@@ -208,7 +208,8 @@ internal sealed class NavigationPreviewCatalog
             Group("NavDemoNavigation",
             [
                 Item("NavDemoDashboard", "NavPreviewIconHome", selected: true),
-                Item("NavDemoOrders", "NavPreviewIconBasket"),
+                Item("NavDemoProjects", "NavPreviewIconFolder", children:
+                    [Item("NavDemoOverview"), Item("NavDemoSettings")]),
                 Item("NavDemoTracker", "NavPreviewIconChecklist", badge: "NavDemoBadgeNew"),
                 Item("NavDemoAnalytics", "AlderIconChart"),
                 Item("NavDemoTeam", "NavPreviewIconPeople"),
@@ -230,7 +231,8 @@ internal sealed class NavigationPreviewCatalog
             Group(null,
             [
                 Item("NavDemoDashboard", "NavPreviewIconHome"),
-                Item("NavDemoOrders", "NavPreviewIconBasket"),
+                Item("NavDemoProjects", "NavPreviewIconFolder", children:
+                    [Item("NavDemoOverview"), Item("NavDemoSettings")]),
                 Item("NavDemoTracker", "NavPreviewIconChecklist"),
                 Item("NavDemoAnalytics", "AlderIconChart"),
                 Item("NavDemoTeam", "NavPreviewIconPeople"),

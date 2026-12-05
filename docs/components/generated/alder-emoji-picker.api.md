@@ -26,20 +26,27 @@ A searchable emoji selection control that opens a popover or renders inline.
 
 [主题](../../guides/theming.zh-CN.md) · [动效](../../guides/motion.zh-CN.md) · [反馈](../../guides/feedback.zh-CN.md) · [MVVM](../../guides/mvvm-integration.zh-CN.md)
 
-Theme source / 主题源码 · [Emoji.axaml](../../../src/Alder.Avalonia/Themes/Emoji.axaml)
-
 ## Properties / 属性
 
 Defaults and binding modes come from Avalonia registration, before theme or style setters. A dash indicates no displayed registration value. / 默认值和绑定方向取自属性注册，主题和样式仍可能改变实际值。横线表示未列出注册值。
 
 | Property / 属性 | Type / 类型 | Access / 访问 | Default / 默认值 | Binding / 绑定 | Notes / 说明 |
 | --- | --- | --- | --- | --- | --- |
+| `Background` | `IBrush?` | Read/write | `null` | `OneWay` | — |
+| `BorderBrush` | `IBrush?` | Read/write | `null` | `OneWay` | — |
+| `BorderThickness` | `Thickness` | Read/write | — | `OneWay` | — |
 | `Categories` | [`IReadOnlyList<AlderEmojiCategory>?`](alder-emoji-category.api.md) | Read/write | `null` | `OneWay` | Replaces the built-in categories when provided. |
+| `CornerRadius` | `CornerRadius` | Read/write | — | `OneWay` | — |
 | `DefaultCategories` | [`IReadOnlyList<AlderEmojiCategory>`](alder-emoji-category.api.md) | Static; Read-only | — | — | The catalog shipped with the control, grouped in navigation order. |
 | `DropDownOffset` | `double` | Read/write | `4` | `OneWay` | The gap between the popover and its trigger, in device-independent pixels. |
 | `Filter` | [`Func<AlderEmoji, string, bool>?`](alder-emoji.api.md) | Read/write | `null` | `OneWay` | Optional search predicate receiving the entry and the trimmed query. |
+| `FontFamily` | `FontFamily` | Read/write | — | `OneWay` | — |
+| `FontSize` | `double` | Read/write | `12` | `OneWay` | — |
+| `FontWeight` | `FontWeight` | Read/write | `Normal` | `OneWay` | Values / 取值 `Thin`, `ExtraLight`, `UltraLight`, `Light`, `SemiLight`, `Normal`, `Regular`, `Medium`, `DemiBold`, `SemiBold`, `Bold`, `ExtraBold`, `UltraBold`, `Black`, `Heavy`, `Solid`, `ExtraBlack`, `UltraBlack`. |
+| `Foreground` | `IBrush?` | Read/write | — | `OneWay` | — |
 | `IsDropDownOpen` | `bool` | Read/write | `false` | `TwoWay` | Whether the picker popover is open. |
 | `IsInline` | `bool` | Read/write | `false` | `OneWay` | Whether the picker is presented directly in the layout. |
+| `Padding` | `Thickness` | Read/write | — | `OneWay` | — |
 | `PlaceholderEmoji` | `string` | Read/write | `"\uD83D\uDE00"` | `OneWay` | The glyph displayed until an emoji is chosen. |
 | `Placement` | `PlacementMode` | Read/write | `Bottom` | `OneWay` | The preferred placement of the popover around its trigger. Values / 取值 `Pointer`, `Bottom`, `Right`, `Left`, `Top`, `Center`, `AnchorAndGravity`, `TopEdgeAlignedLeft`, `TopEdgeAlignedRight`, `BottomEdgeAlignedLeft`, `BottomEdgeAlignedRight`, `LeftEdgeAlignedTop`, `LeftEdgeAlignedBottom`, `RightEdgeAlignedTop`, `RightEdgeAlignedBottom`, `Custom`. |
 | `RecentEmojis` | `IList<string>?` | Read/write | `null` | `OneWay` | An optional list the application can share or persist, ordered most recent first. |
@@ -48,6 +55,22 @@ Defaults and binding modes come from Avalonia registration, before theme or styl
 | `Size` | [`AlderSize`](../enums.md#aldersize) | Read/write | `Medium` | `OneWay` | The size of the picker panel and emoji glyphs. Values / 取值 `Small`, `Medium`, `Large`. |
 | `SkinTone` | [`AlderEmojiSkinTone`](../enums.md#alderemojiskintone) | Read/write | `Default` | `TwoWay` | The skin tone applied to emoji that support variants. Values / 取值 `Default`, `Light`, `MediumLight`, `Medium`, `MediumDark`, `Dark`. |
 | `TriggerContent` | `object?` | Read/write | `null` | `OneWay` | Optional trigger content, replacing the selected emoji and placeholder. |
+
+## Appearance and motion / 外观与动效
+
+Theme source / 主题源码 · [AlderTheme.axaml](../../../src/Alder.Avalonia/Themes/AlderTheme.axaml) · [Emoji.axaml](../../../src/Alder.Avalonia/Themes/Emoji.axaml)
+
+Implementation / 控件实现 · [AlderEmojiPicker.cs](../../../src/Alder.Avalonia/Controls/Overlays/AlderEmojiPicker.cs)
+
+The declarations below are theme inputs. Selectors identify variants, states, or template parts. Light and Dark show resolvable resource literals. / 下表为主题声明，选择器对应变体、交互状态或模板部件，深浅主题列给出可追溯的资源值。
+
+| Source / 来源 | Scope / 范围 | Property / 属性 | Declaration / 声明 | Light | Dark |
+| --- | --- | --- | --- | --- | --- |
+| [Emoji.axaml](../../../src/Alder.Avalonia/Themes/Emoji.axaml) | `Template #PART_Trigger` | `Theme` | `{StaticResource AlderEmojiTriggerTheme}` | — | — |
+| [Emoji.axaml](../../../src/Alder.Avalonia/Themes/Emoji.axaml) | `Template #Value` | `FontSize` | `20` | — | — |
+| [Emoji.axaml](../../../src/Alder.Avalonia/Themes/Emoji.axaml) | `Template #Placeholder` | `FontSize` | `20` | — | — |
+
+[Render a version-matched preview / 按实际版本构建预览](../appearance.md)
 
 ## Events / 事件
 

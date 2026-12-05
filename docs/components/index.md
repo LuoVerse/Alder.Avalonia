@@ -4,7 +4,7 @@
 
 Find a control by class or Gallery example. References include usage from the scenario guides and API metadata from the built assembly. / 可按类名或 Gallery 示例查找。参考页复用场景指南，API 来自实际构建的程序集。
 
-[Scenario selection](../SCENARIOS.md) · [Gallery catalog](../COMPONENTS.md) · [Example sources / 示例依赖](examples.md) · [Enum values / 枚举取值](enums.md) · [Related API types / 关联类型](related-types.md)
+[Scenario selection](../SCENARIOS.md) · [Gallery catalog](../COMPONENTS.md) · [Example sources / 示例依赖](examples.md) · [Enum values / 枚举取值](enums.md) · [Related API types / 关联类型](related-types.md) · [Appearance and motion / 外观与动效](appearance.md)
 
 [场景选型](../SCENARIOS.zh-CN.md) · [组件目录](../COMPONENTS.zh-CN.md)
 
@@ -217,6 +217,8 @@ Find a control by class or Gallery example. References include usage from the sc
 | `AlderAlert` | [Reference / 参考](generated/alder-alert.api.md) | Alert |
 | `AlderEmptyState` | [Reference / 参考](generated/alder-empty-state.api.md) | EmptyState |
 | `AlderLoader` | [Reference / 参考](generated/alder-loader.api.md) | Loader |
+| `AlderNotificationCenter` | [Reference / 参考](generated/alder-notification-center.api.md) | Gallery examples / Gallery 示例 |
+| `AlderNotificationItem` | [Reference / 参考](generated/alder-notification-item.api.md) | Gallery examples / Gallery 示例 |
 | `AlderPressableFeedback` | [Reference / 参考](generated/alder-pressable-feedback.api.md) | PressableFeedback |
 | `AlderProgressBar` | [Reference / 参考](generated/alder-progress-bar.api.md) | ProgressBar |
 | `AlderProgressCircle` | [Reference / 参考](generated/alder-progress-circle.api.md) | ProgressCircle |
@@ -225,10 +227,14 @@ Find a control by class or Gallery example. References include usage from the sc
 | `AlderSkeleton` | [Reference / 参考](generated/alder-skeleton.api.md) | Skeleton |
 | `AlderSpinner` | [Reference / 参考](generated/alder-spinner.api.md) | Spinner |
 | `AlderTextShimmer` | [Reference / 参考](generated/alder-text-shimmer.api.md) | TextShimmer |
+| `AlderWindowNotification` | [Reference / 参考](generated/alder-window-notification.api.md) | Gallery examples / Gallery 示例 |
 | `Toast` | [Reference / 参考](generated/toast.api.md) | Toast |
 | `ToastHandle` | [Reference / 参考](generated/toast-handle.api.md) | Toast |
 | `ToastHost` | [Reference / 参考](generated/toast-host.api.md) | Toast |
 | `ToastOptions` | [Reference / 参考](generated/toast-options.api.md) | Toast |
+| `WindowNotificationHandle` | [Reference / 参考](generated/window-notification-handle.api.md) | Gallery examples / Gallery 示例 |
+| `WindowNotificationOptions` | [Reference / 参考](generated/window-notification-options.api.md) | Gallery examples / Gallery 示例 |
+| `WindowNotificationSettings` | [Reference / 参考](generated/window-notification-settings.api.md) | Gallery examples / Gallery 示例 |
 
 ## Content & Labels / 内容与标记
 
@@ -377,3 +383,9 @@ Find a control by class or Gallery example. References include usage from the sc
 | `AlderPromptInput` | [Reference / 参考](generated/alder-prompt-input.api.md) | PromptInput |
 | `AlderPromptSuggestion` | [Reference / 参考](generated/alder-prompt-suggestion.api.md) | PromptSuggestion |
 | `AlderReasoning` | [Reference / 参考](generated/alder-reasoning.api.md) | Reasoning |
+
+## Additional public types / 其他公开类型
+
+| Type / 类型 | API | Gallery examples / Gallery 示例 |
+| --- | --- | --- |
+| `TagColor` | [Reference / 参考](generated/tag-color.api.md) | — |

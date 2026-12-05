@@ -8,1172 +8,1218 @@
 
 Specifies whether the accordion uses a plain layout or a containing surface.
 
-- `Default` Uses the standard accordion treatment.
-- `Surface` Wraps the accordion items in a containing surface.
+- `Default` = `0` Uses the standard accordion treatment.
+- `Surface` = `1` Wraps the accordion items in a containing surface.
 
 ## AiDecision
 
 Response to a single approval request.
 
-- `Pending` Awaiting a response.
-- `Approved` Accepted by the user.
-- `Rejected` Declined by the user.
+- `Pending` = `0` Awaiting a response.
+- `Approved` = `1` Accepted by the user.
+- `Rejected` = `2` Declined by the user.
 
 ## AiLoaderVariant
 
 The motion pattern for an AI activity indicator.
 
-- `Ring` A rotating open ring.
-- `Classic` A radial spinner.
-- `Dots` Three sequentially pulsing dots.
-- `Pulse` An expanding pulse.
-- `Scan` A moving scan line.
-- `Grid` A cycling grid.
-- `Shuffle` Four alternating tiles.
-- `Wave` An audio waveform.
-- `Sparkle` A pulsing four-point star.
-- `Atom` Intersecting orbits.
-- `Morph` A smoothly changing outline.
-- `Helix` Two winding strands.
-- `Twist` A twisting loop.
-- `Infinity` A figure-eight path.
+- `Ring` = `0` A rotating open ring.
+- `Classic` = `1` A radial spinner.
+- `Dots` = `2` Three sequentially pulsing dots.
+- `Pulse` = `3` An expanding pulse.
+- `Scan` = `4` A moving scan line.
+- `Grid` = `5` A cycling grid.
+- `Shuffle` = `6` Four alternating tiles.
+- `Wave` = `7` An audio waveform.
+- `Sparkle` = `8` A pulsing four-point star.
+- `Atom` = `9` Intersecting orbits.
+- `Morph` = `10` A smoothly changing outline.
+- `Helix` = `11` Two winding strands.
+- `Twist` = `12` A twisting loop.
+- `Infinity` = `13` A figure-eight path.
 
 ## AiPromptVariant
 
 Surface and layout options for a chat composer.
 
-- `Primary` Multiline draft on the main surface.
-- `Secondary` Multiline draft on a muted surface.
-- `Compact` Multiline draft with tighter insets.
-- `Inline` Draft and actions on a single toolbar row.
+- `Primary` = `0` Multiline draft on the main surface.
+- `Secondary` = `1` Multiline draft on a muted surface.
+- `Compact` = `2` Multiline draft with tighter insets.
+- `Inline` = `3` Draft and actions on a single toolbar row.
 
 ## AiRunStatus
 
 Lifecycle of a tool or a host-provided progress trace.
 
-- `Pending` Waiting for input or permission.
-- `Running` Receiving new events.
-- `Completed` Finished normally.
-- `Failed` Ended with an error.
-- `Stopped` Stopped by the caller.
+- `Pending` = `0` Waiting for input or permission.
+- `Running` = `1` Receiving new events.
+- `Completed` = `2` Finished normally.
+- `Failed` = `3` Ended with an error.
+- `Stopped` = `4` Stopped by the caller.
 
 ## AlderActionIconMotion
 
 One of the icon hover animations available for expandable actions.
 
-- `None` Leaves the icon still.
-- `Send` Moves the icon diagonally upward and back.
-- `Copy` Shifts the icon diagonally in both directions.
-- `Download` Moves the icon down and back.
-- `Archive` Compresses the icon and restores its size.
-- `Bell` Rings the icon around its top edge.
-- `Settings` Rotates the icon by a quarter turn.
+- `None` = `0` Leaves the icon still.
+- `Send` = `1` Moves the icon diagonally upward and back.
+- `Copy` = `2` Shifts the icon diagonally in both directions.
+- `Download` = `3` Moves the icon down and back.
+- `Archive` = `4` Compresses the icon and restores its size.
+- `Bell` = `5` Rings the icon around its top edge.
+- `Settings` = `6` Rotates the icon by a quarter turn.
 
 ## AlderAgendaEditKind
 
 Identifies the operation requested by an agenda interaction.
 
-- `Create` Requests a new event.
-- `Move` Requests a new start time while preserving the event duration.
-- `Resize` Requests a new boundary for an existing event.
-- `Delete` Requests removal of the event.
+- `Create` = `0` Requests a new event.
+- `Move` = `1` Requests a new start time while preserving the event duration.
+- `Resize` = `2` Requests a new boundary for an existing event.
+- `Delete` = `3` Requests removal of the event.
 
 ## AlderAgendaEventStatus
 
 Describes an event's confirmation state for its visual presentation.
 
-- `Confirmed` Identifies an event marked as confirmed.
-- `Unconfirmed` Identifies an event marked as unconfirmed.
-- `Declined` Identifies an event marked as declined.
+- `Confirmed` = `0` Identifies an event marked as confirmed.
+- `Unconfirmed` = `1` Identifies an event marked as unconfirmed.
+- `Declined` = `2` Identifies an event marked as declined.
 
 ## AlderAgendaHourCycle
 
 Controls how the agenda presents hours on its time axis.
 
-- `Locale` Formats hours with the active culture's convention.
-- `TwelveHour` Uses a 12-hour clock and an AM or PM period.
-- `TwentyFourHour` Uses a 24-hour clock.
+- `Locale` = `0` Formats hours with the active culture's convention.
+- `TwelveHour` = `1` Uses a 12-hour clock and an AM or PM period.
+- `TwentyFourHour` = `2` Uses a 24-hour clock.
 
 ## AlderCalendarSelection
 
 Controls how many independent dates the calendar can select.
 
-- `Single` Selects a single date.
-- `Multiple` Selects several independent dates.
+- `Single` = `0` Selects a single date.
+- `Multiple` = `1` Selects several independent dates.
 
 ## AlderCalendarView
 
 Specifies the time span presented by the calendar.
 
-- `Month` Displays a month grid.
-- `Week` Displays a single week.
-- `Day` Displays a single day.
+- `Month` = `0` Displays a month grid.
+- `Week` = `1` Displays a single week.
+- `Day` = `2` Displays a single day.
 
 ## AlderCarouselLayout
 
 Selects the presentation used for the slides and their navigation.
 
-- `InPlace` Shows slide content inline.
-- `Modal` Uses the presentation intended for a modal slide viewer.
-- `Miniatures` Uses the thumbnail-oriented presentation.
+- `InPlace` = `0` Shows slide content inline.
+- `Modal` = `1` Uses the presentation intended for a modal slide viewer.
+- `Miniatures` = `2` Uses the thumbnail-oriented presentation.
 
 ## AlderChartSeriesKind
 
 Selects how an individual series is drawn in a composed Cartesian chart.
 
-- `Line` Draws the series as connected points.
-- `Area` Fills the area between the series and its baseline.
-- `Bar` Draws the series as bars.
+- `Line` = `0` Draws the series as connected points.
+- `Area` = `1` Fills the area between the series and its baseline.
+- `Bar` = `2` Draws the series as bars.
 
 ## AlderChartTooltipIndicator
 
 Selects the marker used beside an entry in a chart tooltip.
 
-- `Dot` Shows a circular series marker.
-- `Line` Shows a short line in the series color.
+- `Dot` = `0` Shows a circular series marker.
+- `Line` = `1` Shows a short line in the series color.
 
 ## AlderContentTransition
 
 Specifies how an AlderTransitioningContentControl replaces its content.
 
-- `CrossFade` Crossfades the two content layers. The default duration is 180 ms.
-- `Slide` Pushes the two layers horizontally. The default duration is 260 ms.
-- `Rise` Moves the content vertically while fading. The default duration is 220 ms.
-- `Scale` Scales the content around its center while fading. The default duration is 240 ms.
-- `Blur` Fades between layers while changing their focus. The default duration is 260 ms.
-- `Reveal` Reveals the incoming layer along a moving edge shared with the outgoing layer. The default duration is 300 ms.
-- `None` Replaces content immediately.
+- `CrossFade` = `0` Crossfades the two content layers. The default duration is 180 ms.
+- `Slide` = `1` Pushes the two layers horizontally. The default duration is 260 ms.
+- `Rise` = `2` Moves the content vertically while fading. The default duration is 220 ms.
+- `Scale` = `3` Scales the content around its center while fading. The default duration is 240 ms.
+- `Blur` = `4` Fades between layers while changing their focus. The default duration is 260 ms.
+- `Reveal` = `5` Reveals the incoming layer along a moving edge shared with the outgoing layer. The default duration is 300 ms.
+- `None` = `6` Replaces content immediately.
 
 ## AlderEmojiSkinTone
 
 The default or one of the five Unicode emoji skin tones.
 
-- `Default` Displays the unmodified emoji.
-- `Light` Displays the light variant.
-- `MediumLight` Displays the medium-light variant.
-- `Medium` Displays the medium variant.
-- `MediumDark` Displays the medium-dark variant.
-- `Dark` Displays the dark variant.
+- `Default` = `0` Displays the unmodified emoji.
+- `Light` = `1` Displays the light variant.
+- `MediumLight` = `2` Displays the medium-light variant.
+- `Medium` = `3` Displays the medium variant.
+- `MediumDark` = `4` Displays the medium-dark variant.
+- `Dark` = `5` Displays the dark variant.
 
 ## AlderExpandableActionBarSize
 
 Controls the density of an expandable action bar.
 
-- `Medium` Uses the regular toolbar spacing.
-- `Small` Uses the compact toolbar spacing.
+- `Medium` = `0` Uses the regular toolbar spacing.
+- `Small` = `1` Uses the compact toolbar spacing.
 
 ## AlderImageViewTransition
 
 Controls how AlderImageView changes between images.
 
-- `CrossFade` Crossfades the two images.
-- `Slide` Slides images horizontally in the direction of navigation.
-- `Zoom` Fades in the next image while scaling it up to its fitted size.
-- `Lift` Fades in the next image while lifting it into place.
-- `None` Shows the new image immediately.
+- `CrossFade` = `0` Crossfades the two images.
+- `Slide` = `1` Slides images horizontally in the direction of navigation.
+- `Zoom` = `2` Fades in the next image while scaling it up to its fitted size.
+- `Lift` = `3` Fades in the next image while lifting it into place.
+- `None` = `4` Shows the new image immediately.
 
 ## AlderLinkIconPlacement
 
 Places the link icon at the logical start or end of its content.
 
-- `Start` Places the icon before the link text in reading order.
-- `End` Places the icon after the link text in reading order.
+- `Start` = `0` Places the icon before the link text in reading order.
+- `End` = `1` Places the icon after the link text in reading order.
 
 ## AlderLinkUnderline
 
 Controls when the link text shows an underline.
 
-- `Hover` Underlines the link when it is hovered.
-- `Always` Keeps the link text underlined.
-- `None` Suppresses the link underline.
+- `Hover` = `0` Underlines the link when it is hovered.
+- `Always` = `1` Keeps the link text underlined.
+- `None` = `2` Suppresses the link underline.
 
 ## AlderNavbarPosition
 
 Controls how the navigation bar is placed relative to the content it accompanies.
 
-- `Sticky` Keeps the header at the top of its region during scrolling.
-- `Static` Uses the normal layout position.
-- `Floating` Places the header in a floating layer.
+- `Sticky` = `0` Keeps the header at the top of its region during scrolling.
+- `Static` = `1` Uses the normal layout position.
+- `Floating` = `2` Places the header in a floating layer.
 
 ## AlderSegmentSize
 
 Selects the component dimensions of the segmented selector.
 
-- `Small` Uses the small size.
-- `Medium` Uses the medium size.
-- `Large` Uses the large size.
+- `Small` = `0` Uses the small size.
+- `Medium` = `1` Uses the medium size.
+- `Large` = `2` Uses the large size.
 
 ## AlderSegmentVariant
 
 Selects the visual emphasis of a segmented selector.
 
-- `Default` Uses the default treatment.
-- `Ghost` Uses a visually quiet treatment at rest.
+- `Default` = `0` Uses the default treatment.
+- `Ghost` = `1` Uses a visually quiet treatment at rest.
 
 ## AlderSidebarGuideLines
 
 Controls when nested sidebar rows show indentation guides.
 
-- `Always` Always shows the guides.
-- `Hover` Shows the guides on pointer hover.
-- `Hidden` Hides the guides.
+- `Always` = `0` Always shows the guides.
+- `Hover` = `1` Shows the guides on pointer hover.
+- `Hidden` = `2` Hides the guides.
 
 ## AlderSize
 
 Provides the shared compact, standard, and spacious control sizes.
 
-- `Small` Uses the small size.
-- `Medium` Uses the medium size.
-- `Large` Uses the large size.
+- `Small` = `0` Uses the small size.
+- `Medium` = `1` Uses the medium size.
+- `Large` = `2` Uses the large size.
 
 ## AlderStatusColor
 
 Selects a semantic color treatment for status indicators such as badges and chips.
 
-- `Default` Uses the default treatment.
-- `Accent` Uses the accent color.
-- `Success` Uses the success treatment.
-- `Warning` Uses the warning treatment.
-- `Danger` Uses the danger treatment.
+- `Default` = `0` Uses the default treatment.
+- `Accent` = `1` Uses the accent color.
+- `Success` = `2` Uses the success treatment.
+- `Warning` = `3` Uses the warning treatment.
+- `Danger` = `4` Uses the danger treatment.
 
 ## AlderStepStatus
 
 Indicates whether a step is pending, active, or complete.
 
-- `Inactive` Indicates a step that has not been reached.
-- `Active` Indicates the current step.
-- `Complete` Indicates a completed step.
+- `Inactive` = `0` Indicates a step that has not been reached.
+- `Active` = `1` Indicates the current step.
+- `Complete` = `2` Indicates a completed step.
 
 ## AlderStepperIndicator
 
 Selects the default glyph used for steps without a custom icon.
 
-- `Number` Displays the step number.
-- `Bullet` Displays a bullet in place of a number.
+- `Number` = `0` Displays the step number.
+- `Bullet` = `1` Displays a bullet in place of a number.
 
 ## AlderTabAlignment
 
 Aligns tabs within the available space on their strip.
 
-- `Start` Aligns headers with the logical start of the strip.
-- `Center` Centers the headers in the strip.
-- `End` Aligns headers with the logical end of the strip.
+- `Start` = `0` Aligns headers with the logical start of the strip.
+- `Center` = `1` Centers the headers in the strip.
+- `End` = `2` Aligns headers with the logical end of the strip.
 
 ## AlderTabsVariant
 
 Selects the visual treatment and indicator behavior of a tab strip.
 
-- `Primary` Uses the primary treatment.
-- `Secondary` Uses the secondary treatment.
-- `Morphing` Animates a shared surface between selected tab headers.
-- `Compact` Uses compact document headers joined to their content panel on the top edge.
+- `Primary` = `0` Uses the primary treatment.
+- `Secondary` = `1` Uses the secondary treatment.
+- `Morphing` = `2` Animates a shared surface between selected tab headers.
+- `Compact` = `3` Uses compact document headers joined to their content panel on the top edge.
 
 ## AlderUserThemeMode
 
 Represents the theme preference selected in the user menu.
 
-- `System` Follows the system theme.
-- `Light` Requests a light theme.
-- `Dark` Requests a dark theme.
+- `System` = `0` Follows the system theme.
+- `Light` = `1` Requests a light theme.
+- `Dark` = `2` Requests a dark theme.
 
 ## AppLayoutCompactAside
 
 Controls how the aside is presented at compact widths.
 
-- `Hidden` Hides the aside in the compact layout.
-- `Overlay` Allows the aside to open over the compact layout.
+- `Hidden` = `0` Hides the aside in the compact layout.
+- `Overlay` = `1` Allows the aside to open over the compact layout.
 
 ## AppLayoutOverlay
 
 Identifies which shell panel currently occupies the overlay layer.
 
-- `None` Indicates that neither panel occupies the overlay layer.
-- `Sidebar` Indicates that the sidebar occupies the overlay layer.
-- `Aside` Indicates that the aside occupies the overlay layer.
+- `None` = `0` Indicates that neither panel occupies the overlay layer.
+- `Sidebar` = `1` Indicates that the sidebar occupies the overlay layer.
+- `Aside` = `2` Indicates that the aside occupies the overlay layer.
 
 ## AppLayoutScrollMode
 
 Chooses the element that owns scrolling in the application shell.
 
-- `Content` Scrolls the content region independently.
-- `Host` Lets the surrounding host manage scrolling.
+- `Content` = `0` Scrolls the content region independently.
+- `Host` = `1` Lets the surrounding host manage scrolling.
 
 ## AppLayoutSidebarCollapse
 
 Specifies what happens to the sidebar when the available space is reduced.
 
-- `Icon` Collapses the sidebar to an icon rail.
-- `OffCanvas` Moves the sidebar outside the main layout.
-- `None` Keeps the expanded sidebar presentation.
+- `Icon` = `0` Collapses the sidebar to an icon rail.
+- `OffCanvas` = `1` Moves the sidebar outside the main layout.
+- `None` = `2` Keeps the expanded sidebar presentation.
 
 ## AppLayoutSidebarPlacement
 
 Places the sidebar at the logical start or end of the shell.
 
-- `Start` Places the sidebar at the logical leading edge.
-- `End` Places the sidebar at the logical trailing edge.
+- `Start` = `0` Places the sidebar at the logical leading edge.
+- `End` = `1` Places the sidebar at the logical trailing edge.
 
 ## AppLayoutSidebarVariant
 
 Selects the sidebar's relationship to the surrounding shell surface.
 
-- `Standard` Uses the standard sidebar surface.
-- `Inset` Insets the neighboring content relative to the sidebar.
-- `Floating` Presents the sidebar as a floating surface.
+- `Standard` = `0` Uses the standard sidebar surface.
+- `Inset` = `1` Insets the neighboring content relative to the sidebar.
+- `Floating` = `2` Presents the sidebar as a floating surface.
 
 ## AvatarColor
 
 Specifies the semantic color of the avatar fallback.
 
-- `Default` Uses the default treatment.
-- `Accent` Uses the accent color.
-- `Success` Uses the success treatment.
-- `Warning` Uses the warning treatment.
-- `Danger` Uses the danger treatment.
+- `Default` = `0` Uses the default treatment.
+- `Accent` = `1` Uses the accent color.
+- `Success` = `2` Uses the success treatment.
+- `Warning` = `3` Uses the warning treatment.
+- `Danger` = `4` Uses the danger treatment.
 
 ## AvatarOverlap
 
 Selects how overlapping avatars separate neighboring outlines.
 
-- `Clip` Clips overlapped avatars to create a separation between items.
-- `Ring` Draws a ring to separate overlapped items.
+- `Clip` = `0` Clips overlapped avatars to create a separation between items.
+- `Ring` = `1` Draws a ring to separate overlapped items.
 
 ## AvatarVariant
 
 Selects the visual treatment of an avatar and its fallback.
 
-- `Default` Uses the default treatment.
-- `Soft` Uses the lower-contrast treatment.
+- `Default` = `0` Uses the default treatment.
+- `Soft` = `1` Uses the lower-contrast treatment.
 
 ## BadgePlacement
 
 Specifies the corner of an anchor at which its badge is positioned.
 
-- `TopRight` Positions the badge at the top right corner.
-- `TopLeft` Positions the badge at the top left corner.
-- `BottomRight` Positions the badge at the bottom right corner.
-- `BottomLeft` Positions the badge at the bottom left corner.
+- `TopRight` = `0` Positions the badge at the top right corner.
+- `TopLeft` = `1` Positions the badge at the top left corner.
+- `BottomRight` = `2` Positions the badge at the bottom right corner.
+- `BottomLeft` = `3` Positions the badge at the bottom left corner.
 
 ## BadgeVariant
 
 Controls the visual emphasis of a badge.
 
-- `Primary` Uses the primary treatment.
-- `Secondary` Uses the secondary treatment.
-- `Soft` Uses the lower-contrast treatment.
+- `Primary` = `0` Uses the primary treatment.
+- `Secondary` = `1` Uses the secondary treatment.
+- `Soft` = `2` Uses the lower-contrast treatment.
+
+## ButtonColor
+
+Selects the semantic palette used by soft, solid, and icon-only ghost buttons.
+
+- `Neutral` = `0` Uses a neutral gray palette.
+- `Success` = `1` Uses a green palette for positive actions.
+- `Info` = `2` Uses a blue palette for informational actions.
+- `Warning` = `3` Uses an amber palette for cautionary actions.
+- `Error` = `4` Uses a red palette for error-related actions.
+
+## ButtonLayout
+
+Selects how the icon and content are arranged.
+
+- `Horizontal` = `0` Places the icon to the left of the content within the button surface.
+- `Vertical` = `1` Places the icon on a square tile above the content.
+
+## ButtonShape
+
+Selects the rounded shape of the button surface or vertical icon tile.
+
+- `Default` = `0` Uses a capsule in horizontal layout and a 12-DIP radius in vertical layout.
+- `Capsule` = `1` Uses a 24-DIP radius horizontally and a circular icon tile vertically.
+- `Rounded` = `2` Uses a 12-DIP radius.
+- `SmallRadius` = `3` Uses a 6-DIP radius.
 
 ## ButtonVariant
 
 Selects the visual emphasis and intent of an Alder button.
 
-- `Primary` Uses the highest-emphasis button treatment.
-- `Secondary` Uses the supporting button treatment.
-- `Tertiary` Uses the lower-emphasis button treatment.
-- `Outline` Draws a border around the button.
-- `Ghost` Keeps the resting button surface visually unobtrusive.
-- `Danger` Uses a high-emphasis destructive treatment.
-- `DangerSoft` Uses a quieter destructive treatment.
+- `Primary` = `0` Uses the highest-emphasis button treatment.
+- `Secondary` = `1` Uses the supporting button treatment.
+- `Tertiary` = `2` Uses the lower-emphasis button treatment.
+- `Outline` = `3` Draws a border around the button.
+- `Ghost` = `4` Keeps the resting button surface visually unobtrusive.
+- `Danger` = `5` Uses a high-emphasis destructive treatment.
+- `DangerSoft` = `6` Uses a quieter destructive treatment.
+- `Soft` = `7` Uses a tinted fill and colored ink from Color.
+- `Solid` = `8` Uses a solid fill and light ink from Color.
 
 ## ChatAttachmentFileKind
 
 The file categories represented by Chat Attachment icons.
 
-- `Unknown` A file without a recognized format.
-- `Pdf` A PDF document.
-- `Archive` A compressed file or archive.
-- `Spreadsheet` A spreadsheet or tabular data file.
-- `Document` A text document or presentation.
-- `Code` A source code or markup file.
-- `Image` An image file.
-- `Video` A video file.
-- `Audio` An audio file.
+- `Unknown` = `0` A file without a recognized format.
+- `Pdf` = `1` A PDF document.
+- `Archive` = `2` A compressed file or archive.
+- `Spreadsheet` = `3` A spreadsheet or tabular data file.
+- `Document` = `4` A text document or presentation.
+- `Code` = `5` A source code or markup file.
+- `Image` = `6` An image file.
+- `Video` = `7` A video file.
+- `Audio` = `8` An audio file.
 
 ## ChatListDensity
 
 Controls which details are shown in a conversation row.
 
-- `Comfortable` Shows the title, preview and trailing metadata when supplied.
-- `Compact` Shows only the title and leading icon for a compact sidebar.
+- `Comfortable` = `0` Shows the title, preview and trailing metadata when supplied.
+- `Compact` = `1` Shows only the title and leading icon for a compact sidebar.
 
 ## CheckBoxVariant
 
 Selects the visual treatment applied to the checkbox indicator.
 
-- `Primary` Uses the primary treatment.
-- `Secondary` Uses the secondary treatment.
+- `Primary` = `0` Uses the primary treatment.
+- `Secondary` = `1` Uses the secondary treatment.
 
 ## CheckboxButtonGroupLayout
 
 Controls how the checkbox cards in a group are arranged.
 
-- `Flex` Arranges cards in the direction specified by the group orientation.
-- `Grid` Arranges cards in equal-width columns that adapt to the available space.
+- `Flex` = `0` Arranges cards in the direction specified by the group orientation.
+- `Grid` = `1` Arranges cards in equal-width columns that adapt to the available space.
 
 ## ChipVariant
 
 Selects the visual emphasis of a compact label or status chip.
 
-- `Secondary` Uses the secondary treatment.
-- `Primary` Uses the primary treatment.
-- `Tertiary` Uses the tertiary treatment.
-- `Soft` Uses the lower-contrast treatment.
+- `Secondary` = `0` Uses the secondary treatment.
+- `Primary` = `1` Uses the primary treatment.
+- `Tertiary` = `2` Uses the tertiary treatment.
+- `Soft` = `3` Uses the lower-contrast treatment.
 
 ## ChoiceMode
 
 Controls how many child choices can be active in a group.
 
-- `Single` Allows at most one selected choice.
-- `Multiple` Allows multiple selected choices.
+- `Single` = `0` Allows at most one selected choice.
+- `Multiple` = `1` Allows multiple selected choices.
 
 ## ColorChannel
 
 Identifies a component that can be edited independently of the rest of a color value.
 
-- `Red` Edits the red component.
-- `Green` Edits the green component.
-- `Blue` Edits the blue component.
-- `Hue` Edits the hue component.
-- `Saturation` Edits the saturation component.
-- `Lightness` Edits the lightness component.
-- `Brightness` Edits the brightness component.
-- `Alpha` Edits opacity independently of the color components.
+- `Red` = `0` Edits the red component.
+- `Green` = `1` Edits the green component.
+- `Blue` = `2` Edits the blue component.
+- `Hue` = `3` Edits the hue component.
+- `Saturation` = `4` Edits the saturation component.
+- `Lightness` = `5` Edits the lightness component.
+- `Brightness` = `6` Edits the brightness component.
+- `Alpha` = `7` Edits opacity independently of the color components.
 
 ## ColorSpace
 
 Identifies the color model used to interpret the value's components.
 
-- `Rgb` Uses red, green, and blue components.
-- `Hsl` Uses hue, saturation, and lightness.
-- `Hsb` Uses hue, saturation, and brightness.
+- `Rgb` = `0` Uses red, green, and blue components.
+- `Hsl` = `1` Uses hue, saturation, and lightness.
+- `Hsb` = `2` Uses hue, saturation, and brightness.
 
 ## ColorSwatchPickerLayout
 
 Controls whether swatches wrap into multiple rows or use a stack.
 
-- `Grid` Arranges swatches in a wrapping grid.
-- `Stack` Arranges swatches in a single stack.
+- `Grid` = `0` Arranges swatches in a wrapping grid.
+- `Stack` = `1` Arranges swatches in a single stack.
 
 ## ColorSwatchShape
 
 Selects a circular or square outline for a swatch.
 
-- `Circle` Draws a circle swatch.
-- `Square` Draws a square swatch.
+- `Circle` = `0` Draws a circle swatch.
+- `Square` = `1` Draws a square swatch.
 
 ## ColorSwatchSize
 
 Selects one of the supported swatch dimensions.
 
-- `ExtraSmall` Uses the extra-small size.
-- `Small` Uses the small size.
-- `Medium` Uses the medium size.
-- `Large` Uses the large size.
-- `ExtraLarge` Uses the extra-large size.
+- `ExtraSmall` = `0` Uses the extra-small size.
+- `Small` = `1` Uses the small size.
+- `Medium` = `2` Uses the medium size.
+- `Large` = `3` Uses the large size.
+- `ExtraLarge` = `4` Uses the extra-large size.
 
 ## DataGridDropPosition
 
 Indicates which side of a target row receives the dragged row.
 
-- `Before` Inserts the row before the target.
-- `After` Inserts the row after the target.
+- `Before` = `0` Inserts the row before the target.
+- `After` = `1` Inserts the row after the target.
 
 ## DataGridSortMode
 
 Specifies whether sorting is performed in the grid or delegated to the caller.
 
-- `Local` Sorts the displayed rows in the control.
-- `External` Reports sort changes so the caller can order the data.
+- `Local` = `0` Sorts the displayed rows in the control.
+- `External` = `1` Reports sort changes so the caller can order the data.
 
 ## DialogBackdrop
 
 Controls how the layer behind an overlay obscures its host.
 
-- `Opaque` Uses the standard dimming layer.
-- `Blur` Blurs the host behind the overlay.
-- `Transparent` Leaves the host visible through the backdrop.
+- `Opaque` = `0` Uses the standard dimming layer.
+- `Blur` = `1` Blurs the host behind the overlay.
+- `Transparent` = `2` Leaves the host visible through the backdrop.
 
 ## DialogButtons
 
 Selects the standard response buttons to show in the dialog footer.
 
-- `None` Omits the standard response buttons.
-- `OK` Shows an OK button.
-- `OKCancel` Shows OK and Cancel buttons.
-- `YesNo` Shows Yes and No buttons.
-- `YesNoCancel` Shows Yes, No, and Cancel buttons.
+- `None` = `0` Omits the standard response buttons.
+- `OK` = `1` Shows an OK button.
+- `OKCancel` = `2` Shows OK and Cancel buttons.
+- `YesNo` = `3` Shows Yes and No buttons.
+- `YesNoCancel` = `4` Shows Yes, No, and Cancel buttons.
 
 ## DialogPlacement
 
 Specifies the overlay origin or the edge used for a drawer or sheet.
 
-- `Auto` Lets the presentation choose its default position.
-- `Center` Centers the surface in the host.
-- `Top` Aligns the surface to the host's top edge.
-- `Bottom` Aligns the surface to the host's bottom edge.
+- `Auto` = `0` Lets the presentation choose its default position.
+- `Center` = `1` Centers the surface in the host.
+- `Top` = `2` Aligns the surface to the host's top edge.
+- `Bottom` = `3` Aligns the surface to the host's bottom edge.
 
 ## DialogResult
 
 Identifies the response recorded when a dialog or related overlay closes.
 
-- `None` Indicates dismissal without an explicit response.
-- `OK` Indicates confirmation with the OK action.
-- `Cancel` Indicates the Cancel action.
-- `Yes` Indicates an affirmative response.
-- `No` Indicates a negative response.
+- `None` = `0` Indicates dismissal without an explicit response.
+- `OK` = `1` Indicates confirmation with the OK action.
+- `Cancel` = `2` Indicates the Cancel action.
+- `Yes` = `3` Indicates an affirmative response.
+- `No` = `4` Indicates a negative response.
 
 ## DialogScrollMode
 
 Specifies where scrolling is applied when dialog content exceeds the available space.
 
-- `Inside` Scrolls inside the dialog body.
-- `Outside` Scrolls the dialog surface within its host.
+- `Inside` = `0` Scrolls inside the dialog body.
+- `Outside` = `1` Scrolls the dialog surface within its host.
 
 ## DialogSize
 
 Selects a named width or a host-filling dialog layout.
 
-- `ExtraSmall` Uses the default maximum width of 320 device-independent pixels.
-- `Small` Uses the default maximum width of 384 device-independent pixels.
-- `Medium` Uses the default maximum width of 448 device-independent pixels.
-- `Large` Uses the default maximum width of 512 device-independent pixels.
-- `Cover` Expands the dialog toward the available host size.
-- `Full` Fills the available host area.
+- `ExtraSmall` = `0` Uses the default maximum width of 320 device-independent pixels.
+- `Small` = `1` Uses the default maximum width of 384 device-independent pixels.
+- `Medium` = `2` Uses the default maximum width of 448 device-independent pixels.
+- `Large` = `3` Uses the default maximum width of 512 device-independent pixels.
+- `Cover` = `4` Expands the dialog toward the available host size.
+- `Full` = `5` Fills the available host area.
 
 ## DropZoneFileError
 
 Describes why a file could not be added to the drop zone.
 
-- `None` No error occurred.
-- `Type` The item is a directory or does not match an allowed file name pattern.
-- `Size` The file exceeds the configured size limit.
-- `Count` The drop zone cannot accept additional files.
-- `Unavailable` The storage provider could not read the file metadata or open the picker.
+- `None` = `0` No error occurred.
+- `Type` = `1` The item is a directory or does not match an allowed file name pattern.
+- `Size` = `2` The file exceeds the configured size limit.
+- `Count` = `3` The drop zone cannot accept additional files.
+- `Unavailable` = `4` The storage provider could not read the file metadata or open the picker.
 
 ## DropZoneFileStatus
 
 The state reported by the application for a selected file.
 
-- `Ready` The file is ready to be processed.
-- `Uploading` The file is being processed.
-- `Complete` The application finished processing the file.
-- `Failed` The application could not finish processing the file.
+- `Ready` = `0` The file is ready to be processed.
+- `Uploading` = `1` The file is being processed.
+- `Complete` = `2` The application finished processing the file.
+- `Failed` = `3` The application could not finish processing the file.
 
 ## EmptyStateMediaVariant
 
 Controls how the media slot presents its content.
 
-- `Plain` Presents the media slot as supplied.
-- `Icon` Uses the styled icon presentation for the media slot.
+- `Plain` = `0` Presents the media slot as supplied.
+- `Icon` = `1` Uses the styled icon presentation for the media slot.
 
 ## EmptyStateVariant
 
 Selects the border and background treatment of an empty state.
 
-- `Plain` Uses an unadorned surface.
-- `Outline` Draws an outline around the surface.
-- `Filled` Fills the background of the surface.
+- `Plain` = `0` Uses an unadorned surface.
+- `Outline` = `1` Draws an outline around the surface.
+- `Filled` = `2` Fills the background of the surface.
 
 ## FeedbackColor
 
 Provides the semantic color palette for feedback and progress controls.
 
-- `Default` Uses the default treatment.
-- `Accent` Uses the accent color.
-- `Success` Uses the success treatment.
-- `Warning` Uses the warning treatment.
-- `Danger` Uses the danger treatment.
+- `Default` = `0` Uses the default treatment.
+- `Accent` = `1` Uses the accent color.
+- `Success` = `2` Uses the success treatment.
+- `Warning` = `3` Uses the warning treatment.
+- `Danger` = `4` Uses the danger treatment.
 
 ## FileTreeDropPosition
 
 Indicates where a node should be moved relative to its target.
 
-- `Before` Places the node before the target.
-- `Into` Places the node inside the target folder.
-- `After` Places the node after the target.
+- `Before` = `0` Places the node before the target.
+- `Into` = `1` Places the node inside the target folder.
+- `After` = `2` Places the node after the target.
 
 ## FileTreeGuideLines
 
 Specifies when indentation guides are drawn in a file tree.
 
-- `Always` Always shows the guides.
-- `Hover` Shows the guides on pointer hover.
-- `Hidden` Hides the guides.
+- `Always` = `0` Always shows the guides.
+- `Hover` = `1` Shows the guides on pointer hover.
+- `Hidden` = `2` Hides the guides.
 
 ## FloatingTocPlacement
 
 Sets the physical edge used for the floating table of contents.
 
-- `Left` Places the table of contents on the left edge.
-- `Right` Places the table of contents on the right edge.
+- `Left` = `0` Places the table of contents on the left edge.
+- `Right` = `1` Places the table of contents on the right edge.
 
 ## FloatingTocTriggerMode
 
 Determines the interaction that opens the table of contents.
 
-- `Hover` Opens through pointer hover.
-- `Press` Opens through explicit activation.
+- `Hover` = `0` Opens through pointer hover.
+- `Press` = `1` Opens through explicit activation.
 
 ## InputType
 
 Specifies the expected text and whether the input should mask it.
 
-- `Text` Accepts ordinary visible text.
-- `Email` Marks the value as an email address for input handling.
-- `Password` Masks the entered text.
+- `Text` = `0` Accepts ordinary visible text.
+- `Email` = `1` Marks the value as an email address for input handling.
+- `Password` = `2` Masks the entered text.
 
 ## InputVariant
 
 Selects the visual treatment of a text input.
 
-- `Primary` Uses the primary treatment.
-- `Secondary` Uses the secondary treatment.
+- `Primary` = `0` Uses the primary treatment.
+- `Secondary` = `1` Uses the secondary treatment.
 
 ## ItemCardLayout
 
 The arrangement of an item card group.
 
-- `List` A vertical list with row dividers.
-- `Grid` A responsive grid of cards.
+- `List` = `0` A vertical list with row dividers.
+- `Grid` = `1` A responsive grid of cards.
 
 ## ItemCardVariant
 
 The surface treatment of an item card or group.
 
-- `Default` A raised surface.
-- `Secondary` A recessed surface.
-- `Tertiary` A higher contrast surface.
-- `Outline` A transparent card with an outline.
-- `Transparent` A flat transparent card.
+- `Default` = `0` A raised surface.
+- `Secondary` = `1` A recessed surface.
+- `Tertiary` = `2` A higher contrast surface.
+- `Outline` = `3` A transparent card with an outline.
+- `Transparent` = `4` A flat transparent card.
 
 ## KbdKey
 
 Identifies the platform-aware glyph used for a named keyboard key.
 
-- `None` Shows no glyph for a named key.
-- `Command` Represents the Command key.
-- `Shift` Represents the Shift key.
-- `Ctrl` Represents the Control key.
-- `Option` Represents the Option key.
-- `Enter` Represents the Enter key.
-- `Delete` Represents the Delete key.
-- `Escape` Represents the Escape key.
-- `Tab` Represents the Tab key.
-- `CapsLock` Represents the Caps Lock key.
-- `Up` Represents the Up Arrow key.
-- `Right` Represents the Right Arrow key.
-- `Down` Represents the Down Arrow key.
-- `Left` Represents the Left Arrow key.
-- `PageUp` Represents the Page Up key.
-- `PageDown` Represents the Page Down key.
-- `Home` Represents the Home key.
-- `End` Represents the End key.
-- `Help` Represents the Help key.
-- `Space` Represents the Space key.
-- `Fn` Represents the Function key.
-- `Win` Represents the Windows key.
-- `Alt` Represents the Alt key.
+- `None` = `0` Shows no glyph for a named key.
+- `Command` = `1` Represents the Command key.
+- `Shift` = `2` Represents the Shift key.
+- `Ctrl` = `3` Represents the Control key.
+- `Option` = `4` Represents the Option key.
+- `Enter` = `5` Represents the Enter key.
+- `Delete` = `6` Represents the Delete key.
+- `Escape` = `7` Represents the Escape key.
+- `Tab` = `8` Represents the Tab key.
+- `CapsLock` = `9` Represents the Caps Lock key.
+- `Up` = `10` Represents the Up Arrow key.
+- `Right` = `11` Represents the Right Arrow key.
+- `Down` = `12` Represents the Down Arrow key.
+- `Left` = `13` Represents the Left Arrow key.
+- `PageUp` = `14` Represents the Page Up key.
+- `PageDown` = `15` Represents the Page Down key.
+- `Home` = `16` Represents the Home key.
+- `End` = `17` Represents the End key.
+- `Help` = `18` Represents the Help key.
+- `Space` = `19` Represents the Space key.
+- `Fn` = `20` Represents the Function key.
+- `Win` = `21` Represents the Windows key.
+- `Alt` = `22` Represents the Alt key.
 
 ## KbdVariant
 
 Selects the visual treatment of a keyboard key cap.
 
-- `Default` Uses the default treatment.
-- `Light` Uses the lighter key cap treatment.
+- `Default` = `0` Uses the default treatment.
+- `Light` = `1` Uses the lighter key cap treatment.
 
 ## KpiChartPlacement
 
 The position of the metric's chart.
 
-- `Bottom` Below the metric.
-- `Inline` Alongside the metric when room permits.
+- `Bottom` = `0` Below the metric.
+- `Inline` = `1` Alongside the metric when room permits.
 
 ## ListViewVariant
 
 The surface treatment of a selectable list.
 
-- `Primary` Rows sit on a common surface.
-- `Secondary` Rows are presented on a transparent background.
+- `Primary` = `0` Rows sit on a common surface.
+- `Secondary` = `1` Rows are presented on a transparent background.
 
 ## MessageBoxStatus
 
 Selects the semantic treatment used by a message box.
 
-- `Default` Uses the default treatment.
-- `Accent` Uses the accent color.
-- `Success` Uses the success treatment.
-- `Warning` Uses the warning treatment.
-- `Danger` Uses the danger treatment.
+- `Default` = `0` Uses the default treatment.
+- `Accent` = `1` Uses the accent color.
+- `Success` = `2` Uses the success treatment.
+- `Warning` = `3` Uses the warning treatment.
+- `Danger` = `4` Uses the danger treatment.
 
 ## NumberValueCurrencyDisplay
 
 The representation of a currency in a formatted monetary amount.
 
-- `Symbol` Uses the locale's currency symbol.
-- `Code` Uses the three-letter ISO currency code.
-- `NarrowSymbol` Uses the unqualified currency symbol.
+- `Symbol` = `0` Uses the locale's currency symbol.
+- `Code` = `1` Uses the three-letter ISO currency code.
+- `NarrowSymbol` = `2` Uses the unqualified currency symbol.
 
 ## NumberValueNotation
 
 The scale used to display a number.
 
-- `Standard` Displays the full number.
-- `Compact` Abbreviates large numbers using a locale-appropriate scale.
-- `Scientific` Uses a power of ten and a mantissa with one integer digit.
-- `Engineering` Uses a power of ten divisible by three.
+- `Standard` = `0` Displays the full number.
+- `Compact` = `1` Abbreviates large numbers using a locale-appropriate scale.
+- `Scientific` = `2` Uses a power of ten and a mantissa with one integer digit.
+- `Engineering` = `3` Uses a power of ten divisible by three.
 
 ## NumberValueSignDisplay
 
 Determines when a number is prefixed by a sign.
 
-- `Auto` Displays negative signs, including for signed zero.
-- `Always` Displays a sign for both negative and nonnegative values.
-- `ExceptZero` Displays a sign for nonzero values.
-- `Never` Omits both signs.
-- `Negative` Displays a sign for negative values other than negative zero.
+- `Auto` = `0` Displays negative signs, including for signed zero.
+- `Always` = `1` Displays a sign for both negative and nonnegative values.
+- `ExceptZero` = `2` Displays a sign for nonzero values.
+- `Never` = `3` Omits both signs.
+- `Negative` = `4` Displays a sign for negative values other than negative zero.
 
 ## NumberValueStyle
 
 The unit represented by a formatted number.
 
-- `Decimal` A decimal number.
-- `Currency` A monetary amount.
-- `Percent` A fraction displayed as a percentage.
-- `Unit` A number followed by a unit.
+- `Decimal` = `0` A decimal number.
+- `Currency` = `1` A monetary amount.
+- `Percent` = `2` A fraction displayed as a percentage.
+- `Unit` = `3` A number followed by a unit.
 
 ## PickerMenuTrigger
 
 Specifies which interactions automatically open the options list.
 
-- `Focus` Opens the options list when the editor gains focus.
-- `Input` Opens the options list in response to editing.
-- `Manual` Requires explicit activation to open the options list.
+- `Focus` = `0` Opens the options list when the editor gains focus.
+- `Input` = `1` Opens the options list in response to editing.
+- `Manual` = `2` Requires explicit activation to open the options list.
 
 ## PressableFeedbackEffects
 
 Feedback layers applied to a pressable control.
 
-- `None` No extra feedback layers.
-- `Highlight` A tint on hover and press.
-- `Ripple` A radial press reveal.
-- `HoldConfirm` A sweep that completes when the button is held.
-- `ProgressFeedback` A sweep triggered by one click.
-- `SpringScale` A spring-driven scale on press that returns to rest on release or cancellation.
+Flags can be combined. / 标志值可以组合。
+
+- `None` = `0` No extra feedback layers.
+- `Highlight` = `1` A tint on hover and press.
+- `Ripple` = `2` A radial press reveal.
+- `HoldConfirm` = `4` A sweep that completes when the button is held.
+- `ProgressFeedback` = `8` A sweep triggered by one click.
+- `SpringScale` = `16` A spring-driven scale on press that returns to rest on release or cancellation.
 
 ## PressableFeedbackState
 
 The current state of the animated feedback.
 
-- `Idle` No hold or progress is active.
-- `Holding` The button is being held.
-- `Progressing` A click started an automatic sweep.
-- `Complete` The sweep completed.
-- `Resetting` The sweep is returning to its idle state.
+- `Idle` = `0` No hold or progress is active.
+- `Holding` = `1` The button is being held.
+- `Progressing` = `2` A click started an automatic sweep.
+- `Complete` = `3` The sweep completed.
+- `Resetting` = `4` The sweep is returning to its idle state.
 
 ## PressableSweep
 
 Specifies the direction in which the feedback overlay is revealed.
 
-- `Right` From left to right.
-- `Left` From right to left.
-- `Down` From top to bottom.
-- `Up` From bottom to top.
+- `Right` = `0` From left to right.
+- `Left` = `1` From right to left.
+- `Down` = `2` From top to bottom.
+- `Up` = `3` From bottom to top.
 
 ## PromptSuggestionAppearance
 
 Presentation of a prompt suggestion.
 
-- `Pill` An outlined prompt with an optional hover arrow.
-- `Card` A raised surface for a title and supporting text.
+- `Pill` = `0` An outlined prompt with an optional hover arrow.
+- `Card` = `1` A raised surface for a title and supporting text.
 
 ## RadioButtonGroupItemVariant
 
 Selects the layout of a radio option.
 
-- `Card` A bordered option card with a trailing indicator.
-- `Inline` A compact option row with a leading indicator.
+- `Card` = `0` A bordered option card with a trailing indicator.
+- `Inline` = `1` A compact option row with a leading indicator.
 
 ## RadioButtonGroupLayout
 
 Determines how radio cards are arranged within their group.
 
-- `Flex` Arranges cards along the group's orientation.
-- `Grid` Arranges cards into equal columns that adapt to available space.
+- `Flex` = `0` Arranges cards along the group's orientation.
+- `Grid` = `1` Arranges cards into equal columns that adapt to available space.
 
 ## ReportBand
 
 A node's group in the document tree.
 
-- `Header` Page heading elements.
-- `Body` Body elements.
-- `Footer` Page footer elements.
+- `Header` = `0` Page heading elements.
+- `Body` = `1` Body elements.
+- `Footer` = `2` Page footer elements.
 
 ## ReportElementKind
 
 The printable content of a report node.
 
-- `Text` Static text with an optional subtitle.
-- `Image` An embedded raster image.
-- `Table` A collection rendered in paginated rows.
-- `Line` A horizontal line with an optional label.
-- `Barcode` A Code 128 symbol.
-- `QrCode` A QR code.
-- `PageNumber` The current page and total page count.
-- `Field` A value from the report's data object.
+- `Text` = `0` Static text with an optional subtitle.
+- `Image` = `1` An embedded raster image.
+- `Table` = `2` A collection rendered in paginated rows.
+- `Line` = `3` A horizontal line with an optional label.
+- `Barcode` = `4` A Code 128 symbol.
+- `QrCode` = `5` A QR code.
+- `PageNumber` = `6` The current page and total page count.
+- `Field` = `7` A value from the report's data object.
 
 ## ReportFontFamily
 
 Font families available to printable report text.
 
-- `Theme` Uses the editor host's inherited font family.
-- `PuHuiTi` Uses the bundled Alibaba PuHuiTi font.
-- `SansSerif` Uses a system sans-serif font.
-- `Serif` Uses a system serif font.
+- `Theme` = `0` Uses the editor host's inherited font family.
+- `PuHuiTi` = `1` Uses the bundled Alibaba PuHuiTi font.
+- `SansSerif` = `2` Uses a system sans-serif font.
+- `Serif` = `3` Uses a system serif font.
 
 ## ResizableGroupResizeBehavior
 
 Controls which dimension is preserved when the resizable group changes size.
 
-- `PreserveRelativeSize` Preserves the panel's share of the group.
-- `PreservePixelSize` Preserves the panel's size in device-independent pixels.
+- `PreserveRelativeSize` = `0` Preserves the panel's share of the group.
+- `PreservePixelSize` = `1` Preserves the panel's size in device-independent pixels.
 
 ## ResizableHandleType
 
 Selects the line and grip displayed by an adjustable separator.
 
-- `Line` A one-DIP separator line.
-- `Drag` A separator with a six-dot drag grip.
-- `Pill` A separator with a rounded pill grip.
-- `Handle` A standalone pill grip.
+- `Line` = `0` A one-DIP separator line.
+- `Drag` = `1` A separator with a six-dot drag grip.
+- `Pill` = `2` A separator with a rounded pill grip.
+- `Handle` = `3` A standalone pill grip.
 
 ## ResizableIndicatorType
 
 Selects the built-in appearance of a resize indicator.
 
-- `Pill` A rounded pill.
-- `Drag` A six-dot drag grip.
+- `Pill` = `0` A rounded pill.
+- `Drag` = `1` A six-dot drag grip.
 
 ## RichTextCommand
 
 Formatting and editing operations supported by the rich text editor.
 
-- `Undo`
-- `Redo`
-- `Bold`
-- `Italic`
-- `Underline`
-- `Strike`
-- `Code`
-- `Heading1`
-- `Heading2`
-- `Heading3`
-- `Quote`
-- `CodeBlock`
-- `BulletList`
-- `OrderedList`
-- `Link`
-- `ClearFormatting`
-- `ClearContent`
+- `Undo` = `0` Reverts the previous edit.
+- `Redo` = `1` Reapplies the last undone edit.
+- `Bold` = `2` Toggles bold weight.
+- `Italic` = `3` Toggles italic style.
+- `Underline` = `4` Toggles underlining.
+- `Strike` = `5` Toggles strikethrough.
+- `Code` = `6` Toggles inline code styling.
+- `Heading1` = `7` Applies the first heading level.
+- `Heading2` = `8` Applies the second heading level.
+- `Heading3` = `9` Applies the third heading level.
+- `Quote` = `10` Toggles the block quote format.
+- `CodeBlock` = `11` Toggles the code block format.
+- `BulletList` = `12` Toggles an unordered list.
+- `OrderedList` = `13` Toggles a numbered list.
+- `Link` = `14` Opens the link editor.
+- `ClearFormatting` = `15` Removes formatting from the selection.
+- `ClearContent` = `16` Removes the editor document's content.
 
 ## RichTextEditorVariant
 
-- `Primary`
-- `Secondary`
+Selects the editor surface treatment.
+
+- `Primary` = `0` Uses the default editor surface.
+- `Secondary` = `1` Uses the neutral fill for the editor surface.
 
 ## ScrollShadowVisibility
 
 Fade edges along the scroll axis. Left and Right are the horizontal start and end in the current flow direction.
 
-- `Auto` Shows shadows on edges where more content can be scrolled into view.
-- `Both` Allows shadows at both ends of the scrolling axis.
-- `Top` Allows a shadow at the top edge.
-- `Bottom` Allows a shadow at the bottom edge.
-- `Left` Allows a shadow at the left edge.
-- `Right` Allows a shadow at the right edge.
-- `None` Suppresses all scroll shadows.
+- `Auto` = `0` Shows shadows on edges where more content can be scrolled into view.
+- `Both` = `1` Allows shadows at both ends of the scrolling axis.
+- `Top` = `2` Allows a shadow at the top edge.
+- `Bottom` = `3` Allows a shadow at the bottom edge.
+- `Left` = `4` Allows a shadow at the left edge.
+- `Right` = `5` Allows a shadow at the right edge.
+- `None` = `6` Suppresses all scroll shadows.
 
 ## SeparatorVariant
 
 Selects the semantic line treatment for a separator.
 
-- `Default` Uses the default treatment.
-- `Secondary` Uses the secondary treatment.
-- `Tertiary` Uses the tertiary treatment.
+- `Default` = `0` Uses the default treatment.
+- `Secondary` = `1` Uses the secondary treatment.
+- `Tertiary` = `2` Uses the tertiary treatment.
 
 ## SkeletonAnimation
 
 Selects how a loading placeholder animates.
 
-- `Shimmer` Moves a highlight across the placeholder.
-- `Pulse` Animates the placeholder's opacity.
-- `None` Displays a static placeholder.
+- `Shimmer` = `0` Moves a highlight across the placeholder.
+- `Pulse` = `1` Animates the placeholder's opacity.
+- `None` = `2` Displays a static placeholder.
 
 ## SpinnerSize
 
 Selects the visual diameter of a spinner.
 
-- `Small` Uses the small size.
-- `Medium` Uses the medium size.
-- `Large` Uses the large size.
-- `ExtraLarge` Uses the extra-large size.
+- `Small` = `0` Uses the small size.
+- `Medium` = `1` Uses the medium size.
+- `Large` = `2` Uses the large size.
+- `ExtraLarge` = `3` Uses the extra-large size.
 
 ## SurfaceVariant
 
 Identifies the background treatment a surface makes available to its descendants.
 
-- `Default` Uses the default treatment.
-- `Transparent` Uses a transparent surface.
-- `Secondary` Uses the secondary treatment.
-- `Tertiary` Uses the tertiary treatment.
+- `Default` = `0` Uses the default treatment.
+- `Transparent` = `1` Uses a transparent surface.
+- `Secondary` = `2` Uses the secondary treatment.
+- `Tertiary` = `3` Uses the tertiary treatment.
 
 ## SwitchLabelPlacement
 
 Positions the text label before or after the switch track.
 
-- `After` Places the text after the switch track.
-- `Before` Places the text before the switch track.
+- `After` = `0` Places the text after the switch track.
+- `Before` = `1` Places the text before the switch track.
 
 ## TableColumnPin
 
 Specifies whether a column scrolls or stays pinned at a logical edge.
 
-- `None` Lets the column scroll horizontally with the table.
-- `Start` Pins the column to the logical leading edge.
-- `End` Pins the column to the logical trailing edge.
+- `None` = `0` Lets the column scroll horizontally with the table.
+- `Start` = `1` Pins the column to the logical leading edge.
+- `End` = `2` Pins the column to the logical trailing edge.
 
 ## TableSelectionMode
 
 Controls how many rows can be selected.
 
-- `None` Disables row selection.
-- `Single` Allows at most one selected row.
-- `Multiple` Allows multiple selected rows.
+- `None` = `0` Disables row selection.
+- `Single` = `1` Allows at most one selected row.
+- `Multiple` = `2` Allows multiple selected rows.
 
 ## TableSortDirection
 
 Specifies the direction in which a table column is ordered.
 
-- `Ascending` Orders values from lowest to highest.
-- `Descending` Orders values from highest to lowest.
+- `Ascending` = `0` Orders values from lowest to highest.
+- `Descending` = `1` Orders values from highest to lowest.
 
 ## TableVariant
 
 Selects the visual treatment of the table surface and rows.
 
-- `Primary` Uses the primary treatment.
-- `Secondary` Uses the secondary treatment.
+- `Primary` = `0` Uses the primary treatment.
+- `Secondary` = `1` Uses the secondary treatment.
+
+## TagColorPreset
+
+Selects a theme-aware semantic color for a tag.
+
+- `Default` = `0` Uses the variant's default color.
+- `Neutral` = `1` Uses the neutral palette.
+- `Success` = `2` Uses the success palette.
+- `Info` = `3` Uses the information palette.
+- `Warning` = `4` Uses the warning palette.
+- `Error` = `5` Uses the error palette.
 
 ## TagSelectionMode
 
 Controls how user input changes the selection in a tag group.
 
-- `None` Disables selection by pointer and keyboard.
-- `Single` Allows one tag to be selected at a time.
-- `Multiple` Allows tags to be toggled independently.
+- `None` = `0` Disables selection by pointer and keyboard.
+- `Single` = `1` Allows one tag to be selected at a time.
+- `Multiple` = `2` Allows tags to be toggled independently.
 
 ## TagVariant
 
 Selects the surface used by a tag.
 
-- `Default` Uses the neutral surface.
-- `Surface` Uses the theme's standard surface.
+- `Default` = `0` Uses the neutral surface.
+- `Surface` = `1` Uses the theme's standard surface.
+- `Solid` = `2` Uses a solid color fill and a fine edge.
+- `Filled` = `3` Uses a low-intensity color fill.
+- `Outlined` = `4` Uses a transparent fill and a colored outline.
 
 ## TextAreaResize
 
 Specifies the directions in which the editor's resize handle permits dragging.
 
-- `None` Disables the resize handle.
-- `Vertical` Allows height changes.
-- `Horizontal` Allows width changes.
-- `Both` Allows both width and height changes.
+- `None` = `0` Disables the resize handle.
+- `Vertical` = `1` Allows height changes.
+- `Horizontal` = `2` Allows width changes.
+- `Both` = `3` Allows both width and height changes.
 
 ## TimeFieldClock
 
 Selects a locale-derived, 12-hour, or 24-hour editing pattern.
 
-- `Automatic` Uses the input culture's clock convention.
-- `TwelveHour` Uses a 12-hour clock and an AM or PM period.
-- `TwentyFourHour` Uses a 24-hour clock.
+- `Automatic` = `0` Uses the input culture's clock convention.
+- `TwelveHour` = `1` Uses a 12-hour clock and an AM or PM period.
+- `TwentyFourHour` = `2` Uses a 24-hour clock.
 
 ## TimeFieldGranularity
 
 Identifies the smallest time unit exposed by the input.
 
-- `Minute` Edits hours and minutes.
-- `Second` Includes seconds in the editor.
+- `Minute` = `0` Edits hours and minutes.
+- `Second` = `1` Includes seconds in the editor.
 
 ## TimelineAlignment
 
 Aligns the timeline rail and the associated entries.
 
-- `Start` Places the rail before the entries.
-- `Center` Places the rail between alternating entries.
-- `End` Places the rail after the entries.
+- `Start` = `0` Places the rail before the entries.
+- `Center` = `1` Places the rail between alternating entries.
+- `End` = `2` Places the rail after the entries.
 
 ## ToastCloseReason
 
 Describes what ended the lifetime of a toast notification.
 
-- `Dismissed` Closed through a dismissal action or the handle.
-- `Expired` Closed when the configured duration elapsed.
-- `Action` Closed after the notification action was invoked.
-- `HostRemoved` Closed when its host was detached or unregistered.
-- `Evicted` Removed from the tail when the stack exceeded its visible limit.
+- `Dismissed` = `0` Closed through a dismissal action or the handle.
+- `Expired` = `1` Closed when the configured duration elapsed.
+- `Action` = `2` Closed after the notification action was invoked.
+- `HostRemoved` = `3` Closed when its host was detached or unregistered.
+- `Evicted` = `4` Removed from the tail when the stack exceeded its visible limit.
 
 ## ToastPlacement
 
 Places a notification stack at a vertical edge and optional logical corner.
 
-- `Bottom` Centers the stack along the bottom edge.
-- `BottomStart` Aligns the stack to the bottom edge at the logical start.
-- `BottomEnd` Aligns the stack to the bottom edge at the logical end.
-- `Top` Centers the stack along the top edge.
-- `TopStart` Aligns the stack to the top edge at the logical start.
-- `TopEnd` Aligns the stack to the top edge at the logical end.
+- `Bottom` = `0` Centers the stack along the bottom edge.
+- `BottomStart` = `1` Aligns the stack to the bottom edge at the logical start.
+- `BottomEnd` = `2` Aligns the stack to the bottom edge at the logical end.
+- `Top` = `3` Centers the stack along the top edge.
+- `TopStart` = `4` Aligns the stack to the top edge at the logical start.
+- `TopEnd` = `5` Aligns the stack to the top edge at the logical end.
 
 ## ToastVariant
 
 Selects the visual intent of a notification and its default indicator.
 
-- `Default` Uses the default treatment.
-- `Accent` Uses the accent color.
-- `Success` Uses the success treatment.
-- `Warning` Uses the warning treatment.
-- `Danger` Uses the danger treatment.
-- `Loading` Uses the visual treatment for an ongoing operation.
+- `Default` = `0` Uses the default treatment.
+- `Accent` = `1` Uses the accent color.
+- `Success` = `2` Uses the success treatment.
+- `Warning` = `3` Uses the warning treatment.
+- `Danger` = `4` Uses the danger treatment.
+- `Loading` = `5` Uses the visual treatment for an ongoing operation.
 
 ## ToggleButtonVariant
 
 Selects the visual treatment of an Alder toggle button.
 
-- `Default` Uses the default treatment.
-- `Ghost` Uses a visually quiet treatment at rest.
+- `Default` = `0` Uses the default treatment.
+- `Ghost` = `1` Uses a visually quiet treatment at rest.
 
 ## ToolTipTrigger
 
 Selects the owner interactions that open an attached tooltip.
 
-- `HoverAndFocus` Opens for pointer hover or keyboard focus.
-- `Hover` Opens for pointer hover.
-- `Focus` Opens for keyboard focus.
+- `HoverAndFocus` = `0` Opens for pointer hover or keyboard focus.
+- `Hover` = `1` Opens for pointer hover.
+- `Focus` = `2` Opens for keyboard focus.
 
 ## TrendDirection
 
 The direction indicated by a trend chip.
 
-- `Up` The value increased.
-- `Down` The value decreased.
-- `Neutral` The value stayed level.
+- `Up` = `0` The value increased.
+- `Down` = `1` The value decreased.
+- `Neutral` = `2` The value stayed level.
 
 ## TypographyColor
 
 Selects the foreground emphasis of a typography control.
 
-- `Default` Uses the standard text foreground.
-- `Muted` Uses the lower-emphasis text foreground.
+- `Default` = `0` Uses the standard text foreground.
+- `Muted` = `1` Uses the lower-emphasis text foreground.
 
 ## TypographyParagraphSize
 
 Selects the body-text scale used by a paragraph.
 
-- `Base` Uses the default paragraph scale.
-- `Small` Uses the small paragraph scale.
-- `ExtraSmall` Uses the extra-small paragraph scale.
+- `Base` = `0` Uses the default paragraph scale.
+- `Small` = `1` Uses the small paragraph scale.
+- `ExtraSmall` = `2` Uses the extra-small paragraph scale.
 
 ## TypographyType
 
 Selects a heading, body, or code style for typography content.
 
-- `Body` Uses the default body text style.
-- `H1` Uses the level 1 heading style.
-- `H2` Uses the level 2 heading style.
-- `H3` Uses the level 3 heading style.
-- `H4` Uses the level 4 heading style.
-- `H5` Uses the level 5 heading style.
-- `H6` Uses the level 6 heading style.
-- `BodySmall` Uses the smaller body text style.
-- `BodyExtraSmall` Uses the smallest body text style.
-- `Code` Uses the inline code style.
+- `Body` = `0` Uses the default body text style.
+- `H1` = `1` Uses the level 1 heading style.
+- `H2` = `2` Uses the level 2 heading style.
+- `H3` = `3` Uses the level 3 heading style.
+- `H4` = `4` Uses the level 4 heading style.
+- `H5` = `5` Uses the level 5 heading style.
+- `H6` = `6` Uses the level 6 heading style.
+- `BodySmall` = `7` Uses the smaller body text style.
+- `BodyExtraSmall` = `8` Uses the smallest body text style.
+- `Code` = `9` Uses the inline code style.
 
 ## WorkflowApprovalType
 
 The approval directory represented in exported definitions.
 
-- `User` The approval is assigned to a user.
-- `Role` The approval is assigned to a role.
+- `User` = `0` The approval is assigned to a user.
+- `Role` = `1` The approval is assigned to a role.
 
 ## WorkflowAssigneeKind
 
 Identifies the catalog used by an approval or copy recipient.
 
-- `Role` Identifies an item from the role catalog.
-- `Person` Identifies an item from the user catalog.
+- `Role` = `0` Identifies an item from the role catalog.
+- `Person` = `1` Identifies an item from the user catalog.
 
 ## WorkflowConditionMatch
 
 How a host interprets a group of branch comparisons.
 
-- `All` All comparisons must match.
-- `Any` At least one comparison must match.
+- `All` = `0` All comparisons must match.
+- `Any` = `1` At least one comparison must match.
 
 ## WorkflowConditionOperator
 
 The operator for a condition rule.
 
-- `Greater` Greater than.
-- `AtLeast` Greater than or equal to.
-- `Less` Less than.
-- `AtMost` Less than or equal to.
-- `Equal` Equal to.
-- `NotEqual` Not equal to.
-- `In` The field is one of the selected enum values.
+- `Greater` = `0` Greater than.
+- `AtLeast` = `1` Greater than or equal to.
+- `Less` = `2` Less than.
+- `AtMost` = `3` Less than or equal to.
+- `Equal` = `4` Equal to.
+- `NotEqual` = `5` Not equal to.
+- `In` = `6` The field is one of the selected enum values.
 
 ## WorkflowConditionValueKind
 
 Determines how the comparison value and the request value are interpreted.
 
-- `Auto` Infers the type from the expected value.
-- `Number` Compares decimal numbers.
-- `Duration` Compares periods of time expressed in hours or workdays.
-- `DateTime` Compares local dates and times.
-- `Text` Compares text for equality.
-- `Enum` Selects one or more stable option IDs supplied by the field catalog.
+- `Auto` = `0` Infers the type from the expected value.
+- `Number` = `1` Compares decimal numbers.
+- `Duration` = `2` Compares periods of time expressed in hours or workdays.
+- `DateTime` = `3` Compares local dates and times.
+- `Text` = `4` Compares text for equality.
+- `Enum` = `5` Selects one or more stable option IDs supplied by the field catalog.
 
 ## WorkflowCopyTiming
 
 The notification timing stored by a copy node.
 
-- `OnArrival` Sends when the workflow reaches the copy node.
-- `AfterPreviousNode` Sends when the preceding node completes.
+- `OnArrival` = `0` Sends when the workflow reaches the copy node.
+- `AfterPreviousNode` = `1` Sends when the preceding node completes.
 
 ## WorkflowNodeKind
 
 The role of a node in the workflow graph.
 
-- `Start` Accepts a new request.
-- `SingleApproval` Waits for one person or role.
-- `Countersign` Requests countersignature from the selected people or roles.
-- `Condition` Routes a request according to a comparison.
-- `Copy` Notifies the selected recipients.
-- `End` Terminates the workflow.
+- `Start` = `0` Accepts a new request.
+- `SingleApproval` = `1` Waits for one person or role.
+- `Countersign` = `2` Requests countersignature from the selected people or roles.
+- `Condition` = `3` Routes a request according to a comparison.
+- `Copy` = `4` Notifies the selected recipients.
+- `End` = `5` Terminates the workflow.
 
 ## WorkflowRoute
 
 An output on a workflow node.
 
-- `Next` Continues to the next node.
-- `Match` The condition matched.
-- `Otherwise` The condition did not match.
-- `Approve` The approval succeeded.
-- `Reject` Leads to the end node after rejection or a deadline configured to end the workflow.
-- `Timeout` The destination configured by an approval's enabled RouteToNode deadline policy.
+- `Next` = `0` Continues to the next node.
+- `Match` = `1` The condition matched.
+- `Otherwise` = `2` The condition did not match.
+- `Approve` = `3` The approval succeeded.
+- `Reject` = `4` Leads to the end node after rejection or a deadline configured to end the workflow.
+- `Timeout` = `5` The destination configured by an approval's enabled RouteToNode deadline policy.
 
 ## WorkflowTimeoutAction
 
 What happens when an approval exceeds its deadline.
 
-- `Remind` Notifies pending approvers and waits.
-- `Escalate` Transfers a single approval to another person or role.
-- `Return` Terminates the workflow at its sole end node using the Reject edge.
-- `RouteToNode` Continues at the destination of the approval's independent Timeout output.
-- `Wait` Continues waiting without requesting a reminder.
-- `AutoApprove` Approves automatically and continues along the normal Approve output.
+- `Remind` = `0` Notifies pending approvers and waits.
+- `Escalate` = `1` Transfers a single approval to another person or role.
+- `Return` = `2` Terminates the workflow at its sole end node using the Reject edge.
+- `RouteToNode` = `3` Continues at the destination of the approval's independent Timeout output.
+- `Wait` = `4` Continues waiting without requesting a reminder.
+- `AutoApprove` = `5` Approves automatically and continues along the normal Approve output.

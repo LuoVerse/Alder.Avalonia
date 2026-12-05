@@ -6,8 +6,8 @@
 
 ## Values / 取值
 
-- `Inherit`
-- `Left`
-- `Center`
-- `Right`
-- `Justify`
+- `Inherit = 0` 沿用外层的对齐方式。
+- `Left = 1` 左对齐。
+- `Center = 2` 居中。
+- `Right = 3` 右对齐。
+- `Justify = 4` 两端对齐。

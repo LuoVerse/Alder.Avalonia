@@ -26,8 +26,6 @@ Composes a metric, trend, optional progress, chart, and supplementary content.
 
 [主题](../../guides/theming.zh-CN.md) · [动效](../../guides/motion.zh-CN.md) · [反馈](../../guides/feedback.zh-CN.md) · [MVVM](../../guides/mvvm-integration.zh-CN.md)
 
-Theme source / 主题源码 · [ProDataDisplay.axaml](../../../src/Alder.Avalonia/Themes/ProDataDisplay.axaml)
-
 [Typed templates and page commands](../../guides/template-bindings.md) · [模板类型与页面命令](../../guides/template-bindings.zh-CN.md)
 
 ## Properties / 属性
@@ -37,17 +35,26 @@ Defaults and binding modes come from Avalonia registration, before theme or styl
 | Property / 属性 | Type / 类型 | Access / 访问 | Default / 默认值 | Binding / 绑定 | Notes / 说明 |
 | --- | --- | --- | --- | --- | --- |
 | `Actions` | `object?` | Read/write | `null` | `OneWay` | Gets or sets the actions. |
+| `Background` | `IBrush?` | Read/write | `null` | `OneWay` | — |
+| `BorderBrush` | `IBrush?` | Read/write | `null` | `OneWay` | — |
+| `BorderThickness` | `Thickness` | Read/write | — | `OneWay` | — |
 | `Chart` | `object?` | Read/write | `null` | `OneWay` | Gets or sets the chart. |
 | `ChartPlacement` | [`KpiChartPlacement`](../enums.md#kpichartplacement) | Read/write | `Bottom` | `OneWay` | Gets or sets the chart placement. Values / 取值 `Bottom`, `Inline`. |
 | `ChartTemplate` | `IDataTemplate?` | Read/write | `null` | `OneWay` | Gets or sets the chart template. |
 | `Content` | `object?` | Read/write | `null` | `OneWay` | — |
 | `ContentTemplate` | `IDataTemplate?` | Read/write | `null` | `OneWay` | The value supplied to `Content`. / 模板的数据类型与传给 `Content` 的对象一致。 |
+| `CornerRadius` | `CornerRadius` | Read/write | — | `OneWay` | — |
 | `Culture` | `CultureInfo?` | Read/write | `null` | `OneWay` | Gets or sets the culture. |
 | `DisplayValue` | `string` | Read-only | — | — | The formatted metric or placeholder for a missing observation. |
+| `FontFamily` | `FontFamily` | Read/write | — | `OneWay` | — |
+| `FontSize` | `double` | Read/write | `12` | `OneWay` | — |
+| `FontWeight` | `FontWeight` | Read/write | `Normal` | `OneWay` | Values / 取值 `Thin`, `ExtraLight`, `UltraLight`, `Light`, `SemiLight`, `Normal`, `Regular`, `Medium`, `DemiBold`, `SemiBold`, `Bold`, `ExtraBold`, `UltraBold`, `Black`, `Heavy`, `Solid`, `ExtraBlack`, `UltraBlack`. |
 | `Footer` | `object?` | Read/write | `null` | `OneWay` | Gets or sets the footer. |
 | `FooterTemplate` | `IDataTemplate?` | Read/write | `null` | `OneWay` | Gets or sets the footer template. The value supplied to `Footer`. / 模板的数据类型与传给 `Footer` 的对象一致。 |
+| `Foreground` | `IBrush?` | Read/write | — | `OneWay` | — |
 | `Icon` | `object?` | Read/write | `null` | `OneWay` | Gets or sets the icon. |
 | `MissingValue` | `string` | Read/write | `"\u2014"` | `OneWay` | Gets or sets the missing value. |
+| `Padding` | `Thickness` | Read/write | — | `OneWay` | — |
 | `Prefix` | `string?` | Read/write | `null` | `OneWay` | Gets or sets the prefix. |
 | `Progress` | `double?` | Read/write | `null` | `OneWay` | Gets or sets the progress. |
 | `ShowSeparator` | `bool` | Read/write | `true` | `OneWay` | Gets or sets the show separator. |
@@ -57,3 +64,24 @@ Defaults and binding modes come from Avalonia registration, before theme or styl
 | `TrendColor` | [`AlderStatusColor`](../enums.md#alderstatuscolor) | Read/write | `Default` | `OneWay` | Gets or sets the trend color. Values / 取值 `Default`, `Accent`, `Success`, `Warning`, `Danger`. |
 | `Value` | `double?` | Read/write | `null` | `OneWay` | Gets or sets the value. |
 | `ValueFormat` | `string` | Read/write | `"N0"` | `OneWay` | Gets or sets the value format. |
+
+## Appearance and motion / 外观与动效
+
+Theme source / 主题源码 · [AlderTheme.axaml](../../../src/Alder.Avalonia/Themes/AlderTheme.axaml) · [ProDataDisplay.axaml](../../../src/Alder.Avalonia/Themes/ProDataDisplay.axaml)
+
+Implementation / 控件实现 · [AlderKpi.cs](../../../src/Alder.Avalonia/Controls/DataDisplay/AlderKpi.cs)
+
+The declarations below are theme inputs. Selectors identify variants, states, or template parts. Light and Dark show resolvable resource literals. / 下表为主题声明，选择器对应变体、交互状态或模板部件，深浅主题列给出可追溯的资源值。
+
+| Source / 来源 | Scope / 范围 | Property / 属性 | Declaration / 声明 | Light | Dark |
+| --- | --- | --- | --- | --- | --- |
+| [ProDataDisplay.axaml](../../../src/Alder.Avalonia/Themes/ProDataDisplay.axaml) | Theme / 主题 | `Background` | `{DynamicResource AlderSurface}` | `White` | `#18181B` |
+| [ProDataDisplay.axaml](../../../src/Alder.Avalonia/Themes/ProDataDisplay.axaml) | Theme / 主题 | `BorderBrush` | `{DynamicResource AlderBorder}` | `#DDDEE0` | `#28282C` |
+| [ProDataDisplay.axaml](../../../src/Alder.Avalonia/Themes/ProDataDisplay.axaml) | Theme / 主题 | `CornerRadius` | `16` | — | — |
+| [ProDataDisplay.axaml](../../../src/Alder.Avalonia/Themes/ProDataDisplay.axaml) | Theme / 主题 | `Padding` | `16` | — | — |
+| [ProDataDisplay.axaml](../../../src/Alder.Avalonia/Themes/ProDataDisplay.axaml) | `Template #KpiFooter` | `Spacing` | `10` | — | — |
+| [ProDataDisplay.axaml](../../../src/Alder.Avalonia/Themes/ProDataDisplay.axaml) | `^[(alder\|DataDisplaySurface.IsGrouped)=True]` | `Background` | `Transparent` | — | — |
+| [ProDataDisplay.axaml](../../../src/Alder.Avalonia/Themes/ProDataDisplay.axaml) | `^[(alder\|DataDisplaySurface.IsGrouped)=True]` | `CornerRadius` | `0` | — | — |
+| [ProDataDisplay.axaml](../../../src/Alder.Avalonia/Themes/ProDataDisplay.axaml) | `^[(alder\|DataDisplaySurface.IsGrouped)=True]` | `BorderThickness` | `0` | — | — |
+
+[Render a version-matched preview / 按实际版本构建预览](../appearance.md)

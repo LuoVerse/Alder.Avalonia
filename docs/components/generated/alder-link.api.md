@@ -26,8 +26,6 @@ A hyperlink with native URI launching, command support and an optional icon.
 
 [主题](../../guides/theming.zh-CN.md) · [动效](../../guides/motion.zh-CN.md) · [反馈](../../guides/feedback.zh-CN.md) · [MVVM](../../guides/mvvm-integration.zh-CN.md)
 
-Theme source / 主题源码 · [Link.axaml](../../../src/Alder.Avalonia/Themes/Link.axaml)
-
 [Typed templates and page commands](../../guides/template-bindings.md) · [模板类型与页面命令](../../guides/template-bindings.zh-CN.md)
 
 ## Properties / 属性
@@ -36,17 +34,62 @@ Defaults and binding modes come from Avalonia registration, before theme or styl
 
 | Property / 属性 | Type / 类型 | Access / 访问 | Default / 默认值 | Binding / 绑定 | Notes / 说明 |
 | --- | --- | --- | --- | --- | --- |
+| `Background` | `IBrush?` | Read/write | `null` | `OneWay` | — |
+| `BorderBrush` | `IBrush?` | Read/write | `null` | `OneWay` | — |
+| `BorderThickness` | `Thickness` | Read/write | — | `OneWay` | — |
 | `Command` | `ICommand?` | Read/write | `null` | `OneWay` | Command argument / 命令参数 `CommandParameter (object?)`. |
 | `CommandParameter` | `object?` | Read/write | `null` | `OneWay` | — |
 | `Content` | `object?` | Read/write | `null` | `OneWay` | — |
 | `ContentTemplate` | `IDataTemplate?` | Read/write | `null` | `OneWay` | The value supplied to `Content`. / 模板的数据类型与传给 `Content` 的对象一致。 |
+| `CornerRadius` | `CornerRadius` | Read/write | — | `OneWay` | — |
+| `FontFamily` | `FontFamily` | Read/write | — | `OneWay` | — |
+| `FontSize` | `double` | Read/write | `12` | `OneWay` | — |
+| `FontWeight` | `FontWeight` | Read/write | `Normal` | `OneWay` | Values / 取值 `Thin`, `ExtraLight`, `UltraLight`, `Light`, `SemiLight`, `Normal`, `Regular`, `Medium`, `DemiBold`, `SemiBold`, `Bold`, `ExtraBold`, `UltraBold`, `Black`, `Heavy`, `Solid`, `ExtraBlack`, `UltraBlack`. |
+| `Foreground` | `IBrush?` | Read/write | — | `OneWay` | — |
 | `Icon` | `object?` | Read/write | `null` | `OneWay` | An optional geometry or icon control displayed with the content. |
 | `IconPlacement` | [`AlderLinkIconPlacement`](../enums.md#alderlinkiconplacement) | Read/write | `End` | `OneWay` | Where the icon is placed relative to the link text. Values / 取值 `Start`, `End`. |
+| `Padding` | `Thickness` | Read/write | — | `OneWay` | — |
 | `ShowExternalIcon` | `bool` | Read/write | `false` | `OneWay` | Whether the link displays the built-in external navigation icon. |
 | `Underline` | [`AlderLinkUnderline`](../enums.md#alderlinkunderline) | Read/write | `Hover` | `OneWay` | When the underline is visible. Values / 取值 `Hover`, `Always`, `None`. |
 | `UnderlineBrush` | `IBrush?` | Read/write | `null` | `OneWay` | The brush used to draw the underline. |
 | `UnderlineOffset` | `double` | Read/write | `3` | `OneWay` | The offset of the underline from its normal position. |
 | `UnderlineThickness` | `double` | Read/write | `1.5` | `OneWay` | The thickness of the underline. |
+
+## Appearance and motion / 外观与动效
+
+Theme source / 主题源码 · [AlderTheme.axaml](../../../src/Alder.Avalonia/Themes/AlderTheme.axaml) · [Link.axaml](../../../src/Alder.Avalonia/Themes/Link.axaml)
+
+Implementation / 控件实现 · [AlderLink.cs](../../../src/Alder.Avalonia/Controls/AlderLink.cs)
+
+The declarations below are theme inputs. Selectors identify variants, states, or template parts. Light and Dark show resolvable resource literals. / 下表为主题声明，选择器对应变体、交互状态或模板部件，深浅主题列给出可追溯的资源值。
+
+| Source / 来源 | Scope / 范围 | Property / 属性 | Declaration / 声明 | Light | Dark |
+| --- | --- | --- | --- | --- | --- |
+| [Link.axaml](../../../src/Alder.Avalonia/Themes/Link.axaml) | Theme / 主题 | `Foreground` | `{DynamicResource AlderSoftInk}` | `#1E63AE` | `#61A8FB` |
+| [Link.axaml](../../../src/Alder.Avalonia/Themes/Link.axaml) | Theme / 主题 | `FontSize` | `14` | — | — |
+| [Link.axaml](../../../src/Alder.Avalonia/Themes/Link.axaml) | Theme / 主题 | `FontWeight` | `Medium` | — | — |
+| [Link.axaml](../../../src/Alder.Avalonia/Themes/Link.axaml) | `Template #LinkIconBox` | `Height` | `12` | — | — |
+| [Link.axaml](../../../src/Alder.Avalonia/Themes/Link.axaml) | `Template #LinkIconBox` | `Margin` | `4,-4,0,0` | — | — |
+| [Link.axaml](../../../src/Alder.Avalonia/Themes/Link.axaml) | `Template #LinkIconBox` | `Opacity` | `0.6` | — | — |
+| [Link.axaml](../../../src/Alder.Avalonia/Themes/Link.axaml) | `Template #LinkIconBox` | `Width` | `12` | — | — |
+| [Link.axaml](../../../src/Alder.Avalonia/Themes/Link.axaml) | `Template #UnderlineGap` | `Height` | `{TemplateBinding UnderlineOffset}` | — | — |
+| [Link.axaml](../../../src/Alder.Avalonia/Themes/Link.axaml) | `Template #UnderlineMark` | `Background` | `{TemplateBinding UnderlineBrush}` | — | — |
+| [Link.axaml](../../../src/Alder.Avalonia/Themes/Link.axaml) | `Template #UnderlineMark` | `CornerRadius` | `1` | — | — |
+| [Link.axaml](../../../src/Alder.Avalonia/Themes/Link.axaml) | `Template #UnderlineMark` | `Height` | `{TemplateBinding UnderlineThickness}` | — | — |
+| [Link.axaml](../../../src/Alder.Avalonia/Themes/Link.axaml) | `Template #UnderlineMark` | `Opacity` | `0` | — | — |
+| [Link.axaml](../../../src/Alder.Avalonia/Themes/Link.axaml) | `Template #FocusRing` | `BorderBrush` | `{DynamicResource AlderInk}` | `#18181B` | `#FCFCFC` |
+| [Link.axaml](../../../src/Alder.Avalonia/Themes/Link.axaml) | `Template #FocusRing` | `BorderThickness` | `2` | — | — |
+| [Link.axaml](../../../src/Alder.Avalonia/Themes/Link.axaml) | `Template #FocusRing` | `CornerRadius` | `6` | — | — |
+| [Link.axaml](../../../src/Alder.Avalonia/Themes/Link.axaml) | `Template #FocusRing` | `Margin` | `-3` | — | — |
+| [Link.axaml](../../../src/Alder.Avalonia/Themes/Link.axaml) | `^[IconPlacement=Start] /template/ Viewbox#LinkIconBox` | `Margin` | `0,-4,4,0` | — | — |
+| [Link.axaml](../../../src/Alder.Avalonia/Themes/Link.axaml) | `^ /template/ Border#UnderlineMark, ^ /template/ Viewbox#LinkIconBox` | `Transitions` | `DoubleTransition Property=Opacity Duration=0:0:0.12 Easing=CubicEaseOut` | — | — |
+| [Link.axaml](../../../src/Alder.Avalonia/Themes/Link.axaml) | `^[(alder\|AlderMotion.Reduced)=True] /template/ Border#UnderlineMark,                      ^[(alder\|AlderMotion.Reduced)=True] /template/ Viewbox#LinkIconBox` | `Transitions` | `{x:Null}` | — | — |
+| [Link.axaml](../../../src/Alder.Avalonia/Themes/Link.axaml) | `^[Underline=Always] /template/ Border#UnderlineMark,                      ^[Underline=Hover]:pointerover:not(:disabled) /template/ Border#UnderlineMark,                      ^[Underline=Hover]:focus-visible /template/ Border#UnderlineMark` | `Opacity` | `0.5` | — | — |
+| [Link.axaml](../../../src/Alder.Avalonia/Themes/Link.axaml) | `^[Underline=Hover]:pressed /template/ Border#UnderlineMark, ^[Underline=Always]:pressed /template/ Border#UnderlineMark` | `Opacity` | `1` | — | — |
+| [Link.axaml](../../../src/Alder.Avalonia/Themes/Link.axaml) | `^:pointerover:not(:disabled) /template/ Viewbox#LinkIconBox,                      ^:pressed /template/ Viewbox#LinkIconBox,                      ^:focus-visible /template/ Viewbox#LinkIconBox` | `Opacity` | `1` | — | — |
+| [Link.axaml](../../../src/Alder.Avalonia/Themes/Link.axaml) | `^:disabled` | `Opacity` | `0.5` | — | — |
+
+[Render a version-matched preview / 按实际版本构建预览](../appearance.md)
 
 ## Events / 事件
 

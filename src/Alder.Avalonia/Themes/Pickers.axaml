@@ -215,6 +215,23 @@
     </Style>
   </ControlTheme>
 
+  <ControlTheme x:Key="AlderAutocompleteSelectionScrollTheme" TargetType="alder:AlderScrollViewer"
+                BasedOn="{StaticResource {x:Type alder:AlderScrollViewer}}">
+    <Setter Property="AllowAutoHide" Value="False" />
+    <Setter Property="HorizontalScrollBarVisibility" Value="Auto" />
+    <Setter Property="VerticalScrollBarVisibility" Value="Disabled" />
+    <Setter Property="Padding" Value="{CompiledBinding ScrollBarMaximum, RelativeSource={RelativeSource Self}, x:DataType=alder:AlderScrollViewer,
+                                      Converter={x:Static alder:PickerThemeValues.SelectionScrollPadding}}" />
+    <Style Selector="^ /template/ alder|AlderScrollBar#PART_HorizontalScrollBar">
+      <Setter Property="Theme">
+        <ControlTheme TargetType="alder:AlderScrollBar" BasedOn="{StaticResource AlderDataGridScrollBarTheme}">
+          <Setter Property="Height" Value="7" />
+        </ControlTheme>
+      </Setter>
+      <Setter Property="Margin" Value="0,1,0,0" />
+    </Style>
+  </ControlTheme>
+
   <ControlTheme x:Key="{x:Type alder:AlderPicker}" TargetType="alder:AlderPicker">
     <Setter Property="Width" Value="256" />
     <Setter Property="ClipToBounds" Value="False" />
@@ -247,7 +264,15 @@
                              TextTrimming="CharacterEllipsis" LineHeight="20" IsVisible="False" />
                   <ContentPresenter Name="SelectedItem" IsVisible="False" VerticalAlignment="Center"
                                     Content="{TemplateBinding SelectedItem}" ContentTemplate="{TemplateBinding SelectionTemplate}" />
-                  <WrapPanel Name="PART_SelectionTags" IsVisible="False" ItemSpacing="4" LineSpacing="4" />
+                  <alder:AlderScrollViewer Name="PART_SelectionScroll" Theme="{StaticResource AlderAutocompleteSelectionScrollTheme}"
+                            IsVisible="False" Focusable="False">
+                    <Panel>
+                      <StackPanel Name="PART_SelectionTags" Orientation="Horizontal" Spacing="4" VerticalAlignment="Center" IsVisible="False" />
+                      <alder:AlderTextBlock Name="MultipleSelectionText" Foreground="{TemplateBinding Foreground}"
+                                 Text="{TemplateBinding SelectionText}" FontSize="12" LineHeight="16" MaxLines="1" VerticalAlignment="Center"
+                                 IsVisible="False" />
+                    </Panel>
+                  </alder:AlderScrollViewer>
                   <alder:AlderPathIcon Name="SelectArrow" Grid.Column="1" Width="12" Height="8" Data="{TemplateBinding Indicator}"
                             Foreground="{DynamicResource AlderMuted}" />
                 </Grid>
@@ -312,7 +337,7 @@
       <Setter Property="IsVisible" Value="False" />
     </Style>
     <Style Selector="^:has-selection:not(:selection-template):not(:selection-tags) /template/ TextBlock#SelectedText,
-                     ^:selection-template /template/ ContentPresenter#SelectedItem, ^:selection-tags /template/ WrapPanel#PART_SelectionTags">
+                     ^:selection-template /template/ ContentPresenter#SelectedItem, ^:selection-tags /template/ StackPanel#PART_SelectionTags">
       <Setter Property="IsVisible" Value="True" />
     </Style>
     <Style Selector="^:clearable /template/ :is(Button)#PART_Clear, ^[IsEditable=True]:multiple:has-selection /template/ TextBlock#MultipleValue">
@@ -322,7 +347,7 @@
       <Setter Property="IsVisible" Value="True" />
     </Style>
     <Style Selector="^:clearable /template/ TextBlock#SelectedText, ^:clearable /template/ ContentPresenter#SelectedItem,
-                     ^:clearable /template/ WrapPanel#PART_SelectionTags">
+                     ^:clearable /template/ alder|AlderScrollViewer#PART_SelectionScroll">
       <Setter Property="Margin" Value="0,0,24,0" />
     </Style>
     <Style Selector="^:clearable /template/ alder|AlderInput#PART_Editor"><Setter Property="Padding" Value="12,8,52,8" /></Style>
@@ -495,6 +520,20 @@
 
   <ControlTheme x:Key="{x:Type alder:AlderAutocomplete}" TargetType="alder:AlderAutocomplete" BasedOn="{StaticResource {x:Type alder:AlderPicker}}">
     <Setter Property="ShowClearButton" Value="True" />
+    <Style Selector="^:multiple:has-selection /template/ Grid#TriggerContent">
+      <Setter Property="Margin" Value="12,0,8,0" />
+    </Style>
+    <Style Selector="^:multiple:has-selection /template/ :is(Button)#PART_Trigger">
+      <Setter Property="VerticalContentAlignment" Value="Stretch" />
+    </Style>
+    <Style Selector="^:selection-tags /template/ alder|AlderScrollViewer#PART_SelectionScroll,
+                     ^:multiple:has-selection:not(:selection-tags) /template/ alder|AlderScrollViewer#PART_SelectionScroll,
+                     ^:multiple:has-selection:not(:selection-tags) /template/ TextBlock#MultipleSelectionText">
+      <Setter Property="IsVisible" Value="True" />
+    </Style>
+    <Style Selector="^:multiple:has-selection /template/ TextBlock#SelectedText">
+      <Setter Property="IsVisible" Value="False" />
+    </Style>
     <Style Selector="^:autocomplete /template/ :is(Button)#PART_Clear">
       <Setter Property="Width" Value="20" /><Setter Property="Height" Value="20" />
       <Setter Property="Margin" Value="0,0,28,0" />

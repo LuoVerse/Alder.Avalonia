@@ -26,22 +26,30 @@ A wrapping collection of tags with optional selection and removal.
 
 [主题](../../guides/theming.zh-CN.md) · [动效](../../guides/motion.zh-CN.md) · [反馈](../../guides/feedback.zh-CN.md) · [MVVM](../../guides/mvvm-integration.zh-CN.md)
 
-Theme source / 主题源码 · [AlderTheme.axaml](../../../src/Alder.Avalonia/Themes/AlderTheme.axaml) · [Tags.axaml](../../../src/Alder.Avalonia/Themes/Tags.axaml)
-
 ## Properties / 属性
 
 Defaults and binding modes come from Avalonia registration, before theme or style setters. A dash indicates no displayed registration value. / 默认值和绑定方向取自属性注册，主题和样式仍可能改变实际值。横线表示未列出注册值。
 
 | Property / 属性 | Type / 类型 | Access / 访问 | Default / 默认值 | Binding / 绑定 | Notes / 说明 |
 | --- | --- | --- | --- | --- | --- |
+| `Background` | `IBrush?` | Read/write | `null` | `OneWay` | — |
+| `BorderBrush` | `IBrush?` | Read/write | `null` | `OneWay` | — |
+| `BorderThickness` | `Thickness` | Read/write | — | `OneWay` | — |
+| `Color` | [`TagColor`](tag-color.api.md) | Read/write | — | `OneWay` | Gets or sets the color inherited by tags in the group. |
+| `CornerRadius` | `CornerRadius` | Read/write | — | `OneWay` | — |
 | `Description` | `string?` | Read/write | `null` | `OneWay` | Gets or sets the supporting text displayed below the tags. |
 | `EmptyContent` | `object?` | Read/write | `null` | `OneWay` | Gets or sets the content displayed when the group has no tags. |
+| `FontFamily` | `FontFamily` | Read/write | — | `OneWay` | — |
+| `FontSize` | `double` | Read/write | `12` | `OneWay` | — |
+| `FontWeight` | `FontWeight` | Read/write | `Normal` | `OneWay` | Values / 取值 `Thin`, `ExtraLight`, `UltraLight`, `Light`, `SemiLight`, `Normal`, `Regular`, `Medium`, `DemiBold`, `SemiBold`, `Bold`, `ExtraBold`, `UltraBold`, `Black`, `Heavy`, `Solid`, `ExtraBlack`, `UltraBlack`. |
+| `Foreground` | `IBrush?` | Read/write | — | `OneWay` | — |
 | `IsRemovable` | `bool` | Read/write | `false` | `OneWay` | Gets or sets whether tags offer removal by default. |
 | `ItemTemplate` | `IDataTemplate?` | Read/write | `null` | `OneWay` | — |
 | `Items` | `ItemCollection` | Read-only | — | — | — |
 | `ItemsPanel` | `ITemplate<Panel?>` | Read/write | — | `OneWay` | — |
 | `ItemsSource` | `IEnumerable?` | Read/write | `null` | `OneWay` | — |
 | `Label` | `string?` | Read/write | `null` | `OneWay` | Gets or sets the text displayed above the tags. |
+| `Padding` | `Thickness` | Read/write | — | `OneWay` | — |
 | `RemoveButtonLabel` | `string?` | Read/write | `"Remove tag"` | `OneWay` | Gets or sets the accessible name inherited by the remove buttons. |
 | `RemoveCommand` | `ICommand?` | Read/write | `null` | `OneWay` | Gets or sets the command that receives the source item when removal is requested. Command argument / 命令参数 `removed item / 被移除的数据项`. |
 | `SelectedIndex` | `int` | Read/write | — | `TwoWay` | — |
@@ -50,7 +58,26 @@ Defaults and binding modes come from Avalonia registration, before theme or styl
 | `SelectedValue` | `object?` | Read/write | `null` | `TwoWay` | — |
 | `SelectionMode` | [`TagSelectionMode`](../enums.md#tagselectionmode) | Read/write | `None` | `OneWay` | Gets or sets how user input changes the selection. Defaults to None. Values / 取值 `None`, `Single`, `Multiple`. |
 | `Size` | [`AlderSize`](../enums.md#aldersize) | Read/write | `Medium` | `OneWay` | Gets or sets the size inherited by tags in the group. Values / 取值 `Small`, `Medium`, `Large`. |
-| `Variant` | [`TagVariant`](../enums.md#tagvariant) | Read/write | `Default` | `OneWay` | Gets or sets the surface treatment inherited by tags in the group. Values / 取值 `Default`, `Surface`. |
+| `Variant` | [`TagVariant`](../enums.md#tagvariant) | Read/write | `Default` | `OneWay` | Gets or sets the surface treatment inherited by tags in the group. Values / 取值 `Default`, `Surface`, `Solid`, `Filled`, `Outlined`. |
+
+## Appearance and motion / 外观与动效
+
+Theme source / 主题源码 · [AlderTheme.axaml](../../../src/Alder.Avalonia/Themes/AlderTheme.axaml) · [Tags.axaml](../../../src/Alder.Avalonia/Themes/Tags.axaml)
+
+Implementation / 控件实现 · [AlderTagGroup.cs](../../../src/Alder.Avalonia/Controls/DataDisplay/AlderTagGroup.cs)
+
+The declarations below are theme inputs. Selectors identify variants, states, or template parts. Light and Dark show resolvable resource literals. / 下表为主题声明，选择器对应变体、交互状态或模板部件，深浅主题列给出可追溯的资源值。
+
+| Source / 来源 | Scope / 范围 | Property / 属性 | Declaration / 声明 | Light | Dark |
+| --- | --- | --- | --- | --- | --- |
+| [AlderTheme.axaml](../../../src/Alder.Avalonia/Themes/AlderTheme.axaml) | `alder\|AlderTagGroup[SelectionMode=Single] > alder\|AlderTag, alder\|AlderTagGroup[SelectionMode=Multiple] > alder\|AlderTag` → `^:pointerover:not(:selected):not(:disabled)` | `Background` | `{DynamicResource AlderNeutralHover}` | `#E1E1E2` | `#2E2E31` |
+| [AlderTheme.axaml](../../../src/Alder.Avalonia/Themes/AlderTheme.axaml) | `alder\|AlderTagGroup[SelectionMode=Single] > alder\|AlderTag, alder\|AlderTagGroup[SelectionMode=Multiple] > alder\|AlderTag` → `^[Variant=Surface]:pointerover:not(:selected):not(:disabled)` | `Background` | `{DynamicResource AlderSurfaceSecondary}` | `#EFEFF0` | `#232325` |
+| [AlderTheme.axaml](../../../src/Alder.Avalonia/Themes/AlderTheme.axaml) | `alder\|AlderTagGroup[SelectionMode=Single] > alder\|AlderTag, alder\|AlderTagGroup[SelectionMode=Multiple] > alder\|AlderTag` → `^:selected:pointerover:not(:disabled)` | `Background` | `{DynamicResource AlderSoftHover}` | `#330485F7` | `#290485F7` |
+| [Tags.axaml](../../../src/Alder.Avalonia/Themes/Tags.axaml) | `Template #EmptyPresenter` | `FontSize` | `12` | — | — |
+| [Tags.axaml](../../../src/Alder.Avalonia/Themes/Tags.axaml) | `Template #EmptyPresenter` | `Foreground` | `{DynamicResource AlderMuted}` | `#71717A` | `#9F9FA9` |
+| [Tags.axaml](../../../src/Alder.Avalonia/Themes/Tags.axaml) | `^[ItemCount=0]:focus-visible /template/ ContentPresenter#EmptyPresenter` | `Foreground` | `{DynamicResource AlderSoftInk}` | `#1E63AE` | `#61A8FB` |
+
+[Render a version-matched preview / 按实际版本构建预览](../appearance.md)
 
 ## Events / 事件
 

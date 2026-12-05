@@ -26,8 +26,6 @@ A compact chip combining a trend symbol, value, and optional affixes.
 
 [主题](../../guides/theming.zh-CN.md) · [动效](../../guides/motion.zh-CN.md) · [反馈](../../guides/feedback.zh-CN.md) · [MVVM](../../guides/mvvm-integration.zh-CN.md)
 
-Theme source / 主题源码 · [FeedbackExtras.axaml](../../../src/Alder.Avalonia/Themes/FeedbackExtras.axaml)
-
 [Typed templates and page commands](../../guides/template-bindings.md) · [模板类型与页面命令](../../guides/template-bindings.zh-CN.md)
 
 ## Properties / 属性
@@ -36,11 +34,20 @@ Defaults and binding modes come from Avalonia registration, before theme or styl
 
 | Property / 属性 | Type / 类型 | Access / 访问 | Default / 默认值 | Binding / 绑定 | Notes / 说明 |
 | --- | --- | --- | --- | --- | --- |
-| `Color` | [`AlderStatusColor?`](../enums.md#alderstatuscolor) | Read/write | `null` | `OneWay` | Overrides the default color for the trend direction. Values / 取值 `Default`, `Accent`, `Success`, `Warning`, `Danger`. |
+| `Background` | `IBrush?` | Read/write | `null` | `OneWay` | — |
+| `BorderBrush` | `IBrush?` | Read/write | `null` | `OneWay` | — |
+| `BorderThickness` | `Thickness` | Read/write | — | `OneWay` | — |
+| `Color` | [`AlderStatusColor?`](../enums.md#alderstatuscolor) | Read/write | `null` | `OneWay` | Overrides the default color for the trend direction. Values / 取值 `Default`, `Accent`, `Success`, `Warning`, `Danger`, `null`. |
 | `Content` | `object?` | Read/write | `null` | `OneWay` | — |
 | `ContentTemplate` | `IDataTemplate?` | Read/write | `null` | `OneWay` | The value supplied to `Content`. / 模板的数据类型与传给 `Content` 的对象一致。 |
+| `CornerRadius` | `CornerRadius` | Read/write | — | `OneWay` | — |
 | `EffectiveColor` | [`AlderStatusColor`](../enums.md#alderstatuscolor) | Read-only | — | — | The semantic color currently in use. Values / 取值 `Default`, `Accent`, `Success`, `Warning`, `Danger`. |
+| `FontFamily` | `FontFamily` | Read/write | — | `OneWay` | — |
+| `FontSize` | `double` | Read/write | `12` | `OneWay` | — |
+| `FontWeight` | `FontWeight` | Read/write | `Normal` | `OneWay` | Values / 取值 `Thin`, `ExtraLight`, `UltraLight`, `Light`, `SemiLight`, `Normal`, `Regular`, `Medium`, `DemiBold`, `SemiBold`, `Bold`, `ExtraBold`, `UltraBold`, `Black`, `Heavy`, `Solid`, `ExtraBlack`, `UltraBlack`. |
+| `Foreground` | `IBrush?` | Read/write | — | `OneWay` | — |
 | `Indicator` | `Geometry?` | Read/write | `null` | `OneWay` | Overrides the geometric indicator supplied by the theme. |
+| `Padding` | `Thickness` | Read/write | — | `OneWay` | — |
 | `Prefix` | `object?` | Read/write | `null` | `OneWay` | Content before the trend value. |
 | `ShowIndicator` | `bool` | Read/write | `true` | `OneWay` | Whether to show the trend indicator. |
 | `Size` | [`AlderSize`](../enums.md#aldersize) | Read/write | `Small` | `OneWay` | The size of the chip. Values / 取值 `Small`, `Medium`, `Large`. |
@@ -48,3 +55,24 @@ Defaults and binding modes come from Avalonia registration, before theme or styl
 | `TabularNumbers` | `bool` | Read/write | `true` | `OneWay` | Uses equal-width digits in the value text. |
 | `Trend` | [`TrendDirection`](../enums.md#trenddirection) | Read/write | `Up` | `OneWay` | The direction of the trend, independent of its semantic color. Values / 取值 `Up`, `Down`, `Neutral`. |
 | `Variant` | [`ChipVariant`](../enums.md#chipvariant) | Read/write | `Soft` | `OneWay` | The visual emphasis of the chip. Values / 取值 `Secondary`, `Primary`, `Tertiary`, `Soft`. |
+
+## Appearance and motion / 外观与动效
+
+Theme source / 主题源码 · [AlderTheme.axaml](../../../src/Alder.Avalonia/Themes/AlderTheme.axaml) · [FeedbackExtras.axaml](../../../src/Alder.Avalonia/Themes/FeedbackExtras.axaml)
+
+Implementation / 控件实现 · [AlderTrendChip.cs](../../../src/Alder.Avalonia/Controls/Feedback/AlderTrendChip.cs)
+
+The declarations below are theme inputs. Selectors identify variants, states, or template parts. Light and Dark show resolvable resource literals. / 下表为主题声明，选择器对应变体、交互状态或模板部件，深浅主题列给出可追溯的资源值。
+
+| Source / 来源 | Scope / 范围 | Property / 属性 | Declaration / 声明 | Light | Dark |
+| --- | --- | --- | --- | --- | --- |
+| [FeedbackExtras.axaml](../../../src/Alder.Avalonia/Themes/FeedbackExtras.axaml) | Theme / 主题 | `CornerRadius` | `10` | — | — |
+| [FeedbackExtras.axaml](../../../src/Alder.Avalonia/Themes/FeedbackExtras.axaml) | `Template #TrendSurface` | `CornerRadius` | `{TemplateBinding CornerRadius}` | — | — |
+| [FeedbackExtras.axaml](../../../src/Alder.Avalonia/Themes/FeedbackExtras.axaml) | `Template #TrendSurface` | `Theme` | `{StaticResource AlderTrendSurfaceTheme}` | — | — |
+| [FeedbackExtras.axaml](../../../src/Alder.Avalonia/Themes/FeedbackExtras.axaml) | `Template #Prefix` | `Foreground` | `{CompiledBinding #TrendSurface.Foreground}` | — | — |
+| [FeedbackExtras.axaml](../../../src/Alder.Avalonia/Themes/FeedbackExtras.axaml) | `Template #PART_ContentPresenter` | `Foreground` | `{CompiledBinding #TrendSurface.Foreground}` | — | — |
+| [FeedbackExtras.axaml](../../../src/Alder.Avalonia/Themes/FeedbackExtras.axaml) | `Template #Suffix` | `Foreground` | `{DynamicResource AlderMuted}` | `#71717A` | `#9F9FA9` |
+| [FeedbackExtras.axaml](../../../src/Alder.Avalonia/Themes/FeedbackExtras.axaml) | `^[Size=Medium]` | `CornerRadius` | `12` | — | — |
+| [FeedbackExtras.axaml](../../../src/Alder.Avalonia/Themes/FeedbackExtras.axaml) | `^[Size=Large]` | `CornerRadius` | `14` | — | — |
+
+[Render a version-matched preview / 按实际版本构建预览](../appearance.md)

@@ -32,22 +32,35 @@ Related scenarios
 
 [主题](../../guides/theming.zh-CN.md) · [动效](../../guides/motion.zh-CN.md) · [反馈](../../guides/feedback.zh-CN.md) · [MVVM](../../guides/mvvm-integration.zh-CN.md)
 
-Theme source / 主题源码 · [TemporalFields.axaml](../../../src/Alder.Avalonia/Themes/TemporalFields.axaml)
-
 ## Properties / 属性
 
 Defaults and binding modes come from Avalonia registration, before theme or style setters. A dash indicates no displayed registration value. / 默认值和绑定方向取自属性注册，主题和样式仍可能改变实际值。横线表示未列出注册值。
 
 | Property / 属性 | Type / 类型 | Access / 访问 | Default / 默认值 | Binding / 绑定 | Notes / 说明 |
 | --- | --- | --- | --- | --- | --- |
+| `Background` | `IBrush?` | Read/write | `null` | `OneWay` | — |
+| `BorderBrush` | `IBrush?` | Read/write | `null` | `OneWay` | — |
+| `BorderThickness` | `Thickness` | Read/write | — | `OneWay` | — |
+| `CornerRadius` | `CornerRadius` | Read/write | — | `OneWay` | — |
 | `Culture` | `CultureInfo?` | Read/write | `null` | `OneWay` | The culture used to format or interpret displayed values. |
 | `DisplayFormat` | `string?` | Read/write | `null` | `OneWay` | The format of the displayed date or time segments. Null or whitespace uses the existing culture-based pattern. |
+| `FontFamily` | `FontFamily` | Read/write | — | `OneWay` | — |
+| `FontSize` | `double` | Read/write | `12` | `OneWay` | — |
+| `FontWeight` | `FontWeight` | Read/write | `Normal` | `OneWay` | Values / 取值 `Thin`, `ExtraLight`, `UltraLight`, `Light`, `SemiLight`, `Normal`, `Regular`, `Medium`, `DemiBold`, `SemiBold`, `Bold`, `ExtraBold`, `UltraBold`, `Black`, `Heavy`, `Solid`, `ExtraBlack`, `UltraBlack`. |
+| `Foreground` | `IBrush?` | Read/write | — | `OneWay` | — |
 | `FullWidth` | `bool` | Read/write | `false` | `OneWay` | Whether the control stretches to fill the available width. |
 | `HasInvalidInput` | `bool` | Read-only | — | — | Whether the text currently in the editor fails parsing or validation. |
 | `IsInvalid` | `bool` | Read/write | `false` | `OneWay` | Whether the control presents its invalid state. |
 | `IsReadOnly` | `bool` | Read/write | `false` | `OneWay` | Whether the value is protected from user edits. |
 | `IsRequired` | `bool` | Read/write | `false` | `OneWay` | Whether the field is presented as required. |
+| `Padding` | `Thickness` | Read/write | — | `OneWay` | — |
 | `ParseFormat` | `string?` | Read/write | `null` | `OneWay` | The exact format accepted for pasted or whole-text input. Null or whitespace uses culture-based parsing. |
 | `Prefix` | `object?` | Read/write | `null` | `OneWay` | Optional leading content. |
 | `Suffix` | `object?` | Read/write | `null` | `OneWay` | Optional trailing content. |
 | `Variant` | [`InputVariant`](../enums.md#inputvariant) | Read/write | `Primary` | `OneWay` | The visual treatment applied to the control. Values / 取值 `Primary`, `Secondary`. |
+
+## Appearance and motion / 外观与动效
+
+Implementation / 控件实现 · [AlderTemporalInput.cs](../../../src/Alder.Avalonia/Controls/AlderTemporalInput.cs)
+
+[Render a version-matched preview / 按实际版本构建预览](../appearance.md)

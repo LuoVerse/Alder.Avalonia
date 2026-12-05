@@ -1,4 +1,5 @@
 using System.Collections.ObjectModel;
+using System.ComponentModel;
 using Alder.Avalonia.Controls;
 using Avalonia;
 using Avalonia.Automation;
@@ -7,6 +8,8 @@ using Avalonia.Headless;
 using Avalonia.Headless.XUnit;
 using Avalonia.Input;
 using Avalonia.Input.Raw;
+using Avalonia.Media;
+using Avalonia.Styling;
 using Avalonia.Threading;
 using Avalonia.VisualTree;
 using Xunit;
@@ -15,6 +18,55 @@ namespace Alder.Avalonia.Tests;
 
 public sealed class TagInteractions
 {
+    [AvaloniaFact]
+    public void ColorInheritsAndUpdatesWithoutReplacingSelectionOrSizeOverrides()
+    {
+        var leaf = new AlderTag { Content = "Inherited" };
+        var custom = new AlderTag { Content = "Custom", Color = Color.Parse("#E6C881"), Size = AlderSize.Medium };
+        var group = new AlderTagGroup
+        {
+            Items = { leaf, custom }, Color = TagColorPreset.Success, Variant = TagVariant.Filled,
+            SelectionMode = TagSelectionMode.Single, SelectedIndex = 0, IsRemovable = true,
+        };
+        var window = Show(group);
+        window.RequestedThemeVariant = ThemeVariant.Light;
+        try
+        {
+            var converter = TypeDescriptor.GetConverter(typeof(TagColor));
+            Assert.Equal(new TagColor(TagColorPreset.Warning), converter.ConvertFromInvariantString("warning"));
+            Assert.Equal(new TagColor(Color.Parse("#E6C881")), converter.ConvertFromInvariantString("#E6C881"));
+            Assert.Throws<FormatException>(() => TagColor.Parse("123"));
+            Assert.Throws<FormatException>(() => TagColor.Parse("#invalid"));
+
+            Pump(window);
+            Assert.Equal(new TagColor(TagColorPreset.Success), leaf.Color);
+            Assert.Equal(Color.Parse("#EDF3EF"), Fill(leaf));
+            Assert.Same(leaf, group.SelectedItem);
+
+            window.RequestedThemeVariant = ThemeVariant.Dark;
+            group.Color = TagColorPreset.Warning;
+            group.Size = AlderSize.Small;
+            group.Variant = TagVariant.Solid;
+            Pump(window);
+            Assert.Equal(Color.Parse("#886637"), Fill(leaf));
+            Assert.Equal(Color.Parse("#E6C881"), Fill(custom));
+            Assert.Equal(20, leaf.Bounds.Height);
+            Assert.Equal(24, custom.Bounds.Height);
+            Assert.Equal(11, leaf.GetVisualDescendants().OfType<TextBlock>().Single().FontSize);
+            Assert.Equal(12, custom.GetVisualDescendants().OfType<TextBlock>().Single().FontSize);
+            Assert.Same(leaf, group.SelectedItem);
+
+            group.Color = default;
+            group.Variant = TagVariant.Default;
+            Pump(window);
+            Assert.True(leaf.TryFindResource("AlderSoft", ThemeVariant.Dark, out var selectedFill));
+            Assert.Equal(Assert.IsAssignableFrom<ISolidColorBrush>(selectedFill).Color, Fill(leaf));
+        }
+        finally { window.Close(); }
+
+        static Color Fill(AlderTag tag) => Assert.IsAssignableFrom<ISolidColorBrush>(tag.Background).Color;
+    }
+
     [AvaloniaFact]
     public void SingleAndMultipleSelectionKeepDirectionalFocusIndependent()
     {

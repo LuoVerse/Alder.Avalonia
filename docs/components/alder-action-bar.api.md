@@ -41,4 +41,4 @@ Test focus, Escape, command eligibility, and selection changes at a narrow width
 
 [AXAML](../../samples/Alder.Avalonia.Scenarios/Views/WorkItemsView.axaml) · [ViewModel](../../samples/Alder.Avalonia.Scenarios/ViewModels/WorkItemsViewModel.cs) · [Gallery](../../samples/Alder.Avalonia.Gallery/Views/ActionBarExample.axaml) · [API source](../../src/Alder.Avalonia/Controls/DataDisplay/AlderActionBar.cs)
 
-[Complete properties, events and command arguments](generated/alder-action-bar.api.md)
+[Complete properties, events and command arguments](generated/alder-action-bar.api.md) · [Appearance and motion](generated/alder-action-bar.api.md#appearance-and-motion--外观与动效)

@@ -49,6 +49,12 @@ Defaults and binding modes come from Avalonia registration, before theme or styl
 | `Snapshot` | [`Alder.NativeMarkdown.Core.Streaming.DocumentSnapshot?`](../related/Alder.NativeMarkdown.Core.Streaming.DocumentSnapshot.md) | Read-only | — | — | 当前显示的快照。 |
 | `Stream` | [`Alder.NativeMarkdown.UI.MarkdownStream?`](../related/Alder.NativeMarkdown.UI.MarkdownStream.md) | Read/write | `null` | `OneWay` | — |
 
+## Appearance and motion / 外观与动效
+
+Implementation / 控件实现 · [AlderMarkdown.cs](../../../src/Alder.Avalonia/Controls/AI/AlderMarkdown.cs)
+
+[Render a version-matched preview / 按实际版本构建预览](../appearance.md)
+
 ## Events / 事件
 
 | Signature / 签名 | Notes / 说明 |

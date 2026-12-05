@@ -38,10 +38,81 @@ Defaults and binding modes come from Avalonia registration, before theme or styl
 
 | Property / 属性 | Type / 类型 | Access / 访问 | Default / 默认值 | Binding / 绑定 | Notes / 说明 |
 | --- | --- | --- | --- | --- | --- |
+| `Background` | `IBrush?` | Read/write | `null` | `OneWay` | — |
+| `BorderBrush` | `IBrush?` | Read/write | `null` | `OneWay` | — |
+| `BorderThickness` | `Thickness` | Read/write | — | `OneWay` | — |
 | `CompletedIcon` | `Geometry?` | Read/write | `null` | `OneWay` | Optional glyph inside the completed marker. |
 | `Content` | `object?` | Read/write | `null` | `OneWay` | — |
 | `ContentTemplate` | `IDataTemplate?` | Read/write | `null` | `OneWay` | The value supplied to `Content`. / 模板的数据类型与传给 `Content` 的对象一致。 |
+| `CornerRadius` | `CornerRadius` | Read/write | — | `OneWay` | — |
 | `Description` | `string?` | Read/write | `null` | `OneWay` | Optional detail shown below the title and above any supplemental content. |
+| `FontFamily` | `FontFamily` | Read/write | — | `OneWay` | — |
+| `FontSize` | `double` | Read/write | `12` | `OneWay` | — |
+| `FontWeight` | `FontWeight` | Read/write | `Normal` | `OneWay` | Values / 取值 `Thin`, `ExtraLight`, `UltraLight`, `Light`, `SemiLight`, `Normal`, `Regular`, `Medium`, `DemiBold`, `SemiBold`, `Bold`, `ExtraBold`, `UltraBold`, `Black`, `Heavy`, `Solid`, `ExtraBlack`, `UltraBlack`. |
+| `Foreground` | `IBrush?` | Read/write | — | `OneWay` | — |
 | `Header` | `object?` | Read/write | `null` | `OneWay` | — |
 | `HeaderTemplate` | `IDataTemplate?` | Read/write | `null` | `OneWay` | The value supplied to `Header`. / 模板的数据类型与传给 `Header` 的对象一致。 |
-| `Status` | [`AiRunStatus?`](../enums.md#airunstatus) | Read/write | `null` | `OneWay` | The step state. A null value shows a neutral marker. Values / 取值 `Pending`, `Running`, `Completed`, `Failed`, `Stopped`. |
+| `Padding` | `Thickness` | Read/write | — | `OneWay` | — |
+| `Status` | [`AiRunStatus?`](../enums.md#airunstatus) | Read/write | `null` | `OneWay` | The step state. A null value shows a neutral marker. Values / 取值 `Pending`, `Running`, `Completed`, `Failed`, `Stopped`, `null`. |
+
+## Appearance and motion / 外观与动效
+
+Theme source / 主题源码 · [AI.axaml](../../../src/Alder.Avalonia/Themes/AI.axaml) · [AlderTheme.axaml](../../../src/Alder.Avalonia/Themes/AlderTheme.axaml)
+
+Implementation / 控件实现 · [AlderChainOfThoughtStep.cs](../../../src/Alder.Avalonia/Controls/AI/AlderChainOfThoughtStep.cs)
+
+The declarations below are theme inputs. Selectors identify variants, states, or template parts. Light and Dark show resolvable resource literals. / 下表为主题声明，选择器对应变体、交互状态或模板部件，深浅主题列给出可追溯的资源值。
+
+| Source / 来源 | Scope / 范围 | Property / 属性 | Declaration / 声明 | Light | Dark |
+| --- | --- | --- | --- | --- | --- |
+| [AI.axaml](../../../src/Alder.Avalonia/Themes/AI.axaml) | Theme / 主题 | `Foreground` | `{DynamicResource AlderInk}` | `#18181B` | `#FCFCFC` |
+| [AI.axaml](../../../src/Alder.Avalonia/Themes/AI.axaml) | `Template #Connector` | `Margin` | `0,22,0,2` | — | — |
+| [AI.axaml](../../../src/Alder.Avalonia/Themes/AI.axaml) | `Template #SettledLine` | `Background` | `{DynamicResource AlderMuted}` | `#71717A` | `#9F9FA9` |
+| [AI.axaml](../../../src/Alder.Avalonia/Themes/AI.axaml) | `Template #SettledLine` | `Width` | `1` | — | — |
+| [AI.axaml](../../../src/Alder.Avalonia/Themes/AI.axaml) | `Template #DottedLine` | `Width` | `1` | — | — |
+| [AI.axaml](../../../src/Alder.Avalonia/Themes/AI.axaml) | `Template #SettledDisc` | `Background` | `{DynamicResource AlderChainSettledSurface}` | `#1218181B` | `#12FCFCFC` |
+| [AI.axaml](../../../src/Alder.Avalonia/Themes/AI.axaml) | `Template #SettledDisc` | `CornerRadius` | `9` | — | — |
+| [AI.axaml](../../../src/Alder.Avalonia/Themes/AI.axaml) | `Template #SettledDisc` | `Height` | `18` | — | — |
+| [AI.axaml](../../../src/Alder.Avalonia/Themes/AI.axaml) | `Template #SettledDisc` | `Width` | `18` | — | — |
+| [AI.axaml](../../../src/Alder.Avalonia/Themes/AI.axaml) | `Template #CompletedMark` | `Foreground` | `{DynamicResource AlderMuted}` | `#71717A` | `#9F9FA9` |
+| [AI.axaml](../../../src/Alder.Avalonia/Themes/AI.axaml) | `Template #CompletedMark` | `Height` | `8` | — | — |
+| [AI.axaml](../../../src/Alder.Avalonia/Themes/AI.axaml) | `Template #CompletedMark` | `Width` | `8` | — | — |
+| [AI.axaml](../../../src/Alder.Avalonia/Themes/AI.axaml) | `Template #ErrorMark` | `Foreground` | `{DynamicResource AlderDanger}` | `#FF383C` | `#DB3B3E` |
+| [AI.axaml](../../../src/Alder.Avalonia/Themes/AI.axaml) | `Template #ErrorMark` | `Height` | `6` | — | — |
+| [AI.axaml](../../../src/Alder.Avalonia/Themes/AI.axaml) | `Template #ErrorMark` | `Width` | `6` | — | — |
+| [AI.axaml](../../../src/Alder.Avalonia/Themes/AI.axaml) | `Template #InterruptedMark` | `Background` | `{DynamicResource AlderMuted}` | `#71717A` | `#9F9FA9` |
+| [AI.axaml](../../../src/Alder.Avalonia/Themes/AI.axaml) | `Template #InterruptedMark` | `CornerRadius` | `2` | — | — |
+| [AI.axaml](../../../src/Alder.Avalonia/Themes/AI.axaml) | `Template #InterruptedMark` | `Height` | `6` | — | — |
+| [AI.axaml](../../../src/Alder.Avalonia/Themes/AI.axaml) | `Template #InterruptedMark` | `Width` | `6` | — | — |
+| [AI.axaml](../../../src/Alder.Avalonia/Themes/AI.axaml) | `Template #NeutralMark` | `Background` | `{DynamicResource AlderMuted}` | `#71717A` | `#9F9FA9` |
+| [AI.axaml](../../../src/Alder.Avalonia/Themes/AI.axaml) | `Template #NeutralMark` | `CornerRadius` | `3` | — | — |
+| [AI.axaml](../../../src/Alder.Avalonia/Themes/AI.axaml) | `Template #NeutralMark` | `Height` | `6` | — | — |
+| [AI.axaml](../../../src/Alder.Avalonia/Themes/AI.axaml) | `Template #NeutralMark` | `Width` | `6` | — | — |
+| [AI.axaml](../../../src/Alder.Avalonia/Themes/AI.axaml) | `Template #PendingMark` | `Height` | `13.5` | — | — |
+| [AI.axaml](../../../src/Alder.Avalonia/Themes/AI.axaml) | `Template #PendingMark` | `Width` | `13.5` | — | — |
+| [AI.axaml](../../../src/Alder.Avalonia/Themes/AI.axaml) | `Template #ActiveDisc` | `Background` | `{DynamicResource AlderAccent}` | `#0485F7` | `#0485F7` |
+| [AI.axaml](../../../src/Alder.Avalonia/Themes/AI.axaml) | `Template #ActiveDisc` | `CornerRadius` | `10` | — | — |
+| [AI.axaml](../../../src/Alder.Avalonia/Themes/AI.axaml) | `Template #ActiveDisc` | `Height` | `20` | — | — |
+| [AI.axaml](../../../src/Alder.Avalonia/Themes/AI.axaml) | `Template #ActiveDisc` | `Width` | `20` | — | — |
+| [AI.axaml](../../../src/Alder.Avalonia/Themes/AI.axaml) | `Template #ActiveRing` | `Height` | `12` | — | — |
+| [AI.axaml](../../../src/Alder.Avalonia/Themes/AI.axaml) | `Template #ActiveRing` | `Width` | `12` | — | — |
+| [AI.axaml](../../../src/Alder.Avalonia/Themes/AI.axaml) | `Template #StepTitle` | `FontSize` | `14` | — | — |
+| [AI.axaml](../../../src/Alder.Avalonia/Themes/AI.axaml) | `Template #StepGap` | `Height` | `16` | — | — |
+| [AI.axaml](../../../src/Alder.Avalonia/Themes/AI.axaml) | `^ /template/ Border#SettledDisc,                      ^ /template/ :is(PathIcon)#CompletedMark,                      ^ /template/ :is(PathIcon)#ErrorMark,                      ^ /template/ Border#InterruptedMark,                      ^ /template/ Border#NeutralMark,                      ^ /template/ Ellipse#PendingMark,                      ^ /template/ Border#ActiveDisc,                      ^ /template/ a\|AlderLoader#ActiveRing,                      ^ /template/ Line#DottedLine` | `Opacity` | `0` | — | — |
+| [AI.axaml](../../../src/Alder.Avalonia/Themes/AI.axaml) | `^ /template/ Border#SettledDisc,                      ^ /template/ :is(PathIcon)#CompletedMark,                      ^ /template/ :is(PathIcon)#ErrorMark,                      ^ /template/ Border#InterruptedMark,                      ^ /template/ Border#NeutralMark,                      ^ /template/ Ellipse#PendingMark,                      ^ /template/ Border#ActiveDisc,                      ^ /template/ a\|AlderLoader#ActiveRing,                      ^ /template/ Line#DottedLine,                      ^ /template/ Border#SettledLine` | `Transitions` | `DoubleTransition Property=Opacity Duration=0:0:0.15 Easing=0.23,1,0.32,1` | — | — |
+| [AI.axaml](../../../src/Alder.Avalonia/Themes/AI.axaml) | `^[(a\|AlderMotion.Reduced)=True] /template/ Border#SettledDisc,                      ^[(a\|AlderMotion.Reduced)=True] /template/ :is(PathIcon)#CompletedMark,                      ^[(a\|AlderMotion.Reduced)=True] /template/ :is(PathIcon)#ErrorMark,                      ^[(a\|AlderMotion.Reduced)=True] /template/ Border#InterruptedMark,                      ^[(a\|AlderMotion.Reduced)=True] /template/ Border#NeutralMark,                      ^[(a\|AlderMotion.Reduced)=True] /template/ Ellipse#PendingMark,                      ^[(a\|AlderMotion.Reduced)=True] /template/ Border#ActiveDisc,                      ^[(a\|AlderMotion.Reduced)=True] /template/ a\|AlderLoader#ActiveRing,                      ^[(a\|AlderMotion.Reduced)=True] /template/ Line#DottedLine,                      ^[(a\|AlderMotion.Reduced)=True] /template/ Border#SettledLine` | `Transitions` | `{x:Null}` | — | — |
+| [AI.axaml](../../../src/Alder.Avalonia/Themes/AI.axaml) | `^ /template/ Border#SettledLine` | `Opacity` | `.26` | — | — |
+| [AI.axaml](../../../src/Alder.Avalonia/Themes/AI.axaml) | `^:active /template/ Border#SettledLine, ^:pending /template/ Border#SettledLine` | `Opacity` | `0` | — | — |
+| [AI.axaml](../../../src/Alder.Avalonia/Themes/AI.axaml) | `^:active /template/ Line#DottedLine, ^:pending /template/ Line#DottedLine` | `Opacity` | `.45` | — | — |
+| [AI.axaml](../../../src/Alder.Avalonia/Themes/AI.axaml) | `^:complete /template/ Border#SettledDisc, ^:error /template/ Border#SettledDisc, ^:interrupted /template/ Border#SettledDisc,                      ^:complete /template/ :is(PathIcon)#CompletedMark, ^:error /template/ :is(PathIcon)#ErrorMark, ^:interrupted /template/ Border#InterruptedMark,                      ^:neutral /template/ Border#NeutralMark, ^:pending /template/ Ellipse#PendingMark` | `Opacity` | `1` | — | — |
+| [AI.axaml](../../../src/Alder.Avalonia/Themes/AI.axaml) | `^:active /template/ Border#ActiveDisc` | `Opacity` | `.15` | — | — |
+| [AI.axaml](../../../src/Alder.Avalonia/Themes/AI.axaml) | `^:active /template/ a\|AlderLoader#ActiveRing` | `Opacity` | `1` | — | — |
+| [AI.axaml](../../../src/Alder.Avalonia/Themes/AI.axaml) | `^:interrupted /template/ Border#SettledDisc` | `Background` | `{DynamicResource AlderChainInterruptedSurface}` | `#1F71717A` | `#1F9F9FA9` |
+| [AI.axaml](../../../src/Alder.Avalonia/Themes/AI.axaml) | `^:complete /template/ ContentPresenter#StepTitle` | `Foreground` | `{DynamicResource AlderChainSettledTitle}` | `#DB18181B` | `#DBFCFCFC` |
+| [AI.axaml](../../../src/Alder.Avalonia/Themes/AI.axaml) | `^:pending /template/ ContentPresenter#StepTitle` | `Foreground` | `{DynamicResource AlderChainPendingTitle}` | `#CC71717A` | `#CC9F9FA9` |
+| [AI.axaml](../../../src/Alder.Avalonia/Themes/AI.axaml) | `^ /template/ ContentPresenter#StepTitle` | `Transitions` | `BrushTransition Property=Foreground Duration=0:0:0.15 Easing=0.23,1,0.32,1` | — | — |
+| [AI.axaml](../../../src/Alder.Avalonia/Themes/AI.axaml) | `^[(a\|AlderMotion.Reduced)=True] /template/ ContentPresenter#StepTitle` | `Transitions` | `{x:Null}` | — | — |
+| [AI.axaml](../../../src/Alder.Avalonia/Themes/AI.axaml) | `^:active /template/ ContentPresenter#StepTitle` | `FontWeight` | `Medium` | — | — |
+| [AI.axaml](../../../src/Alder.Avalonia/Themes/AI.axaml) | `^:interrupted /template/ ContentPresenter#StepTitle` | `Foreground` | `{DynamicResource AlderMuted}` | `#71717A` | `#9F9FA9` |
+
+[Render a version-matched preview / 按实际版本构建预览](../appearance.md)

@@ -2,6 +2,7 @@ using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Controls.Primitives;
 using Avalonia.Input;
+using Avalonia.Media;
 
 namespace Alder.Avalonia.Controls;
 
@@ -21,7 +22,48 @@ public enum ButtonVariant
     /// <summary>Uses a high-emphasis destructive treatment.</summary>
     Danger,
     /// <summary>Uses a quieter destructive treatment.</summary>
-    DangerSoft
+    DangerSoft,
+    /// <summary>Uses a tinted fill and colored ink from <see cref="AlderButton.Color"/>.</summary>
+    Soft,
+    /// <summary>Uses a solid fill and light ink from <see cref="AlderButton.Color"/>.</summary>
+    Solid
+}
+
+/// <summary>Selects the semantic palette used by soft, solid, and icon-only ghost buttons.</summary>
+public enum ButtonColor
+{
+    /// <summary>Uses a neutral gray palette.</summary>
+    Neutral,
+    /// <summary>Uses a green palette for positive actions.</summary>
+    Success,
+    /// <summary>Uses a blue palette for informational actions.</summary>
+    Info,
+    /// <summary>Uses an amber palette for cautionary actions.</summary>
+    Warning,
+    /// <summary>Uses a red palette for error-related actions.</summary>
+    Error
+}
+
+/// <summary>Selects how the icon and content are arranged.</summary>
+public enum ButtonLayout
+{
+    /// <summary>Places the icon to the left of the content within the button surface.</summary>
+    Horizontal,
+    /// <summary>Places the icon on a square tile above the content.</summary>
+    Vertical
+}
+
+/// <summary>Selects the rounded shape of the button surface or vertical icon tile.</summary>
+public enum ButtonShape
+{
+    /// <summary>Uses a capsule in horizontal layout and a 12-DIP radius in vertical layout.</summary>
+    Default,
+    /// <summary>Uses a 24-DIP radius horizontally and a circular icon tile vertically.</summary>
+    Capsule,
+    /// <summary>Uses a 12-DIP radius.</summary>
+    Rounded,
+    /// <summary>Uses a 6-DIP radius.</summary>
+    SmallRadius
 }
 /// <summary>Provides the shared compact, standard, and spacious control sizes.</summary>
 public enum AlderSize
@@ -37,6 +79,24 @@ public enum AlderSize
 /// <summary>Extends the native button with Alder variants, optional icon content, and pending and ripple feedback.</summary>
 public partial class AlderButton : Button
 {
+    internal static readonly StyledProperty<ButtonPalette?> PaletteProperty =
+        AvaloniaProperty.Register<AlderButton, ButtonPalette?>(nameof(Palette));
+
+    internal static readonly StyledProperty<IBrush?> VerticalLabelForegroundProperty =
+        AvaloniaProperty.Register<AlderButton, IBrush?>(nameof(VerticalLabelForeground));
+
+    internal ButtonPalette? Palette
+    {
+        get => GetValue(PaletteProperty);
+        set => SetValue(PaletteProperty, value);
+    }
+
+    internal IBrush? VerticalLabelForeground
+    {
+        get => GetValue(VerticalLabelForegroundProperty);
+        set => SetValue(VerticalLabelForegroundProperty, value);
+    }
+
     /// <summary>Identifies the animated feedback settings.</summary>
     public static readonly StyledProperty<AlderPressableFeedback?> FeedbackProperty =
         AvaloniaProperty.Register<AlderButton, AlderPressableFeedback?>(nameof(Feedback));
@@ -47,6 +107,15 @@ public partial class AlderButton : Button
     /// <summary>The visual treatment applied to the control.</summary>
     [GeneratedStyledProperty(DefaultValue = ButtonVariant.Primary)]
     public partial ButtonVariant Variant { get; set; }
+    /// <summary>The palette for Soft, Solid, and the foreground of icon-only Ghost. Defaults to Neutral.</summary>
+    [GeneratedStyledProperty]
+    public partial ButtonColor Color { get; set; }
+    /// <summary>The icon and content layout. Defaults to Horizontal.</summary>
+    [GeneratedStyledProperty]
+    public partial ButtonLayout Layout { get; set; }
+    /// <summary>The corner preset. Set <see cref="TemplatedControl.CornerRadius"/> directly to use a custom radius.</summary>
+    [GeneratedStyledProperty]
+    public partial ButtonShape Shape { get; set; }
     /// <summary>The size preset used for the control.</summary>
     [GeneratedStyledProperty(DefaultValue = AlderSize.Medium)]
     public partial AlderSize Size { get; set; }
@@ -102,6 +171,7 @@ public partial class AlderButton : Button
     {
         base.OnPropertyChanged(change);
         if (change.Property == FlyoutProperty) ObserveMenuPopup(null);
+        if (change.Property == IconProperty) PseudoClasses.Set(":has-icon", Icon is not null);
         if (change.Property == IsRippleEnabledProperty) AlderPressableFeedback.RefreshDefaultRipple(this);
         AlderPressableFeedback.OnOwnerPropertyChanged(this, change);
     }
@@ -156,4 +226,15 @@ public partial class AlderButton : Button
     {
         if (!IsPending) base.OnClick();
     }
+}
+
+internal sealed class ButtonPalette
+{
+    public IBrush? Soft { get; set; }
+    public IBrush? SoftHover { get; set; }
+    public IBrush? SoftPressed { get; set; }
+    public IBrush? SoftInk { get; set; }
+    public IBrush? Solid { get; set; }
+    public IBrush? SolidHover { get; set; }
+    public IBrush? SolidPressed { get; set; }
 }

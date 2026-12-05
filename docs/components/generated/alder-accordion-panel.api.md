@@ -38,4 +38,11 @@ Defaults and binding modes come from Avalonia registration, before theme or styl
 
 | Property / 属性 | Type / 类型 | Access / 访问 | Default / 默认值 | Binding / 绑定 | Notes / 说明 |
 | --- | --- | --- | --- | --- | --- |
+| `Padding` | `Thickness` | Read/write | — | `OneWay` | — |
 | `Progress` | `double` | Read/write | `0` | `OneWay` | The expansion fraction used to measure and arrange the content. |
+
+## Appearance and motion / 外观与动效
+
+Implementation / 控件实现 · [AlderAccordionPanel.cs](../../../src/Alder.Avalonia/Controls/AlderAccordionPanel.cs)
+
+[Render a version-matched preview / 按实际版本构建预览](../appearance.md)

@@ -26,8 +26,6 @@ Provides a checkable input with optional field description, validation, and a cu
 
 [主题](../../guides/theming.zh-CN.md) · [动效](../../guides/motion.zh-CN.md) · [反馈](../../guides/feedback.zh-CN.md) · [MVVM](../../guides/mvvm-integration.zh-CN.md)
 
-Theme source / 主题源码 · [Choices.axaml](../../../src/Alder.Avalonia/Themes/Choices.axaml)
-
 [Typed templates and page commands](../../guides/template-bindings.md) · [模板类型与页面命令](../../guides/template-bindings.zh-CN.md)
 
 ## Properties / 属性
@@ -36,14 +34,22 @@ Defaults and binding modes come from Avalonia registration, before theme or styl
 
 | Property / 属性 | Type / 类型 | Access / 访问 | Default / 默认值 | Binding / 绑定 | Notes / 说明 |
 | --- | --- | --- | --- | --- | --- |
+| `Background` | `IBrush?` | Read/write | `null` | `OneWay` | — |
+| `BorderBrush` | `IBrush?` | Read/write | `null` | `OneWay` | — |
+| `BorderThickness` | `Thickness` | Read/write | — | `OneWay` | — |
 | `CheckedIcon` | `Geometry?` | Read/write | `null` | `OneWay` | Overrides the built-in animated checkmark when supplied. |
 | `Command` | `ICommand?` | Read/write | `null` | `OneWay` | Command argument / 命令参数 `CommandParameter (object?)`. |
 | `CommandParameter` | `object?` | Read/write | `null` | `OneWay` | — |
 | `Content` | `object?` | Read/write | `null` | `OneWay` | — |
 | `ContentTemplate` | `IDataTemplate?` | Read/write | `null` | `OneWay` | The value supplied to `Content`. / 模板的数据类型与传给 `Content` 的对象一致。 |
+| `CornerRadius` | `CornerRadius` | Read/write | — | `OneWay` | — |
 | `Description` | `string?` | Read/write | `null` | `OneWay` | Supporting text displayed beside the checkbox label. |
 | `ErrorMessage` | `string?` | Read/write | `null` | `OneWay` | The error text visible in the invalid state. |
 | `Feedback` | [`AlderPressableFeedback?`](alder-pressable-feedback.api.md) | Read/write | `null` | `OneWay` | Optional motion settings for this control's press and hover feedback. |
+| `FontFamily` | `FontFamily` | Read/write | — | `OneWay` | — |
+| `FontSize` | `double` | Read/write | `12` | `OneWay` | — |
+| `FontWeight` | `FontWeight` | Read/write | `Normal` | `OneWay` | Values / 取值 `Thin`, `ExtraLight`, `UltraLight`, `Light`, `SemiLight`, `Normal`, `Regular`, `Medium`, `DemiBold`, `SemiBold`, `Bold`, `ExtraBold`, `UltraBold`, `Black`, `Heavy`, `Solid`, `ExtraBlack`, `UltraBlack`. |
+| `Foreground` | `IBrush?` | Read/write | — | `OneWay` | — |
 | `IndeterminateIcon` | `Geometry?` | Read/write | `null` | `OneWay` | The geometry displayed when the checkbox state is indeterminate. |
 | `IndicatorCornerRadius` | `CornerRadius` | Read/write | — | `OneWay` | The corner radius of the checkbox mark container. |
 | `IndicatorSize` | `double` | Read/write | `16` | `OneWay` | The size of the checkbox mark container in device-independent pixels. |
@@ -51,7 +57,86 @@ Defaults and binding modes come from Avalonia registration, before theme or styl
 | `IsInvalid` | `bool` | Read/write | `false` | `OneWay` | Whether the control presents its invalid state. |
 | `IsReadOnly` | `bool` | Read/write | `false` | `OneWay` | Whether the value is protected from user edits. |
 | `IsRequired` | `bool` | Read/write | `false` | `OneWay` | Whether the field is presented as required. |
+| `Padding` | `Thickness` | Read/write | — | `OneWay` | — |
 | `Variant` | [`CheckBoxVariant`](../enums.md#checkboxvariant) | Read/write | `Primary` | `OneWay` | The visual treatment applied to the control. Values / 取值 `Primary`, `Secondary`. |
+
+## Appearance and motion / 外观与动效
+
+Theme source / 主题源码 · [AlderTheme.axaml](../../../src/Alder.Avalonia/Themes/AlderTheme.axaml) · [Choices.axaml](../../../src/Alder.Avalonia/Themes/Choices.axaml)
+
+Implementation / 控件实现 · [AlderCheckBox.cs](../../../src/Alder.Avalonia/Controls/AlderCheckBox.cs)
+
+The declarations below are theme inputs. Selectors identify variants, states, or template parts. Light and Dark show resolvable resource literals. / 下表为主题声明，选择器对应变体、交互状态或模板部件，深浅主题列给出可追溯的资源值。
+
+| Source / 来源 | Scope / 范围 | Property / 属性 | Declaration / 声明 | Light | Dark |
+| --- | --- | --- | --- | --- | --- |
+| [Choices.axaml](../../../src/Alder.Avalonia/Themes/Choices.axaml) | `BasedOn AlderCheckBoxTheme` | `Foreground` | `{DynamicResource AlderInk}` | `#18181B` | `#FCFCFC` |
+| [Choices.axaml](../../../src/Alder.Avalonia/Themes/Choices.axaml) | `BasedOn AlderCheckBoxTheme` | `MinHeight` | `30` | — | — |
+| [Choices.axaml](../../../src/Alder.Avalonia/Themes/Choices.axaml) | `BasedOn AlderCheckBoxTheme` | `FontSize` | `14` | — | — |
+| [Choices.axaml](../../../src/Alder.Avalonia/Themes/Choices.axaml) | `BasedOn AlderCheckBoxTheme` → `Template #Row` | `Background` | `Transparent` | — | — |
+| [Choices.axaml](../../../src/Alder.Avalonia/Themes/Choices.axaml) | `BasedOn AlderCheckBoxTheme` → `Template #Row` | `CornerRadius` | `12` | — | — |
+| [Choices.axaml](../../../src/Alder.Avalonia/Themes/Choices.axaml) | `BasedOn AlderCheckBoxTheme` → `Template #Row` | `MinHeight` | `20` | — | — |
+| [Choices.axaml](../../../src/Alder.Avalonia/Themes/Choices.axaml) | `BasedOn AlderCheckBoxTheme` → `Template #Row` | `Padding` | `{TemplateBinding Padding}` | — | — |
+| [Choices.axaml](../../../src/Alder.Avalonia/Themes/Choices.axaml) | `BasedOn AlderCheckBoxTheme` → `Template #Indicator` | `Background` | `{DynamicResource AlderSurface}` | `White` | `#18181B` |
+| [Choices.axaml](../../../src/Alder.Avalonia/Themes/Choices.axaml) | `BasedOn AlderCheckBoxTheme` → `Template #Indicator` | `BoxShadow` | `{DynamicResource AlderFieldShadow}` | `0 2 4 0 #0A000000, 0 1 2 0 #0F000000, 0 0 1 0 #0F000000` | `0 3 7 0 #52000000, 0 1 4 0 #80303036` |
+| [Choices.axaml](../../../src/Alder.Avalonia/Themes/Choices.axaml) | `BasedOn AlderCheckBoxTheme` → `Template #SelectionFill` | `Background` | `{DynamicResource AlderAccent}` | `#0485F7` | `#0485F7` |
+| [Choices.axaml](../../../src/Alder.Avalonia/Themes/Choices.axaml) | `BasedOn AlderCheckBoxTheme` → `Template #SelectionFill` | `CornerRadius` | `{Binding #Indicator.CornerRadius}` | — | — |
+| [Choices.axaml](../../../src/Alder.Avalonia/Themes/Choices.axaml) | `BasedOn AlderCheckBoxTheme` → `Template #SelectionFill` | `Opacity` | `0` | — | — |
+| [Choices.axaml](../../../src/Alder.Avalonia/Themes/Choices.axaml) | `BasedOn AlderCheckBoxTheme` → `Template #SelectionFill` | `RenderTransform` | `scale(0.7)` | — | — |
+| [Choices.axaml](../../../src/Alder.Avalonia/Themes/Choices.axaml) | `BasedOn AlderCheckBoxTheme` → `Template #SelectionFill` | `Transitions` | `BrushTransition Property=Background Duration=0:0:0.2 Easing=CubicEaseOut · DoubleTransition Property=Opacity Duration=0:0:0.2 · TransformOperationsTransition Property=RenderTransform Duration=0:0:0.1` | — | — |
+| [Choices.axaml](../../../src/Alder.Avalonia/Themes/Choices.axaml) | `BasedOn AlderCheckBoxTheme` → `Template #DefaultCheckMark` | `Height` | `10` | — | — |
+| [Choices.axaml](../../../src/Alder.Avalonia/Themes/Choices.axaml) | `BasedOn AlderCheckBoxTheme` → `Template #DefaultCheckMark` | `Width` | `10` | — | — |
+| [Choices.axaml](../../../src/Alder.Avalonia/Themes/Choices.axaml) | `BasedOn AlderCheckBoxTheme` → `Template #CheckStroke` | `Transitions` | `CheckMarkStrokeTransition` | — | — |
+| [Choices.axaml](../../../src/Alder.Avalonia/Themes/Choices.axaml) | `BasedOn AlderCheckBoxTheme` → `Template #CheckMark` | `Foreground` | `{DynamicResource AlderOnAccent}` | `#FCFCFC` | `#FCFCFC` |
+| [Choices.axaml](../../../src/Alder.Avalonia/Themes/Choices.axaml) | `BasedOn AlderCheckBoxTheme` → `Template #CheckMark` | `Height` | `10` | — | — |
+| [Choices.axaml](../../../src/Alder.Avalonia/Themes/Choices.axaml) | `BasedOn AlderCheckBoxTheme` → `Template #CheckMark` | `Opacity` | `0` | — | — |
+| [Choices.axaml](../../../src/Alder.Avalonia/Themes/Choices.axaml) | `BasedOn AlderCheckBoxTheme` → `Template #CheckMark` | `Width` | `10` | — | — |
+| [Choices.axaml](../../../src/Alder.Avalonia/Themes/Choices.axaml) | `BasedOn AlderCheckBoxTheme` → `Template #CheckMark` | `Transitions` | `DoubleTransition Property=Opacity Duration=0:0:0.15` | — | — |
+| [Choices.axaml](../../../src/Alder.Avalonia/Themes/Choices.axaml) | `BasedOn AlderCheckBoxTheme` → `Template #Dash` | `Foreground` | `{DynamicResource AlderOnAccent}` | `#FCFCFC` | `#FCFCFC` |
+| [Choices.axaml](../../../src/Alder.Avalonia/Themes/Choices.axaml) | `BasedOn AlderCheckBoxTheme` → `Template #Dash` | `Height` | `9` | — | — |
+| [Choices.axaml](../../../src/Alder.Avalonia/Themes/Choices.axaml) | `BasedOn AlderCheckBoxTheme` → `Template #Dash` | `Opacity` | `0` | — | — |
+| [Choices.axaml](../../../src/Alder.Avalonia/Themes/Choices.axaml) | `BasedOn AlderCheckBoxTheme` → `Template #Dash` | `Width` | `9` | — | — |
+| [Choices.axaml](../../../src/Alder.Avalonia/Themes/Choices.axaml) | `BasedOn AlderCheckBoxTheme` → `Template #Dash` | `Transitions` | `DoubleTransition Property=Opacity Duration=0:0:0.2` | — | — |
+| [Choices.axaml](../../../src/Alder.Avalonia/Themes/Choices.axaml) | `BasedOn AlderCheckBoxTheme` → `Template #PART_ContentPresenter` | `Margin` | `12,0,0,0` | — | — |
+| [Choices.axaml](../../../src/Alder.Avalonia/Themes/Choices.axaml) | `BasedOn AlderCheckBoxTheme` → `Template #Description` | `FontSize` | `12` | — | — |
+| [Choices.axaml](../../../src/Alder.Avalonia/Themes/Choices.axaml) | `BasedOn AlderCheckBoxTheme` → `Template #Description` | `FontWeight` | `Normal` | — | — |
+| [Choices.axaml](../../../src/Alder.Avalonia/Themes/Choices.axaml) | `BasedOn AlderCheckBoxTheme` → `Template #Description` | `Foreground` | `{DynamicResource AlderMuted}` | `#71717A` | `#9F9FA9` |
+| [Choices.axaml](../../../src/Alder.Avalonia/Themes/Choices.axaml) | `BasedOn AlderCheckBoxTheme` → `Template #Description` | `Margin` | `28,4,0,0` | — | — |
+| [Choices.axaml](../../../src/Alder.Avalonia/Themes/Choices.axaml) | `BasedOn AlderCheckBoxTheme` → `Template #FieldError` | `FontSize` | `12` | — | — |
+| [Choices.axaml](../../../src/Alder.Avalonia/Themes/Choices.axaml) | `BasedOn AlderCheckBoxTheme` → `Template #FieldError` | `FontWeight` | `Normal` | — | — |
+| [Choices.axaml](../../../src/Alder.Avalonia/Themes/Choices.axaml) | `BasedOn AlderCheckBoxTheme` → `Template #FieldError` | `Foreground` | `{DynamicResource AlderDangerInk}` | `#A43533` | `#EB7872` |
+| [Choices.axaml](../../../src/Alder.Avalonia/Themes/Choices.axaml) | `BasedOn AlderCheckBoxTheme` → `Template #FieldError` | `Margin` | `28,4,0,0` | — | — |
+| [Choices.axaml](../../../src/Alder.Avalonia/Themes/Choices.axaml) | `BasedOn AlderCheckBoxTheme` → `^ /template/ Border#Indicator` | `Width` | `16` | — | — |
+| [Choices.axaml](../../../src/Alder.Avalonia/Themes/Choices.axaml) | `BasedOn AlderCheckBoxTheme` → `^ /template/ Border#Indicator` | `Height` | `16` | — | — |
+| [Choices.axaml](../../../src/Alder.Avalonia/Themes/Choices.axaml) | `BasedOn AlderCheckBoxTheme` → `^ /template/ Border#Indicator` | `CornerRadius` | `6` | — | — |
+| [Choices.axaml](../../../src/Alder.Avalonia/Themes/Choices.axaml) | `BasedOn AlderCheckBoxTheme` → `^.alder-invalid /template/ Border#Indicator` | `BorderThickness` | `1` | — | — |
+| [Choices.axaml](../../../src/Alder.Avalonia/Themes/Choices.axaml) | `BasedOn AlderCheckBoxTheme` → `^.alder-invalid /template/ Border#Indicator` | `BorderBrush` | `{DynamicResource AlderDanger}` | `#FF383C` | `#DB3B3E` |
+| [Choices.axaml](../../../src/Alder.Avalonia/Themes/Choices.axaml) | `BasedOn AlderCheckBoxTheme` → `^:focus-visible:not(:disabled):not(:checked):not(:indeterminate) /template/ Border#Indicator` | `Background` | `{DynamicResource AlderNeutralHover}` | `#E1E1E2` | `#2E2E31` |
+| [Choices.axaml](../../../src/Alder.Avalonia/Themes/Choices.axaml) | `BasedOn AlderCheckBoxTheme` → `^:checked /template/ Border#SelectionFill, ^:indeterminate /template/ Border#SelectionFill` | `Opacity` | `1` | — | — |
+| [Choices.axaml](../../../src/Alder.Avalonia/Themes/Choices.axaml) | `BasedOn AlderCheckBoxTheme` → `^:checked /template/ Border#SelectionFill, ^:indeterminate /template/ Border#SelectionFill` | `RenderTransform` | `scale(1)` | — | — |
+| [Choices.axaml](../../../src/Alder.Avalonia/Themes/Choices.axaml) | `BasedOn AlderCheckBoxTheme` → `^:pointerover:not(:disabled) /template/ Border#SelectionFill,                      ^:focus-visible:not(:disabled) /template/ Border#SelectionFill, ^:indeterminate:pressed:not(:disabled) /template/ Border#SelectionFill` | `Background` | `{DynamicResource AlderAccentHover}` | `#3592F9` | `#3592F9` |
+| [Choices.axaml](../../../src/Alder.Avalonia/Themes/Choices.axaml) | `BasedOn AlderCheckBoxTheme` → `^:checked /template/ :is(PathIcon)#CheckMark` | `Opacity` | `1` | — | — |
+| [Choices.axaml](../../../src/Alder.Avalonia/Themes/Choices.axaml) | `BasedOn AlderCheckBoxTheme` → `^:indeterminate /template/ :is(PathIcon)#Dash` | `Opacity` | `1` | — | — |
+| [Choices.axaml](../../../src/Alder.Avalonia/Themes/Choices.axaml) | `BasedOn AlderCheckBoxTheme` → `^:disabled` | `Opacity` | `0.5` | — | — |
+| [Choices.axaml](../../../src/Alder.Avalonia/Themes/Choices.axaml) | `BasedOn AlderCheckBoxTheme` → `^.card` | `Padding` | `14,10` | — | — |
+| [Choices.axaml](../../../src/Alder.Avalonia/Themes/Choices.axaml) | `BasedOn AlderCheckBoxTheme` → `^.card /template/ Border#Row` | `BorderThickness` | `1` | — | — |
+| [Choices.axaml](../../../src/Alder.Avalonia/Themes/Choices.axaml) | `BasedOn AlderCheckBoxTheme` → `^.card /template/ Border#Row` | `BorderBrush` | `{DynamicResource AlderBorder}` | `#DDDEE0` | `#28282C` |
+| [Choices.axaml](../../../src/Alder.Avalonia/Themes/Choices.axaml) | `BasedOn AlderCheckBoxTheme` → `^.card /template/ Border#Row` | `Background` | `{DynamicResource AlderSurface}` | `White` | `#18181B` |
+| [Choices.axaml](../../../src/Alder.Avalonia/Themes/Choices.axaml) | `BasedOn AlderCheckBoxTheme` → `^.card:checked /template/ Border#Row` | `BorderBrush` | `{DynamicResource AlderAccent}` | `#0485F7` | `#0485F7` |
+| [Choices.axaml](../../../src/Alder.Avalonia/Themes/Choices.axaml) | `BasedOn AlderCheckBoxTheme` → `^.card:checked /template/ Border#Row` | `Background` | `{DynamicResource AlderSelectionCardFill}` | `#1A0485F7` | `#1A0485F7` |
+| [Choices.axaml](../../../src/Alder.Avalonia/Themes/Choices.axaml) | `BasedOn AlderCheckBoxTheme` → `^[(alder\|AlderMotion.Reduced)=True] /template/ Border#SelectionFill,                      ^[(alder\|AlderMotion.Reduced)=True] /template/ Path#CheckStroke,                      ^[(alder\|AlderMotion.Reduced)=True] /template/ :is(PathIcon)#CheckMark, ^[(alder\|AlderMotion.Reduced)=True] /template/ :is(PathIcon)#Dash` | `Transitions` | `{x:Null}` | — | — |
+| [Choices.axaml](../../../src/Alder.Avalonia/Themes/Choices.axaml) | Theme / 主题 | `MinHeight` | `20` | — | — |
+| [Choices.axaml](../../../src/Alder.Avalonia/Themes/Choices.axaml) | Theme / 主题 | `FontWeight` | `Medium` | — | — |
+| [Choices.axaml](../../../src/Alder.Avalonia/Themes/Choices.axaml) | `^ /template/ Border#Indicator` | `Width` | `{Binding IndicatorSize, RelativeSource={RelativeSource TemplatedParent}}` | — | — |
+| [Choices.axaml](../../../src/Alder.Avalonia/Themes/Choices.axaml) | `^ /template/ Border#Indicator` | `Height` | `{Binding IndicatorSize, RelativeSource={RelativeSource TemplatedParent}}` | — | — |
+| [Choices.axaml](../../../src/Alder.Avalonia/Themes/Choices.axaml) | `^ /template/ Border#Indicator` | `CornerRadius` | `{Binding IndicatorCornerRadius, RelativeSource={RelativeSource TemplatedParent}}` | — | — |
+| [Choices.axaml](../../../src/Alder.Avalonia/Themes/Choices.axaml) | `^[Variant=Secondary] /template/ Border#Indicator` | `Background` | `{DynamicResource AlderNeutral}` | `#EBEBEC` | `#27272A` |
+| [Choices.axaml](../../../src/Alder.Avalonia/Themes/Choices.axaml) | `^[Variant=Secondary] /template/ Border#Indicator` | `BoxShadow` | `none` | — | — |
+| [Choices.axaml](../../../src/Alder.Avalonia/Themes/Choices.axaml) | `^:alder-invalid:not(:checked):not(:indeterminate) /template/ Border#Indicator` | `BorderThickness` | `1` | — | — |
+| [Choices.axaml](../../../src/Alder.Avalonia/Themes/Choices.axaml) | `^:alder-invalid:not(:checked):not(:indeterminate) /template/ Border#Indicator` | `BorderBrush` | `{DynamicResource AlderDanger}` | `#FF383C` | `#DB3B3E` |
+| [Choices.axaml](../../../src/Alder.Avalonia/Themes/Choices.axaml) | `^:alder-invalid /template/ Border#SelectionFill` | `Background` | `{DynamicResource AlderDanger}` | `#FF383C` | `#DB3B3E` |
+
+[Render a version-matched preview / 按实际版本构建预览](../appearance.md)
 
 ## Events / 事件
 

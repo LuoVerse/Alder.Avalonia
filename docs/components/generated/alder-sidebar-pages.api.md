@@ -30,21 +30,46 @@ Related scenarios
 
 [主题](../../guides/theming.zh-CN.md) · [动效](../../guides/motion.zh-CN.md) · [反馈](../../guides/feedback.zh-CN.md) · [MVVM](../../guides/mvvm-integration.zh-CN.md)
 
-Theme source / 主题源码 · [Sidebar.axaml](../../../src/Alder.Avalonia/Themes/Sidebar.axaml)
-
 ## Properties / 属性
 
 Defaults and binding modes come from Avalonia registration, before theme or style setters. A dash indicates no displayed registration value. / 默认值和绑定方向取自属性注册，主题和样式仍可能改变实际值。横线表示未列出注册值。
 
 | Property / 属性 | Type / 类型 | Access / 访问 | Default / 默认值 | Binding / 绑定 | Notes / 说明 |
 | --- | --- | --- | --- | --- | --- |
+| `Background` | `IBrush?` | Read/write | `null` | `OneWay` | — |
+| `BorderBrush` | `IBrush?` | Read/write | `null` | `OneWay` | — |
+| `BorderThickness` | `Thickness` | Read/write | — | `OneWay` | — |
+| `CornerRadius` | `CornerRadius` | Read/write | — | `OneWay` | — |
+| `FontFamily` | `FontFamily` | Read/write | — | `OneWay` | — |
+| `FontSize` | `double` | Read/write | `12` | `OneWay` | — |
+| `FontWeight` | `FontWeight` | Read/write | `Normal` | `OneWay` | Values / 取值 `Thin`, `ExtraLight`, `UltraLight`, `Light`, `SemiLight`, `Normal`, `Regular`, `Medium`, `DemiBold`, `SemiBold`, `Bold`, `ExtraBold`, `UltraBold`, `Black`, `Heavy`, `Solid`, `ExtraBlack`, `UltraBlack`. |
+| `Foreground` | `IBrush?` | Read/write | — | `OneWay` | — |
 | `ItemTemplate` | `IDataTemplate?` | Read/write | `null` | `OneWay` | — |
 | `Items` | `ItemCollection` | Read-only | — | — | — |
 | `ItemsPanel` | `ITemplate<Panel?>` | Read/write | — | `OneWay` | — |
 | `ItemsSource` | `IEnumerable?` | Read/write | `null` | `OneWay` | — |
+| `Padding` | `Thickness` | Read/write | — | `OneWay` | — |
+| `PageTransition` | `IPageTransition?` | Read/write | `null` | `OneWay` | — |
 | `SelectedIndex` | `int` | Read/write | — | `TwoWay` | — |
 | `SelectedItem` | `object?` | Read/write | — | `TwoWay` | — |
 | `SelectedValue` | `object?` | Read/write | `null` | `TwoWay` | — |
+
+## Appearance and motion / 外观与动效
+
+Theme source / 主题源码 · [AlderTheme.axaml](../../../src/Alder.Avalonia/Themes/AlderTheme.axaml) · [Sidebar.axaml](../../../src/Alder.Avalonia/Themes/Sidebar.axaml)
+
+Implementation / 控件实现 · [AlderSidebar.cs](../../../src/Alder.Avalonia/Controls/Navigation/AlderSidebar.cs)
+
+The declarations below are theme inputs. Selectors identify variants, states, or template parts. Light and Dark show resolvable resource literals. / 下表为主题声明，选择器对应变体、交互状态或模板部件，深浅主题列给出可追溯的资源值。
+
+| Source / 来源 | Scope / 范围 | Property / 属性 | Declaration / 声明 | Light | Dark |
+| --- | --- | --- | --- | --- | --- |
+| [Sidebar.axaml](../../../src/Alder.Avalonia/Themes/Sidebar.axaml) | `Template #PART_ScrollViewer` | `Background` | `{TemplateBinding Background}` | — | — |
+| [Sidebar.axaml](../../../src/Alder.Avalonia/Themes/Sidebar.axaml) | `Template #PART_ScrollViewer` | `BorderBrush` | `{TemplateBinding BorderBrush}` | — | — |
+| [Sidebar.axaml](../../../src/Alder.Avalonia/Themes/Sidebar.axaml) | `Template #PART_ScrollViewer` | `BorderThickness` | `{TemplateBinding BorderThickness}` | — | — |
+| [Sidebar.axaml](../../../src/Alder.Avalonia/Themes/Sidebar.axaml) | `Template #PART_ItemsPresenter` | `Margin` | `{TemplateBinding Padding}` | — | — |
+
+[Render a version-matched preview / 按实际版本构建预览](../appearance.md)
 
 ## Events / 事件
 

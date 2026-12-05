@@ -357,7 +357,7 @@
     <Style Selector="^:focus-visible /template/ Border#RowSurface"><Setter Property="Background" Value="{DynamicResource AlderNeutralHover}" /></Style>
   </ControlTheme>
   <ControlTheme x:Key="AlderTableCellTheme" TargetType="TableViewCell">
-    <Setter Property="Padding" Value="16,12" />
+    <Setter Property="Padding" Value="6,12" />
     <Setter Property="FontSize" Value="14" />
     <Setter Property="FontWeight" Value="Normal" />
     <Setter Property="Foreground" Value="{DynamicResource AlderInk}" />
@@ -387,7 +387,7 @@
         </ControlTemplate>
       </Setter>
     </Style>
-    <Style Selector="^.data-grid-cell"><Setter Property="Padding" Value="12,7" /></Style>
+    <Style Selector="^.data-grid-cell, ^.fixed-table-cell"><Setter Property="Padding" Value="6,7" /></Style>
     <Style Selector="^.grid-pin-start-edge /template/ Border#PinEdge">
       <Setter Property="IsVisible" Value="True" /><Setter Property="HorizontalAlignment" Value="Right" />
     </Style>
@@ -404,7 +404,7 @@
   <ControlTheme x:Key="AlderTableHeaderTheme" TargetType="TableViewColumnHeader">
     <Setter Property="MinHeight" Value="36" />
     <Setter Property="FontWeight" Value="Medium" />
-    <Setter Property="Padding" Value="16,0" />
+    <Setter Property="Padding" Value="6,0" />
     <Setter Property="FontSize" Value="12" />
     <Setter Property="Foreground" Value="{DynamicResource AlderMuted}" />
     <Setter Property="Template">
@@ -524,6 +524,9 @@
         </alder:AlderScrollViewer>
       </ControlTemplate>
     </Setter>
+    <Style Selector="^.fixed-rows">
+      <Setter Property="ItemsPanel"><ItemsPanelTemplate><alder:AlderFixedTableRowsPanel /></ItemsPanelTemplate></Setter>
+    </Style>
     <Style Selector="^.grid-unvirtualized">
       <Setter Property="ItemsPanel"><ItemsPanelTemplate><StackPanel /></ItemsPanelTemplate></Setter>
     </Style>

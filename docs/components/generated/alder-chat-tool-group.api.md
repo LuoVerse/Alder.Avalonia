@@ -43,19 +43,34 @@ Defaults and binding modes come from Avalonia registration, before theme or styl
 | `ApproveCommand` | `ICommand?` | Read/write | `null` | `OneWay` | Optional command shown in the default approval actions while the tool is pending. Command argument / 命令参数 `ApprovalCommandParameter (object?)`. |
 | `Arguments` | `string?` | Read/write | `null` | `OneWay` | Literal input payload. |
 | `ArgumentsLabel` | `string?` | Read/write | `null` | `OneWay` | Optional caption above the input payload. |
+| `Background` | `IBrush?` | Read/write | `null` | `OneWay` | — |
+| `BorderBrush` | `IBrush?` | Read/write | `null` | `OneWay` | — |
+| `BorderThickness` | `Thickness` | Read/write | — | `OneWay` | — |
 | `Content` | `object?` | Read/write | `null` | `OneWay` | — |
 | `ContentTemplate` | `IDataTemplate?` | Read/write | `null` | `OneWay` | The value supplied to `Content`. / 模板的数据类型与传给 `Content` 的对象一致。 |
+| `CornerRadius` | `CornerRadius` | Read/write | — | `OneWay` | — |
 | `DisplayTitle` | `string` | Read-only | — | — | The combined plain text label used for the trigger and its streaming highlight. |
 | `ExpandedIndicatorIcon` | `Geometry?` | Read/write | `null` | `OneWay` | The optional replacement geometry shown in the expanded state. |
+| `FontFamily` | `FontFamily` | Read/write | — | `OneWay` | — |
+| `FontSize` | `double` | Read/write | `12` | `OneWay` | — |
+| `FontWeight` | `FontWeight` | Read/write | `Normal` | `OneWay` | Values / 取值 `Thin`, `ExtraLight`, `UltraLight`, `Light`, `SemiLight`, `Normal`, `Regular`, `Medium`, `DemiBold`, `SemiBold`, `Bold`, `ExtraBold`, `UltraBold`, `Black`, `Heavy`, `Solid`, `ExtraBlack`, `UltraBlack`. |
+| `Foreground` | `IBrush?` | Read/write | — | `OneWay` | — |
 | `Header` | `object?` | Read/write | `null` | `OneWay` | — |
 | `HeaderTemplate` | `IDataTemplate?` | Read/write | `null` | `OneWay` | The value supplied to `Header`. / 模板的数据类型与传给 `Header` 的对象一致。 |
 | `Icon` | `object?` | Read/write | `null` | `OneWay` | An optional geometry or icon control displayed with the content. |
 | `IndicatorIcon` | `Geometry?` | Read/write | `null` | `OneWay` | The geometry shown in the collapsed state. |
 | `IndicatorRotation` | `double` | Read/write | `-180` | `OneWay` | The current rotation applied to the disclosure indicator. |
 | `Key` | `string?` | Read/write | `null` | `OneWay` | The identifier used when a containing group tracks expanded items. |
+| `Padding` | `Thickness` | Read/write | — | `OneWay` | — |
 | `RejectCommand` | `ICommand?` | Read/write | `null` | `OneWay` | Optional rejection command shown in the default approval actions while the tool is pending. Command argument / 命令参数 `ApprovalCommandParameter (object?)`. |
 | `Result` | `string?` | Read/write | `null` | `OneWay` | Literal result or error text. |
 | `ResultLabel` | `string?` | Read/write | `null` | `OneWay` | Optional caption above the successful output. |
 | `Status` | [`AiRunStatus`](../enums.md#airunstatus) | Read/write | `Pending` | `OneWay` | Lifecycle state of this tool call. Values / 取值 `Pending`, `Running`, `Completed`, `Failed`, `Stopped`. |
 | `ToolName` | `string?` | Read/write | `null` | `OneWay` | Optional emphasized tool name following the trigger header. |
 | `TriggerTheme` | `ControlTheme?` | Read/write | `null` | `OneWay` | The optional theme applied to the button that toggles the disclosure. |
+
+## Appearance and motion / 外观与动效
+
+Implementation / 控件实现 · [AlderChatTool.cs](../../../src/Alder.Avalonia/Controls/AI/AlderChatTool.cs)
+
+[Render a version-matched preview / 按实际版本构建预览](../appearance.md)

@@ -28,8 +28,6 @@ A responsive shell with navigation, main content, and contextual details. Panel 
 
 [主题](../../guides/theming.zh-CN.md) · [动效](../../guides/motion.zh-CN.md) · [反馈](../../guides/feedback.zh-CN.md) · [MVVM](../../guides/mvvm-integration.zh-CN.md)
 
-Theme source / 主题源码 · [AppLayout.axaml](../../../src/Alder.Avalonia/Themes/AppLayout.axaml)
-
 [Typed templates and page commands](../../guides/template-bindings.md) · [模板类型与页面命令](../../guides/template-bindings.zh-CN.md)
 
 ## Properties / 属性
@@ -44,12 +42,20 @@ Defaults and binding modes come from Avalonia registration, before theme or styl
 | `AsideTemplate` | `IDataTemplate?` | Read/write | `null` | `OneWay` | The data template used to present the aside. |
 | `AsideToggleGesture` | `KeyGesture?` | Read/write | `null` | `OneWay` | The optional keyboard shortcut that toggles the aside. |
 | `AsideWidth` | `double` | Read/write | `320` | `TwoWay` | The preferred width of the aside in device-independent pixels. |
+| `Background` | `IBrush?` | Read/write | `null` | `OneWay` | — |
+| `BorderBrush` | `IBrush?` | Read/write | `null` | `OneWay` | — |
+| `BorderThickness` | `Thickness` | Read/write | — | `OneWay` | — |
 | `CollapsedSidebarWidth` | `double` | Read/write | `48` | `OneWay` | The width reserved for the collapsed sidebar rail. |
 | `CompactAside` | [`AppLayoutCompactAside`](../enums.md#applayoutcompactaside) | Read/write | `Hidden` | `OneWay` | How the aside is presented when the layout is compact. Values / 取值 `Hidden`, `Overlay`. |
 | `Content` | `object?` | Read/write | `null` | `OneWay` | — |
 | `ContentTemplate` | `IDataTemplate?` | Read/write | `null` | `OneWay` | The value supplied to `Content`. / 模板的数据类型与传给 `Content` 的对象一致。 |
+| `CornerRadius` | `CornerRadius` | Read/write | — | `OneWay` | — |
+| `FontFamily` | `FontFamily` | Read/write | — | `OneWay` | — |
+| `FontSize` | `double` | Read/write | `12` | `OneWay` | — |
+| `FontWeight` | `FontWeight` | Read/write | `Normal` | `OneWay` | Values / 取值 `Thin`, `ExtraLight`, `UltraLight`, `Light`, `SemiLight`, `Normal`, `Regular`, `Medium`, `DemiBold`, `SemiBold`, `Bold`, `ExtraBold`, `UltraBold`, `Black`, `Heavy`, `Solid`, `ExtraBlack`, `UltraBlack`. |
 | `Footer` | `object?` | Read/write | `null` | `OneWay` | The optional content displayed in the footer. |
 | `FooterTemplate` | `IDataTemplate?` | Read/write | `null` | `OneWay` | The data template used to present the footer. The value supplied to `Footer`. / 模板的数据类型与传给 `Footer` 的对象一致。 |
+| `Foreground` | `IBrush?` | Read/write | — | `OneWay` | — |
 | `IsAsideOpen` | `bool` | Read/write | `true` | `TwoWay` | Whether the aside is requested open for the current layout. |
 | `IsAsideResizable` | `bool` | Read/write | `false` | `OneWay` | Whether the open aside has a resize handle. |
 | `IsCompact` | `bool` | Read-only | — | — | Whether the shell is currently below its sidebar breakpoint. |
@@ -65,6 +71,7 @@ Defaults and binding modes come from Avalonia registration, before theme or styl
 | `MobileSidebarTemplate` | `IDataTemplate?` | Read/write | `null` | `OneWay` | The data template used to present the mobile sidebar. |
 | `Navbar` | `object?` | Read/write | `null` | `OneWay` | The navigation content displayed at the top of the shell. |
 | `NavbarTemplate` | `IDataTemplate?` | Read/write | `null` | `OneWay` | The data template used to present the navbar. |
+| `Padding` | `Thickness` | Read/write | — | `OneWay` | — |
 | `ScrollMode` | [`AppLayoutScrollMode`](../enums.md#applayoutscrollmode) | Read/write | `Content` | `OneWay` | Which part of the shell owns scrolling. Values / 取值 `Content`, `Host`. |
 | `ShowOverlayCloseButtons` | `bool` | Read/write | `true` | `OneWay` | Whether compact panel overlays include close buttons. |
 | `ShowToggleButtons` | `bool` | Read/write | `true` | `OneWay` | Whether to show the built-in shell panel toggles. |
@@ -78,6 +85,55 @@ Defaults and binding modes come from Avalonia registration, before theme or styl
 | `SidebarWidth` | `double` | Read/write | `240` | `TwoWay` | The preferred width of the expanded sidebar in device-independent pixels. |
 | `Toolbar` | `object?` | Read/write | `null` | `OneWay` | The actions or controls displayed in the shell's toolbar slot. |
 | `ToolbarTemplate` | `IDataTemplate?` | Read/write | `null` | `OneWay` | The data template used to present the toolbar. |
+
+## Appearance and motion / 外观与动效
+
+Theme source / 主题源码 · [AlderTheme.axaml](../../../src/Alder.Avalonia/Themes/AlderTheme.axaml) · [AppLayout.axaml](../../../src/Alder.Avalonia/Themes/AppLayout.axaml)
+
+Implementation / 控件实现 · [AlderAppLayout.cs](../../../src/Alder.Avalonia/Controls/Layout/AlderAppLayout.cs)
+
+The declarations below are theme inputs. Selectors identify variants, states, or template parts. Light and Dark show resolvable resource literals. / 下表为主题声明，选择器对应变体、交互状态或模板部件，深浅主题列给出可追溯的资源值。
+
+| Source / 来源 | Scope / 范围 | Property / 属性 | Declaration / 声明 | Light | Dark |
+| --- | --- | --- | --- | --- | --- |
+| [AppLayout.axaml](../../../src/Alder.Avalonia/Themes/AppLayout.axaml) | Theme / 主题 | `Background` | `{DynamicResource AlderAppLayoutBackground}` | `#F5F5F5` | `#060607` |
+| [AppLayout.axaml](../../../src/Alder.Avalonia/Themes/AppLayout.axaml) | Theme / 主题 | `Foreground` | `{DynamicResource AlderInk}` | `#18181B` | `#FCFCFC` |
+| [AppLayout.axaml](../../../src/Alder.Avalonia/Themes/AppLayout.axaml) | Theme / 主题 | `BorderBrush` | `{DynamicResource AlderBorder}` | `#DDDEE0` | `#28282C` |
+| [AppLayout.axaml](../../../src/Alder.Avalonia/Themes/AppLayout.axaml) | Theme / 主题 | `Padding` | `24` | — | — |
+| [AppLayout.axaml](../../../src/Alder.Avalonia/Themes/AppLayout.axaml) | `Template #PART_Sidebar` | `Background` | `Transparent` | — | — |
+| [AppLayout.axaml](../../../src/Alder.Avalonia/Themes/AppLayout.axaml) | `Template #PART_Sidebar` | `BorderBrush` | `{DynamicResource AlderAppLayoutSidebarEdge}` | `#14000000` | `#1AFFFFFF` |
+| [AppLayout.axaml](../../../src/Alder.Avalonia/Themes/AppLayout.axaml) | `Template #PART_Sidebar` | `BorderThickness` | `0,0,1,0` | — | — |
+| [AppLayout.axaml](../../../src/Alder.Avalonia/Themes/AppLayout.axaml) | `Template #PART_CloseSidebar` | `Margin` | `12,10` | — | — |
+| [AppLayout.axaml](../../../src/Alder.Avalonia/Themes/AppLayout.axaml) | `Template #PART_SidebarHandle` | `Theme` | `{StaticResource AlderAppLayoutHandleTheme}` | — | — |
+| [AppLayout.axaml](../../../src/Alder.Avalonia/Themes/AppLayout.axaml) | `Template #PART_SidebarToggle` | `Theme` | `{StaticResource AlderAppLayoutToggleTheme}` | — | — |
+| [AppLayout.axaml](../../../src/Alder.Avalonia/Themes/AppLayout.axaml) | `Template #PART_AsideToggle` | `Theme` | `{StaticResource AlderAppLayoutToggleTheme}` | — | — |
+| [AppLayout.axaml](../../../src/Alder.Avalonia/Themes/AppLayout.axaml) | `Template #PART_ContentPresenter` | `Padding` | `{TemplateBinding Padding}` | — | — |
+| [AppLayout.axaml](../../../src/Alder.Avalonia/Themes/AppLayout.axaml) | `Template #PART_AsideHandle` | `Theme` | `{StaticResource AlderAppLayoutHandleTheme}` | — | — |
+| [AppLayout.axaml](../../../src/Alder.Avalonia/Themes/AppLayout.axaml) | `Template #PART_Aside` | `Background` | `Transparent` | — | — |
+| [AppLayout.axaml](../../../src/Alder.Avalonia/Themes/AppLayout.axaml) | `Template #PART_Aside` | `BorderBrush` | `{DynamicResource AlderBorder}` | `#DDDEE0` | `#28282C` |
+| [AppLayout.axaml](../../../src/Alder.Avalonia/Themes/AppLayout.axaml) | `Template #PART_Aside` | `BorderThickness` | `1,0,0,0` | — | — |
+| [AppLayout.axaml](../../../src/Alder.Avalonia/Themes/AppLayout.axaml) | `Template #PART_CloseAside` | `Margin` | `12,10` | — | — |
+| [AppLayout.axaml](../../../src/Alder.Avalonia/Themes/AppLayout.axaml) | `Template #PART_Scrim` | `Background` | `{DynamicResource AlderAppLayoutBackground}` | `#F5F5F5` | `#060607` |
+| [AppLayout.axaml](../../../src/Alder.Avalonia/Themes/AppLayout.axaml) | `^[SidebarPlacement=End]:not(:compact) /template/ alder\|AlderToggleButton#PART_SidebarToggle,                      ^[SidebarPlacement=End] /template/ alder\|AlderToggleButton#PART_AsideToggle` | `RenderTransform` | `scale(-1,1)` | — | — |
+| [AppLayout.axaml](../../../src/Alder.Avalonia/Themes/AppLayout.axaml) | `^[SidebarPlacement=End] /template/ Border#PART_Sidebar` | `BorderThickness` | `1,0,0,0` | — | — |
+| [AppLayout.axaml](../../../src/Alder.Avalonia/Themes/AppLayout.axaml) | `^[SidebarPlacement=End] /template/ Border#PART_Aside` | `BorderThickness` | `0,0,1,0` | — | — |
+| [AppLayout.axaml](../../../src/Alder.Avalonia/Themes/AppLayout.axaml) | `^[SidebarVariant=Standard] /template/ Border#PART_Sidebar.resizable,                      ^ /template/ Border#PART_Aside.resizable` | `BorderThickness` | `0` | — | — |
+| [AppLayout.axaml](../../../src/Alder.Avalonia/Themes/AppLayout.axaml) | `^[SidebarVariant=Inset] /template/ Border#PART_Sidebar:not(.overlay)` | `BorderThickness` | `0` | — | — |
+| [AppLayout.axaml](../../../src/Alder.Avalonia/Themes/AppLayout.axaml) | `^[SidebarVariant=Floating] /template/ Border#PART_Sidebar:not(.overlay)` | `Margin` | `8` | — | — |
+| [AppLayout.axaml](../../../src/Alder.Avalonia/Themes/AppLayout.axaml) | `^[SidebarVariant=Floating] /template/ Border#PART_Sidebar:not(.overlay)` | `CornerRadius` | `16` | — | — |
+| [AppLayout.axaml](../../../src/Alder.Avalonia/Themes/AppLayout.axaml) | `^[SidebarVariant=Floating] /template/ Border#PART_Sidebar:not(.overlay)` | `BorderThickness` | `1` | — | — |
+| [AppLayout.axaml](../../../src/Alder.Avalonia/Themes/AppLayout.axaml) | `^[SidebarVariant=Floating] /template/ Border#PART_Sidebar:not(.overlay)` | `BorderBrush` | `{DynamicResource AlderBorder}` | `#DDDEE0` | `#28282C` |
+| [AppLayout.axaml](../../../src/Alder.Avalonia/Themes/AppLayout.axaml) | `^[SidebarVariant=Floating] /template/ Border#PART_Sidebar:not(.overlay)` | `Background` | `{DynamicResource AlderSurface}` | `White` | `#18181B` |
+| [AppLayout.axaml](../../../src/Alder.Avalonia/Themes/AppLayout.axaml) | `^[SidebarVariant=Floating] /template/ Border#PART_Sidebar:not(.overlay)` | `BoxShadow` | `{StaticResource AlderAppLayoutFloatingShadow}` | `0 10 15 -3 #1A000000, 0 4 6 -4 #1A000000` | `0 10 15 -3 #1A000000, 0 4 6 -4 #1A000000` |
+| [AppLayout.axaml](../../../src/Alder.Avalonia/Themes/AppLayout.axaml) | `^ /template/ Border.overlay` | `Background` | `{DynamicResource AlderSurface}` | `White` | `#18181B` |
+| [AppLayout.axaml](../../../src/Alder.Avalonia/Themes/AppLayout.axaml) | `^ /template/ Border.overlay` | `BorderThickness` | `0` | — | — |
+| [AppLayout.axaml](../../../src/Alder.Avalonia/Themes/AppLayout.axaml) | `^ /template/ Border.overlay` | `BoxShadow` | `{DynamicResource AlderToolbarShadow}` | `0 2 8 0 #0F000000, 0 -6 12 0 #08000000, 0 14 28 0 #14000000` | `0 10 20 0 #66000000, 0 4 12 0 #883A3A42, inset 0 0 1 0 #4DFFFFFF` |
+| [AppLayout.axaml](../../../src/Alder.Avalonia/Themes/AppLayout.axaml) | `^ /template/ Border#PART_Scrim` | `Opacity` | `0` | — | — |
+| [AppLayout.axaml](../../../src/Alder.Avalonia/Themes/AppLayout.axaml) | `^ /template/ Border#PART_Scrim` | `Transitions` | `DoubleTransition Property=Opacity Duration=0:0:0.2` | — | — |
+| [AppLayout.axaml](../../../src/Alder.Avalonia/Themes/AppLayout.axaml) | `^:drawer-open /template/ Border#PART_Scrim` | `Opacity` | `0.01` | — | — |
+| [AppLayout.axaml](../../../src/Alder.Avalonia/Themes/AppLayout.axaml) | `^[(alder\|AlderMotion.Reduced)=True] /template/ Border#PART_Scrim` | `Transitions` | `{x:Null}` | — | — |
+
+[Render a version-matched preview / 按实际版本构建预览](../appearance.md)
 
 ## Declared methods and constructors / 声明的方法与构造器
 

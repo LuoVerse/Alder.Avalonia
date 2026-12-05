@@ -32,10 +32,18 @@ Defaults and binding modes come from Avalonia registration, before theme or styl
 
 | Property / 属性 | Type / 类型 | Access / 访问 | Default / 默认值 | Binding / 绑定 | Notes / 说明 |
 | --- | --- | --- | --- | --- | --- |
+| `Background` | `IBrush?` | Read/write | `null` | `OneWay` | — |
+| `BorderBrush` | `IBrush?` | Read/write | `null` | `OneWay` | — |
+| `BorderThickness` | `Thickness` | Read/write | — | `OneWay` | — |
 | `Caption` | `FuncValueConverter<object?, string?>` | Static; Read-only | — | — | Displays the compact model caption while retaining the full option name in the popup. |
+| `CornerRadius` | `CornerRadius` | Read/write | — | `OneWay` | — |
 | `EffortMaximum` | `FuncValueConverter<int, double>` | Static; Read-only | — | — | Largest slider index for the current list of effort levels. |
 | `EffortNote` | `object?` | Read/write | `null` | `OneWay` | Optional note, such as an explanation of pricing, below the model list. |
 | `Efforts` | `IEnumerable?` | Read/write | `null` | `OneWay` | Available effort levels for the selected model. |
+| `FontFamily` | `FontFamily` | Read/write | — | `OneWay` | — |
+| `FontSize` | `double` | Read/write | `12` | `OneWay` | — |
+| `FontWeight` | `FontWeight` | Read/write | `Normal` | `OneWay` | Values / 取值 `Thin`, `ExtraLight`, `UltraLight`, `Light`, `SemiLight`, `Normal`, `Regular`, `Medium`, `DemiBold`, `SemiBold`, `Bold`, `ExtraBold`, `UltraBold`, `Black`, `Heavy`, `Solid`, `ExtraBlack`, `UltraBlack`. |
+| `Foreground` | `IBrush?` | Read/write | — | `OneWay` | — |
 | `HasEffortChoices` | `FuncValueConverter<int, bool>` | Static; Read-only | — | — | Shows an effort slider only when at least two levels can be selected. |
 | `IsHighEffort` | `FuncValueConverter<object?, bool>` | Static; Read-only | — | — | Uses the accent rail for the two highest effort tiers. |
 | `IsUltraEffort` | `FuncValueConverter<object?, bool>` | Static; Read-only | — | — | Identifies the highest tier, which adds the Ultra glow and sparks. |
@@ -43,8 +51,27 @@ Defaults and binding modes come from Avalonia registration, before theme or styl
 | `ItemsSource` | `IEnumerable?` | Read/write | `null` | `OneWay` | Available models. AlderPickerOption items may supply a shared image, groups, descriptions and availability. |
 | `LeadingContent` | `object?` | Read/write | `null` | `OneWay` | Optional trigger content in place of the selected model image. |
 | `ModelImage` | `FuncValueConverter<object?, IImage?>` | Static; Read-only | — | — | Uses the same model image in the trigger and the option list. |
+| `Padding` | `Thickness` | Read/write | — | `OneWay` | — |
 | `SelectedEffort` | `object?` | Read/write | `null` | `TwoWay` | The selected reasoning effort. |
 | `SelectedModel` | `object?` | Read/write | `null` | `TwoWay` | The selected model object. |
 | `ShowIcon` | `bool` | Read/write | `true` | `OneWay` | Shows the selected model image or the supplied leading content inside the trigger. |
 | `ShowOuterSparks` | `bool` | Read/write | `true` | `OneWay` | Shows the animated sparks around the track on Ultra. |
 | `ShowSearch` | `bool` | Read/write | `false` | `OneWay` | Shows a search field for finding a model by name or provider. |
+
+## Appearance and motion / 外观与动效
+
+Theme source / 主题源码 · [AI.axaml](../../../src/Alder.Avalonia/Themes/AI.axaml) · [AlderTheme.axaml](../../../src/Alder.Avalonia/Themes/AlderTheme.axaml)
+
+Implementation / 控件实现 · [AlderModelSelector.cs](../../../src/Alder.Avalonia/Controls/AI/AlderModelSelector.cs)
+
+The declarations below are theme inputs. Selectors identify variants, states, or template parts. Light and Dark show resolvable resource literals. / 下表为主题声明，选择器对应变体、交互状态或模板部件，深浅主题列给出可追溯的资源值。
+
+| Source / 来源 | Scope / 范围 | Property / 属性 | Declaration / 声明 | Light | Dark |
+| --- | --- | --- | --- | --- | --- |
+| [AI.axaml](../../../src/Alder.Avalonia/Themes/AI.axaml) | `Template #PART_Models` | `MinWidth` | `0` | — | — |
+| [AI.axaml](../../../src/Alder.Avalonia/Themes/AI.axaml) | `Template #PART_Models` | `Theme` | `{StaticResource AlderModelPickerTheme}` | — | — |
+| [AI.axaml](../../../src/Alder.Avalonia/Themes/AI.axaml) | `Template #PART_Models` | `Width` | `NaN` | — | — |
+| [AI.axaml](../../../src/Alder.Avalonia/Themes/AI.axaml) | `Template #EffortLevels` | `Margin` | `8,0,8,4` | — | — |
+| [AI.axaml](../../../src/Alder.Avalonia/Themes/AI.axaml) | `Template #EffortLevels` | `Theme` | `{StaticResource AlderAiEffortLevels}` | — | — |
+
+[Render a version-matched preview / 按实际版本构建预览](../appearance.md)

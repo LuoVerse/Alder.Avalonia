@@ -44,12 +44,20 @@ Defaults and binding modes come from Avalonia registration, before theme or styl
 | `AsideTemplate` | `IDataTemplate?` | Read/write | `null` | `OneWay` | The data template used to present the aside. |
 | `AsideToggleGesture` | `KeyGesture?` | Read/write | `null` | `OneWay` | The optional keyboard shortcut that toggles the aside. |
 | `AsideWidth` | `double` | Read/write | `320` | `TwoWay` | The preferred width of the aside in device-independent pixels. |
+| `Background` | `IBrush?` | Read/write | `null` | `OneWay` | — |
+| `BorderBrush` | `IBrush?` | Read/write | `null` | `OneWay` | — |
+| `BorderThickness` | `Thickness` | Read/write | — | `OneWay` | — |
 | `CollapsedSidebarWidth` | `double` | Read/write | `48` | `OneWay` | The width reserved for the collapsed sidebar rail. |
 | `CompactAside` | [`AppLayoutCompactAside`](../enums.md#applayoutcompactaside) | Read/write | `Hidden` | `OneWay` | How the aside is presented when the layout is compact. Values / 取值 `Hidden`, `Overlay`. |
 | `Content` | `object?` | Read/write | `null` | `OneWay` | — |
 | `ContentTemplate` | `IDataTemplate?` | Read/write | `null` | `OneWay` | The value supplied to `Content`. / 模板的数据类型与传给 `Content` 的对象一致。 |
+| `CornerRadius` | `CornerRadius` | Read/write | — | `OneWay` | — |
+| `FontFamily` | `FontFamily` | Read/write | — | `OneWay` | — |
+| `FontSize` | `double` | Read/write | `12` | `OneWay` | — |
+| `FontWeight` | `FontWeight` | Read/write | `Normal` | `OneWay` | Values / 取值 `Thin`, `ExtraLight`, `UltraLight`, `Light`, `SemiLight`, `Normal`, `Regular`, `Medium`, `DemiBold`, `SemiBold`, `Bold`, `ExtraBold`, `UltraBold`, `Black`, `Heavy`, `Solid`, `ExtraBlack`, `UltraBlack`. |
 | `Footer` | `object?` | Read/write | `null` | `OneWay` | The optional content displayed in the footer. |
 | `FooterTemplate` | `IDataTemplate?` | Read/write | `null` | `OneWay` | The data template used to present the footer. The value supplied to `Footer`. / 模板的数据类型与传给 `Footer` 的对象一致。 |
+| `Foreground` | `IBrush?` | Read/write | — | `OneWay` | — |
 | `IsAsideOpen` | `bool` | Read/write | `true` | `TwoWay` | Whether the aside is requested open for the current layout. |
 | `IsAsideResizable` | `bool` | Read/write | `false` | `OneWay` | Whether the open aside has a resize handle. |
 | `IsCompact` | `bool` | Read-only | — | — | Whether the shell is currently below its sidebar breakpoint. |
@@ -65,6 +73,7 @@ Defaults and binding modes come from Avalonia registration, before theme or styl
 | `MobileSidebarTemplate` | `IDataTemplate?` | Read/write | `null` | `OneWay` | The data template used to present the mobile sidebar. |
 | `Navbar` | `object?` | Read/write | `null` | `OneWay` | The navigation content displayed at the top of the shell. |
 | `NavbarTemplate` | `IDataTemplate?` | Read/write | `null` | `OneWay` | The data template used to present the navbar. |
+| `Padding` | `Thickness` | Read/write | — | `OneWay` | — |
 | `ScrollMode` | [`AppLayoutScrollMode`](../enums.md#applayoutscrollmode) | Read/write | `Content` | `OneWay` | Which part of the shell owns scrolling. Values / 取值 `Content`, `Host`. |
 | `ShowOverlayCloseButtons` | `bool` | Read/write | `true` | `OneWay` | Whether compact panel overlays include close buttons. |
 | `ShowToggleButtons` | `bool` | Read/write | `true` | `OneWay` | Whether to show the built-in shell panel toggles. |
@@ -78,3 +87,9 @@ Defaults and binding modes come from Avalonia registration, before theme or styl
 | `SidebarWidth` | `double` | Read/write | `240` | `TwoWay` | The preferred width of the expanded sidebar in device-independent pixels. |
 | `Toolbar` | `object?` | Read/write | `null` | `OneWay` | The actions or controls displayed in the shell's toolbar slot. |
 | `ToolbarTemplate` | `IDataTemplate?` | Read/write | `null` | `OneWay` | The data template used to present the toolbar. |
+
+## Appearance and motion / 外观与动效
+
+Implementation / 控件实现 · [AlderSidebar.cs](../../../src/Alder.Avalonia/Controls/Navigation/AlderSidebar.cs)
+
+[Render a version-matched preview / 按实际版本构建预览](../appearance.md)

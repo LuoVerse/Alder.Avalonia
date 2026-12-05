@@ -27,14 +27,13 @@ Coordinates the selected key and validation state of a radio group.
 
 [主题](../../guides/theming.zh-CN.md) · [动效](../../guides/motion.zh-CN.md) · [反馈](../../guides/feedback.zh-CN.md) · [MVVM](../../guides/mvvm-integration.zh-CN.md)
 
-Theme source / 主题源码 · [AlderTheme.axaml](../../../src/Alder.Avalonia/Themes/AlderTheme.axaml)
-
 ## Properties / 属性
 
 Defaults and binding modes come from Avalonia registration, before theme or style setters. A dash indicates no displayed registration value. / 默认值和绑定方向取自属性注册，主题和样式仍可能改变实际值。横线表示未列出注册值。
 
 | Property / 属性 | Type / 类型 | Access / 访问 | Default / 默认值 | Binding / 绑定 | Notes / 说明 |
 | --- | --- | --- | --- | --- | --- |
+| `Background` | `IBrush?` | Read/write | `null` | `OneWay` | — |
 | `FullWidth` | `bool` | Read/write | `false` | `OneWay` | Whether the group stretches and distributes available space among its buttons. |
 | `HasValidationError` | `bool` | Read/write | `false` | `OneWay` | Whether the group should show a validation error for its current selection. |
 | `IsDisabled` | `bool` | Read/write | `false` | `OneWay` | Disables direct buttons by default. A button can override it with a local IsEnabled value. |
@@ -46,5 +45,13 @@ Defaults and binding modes come from Avalonia registration, before theme or styl
 | `Orientation` | `Orientation` | Read/write | `Vertical` | `OneWay` | Values / 取值 `Horizontal`, `Vertical`. |
 | `SelectedKeys` | `IReadOnlyList<string>` | Read/write | — | `TwoWay` | The keys representing the group's current selection. |
 | `ShowSeparators` | `bool` | Read/write | `true` | `OneWay` | Whether joined buttons show dividers unless an item supplies an override. |
-| `Size` | [`AlderSize?`](../enums.md#aldersize) | Read/write | `null` | `OneWay` | The size preset used for the control. Values / 取值 `Small`, `Medium`, `Large`. |
-| `Variant` | [`ButtonVariant?`](../enums.md#buttonvariant) | Read/write | `null` | `OneWay` | The visual treatment applied to the control. Values / 取值 `Primary`, `Secondary`, `Tertiary`, `Outline`, `Ghost`, `Danger`, `DangerSoft`. |
+| `Size` | [`AlderSize?`](../enums.md#aldersize) | Read/write | `null` | `OneWay` | The size preset used for the control. Values / 取值 `Small`, `Medium`, `Large`, `null`. |
+| `Variant` | [`ButtonVariant?`](../enums.md#buttonvariant) | Read/write | `null` | `OneWay` | The visual treatment applied to the control. Values / 取值 `Primary`, `Secondary`, `Tertiary`, `Outline`, `Ghost`, `Danger`, `DangerSoft`, `Soft`, `Solid`, `null`. |
+
+## Appearance and motion / 外观与动效
+
+Theme source / 主题源码 · [AlderTheme.axaml](../../../src/Alder.Avalonia/Themes/AlderTheme.axaml)
+
+Implementation / 控件实现 · [AlderChoiceGroup.cs](../../../src/Alder.Avalonia/Controls/AlderChoiceGroup.cs)
+
+[Render a version-matched preview / 按实际版本构建预览](../appearance.md)

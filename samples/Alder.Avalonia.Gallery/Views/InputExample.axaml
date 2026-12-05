@@ -94,7 +94,7 @@
           </StackPanel>
           <StackPanel Spacing="4">
             <alder:AlderLabel Theme="{StaticResource AlderLabelTheme}" x:Name="PasswordLabel" Target="{Binding #PasswordInput}" Content="{DynamicResource GalleryText.Password}" />
-            <alder:AlderInput x:Name="PasswordInput" Type="Password" PlaceholderText="••••••••"
+            <alder:AlderInput x:Name="PasswordInput" Type="Password" Text="alder-demo" ShowPasswordToggle="True"
                          AutomationProperties.LabeledBy="{Binding #PasswordLabel}" />
           </StackPanel>
         </WrapPanel>
@@ -108,7 +108,7 @@
         };
 
         var age = new AlderNumberStepper { Value = 30, Minimum = 0, Maximum = 130, Width = 120 };
-        var input2 = new AlderInput { Type = InputType.Password, PlaceholderText = "••••••••" };
+        var input2 = new AlderInput { Type = InputType.Password, Text = "alder-demo", ShowPasswordToggle = true };
       ]]></gallery:ExampleCard.CSharpSource>
     </gallery:ExampleCard>
     <gallery:ExampleCard x:Name="SampleControlled" Title="{DynamicResource GalleryText.Controlled}">
@@ -143,12 +143,12 @@
       <gallery:ExampleCard.Preview>
         <StackPanel Spacing="4">
           <alder:AlderLabel x:Name="ReadOnlyLabel" Theme="{StaticResource AlderLabelTheme}" Target="{Binding #ReadOnlyInput}" Content="{DynamicResource GalleryText.ProjectID}" />
-          <alder:AlderInput x:Name="ReadOnlyInput" Text="{DynamicResource GalleryText.ReadOnly}" IsReadOnly="True"
+          <alder:AlderInput x:Name="ReadOnlyInput" Text="{DynamicResource GalleryText.ReadOnly}" IsReadOnly="True" ShowCopyButton="True"
                        AutomationProperties.LabeledBy="{Binding #ReadOnlyLabel}" />
         </StackPanel>
       </gallery:ExampleCard.Preview>
       <gallery:ExampleCard.CSharpSource><![CDATA[
-        var input = new AlderInput { Text = "Read-only", IsReadOnly = true };
+        var input = new AlderInput { Text = "Read-only", IsReadOnly = true, ShowCopyButton = true };
       ]]></gallery:ExampleCard.CSharpSource>
     </gallery:ExampleCard>
     <gallery:ExampleCard x:Name="SampleValidation" Title="{DynamicResource GalleryText.Validation}">

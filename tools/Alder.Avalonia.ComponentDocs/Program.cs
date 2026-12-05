@@ -17,6 +17,8 @@ var documentation = XDocument.Load(Path.ChangeExtension(assembly.Location, ".xml
 var nullability = new NullabilityInfoContext();
 var inheritedProperties = new HashSet<string>(StringComparer.Ordinal)
 {
+    "Background", "BorderBrush", "BorderThickness", "CornerRadius", "FontFamily", "FontSize", "FontWeight",
+    "Foreground", "Padding", "PageTransition",
     "CellTemplate", "Command", "CommandParameter", "Content", "ContentTemplate", "Header", "HeaderTemplate", "Icon",
     "HorizontalScrollBarVisibility", "IsChecked", "IsDropDownOpen", "IsIndeterminate", "IsOpen",
     "IsReadOnly", "Items", "ItemsPanel", "ItemsSource", "ItemTemplate",
@@ -55,9 +57,13 @@ ApiType DescribeType(Type type)
 {
     if (type.IsEnum)
     {
-        var values = Enum.GetNames(type).Select(name =>
-            new ApiEnumValue(name, Summary($"F:{type.FullName}.{name}"))).ToArray();
-        return new ApiType(type.Name, null, "enum", Summary($"T:{type.FullName}"), null, [], [], [], values);
+        var values = Enum.GetNames(type).Select(name => new ApiEnumValue(name,
+            Convert.ToString(type.GetField(name)!.GetRawConstantValue(), CultureInfo.InvariantCulture)!,
+            Summary($"F:{type.FullName}.{name}"))).ToArray();
+        return new ApiType(type.Name, null, "enum", Summary($"T:{type.FullName}"), null, [], [], [], values)
+        {
+            IsFlags = type.IsDefined(typeof(FlagsAttribute))
+        };
     }
     RuntimeHelpers.RunClassConstructor(type.TypeHandle);
     var propertyFlags = BindingFlags.Public | BindingFlags.Instance | BindingFlags.Static;
@@ -65,7 +71,8 @@ ApiType DescribeType(Type type)
         .Where(property => property.GetIndexParameters().Length == 0 &&
             property.GetMethod?.IsPublic == true &&
             (property.DeclaringType!.Assembly == assembly || inheritedProperties.Contains(property.Name) ||
-             (type == typeof(AlderTableColumn) && property.Name is "Binding" or "Width")))
+             (type == typeof(AlderTableColumn) && property.Name is "Binding" or "Width" or "MinWidth" or "MaxWidth"
+                 or "HorizontalContentAlignment" or "IsVisible" or "CanUserResize")))
         .DistinctBy(property => property.Name)
         .Select(property => DescribeProperty(type, property))
         .Concat(type.GetFields(BindingFlags.Public | BindingFlags.Static | BindingFlags.DeclaredOnly)
@@ -108,6 +115,7 @@ ApiType DescribeType(Type type)
     return new ApiType(type.Name, baseType, kind,
         Summary($"T:{type.FullName}"), DocText($"T:{type.FullName}", "remarks"), members, events, methods, [])
     {
+        IsControl = typeof(global::Avalonia.Controls.Control).IsAssignableFrom(type),
         Interfaces = type.GetInterfaces().Where(contract => contract.Assembly == assembly && contract.IsVisible)
             .Select(contract => Friendly(contract)).Order(StringComparer.Ordinal).ToArray()
     };
@@ -165,8 +173,13 @@ string? Summary(string id) => DocText(id, "summary");
 
 static string[] EnumValues(Type type)
 {
-    var enumType = Nullable.GetUnderlyingType(type) ?? type;
-    return enumType.IsEnum ? Enum.GetNames(enumType) : [];
+    var value = type.IsArray ? type.GetElementType()! :
+        type.GetInterfaces().Prepend(type).FirstOrDefault(candidate =>
+            candidate.IsGenericType && candidate.GetGenericTypeDefinition() == typeof(IEnumerable<>))
+            ?.GetGenericArguments()[0] ?? type;
+    if (Nullable.GetUnderlyingType(value) is { IsEnum: true } nullableEnum)
+        return [.. Enum.GetNames(nullableEnum), "null"];
+    return value.IsEnum ? Enum.GetNames(value) : [];
 }
 
 static string MethodId(MethodInfo method)
@@ -264,8 +277,10 @@ internal sealed record ApiType(string Name, string? BaseType, string Kind, strin
 {
     public string Namespace { get; init; } = "";
     public string[] Interfaces { get; init; } = [];
+    public bool IsFlags { get; init; }
+    public bool IsControl { get; init; }
 }
 internal sealed record ApiProperty(string Name, string Type, string Access, string? Binding, string? Default,
     string? Summary, string[] EnumValues);
 internal sealed record ApiAction(string Name, string Signature, string? Summary, string[] Types);
-internal sealed record ApiEnumValue(string Name, string? Summary);
+internal sealed record ApiEnumValue(string Name, string Value, string? Summary);

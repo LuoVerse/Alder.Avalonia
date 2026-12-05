@@ -34,6 +34,12 @@ Related scenarios
 
 [主题](../../guides/theming.zh-CN.md) · [动效](../../guides/motion.zh-CN.md) · [反馈](../../guides/feedback.zh-CN.md) · [MVVM](../../guides/mvvm-integration.zh-CN.md)
 
+## Appearance and motion / 外观与动效
+
+Implementation / 控件实现 · [RichTextRendering.cs](../../../src/Alder.Avalonia/Controls/Forms/RichText/RichTextRendering.cs)
+
+[Render a version-matched preview / 按实际版本构建预览](../appearance.md)
+
 ## Declared methods and constructors / 声明的方法与构造器
 
 | Signature / 签名 | Notes / 说明 |

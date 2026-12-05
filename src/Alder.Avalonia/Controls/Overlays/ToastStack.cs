@@ -11,6 +11,8 @@ namespace Alder.Avalonia.Controls;
 internal sealed class ToastStack : Panel
 {
     private static readonly SplineEasing Ease = new(.32, .72, 0, 1);
+    private static readonly TimeSpan ToastDuration = TimeSpan.FromMilliseconds(350);
+    private static readonly TimeSpan WindowNotificationDuration = TimeSpan.FromMilliseconds(300);
     private readonly List<Entry> visible = [];
     private readonly HashSet<Entry> exiting = [];
     private readonly ToastHost host;
@@ -42,7 +44,7 @@ internal sealed class ToastStack : Panel
         entry.Handle.Update = update => Update(entry, update);
         entry.Card.SetCompact(compact);
         visible.Insert(0, entry);
-        Children.Add(entry.Card);
+        Children.Add(entry.LayoutSurface);
         TrimToLimit();
         InvalidateMeasure();
         return entry.Handle;
@@ -66,13 +68,13 @@ internal sealed class ToastStack : Panel
     protected override Size MeasureOverride(Size availableSize)
     {
         foreach (var entry in exiting)
-            entry.Card.Measure(entry.Bounds!.Value.Size);
+            entry.LayoutSurface.Measure(entry.Bounds!.Value.Size);
         if (visible.Count == 0) return default;
         foreach (var entry in visible)
-            entry.Card.Measure(availableSize);
+            entry.LayoutSurface.Measure(availableSize);
         var height = (expanded || host.IsExpanded
-            ? visible.Sum(entry => entry.Card.DesiredSize.Height)
-            : visible[0].Card.DesiredSize.Height) + host.Gap * (visible.Count - 1);
+            ? visible.Sum(entry => entry.LayoutSurface.DesiredSize.Height)
+            : visible[0].LayoutSurface.DesiredSize.Height) + host.Gap * (visible.Count - 1);
         return new Size(availableSize.Width, Math.Min(height, availableSize.Height));
     }
 
@@ -87,7 +89,7 @@ internal sealed class ToastStack : Panel
         // An exiting card keeps its last slot when the stack origin or height changes.
         var toLocal = default(Point) - regionOrigin;
         foreach (var entry in exiting)
-            entry.Card.Arrange(entry.Bounds!.Value.Translate(toLocal));
+            entry.LayoutSurface.Arrange(entry.Bounds!.Value.Translate(toLocal));
 
         bool spread = expanded || host.IsExpanded;
         double position = 0;
@@ -95,29 +97,30 @@ internal sealed class ToastStack : Panel
         {
             var entry = visible[index];
             var card = entry.Card;
+            var surface = entry.LayoutSurface;
             bool entering = entry.Bounds is null;
-            double height = card.DesiredSize.Height;
+            double height = surface.DesiredSize.Height;
             double y = IsTop ? position : finalSize.Height - height - position;
             // Collapsed cards share the face height so descriptions can't protrude from the stack.
             if (!spread && index > 0)
             {
-                height = visible[0].Card.DesiredSize.Height;
+                height = visible[0].LayoutSurface.DesiredSize.Height;
                 y = IsTop ? position : finalSize.Height - height - position;
             }
-            card.ZIndex = visible.Count - index;
-            card.IsHitTestVisible = spread || index == 0;
+            surface.ZIndex = visible.Count - index;
+            surface.IsHitTestVisible = spread || index == 0;
             card.SetExpandedContent(spread || index == 0);
-            card.Arrange(new Rect(0, y, finalSize.Width, height));
+            surface.Arrange(new Rect(0, y, finalSize.Width, height));
             double scale = spread ? 1 : Math.Max(.1, 1 - index * host.StackScaleFactor);
             if (scale != entry.Scale || height != entry.Bounds?.Height || entering)
             {
-                var duration = scale == entry.Scale || entering ? TimeSpan.Zero : TimeSpan.FromMilliseconds(350);
+                var duration = scale == entry.Scale || entering ? TimeSpan.Zero : ToastDuration;
                 OverlayMotion.Scale(card, scale, new Point(finalSize.Width / 2, IsTop ? 0 : height), duration, Ease);
                 entry.Scale = scale;
             }
             var origin = regionOrigin + new Vector(0, y);
             if (entry.Bounds is { Position: var previous } && previous != origin && !AlderMotion.GetReduced(card))
-                OverlayMotion.ShiftFromCurrent(card, previous - origin, TimeSpan.FromMilliseconds(350), Ease);
+                OverlayMotion.ShiftFromCurrent(surface, previous - origin, entry.MotionDuration, Ease);
             entry.Bounds = new Rect(origin, new Size(finalSize.Width, height));
             position += host.Gap + (spread ? height : 0);
             if (entering)
@@ -182,21 +185,22 @@ internal sealed class ToastStack : Panel
         visible.RemoveAt(index);
         Pause(entry);
         var card = entry.Card;
+        var surface = entry.LayoutSurface;
         if (entry.Bounds is null || AlderMotion.GetReduced(card))
         {
-            Children.Remove(card);
+            Children.Remove(surface);
             Finish(entry, reason);
         }
         else
         {
             exiting.Add(entry);
-            card.ZIndex = front && reason != ToastCloseReason.Evicted ? int.MaxValue : 0;
+            surface.ZIndex = front && reason != ToastCloseReason.Evicted ? int.MaxValue : 0;
             var duration = TimeSpan.FromMilliseconds(front ? 250 : 200);
-            Play(entry, entering: false, front, duration);
+            Play(entry, entering: false, front, duration, evicted: reason == ToastCloseReason.Evicted);
             entry.ExitTimer = DispatcherTimer.RunOnce(() =>
             {
                 if (!exiting.Remove(entry)) return;
-                Children.Remove(card);
+                Children.Remove(surface);
                 Finish(entry, reason);
             }, duration, DispatcherPriority.Render);
             card.StopInteraction();
@@ -204,16 +208,22 @@ internal sealed class ToastStack : Panel
         InvalidateMeasure();
     }
 
-    private void Play(Entry entry, bool entering, bool front = true, TimeSpan? duration = null)
+    private void Play(Entry entry, bool entering, bool front = true, TimeSpan? duration = null, bool evicted = false)
     {
         var card = entry.Card;
         if (AlderMotion.GetReduced(card)) return;
         var size = card.Bounds.Size;
+        var distance = entering || front ? size.Height : 0;
+        if (entry.UsesWindowMotion)
+        {
+            if (evicted) distance = -(size.Height + host.Gap);
+            else if (entering && visible.Count > 1) distance += host.Gap;
+        }
         var offset = !entering && card.SwipeDirection != 0
             ? new Vector3D(card.SwipeDirection * size.Width, 0, 0)
-            : new Vector3D(0, (IsTop ? -1 : 1) * (entering || front ? size.Height : 0), 0);
+            : new Vector3D(0, (IsTop ? -1 : 1) * distance, 0);
         OverlayMotion.Animate(card, entering, offset, entering || front ? 1 : entry.Scale * .96,
-            duration ?? TimeSpan.FromMilliseconds(350), TimeSpan.FromMilliseconds(150),
+            duration ?? entry.MotionDuration, TimeSpan.FromMilliseconds(150),
             new Point(size.Width / 2, IsTop ? 0 : size.Height), Ease);
     }
 
@@ -248,11 +258,18 @@ internal sealed class ToastStack : Panel
             Options = options;
             Remaining = options.Duration;
             Card = new ToastCard(options, reason => stack.Close(this, reason));
+            // Keep the push independent of a card's entrance or exit when notifications arrive in quick succession.
+            LayoutSurface = options.Content is WindowNotificationContent
+                ? new Decorator { Child = Card, ClipToBounds = false }
+                : Card;
         }
 
         public ToastOptions Options { get; set; }
         public ToastHandle Handle { get; } = new();
         public ToastCard Card { get; }
+        public Control LayoutSurface { get; }
+        public bool UsesWindowMotion => LayoutSurface != Card;
+        public TimeSpan MotionDuration => UsesWindowMotion ? WindowNotificationDuration : ToastDuration;
         public IDisposable? Timer { get; set; }
         public IDisposable? ExitTimer { get; set; }
         public long Started { get; set; }

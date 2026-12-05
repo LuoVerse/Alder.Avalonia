@@ -30,8 +30,6 @@ Related scenarios
 
 [主题](../../guides/theming.zh-CN.md) · [动效](../../guides/motion.zh-CN.md) · [反馈](../../guides/feedback.zh-CN.md) · [MVVM](../../guides/mvvm-integration.zh-CN.md)
 
-Theme source / 主题源码 · [Kanban.axaml](../../../src/Alder.Avalonia/Themes/Kanban.axaml)
-
 [Typed templates and page commands](../../guides/template-bindings.md) · [模板类型与页面命令](../../guides/template-bindings.zh-CN.md)
 
 ## Properties / 属性
@@ -41,10 +39,49 @@ Defaults and binding modes come from Avalonia registration, before theme or styl
 | Property / 属性 | Type / 类型 | Access / 访问 | Default / 默认值 | Binding / 绑定 | Notes / 说明 |
 | --- | --- | --- | --- | --- | --- |
 | `Actions` | `object?` | Read/write | `null` | `OneWay` | Gets or sets the actions. |
+| `Background` | `IBrush?` | Read/write | `null` | `OneWay` | — |
+| `BorderBrush` | `IBrush?` | Read/write | `null` | `OneWay` | — |
+| `BorderThickness` | `Thickness` | Read/write | — | `OneWay` | — |
 | `CanDrag` | `bool` | Read/write | `true` | `OneWay` | Gets or sets the can drag. |
 | `Content` | `object?` | Read/write | `null` | `OneWay` | — |
 | `ContentTemplate` | `IDataTemplate?` | Read/write | `null` | `OneWay` | The value supplied to `Content`. / 模板的数据类型与传给 `Content` 的对象一致。 |
+| `CornerRadius` | `CornerRadius` | Read/write | — | `OneWay` | — |
+| `FontFamily` | `FontFamily` | Read/write | — | `OneWay` | — |
+| `FontSize` | `double` | Read/write | `12` | `OneWay` | — |
+| `FontWeight` | `FontWeight` | Read/write | `Normal` | `OneWay` | Values / 取值 `Thin`, `ExtraLight`, `UltraLight`, `Light`, `SemiLight`, `Normal`, `Regular`, `Medium`, `DemiBold`, `SemiBold`, `Bold`, `ExtraBold`, `UltraBold`, `Black`, `Heavy`, `Solid`, `ExtraBlack`, `UltraBlack`. |
 | `Footer` | `object?` | Read/write | `null` | `OneWay` | Gets or sets the footer. |
+| `Foreground` | `IBrush?` | Read/write | — | `OneWay` | — |
 | `Header` | `object?` | Read/write | `null` | `OneWay` | — |
 | `HeaderTemplate` | `IDataTemplate?` | Read/write | `null` | `OneWay` | The value supplied to `Header`. / 模板的数据类型与传给 `Header` 的对象一致。 |
 | `ImageSource` | `IImage?` | Read/write | `null` | `OneWay` | Gets or sets the image source. |
+| `Padding` | `Thickness` | Read/write | — | `OneWay` | — |
+
+## Appearance and motion / 外观与动效
+
+Theme source / 主题源码 · [AlderTheme.axaml](../../../src/Alder.Avalonia/Themes/AlderTheme.axaml) · [Kanban.axaml](../../../src/Alder.Avalonia/Themes/Kanban.axaml)
+
+Implementation / 控件实现 · [AlderKanban.cs](../../../src/Alder.Avalonia/Controls/DataDisplay/AlderKanban.cs)
+
+The declarations below are theme inputs. Selectors identify variants, states, or template parts. Light and Dark show resolvable resource literals. / 下表为主题声明，选择器对应变体、交互状态或模板部件，深浅主题列给出可追溯的资源值。
+
+| Source / 来源 | Scope / 范围 | Property / 属性 | Declaration / 声明 | Light | Dark |
+| --- | --- | --- | --- | --- | --- |
+| [Kanban.axaml](../../../src/Alder.Avalonia/Themes/Kanban.axaml) | Theme / 主题 | `Padding` | `12` | — | — |
+| [Kanban.axaml](../../../src/Alder.Avalonia/Themes/Kanban.axaml) | Theme / 主题 | `Background` | `{DynamicResource AlderSurface}` | `White` | `#18181B` |
+| [Kanban.axaml](../../../src/Alder.Avalonia/Themes/Kanban.axaml) | Theme / 主题 | `CornerRadius` | `12` | — | — |
+| [Kanban.axaml](../../../src/Alder.Avalonia/Themes/Kanban.axaml) | `Template #CardSurface` | `Background` | `{TemplateBinding Background}` | — | — |
+| [Kanban.axaml](../../../src/Alder.Avalonia/Themes/Kanban.axaml) | `Template #CardSurface` | `CornerRadius` | `{TemplateBinding CornerRadius}` | — | — |
+| [Kanban.axaml](../../../src/Alder.Avalonia/Themes/Kanban.axaml) | `Template #CardSurface` | `Padding` | `{TemplateBinding Padding}` | — | — |
+| [Kanban.axaml](../../../src/Alder.Avalonia/Themes/Kanban.axaml) | `Template #PART_HeaderPresenter` | `FontWeight` | `SemiBold` | — | — |
+| [Kanban.axaml](../../../src/Alder.Avalonia/Themes/Kanban.axaml) | `Template #DropBefore` | `Background` | `{DynamicResource AlderAccent}` | `#0485F7` | `#0485F7` |
+| [Kanban.axaml](../../../src/Alder.Avalonia/Themes/Kanban.axaml) | `Template #DropBefore` | `CornerRadius` | `1` | — | — |
+| [Kanban.axaml](../../../src/Alder.Avalonia/Themes/Kanban.axaml) | `Template #DropBefore` | `Height` | `2` | — | — |
+| [Kanban.axaml](../../../src/Alder.Avalonia/Themes/Kanban.axaml) | `Template #DropBefore` | `Margin` | `0,-5,0,0` | — | — |
+| [Kanban.axaml](../../../src/Alder.Avalonia/Themes/Kanban.axaml) | `Template #DropAfter` | `Background` | `{DynamicResource AlderAccent}` | `#0485F7` | `#0485F7` |
+| [Kanban.axaml](../../../src/Alder.Avalonia/Themes/Kanban.axaml) | `Template #DropAfter` | `CornerRadius` | `1` | — | — |
+| [Kanban.axaml](../../../src/Alder.Avalonia/Themes/Kanban.axaml) | `Template #DropAfter` | `Height` | `2` | — | — |
+| [Kanban.axaml](../../../src/Alder.Avalonia/Themes/Kanban.axaml) | `Template #DropAfter` | `Margin` | `0,0,0,-5` | — | — |
+| [Kanban.axaml](../../../src/Alder.Avalonia/Themes/Kanban.axaml) | `^:pointerover /template/ Border#CardSurface` | `BoxShadow` | `{DynamicResource AlderFieldShadow}` | `0 2 4 0 #0A000000, 0 1 2 0 #0F000000, 0 0 1 0 #0F000000` | `0 3 7 0 #52000000, 0 1 4 0 #80303036` |
+| [Kanban.axaml](../../../src/Alder.Avalonia/Themes/Kanban.axaml) | `^.kanban-drag-source` | `Opacity` | `.5` | — | — |
+
+[Render a version-matched preview / 按实际版本构建预览](../appearance.md)

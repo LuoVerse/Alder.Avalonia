@@ -32,4 +32,11 @@ Defaults and binding modes come from Avalonia registration, before theme or styl
 
 | Property / 属性 | Type / 类型 | Access / 访问 | Default / 默认值 | Binding / 绑定 | Notes / 说明 |
 | --- | --- | --- | --- | --- | --- |
+| `Background` | `IBrush?` | Read/write | `null` | `OneWay` | — |
 | `Orientation` | `Orientation` | Read/write | `Vertical` | `OneWay` | Values / 取值 `Horizontal`, `Vertical`. |
+
+## Appearance and motion / 外观与动效
+
+Implementation / 控件实现 · [AlderToolbar.cs](../../../src/Alder.Avalonia/Controls/AlderToolbar.cs)
+
+[Render a version-matched preview / 按实际版本构建预览](../appearance.md)

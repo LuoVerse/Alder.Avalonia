@@ -26,8 +26,6 @@ A ToggleSwitch with an Alder control theme and bindable appearance properties.
 
 [主题](../../guides/theming.zh-CN.md) · [动效](../../guides/motion.zh-CN.md) · [反馈](../../guides/feedback.zh-CN.md) · [MVVM](../../guides/mvvm-integration.zh-CN.md)
 
-Theme source / 主题源码 · [Choices.axaml](../../../src/Alder.Avalonia/Themes/Choices.axaml)
-
 [Typed templates and page commands](../../guides/template-bindings.md) · [模板类型与页面命令](../../guides/template-bindings.zh-CN.md)
 
 ## Properties / 属性
@@ -36,19 +34,102 @@ Defaults and binding modes come from Avalonia registration, before theme or styl
 
 | Property / 属性 | Type / 类型 | Access / 访问 | Default / 默认值 | Binding / 绑定 | Notes / 说明 |
 | --- | --- | --- | --- | --- | --- |
+| `Background` | `IBrush?` | Read/write | `null` | `OneWay` | — |
+| `BorderBrush` | `IBrush?` | Read/write | `null` | `OneWay` | — |
+| `BorderThickness` | `Thickness` | Read/write | — | `OneWay` | — |
 | `CheckedHoverBrush` | `IBrush?` | Read/write | `null` | `OneWay` | Gets or sets the CheckedHoverBrush appearance setting. |
 | `CheckedTrackBrush` | `IBrush?` | Read/write | `null` | `OneWay` | Gets or sets the CheckedTrackBrush appearance setting. |
 | `Command` | `ICommand?` | Read/write | `null` | `OneWay` | Command argument / 命令参数 `CommandParameter (object?)`. |
 | `CommandParameter` | `object?` | Read/write | `null` | `OneWay` | — |
 | `Content` | `object?` | Read/write | `null` | `OneWay` | — |
 | `ContentTemplate` | `IDataTemplate?` | Read/write | `null` | `OneWay` | The value supplied to `Content`. / 模板的数据类型与传给 `Content` 的对象一致。 |
+| `CornerRadius` | `CornerRadius` | Read/write | — | `OneWay` | — |
 | `Description` | `string?` | Read/write | `null` | `OneWay` | Gets or sets the Description appearance setting. |
+| `FontFamily` | `FontFamily` | Read/write | — | `OneWay` | — |
+| `FontSize` | `double` | Read/write | `12` | `OneWay` | — |
+| `FontWeight` | `FontWeight` | Read/write | `Normal` | `OneWay` | Values / 取值 `Thin`, `ExtraLight`, `UltraLight`, `Light`, `SemiLight`, `Normal`, `Regular`, `Medium`, `DemiBold`, `SemiBold`, `Bold`, `ExtraBold`, `UltraBold`, `Black`, `Heavy`, `Solid`, `ExtraBlack`, `UltraBlack`. |
+| `Foreground` | `IBrush?` | Read/write | — | `OneWay` | — |
 | `IsChecked` | `bool?` | Read/write | `false` | `TwoWay` | — |
 | `LabelPlacement` | [`SwitchLabelPlacement`](../enums.md#switchlabelplacement) | Read/write | `After` | `OneWay` | Gets or sets the LabelPlacement appearance setting. Values / 取值 `After`, `Before`. |
 | `OffIcon` | `Geometry?` | Read/write | `null` | `OneWay` | Gets or sets the OffIcon appearance setting. |
 | `OnIcon` | `Geometry?` | Read/write | `null` | `OneWay` | Gets or sets the OnIcon appearance setting. |
+| `Padding` | `Thickness` | Read/write | — | `OneWay` | — |
 | `ShowStateLabel` | `bool` | Read/write | `false` | `OneWay` | Gets or sets the ShowStateLabel appearance setting. |
 | `Size` | [`AlderSize`](../enums.md#aldersize) | Read/write | `Medium` | `OneWay` | Gets or sets the Size appearance setting. Values / 取值 `Small`, `Medium`, `Large`. |
+
+## Appearance and motion / 外观与动效
+
+Theme source / 主题源码 · [AlderTheme.axaml](../../../src/Alder.Avalonia/Themes/AlderTheme.axaml) · [Choices.axaml](../../../src/Alder.Avalonia/Themes/Choices.axaml)
+
+Implementation / 控件实现 · [AlderSwitch.cs](../../../src/Alder.Avalonia/Controls/AlderSwitch.cs)
+
+The declarations below are theme inputs. Selectors identify variants, states, or template parts. Light and Dark show resolvable resource literals. / 下表为主题声明，选择器对应变体、交互状态或模板部件，深浅主题列给出可追溯的资源值。
+
+| Source / 来源 | Scope / 范围 | Property / 属性 | Declaration / 声明 | Light | Dark |
+| --- | --- | --- | --- | --- | --- |
+| [Choices.axaml](../../../src/Alder.Avalonia/Themes/Choices.axaml) | `BasedOn AlderSwitchTheme` | `MinHeight` | `28` | — | — |
+| [Choices.axaml](../../../src/Alder.Avalonia/Themes/Choices.axaml) | `BasedOn AlderSwitchTheme` | `FontWeight` | `Medium` | — | — |
+| [Choices.axaml](../../../src/Alder.Avalonia/Themes/Choices.axaml) | `BasedOn AlderSwitchTheme` | `Foreground` | `{DynamicResource AlderInk}` | `#18181B` | `#FCFCFC` |
+| [Choices.axaml](../../../src/Alder.Avalonia/Themes/Choices.axaml) | `BasedOn AlderSwitchTheme` | `FontSize` | `14` | — | — |
+| [Choices.axaml](../../../src/Alder.Avalonia/Themes/Choices.axaml) | `BasedOn AlderSwitchTheme` → `Template #TrackOutline` | `CornerRadius` | `10` | — | — |
+| [Choices.axaml](../../../src/Alder.Avalonia/Themes/Choices.axaml) | `BasedOn AlderSwitchTheme` → `Template #TrackOutline` | `Height` | `20` | — | — |
+| [Choices.axaml](../../../src/Alder.Avalonia/Themes/Choices.axaml) | `BasedOn AlderSwitchTheme` → `Template #TrackOutline` | `Width` | `40` | — | — |
+| [Choices.axaml](../../../src/Alder.Avalonia/Themes/Choices.axaml) | `BasedOn AlderSwitchTheme` → `Template #Track` | `CornerRadius` | `{CompiledBinding #TrackOutline.CornerRadius}` | — | — |
+| [Choices.axaml](../../../src/Alder.Avalonia/Themes/Choices.axaml) | `BasedOn AlderSwitchTheme` → `Template #Track` | `Transitions` | `BrushTransition Property=Background Duration=0:0:0.25 Easing=0.25,0.1,0.25,1` | — | — |
+| [Choices.axaml](../../../src/Alder.Avalonia/Themes/Choices.axaml) | `BasedOn AlderSwitchTheme` → `Template #PART_SwitchKnob` | `Height` | `20` | — | — |
+| [Choices.axaml](../../../src/Alder.Avalonia/Themes/Choices.axaml) | `BasedOn AlderSwitchTheme` → `Template #PART_SwitchKnob` | `Margin` | `2,0` | — | — |
+| [Choices.axaml](../../../src/Alder.Avalonia/Themes/Choices.axaml) | `BasedOn AlderSwitchTheme` → `Template #PART_SwitchKnob` | `Width` | `14` | — | — |
+| [Choices.axaml](../../../src/Alder.Avalonia/Themes/Choices.axaml) | `BasedOn AlderSwitchTheme` → `Template #PART_MovingKnobs` | `Height` | `20` | — | — |
+| [Choices.axaml](../../../src/Alder.Avalonia/Themes/Choices.axaml) | `BasedOn AlderSwitchTheme` → `Template #PART_MovingKnobs` | `Width` | `22` | — | — |
+| [Choices.axaml](../../../src/Alder.Avalonia/Themes/Choices.axaml) | `BasedOn AlderSwitchTheme` → `Template #Knob` | `Background` | `White` | — | — |
+| [Choices.axaml](../../../src/Alder.Avalonia/Themes/Choices.axaml) | `BasedOn AlderSwitchTheme` → `Template #Knob` | `BoxShadow` | `{DynamicResource AlderFieldShadow}` | `0 2 4 0 #0A000000, 0 1 2 0 #0F000000, 0 0 1 0 #0F000000` | `0 3 7 0 #52000000, 0 1 4 0 #80303036` |
+| [Choices.axaml](../../../src/Alder.Avalonia/Themes/Choices.axaml) | `BasedOn AlderSwitchTheme` → `Template #Knob` | `CornerRadius` | `8` | — | — |
+| [Choices.axaml](../../../src/Alder.Avalonia/Themes/Choices.axaml) | `BasedOn AlderSwitchTheme` → `Template #Knob` | `Height` | `16` | — | — |
+| [Choices.axaml](../../../src/Alder.Avalonia/Themes/Choices.axaml) | `BasedOn AlderSwitchTheme` → `Template #OffGlyph` | `Foreground` | `Black` | — | — |
+| [Choices.axaml](../../../src/Alder.Avalonia/Themes/Choices.axaml) | `BasedOn AlderSwitchTheme` → `Template #OffGlyph` | `Height` | `10` | — | — |
+| [Choices.axaml](../../../src/Alder.Avalonia/Themes/Choices.axaml) | `BasedOn AlderSwitchTheme` → `Template #OffGlyph` | `Opacity` | `0.7` | — | — |
+| [Choices.axaml](../../../src/Alder.Avalonia/Themes/Choices.axaml) | `BasedOn AlderSwitchTheme` → `Template #OffGlyph` | `Width` | `10` | — | — |
+| [Choices.axaml](../../../src/Alder.Avalonia/Themes/Choices.axaml) | `BasedOn AlderSwitchTheme` → `Template #OnGlyph` | `Foreground` | `{DynamicResource AlderAccent}` | `#0485F7` | `#0485F7` |
+| [Choices.axaml](../../../src/Alder.Avalonia/Themes/Choices.axaml) | `BasedOn AlderSwitchTheme` → `Template #OnGlyph` | `Height` | `10` | — | — |
+| [Choices.axaml](../../../src/Alder.Avalonia/Themes/Choices.axaml) | `BasedOn AlderSwitchTheme` → `Template #OnGlyph` | `Opacity` | `0` | — | — |
+| [Choices.axaml](../../../src/Alder.Avalonia/Themes/Choices.axaml) | `BasedOn AlderSwitchTheme` → `Template #OnGlyph` | `Width` | `10` | — | — |
+| [Choices.axaml](../../../src/Alder.Avalonia/Themes/Choices.axaml) | `BasedOn AlderSwitchTheme` → `^ /template/ ContentPresenter#PART_ContentPresenter,                      ^ /template/ ContentPresenter#PART_OffContentPresenter, ^ /template/ ContentPresenter#PART_OnContentPresenter` | `Margin` | `12,0,0,0` | — | — |
+| [Choices.axaml](../../../src/Alder.Avalonia/Themes/Choices.axaml) | `BasedOn AlderSwitchTheme` → `^ /template/ ContentPresenter#Description` | `Margin` | `12,4,0,0` | — | — |
+| [Choices.axaml](../../../src/Alder.Avalonia/Themes/Choices.axaml) | `BasedOn AlderSwitchTheme` → `^[LabelPlacement=Before] /template/ ContentPresenter` | `Margin` | `0,0,12,0` | — | — |
+| [Choices.axaml](../../../src/Alder.Avalonia/Themes/Choices.axaml) | `BasedOn AlderSwitchTheme` → `^[LabelPlacement=Before] /template/ ContentPresenter#Description` | `Margin` | `0,4,12,0` | — | — |
+| [Choices.axaml](../../../src/Alder.Avalonia/Themes/Choices.axaml) | `BasedOn AlderSwitchTheme` → `^.small /template/ Border#TrackOutline, ^[Size=Small] /template/ Border#TrackOutline` | `Width` | `32` | — | — |
+| [Choices.axaml](../../../src/Alder.Avalonia/Themes/Choices.axaml) | `BasedOn AlderSwitchTheme` → `^.small /template/ Border#TrackOutline, ^[Size=Small] /template/ Border#TrackOutline` | `Height` | `16` | — | — |
+| [Choices.axaml](../../../src/Alder.Avalonia/Themes/Choices.axaml) | `BasedOn AlderSwitchTheme` → `^.small /template/ Border#TrackOutline, ^[Size=Small] /template/ Border#TrackOutline` | `CornerRadius` | `8` | — | — |
+| [Choices.axaml](../../../src/Alder.Avalonia/Themes/Choices.axaml) | `BasedOn AlderSwitchTheme` → `^.small /template/ Canvas#PART_SwitchKnob, ^[Size=Small] /template/ Canvas#PART_SwitchKnob` | `Width` | `11.5` | — | — |
+| [Choices.axaml](../../../src/Alder.Avalonia/Themes/Choices.axaml) | `BasedOn AlderSwitchTheme` → `^.small /template/ Canvas#PART_SwitchKnob, ^[Size=Small] /template/ Canvas#PART_SwitchKnob` | `Height` | `16` | — | — |
+| [Choices.axaml](../../../src/Alder.Avalonia/Themes/Choices.axaml) | `BasedOn AlderSwitchTheme` → `^.small /template/ Grid#PART_MovingKnobs, ^[Size=Small] /template/ Grid#PART_MovingKnobs` | `Width` | `16.5` | — | — |
+| [Choices.axaml](../../../src/Alder.Avalonia/Themes/Choices.axaml) | `BasedOn AlderSwitchTheme` → `^.small /template/ Grid#PART_MovingKnobs, ^[Size=Small] /template/ Grid#PART_MovingKnobs` | `Height` | `16` | — | — |
+| [Choices.axaml](../../../src/Alder.Avalonia/Themes/Choices.axaml) | `BasedOn AlderSwitchTheme` → `^.small /template/ Border#Knob, ^[Size=Small] /template/ Border#Knob` | `Height` | `12` | — | — |
+| [Choices.axaml](../../../src/Alder.Avalonia/Themes/Choices.axaml) | `BasedOn AlderSwitchTheme` → `^.small /template/ Border#Knob, ^[Size=Small] /template/ Border#Knob` | `CornerRadius` | `6` | — | — |
+| [Choices.axaml](../../../src/Alder.Avalonia/Themes/Choices.axaml) | `BasedOn AlderSwitchTheme` → `^.large /template/ Border#TrackOutline, ^[Size=Large] /template/ Border#TrackOutline` | `Width` | `48` | — | — |
+| [Choices.axaml](../../../src/Alder.Avalonia/Themes/Choices.axaml) | `BasedOn AlderSwitchTheme` → `^.large /template/ Border#TrackOutline, ^[Size=Large] /template/ Border#TrackOutline` | `Height` | `24` | — | — |
+| [Choices.axaml](../../../src/Alder.Avalonia/Themes/Choices.axaml) | `BasedOn AlderSwitchTheme` → `^.large /template/ Border#TrackOutline, ^[Size=Large] /template/ Border#TrackOutline` | `CornerRadius` | `12` | — | — |
+| [Choices.axaml](../../../src/Alder.Avalonia/Themes/Choices.axaml) | `BasedOn AlderSwitchTheme` → `^.large /template/ Canvas#PART_SwitchKnob, ^[Size=Large] /template/ Canvas#PART_SwitchKnob` | `Width` | `16.5` | — | — |
+| [Choices.axaml](../../../src/Alder.Avalonia/Themes/Choices.axaml) | `BasedOn AlderSwitchTheme` → `^.large /template/ Canvas#PART_SwitchKnob, ^[Size=Large] /template/ Canvas#PART_SwitchKnob` | `Height` | `24` | — | — |
+| [Choices.axaml](../../../src/Alder.Avalonia/Themes/Choices.axaml) | `BasedOn AlderSwitchTheme` → `^.large /template/ Grid#PART_MovingKnobs, ^[Size=Large] /template/ Grid#PART_MovingKnobs` | `Width` | `27.5` | — | — |
+| [Choices.axaml](../../../src/Alder.Avalonia/Themes/Choices.axaml) | `BasedOn AlderSwitchTheme` → `^.large /template/ Grid#PART_MovingKnobs, ^[Size=Large] /template/ Grid#PART_MovingKnobs` | `Height` | `24` | — | — |
+| [Choices.axaml](../../../src/Alder.Avalonia/Themes/Choices.axaml) | `BasedOn AlderSwitchTheme` → `^.large /template/ Border#Knob, ^[Size=Large] /template/ Border#Knob` | `Height` | `20` | — | — |
+| [Choices.axaml](../../../src/Alder.Avalonia/Themes/Choices.axaml) | `BasedOn AlderSwitchTheme` → `^.large /template/ Border#Knob, ^[Size=Large] /template/ Border#Knob` | `CornerRadius` | `10` | — | — |
+| [Choices.axaml](../../../src/Alder.Avalonia/Themes/Choices.axaml) | `BasedOn AlderSwitchTheme` → `^.small /template/ :is(PathIcon), ^[Size=Small] /template/ :is(PathIcon)` | `Width` | `8` | — | — |
+| [Choices.axaml](../../../src/Alder.Avalonia/Themes/Choices.axaml) | `BasedOn AlderSwitchTheme` → `^.small /template/ :is(PathIcon), ^[Size=Small] /template/ :is(PathIcon)` | `Height` | `8` | — | — |
+| [Choices.axaml](../../../src/Alder.Avalonia/Themes/Choices.axaml) | `BasedOn AlderSwitchTheme` → `^.large /template/ :is(PathIcon), ^[Size=Large] /template/ :is(PathIcon)` | `Width` | `12` | — | — |
+| [Choices.axaml](../../../src/Alder.Avalonia/Themes/Choices.axaml) | `BasedOn AlderSwitchTheme` → `^.large /template/ :is(PathIcon), ^[Size=Large] /template/ :is(PathIcon)` | `Height` | `12` | — | — |
+| [Choices.axaml](../../../src/Alder.Avalonia/Themes/Choices.axaml) | `BasedOn AlderSwitchTheme` → `^:checked /template/ :is(PathIcon)#OnGlyph` | `Opacity` | `1` | — | — |
+| [Choices.axaml](../../../src/Alder.Avalonia/Themes/Choices.axaml) | `BasedOn AlderSwitchTheme` → `^:checked /template/ :is(PathIcon)#OffGlyph` | `Opacity` | `0` | — | — |
+| [Choices.axaml](../../../src/Alder.Avalonia/Themes/Choices.axaml) | `BasedOn AlderSwitchTheme` → `^ /template/ :is(PathIcon)` | `Transitions` | `DoubleTransition Property=Opacity Duration=0:0:0.15` | — | — |
+| [Choices.axaml](../../../src/Alder.Avalonia/Themes/Choices.axaml) | `BasedOn AlderSwitchTheme` → `^:checked /template/ Border#Knob` | `Background` | `{DynamicResource AlderOnAccent}` | `#FCFCFC` | `#FCFCFC` |
+| [Choices.axaml](../../../src/Alder.Avalonia/Themes/Choices.axaml) | `BasedOn AlderSwitchTheme` → `^:checked /template/ Border#Knob` | `BoxShadow` | `0 0 5 0 #05000000, 0 2 10 0 #0F000000, 0 0 1 0 #4D000000` | — | — |
+| [Choices.axaml](../../../src/Alder.Avalonia/Themes/Choices.axaml) | `BasedOn AlderSwitchTheme` → `^:disabled` | `Opacity` | `0.5` | — | — |
+| [Choices.axaml](../../../src/Alder.Avalonia/Themes/Choices.axaml) | `BasedOn AlderSwitchTheme` → `^:disabled /template/ Border#Knob` | `Background` | `{DynamicResource AlderMuted}` | `#71717A` | `#9F9FA9` |
+| [Choices.axaml](../../../src/Alder.Avalonia/Themes/Choices.axaml) | `BasedOn AlderSwitchTheme` → `^:disabled /template/ Border#Knob` | `Opacity` | `0.4` | — | — |
+| [Choices.axaml](../../../src/Alder.Avalonia/Themes/Choices.axaml) | `BasedOn AlderSwitchTheme` → `^[(alder\|AlderMotion.Reduced)=True] /template/ alder\|SwitchTrack#Track,                      ^[(alder\|AlderMotion.Reduced)=True] /template/ :is(PathIcon)` | `Transitions` | `{x:Null}` | — | — |
+
+[Render a version-matched preview / 按实际版本构建预览](../appearance.md)
 
 ## Events / 事件
 

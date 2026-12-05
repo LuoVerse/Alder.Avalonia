@@ -25,3 +25,17 @@ Lays out its content and positions badge children without changing the content f
 [Theme](../../guides/theming.md) · [Motion](../../guides/motion.md) · [Feedback](../../guides/feedback.md) · [MVVM](../../guides/mvvm-integration.md)
 
 [主题](../../guides/theming.zh-CN.md) · [动效](../../guides/motion.zh-CN.md) · [反馈](../../guides/feedback.zh-CN.md) · [MVVM](../../guides/mvvm-integration.zh-CN.md)
+
+## Properties / 属性
+
+Defaults and binding modes come from Avalonia registration, before theme or style setters. A dash indicates no displayed registration value. / 默认值和绑定方向取自属性注册，主题和样式仍可能改变实际值。横线表示未列出注册值。
+
+| Property / 属性 | Type / 类型 | Access / 访问 | Default / 默认值 | Binding / 绑定 | Notes / 说明 |
+| --- | --- | --- | --- | --- | --- |
+| `Background` | `IBrush?` | Read/write | `null` | `OneWay` | — |
+
+## Appearance and motion / 外观与动效
+
+Implementation / 控件实现 · [AlderBadge.cs](../../../src/Alder.Avalonia/Controls/DataDisplay/AlderBadge.cs)
+
+[Render a version-matched preview / 按实际版本构建预览](../appearance.md)

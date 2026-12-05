@@ -255,7 +255,7 @@
               <alder:AlderTableColumn Key="net" Header="{DynamicResource GalleryText.DataGridNet}" Width="110" MinWidth="110" HorizontalContentAlignment="Right" x:DataType="vm:DataGridDemoRow" Binding="{CompiledBinding NetLabel}" />
               <alder:AlderTableColumn Key="paymentMethod" Header="{DynamicResource GalleryText.DataGridPaymentMethod}" Width="170" MinWidth="170" x:DataType="vm:DataGridDemoRow" Binding="{CompiledBinding Method}" />
               <alder:AlderTableColumn Key="region" Header="{DynamicResource GalleryText.DataGridRegion}" Width="130" MinWidth="130" x:DataType="vm:DataGridDemoRow" Binding="{CompiledBinding Region}" />
-              <alder:AlderTableColumn Key="description" Header="{DynamicResource GalleryText.DataGridDescription}" Width="240" MinWidth="240" x:DataType="vm:DataGridDemoRow" Binding="{CompiledBinding Role}" />
+              <alder:AlderTableColumn Key="description" Header="{DynamicResource GalleryText.DataGridDescription}" Width="Auto" MinWidth="120" x:DataType="vm:DataGridDemoRow" Binding="{CompiledBinding Role}" />
               <alder:AlderTableColumn Key="date" Header="{DynamicResource GalleryText.DataGridDate}" Width="120" MinWidth="120" x:DataType="vm:DataGridDemoRow" Binding="{CompiledBinding Date}" />
               <alder:AlderTableColumn Key="actions" Header="" Width="75" CanUserResize="False" HorizontalContentAlignment="Center" Pin="End" CellTheme="{StaticResource AlderDataGridActionsCellTheme}" CellTemplate="{StaticResource GridPaymentActions}" />
             </alder:AlderDataGrid>
@@ -345,8 +345,8 @@
         {
             Key = "description",
             Header = "Description",
-            Width = new GridLength(240),
-            MinWidth = 240,
+            Width = GridLength.Auto,
+            MinWidth = 120,
             Binding = CompiledBinding.Create((DataGridDemoRow row) => row.Role)
         });
         grid.Columns.Add(new AlderTableColumn

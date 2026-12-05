@@ -32,7 +32,15 @@ Defaults and binding modes come from Avalonia registration, before theme or styl
 
 | Property / 属性 | Type / 类型 | Access / 访问 | Default / 默认值 | Binding / 绑定 | Notes / 说明 |
 | --- | --- | --- | --- | --- | --- |
+| `Background` | `IBrush?` | Read/write | `null` | `OneWay` | — |
+| `BorderBrush` | `IBrush?` | Read/write | `null` | `OneWay` | — |
+| `BorderThickness` | `Thickness` | Read/write | — | `OneWay` | — |
 | `CloseLabel` | `string` | Read/write | `"Close"` | `OneWay` | Gets or sets the visible and accessible text of the close button. |
+| `CornerRadius` | `CornerRadius` | Read/write | — | `OneWay` | — |
+| `FontFamily` | `FontFamily` | Read/write | — | `OneWay` | — |
+| `FontSize` | `double` | Read/write | `12` | `OneWay` | — |
+| `FontWeight` | `FontWeight` | Read/write | `Normal` | `OneWay` | Values / 取值 `Thin`, `ExtraLight`, `UltraLight`, `Light`, `SemiLight`, `Normal`, `Regular`, `Medium`, `DemiBold`, `SemiBold`, `Bold`, `ExtraBold`, `UltraBold`, `Black`, `Heavy`, `Solid`, `ExtraBlack`, `UltraBlack`. |
+| `Foreground` | `IBrush?` | Read/write | — | `OneWay` | — |
 | `IsOpen` | `bool` | Read/write | `false` | `TwoWay` | Gets or sets whether the menu is open. Binds two-way by default. |
 | `ItemTemplate` | `IDataTemplate?` | Read/write | `null` | `OneWay` | — |
 | `Items` | `ItemCollection` | Read-only | — | — | — |
@@ -40,3 +48,34 @@ Defaults and binding modes come from Avalonia registration, before theme or styl
 | `ItemsSource` | `IEnumerable?` | Read/write | `null` | `OneWay` | — |
 | `OpenDuration` | `TimeSpan` | Read/write | `00:00:00.6000000` | `OneWay` | Gets or sets the duration of a full opening transition. Defaults to 600 ms. Zero opens immediately. A change applies on the next opening. The closing duration and reduced-motion behavior are independent. |
 | `OpenLabel` | `string` | Read/write | `"Open actions"` | `OneWay` | Gets or sets the accessible name of the trigger. |
+| `Padding` | `Thickness` | Read/write | — | `OneWay` | — |
+
+## Appearance and motion / 外观与动效
+
+Theme source / 主题源码 · [AlderTheme.axaml](../../../src/Alder.Avalonia/Themes/AlderTheme.axaml) · [RadialMenu.axaml](../../../src/Alder.Avalonia/Themes/RadialMenu.axaml)
+
+Implementation / 控件实现 · [AlderRadialMenu.cs](../../../src/Alder.Avalonia/Controls/Overlays/AlderRadialMenu.cs)
+
+The declarations below are theme inputs. Selectors identify variants, states, or template parts. Light and Dark show resolvable resource literals. / 下表为主题声明，选择器对应变体、交互状态或模板部件，深浅主题列给出可追溯的资源值。
+
+| Source / 来源 | Scope / 范围 | Property / 属性 | Declaration / 声明 | Light | Dark |
+| --- | --- | --- | --- | --- | --- |
+| [RadialMenu.axaml](../../../src/Alder.Avalonia/Themes/RadialMenu.axaml) | `Template #PART_Trigger` | `Theme` | `{StaticResource AlderRadialMenuHubTheme}` | — | — |
+| [RadialMenu.axaml](../../../src/Alder.Avalonia/Themes/RadialMenu.axaml) | `Template #PART_Surface` | `Height` | `364` | — | — |
+| [RadialMenu.axaml](../../../src/Alder.Avalonia/Themes/RadialMenu.axaml) | `Template #PART_Surface` | `Width` | `364` | — | — |
+| [RadialMenu.axaml](../../../src/Alder.Avalonia/Themes/RadialMenu.axaml) | `Template #PART_Tray` | `Background` | `{DynamicResource AlderRadialMenuTray}` | — | — |
+| [RadialMenu.axaml](../../../src/Alder.Avalonia/Themes/RadialMenu.axaml) | `Template #PART_Tray` | `BorderBrush` | `{DynamicResource AlderRadialMenuRim}` | `#D1D3D9` | `#38383F` |
+| [RadialMenu.axaml](../../../src/Alder.Avalonia/Themes/RadialMenu.axaml) | `Template #PART_Tray` | `BorderThickness` | `1` | — | — |
+| [RadialMenu.axaml](../../../src/Alder.Avalonia/Themes/RadialMenu.axaml) | `Template #PART_Tray` | `BoxShadow` | `{DynamicResource AlderToolbarShadow}` | `0 2 8 0 #0F000000, 0 -6 12 0 #08000000, 0 14 28 0 #14000000` | `0 10 20 0 #66000000, 0 4 12 0 #883A3A42, inset 0 0 1 0 #4DFFFFFF` |
+| [RadialMenu.axaml](../../../src/Alder.Avalonia/Themes/RadialMenu.axaml) | `Template #PART_Tray` | `CornerRadius` | `162` | — | — |
+| [RadialMenu.axaml](../../../src/Alder.Avalonia/Themes/RadialMenu.axaml) | `Template #PART_Tray` | `Height` | `324` | — | — |
+| [RadialMenu.axaml](../../../src/Alder.Avalonia/Themes/RadialMenu.axaml) | `Template #PART_Tray` | `Width` | `324` | — | — |
+| [RadialMenu.axaml](../../../src/Alder.Avalonia/Themes/RadialMenu.axaml) | `Template #PART_Close` | `Theme` | `{StaticResource AlderRadialMenuHubTheme}` | — | — |
+| [RadialMenu.axaml](../../../src/Alder.Avalonia/Themes/RadialMenu.axaml) | `Template #PART_CloseGlyph` | `Height` | `16` | — | — |
+| [RadialMenu.axaml](../../../src/Alder.Avalonia/Themes/RadialMenu.axaml) | `Template #PART_CloseGlyph` | `Width` | `16` | — | — |
+| [RadialMenu.axaml](../../../src/Alder.Avalonia/Themes/RadialMenu.axaml) | `Template #PART_CloseCaption` | `FontSize` | `11` | — | — |
+| [RadialMenu.axaml](../../../src/Alder.Avalonia/Themes/RadialMenu.axaml) | `Template #PART_CloseCaption` | `FontWeight` | `Medium` | — | — |
+| [RadialMenu.axaml](../../../src/Alder.Avalonia/Themes/RadialMenu.axaml) | `Template #PART_CloseCaption` | `Foreground` | `{DynamicResource AlderMuted}` | `#71717A` | `#9F9FA9` |
+| [RadialMenu.axaml](../../../src/Alder.Avalonia/Themes/RadialMenu.axaml) | `Template #PART_CloseCaption` | `Margin` | `5,0,5,9` | — | — |
+
+[Render a version-matched preview / 按实际版本构建预览](../appearance.md)

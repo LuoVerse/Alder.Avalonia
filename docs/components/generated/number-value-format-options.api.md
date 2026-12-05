@@ -42,9 +42,9 @@ Defaults and binding modes come from Avalonia registration, before theme or styl
 | `MinimumFractionDigits` | `int?` | Init | — | — | Sets the minimum number of fraction digits. |
 | `MinimumIntegerDigits` | `int` | Init | — | — | Sets the minimum number of integer digits. |
 | `MinimumSignificantDigits` | `int?` | Init | — | — | Sets the minimum number of significant digits. |
-| `Notation` | [`NumberValueNotation?`](../enums.md#numbervaluenotation) | Init | — | — | Overrides the notation supplied on the control. Values / 取值 `Standard`, `Compact`, `Scientific`, `Engineering`. |
-| `SignDisplay` | [`NumberValueSignDisplay?`](../enums.md#numbervaluesigndisplay) | Init | — | — | Overrides the sign display supplied on the control. Values / 取值 `Auto`, `Always`, `ExceptZero`, `Never`, `Negative`. |
-| `Style` | [`NumberValueStyle?`](../enums.md#numbervaluestyle) | Init | — | — | Overrides the style supplied on the control. Values / 取值 `Decimal`, `Currency`, `Percent`, `Unit`. |
+| `Notation` | [`NumberValueNotation?`](../enums.md#numbervaluenotation) | Init | — | — | Overrides the notation supplied on the control. Values / 取值 `Standard`, `Compact`, `Scientific`, `Engineering`, `null`. |
+| `SignDisplay` | [`NumberValueSignDisplay?`](../enums.md#numbervaluesigndisplay) | Init | — | — | Overrides the sign display supplied on the control. Values / 取值 `Auto`, `Always`, `ExceptZero`, `Never`, `Negative`, `null`. |
+| `Style` | [`NumberValueStyle?`](../enums.md#numbervaluestyle) | Init | — | — | Overrides the style supplied on the control. Values / 取值 `Decimal`, `Currency`, `Percent`, `Unit`, `null`. |
 | `Unit` | `string?` | Init | — | — | Overrides the unit supplied on the control. |
 | `UnitLabel` | `string?` | Init | — | — | Supplies a custom unit label, with any spacing the label requires. |
 | `UseGrouping` | `bool` | Init | — | — | Controls whether integer digits are grouped. |

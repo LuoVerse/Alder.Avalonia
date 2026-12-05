@@ -11,13 +11,11 @@ public sealed class SalashWindowViewModel : GalleryViewModel, IDialogContext
     public bool IsPasswordVisible { get => field; set => this.RaiseAndSetIfChanged(ref field, value); }
     public string? Error { get => field; private set => this.RaiseAndSetIfChanged(ref field, value); }
     public ICommand SignIn { get; }
-    public ICommand TogglePassword { get; }
     public event EventHandler<DialogResult>? RequestClose;
 
     public SalashWindowViewModel()
     {
         SignIn = ReactiveCommand.Create(CompleteSignIn);
-        TogglePassword = ReactiveCommand.Create(() => IsPasswordVisible = !IsPasswordVisible);
     }
 
     private void CompleteSignIn()

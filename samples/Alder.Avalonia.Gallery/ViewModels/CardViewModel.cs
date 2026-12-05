@@ -25,6 +25,8 @@ public sealed class CardViewModel : GalleryViewModel
         set => this.RaiseAndSetIfChanged(ref field, value);
     }
 
+    public IReadOnlyList<string> VisibilityOptions => [Text("TeamMembers"), Text("Everyone")];
+
     public bool BlurSurface
     {
         get => field;

@@ -30,8 +30,6 @@ Related scenarios
 
 [主题](../../guides/theming.zh-CN.md) · [动效](../../guides/motion.zh-CN.md) · [反馈](../../guides/feedback.zh-CN.md) · [MVVM](../../guides/mvvm-integration.zh-CN.md)
 
-Theme source / 主题源码 · [Resizable.axaml](../../../src/Alder.Avalonia/Themes/Resizable.axaml)
-
 [Typed templates and page commands](../../guides/template-bindings.md) · [模板类型与页面命令](../../guides/template-bindings.zh-CN.md)
 
 ## Properties / 属性
@@ -40,16 +38,40 @@ Defaults and binding modes come from Avalonia registration, before theme or styl
 
 | Property / 属性 | Type / 类型 | Access / 访问 | Default / 默认值 | Binding / 绑定 | Notes / 说明 |
 | --- | --- | --- | --- | --- | --- |
+| `Background` | `IBrush?` | Read/write | `null` | `OneWay` | — |
+| `BorderBrush` | `IBrush?` | Read/write | `null` | `OneWay` | — |
+| `BorderThickness` | `Thickness` | Read/write | — | `OneWay` | — |
 | `CollapsedSize` | `GridLength` | Read/write | — | `OneWay` | The size used while collapsed, expressed in DIPs or as a star percentage. |
 | `Content` | `object?` | Read/write | `null` | `OneWay` | — |
 | `ContentTemplate` | `IDataTemplate?` | Read/write | `null` | `OneWay` | The value supplied to `Content`. / 模板的数据类型与传给 `Content` 的对象一致。 |
+| `CornerRadius` | `CornerRadius` | Read/write | — | `OneWay` | — |
 | `DefaultSize` | `GridLength` | Read/write | — | `OneWay` | The initial size. An absolute value is in DIPs, a star value is a percentage, and Auto shares the remaining space. |
+| `FontFamily` | `FontFamily` | Read/write | — | `OneWay` | — |
+| `FontSize` | `double` | Read/write | `12` | `OneWay` | — |
+| `FontWeight` | `FontWeight` | Read/write | `Normal` | `OneWay` | Values / 取值 `Thin`, `ExtraLight`, `UltraLight`, `Light`, `SemiLight`, `Normal`, `Regular`, `Medium`, `DemiBold`, `SemiBold`, `Bold`, `ExtraBold`, `UltraBold`, `Black`, `Heavy`, `Solid`, `ExtraBlack`, `UltraBlack`. |
+| `Foreground` | `IBrush?` | Read/write | — | `OneWay` | — |
 | `GroupResizeBehavior` | [`ResizableGroupResizeBehavior`](../enums.md#resizablegroupresizebehavior) | Read/write | `PreserveRelativeSize` | `OneWay` | Controls whether interactive resizing stores a relative or an absolute size. Values / 取值 `PreserveRelativeSize`, `PreservePixelSize`. |
 | `IsCollapsed` | `bool` | Read/write | `false` | `TwoWay` | The current collapsed state. The last expanded size is retained while collapsed. |
 | `IsCollapsible` | `bool` | Read/write | `false` | `OneWay` | Allows shrinking past the minimum expanded size to CollapsedSize. |
 | `MaxSize` | `GridLength` | Read/write | — | `OneWay` | The maximum expanded size, expressed in DIPs or as a star percentage. Auto allows the full available space. |
 | `MinSize` | `GridLength` | Read/write | — | `OneWay` | The minimum expanded size, expressed in DIPs or as a star percentage. |
+| `Padding` | `Thickness` | Read/write | — | `OneWay` | — |
 | `Size` | `GridLength?` | Read/write | `null` | `TwoWay` | The requested expanded size. Dragging or using the keyboard writes the current size back to this binding. |
+
+## Appearance and motion / 外观与动效
+
+Theme source / 主题源码 · [AlderTheme.axaml](../../../src/Alder.Avalonia/Themes/AlderTheme.axaml) · [Resizable.axaml](../../../src/Alder.Avalonia/Themes/Resizable.axaml)
+
+Implementation / 控件实现 · [AlderResizablePanel.cs](../../../src/Alder.Avalonia/Controls/Layout/AlderResizablePanel.cs)
+
+The declarations below are theme inputs. Selectors identify variants, states, or template parts. Light and Dark show resolvable resource literals. / 下表为主题声明，选择器对应变体、交互状态或模板部件，深浅主题列给出可追溯的资源值。
+
+| Source / 来源 | Scope / 范围 | Property / 属性 | Declaration / 声明 | Light | Dark |
+| --- | --- | --- | --- | --- | --- |
+| [Resizable.axaml](../../../src/Alder.Avalonia/Themes/Resizable.axaml) | `Template #PART_ContentPresenter` | `Background` | `{TemplateBinding Background}` | — | — |
+| [Resizable.axaml](../../../src/Alder.Avalonia/Themes/Resizable.axaml) | `Template #PART_ContentPresenter` | `Padding` | `{TemplateBinding Padding}` | — | — |
+
+[Render a version-matched preview / 按实际版本构建预览](../appearance.md)
 
 ## Declared methods and constructors / 声明的方法与构造器
 

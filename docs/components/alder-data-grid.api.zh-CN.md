@@ -18,7 +18,7 @@
   <alder:AlderTableColumn Key="title" Header="Work item" Width="180" Pin="Start"
                          CanSort="True" x:DataType="vm:WorkItem"
                          Binding="{CompiledBinding Title}" />
-  <alder:AlderTableColumn Key="description" Header="Description" Width="300"
+  <alder:AlderTableColumn Key="description" Header="Description" Width="Auto"
                          x:DataType="vm:WorkItem" Binding="{CompiledBinding Description}" />
 </alder:AlderDataGrid>
 ~~~
@@ -40,6 +40,10 @@
 
 复核清单中的“已完成”属于业务记录。在列的 `CellTemplate` 中把 `AlderCheckBox.IsChecked` 或 `AlderSwitch.IsChecked` 双向绑定到行模型的布尔字段，从这些字段统计剩余数。表格的 `SelectedKeys` 用于选中记录和批量操作。验收时单独按方向键移动焦点，再用空格或鼠标切换复选框，只有实际修改字段才应改变计数。 [AXAML](../../samples/Alder.Avalonia.Scenarios/Views/EditableGridView.axaml) · [ViewModel](../../samples/Alder.Avalonia.Scenarios/ViewModels/EditableGridViewModel.cs)
 
+`Width="Auto"` 按表头和已测量的行内容调整列宽，并应用 `MinWidth` 和 `MaxWidth`。总宽超出视口时可横向滚动。表头和普通单元格默认居中，左右各留 6 DIP。[列宽与对齐](../guides/data-controls.zh-CN.md#列宽与对齐)
+
+设置固定 `RowHeight` 并开启 `Virtualized="True"` 时，可滚动网格会在原位复用行容器。Auto 列仍测量每个已生成行的内容，包括横向视口外的列。
+
 ## 验证
 
 检查网格内部滚动、排序请求到达应用，以及刷新后按原业务键保持选中。检查取消拖动和排序时的重排策略。
@@ -50,4 +54,4 @@
 
 [Editable grid / 可编辑表格 AXAML](../../samples/Alder.Avalonia.Scenarios/Views/EditableGridView.axaml) · [ViewModel](../../samples/Alder.Avalonia.Scenarios/ViewModels/EditableGridViewModel.cs) · [Run / 运行](../../samples/Alder.Avalonia.Scenarios/README.md)
 
-[完整属性、事件和命令参数](generated/alder-data-grid.api.md)
+[完整属性、事件和命令参数](generated/alder-data-grid.api.md) · [外观与动效](generated/alder-data-grid.api.md#appearance-and-motion--外观与动效)

@@ -26,28 +26,63 @@ An inline toolbar that reveals action labels on hover, focus or an initial touch
 
 [主题](../../guides/theming.zh-CN.md) · [动效](../../guides/motion.zh-CN.md) · [反馈](../../guides/feedback.zh-CN.md) · [MVVM](../../guides/mvvm-integration.zh-CN.md)
 
-Theme source / 主题源码 · [ExpandableActionBar.axaml](../../../src/Alder.Avalonia/Themes/ExpandableActionBar.axaml)
-
 ## Properties / 属性
 
 Defaults and binding modes come from Avalonia registration, before theme or style setters. A dash indicates no displayed registration value. / 默认值和绑定方向取自属性注册，主题和样式仍可能改变实际值。横线表示未列出注册值。
 
 | Property / 属性 | Type / 类型 | Access / 访问 | Default / 默认值 | Binding / 绑定 | Notes / 说明 |
 | --- | --- | --- | --- | --- | --- |
+| `Background` | `IBrush?` | Read/write | `null` | `OneWay` | — |
+| `BorderBrush` | `IBrush?` | Read/write | `null` | `OneWay` | — |
+| `BorderThickness` | `Thickness` | Read/write | — | `OneWay` | — |
 | `CollapseDelay` | `TimeSpan` | Read/write | `00:00:00.0900000` | `OneWay` | Gets or sets the time before the bar collapses when the pointer or focus leaves. |
+| `CornerRadius` | `CornerRadius` | Read/write | — | `OneWay` | — |
 | `ExpandOnFocus` | `bool` | Read/write | `true` | `OneWay` | Gets or sets whether tabbing into the bar reveals the labels. |
 | `ExpandOnHover` | `bool` | Read/write | `true` | `OneWay` | Gets or sets whether hovering or tapping a collapsed action reveals the labels. |
+| `FontFamily` | `FontFamily` | Read/write | — | `OneWay` | — |
+| `FontSize` | `double` | Read/write | `12` | `OneWay` | — |
+| `FontWeight` | `FontWeight` | Read/write | `Normal` | `OneWay` | Values / 取值 `Thin`, `ExtraLight`, `UltraLight`, `Light`, `SemiLight`, `Normal`, `Regular`, `Medium`, `DemiBold`, `SemiBold`, `Bold`, `ExtraBold`, `UltraBold`, `Black`, `Heavy`, `Solid`, `ExtraBlack`, `UltraBlack`. |
+| `Foreground` | `IBrush?` | Read/write | — | `OneWay` | — |
 | `HighlightBrush` | `IBrush?` | Read/write | `null` | `OneWay` | Gets or sets the brush behind the hovered or selected action. |
 | `IsExpanded` | `bool` | Read/write | `false` | `TwoWay` | Gets or sets whether action text is revealed. The default binding mode is two-way. |
 | `ItemTemplate` | `IDataTemplate?` | Read/write | `null` | `OneWay` | — |
 | `Items` | `ItemCollection` | Read-only | — | — | — |
 | `ItemsPanel` | `ITemplate<Panel?>` | Read/write | — | `OneWay` | — |
 | `ItemsSource` | `IEnumerable?` | Read/write | `null` | `OneWay` | — |
+| `Padding` | `Thickness` | Read/write | — | `OneWay` | — |
 | `SelectedIndex` | `int` | Read/write | — | `TwoWay` | — |
 | `SelectedItem` | `object?` | Read/write | — | `TwoWay` | — |
 | `SelectedValue` | `object?` | Read/write | `null` | `TwoWay` | — |
 | `Size` | [`AlderExpandableActionBarSize`](../enums.md#alderexpandableactionbarsize) | Read/write | `Medium` | `OneWay` | Gets or sets the size preset used by the track and its actions. Values / 取值 `Medium`, `Small`. |
 | `SurfaceBackdropBlurRadius` | `double` | Read/write | `0` | `OneWay` | The blur radius in DIPs behind the toolbar surface. Zero disables the effect. |
+
+## Appearance and motion / 外观与动效
+
+Theme source / 主题源码 · [AlderTheme.axaml](../../../src/Alder.Avalonia/Themes/AlderTheme.axaml) · [ExpandableActionBar.axaml](../../../src/Alder.Avalonia/Themes/ExpandableActionBar.axaml)
+
+Implementation / 控件实现 · [AlderExpandableActionBar.cs](../../../src/Alder.Avalonia/Controls/DataDisplay/AlderExpandableActionBar.cs)
+
+The declarations below are theme inputs. Selectors identify variants, states, or template parts. Light and Dark show resolvable resource literals. / 下表为主题声明，选择器对应变体、交互状态或模板部件，深浅主题列给出可追溯的资源值。
+
+| Source / 来源 | Scope / 范围 | Property / 属性 | Declaration / 声明 | Light | Dark |
+| --- | --- | --- | --- | --- | --- |
+| [ExpandableActionBar.axaml](../../../src/Alder.Avalonia/Themes/ExpandableActionBar.axaml) | Theme / 主题 | `CornerRadius` | `24` | — | — |
+| [ExpandableActionBar.axaml](../../../src/Alder.Avalonia/Themes/ExpandableActionBar.axaml) | Theme / 主题 | `Padding` | `6` | — | — |
+| [ExpandableActionBar.axaml](../../../src/Alder.Avalonia/Themes/ExpandableActionBar.axaml) | Theme / 主题 | `BorderThickness` | `1` | — | — |
+| [ExpandableActionBar.axaml](../../../src/Alder.Avalonia/Themes/ExpandableActionBar.axaml) | Theme / 主题 | `Background` | `{DynamicResource AlderSurface}` | `White` | `#18181B` |
+| [ExpandableActionBar.axaml](../../../src/Alder.Avalonia/Themes/ExpandableActionBar.axaml) | Theme / 主题 | `BorderBrush` | `{DynamicResource AlderBorder}` | `#DDDEE0` | `#28282C` |
+| [ExpandableActionBar.axaml](../../../src/Alder.Avalonia/Themes/ExpandableActionBar.axaml) | `Template #SurfaceBackdrop` | `CornerRadius` | `{TemplateBinding CornerRadius}` | — | — |
+| [ExpandableActionBar.axaml](../../../src/Alder.Avalonia/Themes/ExpandableActionBar.axaml) | `Template #PART_Surface` | `Background` | `{TemplateBinding Background}` | — | — |
+| [ExpandableActionBar.axaml](../../../src/Alder.Avalonia/Themes/ExpandableActionBar.axaml) | `Template #PART_Surface` | `BorderBrush` | `{TemplateBinding BorderBrush}` | — | — |
+| [ExpandableActionBar.axaml](../../../src/Alder.Avalonia/Themes/ExpandableActionBar.axaml) | `Template #PART_Surface` | `BorderThickness` | `{TemplateBinding BorderThickness}` | — | — |
+| [ExpandableActionBar.axaml](../../../src/Alder.Avalonia/Themes/ExpandableActionBar.axaml) | `Template #PART_Surface` | `BoxShadow` | `{DynamicResource AlderToolbarShadow}` | `0 2 8 0 #0F000000, 0 -6 12 0 #08000000, 0 14 28 0 #14000000` | `0 10 20 0 #66000000, 0 4 12 0 #883A3A42, inset 0 0 1 0 #4DFFFFFF` |
+| [ExpandableActionBar.axaml](../../../src/Alder.Avalonia/Themes/ExpandableActionBar.axaml) | `Template #PART_Surface` | `CornerRadius` | `{TemplateBinding CornerRadius}` | — | — |
+| [ExpandableActionBar.axaml](../../../src/Alder.Avalonia/Themes/ExpandableActionBar.axaml) | `Template #PART_Surface` | `Padding` | `{TemplateBinding Padding}` | — | — |
+| [ExpandableActionBar.axaml](../../../src/Alder.Avalonia/Themes/ExpandableActionBar.axaml) | `^:backdrop-blur` | `Background` | `{DynamicResource AlderToolbarBackdropTint}` | `#D9FFFFFF` | `#D918181B` |
+| [ExpandableActionBar.axaml](../../../src/Alder.Avalonia/Themes/ExpandableActionBar.axaml) | `^[Size=Small]` | `Padding` | `4` | — | — |
+| [ExpandableActionBar.axaml](../../../src/Alder.Avalonia/Themes/ExpandableActionBar.axaml) | `^[Size=Small]` | `CornerRadius` | `20` | — | — |
+
+[Render a version-matched preview / 按实际版本构建预览](../appearance.md)
 
 ## Events / 事件
 

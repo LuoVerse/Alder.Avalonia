@@ -91,6 +91,7 @@ public sealed class ToastHandle
     private readonly TaskCompletionSource<ToastCloseReason> completion = new(TaskCreationOptions.RunContinuationsAsynchronously);
     internal Action? Dismiss { get; set; }
     internal Func<ToastOptions, bool>? Update { get; set; }
+    internal Action? Closed { get; set; }
     /// <summary>A task that completes with the reason the toast closed.</summary>
     public Task<ToastCloseReason> Completion => completion.Task;
 
@@ -113,7 +114,8 @@ public sealed class ToastHandle
     {
         Dismiss = null;
         Update = null;
-        completion.TrySetResult(reason);
+        if (completion.TrySetResult(reason)) Closed?.Invoke();
+        Closed = null;
     }
 }
 
@@ -137,10 +139,7 @@ public static class Toast
     public static ToastHandle Show(ToastOptions options, Control? owner = null, string? hostId = null)
     {
         Dispatcher.UIThread.VerifyAccess();
-        var root = owner is not null
-            ? TopLevel.GetTopLevel(owner)
-            : Dialog.FindActiveWindow() ?? TopLevel.GetTopLevel(
-                (Application.Current?.ApplicationLifetime as ISingleViewApplicationLifetime)?.MainView);
+        var root = ResolveTopLevel(owner);
         var host = root is null ? null : ToastHost.Find(root, hostId);
         if (host is null && hostId is null && root is AlderWindow window)
             host = window.EnsureDefaultToastHost();
@@ -148,4 +147,9 @@ public static class Toast
             throw new InvalidOperationException("No ToastHost is registered for this window and host ID.");
         return host.Show(options);
     }
+
+    internal static TopLevel? ResolveTopLevel(Control? owner) => owner is not null
+        ? TopLevel.GetTopLevel(owner)
+        : Dialog.FindActiveWindow() ?? TopLevel.GetTopLevel(
+            (Application.Current?.ApplicationLifetime as ISingleViewApplicationLifetime)?.MainView);
 }

@@ -6,6 +6,12 @@
 
 Use `AlderAppLayout` to host `Sidebar`, `Navbar`, `Toolbar`, `Content`, `Aside`, and `Footer`. Organize sidebar items with `AlderSidebarGroup` and `AlderSidebarMenu`. Set `IsSearchEnabled` to enable search across the sidebar. Bind `AlderSidebar.SelectedItem` to the navigation model and use the selected item's route to open content.
 
+In the current theme, a titled `AlderSidebarGroup` adds an 8 DIP leading inset to its content in the expanded sidebar. The icon rail centers its rows. Each submenu level adds 16 DIP. `AlderSidebarMenu.GuideLines` defaults to `Hidden`. Set `GuideLines="Always"` to show the vertical guides or `GuideLines="Hover"` to show them on hover. [Sidebar Group API](../components/generated/alder-sidebar-group.api.md) · [Sidebar Menu API](../components/generated/alder-sidebar-menu.api.md)
+
+With `SidebarCollapse="Icon"`, clicking a collapsed branch opens its children beside the icon. A left sidebar opens the menu to the right. Choosing a child updates the same selection and leaves the rail collapsed. Press `Enter` on a focused branch to open its menu and `Escape` to close it. In an expanded sidebar, children open inline and move the following rows.
+
+The selected background slides between rows in the scrolling area, including across group gaps. The reduced-motion setting moves the indicator directly to its destination.
+
 Save the route key and separate sidebar preferences, such as whether the desktop sidebar was left open. Load the available routes before restoring the saved item. For an invalid route, open the application's default page. Let the compact layout determine whether the sidebar is initially expanded on mobile. [AppLayout example](../../samples/Alder.Avalonia.Gallery/Views/AppLayoutExample.axaml) · [Sidebar example](../../samples/Alder.Avalonia.Gallery/Views/SidebarExample.axaml) · [Navigation binding ViewModel](../../samples/Alder.Avalonia.Gallery/ViewModels/NavigationBindingViewModel.cs)
 
 | Control | Data and restoration |
@@ -13,6 +19,8 @@ Save the route key and separate sidebar preferences, such as whether the desktop
 | Tabs, Expandable Tabs, Morphing Tabs | Build tabs and content from models or templates and bind the current selection. Save a tab key and resolve it to the item or index after loading the tabs. [Tabs](../../samples/Alder.Avalonia.Gallery/Views/TabsExample.axaml) · [Expandable](../../samples/Alder.Avalonia.Gallery/Views/ExpandableTabsExample.axaml) · [Morphing](../../samples/Alder.Avalonia.Gallery/Views/MorphingTabsExample.axaml) |
 | Segment | Assign a stable `AlderSegmentItem.Key` and bind `SelectedKey` two-way. A saved key restores the same selection if the options are reordered. [Example](../../samples/Alder.Avalonia.Gallery/Views/SegmentExample.axaml) |
 | Stepper, Pagination | Derive the current step and completion states from the flow model. For pagination, use `CurrentPage` and `PageCount` and restore or reset the page number based on the new result count. [Stepper](../../samples/Alder.Avalonia.Gallery/Views/StepperExample.axaml) · [Pagination](../../samples/Alder.Avalonia.Gallery/Views/PaginationExample.axaml) |
+
+Pagination highlights the page indicated by `CurrentPage`. With the default `ActivePageVariant="Tertiary"`, the current page uses `AlderSoft` for its surface, `AlderSoftInk` for the label and `AlderSoftHoverTint` for interaction feedback. Other page buttons use Ghost with the `AlderNeutral` hover fill. These brushes resolve in both Light and Dark. The host supplies the records for the selected page. [Pagination API](../components/generated/alder-pagination.api.md) · [Theme source](../../src/Alder.Avalonia/Themes/Pagination.axaml)
 | Accordion, Disclosure | Compose headings, expandable items, and content. Associate expansion state with stable item keys where needed. [Accordion](../../samples/Alder.Avalonia.Gallery/Views/AccordionExample.axaml) · [Disclosure Group](../../samples/Alder.Avalonia.Gallery/Views/DisclosureGroupExample.axaml) |
 | Breadcrumbs, Navbar, Link | Generate navigation from the application's routes and current page. Use links or commands to navigate. [Breadcrumbs](../../samples/Alder.Avalonia.Gallery/Views/BreadcrumbsExample.axaml) · [Navbar](../../samples/Alder.Avalonia.Gallery/Views/NavbarExample.axaml) · [Link](../../samples/Alder.Avalonia.Gallery/Views/LinkExample.axaml) |
 
@@ -28,7 +36,11 @@ Place custom actions in `Items` or `ItemsSource`. They scroll between the theme 
 
 Use `AlderTabs Variant="Compact"` for a top document strip. Bind `ItemsSource` and two-way `SelectedItem`. Set `AlderTabItem.CanClose` on each container. `CloseTabCommand` receives the source item. `ReorderTabCommand` receives an `AlderTabReorderRequest`; move the item from `OldIndex` to `NewIndex` in the host collection. Reordering another header preserves the current document.
 
-Arrow keys switch pages, Alt with Left or Right reorders, and Delete closes an eligible tab. The selected header skips keyboard focus and keeps its selected appearance on hover. The close button has its own hit target. Overflow arrows appear at narrow widths, and reduced motion uses a fade. [Gallery example](../components/examples/tabs.md)
+The current neutral palette gives the strip and content panel separate surfaces. In Light theme, the strip is `#E9E9EC` and the selected tab and panel use `#F1F1F3`. In Dark theme, these colors are `#202024` and `#0C0C0F`. The panel color separates default cards from the page by surface color even when the card shadow is faint. Set `Background` to override the strip and `IndicatorBrush` to override the selected tab and panel together.
+
+Arrow keys switch pages, Alt with Left or Right reorders, and Delete closes an eligible tab. The selected header skips keyboard focus and keeps its selected appearance on hover. The close button has its own hit target. Overflow arrows appear at narrow widths.
+
+The selected outline slides between visible headers in 150 ms. When the previous header is outside the strip viewport, the outline appears at the clicked header on the first rendered frame. Selecting a fully visible header keeps the scroll position. The content crossfades with a short vertical movement. Reduced motion places the outline immediately and keeps the content fade. [Gallery example](../components/examples/tabs.md)
 
 ## Transitioning Content
 
@@ -140,6 +152,30 @@ static async Task<bool> ConfirmAsync(Control owner)
 | Context Menu, Popover, Bloom Menu | Use the trigger to provide the application context and bind each item's command and parameters. Use open state to control the current interaction. [Context Menu](../../samples/Alder.Avalonia.Gallery/Views/ContextMenuExample.axaml) · [Popover](../../samples/Alder.Avalonia.Gallery/Views/PopoverExample.axaml) · [Bloom Menu](../../samples/Alder.Avalonia.Gallery/Views/BloomMenuExample.axaml) |
 | Emoji Picker | Bind `SelectedEmoji` and supply a writable list of recent choices through `RecentEmojis`. Persist emoji strings and populate the list on reopen. [Example](../../samples/Alder.Avalonia.Gallery/Views/EmojiPickerExample.axaml) |
 | Toast, Tooltip, Hover Card | Show a toast based on an action's result. Use the current element and its data to populate tooltips and hover cards. [Toast](../../samples/Alder.Avalonia.Gallery/Views/ToastExample.axaml) · [Tooltip](../../samples/Alder.Avalonia.Gallery/Views/ToolTipExample.axaml) · [Hover Card](../../samples/Alder.Avalonia.Gallery/Views/HoverCardExample.axaml) |
+
+## Buttons
+
+Bind `Command` and `CommandParameter` for the action and `IsPending` for in-flight work. `AlderButton` starts with the Primary variant and the Horizontal layout. The horizontal button has a minimum height of 36 DIP in Medium and 32 DIP in Small. Set `Shape="Capsule"`, `Shape="Rounded"`, or `Shape="SmallRadius"` for 24, 12, or 6 DIP. Set `CornerRadius` directly to use a custom value.
+
+`Variant="Soft"` and `Variant="Solid"` use `Color`. Choose Neutral, Success, Info, Warning, or Error. Neutral is the default semantic color. The theme provides light and dark fills for rest, hover, and press, a visible keyboard focus ring, and neutral disabled colors. Primary and Danger continue to use the existing Alder brushes.
+
+For an icon-only Ghost button, set `IsIconOnly="True"` (or `Classes="icon"`) and choose a semantic `Color` to set the icon's foreground. Neutral and disabled buttons use the standard Ghost foreground. The surface stays transparent at rest and uses the usual neutral interaction fill. An icon control with its own explicit foreground keeps that brush.
+
+```axaml
+<alder:AlderButton Variant="Ghost" IsIconOnly="True" Color="Error"
+                   Icon="{StaticResource AlderIconTrash}" AutomationProperties.Name="Delete" />
+```
+
+Use `Layout="Vertical"` for an icon tile above a separate label. The tile measures 40, 48, or 56 DIP square in Small, Medium, or Large. Its default corner radius is 12 DIP. Capsule gives the tile a circular shape, and `CornerRadius` overrides the tile radius. The tile and the label share one command and one tab stop. During pending, the spinner takes the icon slot. A vertical button with no icon keeps its label and collapses its empty tile. Set `AutomationProperties.Name` when a button has no visible label. In a button group, set `Joined="False"` to space vertical items independently.
+
+```axaml
+<alder:AlderButton Layout="Vertical" Shape="Rounded"
+                   Variant="Soft" Color="Info" Size="Small"
+                   Icon="{StaticResource AlderIconInfo}" Content="View details"
+                   Command="{CompiledBinding ViewDetailsCommand}" />
+```
+
+[Button API](../components/generated/alder-button.api.md) · [Gallery examples](../components/examples/button.md)
 
 ## Radial Menu
 

@@ -30,8 +30,6 @@ Related scenarios
 
 [主题](../../guides/theming.zh-CN.md) · [动效](../../guides/motion.zh-CN.md) · [反馈](../../guides/feedback.zh-CN.md) · [MVVM](../../guides/mvvm-integration.zh-CN.md)
 
-Theme source / 主题源码 · [RadioButtonGroup.axaml](../../../src/Alder.Avalonia/Themes/RadioButtonGroup.axaml)
-
 [Typed templates and page commands](../../guides/template-bindings.md) · [模板类型与页面命令](../../guides/template-bindings.zh-CN.md)
 
 ## Properties / 属性
@@ -40,21 +38,103 @@ Defaults and binding modes come from Avalonia registration, before theme or styl
 
 | Property / 属性 | Type / 类型 | Access / 访问 | Default / 默认值 | Binding / 绑定 | Notes / 说明 |
 | --- | --- | --- | --- | --- | --- |
+| `Background` | `IBrush?` | Read/write | `null` | `OneWay` | — |
+| `BorderBrush` | `IBrush?` | Read/write | `null` | `OneWay` | — |
+| `BorderThickness` | `Thickness` | Read/write | — | `OneWay` | — |
 | `Command` | `ICommand?` | Read/write | `null` | `OneWay` | Command argument / 命令参数 `CommandParameter (object?)`. |
 | `CommandParameter` | `object?` | Read/write | `null` | `OneWay` | — |
 | `Content` | `object?` | Read/write | `null` | `OneWay` | — |
 | `ContentTemplate` | `IDataTemplate?` | Read/write | `null` | `OneWay` | The value supplied to `Content`. / 模板的数据类型与传给 `Content` 的对象一致。 |
+| `CornerRadius` | `CornerRadius` | Read/write | — | `OneWay` | — |
 | `Description` | `string?` | Read/write | `null` | `OneWay` | The optional description displayed below the radio card label. |
 | `Details` | `object?` | Read/write | `null` | `OneWay` | Optional content shown below the card description. |
 | `Feedback` | [`AlderPressableFeedback?`](alder-pressable-feedback.api.md) | Read/write | `null` | `OneWay` | Optional motion settings for this control's press and hover feedback. |
+| `FontFamily` | `FontFamily` | Read/write | — | `OneWay` | — |
+| `FontSize` | `double` | Read/write | `12` | `OneWay` | — |
+| `FontWeight` | `FontWeight` | Read/write | `Normal` | `OneWay` | Values / 取值 `Thin`, `ExtraLight`, `UltraLight`, `Light`, `SemiLight`, `Normal`, `Regular`, `Medium`, `DemiBold`, `SemiBold`, `Bold`, `ExtraBold`, `UltraBold`, `Black`, `Heavy`, `Solid`, `ExtraBlack`, `UltraBlack`. |
+| `Foreground` | `IBrush?` | Read/write | — | `OneWay` | — |
 | `Icon` | `object?` | Read/write | `null` | `OneWay` | The optional content displayed before the card label. |
 | `Indicator` | `object?` | Read/write | `null` | `OneWay` | The custom content shown at the top end of the card while selected. |
 | `IndicatorVerticalAlignment` | `VerticalAlignment` | Read/write | `Top` | `OneWay` | Aligns the selection indicator along the trailing edge of the card. Values / 取值 `Stretch`, `Top`, `Center`, `Bottom`. |
 | `IsChecked` | `bool?` | Read/write | `false` | `TwoWay` | — |
 | `IsRippleEnabled` | `bool` | Read/write | `false` | `OneWay` | Whether activating the card produces a clipped ripple. |
+| `Padding` | `Thickness` | Read/write | — | `OneWay` | — |
 | `SelectionBrush` | `IBrush?` | Read/write | `null` | `OneWay` | The brush used for the inset selection ring. |
 | `ShowIndicator` | `bool` | Read/write | `true` | `OneWay` | Whether to display the default or custom selection indicator. |
 | `Variant` | [`RadioButtonGroupItemVariant`](../enums.md#radiobuttongroupitemvariant) | Read/write | `Card` | `OneWay` | The layout used to present this option. Values / 取值 `Card`, `Inline`. |
+
+## Appearance and motion / 外观与动效
+
+Theme source / 主题源码 · [AlderTheme.axaml](../../../src/Alder.Avalonia/Themes/AlderTheme.axaml) · [RadioButtonGroup.axaml](../../../src/Alder.Avalonia/Themes/RadioButtonGroup.axaml)
+
+Implementation / 控件实现 · [AlderRadioButtonGroupItem.cs](../../../src/Alder.Avalonia/Controls/Forms/AlderRadioButtonGroupItem.cs)
+
+The declarations below are theme inputs. Selectors identify variants, states, or template parts. Light and Dark show resolvable resource literals. / 下表为主题声明，选择器对应变体、交互状态或模板部件，深浅主题列给出可追溯的资源值。
+
+| Source / 来源 | Scope / 范围 | Property / 属性 | Declaration / 声明 | Light | Dark |
+| --- | --- | --- | --- | --- | --- |
+| [RadioButtonGroup.axaml](../../../src/Alder.Avalonia/Themes/RadioButtonGroup.axaml) | Theme / 主题 | `Background` | `{DynamicResource AlderSurface}` | `White` | `#18181B` |
+| [RadioButtonGroup.axaml](../../../src/Alder.Avalonia/Themes/RadioButtonGroup.axaml) | Theme / 主题 | `Foreground` | `{DynamicResource AlderInk}` | `#18181B` | `#FCFCFC` |
+| [RadioButtonGroup.axaml](../../../src/Alder.Avalonia/Themes/RadioButtonGroup.axaml) | Theme / 主题 | `BorderBrush` | `{DynamicResource AlderBorder}` | `#DDDEE0` | `#28282C` |
+| [RadioButtonGroup.axaml](../../../src/Alder.Avalonia/Themes/RadioButtonGroup.axaml) | Theme / 主题 | `BorderThickness` | `1` | — | — |
+| [RadioButtonGroup.axaml](../../../src/Alder.Avalonia/Themes/RadioButtonGroup.axaml) | Theme / 主题 | `CornerRadius` | `16` | — | — |
+| [RadioButtonGroup.axaml](../../../src/Alder.Avalonia/Themes/RadioButtonGroup.axaml) | Theme / 主题 | `Padding` | `20,16` | — | — |
+| [RadioButtonGroup.axaml](../../../src/Alder.Avalonia/Themes/RadioButtonGroup.axaml) | Theme / 主题 | `FontSize` | `14` | — | — |
+| [RadioButtonGroup.axaml](../../../src/Alder.Avalonia/Themes/RadioButtonGroup.axaml) | Theme / 主题 | `FontWeight` | `Medium` | — | — |
+| [RadioButtonGroup.axaml](../../../src/Alder.Avalonia/Themes/RadioButtonGroup.axaml) | `Template #CardFace` | `Background` | `{TemplateBinding Background}` | — | — |
+| [RadioButtonGroup.axaml](../../../src/Alder.Avalonia/Themes/RadioButtonGroup.axaml) | `Template #CardFace` | `BorderBrush` | `{TemplateBinding BorderBrush}` | — | — |
+| [RadioButtonGroup.axaml](../../../src/Alder.Avalonia/Themes/RadioButtonGroup.axaml) | `Template #CardFace` | `BorderThickness` | `{TemplateBinding BorderThickness}` | — | — |
+| [RadioButtonGroup.axaml](../../../src/Alder.Avalonia/Themes/RadioButtonGroup.axaml) | `Template #CardFace` | `CornerRadius` | `{TemplateBinding CornerRadius}` | — | — |
+| [RadioButtonGroup.axaml](../../../src/Alder.Avalonia/Themes/RadioButtonGroup.axaml) | `Template #RippleClip` | `CornerRadius` | `{TemplateBinding CornerRadius}` | — | — |
+| [RadioButtonGroup.axaml](../../../src/Alder.Avalonia/Themes/RadioButtonGroup.axaml) | `Template #SelectionRing` | `BorderBrush` | `{TemplateBinding SelectionBrush}` | — | — |
+| [RadioButtonGroup.axaml](../../../src/Alder.Avalonia/Themes/RadioButtonGroup.axaml) | `Template #SelectionRing` | `BorderThickness` | `2` | — | — |
+| [RadioButtonGroup.axaml](../../../src/Alder.Avalonia/Themes/RadioButtonGroup.axaml) | `Template #SelectionRing` | `CornerRadius` | `{TemplateBinding CornerRadius}` | — | — |
+| [RadioButtonGroup.axaml](../../../src/Alder.Avalonia/Themes/RadioButtonGroup.axaml) | `Template #LeadingIcon` | `Height` | `24` | — | — |
+| [RadioButtonGroup.axaml](../../../src/Alder.Avalonia/Themes/RadioButtonGroup.axaml) | `Template #LeadingIcon` | `Margin` | `0,0,16,0` | — | — |
+| [RadioButtonGroup.axaml](../../../src/Alder.Avalonia/Themes/RadioButtonGroup.axaml) | `Template #LeadingIcon` | `Width` | `24` | — | — |
+| [RadioButtonGroup.axaml](../../../src/Alder.Avalonia/Themes/RadioButtonGroup.axaml) | `Template #PART_ContentPresenter` | `MinHeight` | `20` | — | — |
+| [RadioButtonGroup.axaml](../../../src/Alder.Avalonia/Themes/RadioButtonGroup.axaml) | `Template #CardDescription` | `FontSize` | `12` | — | — |
+| [RadioButtonGroup.axaml](../../../src/Alder.Avalonia/Themes/RadioButtonGroup.axaml) | `Template #CardDescription` | `Foreground` | `{DynamicResource AlderMuted}` | `#71717A` | `#9F9FA9` |
+| [RadioButtonGroup.axaml](../../../src/Alder.Avalonia/Themes/RadioButtonGroup.axaml) | `Template #IndicatorSlot` | `Margin` | `0,13,17,0` | — | — |
+| [RadioButtonGroup.axaml](../../../src/Alder.Avalonia/Themes/RadioButtonGroup.axaml) | `Template #RadioIndicator` | `Background` | `{DynamicResource AlderNeutral}` | `#EBEBEC` | `#27272A` |
+| [RadioButtonGroup.axaml](../../../src/Alder.Avalonia/Themes/RadioButtonGroup.axaml) | `Template #RadioIndicator` | `CornerRadius` | `8` | — | — |
+| [RadioButtonGroup.axaml](../../../src/Alder.Avalonia/Themes/RadioButtonGroup.axaml) | `Template #RadioIndicator` | `Height` | `16` | — | — |
+| [RadioButtonGroup.axaml](../../../src/Alder.Avalonia/Themes/RadioButtonGroup.axaml) | `Template #RadioIndicator` | `RenderTransform` | `scale(1)` | — | — |
+| [RadioButtonGroup.axaml](../../../src/Alder.Avalonia/Themes/RadioButtonGroup.axaml) | `Template #RadioIndicator` | `Width` | `16` | — | — |
+| [RadioButtonGroup.axaml](../../../src/Alder.Avalonia/Themes/RadioButtonGroup.axaml) | `Template #RadioIndicator` | `Transitions` | `BrushTransition Property=Background Duration=0:0:0.2 Easing=0,0,0.2,1 · TransformOperationsTransition Property=RenderTransform Duration=0:0:0.1 Easing=0.4,0,0.2,1` | — | — |
+| [RadioButtonGroup.axaml](../../../src/Alder.Avalonia/Themes/RadioButtonGroup.axaml) | `Template #RadioDot` | `Height` | `6` | — | — |
+| [RadioButtonGroup.axaml](../../../src/Alder.Avalonia/Themes/RadioButtonGroup.axaml) | `Template #RadioDot` | `Opacity` | `0` | — | — |
+| [RadioButtonGroup.axaml](../../../src/Alder.Avalonia/Themes/RadioButtonGroup.axaml) | `Template #RadioDot` | `RenderTransform` | `scale(0.5)` | — | — |
+| [RadioButtonGroup.axaml](../../../src/Alder.Avalonia/Themes/RadioButtonGroup.axaml) | `Template #RadioDot` | `Width` | `6` | — | — |
+| [RadioButtonGroup.axaml](../../../src/Alder.Avalonia/Themes/RadioButtonGroup.axaml) | `Template #RadioDot` | `Transitions` | `DoubleTransition Property=Opacity Duration=0:0:0.2 Easing=0,0,0.2,1 · TransformOperationsTransition Property=RenderTransform Duration=0:0:0.2 Easing=0,0,0.2,1` | — | — |
+| [RadioButtonGroup.axaml](../../../src/Alder.Avalonia/Themes/RadioButtonGroup.axaml) | `Template #CustomIndicator` | `Opacity` | `0` | — | — |
+| [RadioButtonGroup.axaml](../../../src/Alder.Avalonia/Themes/RadioButtonGroup.axaml) | `Template #CustomIndicator` | `Transitions` | `DoubleTransition Property=Opacity Duration=0:0:0.15 Easing=CubicEaseOut` | — | — |
+| [RadioButtonGroup.axaml](../../../src/Alder.Avalonia/Themes/RadioButtonGroup.axaml) | `^[ShowIndicator=True][IndicatorVerticalAlignment=Top] /template/ ContentPresenter#PART_ContentPresenter` | `Margin` | `0,0,20,0` | — | — |
+| [RadioButtonGroup.axaml](../../../src/Alder.Avalonia/Themes/RadioButtonGroup.axaml) | `^[IndicatorVerticalAlignment=Center] /template/ Panel#IndicatorSlot` | `Margin` | `0,0,16,0` | — | — |
+| [RadioButtonGroup.axaml](../../../src/Alder.Avalonia/Themes/RadioButtonGroup.axaml) | `^[IndicatorVerticalAlignment=Bottom] /template/ Panel#IndicatorSlot` | `Margin` | `0,0,17,13` | — | — |
+| [RadioButtonGroup.axaml](../../../src/Alder.Avalonia/Themes/RadioButtonGroup.axaml) | `^:checked /template/ ContentPresenter#CustomIndicator` | `Opacity` | `1` | — | — |
+| [RadioButtonGroup.axaml](../../../src/Alder.Avalonia/Themes/RadioButtonGroup.axaml) | `^[Variant=Card]:focus-visible:not(:disabled) /template/ Border#CardFace` | `Background` | `{DynamicResource AlderNeutralHover}` | `#E1E1E2` | `#2E2E31` |
+| [RadioButtonGroup.axaml](../../../src/Alder.Avalonia/Themes/RadioButtonGroup.axaml) | `^[Variant=Inline]:focus-visible:not(:disabled) /template/ Border#CardFace` | `Background` | `{DynamicResource AlderNeutralHover}` | `#E1E1E2` | `#2E2E31` |
+| [RadioButtonGroup.axaml](../../../src/Alder.Avalonia/Themes/RadioButtonGroup.axaml) | `^.alder-invalid /template/ Border#CardFace` | `BorderBrush` | `{DynamicResource AlderDanger}` | `#FF383C` | `#DB3B3E` |
+| [RadioButtonGroup.axaml](../../../src/Alder.Avalonia/Themes/RadioButtonGroup.axaml) | `^:checked /template/ Border#RadioIndicator` | `Background` | `{CompiledBinding SelectionBrush, RelativeSource={RelativeSource TemplatedParent}}` | — | — |
+| [RadioButtonGroup.axaml](../../../src/Alder.Avalonia/Themes/RadioButtonGroup.axaml) | `^:checked /template/ Ellipse#RadioDot` | `Opacity` | `1` | — | — |
+| [RadioButtonGroup.axaml](../../../src/Alder.Avalonia/Themes/RadioButtonGroup.axaml) | `^:checked /template/ Ellipse#RadioDot` | `RenderTransform` | `scale(1)` | — | — |
+| [RadioButtonGroup.axaml](../../../src/Alder.Avalonia/Themes/RadioButtonGroup.axaml) | `^:pressed /template/ Border#RadioIndicator` | `RenderTransform` | `scale(0.95)` | — | — |
+| [RadioButtonGroup.axaml](../../../src/Alder.Avalonia/Themes/RadioButtonGroup.axaml) | `^[Variant=Inline]` | `Padding` | `32,6,8,6` | — | — |
+| [RadioButtonGroup.axaml](../../../src/Alder.Avalonia/Themes/RadioButtonGroup.axaml) | `^[Variant=Inline]` | `BorderThickness` | `0` | — | — |
+| [RadioButtonGroup.axaml](../../../src/Alder.Avalonia/Themes/RadioButtonGroup.axaml) | `^[Variant=Inline]` | `CornerRadius` | `8` | — | — |
+| [RadioButtonGroup.axaml](../../../src/Alder.Avalonia/Themes/RadioButtonGroup.axaml) | `^[Variant=Inline]` | `FontWeight` | `Normal` | — | — |
+| [RadioButtonGroup.axaml](../../../src/Alder.Avalonia/Themes/RadioButtonGroup.axaml) | `^[Variant=Inline]` | `Background` | `Transparent` | — | — |
+| [RadioButtonGroup.axaml](../../../src/Alder.Avalonia/Themes/RadioButtonGroup.axaml) | `^[Variant=Inline][ShowIndicator=False]` | `Padding` | `8,6` | — | — |
+| [RadioButtonGroup.axaml](../../../src/Alder.Avalonia/Themes/RadioButtonGroup.axaml) | `^[Variant=Inline]:pointerover, ^[Variant=Inline]:checked` | `Background` | `{DynamicResource AlderSurfaceSecondary}` | `#EFEFF0` | `#232325` |
+| [RadioButtonGroup.axaml](../../../src/Alder.Avalonia/Themes/RadioButtonGroup.axaml) | `^[Variant=Inline] /template/ Panel#IndicatorSlot` | `Margin` | `8,8,0,0` | — | — |
+| [RadioButtonGroup.axaml](../../../src/Alder.Avalonia/Themes/RadioButtonGroup.axaml) | `^[Variant=Inline] /template/ ContentPresenter#PART_ContentPresenter` | `Margin` | `0` | — | — |
+| [RadioButtonGroup.axaml](../../../src/Alder.Avalonia/Themes/RadioButtonGroup.axaml) | `^[Variant=Inline] /template/ TextBlock#CardDescription` | `FontWeight` | `Normal` | — | — |
+| [RadioButtonGroup.axaml](../../../src/Alder.Avalonia/Themes/RadioButtonGroup.axaml) | `^:disabled` | `Opacity` | `.5` | — | — |
+| [RadioButtonGroup.axaml](../../../src/Alder.Avalonia/Themes/RadioButtonGroup.axaml) | `^[(alder\|AlderMotion.Reduced)=True] /template/ Border#RadioIndicator,                      ^[(alder\|AlderMotion.Reduced)=True] /template/ Ellipse#RadioDot,                      ^[(alder\|AlderMotion.Reduced)=True] /template/ ContentPresenter#CustomIndicator` | `Transitions` | `{x:Null}` | — | — |
+| [RadioButtonGroup.axaml](../../../src/Alder.Avalonia/Themes/RadioButtonGroup.axaml) | `^[(alder\|AlderMotion.Reduced)=True]:pressed /template/ Border#RadioIndicator` | `RenderTransform` | `scale(1)` | — | — |
+
+[Render a version-matched preview / 按实际版本构建预览](../appearance.md)
 
 ## Events / 事件
 

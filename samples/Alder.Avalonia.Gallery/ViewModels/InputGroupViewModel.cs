@@ -13,18 +13,6 @@ public sealed class InputGroupViewModel : GalleryViewModel
         set => this.RaiseAndSetIfChanged(ref field, value);
     } = "alder.example";
 
-    public bool IsPasswordVisible
-    {
-        get => field;
-        private set
-        {
-            this.RaiseAndSetIfChanged(ref field, value);
-            this.RaisePropertyChanged(nameof(PasswordMask));
-        }
-    }
-
-    public char PasswordMask => IsPasswordVisible ? '\0' : '•';
-
     public string? Email
     {
         get => field;
@@ -59,14 +47,6 @@ public sealed class InputGroupViewModel : GalleryViewModel
         }
     }
 
-    public string CopyStatus => Display(CopyStatusMessage);
-
-    private GalleryMessage CopyStatusMessage
-    {
-        get => field;
-        set => this.RaiseAndSetIfChanged(ref field, value, nameof(CopyStatus));
-    } = "";
-
     public string FeedbackStatus => Display(FeedbackStatusMessage);
 
     private GalleryMessage FeedbackStatusMessage
@@ -80,14 +60,10 @@ public sealed class InputGroupViewModel : GalleryViewModel
     public bool IsFeedbackInvalid => Feedback?.Length > 500;
     public string FeedbackCount => $"{Feedback?.Length ?? 0}/500";
 
-    public void TogglePassword() => IsPasswordVisible = !IsPasswordVisible;
-
     public void SendFeedback()
     {
         if (string.IsNullOrWhiteSpace(Feedback) || IsFeedbackInvalid) return;
         Feedback = null;
         FeedbackStatusMessage = "FeedbackSubmitted";
     }
-
-    public void ReportCopy(bool success) => CopyStatusMessage = success ? "WebsiteCopied" : "ClipboardIsUnavailable";
 }

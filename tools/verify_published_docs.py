@@ -4,6 +4,7 @@ import argparse
 from io import BytesIO
 import json
 import posixpath
+from pathlib import PurePosixPath
 import re
 import time
 from urllib.error import HTTPError, URLError
@@ -12,7 +13,7 @@ from urllib.request import urlopen
 from zipfile import ZipFile
 
 
-from alder_theme_sources import theme_documents
+from alder_theme_sources import IMPLEMENTATION_DIRS, appearance_source_digest, declared_appearance_digest, theme_documents
 
 
 def fetch(url):
@@ -34,7 +35,8 @@ def verify(base, version):
         contents = fetch(index).decode()
         _, metadata = follow(index, contents, "docs/source.json")
         expected = version if prefix else None
-        if json.loads(metadata)["packageVersion"] != expected:
+        source_metadata = json.loads(metadata)
+        if source_metadata["packageVersion"] != expected:
             raise ValueError(f"Wrong package version at {index}")
         api, listing = follow(index, contents, "docs/components/index.md")
         component, usage = follow(api, listing, "alder-workflow-editor.api.md")
@@ -48,6 +50,14 @@ def verify(base, version):
         map_example, sources = follow(examples, names, "examples/map.md")
         follow(map_example, sources, "TigerCityMaps.json")
         themes, sources = follow(index, contents, "docs/components/themes.md")
+        if declared_appearance_digest(sources) != source_metadata.get("appearanceSha256"):
+            raise ValueError(f"Appearance source fingerprint differs at {themes}")
+        if source_metadata.get("appearanceSha256"):
+            follow(index, contents, "docs/components/appearance.md")
+            tabs, reference = follow(api, listing, "alder-tabs.api.md")
+            follow(tabs, reference, "Themes/Tabs.axaml")
+            follow(tabs, reference, "AlderTabs.CompactContent.cs")
+            follow(tabs, reference.partition("## Properties / 属性")[2], "enums.md#aldertabsvariant")
         _, table_theme = follow(themes, sources, "Themes/Tables.axaml")
         if "AlderTableRowHover" not in table_theme or "AlderMotion.Reduced" not in table_theme:
             raise ValueError(f"Missing table hover or motion source at {themes}")
@@ -62,8 +72,18 @@ def verify(base, version):
 
 
 def verify_bundle(bundle):
-    theme_documents(lambda path: bundle.read(str(path)))
+    def read(path):
+        return bundle.read(str(path))
+
+    themes = theme_documents(read)
     members = set(bundle.namelist())
+    metadata = json.loads(bundle.read("docs/source.json"))
+    if appearance_digest := metadata.get("appearanceSha256"):
+        controls = [path for name in members if (path := PurePosixPath(name)).suffix == ".cs"
+                    and any(folder in path.parents for folder in IMPLEMENTATION_DIRS)]
+        if (declared_appearance_digest(bundle.read("docs/components/themes.md").decode()) != appearance_digest or
+                appearance_source_digest([*themes, *controls], read) != appearance_digest):
+            raise ValueError("Offline archive appearance sources differ from published metadata.")
     for page in members:
         if not page.endswith(".md") and page != "llms.txt":
             continue

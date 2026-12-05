@@ -1,6 +1,7 @@
 using Avalonia;
 using Avalonia.Animation.Easings;
 using Avalonia.Controls;
+using Avalonia.Controls.Presenters;
 using Avalonia.Controls.Primitives;
 using Avalonia.Input;
 using Avalonia.Interactivity;
@@ -75,7 +76,7 @@ public sealed partial class AlderTabs : TabControl
     public AlderTabAlignment HeaderAlignment { get => GetValue(HeaderAlignmentProperty); set => SetValue(HeaderAlignmentProperty, value); }
     /// <summary>Whether the headers share the available tab strip width.</summary>
     public bool FillTabStrip { get => GetValue(FillTabStripProperty); set => SetValue(FillTabStripProperty, value); }
-    /// <summary>An optional brush for the active tab indicator.</summary>
+    /// <summary>The active tab indicator brush. Compact tabs also use it for the content background.</summary>
     public IBrush? IndicatorBrush { get => GetValue(IndicatorBrushProperty); set => SetValue(IndicatorBrushProperty, value); }
 
     /// <summary>Gets the per-tab separator override. Null uses the tab strip's setting.</summary>
@@ -225,16 +226,15 @@ public sealed partial class AlderTabs : TabControl
         double last = first + (IsVertical ? tab.Bounds.Height : tab.Bounds.Width);
         double viewport = IsVertical ? viewer.Viewport.Height : viewer.Viewport.Width;
         double delta = first < 0 ? first : Math.Max(0, last - viewport);
+        if (viewport <= 0 || Math.Abs(delta) <= .5) return;
+
         // Keep the outer shoulder visible when revealing either end of the compact strip.
         if (UsesCompact && SelectedIndex == 0)
             delta = -viewer.Offset.X;
         else if (UsesCompact && SelectedIndex == ItemCount - 1)
             delta = viewer.ScrollBarMaximum.X - viewer.Offset.X;
-        if (viewport > 0 && Math.Abs(delta) > .5)
-        {
-            var offset = IsVertical ? new Vector(0, delta) : new Vector(delta, 0);
-            viewer.SetCurrentValue(ScrollViewer.OffsetProperty, viewer.Offset + offset);
-        }
+        var offset = IsVertical ? new Vector(0, delta) : new Vector(delta, 0);
+        viewer.SetCurrentValue(ScrollViewer.OffsetProperty, viewer.Offset + offset);
     }
 
     /// <inheritdoc />
@@ -386,12 +386,23 @@ internal sealed class AlderTabHeadersPanel : StackPanel
 // Arranges the indicator and the tab headers in the same scrollable coordinate space.
 internal sealed class AlderTabStrip : Panel
 {
-    private static readonly SplineEasing CompactEase = new(.2, .8, .2, 1);
+    private static readonly TimeSpan CompactDuration = TimeSpan.FromMilliseconds(150);
+    private static readonly SplineEasing CompactEase = new(.16, 1, .3, 1);
     private Rect lastIndicator;
     private TabItem? lastTab;
     private AlderTabsVariant lastVariant;
     private bool lastVertical;
     private bool lastReduced;
+
+    public AlderTabStrip() => AddHandler(RequestBringIntoViewEvent, OnBringIntoView);
+
+    private void OnBringIntoView(object? sender, RequestBringIntoViewEventArgs e)
+    {
+        // Compact moves focus to the strip after selection. Only the selected header
+        // needs revealing, which AlderTabs handles after arranging the strip.
+        if (ReferenceEquals(e.TargetObject, this) && TemplatedParent is AlderTabs { UsesCompact: true })
+            e.Handled = true;
+    }
 
     protected override Size MeasureOverride(Size availableSize)
     {
@@ -431,19 +442,29 @@ internal sealed class AlderTabStrip : Panel
 
         bool reduced = AlderMotion.GetReduced(owner);
         bool move = !reduced && tab != lastTab && lastIndicator.Width > 0 && bounds.Width > 0 &&
-                    lastVariant == owner.Variant && lastVertical == owner.IsVertical;
+                    lastVariant == owner.Variant && lastVertical == owner.IsVertical &&
+                    (!owner.UsesCompact || CanSlideWithinViewport(lastIndicator, bounds));
         if (bounds != lastIndicator || reduced != lastReduced)
         {
             indicator.Arrange(bounds);
             if (ElementComposition.GetElementVisual(indicator) is { } visual)
             {
                 if (move && owner.UsesCompact)
-                    OverlayMotion.MoveBetween(visual, lastIndicator, bounds, TimeSpan.FromMilliseconds(210), CompactEase);
+                    OverlayMotion.MoveBetween(visual, lastIndicator, bounds, CompactDuration, CompactEase);
                 else if (move) OverlayMotion.MoveBetween(visual, lastIndicator, bounds);
                 else
                 {
                     visual.StopAnimation(nameof(CompositionVisual.Translation));
                     visual.StopAnimation(nameof(CompositionVisual.Scale));
+                    if (owner.UsesCompact)
+                    {
+                        // An interrupted animation can leave the compositor at an intermediate
+                        // transform even when the client already holds the resting values.
+                        // Mark both properties for serialization in this commit.
+                        visual.Translation = new Vector3D(1, 0, 0);
+                        visual.Scale = default;
+                        visual.Scale = new Vector3D(1, 1, 1);
+                    }
                     visual.Translation = default;
                 }
             }
@@ -454,5 +475,13 @@ internal sealed class AlderTabStrip : Panel
         lastVertical = owner.IsVertical;
         lastReduced = reduced;
         return finalSize;
+    }
+
+    private bool CanSlideWithinViewport(Rect from, Rect to)
+    {
+        if (this.GetVisualParent() is not ScrollContentPresenter viewport ||
+            viewport.TranslatePoint(default, this) is not { } origin) return false;
+        var visible = new Rect(origin, viewport.Bounds.Size);
+        return visible.Intersects(from) && visible.Intersects(to);
     }
 }

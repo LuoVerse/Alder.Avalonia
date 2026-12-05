@@ -874,11 +874,11 @@ public class Interactions
     }
 
     [AvaloniaFact]
-    public void AutocompleteLetsTagsWrapAndRemoveOnlyTheirOwnSelectedItem()
+    public void AutocompleteScrollsTagsInOneRowAndRemovesOnlyTheirOwnSelectedItem()
     {
         var autocomplete = new AlderAutocomplete
         {
-            ItemsSource = new[] { "New Hampshire", "North Carolina", "Washington" },
+            ItemsSource = new[] { "Delaware", "Virginia", "Washington" },
             SelectionMode = SelectionMode.Multiple,
             ShowSelectionTags = true,
             ShowClearButton = false,
@@ -887,25 +887,61 @@ public class Interactions
         AlderMotion.SetReduced(autocomplete, true);
         var window = Show(autocomplete);
         var trigger = autocomplete.GetVisualDescendants().OfType<Button>().Single(x => x.Name == "PART_Trigger");
-        var wrap = autocomplete.GetVisualDescendants().OfType<WrapPanel>().Single(x => x.Name == "PART_SelectionTags");
+        var scroll = autocomplete.GetVisualDescendants().OfType<AlderScrollViewer>().Single(x => x.Name == "PART_SelectionScroll");
         Assert.Equal(36, trigger.Bounds.Height);
+        Assert.False(scroll.IsEffectivelyVisible);
 
         autocomplete.SelectedItems!.Add(autocomplete.Items[0]);
+        window.UpdateLayout();
+        var scrollbar = scroll.GetVisualDescendants().OfType<AlderScrollBar>().Single(bar => bar.Orientation == Orientation.Horizontal);
+        Assert.False(scrollbar.IsEffectivelyVisible);
+
         autocomplete.SelectedItems!.Add(autocomplete.Items[1]);
         window.UpdateLayout();
-        Assert.True(trigger.Bounds.Height > 36);
-        Assert.Equal(2, wrap.Children.Count);
+        var tags = scroll.GetVisualDescendants().OfType<StackPanel>().Single(x => x.Name == "PART_SelectionTags");
+        Assert.Equal(36, trigger.Bounds.Height);
+        Assert.Equal(2, tags.Children.Count);
+        Assert.Equal(tags.Children[0].Bounds.Y, tags.Children[1].Bounds.Y);
+        Assert.True(scroll.Extent.Width > scroll.Viewport.Width);
+        var viewport = scroll.GetVisualDescendants().OfType<ScrollContentPresenter>().Single();
+        Assert.True(scrollbar.IsVisible);
+        Assert.True(scrollbar.TranslatePoint(default, scroll)!.Value.Y >=
+                    viewport.TranslatePoint(new Point(0, viewport.Bounds.Height), scroll)!.Value.Y + 1);
+        Assert.Equal(7, scrollbar.Bounds.Height);
+        Assert.Equal(trigger.Bounds.Height, scrollbar.TranslatePoint(new Point(0, scrollbar.Bounds.Height), trigger)!.Value.Y);
+        Assert.Equal(trigger.Bounds.Height / 2, tags.TranslatePoint(new Rect(tags.Bounds.Size).Center, trigger)!.Value.Y, 1);
 
-        var remove = wrap.GetVisualDescendants().OfType<Button>().First();
+        var narrowWidth = autocomplete.Width;
+        autocomplete.Width += scroll.ScrollBarMaximum.X;
+        window.UpdateLayout();
+        Assert.Equal(scroll.Extent.Width, scroll.Viewport.Width);
+        Assert.False(scrollbar.IsEffectivelyVisible);
+        autocomplete.Width = narrowWidth;
+        window.UpdateLayout();
+        Assert.True(scrollbar.IsEffectivelyVisible);
+
+        window.MouseWheel(viewport.TranslatePoint(new Rect(viewport.Bounds.Size).Center, window)!.Value, new Vector(-1, 0));
+        window.UpdateLayout();
+        Assert.True(scroll.Offset.X > 0);
+        Assert.False(autocomplete.IsDropDownOpen);
+        scroll.Offset = new Vector(12, 0);
+        Dispatcher.UIThread.RunJobs();
+        window.UpdateLayout();
+
+        var remove = tags.GetVisualDescendants().OfType<Button>().First();
         var location = remove.TranslatePoint(new Rect(remove.Bounds.Size).Center, window)!.Value;
+        window.MouseMove(location);
         window.MouseDown(location, MouseButton.Left);
         window.MouseUp(location, MouseButton.Left);
         Dispatcher.UIThread.RunJobs();
 
         Assert.Single(autocomplete.SelectedItems!);
-        Assert.Equal("North Carolina", autocomplete.SelectionText);
+        Assert.Equal("Virginia", autocomplete.SelectionText);
         Assert.False(autocomplete.IsDropDownOpen);
-        var remaining = Assert.Single(wrap.GetVisualDescendants().OfType<Button>());
+        window.UpdateLayout();
+        Assert.False(scrollbar.IsVisible);
+        Assert.Equal(trigger.Bounds.Height / 2, tags.TranslatePoint(new Rect(tags.Bounds.Size).Center, trigger)!.Value.Y, 1);
+        var remaining = Assert.Single(tags.GetVisualDescendants().OfType<Button>());
         Assert.True(trigger.IsFocused);
         Assert.DoesNotContain(":focus-visible", trigger.Classes);
         Assert.DoesNotContain(":focus-visible", remaining.Classes);
@@ -918,6 +954,37 @@ public class Interactions
         Assert.True(trigger.IsFocused);
         Assert.Contains(":focus-visible", trigger.Classes);
         window.Close();
+    }
+
+    [AvaloniaFact]
+    public void AutocompleteScrollsMultipleSelectionTextAndKeepsClearButtonOutsideViewport()
+    {
+        var autocomplete = new AlderAutocomplete
+        {
+            ItemsSource = new[] { "New Hampshire", "North Carolina", "Washington" },
+            SelectionMode = SelectionMode.Multiple,
+            Width = 160
+        };
+        var window = Show(autocomplete);
+        try
+        {
+            foreach (var item in autocomplete.Items) autocomplete.SelectedItems!.Add(item);
+            window.UpdateLayout();
+
+            var trigger = autocomplete.GetVisualDescendants().OfType<Button>().Single(x => x.Name == "PART_Trigger");
+            var clear = autocomplete.GetVisualDescendants().OfType<Button>().Single(x => x.Name == "PART_Clear");
+            var scroll = autocomplete.GetVisualDescendants().OfType<AlderScrollViewer>().Single(x => x.Name == "PART_SelectionScroll");
+            var summary = scroll.GetVisualDescendants().OfType<TextBlock>().Single(x => x.Name == "MultipleSelectionText");
+            Assert.Equal(autocomplete.SelectionText, summary.Text);
+            Assert.True(summary.IsEffectivelyVisible);
+            Assert.True(clear.IsEffectivelyVisible);
+            Assert.True(scroll.Extent.Width > scroll.Viewport.Width);
+            Assert.True(scroll.TranslatePoint(new Point(scroll.Bounds.Width, 0), window)!.Value.X <=
+                        clear.TranslatePoint(default, window)!.Value.X);
+            Assert.Equal(36, trigger.Bounds.Height);
+            Assert.Equal(trigger.Bounds.Height / 2, summary.TranslatePoint(new Rect(summary.Bounds.Size).Center, trigger)!.Value.Y, 1);
+        }
+        finally { window.Close(); }
     }
 
     [AvaloniaFact]
@@ -945,7 +1012,7 @@ public class Interactions
 
             var search = window.GetVisualDescendants().OfType<AlderSearchField>().Single();
             var trigger = autocomplete.GetVisualDescendants().OfType<Button>().Single(x => x.Name == "PART_Trigger");
-            var tags = autocomplete.GetVisualDescendants().OfType<WrapPanel>().Single(x => x.Name == "PART_SelectionTags");
+            var tags = autocomplete.GetVisualDescendants().OfType<StackPanel>().Single(x => x.Name == "PART_SelectionTags");
             var remove = tags.GetVisualDescendants().OfType<AlderButton>().First();
             Assert.True(search.Focus(NavigationMethod.Tab));
             Assert.True(remove.Focus(NavigationMethod.Tab));
@@ -2073,6 +2140,53 @@ public class Interactions
             Assert.Equal(40, glyph.Width);
             Assert.Equal(20, glyph.Height);
         }
+    }
+
+    [AvaloniaFact]
+    public void IconOnlyGhostButtonUsesThemeSemanticInkAndRespectsExplicitForeground()
+    {
+        var geometry = Geometry.Parse("M0 0H16V16H0Z");
+        var button = new AlderButton { Variant = ButtonVariant.Ghost, IsIconOnly = true, Icon = geometry };
+        var nativeIcon = new PathIcon { Data = geometry };
+        var classButton = new AlderButton { Variant = ButtonVariant.Ghost, Color = ButtonColor.Info, Icon = nativeIcon };
+        classButton.Classes.Add("icon");
+        var labelButton = new AlderButton { Variant = ButtonVariant.Ghost, Color = ButtonColor.Error, Content = "Remove" };
+        var panel = new StackPanel { Children = { button, classButton, labelButton } };
+        var window = Show(panel);
+        try
+        {
+            var vector = Assert.Single(button.GetVisualDescendants().OfType<AlderPathIcon>(), icon => icon.Name != "Spinner");
+            foreach (var theme in new[] { ThemeVariant.Light, ThemeVariant.Dark })
+            {
+                window.RequestedThemeVariant = theme;
+                var ink = button.FindResource(theme, "AlderInk");
+                button.Color = ButtonColor.Neutral;
+                Assert.Same(ink, vector.Foreground);
+                foreach (var color in new[] { ButtonColor.Success, ButtonColor.Info, ButtonColor.Warning, ButtonColor.Error })
+                {
+                    button.Color = color;
+                    var palette = Assert.IsType<ButtonPalette>(button.FindResource(theme, $"AlderButton{color}Palette"));
+                    Assert.Same(palette.SoftInk, vector.Foreground);
+                }
+
+                var info = Assert.IsType<ButtonPalette>(classButton.FindResource(theme, "AlderButtonInfoPalette"));
+                Assert.Same(info.SoftInk, nativeIcon.Foreground);
+                Assert.Same(ink, labelButton.Foreground);
+                Assert.Equal(Colors.Transparent, Assert.IsAssignableFrom<ISolidColorBrush>(button.Background).Color);
+
+                panel.IsEnabled = false;
+                Assert.Same(ink, vector.Foreground);
+                Assert.Equal(.5, button.Opacity);
+                panel.IsEnabled = true;
+            }
+
+            nativeIcon.Foreground = Brushes.Magenta;
+            classButton.Color = ButtonColor.Warning;
+            Assert.Same(Brushes.Magenta, nativeIcon.Foreground);
+            button.Foreground = Brushes.Cyan;
+            Assert.Same(Brushes.Cyan, vector.Foreground);
+        }
+        finally { window.Close(); }
     }
 
     [AvaloniaFact]

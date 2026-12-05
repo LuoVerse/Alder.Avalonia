@@ -3,13 +3,19 @@ using System.Collections.Immutable;
 
 namespace Alder.NativeMarkdown.Core.Highlighting;
 
+/// <summary>可组合的代码高亮字体样式。</summary>
 [Flags]
 public enum HighlightFontStyle : byte
 {
+    /// <summary>使用普通字形。</summary>
     None = 0,
+    /// <summary>使用粗体。</summary>
     Bold = 1,
+    /// <summary>使用斜体。</summary>
     Italic = 2,
+    /// <summary>添加下划线。</summary>
     Underline = 4,
+    /// <summary>添加删除线。</summary>
     Strikethrough = 8,
 }
 
@@ -21,7 +27,9 @@ public readonly record struct HighlightToken(int Start, int Length, uint Foregro
 /// <summary>代码高亮的明暗主题。</summary>
 public enum HighlightThemeKind : byte
 {
+    /// <summary>使用深色高亮色板。</summary>
     Dark,
+    /// <summary>使用浅色高亮色板。</summary>
     Light,
 }
 

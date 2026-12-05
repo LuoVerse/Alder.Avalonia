@@ -32,6 +32,11 @@
       <x:String x:Key="AlderText.WindowMaximize">Maximize</x:String>
       <x:String x:Key="AlderText.WindowRestore">Restore window</x:String>
       <x:String x:Key="AlderText.ClearInput">Clear text</x:String>
+      <x:String x:Key="AlderText.InputShowPassword">Show password</x:String>
+      <x:String x:Key="AlderText.InputHidePassword">Hide password</x:String>
+      <x:String x:Key="AlderText.InputCopyText">Copy text</x:String>
+      <x:String x:Key="AlderText.InputCopied">Text copied</x:String>
+      <x:String x:Key="AlderText.InputCopyUnavailable">Clipboard is unavailable</x:String>
       <x:String x:Key="AlderText.ClearSearch">Clear search</x:String>
       <x:String x:Key="AlderText.Unavailable">Unavailable</x:String>
       <x:String x:Key="AlderText.Selected">Selected</x:String>
@@ -200,6 +205,7 @@
         <ResourceInclude Source="avares://Alder.Avalonia/Themes/Feedback.axaml" />
         <ResourceInclude Source="avares://Alder.Avalonia/Themes/FeedbackExtras.axaml" />
         <ResourceInclude Source="avares://Alder.Avalonia/Themes/Layout.axaml" />
+        <ResourceInclude Source="avares://Alder.Avalonia/Themes/Notifications.axaml" />
         <ResourceInclude Source="avares://Alder.Avalonia/Themes/TransitioningContent.axaml" />
         <ResourceInclude Source="avares://Alder.Avalonia/Themes/Resizable.axaml" />
         <ResourceInclude Source="avares://Alder.Avalonia/Themes/AppLayout.axaml" />
@@ -225,6 +231,14 @@
       </ResourceDictionary.MergedDictionaries>
     </ResourceDictionary>
   </Styles.Resources>
+  <Style Selector="alder|AlderButton.alder-notification-row /template/ StackPanel">
+    <Setter Property="Orientation" Value="Vertical" />
+    <Setter Property="Spacing" Value="0" />
+  </Style>
+  <Style Selector="alder|AlderCard[Variant=Default]:not(:backdrop-blur) alder|AlderInput[Variant=Primary],
+                   alder|AlderCard[Variant=Default]:not(:backdrop-blur) alder|AlderSelect[Variant=Primary]">
+    <Setter Property="Background" Value="{DynamicResource AlderCardFieldBackground}" />
+  </Style>
   <Style Selector="alder|AlderActionBar:compact alder|AlderButton.action-bar-label">
     <Setter Property="IsIconOnly" Value="True" />
   </Style>

@@ -30,8 +30,6 @@ Related scenarios
 
 [主题](../../guides/theming.zh-CN.md) · [动效](../../guides/motion.zh-CN.md) · [反馈](../../guides/feedback.zh-CN.md) · [MVVM](../../guides/mvvm-integration.zh-CN.md)
 
-Theme source / 主题源码 · [Sidebar.axaml](../../../src/Alder.Avalonia/Themes/Sidebar.axaml)
-
 [Typed templates and page commands](../../guides/template-bindings.md) · [模板类型与页面命令](../../guides/template-bindings.zh-CN.md)
 
 ## Properties / 属性
@@ -40,7 +38,33 @@ Defaults and binding modes come from Avalonia registration, before theme or styl
 
 | Property / 属性 | Type / 类型 | Access / 访问 | Default / 默认值 | Binding / 绑定 | Notes / 说明 |
 | --- | --- | --- | --- | --- | --- |
+| `Background` | `IBrush?` | Read/write | `null` | `OneWay` | — |
+| `BorderBrush` | `IBrush?` | Read/write | `null` | `OneWay` | — |
+| `BorderThickness` | `Thickness` | Read/write | — | `OneWay` | — |
 | `Content` | `object?` | Read/write | `null` | `OneWay` | — |
 | `ContentTemplate` | `IDataTemplate?` | Read/write | `null` | `OneWay` | The value supplied to `Content`. / 模板的数据类型与传给 `Content` 的对象一致。 |
+| `CornerRadius` | `CornerRadius` | Read/write | — | `OneWay` | — |
+| `FontFamily` | `FontFamily` | Read/write | — | `OneWay` | — |
+| `FontSize` | `double` | Read/write | `12` | `OneWay` | — |
+| `FontWeight` | `FontWeight` | Read/write | `Normal` | `OneWay` | Values / 取值 `Thin`, `ExtraLight`, `UltraLight`, `Light`, `SemiLight`, `Normal`, `Regular`, `Medium`, `DemiBold`, `SemiBold`, `Bold`, `ExtraBold`, `UltraBold`, `Black`, `Heavy`, `Solid`, `ExtraBlack`, `UltraBlack`. |
+| `Foreground` | `IBrush?` | Read/write | — | `OneWay` | — |
 | `Header` | `object?` | Read/write | `null` | `OneWay` | — |
 | `HeaderTemplate` | `IDataTemplate?` | Read/write | `null` | `OneWay` | The value supplied to `Header`. / 模板的数据类型与传给 `Header` 的对象一致。 |
+| `Padding` | `Thickness` | Read/write | — | `OneWay` | — |
+
+## Appearance and motion / 外观与动效
+
+Theme source / 主题源码 · [AlderTheme.axaml](../../../src/Alder.Avalonia/Themes/AlderTheme.axaml) · [Sidebar.axaml](../../../src/Alder.Avalonia/Themes/Sidebar.axaml)
+
+Implementation / 控件实现 · [AlderSidebar.cs](../../../src/Alder.Avalonia/Controls/Navigation/AlderSidebar.cs)
+
+The declarations below are theme inputs. Selectors identify variants, states, or template parts. Light and Dark show resolvable resource literals. / 下表为主题声明，选择器对应变体、交互状态或模板部件，深浅主题列给出可追溯的资源值。
+
+| Source / 来源 | Scope / 范围 | Property / 属性 | Declaration / 声明 | Light | Dark |
+| --- | --- | --- | --- | --- | --- |
+| [Sidebar.axaml](../../../src/Alder.Avalonia/Themes/Sidebar.axaml) | `Template #GroupLabel` | `FontSize` | `12` | — | — |
+| [Sidebar.axaml](../../../src/Alder.Avalonia/Themes/Sidebar.axaml) | `Template #GroupLabel` | `Foreground` | `{DynamicResource AlderMuted}` | `#71717A` | `#9F9FA9` |
+| [Sidebar.axaml](../../../src/Alder.Avalonia/Themes/Sidebar.axaml) | `Template #GroupLabel` | `Margin` | `8,6,8,0` | — | — |
+| [Sidebar.axaml](../../../src/Alder.Avalonia/Themes/Sidebar.axaml) | `^:has-header[(alder\|AlderSidebar.Rail)=False] /template/ ContentPresenter#PART_ContentPresenter` | `Margin` | `8,0,0,0` | — | — |
+
+[Render a version-matched preview / 按实际版本构建预览](../appearance.md)

@@ -32,8 +32,6 @@ Related scenarios
 
 [主题](../../guides/theming.zh-CN.md) · [动效](../../guides/motion.zh-CN.md) · [反馈](../../guides/feedback.zh-CN.md) · [MVVM](../../guides/mvvm-integration.zh-CN.md)
 
-Theme source / 主题源码 · [Charts.axaml](../../../src/Alder.Avalonia/Themes/Charts.axaml)
-
 ## Properties / 属性
 
 Defaults and binding modes come from Avalonia registration, before theme or style setters. A dash indicates no displayed registration value. / 默认值和绑定方向取自属性注册，主题和样式仍可能改变实际值。横线表示未列出注册值。
@@ -41,13 +39,28 @@ Defaults and binding modes come from Avalonia registration, before theme or styl
 | Property / 属性 | Type / 类型 | Access / 访问 | Default / 默认值 | Binding / 绑定 | Notes / 说明 |
 | --- | --- | --- | --- | --- | --- |
 | `ActiveData` | [`AlderChartTooltipData?`](alder-chart-tooltip-data.api.md) | Read-only | — | — | The current tooltip data under the pointer, or null when there is no hit. |
+| `Background` | `IBrush?` | Read/write | `null` | `OneWay` | — |
+| `BorderBrush` | `IBrush?` | Read/write | `null` | `OneWay` | — |
+| `BorderThickness` | `Thickness` | Read/write | — | `OneWay` | — |
+| `CornerRadius` | `CornerRadius` | Read/write | — | `OneWay` | — |
 | `CursorBrush` | `IBrush?` | Read/write | `null` | `OneWay` | The brush used to draw the cursor. |
+| `FontFamily` | `FontFamily` | Read/write | — | `OneWay` | — |
+| `FontSize` | `double` | Read/write | `12` | `OneWay` | — |
+| `FontWeight` | `FontWeight` | Read/write | `Normal` | `OneWay` | Values / 取值 `Thin`, `ExtraLight`, `UltraLight`, `Light`, `SemiLight`, `Normal`, `Regular`, `Medium`, `DemiBold`, `SemiBold`, `Bold`, `ExtraBold`, `UltraBold`, `Black`, `Heavy`, `Solid`, `ExtraBlack`, `UltraBlack`. |
+| `Foreground` | `IBrush?` | Read/write | — | `OneWay` | — |
 | `GridBrush` | `IBrush?` | Read/write | `null` | `OneWay` | The brush used to draw the grid. |
 | `IsAnimationEnabled` | `bool` | Read/write | `true` | `OneWay` | Whether the plot animates when first shown, subject to the reduced-motion preference. |
 | `IsTooltipPinnedToTop` | `bool` | Read/write | `false` | `OneWay` | Whether the tooltip stays at the top of the plot while the pointer moves. |
+| `Padding` | `Thickness` | Read/write | — | `OneWay` | — |
 | `ShowTooltip` | `bool` | Read/write | `true` | `OneWay` | Whether to show the tooltip. |
 | `TooltipTemplate` | `IDataTemplate?` | Read/write | `null` | `OneWay` | The optional data template for the active tooltip data. |
 | `ValueFormat` | `string?` | Read/write | `null` | `OneWay` | The default numeric format string for chart tooltip values. |
+
+## Appearance and motion / 外观与动效
+
+Implementation / 控件实现 · [AlderPlotChart.cs](../../../src/Alder.Avalonia/Controls/Charts/AlderPlotChart.cs)
+
+[Render a version-matched preview / 按实际版本构建预览](../appearance.md)
 
 ## Declared methods and constructors / 声明的方法与构造器
 

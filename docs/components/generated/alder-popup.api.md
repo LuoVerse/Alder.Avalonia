@@ -38,6 +38,12 @@ Defaults and binding modes come from Avalonia registration, before theme or styl
 | --- | --- | --- | --- | --- | --- |
 | `IsOpen` | `bool` | Read/write | `false` | `OneWay` | — |
 
+## Appearance and motion / 外观与动效
+
+Implementation / 控件实现 · [AlderTemplateControls.cs](../../../src/Alder.Avalonia/Controls/AlderTemplateControls.cs)
+
+[Render a version-matched preview / 按实际版本构建预览](../appearance.md)
+
 ## Events / 事件
 
 | Signature / 签名 | Notes / 说明 |

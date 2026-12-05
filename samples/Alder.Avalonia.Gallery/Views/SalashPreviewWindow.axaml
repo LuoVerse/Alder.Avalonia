@@ -28,26 +28,10 @@
       <StackPanel Spacing="6">
         <alder:AlderLabel x:Name="PasswordLabel" Target="{Binding #PasswordField}" Content="{DynamicResource GalleryText.Password}" />
         <alder:AlderInputGroup x:Name="PasswordField" FullWidth="True" Height="44" Type="Password"
-                              Text="{CompiledBinding Password, Mode=TwoWay}" RevealPassword="{CompiledBinding IsPasswordVisible}"
-                              SuffixPadding="4,0,6,0"
+                              Text="{CompiledBinding Password, Mode=TwoWay}" RevealPassword="{CompiledBinding IsPasswordVisible, Mode=TwoWay}"
+                              ShowPasswordToggle="True"
                               PlaceholderText="{DynamicResource GalleryText.EnterPassword}"
-                              AutomationProperties.LabeledBy="{Binding #PasswordLabel}">
-          <alder:AlderInputGroup.Suffix>
-            <alder:AlderButton Size="Small" IsIconOnly="True" Variant="Ghost"
-                               Classes.revealed="{CompiledBinding IsPasswordVisible}" Command="{CompiledBinding TogglePassword}">
-              <alder:AlderButton.Styles>
-                <Style Selector="alder|AlderButton">
-                  <Setter Property="Icon" Value="{StaticResource AlderIconEye}" />
-                  <Setter Property="AutomationProperties.Name" Value="{DynamicResource GalleryText.SalashShowPassword}" />
-                </Style>
-                <Style Selector="alder|AlderButton.revealed">
-                  <Setter Property="Icon" Value="{StaticResource AlderIconEyeSlash}" />
-                  <Setter Property="AutomationProperties.Name" Value="{DynamicResource GalleryText.SalashHidePassword}" />
-                </Style>
-              </alder:AlderButton.Styles>
-            </alder:AlderButton>
-          </alder:AlderInputGroup.Suffix>
-        </alder:AlderInputGroup>
+                              AutomationProperties.LabeledBy="{Binding #PasswordLabel}" />
       </StackPanel>
       <TextBlock Text="{CompiledBinding Error}" IsVisible="{CompiledBinding Error, Converter={x:Static conv:StringConverters.IsNotNullOrEmpty}}"
                  Foreground="{DynamicResource AlderDanger}" TextWrapping="Wrap" FontSize="13"

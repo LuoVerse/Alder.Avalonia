@@ -26,8 +26,6 @@ A compact section navigator. Attach AnchorKey to headings in its ScrollHost, or 
 
 [主题](../../guides/theming.zh-CN.md) · [动效](../../guides/motion.zh-CN.md) · [反馈](../../guides/feedback.zh-CN.md) · [MVVM](../../guides/mvvm-integration.zh-CN.md)
 
-Theme source / 主题源码 · [FloatingToc.axaml](../../../src/Alder.Avalonia/Themes/FloatingToc.axaml)
-
 ## Properties / 属性
 
 Defaults and binding modes come from Avalonia registration, before theme or style setters. A dash indicates no displayed registration value. / 默认值和绑定方向取自属性注册，主题和样式仍可能改变实际值。横线表示未列出注册值。
@@ -37,7 +35,15 @@ Defaults and binding modes come from Avalonia registration, before theme or styl
 | `ActiveKey` | `string?` | Read/write | `null` | `TwoWay` | The key of the heading associated with the current scroll position or selection. |
 | `AlignBarsLeft` | `bool` | Read/write | `false` | `OneWay` | Whether the rail markers align to its left edge. |
 | `AnchorKey` | `string?` | Attached | `null` | `OneWay` | Gets the key that associates a scroll target with a table-of-contents entry. |
+| `Background` | `IBrush?` | Read/write | `null` | `OneWay` | — |
+| `BorderBrush` | `IBrush?` | Read/write | `null` | `OneWay` | — |
+| `BorderThickness` | `Thickness` | Read/write | — | `OneWay` | — |
 | `CloseDelay` | `TimeSpan` | Read/write | `00:00:00.3000000` | `OneWay` | The delay before the hover surface closes. |
+| `CornerRadius` | `CornerRadius` | Read/write | — | `OneWay` | — |
+| `FontFamily` | `FontFamily` | Read/write | — | `OneWay` | — |
+| `FontSize` | `double` | Read/write | `12` | `OneWay` | — |
+| `FontWeight` | `FontWeight` | Read/write | `Normal` | `OneWay` | Values / 取值 `Thin`, `ExtraLight`, `UltraLight`, `Light`, `SemiLight`, `Normal`, `Regular`, `Medium`, `DemiBold`, `SemiBold`, `Bold`, `ExtraBold`, `UltraBold`, `Black`, `Heavy`, `Solid`, `ExtraBlack`, `UltraBlack`. |
+| `Foreground` | `IBrush?` | Read/write | — | `OneWay` | — |
 | `Header` | `string?` | Read/write | `null` | `OneWay` | The optional content displayed in the header. |
 | `IsLightDismissEnabled` | `bool` | Read/write | `true` | `OneWay` | Whether an interaction outside the surface may dismiss it. |
 | `IsOpen` | `bool` | Read/write | `false` | `TwoWay` | Whether the surface is open. |
@@ -45,10 +51,43 @@ Defaults and binding modes come from Avalonia registration, before theme or styl
 | `ItemsSource` | [`IEnumerable<AlderTocEntry>?`](alder-toc-entry.api.md) | Read/write | `null` | `OneWay` | The external source of heading entries used in place of the inline collection. |
 | `NavigateCommand` | `ICommand?` | Read/write | `null` | `OneWay` | The optional command used to navigate to a heading. Command argument / 命令参数 `string`. |
 | `OpenDelay` | `TimeSpan` | Read/write | `00:00:00.2000000` | `OneWay` | The delay before the hover trigger opens the surface. |
+| `Padding` | `Thickness` | Read/write | — | `OneWay` | — |
 | `Placement` | [`FloatingTocPlacement`](../enums.md#floatingtocplacement) | Read/write | `Right` | `OneWay` | The left or right viewport edge used for the table of contents. Values / 取值 `Left`, `Right`. |
 | `ScrollHost` | `ScrollViewer?` | Read/write | `null` | `OneWay` | The scroll viewer that contains the tracked anchors. |
 | `SurfaceBackdropBlurRadius` | `double` | Read/write | `0` | `OneWay` | The blur radius in DIPs behind the expanded panel. Zero disables the effect. |
 | `TriggerMode` | [`FloatingTocTriggerMode`](../enums.md#floatingtoctriggermode) | Read/write | `Hover` | `OneWay` | Whether hovering or pressing the trigger opens the table of contents. Values / 取值 `Hover`, `Press`. |
+
+## Appearance and motion / 外观与动效
+
+Theme source / 主题源码 · [AlderTheme.axaml](../../../src/Alder.Avalonia/Themes/AlderTheme.axaml) · [FloatingToc.axaml](../../../src/Alder.Avalonia/Themes/FloatingToc.axaml)
+
+Implementation / 控件实现 · [AlderFloatingToc.cs](../../../src/Alder.Avalonia/Controls/DataDisplay/AlderFloatingToc.cs)
+
+The declarations below are theme inputs. Selectors identify variants, states, or template parts. Light and Dark show resolvable resource literals. / 下表为主题声明，选择器对应变体、交互状态或模板部件，深浅主题列给出可追溯的资源值。
+
+| Source / 来源 | Scope / 范围 | Property / 属性 | Declaration / 声明 | Light | Dark |
+| --- | --- | --- | --- | --- | --- |
+| [FloatingToc.axaml](../../../src/Alder.Avalonia/Themes/FloatingToc.axaml) | `Template #PART_Trigger` | `Theme` | `{StaticResource AlderTocTriggerTheme}` | — | — |
+| [FloatingToc.axaml](../../../src/Alder.Avalonia/Themes/FloatingToc.axaml) | `Template #PART_Surface` | `Margin` | `18,26` | — | — |
+| [FloatingToc.axaml](../../../src/Alder.Avalonia/Themes/FloatingToc.axaml) | `Template #PART_Surface` | `MinWidth` | `144` | — | — |
+| [FloatingToc.axaml](../../../src/Alder.Avalonia/Themes/FloatingToc.axaml) | `Template #SurfaceBackdrop` | `CornerRadius` | `16` | — | — |
+| [FloatingToc.axaml](../../../src/Alder.Avalonia/Themes/FloatingToc.axaml) | `Template #SurfaceChrome` | `Background` | `{DynamicResource AlderSurface}` | `White` | `#18181B` |
+| [FloatingToc.axaml](../../../src/Alder.Avalonia/Themes/FloatingToc.axaml) | `Template #SurfaceChrome` | `BorderBrush` | `{DynamicResource AlderBorder}` | `#DDDEE0` | `#28282C` |
+| [FloatingToc.axaml](../../../src/Alder.Avalonia/Themes/FloatingToc.axaml) | `Template #SurfaceChrome` | `BorderThickness` | `1` | — | — |
+| [FloatingToc.axaml](../../../src/Alder.Avalonia/Themes/FloatingToc.axaml) | `Template #SurfaceChrome` | `BoxShadow` | `{DynamicResource AlderToolbarShadow}` | `0 2 8 0 #0F000000, 0 -6 12 0 #08000000, 0 14 28 0 #14000000` | `0 10 20 0 #66000000, 0 4 12 0 #883A3A42, inset 0 0 1 0 #4DFFFFFF` |
+| [FloatingToc.axaml](../../../src/Alder.Avalonia/Themes/FloatingToc.axaml) | `Template #SurfaceChrome` | `CornerRadius` | `16` | — | — |
+| [FloatingToc.axaml](../../../src/Alder.Avalonia/Themes/FloatingToc.axaml) | `Template #SurfaceChrome` | `Padding` | `6` | — | — |
+| [FloatingToc.axaml](../../../src/Alder.Avalonia/Themes/FloatingToc.axaml) | `Template #ContentsHeading` | `FontSize` | `11` | — | — |
+| [FloatingToc.axaml](../../../src/Alder.Avalonia/Themes/FloatingToc.axaml) | `Template #ContentsHeading` | `FontWeight` | `SemiBold` | — | — |
+| [FloatingToc.axaml](../../../src/Alder.Avalonia/Themes/FloatingToc.axaml) | `Template #ContentsHeading` | `Foreground` | `{DynamicResource AlderMuted}` | `#71717A` | `#9F9FA9` |
+| [FloatingToc.axaml](../../../src/Alder.Avalonia/Themes/FloatingToc.axaml) | `Template #ContentsHeading` | `Margin` | `8,7,8,4` | — | — |
+| [FloatingToc.axaml](../../../src/Alder.Avalonia/Themes/FloatingToc.axaml) | `Template #PART_List` | `Background` | `Transparent` | — | — |
+| [FloatingToc.axaml](../../../src/Alder.Avalonia/Themes/FloatingToc.axaml) | `Template #PART_List` | `BorderThickness` | `0` | — | — |
+| [FloatingToc.axaml](../../../src/Alder.Avalonia/Themes/FloatingToc.axaml) | `Template #PART_List` | `Padding` | `0` | — | — |
+| [FloatingToc.axaml](../../../src/Alder.Avalonia/Themes/FloatingToc.axaml) | `^:backdrop-blur /template/ Border#SurfaceChrome` | `Background` | `{DynamicResource AlderTocBackdropTint}` | `#E6FFFFFF` | `#E618181B` |
+| [FloatingToc.axaml](../../../src/Alder.Avalonia/Themes/FloatingToc.axaml) | `^:backdrop-blur /template/ TextBlock#ContentsHeading` | `Foreground` | `{DynamicResource AlderInk}` | `#18181B` | `#FCFCFC` |
+
+[Render a version-matched preview / 按实际版本构建预览](../appearance.md)
 
 ## Declared methods and constructors / 声明的方法与构造器
 

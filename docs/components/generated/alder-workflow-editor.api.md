@@ -38,7 +38,10 @@ Defaults and binding modes come from Avalonia registration, before theme or styl
 
 | Property / 属性 | Type / 类型 | Access / 访问 | Default / 默认值 | Binding / 绑定 | Notes / 说明 |
 | --- | --- | --- | --- | --- | --- |
-| `AllowedTimeoutActions` | [`IReadOnlyList<WorkflowTimeoutAction>?`](../enums.md#workflowtimeoutaction) | Read/write | `null` | `OneWay` | Supplies the selectable deadline policies in order. Null allows every policy supported by the node type. Replace the list to change the options. |
+| `AllowedTimeoutActions` | [`IReadOnlyList<WorkflowTimeoutAction>?`](../enums.md#workflowtimeoutaction) | Read/write | `null` | `OneWay` | Supplies the selectable deadline policies in order. Null allows every policy supported by the node type. Replace the list to change the options. Values / 取值 `Remind`, `Escalate`, `Return`, `RouteToNode`, `Wait`, `AutoApprove`. |
+| `Background` | `IBrush?` | Read/write | `null` | `OneWay` | — |
+| `BorderBrush` | `IBrush?` | Read/write | `null` | `OneWay` | — |
+| `BorderThickness` | `Thickness` | Read/write | — | `OneWay` | — |
 | `ConditionalDisplayMemberPath` | `string` | Read/write | `"DisplayName"` | `OneWay` | Gets or sets the property path for the field name shown by the editor. |
 | `ConditionalKey` | `string` | Read/write | `"Id"` | `OneWay` | Gets or sets the property path for the stable field key to store in JSON. |
 | `ConditionalOptionsMemberPath` | `string` | Read/write | `"Options"` | `OneWay` | Gets or sets the path to enum options. Each option provides an Id and DisplayName. |
@@ -47,7 +50,13 @@ Defaults and binding modes come from Avalonia registration, before theme or styl
 | `ConditionalValueKindMemberPath` | `string` | Read/write | `"ValueKind"` | `OneWay` | Gets or sets the property path for the optional comparison value type. Missing types use automatic interpretation. |
 | `Content` | `object?` | Read/write | `null` | `OneWay` | — |
 | `ContentTemplate` | `IDataTemplate?` | Read/write | `null` | `OneWay` | The value supplied to `Content`. / 模板的数据类型与传给 `Content` 的对象一致。 |
+| `CornerRadius` | `CornerRadius` | Read/write | — | `OneWay` | — |
 | `ExportCommand` | `ICommand?` | Read/write | `null` | `OneWay` | Shows an Export action with this editor as its command parameter. Unconnected empty nodes must be resolved before the command is invoked. |
+| `FontFamily` | `FontFamily` | Read/write | — | `OneWay` | — |
+| `FontSize` | `double` | Read/write | `12` | `OneWay` | — |
+| `FontWeight` | `FontWeight` | Read/write | `Normal` | `OneWay` | Values / 取值 `Thin`, `ExtraLight`, `UltraLight`, `Light`, `SemiLight`, `Normal`, `Regular`, `Medium`, `DemiBold`, `SemiBold`, `Bold`, `ExtraBold`, `UltraBold`, `Black`, `Heavy`, `Solid`, `ExtraBlack`, `UltraBlack`. |
+| `Foreground` | `IBrush?` | Read/write | — | `OneWay` | — |
+| `Padding` | `Thickness` | Read/write | — | `OneWay` | — |
 | `RestrictTimeoutTargetsToApprovals` | `bool` | Read/write | `false` | `OneWay` | Limits RouteToNode timeout destinations to other single approvals and countersignatures. |
 | `RoleDisplayMemberBinding` | `BindingBase?` | Read/write | `null` | `OneWay` | Binds the displayed and exported name of each role. Takes precedence over RoleDisplayMemberPath. |
 | `RoleDisplayMemberPath` | `string` | Read/write | `"DisplayName"` | `OneWay` | Gets or sets the property path for the role's display name. |
@@ -62,6 +71,14 @@ Defaults and binding modes come from Avalonia registration, before theme or styl
 | `UserItems` | `IEnumerable?` | Read/write | `null` | `OneWay` | Supplies the person items shared by approval and copy nodes. |
 | `UserKey` | `string` | Read/write | `"Id"` | `OneWay` | Gets or sets the property path for the stable user ID stored in the approval object. |
 | `Workflow` | [`AlderWorkflowDefinition?`](alder-workflow-definition.api.md) | Read/write | `null` | `TwoWay` | Gets or sets the loaded definition. Two-way bindings receive edits and completed node drags. |
+
+## Appearance and motion / 外观与动效
+
+Implementation / 控件实现 · [AlderWorkflowEditor.Approval.cs](../../../src/Alder.Avalonia/Controls/Workflow/AlderWorkflowEditor.Approval.cs) · [AlderWorkflowEditor.Branches.cs](../../../src/Alder.Avalonia/Controls/Workflow/AlderWorkflowEditor.Branches.cs) · [AlderWorkflowEditor.Catalogs.cs](../../../src/Alder.Avalonia/Controls/Workflow/AlderWorkflowEditor.Catalogs.cs) · [AlderWorkflowEditor.FieldStyles.cs](../../../src/Alder.Avalonia/Controls/Workflow/AlderWorkflowEditor.FieldStyles.cs) · [AlderWorkflowEditor.History.cs](../../../src/Alder.Avalonia/Controls/Workflow/AlderWorkflowEditor.History.cs) · [AlderWorkflowEditor.Inspector.cs](../../../src/Alder.Avalonia/Controls/Workflow/AlderWorkflowEditor.Inspector.cs) · [AlderWorkflowEditor.Layout.cs](../../../src/Alder.Avalonia/Controls/Workflow/AlderWorkflowEditor.Layout.cs) · [AlderWorkflowEditor.Overview.cs](../../../src/Alder.Avalonia/Controls/Workflow/AlderWorkflowEditor.Overview.cs) · [AlderWorkflowEditor.Pan.cs](../../../src/Alder.Avalonia/Controls/Workflow/AlderWorkflowEditor.Pan.cs) · [AlderWorkflowEditor.Placement.cs](../../../src/Alder.Avalonia/Controls/Workflow/AlderWorkflowEditor.Placement.cs) · [AlderWorkflowEditor.Validation.cs](../../../src/Alder.Avalonia/Controls/Workflow/AlderWorkflowEditor.Validation.cs) · [AlderWorkflowEditor.cs](../../../src/Alder.Avalonia/Controls/Workflow/AlderWorkflowEditor.cs)
+
+[Visual behavior / 视觉行为](../appearance.md#alderworkfloweditor)
+
+[Render a version-matched preview / 按实际版本构建预览](../appearance.md)
 
 ## Declared methods and constructors / 声明的方法与构造器
 

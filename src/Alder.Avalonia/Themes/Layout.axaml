@@ -4,6 +4,8 @@
                     xmlns:c="using:Avalonia.Data.Converters">
   <ResourceDictionary.ThemeDictionaries>
     <ResourceDictionary x:Key="Light">
+      <SolidColorBrush x:Key="AlderCardBackground" Color="#FBFBFB" />
+      <SolidColorBrush x:Key="AlderCardFieldBackground" Color="#FFFFFF" />
       <SolidColorBrush x:Key="AlderSurfaceTertiary" Color="#EAEAEB" />
       <SolidColorBrush x:Key="AlderCardBackdropSecondaryTint" Color="#D9EFEFF0" />
       <SolidColorBrush x:Key="AlderCardBackdropTertiaryTint" Color="#D9EAEAEB" />
@@ -11,6 +13,8 @@
       <SolidColorBrush x:Key="AlderSeparatorTertiary" Color="#CDCDCE" />
     </ResourceDictionary>
     <ResourceDictionary x:Key="Dark">
+      <SolidColorBrush x:Key="AlderCardBackground" Color="#1D1D20" />
+      <SolidColorBrush x:Key="AlderCardFieldBackground" Color="#232325" />
       <SolidColorBrush x:Key="AlderSurfaceTertiary" Color="#262728" />
       <SolidColorBrush x:Key="AlderCardBackdropSecondaryTint" Color="#D9232325" />
       <SolidColorBrush x:Key="AlderCardBackdropTertiaryTint" Color="#D9262728" />
@@ -71,6 +75,7 @@
   </ControlTheme>
 
   <ControlTheme x:Key="{x:Type alder:AlderCard}" TargetType="alder:AlderCard" BasedOn="{StaticResource {x:Type alder:AlderSurface}}">
+    <Setter Property="Background" Value="{DynamicResource AlderCardBackground}" />
     <Setter Property="CornerRadius" Value="24" />
     <Setter Property="Padding" Value="16" />
     <Setter Property="FontSize" Value="14" />

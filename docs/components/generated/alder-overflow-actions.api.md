@@ -26,23 +26,68 @@ A connected toolbar with always-visible actions and an inline expandable group.
 
 [主题](../../guides/theming.zh-CN.md) · [动效](../../guides/motion.zh-CN.md) · [反馈](../../guides/feedback.zh-CN.md) · [MVVM](../../guides/mvvm-integration.zh-CN.md)
 
-Theme source / 主题源码 · [OverflowActions.axaml](../../../src/Alder.Avalonia/Themes/OverflowActions.axaml)
-
 ## Properties / 属性
 
 Defaults and binding modes come from Avalonia registration, before theme or style setters. A dash indicates no displayed registration value. / 默认值和绑定方向取自属性注册，主题和样式仍可能改变实际值。横线表示未列出注册值。
 
 | Property / 属性 | Type / 类型 | Access / 访问 | Default / 默认值 | Binding / 绑定 | Notes / 说明 |
 | --- | --- | --- | --- | --- | --- |
+| `Background` | `IBrush?` | Read/write | `null` | `OneWay` | — |
+| `BorderBrush` | `IBrush?` | Read/write | `null` | `OneWay` | — |
+| `BorderThickness` | `Thickness` | Read/write | — | `OneWay` | — |
 | `CollapseLabel` | `string?` | Read/write | `null` | `OneWay` | Gets or sets the text read by assistive technology when the toggle closes the rail. |
 | `CollapseOnAction` | `bool` | Read/write | `false` | `OneWay` | Gets or sets whether the bar collapses after a primary or overflow action runs. |
+| `CornerRadius` | `CornerRadius` | Read/write | — | `OneWay` | — |
 | `ExpandLabel` | `string?` | Read/write | `null` | `OneWay` | Gets or sets the text read by assistive technology when the toggle opens the rail. |
+| `FontFamily` | `FontFamily` | Read/write | — | `OneWay` | — |
+| `FontSize` | `double` | Read/write | `12` | `OneWay` | — |
+| `FontWeight` | `FontWeight` | Read/write | `Normal` | `OneWay` | Values / 取值 `Thin`, `ExtraLight`, `UltraLight`, `Light`, `SemiLight`, `Normal`, `Regular`, `Medium`, `DemiBold`, `SemiBold`, `Bold`, `ExtraBold`, `UltraBold`, `Black`, `Heavy`, `Solid`, `ExtraBlack`, `UltraBlack`. |
+| `Foreground` | `IBrush?` | Read/write | — | `OneWay` | — |
 | `IsExpanded` | `bool` | Read/write | `false` | `TwoWay` | Gets or sets whether overflow actions are revealed. The default binding mode is two-way. |
 | `OverflowActions` | [`AvaloniaList<AlderOverflowAction>`](alder-overflow-action.api.md) | Read-only | — | — | Gets the buttons revealed inline when the bar expands. |
+| `Padding` | `Thickness` | Read/write | — | `OneWay` | — |
 | `PrimaryActions` | [`AvaloniaList<AlderOverflowAction>`](alder-overflow-action.api.md) | Read-only | — | — | Gets the buttons that are always shown. |
 | `Size` | [`AlderSize`](../enums.md#aldersize) | Read/write | `Medium` | `OneWay` | Gets or sets the action density. Small uses the compact rail. Values / 取值 `Small`, `Medium`, `Large`. |
 | `Size` | [`AlderSize`](../enums.md#aldersize) | Attached | `Medium` | `OneWay` | Gets the inherited overflow action density on an element. Values / 取值 `Small`, `Medium`, `Large`. |
 | `SurfaceBackdropBlurRadius` | `double` | Read/write | `0` | `OneWay` | The blur radius in DIPs behind the toolbar surface. Zero disables the effect. |
+
+## Appearance and motion / 外观与动效
+
+Theme source / 主题源码 · [AlderTheme.axaml](../../../src/Alder.Avalonia/Themes/AlderTheme.axaml) · [OverflowActions.axaml](../../../src/Alder.Avalonia/Themes/OverflowActions.axaml)
+
+Implementation / 控件实现 · [AlderOverflowActions.cs](../../../src/Alder.Avalonia/Controls/DataDisplay/AlderOverflowActions.cs)
+
+The declarations below are theme inputs. Selectors identify variants, states, or template parts. Light and Dark show resolvable resource literals. / 下表为主题声明，选择器对应变体、交互状态或模板部件，深浅主题列给出可追溯的资源值。
+
+| Source / 来源 | Scope / 范围 | Property / 属性 | Declaration / 声明 | Light | Dark |
+| --- | --- | --- | --- | --- | --- |
+| [OverflowActions.axaml](../../../src/Alder.Avalonia/Themes/OverflowActions.axaml) | Theme / 主题 | `CornerRadius` | `26` | — | — |
+| [OverflowActions.axaml](../../../src/Alder.Avalonia/Themes/OverflowActions.axaml) | Theme / 主题 | `Padding` | `6` | — | — |
+| [OverflowActions.axaml](../../../src/Alder.Avalonia/Themes/OverflowActions.axaml) | Theme / 主题 | `BorderThickness` | `1` | — | — |
+| [OverflowActions.axaml](../../../src/Alder.Avalonia/Themes/OverflowActions.axaml) | Theme / 主题 | `Background` | `{DynamicResource AlderSurface}` | `White` | `#18181B` |
+| [OverflowActions.axaml](../../../src/Alder.Avalonia/Themes/OverflowActions.axaml) | Theme / 主题 | `BorderBrush` | `{DynamicResource AlderBorder}` | `#DDDEE0` | `#28282C` |
+| [OverflowActions.axaml](../../../src/Alder.Avalonia/Themes/OverflowActions.axaml) | `Template #SurfaceBackdrop` | `CornerRadius` | `{TemplateBinding CornerRadius}` | — | — |
+| [OverflowActions.axaml](../../../src/Alder.Avalonia/Themes/OverflowActions.axaml) | `Template #SurfaceBackdrop` | `Margin` | `{TemplateBinding BorderThickness}` | — | — |
+| [OverflowActions.axaml](../../../src/Alder.Avalonia/Themes/OverflowActions.axaml) | `Template #PART_Surface` | `Background` | `{TemplateBinding Background}` | — | — |
+| [OverflowActions.axaml](../../../src/Alder.Avalonia/Themes/OverflowActions.axaml) | `Template #PART_Surface` | `BorderBrush` | `{TemplateBinding BorderBrush}` | — | — |
+| [OverflowActions.axaml](../../../src/Alder.Avalonia/Themes/OverflowActions.axaml) | `Template #PART_Surface` | `BorderThickness` | `{TemplateBinding BorderThickness}` | — | — |
+| [OverflowActions.axaml](../../../src/Alder.Avalonia/Themes/OverflowActions.axaml) | `Template #PART_Surface` | `BoxShadow` | `{DynamicResource AlderToolbarShadow}` | `0 2 8 0 #0F000000, 0 -6 12 0 #08000000, 0 14 28 0 #14000000` | `0 10 20 0 #66000000, 0 4 12 0 #883A3A42, inset 0 0 1 0 #4DFFFFFF` |
+| [OverflowActions.axaml](../../../src/Alder.Avalonia/Themes/OverflowActions.axaml) | `Template #PART_Surface` | `CornerRadius` | `{TemplateBinding CornerRadius}` | — | — |
+| [OverflowActions.axaml](../../../src/Alder.Avalonia/Themes/OverflowActions.axaml) | `Template #PART_Surface` | `Padding` | `{TemplateBinding Padding}` | — | — |
+| [OverflowActions.axaml](../../../src/Alder.Avalonia/Themes/OverflowActions.axaml) | `Template #PART_Toggle` | `Margin` | `6,0,0,0` | — | — |
+| [OverflowActions.axaml](../../../src/Alder.Avalonia/Themes/OverflowActions.axaml) | `Template #MoreIcon` | `Height` | `16` | — | — |
+| [OverflowActions.axaml](../../../src/Alder.Avalonia/Themes/OverflowActions.axaml) | `Template #MoreIcon` | `Width` | `16` | — | — |
+| [OverflowActions.axaml](../../../src/Alder.Avalonia/Themes/OverflowActions.axaml) | `Template #CloseIcon` | `Height` | `16` | — | — |
+| [OverflowActions.axaml](../../../src/Alder.Avalonia/Themes/OverflowActions.axaml) | `Template #CloseIcon` | `Opacity` | `0` | — | — |
+| [OverflowActions.axaml](../../../src/Alder.Avalonia/Themes/OverflowActions.axaml) | `Template #CloseIcon` | `Width` | `16` | — | — |
+| [OverflowActions.axaml](../../../src/Alder.Avalonia/Themes/OverflowActions.axaml) | `^:backdrop-blur` | `Background` | `{DynamicResource AlderToolbarBackdropTint}` | `#D9FFFFFF` | `#D918181B` |
+| [OverflowActions.axaml](../../../src/Alder.Avalonia/Themes/OverflowActions.axaml) | `^[Size=Small]` | `Padding` | `4` | — | — |
+| [OverflowActions.axaml](../../../src/Alder.Avalonia/Themes/OverflowActions.axaml) | `^[Size=Small]` | `CornerRadius` | `22` | — | — |
+| [OverflowActions.axaml](../../../src/Alder.Avalonia/Themes/OverflowActions.axaml) | `^[Size=Small] /template/ alder\|AlderOverflowActionsToggle` | `Margin` | `4,0,0,0` | — | — |
+| [OverflowActions.axaml](../../../src/Alder.Avalonia/Themes/OverflowActions.axaml) | `^[Size=Small] /template/ alder\|AlderPathIcon#MoreIcon, ^[Size=Small] /template/ alder\|AlderPathIcon#CloseIcon` | `Width` | `14` | — | — |
+| [OverflowActions.axaml](../../../src/Alder.Avalonia/Themes/OverflowActions.axaml) | `^[Size=Small] /template/ alder\|AlderPathIcon#MoreIcon, ^[Size=Small] /template/ alder\|AlderPathIcon#CloseIcon` | `Height` | `14` | — | — |
+
+[Render a version-matched preview / 按实际版本构建预览](../appearance.md)
 
 ## Events / 事件
 

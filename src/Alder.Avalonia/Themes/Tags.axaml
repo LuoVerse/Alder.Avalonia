@@ -11,8 +11,8 @@
       <ControlTemplate>
         <Border Background="{TemplateBinding Background}" BorderBrush="{DynamicResource AlderAccent}"
                 CornerRadius="{TemplateBinding CornerRadius}" Name="RemoveSurface">
-          <alder:AlderPathIcon Data="{StaticResource AlderIconXmark}" Foreground="{TemplateBinding Foreground}"
-                               Width="10" Height="10" HorizontalAlignment="Center" VerticalAlignment="Center" />
+          <ContentPresenter Name="PART_ContentPresenter" Content="{TemplateBinding Content}"
+                            HorizontalContentAlignment="Center" VerticalContentAlignment="Center" />
         </Border>
       </ControlTemplate>
     </Setter>
@@ -28,6 +28,8 @@
   </ControlTheme>
 
   <ControlTheme x:Key="{x:Type alder:AlderTag}" TargetType="alder:AlderTag">
+    <Setter Property="ThemeSurface" Value="{DynamicResource AlderSurface}" />
+    <Setter Property="SemanticPalette" Value="{DynamicResource AlderButtonNeutralPalette}" />
     <Setter Property="Background" Value="{DynamicResource AlderNeutral}" />
     <Setter Property="Foreground" Value="{DynamicResource AlderInk}" />
     <Setter Property="Padding" Value="8,0" />
@@ -51,20 +53,36 @@
                                         Foreground="{TemplateBinding Foreground}" IsHitTestVisible="False" />
               <Button DockPanel.Dock="Right" Name="PART_RemoveButton" Theme="{StaticResource AlderTagRemoveButtonTheme}"
                       IsVisible="{TemplateBinding IsRemovable}" AutomationProperties.Name="{TemplateBinding RemoveButtonLabel}"
-                      Width="24" Margin="4,0,-4,0" Foreground="{TemplateBinding Foreground}" />
+                      Width="24" Margin="4,0,-4,0" Foreground="{TemplateBinding Foreground}">
+                <alder:AlderPathIcon Name="RemoveGlyph" Width="8" Height="8" Data="{StaticResource AlderIconXmark}"
+                                     Foreground="{TemplateBinding Foreground}" IsHitTestVisible="False" />
+              </Button>
               <ContentPresenter Name="PART_ContentPresenter" Content="{TemplateBinding Content}"
                                 ContentTemplate="{TemplateBinding ContentTemplate}"
                                 HorizontalContentAlignment="{TemplateBinding HorizontalContentAlignment}"
                                 VerticalContentAlignment="{TemplateBinding VerticalContentAlignment}" />
             </DockPanel>
           </Border>
+          <Border Name="SelectionRing" Margin="2" CornerRadius="{TemplateBinding CornerRadius}"
+                  BorderBrush="{TemplateBinding Foreground}" IsHitTestVisible="False" />
           <Border Name="FocusRing" CornerRadius="{TemplateBinding CornerRadius}" IsHitTestVisible="False" />
         </Panel>
       </ControlTemplate>
     </Setter>
-    <Style Selector="^[Size=Small]"><Setter Property="MinHeight" Value="20" /></Style>
+    <Style Selector="^[Size=Small]">
+      <Setter Property="MinHeight" Value="20" />
+      <Setter Property="Padding" Value="6,0" />
+      <Setter Property="FontSize" Value="11" />
+      <Setter Property="CornerRadius" Value="10" />
+    </Style>
     <Style Selector="^[Size=Small] /template/ alder|AlderIconPresenter#LeadingIcon">
-      <Setter Property="RenderTransform" Value="scale(0.8333333333)" />
+      <Setter Property="Width" Value="10" /><Setter Property="Height" Value="10" />
+    </Style>
+    <Style Selector="^[Size=Small] /template/ Button#PART_RemoveButton">
+      <Setter Property="Width" Value="20" />
+    </Style>
+    <Style Selector="^[Size=Small] /template/ alder|AlderPathIcon#RemoveGlyph">
+      <Setter Property="Width" Value="6" /><Setter Property="Height" Value="6" />
     </Style>
     <Style Selector="^[Size=Large]">
       <Setter Property="MinHeight" Value="32" />
@@ -72,17 +90,37 @@
       <Setter Property="FontSize" Value="14" />
       <Setter Property="CornerRadius" Value="16" />
     </Style>
-    <Style Selector="^[IsRemovable=True]">
-      <Setter Property="Focusable" Value="True" />
-      <Setter Property="MinHeight" Value="24" />
+    <Style Selector="^[Size=Large] /template/ alder|AlderIconPresenter#LeadingIcon">
+      <Setter Property="Width" Value="16" /><Setter Property="Height" Value="16" />
     </Style>
-    <Style Selector="^[IsRemovable=True][Size=Large]"><Setter Property="MinHeight" Value="32" /></Style>
+    <Style Selector="^[Size=Large] /template/ Button#PART_RemoveButton">
+      <Setter Property="Width" Value="28" />
+    </Style>
+    <Style Selector="^[Size=Large] /template/ alder|AlderPathIcon#RemoveGlyph">
+      <Setter Property="Width" Value="10" /><Setter Property="Height" Value="10" />
+    </Style>
+    <Style Selector="^[IsRemovable=True]"><Setter Property="Focusable" Value="True" /></Style>
     <Style Selector="^[Variant=Surface]">
       <Setter Property="Background" Value="{DynamicResource AlderSurface}" />
       <Setter Property="BorderBrush" Value="{DynamicResource AlderBorder}" />
       <Setter Property="BorderThickness" Value="1" />
     </Style>
-    <Style Selector="^:selected">
+    <Style Selector="^[Color=Success]"><Setter Property="SemanticPalette" Value="{DynamicResource AlderButtonSuccessPalette}" /></Style>
+    <Style Selector="^[Color=Info]"><Setter Property="SemanticPalette" Value="{DynamicResource AlderButtonInfoPalette}" /></Style>
+    <Style Selector="^[Color=Warning]"><Setter Property="SemanticPalette" Value="{DynamicResource AlderButtonWarningPalette}" /></Style>
+    <Style Selector="^[Color=Error]"><Setter Property="SemanticPalette" Value="{DynamicResource AlderButtonErrorPalette}" /></Style>
+    <Style Selector="^:colored">
+      <Setter Property="Background" Value="{CompiledBinding Paint?.Background, RelativeSource={RelativeSource Self}, x:DataType=alder:AlderTag}" />
+      <Setter Property="Foreground" Value="{CompiledBinding Paint?.Ink, RelativeSource={RelativeSource Self}, x:DataType=alder:AlderTag}" />
+      <Setter Property="BorderBrush" Value="{CompiledBinding Paint?.Border, RelativeSource={RelativeSource Self}, x:DataType=alder:AlderTag}" />
+    </Style>
+    <Style Selector="^:colored[Variant=Solid], ^:colored[Variant=Outlined]">
+      <Setter Property="BorderThickness" Value="1" />
+    </Style>
+    <Style Selector="^:colored:selected /template/ Border#SelectionRing">
+      <Setter Property="BorderThickness" Value="1.5" />
+    </Style>
+    <Style Selector="^:selected:not(:colored)">
       <Setter Property="Background" Value="{DynamicResource AlderSoft}" />
       <Setter Property="Foreground" Value="{DynamicResource AlderSoftInk}" />
       <Setter Property="BorderBrush" Value="Transparent" />

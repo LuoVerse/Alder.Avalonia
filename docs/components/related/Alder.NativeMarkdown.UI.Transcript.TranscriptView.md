@@ -8,14 +8,23 @@
 
 ## Properties / 属性
 
+- `IBrush? Background`
+- `IBrush? BorderBrush`
+- `Thickness BorderThickness`
 - `object? Content`
 - `IDataTemplate? ContentTemplate`
+- `CornerRadius CornerRadius`
 - [`ObservableCollection<Alder.NativeMarkdown.UI.Transcript.TranscriptEntry> Entries`](Alder.NativeMarkdown.UI.Transcript.TranscriptEntry.md)
 - `double EntrySpacing`
+- `FontFamily FontFamily`
+- `double FontSize`
+- `FontWeight FontWeight`
+- `IBrush? Foreground`
 - `ScrollBarVisibility HorizontalScrollBarVisibility`
 - `bool IsPinnedToBottom`
 - `Size LargeChange`
 - `double MaxContentWidth` 内容列的最大宽度（居中）。
+- `Thickness Padding`
 - [`Alder.NativeMarkdown.UI.Transcript.TranscriptPanel Panel`](Alder.NativeMarkdown.UI.Transcript.TranscriptPanel.md)
 - [`Alder.NativeMarkdown.UI.Selection.SearchModel Search`](Alder.NativeMarkdown.UI.Selection.SearchModel.md) 会话内查找（高亮全部结果，Next / Previous 跳转）。
 - [`Alder.NativeMarkdown.UI.Selection.SelectionModel Selection`](Alder.NativeMarkdown.UI.Selection.SelectionModel.md)

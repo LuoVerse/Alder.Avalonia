@@ -10,6 +10,8 @@
 
 [完整逐控件 API 索引](components/index.md)可按类名或 Gallery 示例查找公开类型。属性和方法可用的选项见[枚举取值](components/enums.md)。
 
+组件参考页的「外观与动效」提供深浅色资源、变体与状态选择器、控件实现链接。[使用真实 Alder 控件构建预览](components/appearance.md#构建原生预览)
+
 [AlderAppLayout](components/alder-app-layout.api.zh-CN.md) · [AlderSelect](components/alder-select.api.zh-CN.md) · [AlderForm](components/alder-form.api.zh-CN.md) · [AlderTable](components/alder-table.api.zh-CN.md) · [AlderDataGrid](components/alder-data-grid.api.zh-CN.md) · [AlderActionBar](components/alder-action-bar.api.zh-CN.md)
 
 ## 接入指南
@@ -39,7 +41,7 @@ xmlns:fi="using:FluentIcons.Avalonia.Markup"
 <alder:AlderButton Content="Fluent" Icon="{fi:SymbolIcon Symbol=Info}" />
 ```
 
-主题决定图标槽位。按钮和 Item Card 的 Small、Medium、Large 分别使用 14、16、20 DIP。Rating 使用 16、20、28 DIP，并保留自定义图标的分数填充。Badge 和 Chip 的 `IconSize` 默认随尺寸档位变化，显式设置仍然生效。图标等比缩放，自定义的 `IconTemplate` 继续接收原始数据。
+主题决定图标槽位。横排按钮和 Item Card 的 Small、Medium、Large 分别使用 14、16、20 DIP。Rating 使用 16、20、28 DIP，并保留自定义图标的分数填充。Badge 和 Chip 的 `IconSize` 默认随尺寸档位变化，显式设置仍然生效。图标等比缩放，自定义的 `IconTemplate` 继续接收原始数据。
 
 窗口的内置标题栏图标继续使用主题提供的 Geometry。
 
@@ -126,7 +128,7 @@ var select = new AlderSelect
 
 | Gallery 页面 | 示例源码 |
 | --- | --- |
-| Button | [Button](../samples/Alder.Avalonia.Gallery/Views/ButtonExample.axaml) · [ButtonGroup](../samples/Alder.Avalonia.Gallery/Views/ButtonGroupExample.axaml) |
+| Button | [Button](../samples/Alder.Avalonia.Gallery/Views/ButtonExample.axaml) · [ButtonGroup](../samples/Alder.Avalonia.Gallery/Views/ButtonGroupExample.axaml) · [按钮布局、圆角与配色](guides/navigation-and-actions.zh-CN.md#按钮) |
 | ToggleButton | [ToggleButton](../samples/Alder.Avalonia.Gallery/Views/ToggleButtonExample.axaml) |
 | Toolbar | [Toolbar](../samples/Alder.Avalonia.Gallery/Views/ToolbarExample.axaml) |
 | Action Bar | [ActionBar](../samples/Alder.Avalonia.Gallery/Views/ActionBarExample.axaml) |
@@ -145,7 +147,7 @@ var select = new AlderSelect
 
 `AlderRadialMenu` 将临时操作围绕圆形触发器排布。把 `OpenDuration` 绑定到非负 `TimeSpan` 可控制完整顺时针展开的时长，默认为 600 毫秒。`AlderRadialMenuItem` 支持 `Icon`、`Command` 和 `CommandParameter`。[用法](guides/navigation-and-actions.zh-CN.md#放射菜单)
 
-`IsOpen` 默认双向绑定。将 `Header` 绑定到触发按钮与展开标题共用的文案，将 `Icon` 绑定到触发按钮的 `Geometry`。默认主题显示加号，显式设置 `Icon="{x:Null}"` 可隐藏图标。通过 `CloseLabel` 设置关闭按钮的无障碍名称。动效参考 [beUI Web 预览](https://beui.dev/components/blocks/bloom-menu) 和 [组件文档](https://beui.dev/components/blocks/bloom-menu.md)，外观采用 Alder 浮层资源。
+`IsOpen` 默认双向绑定。将 `Header` 绑定到触发按钮与展开标题共用的文案，将 `Icon` 绑定到触发按钮的 `Geometry`。默认主题显示加号，显式设置 `Icon="{x:Null}"` 可隐藏图标。通过 `CloseLabel` 设置关闭按钮的无障碍名称。关闭按钮为 20 DIP，图标为 12 DIP。底色默认透明，在悬停、按下或键盘聚焦时显示中性填充。动效参考 [beUI Web 预览](https://beui.dev/components/blocks/bloom-menu) 和 [组件文档](https://beui.dev/components/blocks/bloom-menu.md)，外观采用 Alder 浮层资源。
 
 `AlderActionBar` 的 `SurfaceBackdropBlurRadius` 默认值为 `0`。启用后，模糊随附着操作栏一起开合。可以通过半透明的 `Background` 自定义底色。Gallery 的表格示例可在保持当前选择的情况下切换普通和模糊表面。
 
@@ -186,7 +188,7 @@ var select = new AlderSelect
 
 日期和时间字段支持直接在 AXAML 设置 `DisplayFormat` 和 `ParseFormat`。Gallery 的日期、日期范围和时间选择器页面展示了格式对照。日历标题和日程时间标签也支持 `DisplayFormat`。[格式与绑定示例](guides/forms.zh-CN.md#日期时间和范围)
 
-`AlderInput` 和 `AlderInputGroup` 设置 `ShowClearButton="True"` 后，会在可编辑且有文本时显示尾部清除按钮。点击会更新双向绑定并恢复输入焦点。Tab 和 Shift+Tab 会跳过尾部清除按钮及输入组的尾部操作。
+`AlderInput` 和 `AlderInputGroup` 设置 `ShowClearButton="True"` 后，会在可编辑且有文本时显示尾部清除按钮。点击会更新双向绑定并恢复输入焦点。两种控件都可用 `ShowPasswordToggle` 启用密码显隐，用 `ShowCopyButton` 复制非密码文本。内置操作使用直径 28 DIP 的圆形按钮，末尾按钮留出 3 DIP 内边距。Tab 和 Shift+Tab 会跳过内置操作及输入组的自定义尾部操作。[输入框操作](guides/forms.zh-CN.md#输入框操作)
 
 `AlderTextField` 将 `Label`、原生编辑器、`Description` 和字段错误组合起来。`Text` 默认双向绑定，支持 ViewModel 的 `INotifyDataErrorInfo`。用 `IsInvalid` 和 `ErrorMessage` 呈现手动校验，或用 `IsRequired` 和 `RequiredErrorMessage` 配置必填。`AcceptsReturn` 启用多行编辑。重写主题时，给编辑器保留 `PART_Input` 名称并双向绑定 `Text`，以支持提交失败后的聚焦。
 
@@ -287,6 +289,7 @@ var select = new AlderSelect
 | --- | --- |
 | Alert | [Alert](../samples/Alder.Avalonia.Gallery/Views/AlertExample.axaml) |
 | Toast | [Toast](../samples/Alder.Avalonia.Gallery/Views/ToastExample.axaml) |
+| 通知中心和窗口通知 | [Gallery 示例](../samples/Alder.Avalonia.Gallery/Views/NotificationCenterExample.axaml) · [接入](guides/feedback.zh-CN.md#通知中心与窗口通知) |
 | Empty State | [EmptyState](../samples/Alder.Avalonia.Gallery/Views/EmptyStateExample.axaml) |
 | Progress | [ProgressBar](../samples/Alder.Avalonia.Gallery/Views/ProgressBarExample.axaml) · [ProgressCircle](../samples/Alder.Avalonia.Gallery/Views/ProgressCircleExample.axaml) |
 | Spinner | [Spinner](../samples/Alder.Avalonia.Gallery/Views/SpinnerExample.axaml) |
@@ -310,7 +313,7 @@ var select = new AlderSelect
 | Chip | [Chip](../samples/Alder.Avalonia.Gallery/Views/ChipExample.axaml) |
 | Tag / Tag Group | [Tag](../samples/Alder.Avalonia.Gallery/Views/TagExample.axaml) |
 
-`AlderTag` 支持独立展示、前置图标、三种尺寸和两种表面样式。`AlderTagGroup` 会自动换行，支持内联标签或 `ItemsSource` 配合 `ItemTemplate`，以及仅展示、单选、多选模式。单选可绑定 `SelectedItem`，多选可绑定 `SelectedItems`。
+`AlderTag` 支持独立展示、前置图标、三种尺寸和实底、浅底、描边。`AlderTagGroup` 会自动换行，支持内联标签或 `ItemsSource` 配合 `ItemTemplate`，以及仅展示、单选、多选模式。单选可绑定 `SelectedItem`，多选可绑定 `SelectedItems`。 [Tag 配色与尺寸](guides/data-controls.zh-CN.md#标签)
 
 设置 `IsRemovable` 后，点击删除按钮或按 Delete、Backspace 会触发 `RemoveRequested`，也可通过标签组的 `RemoveCommand` 将原始数据项交给视图模型。应用负责更新源集合。聚焦的标签移除后，焦点优先移到后一个可用标签，再尝试前一个。标签全部移除后，按 Tab 可离开标签组。
 

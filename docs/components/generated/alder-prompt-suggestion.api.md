@@ -35,20 +35,77 @@ Defaults and binding modes come from Avalonia registration, before theme or styl
 | Property / 属性 | Type / 类型 | Access / 访问 | Default / 默认值 | Binding / 绑定 | Notes / 说明 |
 | --- | --- | --- | --- | --- | --- |
 | `Appearance` | [`PromptSuggestionAppearance`](../enums.md#promptsuggestionappearance) | Read/write | `Pill` | `OneWay` | Chooses between the outlined and card presentations. Values / 取值 `Pill`, `Card`. |
+| `Background` | `IBrush?` | Read/write | `null` | `OneWay` | — |
+| `BorderBrush` | `IBrush?` | Read/write | `null` | `OneWay` | — |
+| `BorderThickness` | `Thickness` | Read/write | — | `OneWay` | — |
+| `Color` | [`ButtonColor`](../enums.md#buttoncolor) | Read/write | `Neutral` | `OneWay` | The palette for Soft, Solid, and the foreground of icon-only Ghost. Defaults to Neutral. Values / 取值 `Neutral`, `Success`, `Info`, `Warning`, `Error`. |
 | `Command` | `ICommand?` | Read/write | `null` | `OneWay` | Command argument / 命令参数 `CommandParameter (object?)`. |
 | `CommandParameter` | `object?` | Read/write | `null` | `OneWay` | — |
 | `Content` | `object?` | Read/write | `null` | `OneWay` | — |
 | `ContentTemplate` | `IDataTemplate?` | Read/write | `null` | `OneWay` | The value supplied to `Content`. / 模板的数据类型与传给 `Content` 的对象一致。 |
+| `CornerRadius` | `CornerRadius` | Read/write | — | `OneWay` | — |
 | `Description` | `string?` | Read/write | `null` | `OneWay` | Supporting text for the card presentation. |
 | `Feedback` | [`AlderPressableFeedback?`](alder-pressable-feedback.api.md) | Read/write | `null` | `OneWay` | Optional motion settings for this control's press and hover feedback. |
+| `FontFamily` | `FontFamily` | Read/write | — | `OneWay` | — |
+| `FontSize` | `double` | Read/write | `12` | `OneWay` | — |
+| `FontWeight` | `FontWeight` | Read/write | `Normal` | `OneWay` | Values / 取值 `Thin`, `ExtraLight`, `UltraLight`, `Light`, `SemiLight`, `Normal`, `Regular`, `Medium`, `DemiBold`, `SemiBold`, `Bold`, `ExtraBold`, `UltraBold`, `Black`, `Heavy`, `Solid`, `ExtraBlack`, `UltraBlack`. |
+| `Foreground` | `IBrush?` | Read/write | — | `OneWay` | — |
 | `FullWidth` | `bool` | Read/write | `false` | `OneWay` | Whether the control stretches to fill the available width. |
 | `Icon` | `object?` | Read/write | `null` | `OneWay` | An optional geometry or icon control displayed with the content. |
 | `IsIconOnly` | `bool` | Read/write | `false` | `OneWay` | Whether the template uses the icon-only sizing and spacing. |
 | `IsPending` | `bool` | Read/write | `false` | `OneWay` | Whether the button shows pending feedback and suppresses another click. |
 | `IsRippleEnabled` | `bool` | Read/write | `false` | `OneWay` | Whether pointer and keyboard activation can start a ripple when reduced motion is off. |
+| `Layout` | [`ButtonLayout`](../enums.md#buttonlayout) | Read/write | `Horizontal` | `OneWay` | The icon and content layout. Defaults to Horizontal. Values / 取值 `Horizontal`, `Vertical`. |
+| `Padding` | `Thickness` | Read/write | — | `OneWay` | — |
+| `Shape` | [`ButtonShape`](../enums.md#buttonshape) | Read/write | `Default` | `OneWay` | The corner preset. Set CornerRadius directly to use a custom radius. Values / 取值 `Default`, `Capsule`, `Rounded`, `SmallRadius`. |
 | `ShowEndIcon` | `bool` | Read/write | `true` | `OneWay` | Reserves space for a trailing arrow that is shown on hover in the outlined presentation. |
 | `Size` | [`AlderSize`](../enums.md#aldersize) | Read/write | `Medium` | `OneWay` | The size preset used for the control. Values / 取值 `Small`, `Medium`, `Large`. |
-| `Variant` | [`ButtonVariant`](../enums.md#buttonvariant) | Read/write | `Primary` | `OneWay` | The visual treatment applied to the control. Values / 取值 `Primary`, `Secondary`, `Tertiary`, `Outline`, `Ghost`, `Danger`, `DangerSoft`. |
+| `Variant` | [`ButtonVariant`](../enums.md#buttonvariant) | Read/write | `Primary` | `OneWay` | The visual treatment applied to the control. Values / 取值 `Primary`, `Secondary`, `Tertiary`, `Outline`, `Ghost`, `Danger`, `DangerSoft`, `Soft`, `Solid`. |
+
+## Appearance and motion / 外观与动效
+
+Theme source / 主题源码 · [AI.axaml](../../../src/Alder.Avalonia/Themes/AI.axaml) · [AlderTheme.axaml](../../../src/Alder.Avalonia/Themes/AlderTheme.axaml)
+
+Implementation / 控件实现 · [AlderPromptSuggestion.cs](../../../src/Alder.Avalonia/Controls/AI/AlderPromptSuggestion.cs)
+
+The declarations below are theme inputs. Selectors identify variants, states, or template parts. Light and Dark show resolvable resource literals. / 下表为主题声明，选择器对应变体、交互状态或模板部件，深浅主题列给出可追溯的资源值。
+
+| Source / 来源 | Scope / 范围 | Property / 属性 | Declaration / 声明 | Light | Dark |
+| --- | --- | --- | --- | --- | --- |
+| [AI.axaml](../../../src/Alder.Avalonia/Themes/AI.axaml) | Theme / 主题 | `FontWeight` | `Normal` | — | — |
+| [AI.axaml](../../../src/Alder.Avalonia/Themes/AI.axaml) | Theme / 主题 | `Padding` | `16,12` | — | — |
+| [AI.axaml](../../../src/Alder.Avalonia/Themes/AI.axaml) | Theme / 主题 | `CornerRadius` | `16` | — | — |
+| [AI.axaml](../../../src/Alder.Avalonia/Themes/AI.axaml) | Theme / 主题 | `MinHeight` | `64` | — | — |
+| [AI.axaml](../../../src/Alder.Avalonia/Themes/AI.axaml) | `Template #Face` | `Background` | `Transparent` | — | — |
+| [AI.axaml](../../../src/Alder.Avalonia/Themes/AI.axaml) | `Template #SuggestionSurface` | `Background` | `{TemplateBinding Background}` | — | — |
+| [AI.axaml](../../../src/Alder.Avalonia/Themes/AI.axaml) | `Template #SuggestionSurface` | `BorderThickness` | `{TemplateBinding BorderThickness}` | — | — |
+| [AI.axaml](../../../src/Alder.Avalonia/Themes/AI.axaml) | `Template #SuggestionSurface` | `CornerRadius` | `{TemplateBinding CornerRadius}` | — | — |
+| [AI.axaml](../../../src/Alder.Avalonia/Themes/AI.axaml) | `Template #Tint` | `CornerRadius` | `{TemplateBinding CornerRadius}` | — | — |
+| [AI.axaml](../../../src/Alder.Avalonia/Themes/AI.axaml) | `Template #RippleClip` | `CornerRadius` | `{TemplateBinding CornerRadius}` | — | — |
+| [AI.axaml](../../../src/Alder.Avalonia/Themes/AI.axaml) | `Template #Detail` | `FontSize` | `14` | — | — |
+| [AI.axaml](../../../src/Alder.Avalonia/Themes/AI.axaml) | `Template #Detail` | `FontWeight` | `Normal` | — | — |
+| [AI.axaml](../../../src/Alder.Avalonia/Themes/AI.axaml) | `Template #Detail` | `Foreground` | `{DynamicResource AlderMuted}` | `#71717A` | `#9F9FA9` |
+| [AI.axaml](../../../src/Alder.Avalonia/Themes/AI.axaml) | `Template #EndIconSlot` | `Height` | `16` | — | — |
+| [AI.axaml](../../../src/Alder.Avalonia/Themes/AI.axaml) | `Template #EndIconSlot` | `Margin` | `12,2,0,0` | — | — |
+| [AI.axaml](../../../src/Alder.Avalonia/Themes/AI.axaml) | `Template #EndIconSlot` | `Width` | `16` | — | — |
+| [AI.axaml](../../../src/Alder.Avalonia/Themes/AI.axaml) | `Template #EndArrow` | `Foreground` | `{DynamicResource AlderMuted}` | `#71717A` | `#9F9FA9` |
+| [AI.axaml](../../../src/Alder.Avalonia/Themes/AI.axaml) | `Template #EndArrow` | `Height` | `11` | — | — |
+| [AI.axaml](../../../src/Alder.Avalonia/Themes/AI.axaml) | `Template #EndArrow` | `Width` | `6` | — | — |
+| [AI.axaml](../../../src/Alder.Avalonia/Themes/AI.axaml) | `^ /template/ :is(PathIcon)#EndArrow` | `Opacity` | `0` | — | — |
+| [AI.axaml](../../../src/Alder.Avalonia/Themes/AI.axaml) | `^ /template/ :is(PathIcon)#EndArrow` | `Transitions` | `DoubleTransition Property=Opacity Duration=0:0:0.15 Easing=0.4,0,0.2,1` | — | — |
+| [AI.axaml](../../../src/Alder.Avalonia/Themes/AI.axaml) | `^[(a\|AlderMotion.Reduced)=True] /template/ :is(PathIcon)#EndArrow` | `Transitions` | `{x:Null}` | — | — |
+| [AI.axaml](../../../src/Alder.Avalonia/Themes/AI.axaml) | `^:pointerover:not(:disabled) /template/ :is(PathIcon)#EndArrow, ^:focus-visible:not(:disabled) /template/ :is(PathIcon)#EndArrow` | `Opacity` | `1` | — | — |
+| [AI.axaml](../../../src/Alder.Avalonia/Themes/AI.axaml) | `^[Variant=Outline] /template/ a\|ButtonTint#Tint` | `Background` | `{DynamicResource AlderPromptSuggestionHover}` | `#66EBEBEC` | `#6629292B` |
+| [AI.axaml](../../../src/Alder.Avalonia/Themes/AI.axaml) | `^[Variant=Outline]:pointerover:not(:disabled) /template/ a\|ButtonTint#Tint,                      ^[Variant=Outline]:focus-visible:not(:disabled) /template/ a\|ButtonTint#Tint,                      ^[Variant=Outline]:pressed:not(:disabled) /template/ a\|ButtonTint#Tint` | `Opacity` | `1` | — | — |
+| [AI.axaml](../../../src/Alder.Avalonia/Themes/AI.axaml) | `^[Appearance=Card]` | `FontWeight` | `Medium` | — | — |
+| [AI.axaml](../../../src/Alder.Avalonia/Themes/AI.axaml) | `^[Appearance=Card]` | `Padding` | `16` | — | — |
+| [AI.axaml](../../../src/Alder.Avalonia/Themes/AI.axaml) | `^[Appearance=Card]` | `MinHeight` | `0` | — | — |
+| [AI.axaml](../../../src/Alder.Avalonia/Themes/AI.axaml) | `^[Appearance=Card][Variant=Outline]` | `Background` | `{DynamicResource AlderSurface}` | `White` | `#18181B` |
+| [AI.axaml](../../../src/Alder.Avalonia/Themes/AI.axaml) | `^[Appearance=Card][Variant=Outline]` | `BorderThickness` | `0` | — | — |
+| [AI.axaml](../../../src/Alder.Avalonia/Themes/AI.axaml) | `^[Appearance=Card][Variant=Outline] /template/ a\|ButtonTint#Tint` | `Background` | `{DynamicResource AlderSurfaceSecondary}` | `#EFEFF0` | `#232325` |
+| [AI.axaml](../../../src/Alder.Avalonia/Themes/AI.axaml) | `^[Appearance=Card] /template/ a\|SurfaceFill#SuggestionSurface` | `BoxShadow` | `{DynamicResource AlderFieldShadow}` | `0 2 4 0 #0A000000, 0 1 2 0 #0F000000, 0 0 1 0 #0F000000` | `0 3 7 0 #52000000, 0 1 4 0 #80303036` |
+
+[Render a version-matched preview / 按实际版本构建预览](../appearance.md)
 
 ## Events / 事件
 

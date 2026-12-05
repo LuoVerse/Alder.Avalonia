@@ -1,0 +1,98 @@
+<UserControl xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:alder="using:Alder.Avalonia.Controls" xmlns:gallery="using:Alder.Avalonia.Gallery.Controls"
+             xmlns:vm="using:Alder.Avalonia.Gallery.ViewModels"
+             x:Class="Alder.Avalonia.Gallery.Views.NotificationCenterExample" x:DataType="vm:NotificationCenterViewModel">
+  <StackPanel Spacing="24">
+    <gallery:ExampleCard x:Name="InboxExample" Title="{DynamicResource GalleryText.NotificationCenter}">
+      <gallery:ExampleCard.Preview>
+        <Grid x:Name="NotificationPreview" ColumnDefinitions="*,Auto" RowDefinitions="Auto,Auto" RowSpacing="14">
+          <alder:AlderButton Content="{DynamicResource GalleryText.Reset}" Size="Small" Variant="Ghost"
+                             HorizontalAlignment="Left" Command="{CompiledBinding ResetHistory}" />
+          <alder:AlderNotificationCenter Grid.Column="1" HorizontalAlignment="Right" ItemsSource="{CompiledBinding History}"
+                                          OpenInboxCommand="{CompiledBinding OpenInbox}" />
+          <alder:AlderItemsControl Grid.Row="1" Grid.ColumnSpan="2" ItemsSource="{CompiledBinding History}"
+                                   IsVisible="{CompiledBinding IsHistoryVisible}">
+            <alder:AlderItemsControl.ItemTemplate>
+              <DataTemplate x:DataType="alder:AlderNotificationItem">
+                <alder:AlderTextBlock Text="{CompiledBinding Title}" Margin="4,5" TextWrapping="Wrap" />
+              </DataTemplate>
+            </alder:AlderItemsControl.ItemTemplate>
+          </alder:AlderItemsControl>
+        </Grid>
+      </gallery:ExampleCard.Preview>
+      <gallery:ExampleCard.CSharpSource><![CDATA[
+        var history = new ObservableCollection<AlderNotificationItem>
+        {
+            new() { Title = "You were mentioned in a review", Group = "Today", TimeText = "Now" },
+            new() { Title = "Gallery build completed", Group = "Today", Type = NotificationType.Success }
+        };
+        var center = new AlderNotificationCenter { ItemsSource = history };
+      ]]></gallery:ExampleCard.CSharpSource>
+    </gallery:ExampleCard>
+    <gallery:ExampleCard x:Name="WindowExample" Title="{DynamicResource GalleryText.WindowNotificationExample}">
+      <gallery:ExampleCard.Preview>
+        <WrapPanel x:Name="WindowPreview" HorizontalAlignment="Center" ItemSpacing="8" LineSpacing="8">
+          <alder:AlderButton Content="{DynamicResource GalleryText.WindowNotificationShow}" Size="Small" Variant="Secondary"
+                             Command="{CompiledBinding ShowText}" CommandParameter="{CompiledBinding #WindowPreview}" />
+          <alder:AlderButton Content="{DynamicResource GalleryText.WindowNotificationUpdate}" Size="Small" Variant="Secondary"
+                             Command="{CompiledBinding UpdateText}" CommandParameter="{CompiledBinding #WindowPreview}" />
+          <alder:AlderButton Content="{DynamicResource GalleryText.WindowNotificationCustom}" Size="Small" Variant="Secondary"
+                             Command="{CompiledBinding ShowCustom}" CommandParameter="{CompiledBinding #WindowPreview}" />
+          <alder:AlderButton Content="{DynamicResource GalleryText.WindowNotificationClear}" Size="Small" Variant="Ghost"
+                             Command="{CompiledBinding ClearWindow}" CommandParameter="{CompiledBinding #WindowPreview}" />
+        </WrapPanel>
+      </gallery:ExampleCard.Preview>
+      <gallery:ExampleCard.CSharpSource><![CDATA[
+        var notification = AlderWindowNotification.Show(
+            title: "Gallery build failed",
+            type: NotificationType.Error,
+            message: "The preview could not be built.",
+            options: new WindowNotificationOptions
+            {
+                Key = "gallery-build",
+                Position = NotificationPosition.BottomRight
+            });
+        notification.TryUpdate("Gallery build completed", NotificationType.Success);
+
+        var progress = new AlderProgressBar { Size = AlderSize.Small, Color = FeedbackColor.Accent, Value = 62 };
+        AlderWindowNotification.Show("Uploading build artifacts", NotificationType.Information,
+            options: new WindowNotificationOptions
+            {
+                Key = "gallery-upload",
+                Position = NotificationPosition.TopRight,
+                Content = progress
+            });
+      ]]></gallery:ExampleCard.CSharpSource>
+    </gallery:ExampleCard>
+    <gallery:ExampleCard x:Name="WindowStackExample" Title="{DynamicResource GalleryText.WindowNotificationStack}">
+      <gallery:ExampleCard.Preview>
+        <StackPanel x:Name="StackPreview" HorizontalAlignment="Center" Spacing="8">
+          <WrapPanel ItemSpacing="8" LineSpacing="8">
+            <alder:AlderLabel x:Name="StackCountLabel" Content="{DynamicResource GalleryText.WindowNotificationMaxCount}"
+                              Target="{CompiledBinding #StackCount}" VerticalAlignment="Center" />
+            <alder:AlderNumberStepper x:Name="StackCount" Minimum="1" Maximum="8" FormatString="0"
+                                      Value="{CompiledBinding StackMaxCount, Mode=TwoWay}"
+                                      AutomationProperties.LabeledBy="{CompiledBinding #StackCountLabel}" />
+          </WrapPanel>
+          <WrapPanel ItemSpacing="8" LineSpacing="8">
+            <alder:AlderButton Content="{DynamicResource GalleryText.WindowNotificationAddTop}" Size="Small" Variant="Secondary"
+                               Command="{CompiledBinding AddAtTop}" CommandParameter="{CompiledBinding #StackPreview}" />
+            <alder:AlderButton Content="{DynamicResource GalleryText.WindowNotificationAddBottom}" Size="Small" Variant="Secondary"
+                               Command="{CompiledBinding AddAtBottom}" CommandParameter="{CompiledBinding #StackPreview}" />
+            <alder:AlderButton Content="{DynamicResource GalleryText.WindowNotificationClear}" Size="Small" Variant="Ghost"
+                               Command="{CompiledBinding ClearWindow}" CommandParameter="{CompiledBinding #StackPreview}" />
+          </WrapPanel>
+        </StackPanel>
+      </gallery:ExampleCard.Preview>
+      <gallery:ExampleCard.CSharpSource><![CDATA[
+        var sequence = 0;
+        void AddNotification(Control owner, NotificationPosition position, int maxCount)
+        {
+            AlderWindowNotification.SetMaxCount(maxCount, owner);
+            AlderWindowNotification.Show($"Notification {++sequence}", NotificationType.Information,
+                options: new WindowNotificationOptions { Owner = owner, Position = position });
+        }
+      ]]></gallery:ExampleCard.CSharpSource>
+    </gallery:ExampleCard>
+  </StackPanel>
+</UserControl>

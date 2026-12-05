@@ -41,4 +41,4 @@
 
 [AXAML](../../samples/Alder.Avalonia.Scenarios/Views/WorkItemsView.axaml) · [ViewModel](../../samples/Alder.Avalonia.Scenarios/ViewModels/WorkItemsViewModel.cs) · [Gallery 示例](../../samples/Alder.Avalonia.Gallery/Views/ActionBarExample.axaml) · [API 源码](../../src/Alder.Avalonia/Controls/DataDisplay/AlderActionBar.cs)
 
-[完整属性、事件和命令参数](generated/alder-action-bar.api.md)
+[完整属性、事件和命令参数](generated/alder-action-bar.api.md) · [外观与动效](generated/alder-action-bar.api.md#appearance-and-motion--外观与动效)

@@ -36,6 +36,12 @@ if (args.Contains("--radial-menu", StringComparer.Ordinal))
     return;
 }
 
+if (args.Contains("--window-notifications", StringComparer.Ordinal))
+{
+    WindowNotificationMotionRenderSmoke.Run();
+    return;
+}
+
 if (Array.IndexOf(args, "--all-controls") is int option and >= 0)
 {
     var theme = args.ElementAtOrDefault(option + 1) switch
@@ -64,6 +70,7 @@ try
     VerifyDialogs();
     VerifyOverlays();
     VerifyAlderWindow();
+    WindowNotificationMotionRenderSmoke.Run();
     VerifyAlderWindowStateRendering();
     VerifyFeedback();
     VerifyLayout();
@@ -669,15 +676,20 @@ void VerifyAlderWindow()
         var body = new TextBlock { Text = "Owned dialog" };
         var dialog = Dialog.ShowModalAsync(body, owner: content);
         var toast = Toast.Show(new ToastOptions("Owned notification") { Duration = TimeSpan.Zero }, content);
+        var notification = AlderWindowNotification.Show("Window notification", Avalonia.Controls.Notifications.NotificationType.Information,
+            options: new WindowNotificationOptions { Owner = content });
         Pump();
         Check(Part<DialogHost>(owner, "PART_DialogHost").IsVisualAncestorOf(body),
             "AlderWindow supplies a modal host for its content");
         using var frame = owner.CaptureRenderedFrame();
-        Check(frame is not null && owner.GetVisualDescendants().OfType<ToastHost>().Count() == 1,
-            "AlderWindow renders its automatically registered toast host");
+        var hosts = owner.GetVisualDescendants().OfType<ToastHost>().ToArray();
+        Check(frame is not null && hosts.Count(host => host.HostId is null) == 1 &&
+            hosts.Count(host => host.HostId == AlderWindowNotification.HostId) == 1,
+            "AlderWindow renders its separate toast and window notification hosts");
         Check(Dialog.Close(body, DialogResult.OK) && dialog.IsCompletedSuccessfully && dialog.Result == DialogResult.OK,
             "AlderWindow returns its hosted dialog result");
         toast.Close();
+        Check(!notification.Completion.IsCompleted, "closing a toast leaves window notifications active");
     }
     finally { owner.Close(); }
 }
@@ -1133,10 +1145,10 @@ void VerifyPickers()
           ReferenceEquals(model.PickerSelections[0], model.PickerChoices[2]), "compiled multiple selection after filtering");
     Press(search, PhysicalKey.Escape);
     Check(autocomplete.IsDropDownOpen && search.IsFocused && string.IsNullOrEmpty(search.Text) &&
-          Part<WrapPanel>(autocomplete, "PART_SelectionTags").Children.Count == 1,
+          Part<StackPanel>(autocomplete, "PART_SelectionTags").Children.Count == 1,
         "Escape clears the autocomplete query and keeps the selected tag");
     Press(search, PhysicalKey.Escape);
-    Check(!autocomplete.IsDropDownOpen && Part<WrapPanel>(autocomplete, "PART_SelectionTags").Children.Count == 1,
+    Check(!autocomplete.IsDropDownOpen && Part<StackPanel>(autocomplete, "PART_SelectionTags").Children.Count == 1,
         "escape dismisses the autocomplete and preserves its selected tag");
 
     var combo = Find<AlderComboBox>("PickerCombo");

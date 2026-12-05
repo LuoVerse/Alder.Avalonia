@@ -28,8 +28,6 @@ Provide a finite height so the internal scrolling viewport can limit realized ro
 
 [主题](../../guides/theming.zh-CN.md) · [动效](../../guides/motion.zh-CN.md) · [反馈](../../guides/feedback.zh-CN.md) · [MVVM](../../guides/mvvm-integration.zh-CN.md)
 
-Theme source / 主题源码 · [Tables.axaml](../../../src/Alder.Avalonia/Themes/Tables.axaml)
-
 [Typed templates and page commands](../../guides/template-bindings.md) · [模板类型与页面命令](../../guides/template-bindings.zh-CN.md)
 
 ## Properties / 属性
@@ -38,20 +36,29 @@ Defaults and binding modes come from Avalonia registration, before theme or styl
 
 | Property / 属性 | Type / 类型 | Access / 访问 | Default / 默认值 | Binding / 绑定 | Notes / 说明 |
 | --- | --- | --- | --- | --- | --- |
+| `Background` | `IBrush?` | Read/write | `null` | `OneWay` | — |
+| `BorderBrush` | `IBrush?` | Read/write | `null` | `OneWay` | — |
+| `BorderThickness` | `Thickness` | Read/write | — | `OneWay` | — |
 | `CanResizeColumns` | `bool` | Read/write | `false` | `OneWay` | Whether resizable columns show interactive resize handles. |
 | `ChildrenSelector` | `Func<object, IEnumerable?>?` | Read/write | `null` | `OneWay` | A function that supplies child rows for an expandable row. |
 | `Columns` | [`AvaloniaList<AlderTableColumn>`](alder-table-column.api.md) | Read-only | — | — | The explicit columns used to build table headers and cells. |
+| `CornerRadius` | `CornerRadius` | Read/write | — | `OneWay` | — |
 | `DisabledKeys` | `IReadOnlyCollection<object>?` | Read/write | `null` | `OneWay` | The keys for rows unavailable to selection. |
 | `EmptyContent` | `object?` | Read/write | `null` | `OneWay` | The placeholder content shown when no rows are available. |
 | `EmptyContentTemplate` | `IDataTemplate?` | Read/write | `null` | `OneWay` | The data template used to present the empty content. The value supplied to `EmptyContent`. / 模板的数据类型与传给 `EmptyContent` 的对象一致。 |
 | `ExpandedKeys` | `IReadOnlyCollection<object>?` | Read/write | `null` | `TwoWay` | The keys of rows whose children should be visible. |
+| `FontFamily` | `FontFamily` | Read/write | — | `OneWay` | — |
+| `FontSize` | `double` | Read/write | `12` | `OneWay` | — |
+| `FontWeight` | `FontWeight` | Read/write | `Normal` | `OneWay` | Values / 取值 `Thin`, `ExtraLight`, `UltraLight`, `Light`, `SemiLight`, `Normal`, `Regular`, `Medium`, `DemiBold`, `SemiBold`, `Bold`, `ExtraBold`, `UltraBold`, `Black`, `Heavy`, `Solid`, `ExtraBlack`, `UltraBlack`. |
 | `Footer` | `object?` | Read/write | `null` | `OneWay` | The optional content displayed in the footer. |
 | `FooterTemplate` | `IDataTemplate?` | Read/write | `null` | `OneWay` | The data template used to present the footer. The value supplied to `Footer`. / 模板的数据类型与传给 `Footer` 的对象一致。 |
+| `Foreground` | `IBrush?` | Read/write | — | `OneWay` | — |
 | `HasMoreItems` | `bool` | Read/write | `false` | `OneWay` | Whether another page of rows can be requested. |
 | `IsLoading` | `bool` | Read/write | `false` | `OneWay` | Whether the table is waiting for rows to load. |
 | `ItemsSource` | `IEnumerable?` | Read/write | `null` | `OneWay` | The root rows displayed by the table. |
 | `LoadMoreCommand` | `ICommand?` | Read/write | `null` | `OneWay` | The command that requests more rows when the table reaches its loading boundary. Command argument / 命令参数 `null`. |
 | `MinRowHeight` | `double` | Read/write | `45` | `OneWay` | The minimum height of a data row in device-independent pixels. |
+| `Padding` | `Thickness` | Read/write | — | `OneWay` | — |
 | `RowHeight` | `double` | Read/write | `NaN` | `OneWay` | Fixed data-row height, or NaN to size rows to their cell content. |
 | `RowKeySelector` | `Func<object, object>?` | Read/write | `null` | `OneWay` | A function that returns the stable identity of a row. The row itself is used when no selector is supplied. |
 | `SelectedKeys` | `IReadOnlyCollection<object>?` | Read/write | `null` | `TwoWay` | The row keys in the current selection. The property binds two-way by default. |
@@ -63,3 +70,31 @@ Defaults and binding modes come from Avalonia registration, before theme or styl
 | `TreeColumnKey` | `string?` | Read/write | `null` | `OneWay` | The column that displays the tree indentation and expansion affordance. |
 | `Variant` | [`TableVariant`](../enums.md#tablevariant) | Read/write | `Primary` | `OneWay` | The visual treatment applied to the control. Values / 取值 `Primary`, `Secondary`. |
 | `VisibleRowCount` | `int` | Read-only | — | — | The number of rows in the current flattened view. |
+
+## Appearance and motion / 外观与动效
+
+Theme source / 主题源码 · [AlderTheme.axaml](../../../src/Alder.Avalonia/Themes/AlderTheme.axaml) · [Tables.axaml](../../../src/Alder.Avalonia/Themes/Tables.axaml)
+
+Implementation / 控件实现 · [AlderTable.cs](../../../src/Alder.Avalonia/Controls/DataDisplay/AlderTable.cs)
+
+The declarations below are theme inputs. Selectors identify variants, states, or template parts. Light and Dark show resolvable resource literals. / 下表为主题声明，选择器对应变体、交互状态或模板部件，深浅主题列给出可追溯的资源值。
+
+| Source / 来源 | Scope / 范围 | Property / 属性 | Declaration / 声明 | Light | Dark |
+| --- | --- | --- | --- | --- | --- |
+| [Tables.axaml](../../../src/Alder.Avalonia/Themes/Tables.axaml) | Theme / 主题 | `Background` | `{DynamicResource AlderSurfaceSecondary}` | `#EFEFF0` | `#232325` |
+| [Tables.axaml](../../../src/Alder.Avalonia/Themes/Tables.axaml) | Theme / 主题 | `Foreground` | `{DynamicResource AlderInk}` | `#18181B` | `#FCFCFC` |
+| [Tables.axaml](../../../src/Alder.Avalonia/Themes/Tables.axaml) | Theme / 主题 | `Padding` | `4,0,4,4` | — | — |
+| [Tables.axaml](../../../src/Alder.Avalonia/Themes/Tables.axaml) | Theme / 主题 | `CornerRadius` | `20` | — | — |
+| [Tables.axaml](../../../src/Alder.Avalonia/Themes/Tables.axaml) | `Template #EmptyState` | `Background` | `{DynamicResource AlderSurface}` | `White` | `#18181B` |
+| [Tables.axaml](../../../src/Alder.Avalonia/Themes/Tables.axaml) | `Template #EmptyState` | `CornerRadius` | `16` | — | — |
+| [Tables.axaml](../../../src/Alder.Avalonia/Themes/Tables.axaml) | `Template #EmptyState` | `Margin` | `0,36,0,0` | — | — |
+| [Tables.axaml](../../../src/Alder.Avalonia/Themes/Tables.axaml) | `Template #EmptyState` | `MinHeight` | `122` | — | — |
+| [Tables.axaml](../../../src/Alder.Avalonia/Themes/Tables.axaml) | `Template #EmptyState` | `Padding` | `16` | — | — |
+| [Tables.axaml](../../../src/Alder.Avalonia/Themes/Tables.axaml) | `Template #FooterContent` | `Padding` | `16,10` | — | — |
+| [Tables.axaml](../../../src/Alder.Avalonia/Themes/Tables.axaml) | `^[ShowColumnHeaders=False] /template/ Border#EmptyState` | `Margin` | `0` | — | — |
+| [Tables.axaml](../../../src/Alder.Avalonia/Themes/Tables.axaml) | `^[Variant=Secondary]` | `Background` | `Transparent` | — | — |
+| [Tables.axaml](../../../src/Alder.Avalonia/Themes/Tables.axaml) | `^[Variant=Secondary]` | `Padding` | `0` | — | — |
+| [Tables.axaml](../../../src/Alder.Avalonia/Themes/Tables.axaml) | `^[Variant=Secondary]` | `CornerRadius` | `0` | — | — |
+| [Tables.axaml](../../../src/Alder.Avalonia/Themes/Tables.axaml) | `^[Variant=Secondary] /template/ Border#EmptyState` | `Background` | `Transparent` | — | — |
+
+[Render a version-matched preview / 按实际版本构建预览](../appearance.md)

@@ -83,6 +83,7 @@ public sealed class AlderFileTreeNode(string key, string title) : INotifyPropert
 }
 
 /// <summary>A selectable tree with folder indicators, optional indentation guides and command-driven moves.</summary>
+/// <remarks>The default theme uses a 3-DIP gap between adjacent visible node rows.</remarks>
 public sealed partial class AlderFileTree : TreeView, ICustomKeyboardNavigation
 {
     /// <summary>Identifies the <see cref="Size"/> Avalonia property.</summary>

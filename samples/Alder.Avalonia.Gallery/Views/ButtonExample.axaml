@@ -25,6 +25,7 @@
                     </LinearGradientBrush>
                 </ResourceDictionary>
             </ResourceDictionary.ThemeDictionaries>
+            <StreamGeometry x:Key="ButtonExampleRequestIcon">F0 M6 1 H10 V5 H8.6 V7.5 H14 V11 H15.5 V15 H11.5 V11 H12.8 V8.7 H8.6 V11 H10 V15 H6 V11 H7.4 V8.7 H3.2 V11 H4.5 V15 H0.5 V11 H2 V7.5 H7.4 V5 H6 Z M7.2 2.2 V3.8 H8.8 V2.2 Z M1.7 12.2 V13.8 H3.3 V12.2 Z M7.2 12.2 V13.8 H8.8 V12.2 Z M12.7 12.2 V13.8 H14.3 V12.2 Z</StreamGeometry>
         </ResourceDictionary>
     </UserControl.Resources>
     <UserControl.Styles>
@@ -143,6 +144,208 @@
             BorderThickness="0,1,0,0"
             Padding="24,11">
             <alder:AlderTextBlock Classes="detail" Text="{Binding Status}" />
+        </Border>
+      </gallery:ExampleCard.Feedback>
+    </gallery:ExampleCard>
+    <gallery:ExampleCard x:Name="SampleSemanticColors" Title="{DynamicResource GalleryText.ButtonSemanticColors}">
+      <gallery:ExampleCard.Preview>
+        <StackPanel Spacing="12">
+          <WrapPanel>
+            <alder:AlderButton Variant="Soft" Color="Success" Icon="{StaticResource AlderIconCheckCircle}"
+                               Content="{DynamicResource GalleryText.ButtonConfirm}"
+                               Command="{CompiledBinding Demonstrate}" CommandParameter="ButtonReleased" />
+            <alder:AlderButton Variant="Soft" Color="Info" Icon="{StaticResource AlderIconInfo}"
+                               Content="{DynamicResource GalleryText.ButtonDetails}"
+                               Command="{CompiledBinding Demonstrate}" CommandParameter="ButtonReleased" />
+            <alder:AlderButton Variant="Soft" Color="Warning" Icon="{StaticResource AlderIconWarning}"
+                               Content="{DynamicResource GalleryText.ButtonReviewRisk}"
+                               Command="{CompiledBinding Demonstrate}" CommandParameter="ButtonReleased" />
+            <alder:AlderButton Variant="Soft" Color="Error" Icon="{StaticResource AlderIconAlert}"
+                               Content="{DynamicResource GalleryText.ButtonResolveError}"
+                               Command="{CompiledBinding Demonstrate}" CommandParameter="ButtonReleased" />
+            <alder:AlderButton Variant="Soft" Color="Neutral" Icon="{StaticResource AlderIconArrowRight}"
+                               Content="{DynamicResource GalleryText.ButtonContinue}"
+                               Command="{CompiledBinding Demonstrate}" CommandParameter="ButtonReleased" />
+          </WrapPanel>
+          <WrapPanel>
+            <alder:AlderButton Variant="Solid" Color="Success" Icon="{StaticResource AlderIconCheckCircle}"
+                               Content="{DynamicResource GalleryText.ButtonConfirm}"
+                               Command="{CompiledBinding Demonstrate}" CommandParameter="ButtonReleased" />
+            <alder:AlderButton Variant="Solid" Color="Info" Icon="{StaticResource AlderIconInfo}"
+                               Content="{DynamicResource GalleryText.ButtonDetails}"
+                               Command="{CompiledBinding Demonstrate}" CommandParameter="ButtonReleased" />
+            <alder:AlderButton Variant="Solid" Color="Warning" Icon="{StaticResource AlderIconWarning}"
+                               Content="{DynamicResource GalleryText.ButtonReviewRisk}"
+                               Command="{CompiledBinding Demonstrate}" CommandParameter="ButtonReleased" />
+            <alder:AlderButton Variant="Solid" Color="Error" Icon="{StaticResource AlderIconAlert}"
+                               Content="{DynamicResource GalleryText.ButtonResolveError}"
+                               Command="{CompiledBinding Demonstrate}" CommandParameter="ButtonReleased" />
+            <alder:AlderButton Variant="Solid" Color="Neutral" Icon="{StaticResource AlderIconArrowRight}"
+                               Content="{DynamicResource GalleryText.ButtonContinue}"
+                               Command="{CompiledBinding Demonstrate}" CommandParameter="ButtonReleased" />
+          </WrapPanel>
+          <WrapPanel ItemSpacing="12" LineSpacing="8">
+            <alder:AlderButton Variant="Ghost" IsIconOnly="True" Color="Success" Icon="{StaticResource AlderIconCheckCircle}"
+                               AutomationProperties.Name="{DynamicResource GalleryText.ButtonConfirm}"
+                               Command="{CompiledBinding Demonstrate}" CommandParameter="ButtonReleased" />
+            <alder:AlderButton Variant="Ghost" IsIconOnly="True" Color="Info" Icon="{StaticResource AlderIconInfo}"
+                               AutomationProperties.Name="{DynamicResource GalleryText.ButtonDetails}"
+                               Command="{CompiledBinding Demonstrate}" CommandParameter="ButtonReleased" />
+            <alder:AlderButton Variant="Ghost" IsIconOnly="True" Color="Warning" Icon="{StaticResource AlderIconWarning}"
+                               AutomationProperties.Name="{DynamicResource GalleryText.ButtonReviewRisk}"
+                               Command="{CompiledBinding Demonstrate}" CommandParameter="ButtonReleased" />
+            <alder:AlderButton Variant="Ghost" IsIconOnly="True" Color="Error" Icon="{StaticResource AlderIconAlert}"
+                               AutomationProperties.Name="{DynamicResource GalleryText.ButtonResolveError}"
+                               Command="{CompiledBinding Demonstrate}" CommandParameter="ButtonReleased" />
+            <alder:AlderButton Variant="Ghost" IsIconOnly="True" Color="Neutral" Icon="{StaticResource AlderIconArrowRight}"
+                               AutomationProperties.Name="{DynamicResource GalleryText.ButtonContinue}"
+                               Command="{CompiledBinding Demonstrate}" CommandParameter="ButtonReleased" />
+          </WrapPanel>
+        </StackPanel>
+      </gallery:ExampleCard.Preview>
+      <gallery:ExampleCard.CSharpSource><![CDATA[
+        var actions = new[]
+        {
+            (ButtonColor.Success, "ButtonConfirm", "AlderIconCheckCircle"),
+            (ButtonColor.Info, "ButtonDetails", "AlderIconInfo"),
+            (ButtonColor.Warning, "ButtonReviewRisk", "AlderIconWarning"),
+            (ButtonColor.Error, "ButtonResolveError", "AlderIconAlert"),
+            (ButtonColor.Neutral, "ButtonContinue", "AlderIconArrowRight")
+        };
+        var preview = new StackPanel { Spacing = 12 };
+        foreach (var variant in new[] { ButtonVariant.Soft, ButtonVariant.Solid, ButtonVariant.Ghost })
+        {
+            var row = new WrapPanel { ItemSpacing = 12, LineSpacing = 8 };
+            foreach (var (color, label, icon) in actions)
+            {
+                var button = new AlderButton
+                {
+                    Variant = variant, IsIconOnly = variant == ButtonVariant.Ghost,
+                    Color = color, Icon = this.FindResource(icon), CommandParameter = "ButtonReleased"
+                };
+                AvaloniaProperty labelProperty = button.IsIconOnly
+                    ? AutomationProperties.NameProperty : ContentControl.ContentProperty;
+                button[!labelProperty] = new DynamicResourceExtension($"GalleryText.{label}");
+                button.Bind(AlderButton.CommandProperty, CompiledBinding.Create((ButtonViewModel model) => model.Demonstrate));
+                row.Children.Add(button);
+            }
+            preview.Children.Add(row);
+        }
+      ]]></gallery:ExampleCard.CSharpSource>
+      <gallery:ExampleCard.Feedback>
+        <Border BorderBrush="{DynamicResource AlderBorder}" BorderThickness="0,1,0,0" Padding="24,11">
+          <alder:AlderTextBlock Classes="detail" Text="{CompiledBinding Status}" />
+        </Border>
+      </gallery:ExampleCard.Feedback>
+    </gallery:ExampleCard>
+    <gallery:ExampleCard x:Name="SampleCornerShapes" Title="{DynamicResource GalleryText.ButtonCornerShapes}">
+      <gallery:ExampleCard.Preview>
+        <StackPanel Spacing="12">
+          <alder:AlderTextBlock Classes="detail" Text="{DynamicResource GalleryText.Medium}" />
+          <WrapPanel>
+            <alder:AlderButton Variant="Solid" Color="Info" Size="Medium" Shape="Capsule" Icon="{StaticResource AlderIconInfo}"
+                               Content="{DynamicResource GalleryText.ButtonCapsule}"
+                               Command="{CompiledBinding Demonstrate}" CommandParameter="ButtonReleased" />
+            <alder:AlderButton Variant="Solid" Color="Info" Size="Medium" Shape="Rounded" Icon="{StaticResource AlderIconInfo}"
+                               Content="{DynamicResource GalleryText.ButtonRounded}"
+                               Command="{CompiledBinding Demonstrate}" CommandParameter="ButtonReleased" />
+            <alder:AlderButton Variant="Solid" Color="Info" Size="Medium" Shape="SmallRadius" Icon="{StaticResource AlderIconInfo}"
+                               Content="{DynamicResource GalleryText.ButtonSmallRadius}"
+                               Command="{CompiledBinding Demonstrate}" CommandParameter="ButtonReleased" />
+          </WrapPanel>
+          <alder:AlderTextBlock Classes="detail" Text="{DynamicResource GalleryText.Small}" />
+          <WrapPanel>
+            <alder:AlderButton Variant="Solid" Color="Info" Size="Small" Shape="Capsule" Icon="{StaticResource AlderIconInfo}"
+                               Content="{DynamicResource GalleryText.ButtonCapsule}"
+                               Command="{CompiledBinding Demonstrate}" CommandParameter="ButtonReleased" />
+            <alder:AlderButton Variant="Solid" Color="Info" Size="Small" Shape="Rounded" Icon="{StaticResource AlderIconInfo}"
+                               Content="{DynamicResource GalleryText.ButtonRounded}"
+                               Command="{CompiledBinding Demonstrate}" CommandParameter="ButtonReleased" />
+            <alder:AlderButton Variant="Solid" Color="Info" Size="Small" Shape="SmallRadius" Icon="{StaticResource AlderIconInfo}"
+                               Content="{DynamicResource GalleryText.ButtonSmallRadius}"
+                               Command="{CompiledBinding Demonstrate}" CommandParameter="ButtonReleased" />
+          </WrapPanel>
+        </StackPanel>
+      </gallery:ExampleCard.Preview>
+      <gallery:ExampleCard.CSharpSource><![CDATA[
+        var shapes = new[]
+        {
+            (ButtonShape.Capsule, "ButtonCapsule"),
+            (ButtonShape.Rounded, "ButtonRounded"),
+            (ButtonShape.SmallRadius, "ButtonSmallRadius")
+        };
+        var preview = new StackPanel { Spacing = 12 };
+        foreach (var size in new[] { AlderSize.Medium, AlderSize.Small })
+        {
+            var title = new AlderTextBlock { Classes = { "detail" } };
+            title[!TextBlock.TextProperty] = new DynamicResourceExtension($"GalleryText.{size}");
+            preview.Children.Add(title);
+            var row = new WrapPanel { ItemSpacing = 12, LineSpacing = 8 };
+            foreach (var (shape, label) in shapes)
+            {
+                var button = new AlderButton
+                {
+                    Size = size, Shape = shape, Variant = ButtonVariant.Solid, Color = ButtonColor.Info,
+                    Icon = this.FindResource("AlderIconInfo"), CommandParameter = "ButtonReleased"
+                };
+                button[!ContentControl.ContentProperty] = new DynamicResourceExtension($"GalleryText.{label}");
+                button.Bind(AlderButton.CommandProperty, CompiledBinding.Create((ButtonViewModel model) => model.Demonstrate));
+                row.Children.Add(button);
+            }
+            preview.Children.Add(row);
+        }
+      ]]></gallery:ExampleCard.CSharpSource>
+      <gallery:ExampleCard.Feedback>
+        <Border BorderBrush="{DynamicResource AlderBorder}" BorderThickness="0,1,0,0" Padding="24,11">
+          <alder:AlderTextBlock Classes="detail" Text="{CompiledBinding Status}" />
+        </Border>
+      </gallery:ExampleCard.Feedback>
+    </gallery:ExampleCard>
+    <gallery:ExampleCard x:Name="SampleVerticalLayout" Title="{DynamicResource GalleryText.ButtonVerticalLayout}">
+      <gallery:ExampleCard.Preview>
+        <WrapPanel>
+          <alder:AlderButton Layout="Vertical" Size="Medium" Shape="Default" Variant="Primary" Color="Neutral" Icon="{StaticResource ButtonExampleRequestIcon}"
+                             Content="{DynamicResource GalleryText.ButtonNewRequest}"
+                             Command="{CompiledBinding Demonstrate}" CommandParameter="ButtonReleased" />
+          <alder:AlderButton Layout="Vertical" Size="Medium" Shape="SmallRadius" Variant="Soft" Color="Success" Icon="{StaticResource AlderIconCheckCircle}"
+                             Content="{DynamicResource GalleryText.ButtonConfirm}"
+                             Command="{CompiledBinding Demonstrate}" CommandParameter="ButtonReleased" />
+          <alder:AlderButton Layout="Vertical" Size="Medium" Shape="Capsule" Variant="Solid" Color="Warning" Icon="{StaticResource AlderIconWarning}"
+                             Content="{DynamicResource GalleryText.ButtonReviewRisk}"
+                             Command="{CompiledBinding Demonstrate}" CommandParameter="ButtonReleased" />
+          <alder:AlderButton Layout="Vertical" Size="Small" Shape="Default" Variant="Soft" Color="Info" Icon="{StaticResource AlderIconInfo}"
+                             Content="{DynamicResource GalleryText.ButtonDetails}"
+                             Command="{CompiledBinding Demonstrate}" CommandParameter="ButtonReleased" />
+          <alder:AlderButton Layout="Vertical" Size="Small" Shape="Rounded" Variant="Solid" Color="Error" Icon="{StaticResource AlderIconAlert}"
+                             Content="{DynamicResource GalleryText.ButtonResolveError}"
+                             Command="{CompiledBinding Demonstrate}" CommandParameter="ButtonReleased" />
+        </WrapPanel>
+      </gallery:ExampleCard.Preview>
+      <gallery:ExampleCard.CSharpSource><![CDATA[
+        var variants = new[]
+        {
+            (AlderSize.Medium, ButtonShape.Default, ButtonVariant.Primary, ButtonColor.Neutral, "ButtonNewRequest", "ButtonExampleRequestIcon"),
+            (AlderSize.Medium, ButtonShape.SmallRadius, ButtonVariant.Soft, ButtonColor.Success, "ButtonConfirm", "AlderIconCheckCircle"),
+            (AlderSize.Medium, ButtonShape.Capsule, ButtonVariant.Solid, ButtonColor.Warning, "ButtonReviewRisk", "AlderIconWarning"),
+            (AlderSize.Small, ButtonShape.Default, ButtonVariant.Soft, ButtonColor.Info, "ButtonDetails", "AlderIconInfo"),
+            (AlderSize.Small, ButtonShape.Rounded, ButtonVariant.Solid, ButtonColor.Error, "ButtonResolveError", "AlderIconAlert")
+        };
+        var preview = new WrapPanel { ItemSpacing = 12, LineSpacing = 8 };
+        foreach (var (size, shape, variant, color, label, icon) in variants)
+        {
+            var button = new AlderButton
+            {
+                Layout = ButtonLayout.Vertical, Size = size, Shape = shape, Variant = variant, Color = color,
+                Icon = this.FindResource(icon), CommandParameter = "ButtonReleased"
+            };
+            button[!ContentControl.ContentProperty] = new DynamicResourceExtension($"GalleryText.{label}");
+            button.Bind(AlderButton.CommandProperty, CompiledBinding.Create((ButtonViewModel model) => model.Demonstrate));
+            preview.Children.Add(button);
+        }
+      ]]></gallery:ExampleCard.CSharpSource>
+      <gallery:ExampleCard.Feedback>
+        <Border BorderBrush="{DynamicResource AlderBorder}" BorderThickness="0,1,0,0" Padding="24,11">
+          <alder:AlderTextBlock Classes="detail" Text="{CompiledBinding Status}" />
         </Border>
       </gallery:ExampleCard.Feedback>
     </gallery:ExampleCard>

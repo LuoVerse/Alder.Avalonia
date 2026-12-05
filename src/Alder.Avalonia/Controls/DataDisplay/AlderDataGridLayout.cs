@@ -3,6 +3,7 @@ using System.Collections.Specialized;
 using Avalonia.Controls;
 using Avalonia.Controls.Presenters;
 using Avalonia.Data;
+using Avalonia.Layout;
 using Avalonia.Media;
 using Avalonia.VisualTree;
 
@@ -35,8 +36,7 @@ internal sealed class DataGridColumnLayout
         if (viewport <= 0 || !double.IsFinite(viewport) || columns.Count == 0)
             return null;
 
-        double Width(TableViewColumn column) => column is { IsVisible: true } && double.IsFinite(column.ActualWidth)
-            ? Math.Max(0, column.ActualWidth) : 0;
+        double Width(TableViewColumn column) => column.IsVisible ? Math.Max(0, AlderTableColumn.LayoutWidth(column)) : 0;
 
         var slots = new Slot[columns.Count];
         double starts = 0, ends = 0, extent = 0;
@@ -44,7 +44,7 @@ internal sealed class DataGridColumnLayout
         for (int i = 0; i < columns.Count; i++)
         {
             var column = columns[i];
-            if (column.IsVisible && !double.IsFinite(column.ActualWidth)) return null;
+            if (column.IsVisible && !double.IsFinite(AlderTableColumn.LayoutWidth(column))) return null;
             double width = Width(column);
             var pin = width > 0 && column is AlderTableColumn model ? model.Pin : TableColumnPin.None;
             slots[i] = new Slot(0, width, pin, false);
@@ -123,6 +123,9 @@ internal sealed class DataGridColumnLayout
                 continue;
             }
 
+            // Suppressed cells retain their column but resume arrangement and clipping only when shown.
+            if (!header && !child.IsVisible) continue;
+
             bool pinned = slot.Pin != TableColumnPin.None;
             double x = pinned ? slot.X : slot.X - offset;
             // Row coordinates include the scroll offset because the body is already translated.
@@ -168,10 +171,19 @@ internal sealed class DataGridColumnLayout
 internal sealed class AlderDataGridHeadersPresenter : TableViewColumnHeadersPresenter
 {
     private AlderDataGrid? grid;
+    private AlderTableView? table;
+    private Grid? widthAllocator;
+    private double[] headerWidths = [];
+    private double resolvedWidth = double.NaN;
+    private bool hasStarColumns;
+
+    private bool HasAutoColumns => table?.Columns.Any(column => column.IsVisible && column.Width.IsAuto) == true;
 
     protected override void OnAttachedToVisualTree(VisualTreeAttachmentEventArgs e)
     {
         base.OnAttachedToVisualTree(e);
+        table = this.FindAncestorOfType<AlderTableView>();
+        if (table is not null) table.ColumnHeaders = this;
         grid = this.FindAncestorOfType<AlderDataGrid>();
         grid?.SetHeaders(this);
     }
@@ -180,6 +192,8 @@ internal sealed class AlderDataGridHeadersPresenter : TableViewColumnHeadersPres
     {
         grid?.SetHeaders(null);
         grid = null;
+        if (table?.ColumnHeaders == this) table.ColumnHeaders = null;
+        table = null;
         base.OnDetachedFromVisualTree(e);
     }
 
@@ -194,18 +208,133 @@ internal sealed class AlderDataGridHeadersPresenter : TableViewColumnHeadersPres
             if (grid is not null)
                 header.Classes.Set("data-grid-header", true);
         }
-        var measured = base.MeasureOverride(availableSize);
+        bool auto = HasAutoColumns;
+        table?.SetContentSizedColumns(auto);
+        var measured = auto ? MeasureAutoHeaders(availableSize) : base.MeasureOverride(availableSize);
         return grid is not null ? measured.WithHeight(Math.Max(grid.HeadingHeight, measured.Height)) : measured;
     }
 
     protected override Size ArrangeOverride(Size finalSize)
     {
-        var arranged = base.ArrangeOverride(finalSize);
-        if (grid is null) return arranged;
-        if (grid.ArrangeHeaders(finalSize.Width) is { HasPinnedColumns: true } layout)
+        bool auto = HasAutoColumns;
+        var arranged = auto ? finalSize : base.ArrangeOverride(finalSize);
+        if (auto && hasStarColumns && !resolvedWidth.Equals(finalSize.Width))
+            ResolveAutoWidths(finalSize.Width);
+        if (grid?.ArrangeHeaders(finalSize.Width) is { HasPinnedColumns: true } layout)
             layout.Arrange(Children, finalSize.Height, header: true);
-        else DataGridColumnLayout.Reset(Children, headers: true);
+        else
+        {
+            if (auto)
+            {
+                table!.ArrangeContentSizedRow(Children, finalSize, -table.HorizontalLayoutOffset);
+            }
+            if (grid is not null) DataGridColumnLayout.Reset(Children, headers: true);
+        }
         return arranged;
+    }
+
+    private Size MeasureAutoHeaders(Size availableSize)
+    {
+        if (headerWidths.Length != Children.Count) headerWidths = new double[Children.Count];
+        for (int i = 0; i < Children.Count; i++)
+        {
+            headerWidths[i] = 0;
+            if (table?.ShowColumnHeaders != true ||
+                Children[i] is not TableViewColumnHeader { Column: { IsVisible: true, Width.IsAuto: true } } header)
+                continue;
+            header.Measure(availableSize.WithWidth(double.PositiveInfinity));
+            headerWidths[i] = header.DesiredSize.Width;
+        }
+        ResolveAutoWidths(availableSize.Width);
+
+        return table!.MeasureContentSizedRow(Children, availableSize);
+    }
+
+    private void ResolveAutoWidths(double availableWidth)
+    {
+        if (table is not { } view) return;
+        var columns = view.Columns;
+        resolvedWidth = availableWidth;
+        hasStarColumns = columns.Any(column => column.IsVisible && column.Width.IsStar);
+        double scale = LayoutHelper.GetLayoutScale(this);
+        bool changed = false;
+        if (!hasStarColumns)
+        {
+            for (int i = 0; i < columns.Count; i++)
+                if (columns[i] is AlderTableColumn column)
+                    changed |= column.SetArrangedWidth(ResolveNonStarWidth(column, i, scale));
+            InvalidateRowsIfWidthsChanged(view, changed);
+            return;
+        }
+
+        // Use Grid's constrained star allocation after accounting for fixed and content-sized columns.
+        widthAllocator ??= new Grid { UseLayoutRounding = false };
+        var definitions = widthAllocator.ColumnDefinitions;
+        if (definitions.Count != columns.Count)
+        {
+            definitions.Clear();
+            for (int i = 0; i < columns.Count; i++) definitions.Add(new ColumnDefinition());
+        }
+
+        double fixedWidth = 0;
+        for (int i = 0; i < columns.Count; i++)
+        {
+            var column = columns[i];
+            var definition = definitions[i];
+            double max = Math.Max(column.MinWidth, column.MaxWidth);
+            bool star = column.IsVisible && column.Width.IsStar;
+            definition.MinWidth = star ? column.MinWidth : 0;
+            definition.MaxWidth = star ? max : double.PositiveInfinity;
+            if (star)
+            {
+                definition.Width = column.Width;
+                continue;
+            }
+            double width = ResolveNonStarWidth(column, i, scale);
+            definition.Width = new GridLength(width);
+            fixedWidth += width;
+        }
+        double budget = double.IsFinite(availableWidth) ? availableWidth : fixedWidth + 1000;
+        var size = new Size(budget, 0);
+        widthAllocator.Measure(size);
+        widthAllocator.Arrange(new Rect(size));
+        double starEdge = 0, previousEdge = 0;
+        for (int i = 0; i < columns.Count; i++)
+        {
+            var column = columns[i];
+            double width = definitions[i].ActualWidth;
+            if (column.IsVisible && column.Width.IsStar && UseLayoutRounding)
+            {
+                starEdge += width;
+                double roundedEdge = LayoutHelper.RoundLayoutValue(starEdge, scale);
+                width = roundedEdge - previousEdge;
+                previousEdge = roundedEdge;
+            }
+            if (column is AlderTableColumn definition)
+                changed |= definition.SetArrangedWidth(width);
+        }
+        InvalidateRowsIfWidthsChanged(view, changed);
+    }
+
+    private double ResolveNonStarWidth(TableViewColumn column, int index, double scale)
+    {
+        if (!column.IsVisible) return 0;
+        double max = Math.Max(column.MinWidth, column.MaxWidth);
+        double desired = column.Width.IsAuto
+            ? Math.Max(index < headerWidths.Length ? headerWidths[index] : 0, table!.GetAutoCellWidth(column))
+            : column.Width.Value;
+        double width = Math.Clamp(desired, column.MinWidth, max);
+        if (!UseLayoutRounding) return width;
+        return column.Width.IsAuto && width < max
+            ? Math.Min(Math.Ceiling(width * scale) / scale, max)
+            : LayoutHelper.RoundLayoutValue(width, scale);
+    }
+
+    private void InvalidateRowsIfWidthsChanged(AlderTableView view, bool changed)
+    {
+        if (!changed) return;
+        grid?.OnAutoColumnWidthsChanged();
+        view.InvalidateColumnMeasure();
     }
 }
 
@@ -257,14 +386,23 @@ internal sealed class AlderDataGridCellsPresenter : TableViewCellsPresenter
     {
         var layout = grid?.GetColumnLayout();
         UpdateCellVisibility(layout);
+        bool fixedTableRows = grid is null && table?.OwnerTable is { } owner && double.IsFinite(owner.RowHeight);
         foreach (var cell in Children.OfType<TableViewCell>())
         {
             var column = cell.Column as AlderTableColumn;
+            bool ordinaryCell = column is not null && !column.Classes.Contains("selection") && !column.Classes.Contains("reorder-handle");
             cell.Classes.Set("tree-cell", table?.OwnerTable?.IsTreeColumn(column) == true);
-            cell.Classes.Set("data-grid-cell", grid is not null && column is not null &&
-                !column.Classes.Contains("selection") && !column.Classes.Contains("reorder-handle"));
+            cell.Classes.Set("data-grid-cell", grid is not null && ordinaryCell);
+            cell.Classes.Set("fixed-table-cell", fixedTableRows && ordinaryCell);
+            if (table is not null && column is { IsVisible: true, Width.IsAuto: true })
+            {
+                cell.Measure(availableSize.WithWidth(double.PositiveInfinity));
+                table.ReportAutoCellWidth(column, cell.DesiredSize.Width);
+            }
         }
-        return base.MeasureOverride(availableSize);
+        return table is { UsesContentSizedColumns: true }
+            ? table.MeasureContentSizedRow(Children, availableSize)
+            : base.MeasureOverride(availableSize);
     }
 
     protected override Size ArrangeOverride(Size finalSize)
@@ -275,7 +413,9 @@ internal sealed class AlderDataGridCellsPresenter : TableViewCellsPresenter
         // positions directly so scrolling doesn't arrange each realized cell at both positions.
         if (layout is { HasPinnedColumns: true } && layout.Arrange(Children, finalSize.Height, header: false))
             return finalSize;
-        var arranged = base.ArrangeOverride(finalSize);
+        var arranged = table is { UsesContentSizedColumns: true }
+            ? table.ArrangeContentSizedRow(Children, finalSize)
+            : base.ArrangeOverride(finalSize);
         if (grid is not null) DataGridColumnLayout.Reset(Children, headers: false);
         return arranged;
     }
@@ -298,10 +438,10 @@ internal sealed class AlderDataGridCellsPresenter : TableViewCellsPresenter
         for (int i = 0; i < Children.Count; i++)
         {
             if (Children[i] is not TableViewCell cell) continue;
-            double columnWidth = cell.Column is { IsVisible: true } column ? column.ActualWidth : 0;
+            double columnWidth = cell.Column is { IsVisible: true } column ? AlderTableColumn.LayoutWidth(column) : 0;
             bool outside = layout is not null ? !layout.IsNearViewport(i) : x + columnWidth < offset - 24 || x > offset + width + 24;
             x += columnWidth;
-            bool suppress = outside && !cell.IsKeyboardFocusWithin;
+            bool suppress = outside && cell.Column?.Width.IsAuto != true && !cell.IsKeyboardFocusWithin;
             if (suppress)
             {
                 if (!suppressedCells.ContainsKey(cell) &&

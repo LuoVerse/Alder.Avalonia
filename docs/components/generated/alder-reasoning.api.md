@@ -35,11 +35,19 @@ Defaults and binding modes come from Avalonia registration, before theme or styl
 | Property / 属性 | Type / 类型 | Access / 访问 | Default / 默认值 | Binding / 绑定 | Notes / 说明 |
 | --- | --- | --- | --- | --- | --- |
 | `AutoExpand` | `bool` | Read/write | `true` | `OneWay` | Whether the first visible trace content opens a running disclosure. |
+| `Background` | `IBrush?` | Read/write | `null` | `OneWay` | — |
+| `BorderBrush` | `IBrush?` | Read/write | `null` | `OneWay` | — |
+| `BorderThickness` | `Thickness` | Read/write | — | `OneWay` | — |
 | `CollapseDelay` | `TimeSpan` | Read/write | `00:00:01` | `OneWay` | Time to wait before automatically collapsing. A negative value keeps the trace open. |
 | `Content` | `object?` | Read/write | `null` | `OneWay` | — |
 | `ContentTemplate` | `IDataTemplate?` | Read/write | `null` | `OneWay` | The value supplied to `Content`. / 模板的数据类型与传给 `Content` 的对象一致。 |
+| `CornerRadius` | `CornerRadius` | Read/write | — | `OneWay` | — |
 | `Duration` | `string?` | Read/write | `null` | `OneWay` | A formatted elapsed duration shown when reasoning completes or stops. |
 | `ExpandedIndicatorIcon` | `Geometry?` | Read/write | `null` | `OneWay` | The optional replacement geometry shown in the expanded state. |
+| `FontFamily` | `FontFamily` | Read/write | — | `OneWay` | — |
+| `FontSize` | `double` | Read/write | `12` | `OneWay` | — |
+| `FontWeight` | `FontWeight` | Read/write | `Normal` | `OneWay` | Values / 取值 `Thin`, `ExtraLight`, `UltraLight`, `Light`, `SemiLight`, `Normal`, `Regular`, `Medium`, `DemiBold`, `SemiBold`, `Bold`, `ExtraBold`, `UltraBold`, `Black`, `Heavy`, `Solid`, `ExtraBlack`, `UltraBlack`. |
+| `Foreground` | `IBrush?` | Read/write | — | `OneWay` | — |
 | `Header` | `object?` | Read/write | `null` | `OneWay` | — |
 | `HeaderTemplate` | `IDataTemplate?` | Read/write | `null` | `OneWay` | The value supplied to `Header`. / 模板的数据类型与传给 `Header` 的对象一致。 |
 | `Icon` | `object?` | Read/write | `null` | `OneWay` | An optional geometry or icon control displayed with the content. |
@@ -48,8 +56,47 @@ Defaults and binding modes come from Avalonia registration, before theme or styl
 | `Key` | `string?` | Read/write | `null` | `OneWay` | The identifier used when a containing group tracks expanded items. |
 | `LoaderContent` | `object?` | Read/write | `null` | `OneWay` | Custom content that replaces the default loader while reasoning is running. |
 | `LoaderVariant` | [`AiLoaderVariant`](../enums.md#ailoadervariant) | Read/write | `Grid` | `OneWay` | The default loader shown while reasoning is running. Values / 取值 `Ring`, `Classic`, `Dots`, `Pulse`, `Scan`, `Grid`, `Shuffle`, `Wave`, `Sparkle`, `Atom`, `Morph`, `Helix`, `Twist`, `Infinity`. |
+| `Padding` | `Thickness` | Read/write | — | `OneWay` | — |
 | `ResolvedHeader` | `string` | Read-only | — | — | The localized status text or supplied text header. |
 | `ShowLoader` | `bool` | Read/write | `true` | `OneWay` | Whether the streaming indicator is shown. |
 | `Status` | [`AiRunStatus`](../enums.md#airunstatus) | Read/write | `Completed` | `OneWay` | Current state of the displayed reasoning operation. Values / 取值 `Pending`, `Running`, `Completed`, `Failed`, `Stopped`. |
 | `Text` | `string?` | Read/write | `null` | `OneWay` | Plain reasoning text. Use Content for a templated or composed trace. |
 | `TriggerTheme` | `ControlTheme?` | Read/write | `null` | `OneWay` | The optional theme applied to the button that toggles the disclosure. |
+
+## Appearance and motion / 外观与动效
+
+Theme source / 主题源码 · [AI.axaml](../../../src/Alder.Avalonia/Themes/AI.axaml) · [AlderTheme.axaml](../../../src/Alder.Avalonia/Themes/AlderTheme.axaml)
+
+Implementation / 控件实现 · [AlderReasoning.cs](../../../src/Alder.Avalonia/Controls/AI/AlderReasoning.cs)
+
+The declarations below are theme inputs. Selectors identify variants, states, or template parts. Light and Dark show resolvable resource literals. / 下表为主题声明，选择器对应变体、交互状态或模板部件，深浅主题列给出可追溯的资源值。
+
+| Source / 来源 | Scope / 范围 | Property / 属性 | Declaration / 声明 | Light | Dark |
+| --- | --- | --- | --- | --- | --- |
+| [AI.axaml](../../../src/Alder.Avalonia/Themes/AI.axaml) | Theme / 主题 | `Padding` | `0,8,0,0` | — | — |
+| [AI.axaml](../../../src/Alder.Avalonia/Themes/AI.axaml) | Theme / 主题 | `Foreground` | `{DynamicResource AlderMuted}` | `#71717A` | `#9F9FA9` |
+| [AI.axaml](../../../src/Alder.Avalonia/Themes/AI.axaml) | `Template #PART_Trigger` | `Margin` | `-8,0,0,0` | — | — |
+| [AI.axaml](../../../src/Alder.Avalonia/Themes/AI.axaml) | `Template #PART_Trigger` | `Theme` | `{TemplateBinding TriggerTheme}` | — | — |
+| [AI.axaml](../../../src/Alder.Avalonia/Themes/AI.axaml) | `Template #ReasoningStatusLabel` | `FontSize` | `14` | — | — |
+| [AI.axaml](../../../src/Alder.Avalonia/Themes/AI.axaml) | `Template #ReasoningStatusLabel` | `FontWeight` | `Medium` | — | — |
+| [AI.axaml](../../../src/Alder.Avalonia/Themes/AI.axaml) | `Template #ReasoningStreamingLabel` | `FontSize` | `14` | — | — |
+| [AI.axaml](../../../src/Alder.Avalonia/Themes/AI.axaml) | `Template #ReasoningStreamingLabel` | `FontWeight` | `Medium` | — | — |
+| [AI.axaml](../../../src/Alder.Avalonia/Themes/AI.axaml) | `Template #ReasoningIndicatorSlot` | `Height` | `14` | — | — |
+| [AI.axaml](../../../src/Alder.Avalonia/Themes/AI.axaml) | `Template #ReasoningIndicatorSlot` | `Margin` | `8,0,0,0` | — | — |
+| [AI.axaml](../../../src/Alder.Avalonia/Themes/AI.axaml) | `Template #ReasoningIndicatorSlot` | `Width` | `14` | — | — |
+| [AI.axaml](../../../src/Alder.Avalonia/Themes/AI.axaml) | `Template #PART_Indicator` | `Height` | `10` | — | — |
+| [AI.axaml](../../../src/Alder.Avalonia/Themes/AI.axaml) | `Template #PART_Indicator` | `Theme` | `{StaticResource AlderAiTimelineGlyph}` | — | — |
+| [AI.axaml](../../../src/Alder.Avalonia/Themes/AI.axaml) | `Template #PART_Indicator` | `Width` | `10` | — | — |
+| [AI.axaml](../../../src/Alder.Avalonia/Themes/AI.axaml) | `Template #ReasoningBody` | `Margin` | `{TemplateBinding Padding}` | — | — |
+| [AI.axaml](../../../src/Alder.Avalonia/Themes/AI.axaml) | `Template #PART_ContentPresenter` | `FontSize` | `14` | — | — |
+| [AI.axaml](../../../src/Alder.Avalonia/Themes/AI.axaml) | `Template #PART_ContentPresenter` | `FontWeight` | `Normal` | — | — |
+| [AI.axaml](../../../src/Alder.Avalonia/Themes/AI.axaml) | `Template #PART_ContentPresenter` | `Foreground` | `{TemplateBinding Foreground}` | — | — |
+| [AI.axaml](../../../src/Alder.Avalonia/Themes/AI.axaml) | `^ /template/ Border#ReasoningLoaderSlot` | `Width` | `0` | — | — |
+| [AI.axaml](../../../src/Alder.Avalonia/Themes/AI.axaml) | `^ /template/ Border#ReasoningLoaderSlot` | `Opacity` | `0` | — | — |
+| [AI.axaml](../../../src/Alder.Avalonia/Themes/AI.axaml) | `^ /template/ Border#ReasoningLoaderSlot` | `Transitions` | `DoubleTransition Property=Width Duration=0:0:0.15 Easing=0.23,1,0.32,1 · DoubleTransition Property=Opacity Duration=0:0:0.15 Easing=0.23,1,0.32,1` | — | — |
+| [AI.axaml](../../../src/Alder.Avalonia/Themes/AI.axaml) | `^[Status=Running][ShowLoader=True] /template/ Border#ReasoningLoaderSlot` | `Width` | `24` | — | — |
+| [AI.axaml](../../../src/Alder.Avalonia/Themes/AI.axaml) | `^[Status=Running][ShowLoader=True] /template/ Border#ReasoningLoaderSlot` | `Opacity` | `1` | — | — |
+| [AI.axaml](../../../src/Alder.Avalonia/Themes/AI.axaml) | `^[Status=Running][ShowLoader=True][LoaderVariant=Infinity] /template/ Border#ReasoningLoaderSlot` | `Width` | `32` | — | — |
+| [AI.axaml](../../../src/Alder.Avalonia/Themes/AI.axaml) | `^[(a\|AlderMotion.Reduced)=True] /template/ Border#ReasoningLoaderSlot` | `Transitions` | `{x:Null}` | — | — |
+
+[Render a version-matched preview / 按实际版本构建预览](../appearance.md)

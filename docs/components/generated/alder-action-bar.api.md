@@ -26,8 +26,6 @@ A contextual toolbar that appears at the bottom of its layout host.
 
 [主题](../../guides/theming.zh-CN.md) · [动效](../../guides/motion.zh-CN.md) · [反馈](../../guides/feedback.zh-CN.md) · [MVVM](../../guides/mvvm-integration.zh-CN.md)
 
-Theme source / 主题源码 · [ActionBar.axaml](../../../src/Alder.Avalonia/Themes/ActionBar.axaml) · [AlderTheme.axaml](../../../src/Alder.Avalonia/Themes/AlderTheme.axaml)
-
 [Typed templates and page commands](../../guides/template-bindings.md) · [模板类型与页面命令](../../guides/template-bindings.zh-CN.md)
 
 ## Properties / 属性
@@ -36,21 +34,69 @@ Defaults and binding modes come from Avalonia registration, before theme or styl
 
 | Property / 属性 | Type / 类型 | Access / 访问 | Default / 默认值 | Binding / 绑定 | Notes / 说明 |
 | --- | --- | --- | --- | --- | --- |
+| `Background` | `IBrush?` | Read/write | `null` | `OneWay` | — |
+| `BorderBrush` | `IBrush?` | Read/write | `null` | `OneWay` | — |
+| `BorderThickness` | `Thickness` | Read/write | — | `OneWay` | — |
 | `CompactWidth` | `double` | Read/write | `640` | `OneWay` | The width threshold for switching to the compact arrangement. |
 | `Content` | `object?` | Read/write | `null` | `OneWay` | — |
 | `ContentTemplate` | `IDataTemplate?` | Read/write | `null` | `OneWay` | The value supplied to `Content`. / 模板的数据类型与传给 `Content` 的对象一致。 |
+| `CornerRadius` | `CornerRadius` | Read/write | — | `OneWay` | — |
 | `DismissCommand` | `ICommand?` | Read/write | `null` | `OneWay` | The command to execute when the action bar is dismissed. Command argument / 命令参数 `DismissCommandParameter (object?)`. |
 | `DismissCommandParameter` | `object?` | Read/write | `null` | `OneWay` | The argument passed to the dismiss command. |
 | `DismissOnEscape` | `bool` | Read/write | `true` | `OneWay` | Whether Escape requests dismissal of the open bar. |
+| `FontFamily` | `FontFamily` | Read/write | — | `OneWay` | — |
+| `FontSize` | `double` | Read/write | `12` | `OneWay` | — |
+| `FontWeight` | `FontWeight` | Read/write | `Normal` | `OneWay` | Values / 取值 `Thin`, `ExtraLight`, `UltraLight`, `Light`, `SemiLight`, `Normal`, `Regular`, `Medium`, `DemiBold`, `SemiBold`, `Bold`, `ExtraBold`, `UltraBold`, `Black`, `Heavy`, `Solid`, `ExtraBlack`, `UltraBlack`. |
+| `Foreground` | `IBrush?` | Read/write | — | `OneWay` | — |
 | `IsAttached` | `bool` | Read/write | `true` | `OneWay` | Whether the bar uses the appearance for an attached surface. |
 | `IsOpen` | `bool` | Read/write | `false` | `TwoWay` | Whether the action bar is shown. |
 | `Orientation` | `Orientation` | Read/write | `Horizontal` | `OneWay` | Whether the control is laid out horizontally or vertically. Values / 取值 `Horizontal`, `Vertical`. |
+| `Padding` | `Thickness` | Read/write | — | `OneWay` | — |
 | `Prefix` | `object?` | Read/write | `null` | `OneWay` | Optional leading content. |
 | `PrefixTemplate` | `IDataTemplate?` | Read/write | `null` | `OneWay` | The data template used to present the prefix. |
 | `ShowSeparators` | `bool` | Read/write | `true` | `OneWay` | Whether to show the separators. |
 | `Suffix` | `object?` | Read/write | `null` | `OneWay` | Optional trailing content. |
 | `SuffixTemplate` | `IDataTemplate?` | Read/write | `null` | `OneWay` | The data template used to present the suffix. |
 | `SurfaceBackdropBlurRadius` | `double` | Read/write | `0` | `OneWay` | The blur radius in DIPs behind the attached surface. Zero disables the effect. |
+
+## Appearance and motion / 外观与动效
+
+Theme source / 主题源码 · [ActionBar.axaml](../../../src/Alder.Avalonia/Themes/ActionBar.axaml) · [AlderTheme.axaml](../../../src/Alder.Avalonia/Themes/AlderTheme.axaml)
+
+Implementation / 控件实现 · [AlderActionBar.cs](../../../src/Alder.Avalonia/Controls/DataDisplay/AlderActionBar.cs)
+
+The declarations below are theme inputs. Selectors identify variants, states, or template parts. Light and Dark show resolvable resource literals. / 下表为主题声明，选择器对应变体、交互状态或模板部件，深浅主题列给出可追溯的资源值。
+
+| Source / 来源 | Scope / 范围 | Property / 属性 | Declaration / 声明 | Light | Dark |
+| --- | --- | --- | --- | --- | --- |
+| [ActionBar.axaml](../../../src/Alder.Avalonia/Themes/ActionBar.axaml) | Theme / 主题 | `Margin` | `8,0,8,18` | — | — |
+| [ActionBar.axaml](../../../src/Alder.Avalonia/Themes/ActionBar.axaml) | Theme / 主题 | `CornerRadius` | `22` | — | — |
+| [ActionBar.axaml](../../../src/Alder.Avalonia/Themes/ActionBar.axaml) | Theme / 主题 | `Padding` | `7,5` | — | — |
+| [ActionBar.axaml](../../../src/Alder.Avalonia/Themes/ActionBar.axaml) | Theme / 主题 | `Background` | `{DynamicResource AlderSurface}` | `White` | `#18181B` |
+| [ActionBar.axaml](../../../src/Alder.Avalonia/Themes/ActionBar.axaml) | Theme / 主题 | `BorderBrush` | `{DynamicResource AlderBorder}` | `#DDDEE0` | `#28282C` |
+| [ActionBar.axaml](../../../src/Alder.Avalonia/Themes/ActionBar.axaml) | Theme / 主题 | `BorderThickness` | `1` | — | — |
+| [ActionBar.axaml](../../../src/Alder.Avalonia/Themes/ActionBar.axaml) | `Template #SurfaceBackdrop` | `CornerRadius` | `{TemplateBinding CornerRadius}` | — | — |
+| [ActionBar.axaml](../../../src/Alder.Avalonia/Themes/ActionBar.axaml) | `Template #SurfaceChrome` | `Background` | `{TemplateBinding Background}` | — | — |
+| [ActionBar.axaml](../../../src/Alder.Avalonia/Themes/ActionBar.axaml) | `Template #SurfaceChrome` | `BorderBrush` | `{TemplateBinding BorderBrush}` | — | — |
+| [ActionBar.axaml](../../../src/Alder.Avalonia/Themes/ActionBar.axaml) | `Template #SurfaceChrome` | `BorderThickness` | `{TemplateBinding BorderThickness}` | — | — |
+| [ActionBar.axaml](../../../src/Alder.Avalonia/Themes/ActionBar.axaml) | `Template #SurfaceChrome` | `BoxShadow` | `{DynamicResource AlderToolbarShadow}` | `0 2 8 0 #0F000000, 0 -6 12 0 #08000000, 0 14 28 0 #14000000` | `0 10 20 0 #66000000, 0 4 12 0 #883A3A42, inset 0 0 1 0 #4DFFFFFF` |
+| [ActionBar.axaml](../../../src/Alder.Avalonia/Themes/ActionBar.axaml) | `Template #SurfaceChrome` | `CornerRadius` | `{TemplateBinding CornerRadius}` | — | — |
+| [ActionBar.axaml](../../../src/Alder.Avalonia/Themes/ActionBar.axaml) | `Template #SurfaceChrome` | `Padding` | `{TemplateBinding Padding}` | — | — |
+| [ActionBar.axaml](../../../src/Alder.Avalonia/Themes/ActionBar.axaml) | `Template #LeadingSeparator` | `Background` | `{DynamicResource AlderSeparator}` | `#E4E4E7` | `#212124` |
+| [ActionBar.axaml](../../../src/Alder.Avalonia/Themes/ActionBar.axaml) | `Template #LeadingSeparator` | `Height` | `19` | — | — |
+| [ActionBar.axaml](../../../src/Alder.Avalonia/Themes/ActionBar.axaml) | `Template #LeadingSeparator` | `Width` | `1` | — | — |
+| [ActionBar.axaml](../../../src/Alder.Avalonia/Themes/ActionBar.axaml) | `Template #TrailingSeparator` | `Background` | `{DynamicResource AlderSeparator}` | `#E4E4E7` | `#212124` |
+| [ActionBar.axaml](../../../src/Alder.Avalonia/Themes/ActionBar.axaml) | `Template #TrailingSeparator` | `Height` | `19` | — | — |
+| [ActionBar.axaml](../../../src/Alder.Avalonia/Themes/ActionBar.axaml) | `Template #TrailingSeparator` | `Width` | `1` | — | — |
+| [ActionBar.axaml](../../../src/Alder.Avalonia/Themes/ActionBar.axaml) | `^:vertical /template/ Border#LeadingSeparator, ^:vertical /template/ Border#TrailingSeparator` | `Width` | `24` | — | — |
+| [ActionBar.axaml](../../../src/Alder.Avalonia/Themes/ActionBar.axaml) | `^:vertical /template/ Border#LeadingSeparator, ^:vertical /template/ Border#TrailingSeparator` | `Height` | `1` | — | — |
+| [ActionBar.axaml](../../../src/Alder.Avalonia/Themes/ActionBar.axaml) | `^:backdrop-blur:not(:detached)` | `Background` | `{DynamicResource AlderToolbarBackdropTint}` | `#D9FFFFFF` | `#D918181B` |
+| [ActionBar.axaml](../../../src/Alder.Avalonia/Themes/ActionBar.axaml) | `^:detached /template/ Border#PART_Surface, ^:detached /template/ Border#SurfaceChrome` | `Background` | `Transparent` | — | — |
+| [ActionBar.axaml](../../../src/Alder.Avalonia/Themes/ActionBar.axaml) | `^:detached /template/ Border#SurfaceChrome` | `BorderThickness` | `0` | — | — |
+| [ActionBar.axaml](../../../src/Alder.Avalonia/Themes/ActionBar.axaml) | `^:detached /template/ Border#SurfaceChrome` | `BoxShadow` | `none` | — | — |
+| [ActionBar.axaml](../../../src/Alder.Avalonia/Themes/ActionBar.axaml) | `^:detached /template/ Border#SurfaceChrome` | `Padding` | `0` | — | — |
+
+[Render a version-matched preview / 按实际版本构建预览](../appearance.md)
 
 ## Declared methods and constructors / 声明的方法与构造器
 

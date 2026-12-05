@@ -26,24 +26,31 @@ One-based page navigation. CurrentPage is zero when PageCount is zero.
 
 [主题](../../guides/theming.zh-CN.md) · [动效](../../guides/motion.zh-CN.md) · [反馈](../../guides/feedback.zh-CN.md) · [MVVM](../../guides/mvvm-integration.zh-CN.md)
 
-Theme source / 主题源码 · [Pagination.axaml](../../../src/Alder.Avalonia/Themes/Pagination.axaml)
-
 ## Properties / 属性
 
 Defaults and binding modes come from Avalonia registration, before theme or style setters. A dash indicates no displayed registration value. / 默认值和绑定方向取自属性注册，主题和样式仍可能改变实际值。横线表示未列出注册值。
 
 | Property / 属性 | Type / 类型 | Access / 访问 | Default / 默认值 | Binding / 绑定 | Notes / 说明 |
 | --- | --- | --- | --- | --- | --- |
-| `ActivePageVariant` | [`ButtonVariant`](../enums.md#buttonvariant) | Read/write | `Tertiary` | `OneWay` | The button variant used for the current page. Values / 取值 `Primary`, `Secondary`, `Tertiary`, `Outline`, `Ghost`, `Danger`, `DangerSoft`. |
+| `ActivePageVariant` | [`ButtonVariant`](../enums.md#buttonvariant) | Read/write | `Tertiary` | `OneWay` | The button variant used for the current page. Values / 取值 `Primary`, `Secondary`, `Tertiary`, `Outline`, `Ghost`, `Danger`, `DangerSoft`, `Soft`, `Solid`. |
+| `Background` | `IBrush?` | Read/write | `null` | `OneWay` | — |
+| `BorderBrush` | `IBrush?` | Read/write | `null` | `OneWay` | — |
+| `BorderThickness` | `Thickness` | Read/write | — | `OneWay` | — |
+| `CornerRadius` | `CornerRadius` | Read/write | — | `OneWay` | — |
 | `Culture` | `CultureInfo?` | Read/write | `null` | `OneWay` | The culture used to format or interpret displayed values. |
 | `CurrentPage` | `int` | Read/write | `1` | `TwoWay` | The selected one-based page number. |
 | `CurrentPageNameFormat` | `string` | Read/write | `"Page {0}, current page"` | `OneWay` | The format string used for the current page button's accessible name. |
+| `FontFamily` | `FontFamily` | Read/write | — | `OneWay` | — |
+| `FontSize` | `double` | Read/write | `12` | `OneWay` | — |
+| `FontWeight` | `FontWeight` | Read/write | `Normal` | `OneWay` | Values / 取值 `Thin`, `ExtraLight`, `UltraLight`, `Light`, `SemiLight`, `Normal`, `Regular`, `Medium`, `DemiBold`, `SemiBold`, `Bold`, `ExtraBold`, `UltraBold`, `Black`, `Heavy`, `Solid`, `ExtraBlack`, `UltraBlack`. |
+| `Foreground` | `IBrush?` | Read/write | — | `OneWay` | — |
 | `IsNextDisabled` | `bool` | Read/write | `false` | `OneWay` | Whether navigation to the next page is unavailable. |
 | `IsPreviousDisabled` | `bool` | Read/write | `false` | `OneWay` | Whether navigation to the previous page is unavailable. |
 | `NavigationAlignment` | `HorizontalAlignment` | Read/write | `Left` | `OneWay` | The alignment of the previous and next page buttons. Values / 取值 `Stretch`, `Left`, `Center`, `Right`. |
 | `NavigationIconSize` | `double` | Read/write | `16` | `OneWay` | The size of the previous and next icons in device-independent pixels. |
 | `NextIcon` | `Geometry?` | Read/write | `null` | `OneWay` | The geometry used for the next icon. |
 | `NextText` | `string` | Read/write | `"Next"` | `OneWay` | The label for navigating to the next page. |
+| `Padding` | `Thickness` | Read/write | — | `OneWay` | — |
 | `PageCount` | `int` | Read/write | `1` | `OneWay` | The number of available pages. |
 | `PageItems` | [`IReadOnlyList<AlderPaginationItem>?`](alder-pagination-item.api.md) | Read/write | `null` | `OneWay` | The generated pagination entries, including ellipses where pages are collapsed. |
 | `PageNameFormat` | `string` | Read/write | `"Page {0}"` | `OneWay` | The format string used for a page button's accessible name. |
@@ -55,3 +62,48 @@ Defaults and binding modes come from Avalonia registration, before theme or styl
 | `Size` | [`AlderSize`](../enums.md#aldersize) | Read/write | `Medium` | `OneWay` | The size preset used for the control. Values / 取值 `Small`, `Medium`, `Large`. |
 | `Summary` | `object?` | Read/write | `null` | `OneWay` | Custom content summarizing the currently visible range of items. |
 | `SummaryTemplate` | `IDataTemplate?` | Read/write | `null` | `OneWay` | The data template for rendering the summary content. |
+
+## Appearance and motion / 外观与动效
+
+Theme source / 主题源码 · [AlderTheme.axaml](../../../src/Alder.Avalonia/Themes/AlderTheme.axaml) · [Pagination.axaml](../../../src/Alder.Avalonia/Themes/Pagination.axaml)
+
+Implementation / 控件实现 · [AlderPagination.cs](../../../src/Alder.Avalonia/Controls/AlderPagination.cs)
+
+The declarations below are theme inputs. Selectors identify variants, states, or template parts. Light and Dark show resolvable resource literals. / 下表为主题声明，选择器对应变体、交互状态或模板部件，深浅主题列给出可追溯的资源值。
+
+| Source / 来源 | Scope / 范围 | Property / 属性 | Declaration / 声明 | Light | Dark |
+| --- | --- | --- | --- | --- | --- |
+| [Pagination.axaml](../../../src/Alder.Avalonia/Themes/Pagination.axaml) | Theme / 主题 | `FontSize` | `14` | — | — |
+| [Pagination.axaml](../../../src/Alder.Avalonia/Themes/Pagination.axaml) | `Template #Summary` | `Foreground` | `{DynamicResource AlderMuted}` | `#71717A` | `#9F9FA9` |
+| [Pagination.axaml](../../../src/Alder.Avalonia/Themes/Pagination.axaml) | `Template #Summary` | `Margin` | `0,0,0,16` | — | — |
+| [Pagination.axaml](../../../src/Alder.Avalonia/Themes/Pagination.axaml) | `Template #NavigationFrame` | `Background` | `{TemplateBinding Background}` | — | — |
+| [Pagination.axaml](../../../src/Alder.Avalonia/Themes/Pagination.axaml) | `Template #NavigationFrame` | `BorderBrush` | `{TemplateBinding BorderBrush}` | — | — |
+| [Pagination.axaml](../../../src/Alder.Avalonia/Themes/Pagination.axaml) | `Template #NavigationFrame` | `BorderThickness` | `{TemplateBinding BorderThickness}` | — | — |
+| [Pagination.axaml](../../../src/Alder.Avalonia/Themes/Pagination.axaml) | `Template #NavigationFrame` | `CornerRadius` | `{TemplateBinding CornerRadius}` | — | — |
+| [Pagination.axaml](../../../src/Alder.Avalonia/Themes/Pagination.axaml) | `Template #NavigationFrame` | `Padding` | `{TemplateBinding Padding}` | — | — |
+| [Pagination.axaml](../../../src/Alder.Avalonia/Themes/Pagination.axaml) | `Template #PART_Previous` | `FontSize` | `{TemplateBinding FontSize}` | — | — |
+| [Pagination.axaml](../../../src/Alder.Avalonia/Themes/Pagination.axaml) | `Template #PART_Previous` | `Height` | `32` | — | — |
+| [Pagination.axaml](../../../src/Alder.Avalonia/Themes/Pagination.axaml) | `Template #PART_Previous` | `MinHeight` | `0` | — | — |
+| [Pagination.axaml](../../../src/Alder.Avalonia/Themes/Pagination.axaml) | `Template #PART_Previous` | `Padding` | `10,0` | — | — |
+| [Pagination.axaml](../../../src/Alder.Avalonia/Themes/Pagination.axaml) | `Template #PART_Previous` | `Theme` | `{StaticResource AlderPaginationButtonTheme}` | — | — |
+| [Pagination.axaml](../../../src/Alder.Avalonia/Themes/Pagination.axaml) | `Template #PreviousGlyph` | `Height` | `{TemplateBinding NavigationIconSize}` | — | — |
+| [Pagination.axaml](../../../src/Alder.Avalonia/Themes/Pagination.axaml) | `Template #PreviousGlyph` | `Width` | `{TemplateBinding NavigationIconSize}` | — | — |
+| [Pagination.axaml](../../../src/Alder.Avalonia/Themes/Pagination.axaml) | `Template #PART_Next` | `FontSize` | `{TemplateBinding FontSize}` | — | — |
+| [Pagination.axaml](../../../src/Alder.Avalonia/Themes/Pagination.axaml) | `Template #PART_Next` | `Height` | `32` | — | — |
+| [Pagination.axaml](../../../src/Alder.Avalonia/Themes/Pagination.axaml) | `Template #PART_Next` | `MinHeight` | `0` | — | — |
+| [Pagination.axaml](../../../src/Alder.Avalonia/Themes/Pagination.axaml) | `Template #PART_Next` | `Padding` | `10,0` | — | — |
+| [Pagination.axaml](../../../src/Alder.Avalonia/Themes/Pagination.axaml) | `Template #PART_Next` | `Theme` | `{StaticResource AlderPaginationButtonTheme}` | — | — |
+| [Pagination.axaml](../../../src/Alder.Avalonia/Themes/Pagination.axaml) | `Template #NextGlyph` | `Height` | `{TemplateBinding NavigationIconSize}` | — | — |
+| [Pagination.axaml](../../../src/Alder.Avalonia/Themes/Pagination.axaml) | `Template #NextGlyph` | `Width` | `{TemplateBinding NavigationIconSize}` | — | — |
+| [Pagination.axaml](../../../src/Alder.Avalonia/Themes/Pagination.axaml) | `^:wide-summary /template/ ContentPresenter#Summary` | `Margin` | `0,0,16,0` | — | — |
+| [Pagination.axaml](../../../src/Alder.Avalonia/Themes/Pagination.axaml) | `^[Size=Small]` | `FontSize` | `12` | — | — |
+| [Pagination.axaml](../../../src/Alder.Avalonia/Themes/Pagination.axaml) | `^[Size=Small]` → `^ /template/ alder\|AlderPathIcon#PreviousGlyph, ^ /template/ alder\|AlderPathIcon#NextGlyph` | `RenderTransform` | `scale(0.875)` | — | — |
+| [Pagination.axaml](../../../src/Alder.Avalonia/Themes/Pagination.axaml) | `^[Size=Small]` → `^ /template/ alder\|AlderButton#PART_Previous, ^ /template/ alder\|AlderButton#PART_Next` | `Height` | `28` | — | — |
+| [Pagination.axaml](../../../src/Alder.Avalonia/Themes/Pagination.axaml) | `^[Size=Small]` → `^ /template/ alder\|AlderButton#PART_Previous, ^ /template/ alder\|AlderButton#PART_Next` | `Padding` | `8,0` | — | — |
+| [Pagination.axaml](../../../src/Alder.Avalonia/Themes/Pagination.axaml) | `^[Size=Large]` | `FontSize` | `16` | — | — |
+| [Pagination.axaml](../../../src/Alder.Avalonia/Themes/Pagination.axaml) | `^[Size=Large]` → `^ /template/ alder\|AlderButton#PART_Previous, ^ /template/ alder\|AlderButton#PART_Next` | `Height` | `36` | — | — |
+| [Pagination.axaml](../../../src/Alder.Avalonia/Themes/Pagination.axaml) | `^[Size=Large]` → `^ /template/ alder\|AlderButton#PART_Previous, ^ /template/ alder\|AlderButton#PART_Next` | `Padding` | `12,0` | — | — |
+| [Pagination.axaml](../../../src/Alder.Avalonia/Themes/Pagination.axaml) | `^[ShowNavigationLabels=False] /template/ alder\|AlderButton#PART_Previous,                      ^[ShowNavigationLabels=False] /template/ alder\|AlderButton#PART_Next,                      ^:compact-navigation /template/ alder\|AlderButton#PART_Previous,                      ^:compact-navigation /template/ alder\|AlderButton#PART_Next` | `Padding` | `0` | — | — |
+| [Pagination.axaml](../../../src/Alder.Avalonia/Themes/Pagination.axaml) | `^[ShowNavigationLabels=False] /template/ alder\|AlderButton#PART_Previous,                      ^[ShowNavigationLabels=False] /template/ alder\|AlderButton#PART_Next,                      ^:compact-navigation /template/ alder\|AlderButton#PART_Previous,                      ^:compact-navigation /template/ alder\|AlderButton#PART_Next` | `Width` | `{Binding Height, RelativeSource={RelativeSource Self}}` | — | — |
+
+[Render a version-matched preview / 按实际版本构建预览](../appearance.md)

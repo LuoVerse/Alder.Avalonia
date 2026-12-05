@@ -1,11 +1,13 @@
 using Avalonia;
 using Avalonia.Automation;
 using Avalonia.Controls;
+using Avalonia.Controls.Presenters;
 using Avalonia.Controls.Primitives;
 using Avalonia.Input;
 using Avalonia.Layout;
 using Avalonia.Markup.Xaml.MarkupExtensions;
 using Avalonia.Media;
+using Avalonia.Threading;
 using Avalonia.VisualTree;
 
 namespace Alder.Avalonia.Controls;
@@ -17,8 +19,116 @@ internal sealed class AlderTableView : TableView
     public static readonly StyledProperty<bool> ShowColumnHeadersProperty = AlderTable.ShowColumnHeadersProperty.AddOwner<AlderTableView>();
     public bool ShowColumnHeaders { get => GetValue(ShowColumnHeadersProperty); set => SetValue(ShowColumnHeadersProperty, value); }
 
-    internal AlderTable? OwnerTable { get; set; }
+    internal AlderTable? OwnerTable
+    {
+        get;
+        set
+        {
+            field = value;
+            UpdateRowPanel();
+        }
+    }
+
+    internal void UpdateRowPanel()
+    {
+        const string fixedRows = "fixed-rows";
+        bool canUseFixedRows = OwnerTable is { HasItemContainers: false } table &&
+            double.IsFinite(table.RowHeight) && table is not AlderDataGrid { Virtualized: false };
+        // Keep one panel while the content fits. Once it needs virtualization, keep the pool across subsequent pages.
+        bool overflows = Scroll is { Viewport.Height: > 0 and var height } && OwnerTable is { } owner &&
+            ItemCount * owner.RowHeight > height;
+        Classes.Set(fixedRows, canUseFixedRows && (overflows || Classes.Contains(fixedRows)));
+    }
+
+    internal void ResetRowMotion(Control row)
+    {
+        if (OwnerTable is AlderDataGrid grid) grid.StopRowReorderMotion(row);
+    }
     internal double MeasuredWidth { get; private set; }
+    internal double HorizontalLayoutOffset
+    {
+        get
+        {
+            double offset = Scroll?.Offset.X ?? 0;
+            // The scroll presenter places the rows as one layout-rounded child.
+            // Round that same translation before positioning individual headers or pinned cells.
+            return Scroll is ScrollViewer { Presenter: ScrollContentPresenter { Child: { UseLayoutRounding: true } child } }
+                ? LayoutHelper.RoundLayoutValue(offset, LayoutHelper.GetLayoutScale(child)) : offset;
+        }
+    }
+    internal AlderDataGridHeadersPresenter? ColumnHeaders { get; set; }
+    internal bool UsesContentSizedColumns { get; private set; }
+    private readonly Dictionary<TableViewColumn, double> autoCellWidths = [];
+    private bool autoWidthRefreshPending;
+
+    internal double GetAutoCellWidth(TableViewColumn column) => autoCellWidths.GetValueOrDefault(column);
+
+    internal void ReportAutoCellWidth(TableViewColumn column, double width)
+    {
+        if (!double.IsFinite(width) || width <= GetAutoCellWidth(column)) return;
+        autoCellWidths[column] = width;
+        if (autoWidthRefreshPending) return;
+        autoWidthRefreshPending = true;
+        Dispatcher.UIThread.Post(() =>
+        {
+            autoWidthRefreshPending = false;
+            ColumnHeaders?.InvalidateMeasure();
+        }, DispatcherPriority.Render);
+    }
+
+    internal void ResetAutoCellWidth(TableViewColumn column)
+    {
+        if (autoCellWidths.Remove(column)) ColumnHeaders?.InvalidateMeasure();
+    }
+
+    internal void InvalidateColumnMeasure()
+    {
+        foreach (var row in GetRealizedContainers())
+            row.GetVisualDescendants().OfType<AlderDataGridCellsPresenter>().FirstOrDefault()?.InvalidateMeasure();
+    }
+
+    internal void SetContentSizedColumns(bool enabled)
+    {
+        if (UsesContentSizedColumns == enabled) return;
+        UsesContentSizedColumns = enabled;
+        if (!enabled)
+            foreach (var column in Columns.OfType<AlderTableColumn>()) column.SetArrangedWidth(null);
+        InvalidateColumnMeasure();
+    }
+
+    internal Size MeasureContentSizedRow(global::Avalonia.Controls.Controls cells, Size availableSize)
+    {
+        if (cells.Count != Columns.Count) return default;
+        double width = 0, height = 0;
+        for (int i = 0; i < cells.Count; i++)
+        {
+            if (Columns[i] is not AlderTableColumn { IsVisible: true } column) continue;
+            double cellWidth = column.ActualWidth;
+            cells[i].Measure(availableSize.WithWidth(cellWidth));
+            width += cellWidth;
+            height = Math.Max(height, cells[i].DesiredSize.Height);
+        }
+        return new Size(width, height);
+    }
+
+    internal Size ArrangeContentSizedRow(global::Avalonia.Controls.Controls cells, Size finalSize, double x = 0)
+    {
+        if (cells.Count != Columns.Count) return finalSize;
+        for (int i = 0; i < cells.Count; i++)
+        {
+            if (Columns[i] is not AlderTableColumn { IsVisible: true } column) continue;
+            cells[i].Arrange(new Rect(x, 0, column.ActualWidth, finalSize.Height));
+            x += column.ActualWidth;
+        }
+        return finalSize;
+    }
+
+    internal void ResetAutoCellWidths()
+    {
+        if (autoCellWidths.Count == 0) return;
+        autoCellWidths.Clear();
+        ColumnHeaders?.InvalidateMeasure();
+    }
 
     protected override Size MeasureOverride(Size availableSize)
     {
@@ -44,8 +154,9 @@ internal sealed class AlderTableView : TableView
 
     protected override void ClearContainerForItemOverride(Control container)
     {
-        if (OwnerTable is AlderDataGrid grid) grid.StopRowReorderMotion(container);
-        else if (OwnerTable is { } table && double.IsFinite(table.RowHeight)) container.ClearValue(HeightProperty);
+        ResetRowMotion(container);
+        if (OwnerTable is { } table && table is not AlderDataGrid && double.IsFinite(table.RowHeight))
+            container.ClearValue(HeightProperty);
         base.ClearContainerForItemOverride(container);
     }
 

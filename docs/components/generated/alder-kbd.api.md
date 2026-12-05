@@ -26,16 +26,49 @@ Displays one or more keys as a shortcut. Items may be text, key abbreviations, o
 
 [主题](../../guides/theming.zh-CN.md) · [动效](../../guides/motion.zh-CN.md) · [反馈](../../guides/feedback.zh-CN.md) · [MVVM](../../guides/mvvm-integration.zh-CN.md)
 
-Theme source / 主题源码 · [Typography.axaml](../../../src/Alder.Avalonia/Themes/Typography.axaml)
-
 ## Properties / 属性
 
 Defaults and binding modes come from Avalonia registration, before theme or style setters. A dash indicates no displayed registration value. / 默认值和绑定方向取自属性注册，主题和样式仍可能改变实际值。横线表示未列出注册值。
 
 | Property / 属性 | Type / 类型 | Access / 访问 | Default / 默认值 | Binding / 绑定 | Notes / 说明 |
 | --- | --- | --- | --- | --- | --- |
+| `Background` | `IBrush?` | Read/write | `null` | `OneWay` | — |
+| `BorderBrush` | `IBrush?` | Read/write | `null` | `OneWay` | — |
+| `BorderThickness` | `Thickness` | Read/write | — | `OneWay` | — |
+| `CornerRadius` | `CornerRadius` | Read/write | — | `OneWay` | — |
+| `FontFamily` | `FontFamily` | Read/write | — | `OneWay` | — |
+| `FontSize` | `double` | Read/write | `12` | `OneWay` | — |
+| `FontWeight` | `FontWeight` | Read/write | `Normal` | `OneWay` | Values / 取值 `Thin`, `ExtraLight`, `UltraLight`, `Light`, `SemiLight`, `Normal`, `Regular`, `Medium`, `DemiBold`, `SemiBold`, `Bold`, `ExtraBold`, `UltraBold`, `Black`, `Heavy`, `Solid`, `ExtraBlack`, `UltraBlack`. |
+| `Foreground` | `IBrush?` | Read/write | — | `OneWay` | — |
 | `ItemTemplate` | `IDataTemplate?` | Read/write | `null` | `OneWay` | — |
 | `Items` | `ItemCollection` | Read-only | — | — | — |
 | `ItemsPanel` | `ITemplate<Panel?>` | Read/write | — | `OneWay` | — |
 | `ItemsSource` | `IEnumerable?` | Read/write | `null` | `OneWay` | — |
+| `Padding` | `Thickness` | Read/write | — | `OneWay` | — |
 | `Variant` | [`KbdVariant`](../enums.md#kbdvariant) | Read/write | `Default` | `OneWay` | The visual treatment applied to the control. Values / 取值 `Default`, `Light`. |
+
+## Appearance and motion / 外观与动效
+
+Theme source / 主题源码 · [AlderTheme.axaml](../../../src/Alder.Avalonia/Themes/AlderTheme.axaml) · [Typography.axaml](../../../src/Alder.Avalonia/Themes/Typography.axaml)
+
+Implementation / 控件实现 · [AlderKbd.cs](../../../src/Alder.Avalonia/Controls/Typography/AlderKbd.cs)
+
+The declarations below are theme inputs. Selectors identify variants, states, or template parts. Light and Dark show resolvable resource literals. / 下表为主题声明，选择器对应变体、交互状态或模板部件，深浅主题列给出可追溯的资源值。
+
+| Source / 来源 | Scope / 范围 | Property / 属性 | Declaration / 声明 | Light | Dark |
+| --- | --- | --- | --- | --- | --- |
+| [Typography.axaml](../../../src/Alder.Avalonia/Themes/Typography.axaml) | Theme / 主题 | `MinHeight` | `24` | — | — |
+| [Typography.axaml](../../../src/Alder.Avalonia/Themes/Typography.axaml) | Theme / 主题 | `Padding` | `8,0` | — | — |
+| [Typography.axaml](../../../src/Alder.Avalonia/Themes/Typography.axaml) | Theme / 主题 | `CornerRadius` | `8` | — | — |
+| [Typography.axaml](../../../src/Alder.Avalonia/Themes/Typography.axaml) | Theme / 主题 | `Background` | `{DynamicResource AlderNeutral}` | `#EBEBEC` | `#27272A` |
+| [Typography.axaml](../../../src/Alder.Avalonia/Themes/Typography.axaml) | Theme / 主题 | `Foreground` | `{DynamicResource AlderMuted}` | `#71717A` | `#9F9FA9` |
+| [Typography.axaml](../../../src/Alder.Avalonia/Themes/Typography.axaml) | Theme / 主题 | `FontSize` | `14` | — | — |
+| [Typography.axaml](../../../src/Alder.Avalonia/Themes/Typography.axaml) | Theme / 主题 | `FontWeight` | `Medium` | — | — |
+| [Typography.axaml](../../../src/Alder.Avalonia/Themes/Typography.axaml) | `Template #PART_Chrome` | `Background` | `{TemplateBinding Background}` | — | — |
+| [Typography.axaml](../../../src/Alder.Avalonia/Themes/Typography.axaml) | `Template #PART_Chrome` | `BorderBrush` | `{TemplateBinding BorderBrush}` | — | — |
+| [Typography.axaml](../../../src/Alder.Avalonia/Themes/Typography.axaml) | `Template #PART_Chrome` | `BorderThickness` | `{TemplateBinding BorderThickness}` | — | — |
+| [Typography.axaml](../../../src/Alder.Avalonia/Themes/Typography.axaml) | `Template #PART_Chrome` | `CornerRadius` | `{TemplateBinding CornerRadius}` | — | — |
+| [Typography.axaml](../../../src/Alder.Avalonia/Themes/Typography.axaml) | `Template #PART_Chrome` | `Padding` | `{TemplateBinding Padding}` | — | — |
+| [Typography.axaml](../../../src/Alder.Avalonia/Themes/Typography.axaml) | `^[Variant=Light]` | `Background` | `Transparent` | — | — |
+
+[Render a version-matched preview / 按实际版本构建预览](../appearance.md)

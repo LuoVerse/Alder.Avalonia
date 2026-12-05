@@ -40,8 +40,16 @@ Defaults and binding modes come from Avalonia registration, before theme or styl
 
 | Property / 属性 | Type / 类型 | Access / 访问 | Default / 默认值 | Binding / 绑定 | Notes / 说明 |
 | --- | --- | --- | --- | --- | --- |
+| `Background` | `IBrush?` | Read/write | `null` | `OneWay` | — |
+| `BorderBrush` | `IBrush?` | Read/write | `null` | `OneWay` | — |
+| `BorderThickness` | `Thickness` | Read/write | — | `OneWay` | — |
 | `Color` | [`FeedbackColor`](../enums.md#feedbackcolor) | Read/write | `Accent` | `OneWay` | The color applied to the control. Values / 取值 `Default`, `Accent`, `Success`, `Warning`, `Danger`. |
+| `CornerRadius` | `CornerRadius` | Read/write | — | `OneWay` | — |
 | `CustomValueText` | `string?` | Read/write | `null` | `OneWay` | Optional text that replaces the default format of the current value. |
+| `FontFamily` | `FontFamily` | Read/write | — | `OneWay` | — |
+| `FontSize` | `double` | Read/write | `12` | `OneWay` | — |
+| `FontWeight` | `FontWeight` | Read/write | `Normal` | `OneWay` | Values / 取值 `Thin`, `ExtraLight`, `UltraLight`, `Light`, `SemiLight`, `Normal`, `Regular`, `Medium`, `DemiBold`, `SemiBold`, `Bold`, `ExtraBold`, `UltraBold`, `Black`, `Heavy`, `Solid`, `ExtraBlack`, `UltraBlack`. |
+| `Foreground` | `IBrush?` | Read/write | — | `OneWay` | — |
 | `FormatCulture` | `CultureInfo?` | Read/write | `null` | `OneWay` | The culture used to format the displayed value. |
 | `Fraction` | `double` | Read-only | — | — | The normalized position of the value in the range, from zero to one. |
 | `IndicatorBrush` | `IBrush?` | Read/write | `null` | `OneWay` | The brush used to draw the indicator. |
@@ -50,6 +58,7 @@ Defaults and binding modes come from Avalonia registration, before theme or styl
 | `LargeChange` | `double` | Read/write | `10` | `OneWay` | — |
 | `Maximum` | `double` | Read/write | `100` | `OneWay` | — |
 | `Minimum` | `double` | Read/write | `0` | `OneWay` | — |
+| `Padding` | `Thickness` | Read/write | — | `OneWay` | — |
 | `ShowValue` | `bool` | Read/write | `true` | `OneWay` | Whether to display the formatted value text. |
 | `Size` | [`AlderSize`](../enums.md#aldersize) | Read/write | `Medium` | `OneWay` | The size preset used for the control. Values / 取值 `Small`, `Medium`, `Large`. |
 | `SmallChange` | `double` | Read/write | `1` | `OneWay` | — |
@@ -57,6 +66,12 @@ Defaults and binding modes come from Avalonia registration, before theme or styl
 | `Value` | `double` | Read/write | `0` | `TwoWay` | — |
 | `ValueFormat` | `string?` | Read/write | `null` | `OneWay` | A standard .NET numeric format for the raw value. The default formats the fraction as a percentage. |
 | `ValueText` | `string` | Read-only | — | — | The formatted text presented for the current value. |
+
+## Appearance and motion / 外观与动效
+
+Implementation / 控件实现 · [AlderRangeIndicator.cs](../../../src/Alder.Avalonia/Controls/Feedback/AlderRangeIndicator.cs)
+
+[Render a version-matched preview / 按实际版本构建预览](../appearance.md)
 
 ## Events / 事件
 

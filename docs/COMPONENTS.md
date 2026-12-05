@@ -10,6 +10,8 @@ For page structure and control combinations, use the [scenario selection guide](
 
 The [full component API index](components/index.md) links public types by class and Gallery example. Check the [enum values](components/enums.md) for options accepted by properties and methods.
 
+Use each reference's **Appearance and motion** section for Light/Dark values, variant and state selectors, and implementation sources. [Build a preview using real Alder controls](components/appearance.md)
+
 [AlderAppLayout](components/alder-app-layout.api.md) · [AlderSelect](components/alder-select.api.md) · [AlderForm](components/alder-form.api.md) · [AlderTable](components/alder-table.api.md) · [AlderDataGrid](components/alder-data-grid.api.md) · [AlderActionBar](components/alder-action-bar.api.md)
 
 ## Integration guides
@@ -39,7 +41,7 @@ xmlns:fi="using:FluentIcons.Avalonia.Markup"
 <alder:AlderButton Content="Fluent" Icon="{fi:SymbolIcon Symbol=Info}" />
 ```
 
-The theme sets icon slot sizes. Button and Item Card use 14, 16, and 20 DIP for Small, Medium, and Large. Rating uses 16, 20, and 28 DIP and preserves fractional fills for custom icons. Badge and Chip choose an `IconSize` based on the control size by default and accept an explicit size. Icons scale proportionally, and custom `IconTemplate` instances still receive the original data.
+The theme sets icon slot sizes. Horizontal Button and Item Card use 14, 16, and 20 DIP for Small, Medium, and Large. Rating uses 16, 20, and 28 DIP and preserves fractional fills for custom icons. Badge and Chip choose an `IconSize` based on the control size by default and accept an explicit size. Icons scale proportionally, and custom `IconTemplate` instances still receive the original data.
 
 Built-in window title bar icons use the theme's Geometry resources.
 
@@ -126,7 +128,7 @@ The Gallery home page brings together basic and advanced controls. The sidebar c
 
 | Gallery page | Example source |
 | --- | --- |
-| Button | [Button](../samples/Alder.Avalonia.Gallery/Views/ButtonExample.axaml) · [ButtonGroup](../samples/Alder.Avalonia.Gallery/Views/ButtonGroupExample.axaml) |
+| Button | [Button](../samples/Alder.Avalonia.Gallery/Views/ButtonExample.axaml) · [ButtonGroup](../samples/Alder.Avalonia.Gallery/Views/ButtonGroupExample.axaml) · [Button layout, shape, and color](guides/navigation-and-actions.md#buttons) |
 | ToggleButton | [ToggleButton](../samples/Alder.Avalonia.Gallery/Views/ToggleButtonExample.axaml) |
 | Toolbar | [Toolbar](../samples/Alder.Avalonia.Gallery/Views/ToolbarExample.axaml) |
 | Action Bar | [ActionBar](../samples/Alder.Avalonia.Gallery/Views/ActionBarExample.axaml) |
@@ -145,7 +147,7 @@ The Gallery home page brings together basic and advanced controls. The sidebar c
 
 Use `AlderRadialMenu` for transient actions arranged around a circular trigger. Bind `OpenDuration` to a non-negative `TimeSpan` to set the full clockwise opening duration. It defaults to 600 ms. Each `AlderRadialMenuItem` accepts `Icon`, `Command`, and `CommandParameter`. [Usage](guides/navigation-and-actions.md#radial-menu)
 
-`IsOpen` binds two-way by default. Bind `Header` to the label shared by the trigger and expanded heading, and `Icon` to the trigger's `Geometry`. The default theme shows a plus sign. Set `Icon="{x:Null}"` to hide it. Use `CloseLabel` to name the close button for assistive technology. The animation follows beUI and the surface uses Alder overlay resources. [beUI web preview](https://beui.dev/components/blocks/bloom-menu) · [Component documentation](https://beui.dev/components/blocks/bloom-menu.md)
+`IsOpen` binds two-way by default. Bind `Header` to the label shared by the trigger and expanded heading, and `Icon` to the trigger's `Geometry`. The default theme shows a plus sign. Set `Icon="{x:Null}"` to hide it. Use `CloseLabel` to name the 20 DIP close button for assistive technology. Its 12 DIP icon sits on a transparent surface that shows a neutral fill on hover, press, or keyboard focus. The animation follows beUI and the surface uses Alder overlay resources. [beUI web preview](https://beui.dev/components/blocks/bloom-menu) · [Component documentation](https://beui.dev/components/blocks/bloom-menu.md)
 
 `AlderActionBar.SurfaceBackdropBlurRadius` defaults to `0`. When enabled, the blur follows the bar as it opens and closes. Use a translucent `Background` to customize the surface color. The Gallery table example switches between regular and blurred surfaces while preserving the current selection.
 
@@ -186,7 +188,7 @@ Set `AlderOverflowActions.SurfaceBackdropBlurRadius` to blur content behind the 
 
 Set `DisplayFormat` and `ParseFormat` on date and time fields directly in AXAML. The date, date range, and time picker pages in the Gallery compare formats. Calendar headings and agenda time labels also support `DisplayFormat`. [Format and binding examples](guides/forms.md#date-time-and-ranges)
 
-Set `ShowClearButton="True"` on `AlderInput` or `AlderInputGroup` to show a trailing clear button when the field is editable and contains text. Clicking it updates the two-way binding and returns focus to the input. Tab and Shift+Tab skip trailing clear buttons and input group actions.
+Set `ShowClearButton="True"` on `AlderInput` or `AlderInputGroup` to show a trailing clear button when the field is editable and contains text. Clicking it updates the two-way binding and returns focus to the input. Both controls support `ShowPasswordToggle` for password visibility and `ShowCopyButton` for copying non-password text. Built-in actions share a 28 DIP circular theme, with a 3 DIP inset when the last action sits at the trailing edge. Tab and Shift+Tab skip built-in actions and custom input group suffix actions. [Input actions](guides/forms.md#input-actions)
 
 `AlderTextField` combines a `Label`, a native editor, a `Description`, and field errors. `Text` binds two-way by default and supports `INotifyDataErrorInfo` on the ViewModel. Use `IsInvalid` and `ErrorMessage` for manual validation, or `IsRequired` and `RequiredErrorMessage` for a required field. Set `AcceptsReturn` for multiline editing. In a custom theme, keep the editor name `PART_Input` and bind `Text` two-way so the form can focus it after a failed submit.
 
@@ -287,6 +289,7 @@ Set `AlderPopover.SurfaceBackdropBlurRadius` to blur the backdrop of an arrowles
 | --- | --- |
 | Alert | [Alert](../samples/Alder.Avalonia.Gallery/Views/AlertExample.axaml) |
 | Toast | [Toast](../samples/Alder.Avalonia.Gallery/Views/ToastExample.axaml) |
+| Notification Center and Window Notification | [Gallery examples](../samples/Alder.Avalonia.Gallery/Views/NotificationCenterExample.axaml) · [Integration](guides/feedback.md#notification-center-and-window-notifications) |
 | Empty State | [EmptyState](../samples/Alder.Avalonia.Gallery/Views/EmptyStateExample.axaml) |
 | Progress | [ProgressBar](../samples/Alder.Avalonia.Gallery/Views/ProgressBarExample.axaml) · [ProgressCircle](../samples/Alder.Avalonia.Gallery/Views/ProgressCircleExample.axaml) |
 | Spinner | [Spinner](../samples/Alder.Avalonia.Gallery/Views/SpinnerExample.axaml) |
@@ -310,7 +313,7 @@ Set `AlderPopover.SurfaceBackdropBlurRadius` to blur the backdrop of an arrowles
 | Chip | [Chip](../samples/Alder.Avalonia.Gallery/Views/ChipExample.axaml) |
 | Tag / Tag Group | [Tag](../samples/Alder.Avalonia.Gallery/Views/TagExample.axaml) |
 
-`AlderTag` supports standalone display, a leading icon, three sizes, and two surface variants. `AlderTagGroup` wraps automatically and accepts inline tags or an `ItemsSource` with an `ItemTemplate`. It supports display-only, single-selection, and multiple-selection modes. Bind `SelectedItem` for single selection or `SelectedItems` for multiple selection.
+`AlderTag` supports a leading icon, three sizes, and color paired with Solid, Filled, or Outlined. [Tag colors and sizes](guides/data-controls.md#tags) `AlderTagGroup` wraps automatically and accepts inline tags or an `ItemsSource` with an `ItemTemplate`. It supports display-only, single-selection, and multiple-selection modes. Bind `SelectedItem` for single selection or `SelectedItems` for multiple selection.
 
 With `IsRemovable` set, clicking the remove button or pressing Delete or Backspace raises `RemoveRequested`. The group's `RemoveCommand` can pass the original data item to the ViewModel. Update the source collection in the application. When a focused tag is removed, focus moves to the next available tag, then tries the previous tag. Once all tags are removed, Tab moves out of the group.
 

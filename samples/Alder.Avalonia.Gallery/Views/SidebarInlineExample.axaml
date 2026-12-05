@@ -45,6 +45,8 @@
       <StackPanel Spacing="8">
         <alder:AlderContentControl Content="{Binding #NavigationSidebar.((alder:AlderSidebarItem)SelectedItem)?.Tag}"
                         ContentTemplate="{StaticResource PageView}" />
+        <alder:AlderTextBlock Text="{DynamicResource GalleryText.NavDemoSidebarIconOnlySummary}" TextWrapping="Wrap"
+                              Foreground="{DynamicResource AlderMuted}" />
         <alder:AlderTextBlock Text="{Binding Notice}" Foreground="{DynamicResource AlderMuted}" />
       </StackPanel>
     </alder:AlderSidebarHost>

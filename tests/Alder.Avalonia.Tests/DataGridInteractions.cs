@@ -8,6 +8,7 @@ using Avalonia.Automation;
 using Avalonia.Controls;
 using Avalonia.Controls.Primitives;
 using Avalonia.Controls.Templates;
+using Avalonia.Data;
 using Avalonia.Headless;
 using Avalonia.Headless.XUnit;
 using Avalonia.Input;
@@ -21,6 +22,107 @@ namespace Alder.Avalonia.Tests;
 
 public sealed class DataGridInteractions
 {
+    [AvaloniaTheory]
+    [InlineData(false)]
+    [InlineData(true)]
+    public void AutoColumnsFitContentPastTheHorizontalViewport(bool useGrid)
+    {
+        const string details = "Payment for the quarterly supplier reconciliation";
+        const string longer = "Payment for the quarterly supplier reconciliation and audit";
+        AlderTable table = useGrid ? new AlderDataGrid() : new AlderTable();
+        table.RowHeight = 44;
+        var shortColumn = new AlderTableColumn { Header = "ID", Width = GridLength.Auto, Pin = TableColumnPin.Start };
+        var longColumn = new AlderTableColumn
+        {
+            Header = "Details", Width = GridLength.Auto, Binding = CompiledBinding.Create((AutoRow row) => row.Text)
+        };
+        var limited = new AlderTableColumn
+        {
+            Header = "Limited", Width = GridLength.Auto, MaxWidth = 96, CellTemplate =
+                new FuncDataTemplate<AutoRow>((row, _) => new TextBlock { Text = row?.Text })
+        };
+        table.Columns.Add(shortColumn);
+        for (int i = 0; i < 7; i++)
+            table.Columns.Add(Column($"Field {i}", 80));
+        table.Columns.AddRange([limited, longColumn]);
+        var items = Enumerable.Range(0, 60).Select(i => new AutoRow(i, i == 59 ? longer : details)).ToArray();
+        table.ItemsSource = items;
+        var window = Show(table);
+        try
+        {
+            var view = View(table);
+            var scroll = Assert.IsType<AlderScrollViewer>(view.Scroll);
+            Assert.Null(view.ContainerFromIndex(items.Length - 1));
+            double initialWidth = longColumn.ActualWidth;
+            Assert.True(initialWidth > 210);
+            Assert.Equal(96, limited.ActualWidth);
+            Assert.Equal(GridLength.Auto, longColumn.Width);
+            Assert.Equal(initialWidth, longColumn.GetValue(TableViewColumn.ActualWidthProperty));
+            Assert.True(scroll.ScrollBarMaximum.X > 0);
+            var header = Header(view, longColumn);
+            var cell = view.ContainerFromIndex(0)!.GetVisualDescendants().OfType<TableViewCell>()
+                .Single(c => c.Column == longColumn);
+            Assert.Equal(HorizontalAlignment.Center, header.HorizontalContentAlignment);
+            Assert.Equal(HorizontalAlignment.Center, cell.HorizontalContentAlignment);
+            Assert.Equal(6, cell.Padding.Left);
+            Assert.Equal(6, cell.Padding.Right);
+            Assert.Equal(6, header.Padding.Left);
+            Assert.Equal(6, header.Padding.Right);
+
+            scroll.Offset = new Vector(scroll.ScrollBarMaximum.X, 0);
+            Pump(window);
+            Assert.Equal(Position(header, table).X, Position(cell, table).X, 1);
+            var text = cell.GetVisualDescendants().OfType<TextBlock>().Single(t => t.Text == details);
+            Assert.All(text.TextLayout.TextLines, line => Assert.False(line.HasCollapsed || line.HasOverflowed));
+
+            scroll.Offset = new Vector(scroll.ScrollBarMaximum.X, scroll.ScrollBarMaximum.Y);
+            Pump(window);
+            Pump(window);
+            Assert.NotNull(view.ContainerFromIndex(items.Length - 1));
+            Assert.True(longColumn.ActualWidth > initialWidth);
+            scroll.Offset = default;
+            Pump(window);
+            Assert.True(longColumn.ActualWidth > initialWidth);
+            table.ItemsSource = new[] { new AutoRow(0, "Short") };
+            Pump(window);
+            Pump(window);
+            Assert.True(longColumn.ActualWidth < initialWidth);
+        }
+        finally { window.Close(); }
+    }
+
+    [AvaloniaFact]
+    public void AutoHeaderAndConstrainedStarColumnsShareTheAvailableSpace()
+    {
+        var auto = new AlderTableColumn { Header = "Detailed title", Width = GridLength.Auto };
+        var small = new AlderTableColumn { Header = "A", Width = new GridLength(1, GridUnitType.Star), MaxWidth = 70 };
+        var large = new AlderTableColumn { Header = "B", Width = new GridLength(2, GridUnitType.Star), MinWidth = 120 };
+        var grid = CreateGrid(1, auto, small, large);
+        var window = Show(grid);
+        try
+        {
+            var view = View(grid);
+            Assert.True(auto.ActualWidth > 120);
+            Assert.Equal(70, small.ActualWidth);
+            Assert.Equal(view.Bounds.Width - auto.ActualWidth - small.ActualWidth, large.ActualWidth, 1);
+            AssertAligned(view, grid, auto, small, large);
+            auto.Width = new GridLength(110);
+            Pump(window);
+            Assert.Equal(110, auto.ActualWidth);
+            AssertAligned(view, grid, auto, small, large);
+            auto.Width = GridLength.Auto;
+            Pump(window);
+            Assert.True(auto.ActualWidth > 120);
+            AssertAligned(view, grid, auto, small, large);
+        }
+        finally { window.Close(); }
+    }
+
+    private sealed record AutoRow(int Id, string Text)
+    {
+        public override string ToString() => Id.ToString(System.Globalization.CultureInfo.InvariantCulture);
+    }
+
     [AvaloniaFact]
     public void FlatAppendHandlesDuplicateKeysAndSubsequentReordering()
     {

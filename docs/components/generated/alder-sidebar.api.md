@@ -26,8 +26,6 @@ A sidebar surface with pinned header and footer around independently scrolling n
 
 [主题](../../guides/theming.zh-CN.md) · [动效](../../guides/motion.zh-CN.md) · [反馈](../../guides/feedback.zh-CN.md) · [MVVM](../../guides/mvvm-integration.zh-CN.md)
 
-Theme source / 主题源码 · [AlderTheme.axaml](../../../src/Alder.Avalonia/Themes/AlderTheme.axaml) · [Sidebar.axaml](../../../src/Alder.Avalonia/Themes/Sidebar.axaml)
-
 [Typed templates and page commands](../../guides/template-bindings.md) · [模板类型与页面命令](../../guides/template-bindings.zh-CN.md)
 
 ## Properties / 属性
@@ -36,20 +34,29 @@ Defaults and binding modes come from Avalonia registration, before theme or styl
 
 | Property / 属性 | Type / 类型 | Access / 访问 | Default / 默认值 | Binding / 绑定 | Notes / 说明 |
 | --- | --- | --- | --- | --- | --- |
+| `Background` | `IBrush?` | Read/write | `null` | `OneWay` | — |
+| `BorderBrush` | `IBrush?` | Read/write | `null` | `OneWay` | — |
+| `BorderThickness` | `Thickness` | Read/write | — | `OneWay` | — |
 | `CloseMobileOnAction` | `bool` | Read/write | `true` | `OneWay` | Whether invoking a sidebar action dismisses its mobile overlay. |
 | `CloseMobileOnAction` | `bool` | Attached | `true` | `OneWay` | Gets the attached setting for the target. |
 | `CompactRows` | `bool` | Read/write | `false` | `OneWay` | Whether descendant navigation rows use the compact height. |
 | `CompactRows` | `bool` | Attached | `false` | `OneWay` | Gets the attached setting for the target. |
 | `Content` | `object?` | Read/write | `null` | `OneWay` | — |
 | `ContentTemplate` | `IDataTemplate?` | Read/write | `null` | `OneWay` | The value supplied to `Content`. / 模板的数据类型与传给 `Content` 的对象一致。 |
+| `CornerRadius` | `CornerRadius` | Read/write | — | `OneWay` | — |
+| `FontFamily` | `FontFamily` | Read/write | — | `OneWay` | — |
+| `FontSize` | `double` | Read/write | `12` | `OneWay` | — |
+| `FontWeight` | `FontWeight` | Read/write | `Normal` | `OneWay` | Values / 取值 `Thin`, `ExtraLight`, `UltraLight`, `Light`, `SemiLight`, `Normal`, `Regular`, `Medium`, `DemiBold`, `SemiBold`, `Bold`, `ExtraBold`, `UltraBold`, `Black`, `Heavy`, `Solid`, `ExtraBlack`, `UltraBlack`. |
 | `Footer` | `object?` | Read/write | `null` | `OneWay` | The optional content displayed in the footer. |
 | `FooterTemplate` | `IDataTemplate?` | Read/write | `null` | `OneWay` | The data template used to present the footer. The value supplied to `Footer`. / 模板的数据类型与传给 `Footer` 的对象一致。 |
+| `Foreground` | `IBrush?` | Read/write | — | `OneWay` | — |
 | `Header` | `object?` | Read/write | `null` | `OneWay` | — |
 | `HeaderIcon` | `object?` | Read/write | `null` | `OneWay` | The icon shown beside Header when expanded and on its own in the icon rail. Accepts a geometry, a control, or data with a template. |
 | `HeaderIconTemplate` | `IDataTemplate?` | Read/write | `null` | `OneWay` | The header template used for the collapsed rail. |
 | `HeaderTemplate` | `IDataTemplate?` | Read/write | `null` | `OneWay` | The value supplied to `Header`. / 模板的数据类型与传给 `Header` 的对象一致。 |
 | `IsRail` | `bool` | Read/write | — | — | Whether the sidebar presents its compact, icon-oriented rail. |
 | `IsSearchEnabled` | `bool` | Read/write | `false` | `OneWay` | Shows a search trigger for the sidebar navigation. |
+| `Padding` | `Thickness` | Read/write | — | `OneWay` | — |
 | `Placement` | [`AppLayoutSidebarPlacement`](../enums.md#applayoutsidebarplacement) | Read/write | `Start` | `OneWay` | The edge used when presenting the sidebar as a mobile overlay. Values / 取值 `Start`, `End`. |
 | `Rail` | `bool` | Attached | `false` | `OneWay` | Gets the inherited rail state used by descendant sidebar controls. |
 | `SearchGesture` | `KeyGesture?` | Read/write | — | `OneWay` | The shortcut to open navigation search when focus is within the sidebar or its layout. |
@@ -58,6 +65,84 @@ Defaults and binding modes come from Avalonia registration, before theme or styl
 | `SelectedItem` | `object?` | Read/write | `null` | `TwoWay` | The selected navigation item across all menus in this sidebar. |
 | `ShowRail` | `bool` | Read/write | `false` | `OneWay` | Whether to expose the affordance for switching to the sidebar rail. |
 | `Variant` | [`AppLayoutSidebarVariant`](../enums.md#applayoutsidebarvariant) | Read/write | `Standard` | `OneWay` | The visual treatment applied to the control. Values / 取值 `Standard`, `Inset`, `Floating`. |
+
+## Appearance and motion / 外观与动效
+
+Theme source / 主题源码 · [AlderTheme.axaml](../../../src/Alder.Avalonia/Themes/AlderTheme.axaml) · [Sidebar.axaml](../../../src/Alder.Avalonia/Themes/Sidebar.axaml)
+
+Implementation / 控件实现 · [AlderSidebar.cs](../../../src/Alder.Avalonia/Controls/Navigation/AlderSidebar.cs)
+
+[Visual behavior / 视觉行为](../appearance.md#aldersidebar-and-alderfiletree)
+
+The declarations below are theme inputs. Selectors identify variants, states, or template parts. Light and Dark show resolvable resource literals. / 下表为主题声明，选择器对应变体、交互状态或模板部件，深浅主题列给出可追溯的资源值。
+
+| Source / 来源 | Scope / 范围 | Property / 属性 | Declaration / 声明 | Light | Dark |
+| --- | --- | --- | --- | --- | --- |
+| [Sidebar.axaml](../../../src/Alder.Avalonia/Themes/Sidebar.axaml) | Theme / 主题 | `Width` | `240` | — | — |
+| [Sidebar.axaml](../../../src/Alder.Avalonia/Themes/Sidebar.axaml) | Theme / 主题 | `Background` | `{DynamicResource AlderAppLayoutBackground}` | `#F5F5F5` | `#060607` |
+| [Sidebar.axaml](../../../src/Alder.Avalonia/Themes/Sidebar.axaml) | Theme / 主题 | `BorderBrush` | `{DynamicResource AlderBorder}` | `#DDDEE0` | `#28282C` |
+| [Sidebar.axaml](../../../src/Alder.Avalonia/Themes/Sidebar.axaml) | Theme / 主题 | `FontSize` | `14` | — | — |
+| [Sidebar.axaml](../../../src/Alder.Avalonia/Themes/Sidebar.axaml) | Theme / 主题 | `Foreground` | `{DynamicResource AlderInk}` | `#18181B` | `#FCFCFC` |
+| [Sidebar.axaml](../../../src/Alder.Avalonia/Themes/Sidebar.axaml) | `Template #Surface` | `Background` | `{TemplateBinding Background}` | — | — |
+| [Sidebar.axaml](../../../src/Alder.Avalonia/Themes/Sidebar.axaml) | `Template #Surface` | `BorderBrush` | `{TemplateBinding BorderBrush}` | — | — |
+| [Sidebar.axaml](../../../src/Alder.Avalonia/Themes/Sidebar.axaml) | `Template #Surface` | `BorderThickness` | `{TemplateBinding BorderThickness}` | — | — |
+| [Sidebar.axaml](../../../src/Alder.Avalonia/Themes/Sidebar.axaml) | `Template #Surface` | `CornerRadius` | `{TemplateBinding CornerRadius}` | — | — |
+| [Sidebar.axaml](../../../src/Alder.Avalonia/Themes/Sidebar.axaml) | `Template #PART_Header` | `MinHeight` | `64` | — | — |
+| [Sidebar.axaml](../../../src/Alder.Avalonia/Themes/Sidebar.axaml) | `Template #PART_Header` | `Padding` | `16,16,16,8` | — | — |
+| [Sidebar.axaml](../../../src/Alder.Avalonia/Themes/Sidebar.axaml) | `Template #PART_Search` | `CornerRadius` | `10` | — | — |
+| [Sidebar.axaml](../../../src/Alder.Avalonia/Themes/Sidebar.axaml) | `Template #PART_Search` | `FontSize` | `13` | — | — |
+| [Sidebar.axaml](../../../src/Alder.Avalonia/Themes/Sidebar.axaml) | `Template #PART_Search` | `Height` | `32` | — | — |
+| [Sidebar.axaml](../../../src/Alder.Avalonia/Themes/Sidebar.axaml) | `Template #PART_Search` | `Margin` | `12,0,12,8` | — | — |
+| [Sidebar.axaml](../../../src/Alder.Avalonia/Themes/Sidebar.axaml) | `Template #PART_Search` | `Theme` | `{StaticResource AlderSidebarSearchButtonTheme}` | — | — |
+| [Sidebar.axaml](../../../src/Alder.Avalonia/Themes/Sidebar.axaml) | `Template #SearchIcon` | `Foreground` | `{DynamicResource AlderMuted}` | `#71717A` | `#9F9FA9` |
+| [Sidebar.axaml](../../../src/Alder.Avalonia/Themes/Sidebar.axaml) | `Template #SearchIcon` | `Height` | `16` | — | — |
+| [Sidebar.axaml](../../../src/Alder.Avalonia/Themes/Sidebar.axaml) | `Template #SearchIcon` | `Width` | `16` | — | — |
+| [Sidebar.axaml](../../../src/Alder.Avalonia/Themes/Sidebar.axaml) | `Template #SearchShortcut` | `FontSize` | `11` | — | — |
+| [Sidebar.axaml](../../../src/Alder.Avalonia/Themes/Sidebar.axaml) | `Template #SearchShortcut` | `FontWeight` | `Normal` | — | — |
+| [Sidebar.axaml](../../../src/Alder.Avalonia/Themes/Sidebar.axaml) | `Template #SearchShortcut` | `Foreground` | `{DynamicResource AlderMuted}` | `#71717A` | `#9F9FA9` |
+| [Sidebar.axaml](../../../src/Alder.Avalonia/Themes/Sidebar.axaml) | `Template #SearchShortcut` | `Margin` | `8,0,0,0` | — | — |
+| [Sidebar.axaml](../../../src/Alder.Avalonia/Themes/Sidebar.axaml) | `Template #SearchLabel` | `FontWeight` | `Normal` | — | — |
+| [Sidebar.axaml](../../../src/Alder.Avalonia/Themes/Sidebar.axaml) | `Template #SearchLabel` | `Foreground` | `{DynamicResource AlderMuted}` | `#71717A` | `#9F9FA9` |
+| [Sidebar.axaml](../../../src/Alder.Avalonia/Themes/Sidebar.axaml) | `Template #SearchLabel` | `Margin` | `8,0,0,0` | — | — |
+| [Sidebar.axaml](../../../src/Alder.Avalonia/Themes/Sidebar.axaml) | `Template #PART_SelectionMarker` | `Background` | `{DynamicResource AlderSidebarSelectionFill}` | — | — |
+| [Sidebar.axaml](../../../src/Alder.Avalonia/Themes/Sidebar.axaml) | `Template #PART_SelectionMarker` | `BorderBrush` | `{DynamicResource AlderSidebarSelectionEdge}` | — | — |
+| [Sidebar.axaml](../../../src/Alder.Avalonia/Themes/Sidebar.axaml) | `Template #PART_SelectionMarker` | `BorderThickness` | `1` | — | — |
+| [Sidebar.axaml](../../../src/Alder.Avalonia/Themes/Sidebar.axaml) | `Template #PART_SelectionMarker` | `CornerRadius` | `12` | — | — |
+| [Sidebar.axaml](../../../src/Alder.Avalonia/Themes/Sidebar.axaml) | `Template #PART_ContentPresenter` | `Padding` | `12,0` | — | — |
+| [Sidebar.axaml](../../../src/Alder.Avalonia/Themes/Sidebar.axaml) | `Template #PART_Footer` | `Padding` | `12,8,12,16` | — | — |
+| [Sidebar.axaml](../../../src/Alder.Avalonia/Themes/Sidebar.axaml) | `Template #SidebarEdge` | `Background` | `{DynamicResource AlderAppLayoutSidebarEdge}` | `#14000000` | `#1AFFFFFF` |
+| [Sidebar.axaml](../../../src/Alder.Avalonia/Themes/Sidebar.axaml) | `Template #SidebarEdge` | `Width` | `1` | — | — |
+| [Sidebar.axaml](../../../src/Alder.Avalonia/Themes/Sidebar.axaml) | `Template #PART_Rail` | `Theme` | `{StaticResource AlderSidebarRailTheme}` | — | — |
+| [Sidebar.axaml](../../../src/Alder.Avalonia/Themes/Sidebar.axaml) | `^[Variant=Inset]` | `Background` | `Transparent` | — | — |
+| [Sidebar.axaml](../../../src/Alder.Avalonia/Themes/Sidebar.axaml) | `^[Variant=Inset]` | `BorderThickness` | `0` | — | — |
+| [Sidebar.axaml](../../../src/Alder.Avalonia/Themes/Sidebar.axaml) | `^[Variant=Floating]` | `Background` | `{DynamicResource AlderSurface}` | `White` | `#18181B` |
+| [Sidebar.axaml](../../../src/Alder.Avalonia/Themes/Sidebar.axaml) | `^[Variant=Floating]` | `BorderThickness` | `1` | — | — |
+| [Sidebar.axaml](../../../src/Alder.Avalonia/Themes/Sidebar.axaml) | `^[Variant=Floating]` | `CornerRadius` | `16` | — | — |
+| [Sidebar.axaml](../../../src/Alder.Avalonia/Themes/Sidebar.axaml) | `^[Variant=Floating]` | `Margin` | `8` | — | — |
+| [Sidebar.axaml](../../../src/Alder.Avalonia/Themes/Sidebar.axaml) | `^[Variant=Floating]` → `^ /template/ Border#Surface` | `BoxShadow` | `{StaticResource AlderAppLayoutFloatingShadow}` | `0 10 15 -3 #1A000000, 0 4 6 -4 #1A000000` | `0 10 15 -3 #1A000000, 0 4 6 -4 #1A000000` |
+| [Sidebar.axaml](../../../src/Alder.Avalonia/Themes/Sidebar.axaml) | `^[(alder\|AlderSidebar.CompactRows)=True] /template/ Border#PART_Header` | `Padding` | `12,12,12,6` | — | — |
+| [Sidebar.axaml](../../../src/Alder.Avalonia/Themes/Sidebar.axaml) | `^[(alder\|AlderSidebar.CompactRows)=True] /template/ Border#PART_Header` | `MinHeight` | `52` | — | — |
+| [Sidebar.axaml](../../../src/Alder.Avalonia/Themes/Sidebar.axaml) | `^[(alder\|AlderSidebar.CompactRows)=True] /template/ ContentPresenter#PART_ContentPresenter` | `Padding` | `10,0` | — | — |
+| [Sidebar.axaml](../../../src/Alder.Avalonia/Themes/Sidebar.axaml) | `^:has-header-icon /template/ ContentPresenter#PART_HeaderPresenter` | `FontWeight` | `SemiBold` | — | — |
+| [Sidebar.axaml](../../../src/Alder.Avalonia/Themes/Sidebar.axaml) | `^[(alder\|AlderMotion.Reduced)=False] /template/ ContentPresenter#PART_HeaderPresenter` | `Transitions` | `DoubleTransition Property=Opacity Duration=0:0:0.16 Easing=0.25,0.1,0.25,1 · TransformOperationsTransition Property=RenderTransform Duration=0:0:0.2` | — | — |
+| [Sidebar.axaml](../../../src/Alder.Avalonia/Themes/Sidebar.axaml) | `^:has-header-icon[(alder\|AlderSidebar.Rail)=True] /template/ ContentPresenter#PART_HeaderPresenter` | `Opacity` | `0` | — | — |
+| [Sidebar.axaml](../../../src/Alder.Avalonia/Themes/Sidebar.axaml) | `^:has-header-icon[(alder\|AlderSidebar.Rail)=True] /template/ ContentPresenter#PART_HeaderPresenter` | `RenderTransform` | `translateX(-8px)` | — | — |
+| [Sidebar.axaml](../../../src/Alder.Avalonia/Themes/Sidebar.axaml) | `^[(alder\|AlderSidebar.Rail)=True]` | `Width` | `48` | — | — |
+| [Sidebar.axaml](../../../src/Alder.Avalonia/Themes/Sidebar.axaml) | `^[(alder\|AlderSidebar.Rail)=True]` → `^ /template/ Border#PART_Header` | `Padding` | `0,16,0,8` | — | — |
+| [Sidebar.axaml](../../../src/Alder.Avalonia/Themes/Sidebar.axaml) | `^[(alder\|AlderSidebar.Rail)=True]` → `^ /template/ ContentPresenter#PART_Footer` | `Padding` | `0,8,0,16` | — | — |
+| [Sidebar.axaml](../../../src/Alder.Avalonia/Themes/Sidebar.axaml) | `^[(alder\|AlderSidebar.Rail)=True]` → `^ /template/ ContentPresenter#PART_ContentPresenter` | `Padding` | `0` | — | — |
+| [Sidebar.axaml](../../../src/Alder.Avalonia/Themes/Sidebar.axaml) | `^[(alder\|AlderSidebar.Rail)=True]` → `^ /template/ alder\|AlderButton#PART_Search` | `Margin` | `0,0,0,8` | — | — |
+| [Sidebar.axaml](../../../src/Alder.Avalonia/Themes/Sidebar.axaml) | `^[(alder\|AlderMotion.Reduced)=False]:not(:hosted)` | `Transitions` | `DoubleTransition Property=Width Duration=0:0:0.2 Easing=0.25,0.1,0.25,1` | — | — |
+| [Sidebar.axaml](../../../src/Alder.Avalonia/Themes/Sidebar.axaml) | `^[(alder\|AlderMotion.Reduced)=False] /template/ Border#PART_Header` | `Transitions` | `ThicknessTransition Property=Padding Duration=0:0:0.2 Easing=0.25,0.1,0.25,1` | — | — |
+| [Sidebar.axaml](../../../src/Alder.Avalonia/Themes/Sidebar.axaml) | `^[(alder\|AlderMotion.Reduced)=False] /template/ ContentPresenter#PART_ContentPresenter` | `Transitions` | `ThicknessTransition Property=Padding Duration=0:0:0.2 Easing=0.25,0.1,0.25,1` | — | — |
+| [Sidebar.axaml](../../../src/Alder.Avalonia/Themes/Sidebar.axaml) | `^:hosted` | `Width` | `NaN` | — | — |
+| [Sidebar.axaml](../../../src/Alder.Avalonia/Themes/Sidebar.axaml) | `^:hosted` | `Margin` | `0` | — | — |
+| [Sidebar.axaml](../../../src/Alder.Avalonia/Themes/Sidebar.axaml) | `^:hosted` | `Background` | `Transparent` | — | — |
+| [Sidebar.axaml](../../../src/Alder.Avalonia/Themes/Sidebar.axaml) | `^:hosted` | `BorderThickness` | `0` | — | — |
+| [Sidebar.axaml](../../../src/Alder.Avalonia/Themes/Sidebar.axaml) | `^:hosted` | `CornerRadius` | `0` | — | — |
+| [Sidebar.axaml](../../../src/Alder.Avalonia/Themes/Sidebar.axaml) | `^:hosted` → `^ /template/ Border#Surface` | `BoxShadow` | `none` | — | — |
+
+[Render a version-matched preview / 按实际版本构建预览](../appearance.md)
 
 ## Declared methods and constructors / 声明的方法与构造器
 

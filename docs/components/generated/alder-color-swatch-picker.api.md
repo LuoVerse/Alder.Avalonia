@@ -26,19 +26,26 @@ A single-selection palette. Items can be colors or explicit swatch picker items.
 
 [主题](../../guides/theming.zh-CN.md) · [动效](../../guides/motion.zh-CN.md) · [反馈](../../guides/feedback.zh-CN.md) · [MVVM](../../guides/mvvm-integration.zh-CN.md)
 
-Theme source / 主题源码 · [Colors.axaml](../../../src/Alder.Avalonia/Themes/Colors.axaml)
-
 ## Properties / 属性
 
 Defaults and binding modes come from Avalonia registration, before theme or style setters. A dash indicates no displayed registration value. / 默认值和绑定方向取自属性注册，主题和样式仍可能改变实际值。横线表示未列出注册值。
 
 | Property / 属性 | Type / 类型 | Access / 访问 | Default / 默认值 | Binding / 绑定 | Notes / 说明 |
 | --- | --- | --- | --- | --- | --- |
+| `Background` | `IBrush?` | Read/write | `null` | `OneWay` | — |
+| `BorderBrush` | `IBrush?` | Read/write | `null` | `OneWay` | — |
+| `BorderThickness` | `Thickness` | Read/write | — | `OneWay` | — |
+| `CornerRadius` | `CornerRadius` | Read/write | — | `OneWay` | — |
+| `FontFamily` | `FontFamily` | Read/write | — | `OneWay` | — |
+| `FontSize` | `double` | Read/write | `12` | `OneWay` | — |
+| `FontWeight` | `FontWeight` | Read/write | `Normal` | `OneWay` | Values / 取值 `Thin`, `ExtraLight`, `UltraLight`, `Light`, `SemiLight`, `Normal`, `Regular`, `Medium`, `DemiBold`, `SemiBold`, `Bold`, `ExtraBold`, `UltraBold`, `Black`, `Heavy`, `Solid`, `ExtraBlack`, `UltraBlack`. |
+| `Foreground` | `IBrush?` | Read/write | — | `OneWay` | — |
 | `ItemTemplate` | `IDataTemplate?` | Read/write | `null` | `OneWay` | — |
 | `Items` | `ItemCollection` | Read-only | — | — | — |
 | `ItemsPanel` | `ITemplate<Panel?>` | Read/write | — | `OneWay` | — |
 | `ItemsSource` | `IEnumerable?` | Read/write | `null` | `OneWay` | — |
 | `Layout` | [`ColorSwatchPickerLayout`](../enums.md#colorswatchpickerlayout) | Read/write | `Grid` | `OneWay` | How the selectable swatches are arranged. Values / 取值 `Grid`, `Stack`. |
+| `Padding` | `Thickness` | Read/write | — | `OneWay` | — |
 | `SelectedIndex` | `int` | Read/write | — | `TwoWay` | — |
 | `SelectedItem` | `object?` | Read/write | — | `TwoWay` | — |
 | `SelectedItems` | `IList?` | Read/write | — | `OneWay` | — |
@@ -46,6 +53,20 @@ Defaults and binding modes come from Avalonia registration, before theme or styl
 | `SelectionMode` | `SelectionMode` | Read/write | `Single` | `OneWay` | Values / 取值 `Single`, `Multiple`, `Toggle`, `AlwaysSelected`. |
 | `Shape` | [`ColorSwatchShape`](../enums.md#colorswatchshape) | Read/write | `Circle` | `OneWay` | The shared outline used by swatches in this picker. Values / 取值 `Circle`, `Square`. |
 | `Size` | [`ColorSwatchSize`](../enums.md#colorswatchsize) | Read/write | `Medium` | `OneWay` | The size preset used for the control. Values / 取值 `ExtraSmall`, `Small`, `Medium`, `Large`, `ExtraLarge`. |
+
+## Appearance and motion / 外观与动效
+
+Theme source / 主题源码 · [AlderTheme.axaml](../../../src/Alder.Avalonia/Themes/AlderTheme.axaml) · [Colors.axaml](../../../src/Alder.Avalonia/Themes/Colors.axaml)
+
+Implementation / 控件实现 · [AlderColorSwatchPicker.cs](../../../src/Alder.Avalonia/Controls/Colors/AlderColorSwatchPicker.cs)
+
+The declarations below are theme inputs. Selectors identify variants, states, or template parts. Light and Dark show resolvable resource literals. / 下表为主题声明，选择器对应变体、交互状态或模板部件，深浅主题列给出可追溯的资源值。
+
+| Source / 来源 | Scope / 范围 | Property / 属性 | Declaration / 声明 | Light | Dark |
+| --- | --- | --- | --- | --- | --- |
+| [Colors.axaml](../../../src/Alder.Avalonia/Themes/Colors.axaml) | Theme / 主题 | `Background` | `Transparent` | — | — |
+
+[Render a version-matched preview / 按实际版本构建预览](../appearance.md)
 
 ## Events / 事件
 

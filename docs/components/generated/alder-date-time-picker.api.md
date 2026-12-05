@@ -26,15 +26,30 @@ Edits a date and time together using Alder's date and time pickers.
 
 [主题](../../guides/theming.zh-CN.md) · [动效](../../guides/motion.zh-CN.md) · [反馈](../../guides/feedback.zh-CN.md) · [MVVM](../../guides/mvvm-integration.zh-CN.md)
 
-Theme source / 主题源码 · [DateTimePicker.axaml](../../../src/Alder.Avalonia/Themes/DateTimePicker.axaml)
-
 ## Properties / 属性
 
 Defaults and binding modes come from Avalonia registration, before theme or style setters. A dash indicates no displayed registration value. / 默认值和绑定方向取自属性注册，主题和样式仍可能改变实际值。横线表示未列出注册值。
 
 | Property / 属性 | Type / 类型 | Access / 访问 | Default / 默认值 | Binding / 绑定 | Notes / 说明 |
 | --- | --- | --- | --- | --- | --- |
+| `Background` | `IBrush?` | Read/write | `null` | `OneWay` | — |
+| `BorderBrush` | `IBrush?` | Read/write | `null` | `OneWay` | — |
+| `BorderThickness` | `Thickness` | Read/write | — | `OneWay` | — |
+| `CornerRadius` | `CornerRadius` | Read/write | — | `OneWay` | — |
 | `Culture` | `CultureInfo?` | Read/write | `null` | `OneWay` | The culture used by both pickers to format and interpret input. |
+| `FontFamily` | `FontFamily` | Read/write | — | `OneWay` | — |
+| `FontSize` | `double` | Read/write | `12` | `OneWay` | — |
+| `FontWeight` | `FontWeight` | Read/write | `Normal` | `OneWay` | Values / 取值 `Thin`, `ExtraLight`, `UltraLight`, `Light`, `SemiLight`, `Normal`, `Regular`, `Medium`, `DemiBold`, `SemiBold`, `Bold`, `ExtraBold`, `UltraBold`, `Black`, `Heavy`, `Solid`, `ExtraBlack`, `UltraBlack`. |
+| `Foreground` | `IBrush?` | Read/write | — | `OneWay` | — |
 | `HasInvalidInput` | `bool` | Read-only | — | — | Whether either picker contains an incomplete or invalid edit. |
 | `IsReadOnly` | `bool` | Read/write | `false` | `OneWay` | Whether both pickers are protected from user edits. |
+| `Padding` | `Thickness` | Read/write | — | `OneWay` | — |
 | `Value` | `DateTime?` | Read/write | `null` | `TwoWay` | The combined committed value. Both a date and a time are needed to produce a value. |
+
+## Appearance and motion / 外观与动效
+
+Theme source / 主题源码 · [AlderTheme.axaml](../../../src/Alder.Avalonia/Themes/AlderTheme.axaml) · [DateTimePicker.axaml](../../../src/Alder.Avalonia/Themes/DateTimePicker.axaml)
+
+Implementation / 控件实现 · [AlderDateTimePicker.cs](../../../src/Alder.Avalonia/Controls/AlderDateTimePicker.cs)
+
+[Render a version-matched preview / 按实际版本构建预览](../appearance.md)

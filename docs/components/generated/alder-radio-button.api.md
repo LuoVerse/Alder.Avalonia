@@ -31,8 +31,6 @@ Related scenarios
 
 [主题](../../guides/theming.zh-CN.md) · [动效](../../guides/motion.zh-CN.md) · [反馈](../../guides/feedback.zh-CN.md) · [MVVM](../../guides/mvvm-integration.zh-CN.md)
 
-Theme source / 主题源码 · [Choices.axaml](../../../src/Alder.Avalonia/Themes/Choices.axaml)
-
 [Typed templates and page commands](../../guides/template-bindings.md) · [模板类型与页面命令](../../guides/template-bindings.zh-CN.md)
 
 ## Properties / 属性
@@ -41,16 +39,105 @@ Defaults and binding modes come from Avalonia registration, before theme or styl
 
 | Property / 属性 | Type / 类型 | Access / 访问 | Default / 默认值 | Binding / 绑定 | Notes / 说明 |
 | --- | --- | --- | --- | --- | --- |
+| `Background` | `IBrush?` | Read/write | `null` | `OneWay` | — |
+| `BorderBrush` | `IBrush?` | Read/write | `null` | `OneWay` | — |
+| `BorderThickness` | `Thickness` | Read/write | — | `OneWay` | — |
 | `Command` | `ICommand?` | Read/write | `null` | `OneWay` | Command argument / 命令参数 `CommandParameter (object?)`. |
 | `CommandParameter` | `object?` | Read/write | `null` | `OneWay` | — |
 | `Content` | `object?` | Read/write | `null` | `OneWay` | — |
 | `ContentTemplate` | `IDataTemplate?` | Read/write | `null` | `OneWay` | The value supplied to `Content`. / 模板的数据类型与传给 `Content` 的对象一致。 |
+| `CornerRadius` | `CornerRadius` | Read/write | — | `OneWay` | — |
 | `Description` | `string?` | Read/write | `null` | `OneWay` | Gets or sets the Description appearance setting. |
 | `FieldError` | `string?` | Read/write | `null` | `OneWay` | Gets or sets the FieldError appearance setting. |
+| `FontFamily` | `FontFamily` | Read/write | — | `OneWay` | — |
+| `FontSize` | `double` | Read/write | `12` | `OneWay` | — |
+| `FontWeight` | `FontWeight` | Read/write | `Normal` | `OneWay` | Values / 取值 `Thin`, `ExtraLight`, `UltraLight`, `Light`, `SemiLight`, `Normal`, `Regular`, `Medium`, `DemiBold`, `SemiBold`, `Bold`, `ExtraBold`, `UltraBold`, `Black`, `Heavy`, `Solid`, `ExtraBlack`, `UltraBlack`. |
 | `Footer` | `object?` | Read/write | `null` | `OneWay` | Gets or sets the Footer appearance setting. |
+| `Foreground` | `IBrush?` | Read/write | — | `OneWay` | — |
 | `Indicator` | `object?` | Read/write | `null` | `OneWay` | Gets or sets the Indicator appearance setting. |
 | `IsChecked` | `bool?` | Read/write | `false` | `TwoWay` | — |
 | `IsSecondary` | `bool` | Read/write | `false` | `OneWay` | Gets or sets the IsSecondary appearance setting. |
+| `Padding` | `Thickness` | Read/write | — | `OneWay` | — |
+
+## Appearance and motion / 外观与动效
+
+Theme source / 主题源码 · [AlderTheme.axaml](../../../src/Alder.Avalonia/Themes/AlderTheme.axaml) · [Choices.axaml](../../../src/Alder.Avalonia/Themes/Choices.axaml)
+
+Implementation / 控件实现 · [AlderRadioButton.cs](../../../src/Alder.Avalonia/Controls/AlderRadioButton.cs)
+
+The declarations below are theme inputs. Selectors identify variants, states, or template parts. Light and Dark show resolvable resource literals. / 下表为主题声明，选择器对应变体、交互状态或模板部件，深浅主题列给出可追溯的资源值。
+
+| Source / 来源 | Scope / 范围 | Property / 属性 | Declaration / 声明 | Light | Dark |
+| --- | --- | --- | --- | --- | --- |
+| [Choices.axaml](../../../src/Alder.Avalonia/Themes/Choices.axaml) | `BasedOn AlderRadioButtonTheme` | `Foreground` | `{DynamicResource AlderInk}` | `#18181B` | `#FCFCFC` |
+| [Choices.axaml](../../../src/Alder.Avalonia/Themes/Choices.axaml) | `BasedOn AlderRadioButtonTheme` | `MinHeight` | `20` | — | — |
+| [Choices.axaml](../../../src/Alder.Avalonia/Themes/Choices.axaml) | `BasedOn AlderRadioButtonTheme` | `Padding` | `0` | — | — |
+| [Choices.axaml](../../../src/Alder.Avalonia/Themes/Choices.axaml) | `BasedOn AlderRadioButtonTheme` | `FontSize` | `14` | — | — |
+| [Choices.axaml](../../../src/Alder.Avalonia/Themes/Choices.axaml) | `BasedOn AlderRadioButtonTheme` | `FontWeight` | `Medium` | — | — |
+| [Choices.axaml](../../../src/Alder.Avalonia/Themes/Choices.axaml) | `BasedOn AlderRadioButtonTheme` → `Template #Row` | `CornerRadius` | `12` | — | — |
+| [Choices.axaml](../../../src/Alder.Avalonia/Themes/Choices.axaml) | `BasedOn AlderRadioButtonTheme` → `Template #Row` | `Padding` | `{TemplateBinding Padding}` | — | — |
+| [Choices.axaml](../../../src/Alder.Avalonia/Themes/Choices.axaml) | `BasedOn AlderRadioButtonTheme` → `Template #IndicatorHost` | `Height` | `16` | — | — |
+| [Choices.axaml](../../../src/Alder.Avalonia/Themes/Choices.axaml) | `BasedOn AlderRadioButtonTheme` → `Template #IndicatorHost` | `Margin` | `0,2,12,0` | — | — |
+| [Choices.axaml](../../../src/Alder.Avalonia/Themes/Choices.axaml) | `BasedOn AlderRadioButtonTheme` → `Template #IndicatorHost` | `Width` | `16` | — | — |
+| [Choices.axaml](../../../src/Alder.Avalonia/Themes/Choices.axaml) | `BasedOn AlderRadioButtonTheme` → `Template #Indicator` | `Background` | `{DynamicResource AlderSurface}` | `White` | `#18181B` |
+| [Choices.axaml](../../../src/Alder.Avalonia/Themes/Choices.axaml) | `BasedOn AlderRadioButtonTheme` → `Template #Indicator` | `BoxShadow` | `{DynamicResource AlderFieldShadow}` | `0 2 4 0 #0A000000, 0 1 2 0 #0F000000, 0 0 1 0 #0F000000` | `0 3 7 0 #52000000, 0 1 4 0 #80303036` |
+| [Choices.axaml](../../../src/Alder.Avalonia/Themes/Choices.axaml) | `BasedOn AlderRadioButtonTheme` → `Template #Indicator` | `CornerRadius` | `8` | — | — |
+| [Choices.axaml](../../../src/Alder.Avalonia/Themes/Choices.axaml) | `BasedOn AlderRadioButtonTheme` → `Template #Indicator` | `RenderTransform` | `scale(1)` | — | — |
+| [Choices.axaml](../../../src/Alder.Avalonia/Themes/Choices.axaml) | `BasedOn AlderRadioButtonTheme` → `Template #DefaultDot` | `Background` | `{DynamicResource AlderSurface}` | `White` | `#18181B` |
+| [Choices.axaml](../../../src/Alder.Avalonia/Themes/Choices.axaml) | `BasedOn AlderRadioButtonTheme` → `Template #DefaultDot` | `CornerRadius` | `8` | — | — |
+| [Choices.axaml](../../../src/Alder.Avalonia/Themes/Choices.axaml) | `BasedOn AlderRadioButtonTheme` → `Template #DefaultDot` | `RenderTransform` | `scale(1)` | — | — |
+| [Choices.axaml](../../../src/Alder.Avalonia/Themes/Choices.axaml) | `BasedOn AlderRadioButtonTheme` → `Template #CustomIndicator` | `Foreground` | `{DynamicResource AlderOnAccent}` | `#FCFCFC` | `#FCFCFC` |
+| [Choices.axaml](../../../src/Alder.Avalonia/Themes/Choices.axaml) | `BasedOn AlderRadioButtonTheme` → `Template #CustomIndicator` | `Opacity` | `0` | — | — |
+| [Choices.axaml](../../../src/Alder.Avalonia/Themes/Choices.axaml) | `BasedOn AlderRadioButtonTheme` → `Template #InvalidRing` | `BorderBrush` | `{DynamicResource AlderDanger}` | `#FF383C` | `#DB3B3E` |
+| [Choices.axaml](../../../src/Alder.Avalonia/Themes/Choices.axaml) | `BasedOn AlderRadioButtonTheme` → `Template #InvalidRing` | `BorderThickness` | `1` | — | — |
+| [Choices.axaml](../../../src/Alder.Avalonia/Themes/Choices.axaml) | `BasedOn AlderRadioButtonTheme` → `Template #InvalidRing` | `CornerRadius` | `9` | — | — |
+| [Choices.axaml](../../../src/Alder.Avalonia/Themes/Choices.axaml) | `BasedOn AlderRadioButtonTheme` → `Template #InvalidRing` | `Margin` | `-1` | — | — |
+| [Choices.axaml](../../../src/Alder.Avalonia/Themes/Choices.axaml) | `BasedOn AlderRadioButtonTheme` → `Template #PART_ContentPresenter` | `MinHeight` | `20` | — | — |
+| [Choices.axaml](../../../src/Alder.Avalonia/Themes/Choices.axaml) | `BasedOn AlderRadioButtonTheme` → `Template #Description` | `FontSize` | `12` | — | — |
+| [Choices.axaml](../../../src/Alder.Avalonia/Themes/Choices.axaml) | `BasedOn AlderRadioButtonTheme` → `Template #Description` | `FontWeight` | `Normal` | — | — |
+| [Choices.axaml](../../../src/Alder.Avalonia/Themes/Choices.axaml) | `BasedOn AlderRadioButtonTheme` → `Template #Description` | `Foreground` | `{DynamicResource AlderMuted}` | `#71717A` | `#9F9FA9` |
+| [Choices.axaml](../../../src/Alder.Avalonia/Themes/Choices.axaml) | `BasedOn AlderRadioButtonTheme` → `Template #Description` | `Margin` | `0,4,0,0` | — | — |
+| [Choices.axaml](../../../src/Alder.Avalonia/Themes/Choices.axaml) | `BasedOn AlderRadioButtonTheme` → `Template #FieldError` | `FontSize` | `12` | — | — |
+| [Choices.axaml](../../../src/Alder.Avalonia/Themes/Choices.axaml) | `BasedOn AlderRadioButtonTheme` → `Template #FieldError` | `FontWeight` | `Normal` | — | — |
+| [Choices.axaml](../../../src/Alder.Avalonia/Themes/Choices.axaml) | `BasedOn AlderRadioButtonTheme` → `Template #FieldError` | `Foreground` | `{DynamicResource AlderDangerInk}` | `#A43533` | `#EB7872` |
+| [Choices.axaml](../../../src/Alder.Avalonia/Themes/Choices.axaml) | `BasedOn AlderRadioButtonTheme` → `Template #FieldError` | `Margin` | `0,4,0,0` | — | — |
+| [Choices.axaml](../../../src/Alder.Avalonia/Themes/Choices.axaml) | `BasedOn AlderRadioButtonTheme` → `Template #Footer` | `Margin` | `0,24,0,0` | — | — |
+| [Choices.axaml](../../../src/Alder.Avalonia/Themes/Choices.axaml) | `BasedOn AlderRadioButtonTheme` → `^ /template/ Border#Indicator` | `Transitions` | `BrushTransition Property=Background Duration=0:0:0.2 Easing=0,0,0.2,1 · TransformOperationsTransition Property=RenderTransform Duration=0:0:0.1 Easing=0,0,0.2,1` | — | — |
+| [Choices.axaml](../../../src/Alder.Avalonia/Themes/Choices.axaml) | `BasedOn AlderRadioButtonTheme` → `^ /template/ Border#DefaultDot` | `Transitions` | `BrushTransition Property=Background Duration=0:0:0.2 Easing=0,0,0.2,1 · TransformOperationsTransition Property=RenderTransform Duration=0:0:0.2 Easing=0,0,0.2,1` | — | — |
+| [Choices.axaml](../../../src/Alder.Avalonia/Themes/Choices.axaml) | `BasedOn AlderRadioButtonTheme` → `^ /template/ ContentPresenter#CustomIndicator` | `Transitions` | `DoubleTransition Property=Opacity Duration=0:0:0.15 Easing=0,0,0.2,1` | — | — |
+| [Choices.axaml](../../../src/Alder.Avalonia/Themes/Choices.axaml) | `BasedOn AlderRadioButtonTheme` → `^[IsSecondary=True] /template/ Border#Indicator` | `BoxShadow` | `none` | — | — |
+| [Choices.axaml](../../../src/Alder.Avalonia/Themes/Choices.axaml) | `BasedOn AlderRadioButtonTheme` → `^[IsSecondary=True] /template/ Border#Indicator` | `Background` | `{DynamicResource AlderNeutral}` | `#EBEBEC` | `#27272A` |
+| [Choices.axaml](../../../src/Alder.Avalonia/Themes/Choices.axaml) | `BasedOn AlderRadioButtonTheme` → `^[IsSecondary=True] /template/ Border#DefaultDot` | `Background` | `{DynamicResource AlderNeutral}` | `#EBEBEC` | `#27272A` |
+| [Choices.axaml](../../../src/Alder.Avalonia/Themes/Choices.axaml) | `BasedOn AlderRadioButtonTheme` → `^:pressed /template/ Border#Indicator` | `RenderTransform` | `scale(0.95)` | — | — |
+| [Choices.axaml](../../../src/Alder.Avalonia/Themes/Choices.axaml) | `BasedOn AlderRadioButtonTheme` → `^:checked /template/ Border#Indicator` | `Background` | `{DynamicResource AlderAccent}` | `#0485F7` | `#0485F7` |
+| [Choices.axaml](../../../src/Alder.Avalonia/Themes/Choices.axaml) | `BasedOn AlderRadioButtonTheme` → `^:pointerover:not(:checked):not(:disabled) /template/ Border#DefaultDot,                      ^:focus-visible:not(:checked):not(:disabled) /template/ Border#DefaultDot` | `Background` | `{DynamicResource AlderFieldHover}` | `#EBF7F7F7` | `#EB1B1B1F` |
+| [Choices.axaml](../../../src/Alder.Avalonia/Themes/Choices.axaml) | `BasedOn AlderRadioButtonTheme` → `^[IsSecondary=True]:pointerover:not(:checked):not(:disabled) /template/ Border#DefaultDot,                      ^[IsSecondary=True]:focus-visible:not(:checked):not(:disabled) /template/ Border#DefaultDot` | `Background` | `{DynamicResource AlderNeutralHover}` | `#E1E1E2` | `#2E2E31` |
+| [Choices.axaml](../../../src/Alder.Avalonia/Themes/Choices.axaml) | `BasedOn AlderRadioButtonTheme` → `^:checked:pressed /template/ Border#Indicator, ^:checked:focus-visible /template/ Border#Indicator` | `Background` | `{DynamicResource AlderAccentHover}` | `#3592F9` | `#3592F9` |
+| [Choices.axaml](../../../src/Alder.Avalonia/Themes/Choices.axaml) | `BasedOn AlderRadioButtonTheme` → `^:checked /template/ Border#DefaultDot` | `Background` | `{DynamicResource AlderOnAccent}` | `#FCFCFC` | `#FCFCFC` |
+| [Choices.axaml](../../../src/Alder.Avalonia/Themes/Choices.axaml) | `BasedOn AlderRadioButtonTheme` → `^:checked /template/ Border#DefaultDot` | `RenderTransform` | `scale(0.4286)` | — | — |
+| [Choices.axaml](../../../src/Alder.Avalonia/Themes/Choices.axaml) | `BasedOn AlderRadioButtonTheme` → `^:checked:pressed /template/ Border#DefaultDot` | `RenderTransform` | `scale(0.5714)` | — | — |
+| [Choices.axaml](../../../src/Alder.Avalonia/Themes/Choices.axaml) | `BasedOn AlderRadioButtonTheme` → `^:checked /template/ ContentPresenter#CustomIndicator` | `Opacity` | `1` | — | — |
+| [Choices.axaml](../../../src/Alder.Avalonia/Themes/Choices.axaml) | `BasedOn AlderRadioButtonTheme` → `^:disabled` | `Opacity` | `0.5` | — | — |
+| [Choices.axaml](../../../src/Alder.Avalonia/Themes/Choices.axaml) | `BasedOn AlderRadioButtonTheme` → `^.card` | `Padding` | `14,10` | — | — |
+| [Choices.axaml](../../../src/Alder.Avalonia/Themes/Choices.axaml) | `BasedOn AlderRadioButtonTheme` → `^.tile` | `Padding` | `20,16` | — | — |
+| [Choices.axaml](../../../src/Alder.Avalonia/Themes/Choices.axaml) | `BasedOn AlderRadioButtonTheme` → `^.card /template/ Border#Row, ^.tile /template/ Border#Row` | `BorderThickness` | `1` | — | — |
+| [Choices.axaml](../../../src/Alder.Avalonia/Themes/Choices.axaml) | `BasedOn AlderRadioButtonTheme` → `^.card /template/ Border#Row, ^.tile /template/ Border#Row` | `BorderBrush` | `{DynamicResource AlderBorder}` | `#DDDEE0` | `#28282C` |
+| [Choices.axaml](../../../src/Alder.Avalonia/Themes/Choices.axaml) | `BasedOn AlderRadioButtonTheme` → `^.card /template/ Border#Row, ^.tile /template/ Border#Row` | `Background` | `{DynamicResource AlderSurface}` | `White` | `#18181B` |
+| [Choices.axaml](../../../src/Alder.Avalonia/Themes/Choices.axaml) | `BasedOn AlderRadioButtonTheme` → `^.card /template/ Border#Row, ^.tile /template/ Border#Row` | `Transitions` | `BrushTransition Property=Background Duration=0:0:0.15 Easing=0,0,0.2,1 · BrushTransition Property=BorderBrush Duration=0:0:0.15 Easing=0,0,0.2,1` | — | — |
+| [Choices.axaml](../../../src/Alder.Avalonia/Themes/Choices.axaml) | `BasedOn AlderRadioButtonTheme` → `^.tile /template/ Border#Row` | `BorderBrush` | `Transparent` | — | — |
+| [Choices.axaml](../../../src/Alder.Avalonia/Themes/Choices.axaml) | `BasedOn AlderRadioButtonTheme` → `^.tile /template/ Grid#IndicatorHost` | `Width` | `20` | — | — |
+| [Choices.axaml](../../../src/Alder.Avalonia/Themes/Choices.axaml) | `BasedOn AlderRadioButtonTheme` → `^.tile /template/ Grid#IndicatorHost` | `Height` | `20` | — | — |
+| [Choices.axaml](../../../src/Alder.Avalonia/Themes/Choices.axaml) | `BasedOn AlderRadioButtonTheme` → `^.tile.trailing /template/ Grid#IndicatorHost` | `Margin` | `4,-4,-4,0` | — | — |
+| [Choices.axaml](../../../src/Alder.Avalonia/Themes/Choices.axaml) | `BasedOn AlderRadioButtonTheme` → `^.tile:checked /template/ Border#DefaultDot` | `RenderTransform` | `scale(0.343)` | — | — |
+| [Choices.axaml](../../../src/Alder.Avalonia/Themes/Choices.axaml) | `BasedOn AlderRadioButtonTheme` → `^.tile:checked:pressed /template/ Border#DefaultDot` | `RenderTransform` | `scale(0.457)` | — | — |
+| [Choices.axaml](../../../src/Alder.Avalonia/Themes/Choices.axaml) | `BasedOn AlderRadioButtonTheme` → `^.card:checked /template/ Border#Row, ^.tile:checked /template/ Border#Row` | `BorderBrush` | `{DynamicResource AlderAccent}` | `#0485F7` | `#0485F7` |
+| [Choices.axaml](../../../src/Alder.Avalonia/Themes/Choices.axaml) | `BasedOn AlderRadioButtonTheme` → `^.card:checked /template/ Border#Row, ^.tile:checked /template/ Border#Row` | `Background` | `{DynamicResource AlderSelectionCardFill}` | `#1A0485F7` | `#1A0485F7` |
+| [Choices.axaml](../../../src/Alder.Avalonia/Themes/Choices.axaml) | `BasedOn AlderRadioButtonTheme` → `^.card:focus-visible:not(:disabled):not(:checked) /template/ Border#Row, ^.tile:focus-visible:not(:disabled):not(:checked) /template/ Border#Row` | `Background` | `{DynamicResource AlderFieldHover}` | `#EBF7F7F7` | `#EB1B1B1F` |
+| [Choices.axaml](../../../src/Alder.Avalonia/Themes/Choices.axaml) | `BasedOn AlderRadioButtonTheme` → `^[(alder\|AlderMotion.Reduced)=True] /template/ Border#Indicator` | `Transitions` | `{x:Null}` | — | — |
+| [Choices.axaml](../../../src/Alder.Avalonia/Themes/Choices.axaml) | `BasedOn AlderRadioButtonTheme` → `^[(alder\|AlderMotion.Reduced)=True] /template/ Border#Indicator` | `RenderTransform` | `scale(1)` | — | — |
+| [Choices.axaml](../../../src/Alder.Avalonia/Themes/Choices.axaml) | `BasedOn AlderRadioButtonTheme` → `^[(alder\|AlderMotion.Reduced)=True] /template/ Border#DefaultDot, ^[(alder\|AlderMotion.Reduced)=True] /template/ ContentPresenter#CustomIndicator,                      ^[(alder\|AlderMotion.Reduced)=True] /template/ Border#Row` | `Transitions` | `{x:Null}` | — | — |
+
+[Render a version-matched preview / 按实际版本构建预览](../appearance.md)
 
 ## Events / 事件
 

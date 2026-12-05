@@ -28,6 +28,8 @@ internal sealed class GalleryLocalization
 
     private static readonly string[] ControlKeys =
     [
+        "Notifications", "NotificationTriggerFormat", "NotificationUnreadFormat", "NotificationMarkAll",
+        "NotificationAll", "NotificationUnread", "NotificationFilter", "NotificationOpenInbox", "NotificationNoUnread", "NotificationEmpty",
         "AiDismiss", "AiApprove", "AiReject", "AiApproved", "AiRejected", "AiAsk", "AiSend", "AiStop", "AiAttach", "AiRemove", "AiCopy", "AiCopyCode", "AiJump", "AiConversation",
         "AiLike", "AiDislike", "AiRetry", "AiThinking", "AiTool", "AiModel", "AiEffort", "AiModelSearch", "AiNoModels", "AiMaxEffortHint", "AiUltraEffortHint", "AiModels", "AiFaster", "AiSmarter", "AiLoad", "AiStepComplete", "AiStepActive", "AiStepPending", "AiStepError", "AiStepInterrupted", "AiArguments", "AiResult",
         "AiReasoningCompleted", "AiReasoningCompletedFor", "AiReasoningStopped", "AiReasoningStoppedFor", "AiReasoningFailed",
@@ -40,6 +42,7 @@ internal sealed class GalleryLocalization
         "BreadcrumbNavigation", "CurrentPage", "OpenCalendar", "OpenRangeCalendar", "StartDate", "EndDate", "ChooseYear",
         "PreviousPeriod", "NextPeriod", "LowerValue", "UpperValue", "DecreaseValue",
         "IncreaseValue", "Increase", "Decrease", "Close", "ClearSearch", "ClearInput",
+        "InputShowPassword", "InputHidePassword", "InputCopyText", "InputCopied", "InputCopyUnavailable",
         "Dialog.OK", "Dialog.Cancel", "Dialog.Yes", "Dialog.No", "ResizeSheet",
         "ActionBarActions", "FileTreeEmpty", "FileTreeExpand", "FileTreeSelect", "FileTreeMove", "FloatingTocNavigation",
         "OverflowActions", "OverflowActionsOpen", "OverflowActionsClose",

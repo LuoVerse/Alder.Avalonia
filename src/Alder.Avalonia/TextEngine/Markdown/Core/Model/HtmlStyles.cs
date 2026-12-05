@@ -10,10 +10,15 @@ public readonly record struct CssColor(byte A, byte R, byte G, byte B)
 /// <summary>文字水平对齐。<see cref="Inherit"/> 表示沿用外层。</summary>
 public enum TextAlign : byte
 {
+    /// <summary>沿用外层的对齐方式。</summary>
     Inherit,
+    /// <summary>左对齐。</summary>
     Left,
+    /// <summary>居中。</summary>
     Center,
+    /// <summary>右对齐。</summary>
     Right,
+    /// <summary>两端对齐。</summary>
     Justify,
 }
 

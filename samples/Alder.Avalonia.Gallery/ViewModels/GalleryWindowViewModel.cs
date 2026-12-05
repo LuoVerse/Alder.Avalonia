@@ -155,6 +155,7 @@ public sealed class GalleryWindowViewModel : GalleryViewModel
         new("NavGroupStatusAndFeedback",
             ("Alert", "AlderIconWarning"),
             ("Toast", "AlderIconBell"),
+            ("NotificationCenter", "AlderIconBell"),
             ("EmptyState", "AlderIconArchive"),
             ("Progress", "GalleryNavProgressIcon"),
             ("Spinner", "AlderIconCircleDashed"),

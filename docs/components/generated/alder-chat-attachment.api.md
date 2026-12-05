@@ -34,18 +34,77 @@ Defaults and binding modes come from Avalonia registration, before theme or styl
 
 | Property / 属性 | Type / 类型 | Access / 访问 | Default / 默认值 | Binding / 绑定 | Notes / 说明 |
 | --- | --- | --- | --- | --- | --- |
+| `Background` | `IBrush?` | Read/write | `null` | `OneWay` | — |
+| `BorderBrush` | `IBrush?` | Read/write | `null` | `OneWay` | — |
+| `BorderThickness` | `Thickness` | Read/write | — | `OneWay` | — |
 | `CommandParameter` | `object?` | Read/write | `null` | `OneWay` | The payload supplied to both commands. |
 | `Content` | `object?` | Read/write | `null` | `OneWay` | — |
 | `ContentTemplate` | `IDataTemplate?` | Read/write | `null` | `OneWay` | The value supplied to `Content`. / 模板的数据类型与传给 `Content` 的对象一致。 |
+| `CornerRadius` | `CornerRadius` | Read/write | — | `OneWay` | — |
 | `Description` | `string?` | Read/write | `null` | `OneWay` | Optional metadata. Overrides the formatted file size when set. |
 | `DisplayDescription` | `string?` | Read-only | — | — | The description override or formatted size. |
 | `FileKind` | [`ChatAttachmentFileKind`](../enums.md#chatattachmentfilekind) | Read-only | — | — | File category resolved from the MIME type and name. Values / 取值 `Unknown`, `Pdf`, `Archive`, `Spreadsheet`, `Document`, `Code`, `Image`, `Video`, `Audio`. |
 | `FileName` | `string?` | Read/write | `null` | `OneWay` | The file name shown to the reader. |
 | `FileSize` | `UInt64?` | Read/write | `null` | `OneWay` | File size in bytes, if available. |
+| `FontFamily` | `FontFamily` | Read/write | — | `OneWay` | — |
+| `FontSize` | `double` | Read/write | `12` | `OneWay` | — |
+| `FontWeight` | `FontWeight` | Read/write | `Normal` | `OneWay` | Values / 取值 `Thin`, `ExtraLight`, `UltraLight`, `Light`, `SemiLight`, `Normal`, `Regular`, `Medium`, `DemiBold`, `SemiBold`, `Bold`, `ExtraBold`, `UltraBold`, `Black`, `Heavy`, `Solid`, `ExtraBlack`, `UltraBlack`. |
+| `Foreground` | `IBrush?` | Read/write | — | `OneWay` | — |
 | `MimeType` | `string?` | Read/write | `null` | `OneWay` | Optional MIME type used to choose the file icon. |
 | `OpenCommand` | `ICommand?` | Read/write | `null` | `OneWay` | Opens the represented attachment, overriding the default image preview. Command argument / 命令参数 `CommandParameter (object?)`. |
+| `Padding` | `Thickness` | Read/write | — | `OneWay` | — |
 | `Preview` | `IImage?` | Read/write | `null` | `OneWay` | Image shown as a thumbnail and opened in the preview overlay unless OpenCommand is supplied. |
 | `RemoveCommand` | `ICommand?` | Read/write | `null` | `OneWay` | Removes the represented attachment. Command argument / 命令参数 `CommandParameter (object?)`. |
+
+## Appearance and motion / 外观与动效
+
+Theme source / 主题源码 · [AI.axaml](../../../src/Alder.Avalonia/Themes/AI.axaml) · [AlderTheme.axaml](../../../src/Alder.Avalonia/Themes/AlderTheme.axaml)
+
+Implementation / 控件实现 · [AlderChatAttachment.cs](../../../src/Alder.Avalonia/Controls/AI/AlderChatAttachment.cs)
+
+The declarations below are theme inputs. Selectors identify variants, states, or template parts. Light and Dark show resolvable resource literals. / 下表为主题声明，选择器对应变体、交互状态或模板部件，深浅主题列给出可追溯的资源值。
+
+| Source / 来源 | Scope / 范围 | Property / 属性 | Declaration / 声明 | Light | Dark |
+| --- | --- | --- | --- | --- | --- |
+| [AI.axaml](../../../src/Alder.Avalonia/Themes/AI.axaml) | Theme / 主题 | `Height` | `64` | — | — |
+| [AI.axaml](../../../src/Alder.Avalonia/Themes/AI.axaml) | Theme / 主题 | `CornerRadius` | `12` | — | — |
+| [AI.axaml](../../../src/Alder.Avalonia/Themes/AI.axaml) | Theme / 主题 | `Background` | `Transparent` | — | — |
+| [AI.axaml](../../../src/Alder.Avalonia/Themes/AI.axaml) | Theme / 主题 | `BorderBrush` | `{DynamicResource AlderBorder}` | `#DDDEE0` | `#28282C` |
+| [AI.axaml](../../../src/Alder.Avalonia/Themes/AI.axaml) | Theme / 主题 | `BorderThickness` | `1` | — | — |
+| [AI.axaml](../../../src/Alder.Avalonia/Themes/AI.axaml) | Theme / 主题 | `Foreground` | `{DynamicResource AlderInk}` | `#18181B` | `#FCFCFC` |
+| [AI.axaml](../../../src/Alder.Avalonia/Themes/AI.axaml) | `Template #Frame` | `Background` | `{TemplateBinding Background}` | — | — |
+| [AI.axaml](../../../src/Alder.Avalonia/Themes/AI.axaml) | `Template #Frame` | `BorderBrush` | `{TemplateBinding BorderBrush}` | — | — |
+| [AI.axaml](../../../src/Alder.Avalonia/Themes/AI.axaml) | `Template #Frame` | `BorderThickness` | `{TemplateBinding BorderThickness}` | — | — |
+| [AI.axaml](../../../src/Alder.Avalonia/Themes/AI.axaml) | `Template #Frame` | `CornerRadius` | `{TemplateBinding CornerRadius}` | — | — |
+| [AI.axaml](../../../src/Alder.Avalonia/Themes/AI.axaml) | `Template #File` | `Margin` | `12,0` | — | — |
+| [AI.axaml](../../../src/Alder.Avalonia/Themes/AI.axaml) | `Template #FileName` | `FontSize` | `14` | — | — |
+| [AI.axaml](../../../src/Alder.Avalonia/Themes/AI.axaml) | `Template #FileName` | `FontWeight` | `Medium` | — | — |
+| [AI.axaml](../../../src/Alder.Avalonia/Themes/AI.axaml) | `Template #FileSize` | `FontSize` | `12` | — | — |
+| [AI.axaml](../../../src/Alder.Avalonia/Themes/AI.axaml) | `Template #FileSize` | `Foreground` | `{DynamicResource AlderMuted}` | `#71717A` | `#9F9FA9` |
+| [AI.axaml](../../../src/Alder.Avalonia/Themes/AI.axaml) | `Template #Thumbnail` | `CornerRadius` | `11` | — | — |
+| [AI.axaml](../../../src/Alder.Avalonia/Themes/AI.axaml) | `Template #Caption` | `Padding` | `6,20,6,4` | — | — |
+| [AI.axaml](../../../src/Alder.Avalonia/Themes/AI.axaml) | `Template #Caption` | `Transitions` | `DoubleTransition Property=Opacity Duration=0:0:0.15` | — | — |
+| [AI.axaml](../../../src/Alder.Avalonia/Themes/AI.axaml) | `Template #Open` | `CornerRadius` | `11` | — | — |
+| [AI.axaml](../../../src/Alder.Avalonia/Themes/AI.axaml) | `Template #Open` | `MinHeight` | `0` | — | — |
+| [AI.axaml](../../../src/Alder.Avalonia/Themes/AI.axaml) | `Template #Open` | `MinWidth` | `0` | — | — |
+| [AI.axaml](../../../src/Alder.Avalonia/Themes/AI.axaml) | `Template #Open` | `Padding` | `0` | — | — |
+| [AI.axaml](../../../src/Alder.Avalonia/Themes/AI.axaml) | `Template #RemoveGlyph` | `Height` | `10` | — | — |
+| [AI.axaml](../../../src/Alder.Avalonia/Themes/AI.axaml) | `Template #RemoveGlyph` | `Width` | `10` | — | — |
+| [AI.axaml](../../../src/Alder.Avalonia/Themes/AI.axaml) | `^:media:openable /template/ a\|AlderButton#Open` | `Background` | `Transparent` | — | — |
+| [AI.axaml](../../../src/Alder.Avalonia/Themes/AI.axaml) | `^:media:openable /template/ a\|AlderButton#Open:focus-visible` | `BorderBrush` | `{DynamicResource AlderAccent}` | `#0485F7` | `#0485F7` |
+| [AI.axaml](../../../src/Alder.Avalonia/Themes/AI.axaml) | `^:media:openable /template/ a\|AlderButton#Open:focus-visible` | `BorderThickness` | `2` | — | — |
+| [AI.axaml](../../../src/Alder.Avalonia/Themes/AI.axaml) | `^:media` | `Width` | `64` | — | — |
+| [AI.axaml](../../../src/Alder.Avalonia/Themes/AI.axaml) | `^ /template/ Border#Caption` | `Opacity` | `0` | — | — |
+| [AI.axaml](../../../src/Alder.Avalonia/Themes/AI.axaml) | `^:pointerover /template/ Border#Caption, ^:focus-within /template/ Border#Caption` | `Opacity` | `1` | — | — |
+| [AI.axaml](../../../src/Alder.Avalonia/Themes/AI.axaml) | `^ /template/ a\|AlderButton#Remove` | `Margin` | `-2,0,12,0` | — | — |
+| [AI.axaml](../../../src/Alder.Avalonia/Themes/AI.axaml) | `^:media /template/ a\|AlderButton#Remove` | `Margin` | `0,3,3,0` | — | — |
+| [AI.axaml](../../../src/Alder.Avalonia/Themes/AI.axaml) | `^:media /template/ a\|AlderButton#Remove` | `Width` | `16` | — | — |
+| [AI.axaml](../../../src/Alder.Avalonia/Themes/AI.axaml) | `^:media /template/ a\|AlderButton#Remove` | `Height` | `16` | — | — |
+| [AI.axaml](../../../src/Alder.Avalonia/Themes/AI.axaml) | `^:media /template/ a\|AlderButton#Remove` | `Opacity` | `0` | — | — |
+| [AI.axaml](../../../src/Alder.Avalonia/Themes/AI.axaml) | `^:media:pointerover /template/ a\|AlderButton#Remove, ^:media:focus-within /template/ a\|AlderButton#Remove` | `Opacity` | `1` | — | — |
+| [AI.axaml](../../../src/Alder.Avalonia/Themes/AI.axaml) | `^[(a\|AlderMotion.Reduced)=True] /template/ Border#Caption, ^[(a\|AlderMotion.Reduced)=True] /template/ a\|AlderButton#Remove` | `Transitions` | `{x:Null}` | — | — |
+
+[Render a version-matched preview / 按实际版本构建预览](../appearance.md)
 
 ## Declared methods and constructors / 声明的方法与构造器
 

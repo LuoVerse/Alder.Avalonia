@@ -26,16 +26,22 @@ Displays inline avatars or an item source as a stack or a wrapping grid.
 
 [主题](../../guides/theming.zh-CN.md) · [动效](../../guides/motion.zh-CN.md) · [反馈](../../guides/feedback.zh-CN.md) · [MVVM](../../guides/mvvm-integration.zh-CN.md)
 
-Theme source / 主题源码 · [Avatars.axaml](../../../src/Alder.Avalonia/Themes/Avatars.axaml)
-
 ## Properties / 属性
 
 Defaults and binding modes come from Avalonia registration, before theme or style setters. A dash indicates no displayed registration value. / 默认值和绑定方向取自属性注册，主题和样式仍可能改变实际值。横线表示未列出注册值。
 
 | Property / 属性 | Type / 类型 | Access / 访问 | Default / 默认值 | Binding / 绑定 | Notes / 说明 |
 | --- | --- | --- | --- | --- | --- |
+| `Background` | `IBrush?` | Read/write | `null` | `OneWay` | — |
+| `BorderBrush` | `IBrush?` | Read/write | `null` | `OneWay` | — |
+| `BorderThickness` | `Thickness` | Read/write | — | `OneWay` | — |
 | `Color` | [`AvatarColor`](../enums.md#avatarcolor) | Read/write | `Default` | `OneWay` | The color applied to the control. Values / 取值 `Default`, `Accent`, `Success`, `Warning`, `Danger`. |
+| `CornerRadius` | `CornerRadius` | Read/write | — | `OneWay` | — |
 | `CountContent` | `object?` | Read/write | `null` | `OneWay` | Overrides the automatic count with fallback content or a fully configured count avatar. |
+| `FontFamily` | `FontFamily` | Read/write | — | `OneWay` | — |
+| `FontSize` | `double` | Read/write | `12` | `OneWay` | — |
+| `FontWeight` | `FontWeight` | Read/write | `Normal` | `OneWay` | Values / 取值 `Thin`, `ExtraLight`, `UltraLight`, `Light`, `SemiLight`, `Normal`, `Regular`, `Medium`, `DemiBold`, `SemiBold`, `Bold`, `ExtraBold`, `UltraBold`, `Black`, `Heavy`, `Solid`, `ExtraBlack`, `UltraBlack`. |
+| `Foreground` | `IBrush?` | Read/write | — | `OneWay` | — |
 | `IsGrid` | `bool` | Read/write | `false` | `OneWay` | Whether avatars use the grid arrangement in place of the overlap row. |
 | `ItemTemplate` | `IDataTemplate?` | Read/write | `null` | `OneWay` | — |
 | `Items` | `ItemCollection` | Read-only | — | — | — |
@@ -45,8 +51,23 @@ Defaults and binding modes come from Avalonia registration, before theme or styl
 | `OverflowCount` | `int` | Read-only | — | — | The number of avatars represented by the overflow indicator. |
 | `Overlap` | [`AvatarOverlap`](../enums.md#avataroverlap) | Read/write | `Clip` | `OneWay` | The treatment that separates overlapping avatars. Values / 取值 `Clip`, `Ring`. |
 | `OverlapAmount` | `double` | Read/write | `8` | `OneWay` | The amount by which adjacent avatars overlap. |
+| `Padding` | `Thickness` | Read/write | — | `OneWay` | — |
 | `RingBrush` | `IBrush?` | Read/write | `null` | `OneWay` | The brush used to color the separating rings. |
 | `SeamThickness` | `double` | Read/write | `2` | `OneWay` | The thickness of the separation around overlapping avatars. |
 | `Size` | [`AlderSize`](../enums.md#aldersize) | Read/write | `Medium` | `OneWay` | The size preset used for the control. Values / 取值 `Small`, `Medium`, `Large`. |
 | `Spacing` | `double` | Read/write | `12` | `OneWay` | The space between items in device-independent pixels. |
 | `Variant` | [`AvatarVariant`](../enums.md#avatarvariant) | Read/write | `Default` | `OneWay` | The visual treatment applied to the control. Values / 取值 `Default`, `Soft`. |
+
+## Appearance and motion / 外观与动效
+
+Theme source / 主题源码 · [AlderTheme.axaml](../../../src/Alder.Avalonia/Themes/AlderTheme.axaml) · [Avatars.axaml](../../../src/Alder.Avalonia/Themes/Avatars.axaml)
+
+Implementation / 控件实现 · [AlderAvatarGroup.cs](../../../src/Alder.Avalonia/Controls/Media/AlderAvatarGroup.cs)
+
+The declarations below are theme inputs. Selectors identify variants, states, or template parts. Light and Dark show resolvable resource literals. / 下表为主题声明，选择器对应变体、交互状态或模板部件，深浅主题列给出可追溯的资源值。
+
+| Source / 来源 | Scope / 范围 | Property / 属性 | Declaration / 声明 | Light | Dark |
+| --- | --- | --- | --- | --- | --- |
+| [Avatars.axaml](../../../src/Alder.Avalonia/Themes/Avatars.axaml) | `Template #PART_Avatars` | `Spacing` | `{TemplateBinding Spacing}` | — | — |
+
+[Render a version-matched preview / 按实际版本构建预览](../appearance.md)

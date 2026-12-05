@@ -44,4 +44,4 @@
 
 [完整 AXAML 和 ViewModel](../../docs/guides/mvvm-integration.zh-CN.md#复制带校验的保存表单) · [Gallery 示例](../../samples/Alder.Avalonia.Gallery/Views/FormExample.axaml) · [API 源码](../../src/Alder.Avalonia/Controls/Forms/AlderForm.cs)
 
-[完整属性、事件和命令参数](generated/alder-form.api.md)
+[完整属性、事件和命令参数](generated/alder-form.api.md) · [外观与动效](generated/alder-form.api.md#appearance-and-motion--外观与动效)

@@ -26,8 +26,6 @@ Combines line, area, and bar series with optional secondary-axis values.
 
 [主题](../../guides/theming.zh-CN.md) · [动效](../../guides/motion.zh-CN.md) · [反馈](../../guides/feedback.zh-CN.md) · [MVVM](../../guides/mvvm-integration.zh-CN.md)
 
-Theme source / 主题源码 · [Charts.axaml](../../../src/Alder.Avalonia/Themes/Charts.axaml)
-
 ## Properties / 属性
 
 Defaults and binding modes come from Avalonia registration, before theme or style setters. A dash indicates no displayed registration value. / 默认值和绑定方向取自属性注册，主题和样式仍可能改变实际值。横线表示未列出注册值。
@@ -37,9 +35,17 @@ Defaults and binding modes come from Avalonia registration, before theme or styl
 | `ActiveData` | [`AlderChartTooltipData?`](alder-chart-tooltip-data.api.md) | Read-only | — | — | The current tooltip data under the pointer, or null when there is no hit. |
 | `AnimateDataChanges` | `bool` | Read/write | `false` | `OneWay` | Whether replacing the data animates the chart update. |
 | `AxisValueFormat` | `string?` | Read/write | `null` | `OneWay` | The numeric format string used on the primary value axis. |
+| `Background` | `IBrush?` | Read/write | `null` | `OneWay` | — |
+| `BorderBrush` | `IBrush?` | Read/write | `null` | `OneWay` | — |
+| `BorderThickness` | `Thickness` | Read/write | — | `OneWay` | — |
 | `Categories` | `IReadOnlyList<string>` | Read/write | — | `OneWay` | The category labels indexed by each series' values. |
 | `CategoryLabelInterval` | `int` | Read/write | `1` | `OneWay` | The minimum interval between category labels. Values below two use the automatic spacing. |
+| `CornerRadius` | `CornerRadius` | Read/write | — | `OneWay` | — |
 | `CursorBrush` | `IBrush?` | Read/write | `null` | `OneWay` | The brush used to draw the cursor. |
+| `FontFamily` | `FontFamily` | Read/write | — | `OneWay` | — |
+| `FontSize` | `double` | Read/write | `12` | `OneWay` | — |
+| `FontWeight` | `FontWeight` | Read/write | `Normal` | `OneWay` | Values / 取值 `Thin`, `ExtraLight`, `UltraLight`, `Light`, `SemiLight`, `Normal`, `Regular`, `Medium`, `DemiBold`, `SemiBold`, `Bold`, `ExtraBold`, `UltraBold`, `Black`, `Heavy`, `Solid`, `ExtraBlack`, `UltraBlack`. |
+| `Foreground` | `IBrush?` | Read/write | — | `OneWay` | — |
 | `GridBrush` | `IBrush?` | Read/write | `null` | `OneWay` | The brush used to draw the grid. |
 | `IncludeZero` | `bool` | Read/write | `true` | `OneWay` | Whether the computed value axis includes zero. |
 | `IsAnimationEnabled` | `bool` | Read/write | `true` | `OneWay` | Whether the plot animates when first shown, subject to the reduced-motion preference. |
@@ -47,6 +53,7 @@ Defaults and binding modes come from Avalonia registration, before theme or styl
 | `IsStacked` | `bool` | Read/write | `false` | `OneWay` | Whether compatible series accumulate at each category. |
 | `IsTooltipPinnedToTop` | `bool` | Read/write | `false` | `OneWay` | Whether the tooltip stays at the top of the plot while the pointer moves. |
 | `MaxBarWidth` | `double` | Read/write | `PositiveInfinity` | `OneWay` | The max bar width in device-independent pixels. |
+| `Padding` | `Thickness` | Read/write | — | `OneWay` | — |
 | `SecondaryAxisMaximum` | `double?` | Read/write | `null` | `OneWay` | Includes this value in the right axis domain even when the data falls below it. |
 | `SecondaryAxisValueFormat` | `string?` | Read/write | `null` | `OneWay` | The numeric format string used on the secondary value axis. |
 | `Series` | [`IReadOnlyList<AlderChartSeries>`](alder-chart-series.api.md) | Read/write | — | `OneWay` | The series to draw against the category and value axes. |
@@ -58,3 +65,22 @@ Defaults and binding modes come from Avalonia registration, before theme or styl
 | `TooltipTemplate` | `IDataTemplate?` | Read/write | `null` | `OneWay` | The optional data template for the active tooltip data. |
 | `ValueAxisTicks` | `IReadOnlyList<double>?` | Read/write | `null` | `OneWay` | Optional increasing, finite ticks defining the primary value axis and its displayed range. |
 | `ValueFormat` | `string?` | Read/write | `null` | `OneWay` | The default numeric format string for chart tooltip values. |
+
+## Appearance and motion / 外观与动效
+
+Theme source / 主题源码 · [AlderTheme.axaml](../../../src/Alder.Avalonia/Themes/AlderTheme.axaml) · [Charts.axaml](../../../src/Alder.Avalonia/Themes/Charts.axaml)
+
+Implementation / 控件实现 · [AlderComposedChart.cs](../../../src/Alder.Avalonia/Controls/Charts/AlderComposedChart.cs)
+
+The declarations below are theme inputs. Selectors identify variants, states, or template parts. Light and Dark show resolvable resource literals. / 下表为主题声明，选择器对应变体、交互状态或模板部件，深浅主题列给出可追溯的资源值。
+
+| Source / 来源 | Scope / 范围 | Property / 属性 | Declaration / 声明 | Light | Dark |
+| --- | --- | --- | --- | --- | --- |
+| [Charts.axaml](../../../src/Alder.Avalonia/Themes/Charts.axaml) | `BasedOn AlderPlotChartTheme` | `FontSize` | `10` | — | — |
+| [Charts.axaml](../../../src/Alder.Avalonia/Themes/Charts.axaml) | `BasedOn AlderPlotChartTheme` | `Foreground` | `{DynamicResource AlderMuted}` | `#71717A` | `#9F9FA9` |
+| [Charts.axaml](../../../src/Alder.Avalonia/Themes/Charts.axaml) | `BasedOn AlderPlotChartTheme` | `Padding` | `4,8,4,0` | — | — |
+| [Charts.axaml](../../../src/Alder.Avalonia/Themes/Charts.axaml) | `BasedOn AlderPlotChartTheme` → `Template #PlotHighlight` | `CornerRadius` | `6` | — | — |
+| [Charts.axaml](../../../src/Alder.Avalonia/Themes/Charts.axaml) | `BasedOn AlderPlotChartTheme` → `Template #PART_Tooltip` | `Opacity` | `0` | — | — |
+| [Charts.axaml](../../../src/Alder.Avalonia/Themes/Charts.axaml) | `BasedOn AlderPlotChartTheme` → `^:focus-visible /template/ Border#PlotHighlight` | `Background` | `{DynamicResource AlderSoftHoverTint}` | `#0F0485F7` | `#0C0485F7` |
+
+[Render a version-matched preview / 按实际版本构建预览](../appearance.md)

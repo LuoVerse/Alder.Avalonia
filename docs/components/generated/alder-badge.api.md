@@ -26,8 +26,6 @@ A count, label, icon or dot placed over an element in a AlderBadgeAnchor.
 
 [主题](../../guides/theming.zh-CN.md) · [动效](../../guides/motion.zh-CN.md) · [反馈](../../guides/feedback.zh-CN.md) · [MVVM](../../guides/mvvm-integration.zh-CN.md)
 
-Theme source / 主题源码 · [StatusIndicators.axaml](../../../src/Alder.Avalonia/Themes/StatusIndicators.axaml)
-
 [Typed templates and page commands](../../guides/template-bindings.md) · [模板类型与页面命令](../../guides/template-bindings.zh-CN.md)
 
 ## Properties / 属性
@@ -36,11 +34,68 @@ Defaults and binding modes come from Avalonia registration, before theme or styl
 
 | Property / 属性 | Type / 类型 | Access / 访问 | Default / 默认值 | Binding / 绑定 | Notes / 说明 |
 | --- | --- | --- | --- | --- | --- |
+| `Background` | `IBrush?` | Read/write | `null` | `OneWay` | — |
+| `BorderBrush` | `IBrush?` | Read/write | `null` | `OneWay` | — |
+| `BorderThickness` | `Thickness` | Read/write | — | `OneWay` | — |
 | `Color` | [`AlderStatusColor`](../enums.md#alderstatuscolor) | Read/write | `Default` | `OneWay` | The color applied to the control. Values / 取值 `Default`, `Accent`, `Success`, `Warning`, `Danger`. |
 | `Content` | `object?` | Read/write | `null` | `OneWay` | — |
 | `ContentTemplate` | `IDataTemplate?` | Read/write | `null` | `OneWay` | The value supplied to `Content`. / 模板的数据类型与传给 `Content` 的对象一致。 |
+| `CornerRadius` | `CornerRadius` | Read/write | — | `OneWay` | — |
+| `FontFamily` | `FontFamily` | Read/write | — | `OneWay` | — |
+| `FontSize` | `double` | Read/write | `12` | `OneWay` | — |
+| `FontWeight` | `FontWeight` | Read/write | `Normal` | `OneWay` | Values / 取值 `Thin`, `ExtraLight`, `UltraLight`, `Light`, `SemiLight`, `Normal`, `Regular`, `Medium`, `DemiBold`, `SemiBold`, `Bold`, `ExtraBold`, `UltraBold`, `Black`, `Heavy`, `Solid`, `ExtraBlack`, `UltraBlack`. |
+| `Foreground` | `IBrush?` | Read/write | — | `OneWay` | — |
 | `Icon` | `object?` | Read/write | `null` | `OneWay` | An optional geometry or icon control displayed with the content. |
 | `IconSize` | `double` | Read/write | `12` | `OneWay` | The size of the optional badge icon in device-independent pixels. |
+| `Padding` | `Thickness` | Read/write | — | `OneWay` | — |
 | `Placement` | [`BadgePlacement`](../enums.md#badgeplacement) | Read/write | `TopRight` | `OneWay` | The anchor corner used to position this badge. Values / 取值 `TopRight`, `TopLeft`, `BottomRight`, `BottomLeft`. |
 | `Size` | [`AlderSize`](../enums.md#aldersize) | Read/write | `Medium` | `OneWay` | The size preset used for the control. Values / 取值 `Small`, `Medium`, `Large`. |
 | `Variant` | [`BadgeVariant`](../enums.md#badgevariant) | Read/write | `Primary` | `OneWay` | The visual treatment applied to the control. Values / 取值 `Primary`, `Secondary`, `Soft`. |
+
+## Appearance and motion / 外观与动效
+
+Theme source / 主题源码 · [AlderTheme.axaml](../../../src/Alder.Avalonia/Themes/AlderTheme.axaml) · [StatusIndicators.axaml](../../../src/Alder.Avalonia/Themes/StatusIndicators.axaml)
+
+Implementation / 控件实现 · [AlderBadge.cs](../../../src/Alder.Avalonia/Controls/DataDisplay/AlderBadge.cs)
+
+The declarations below are theme inputs. Selectors identify variants, states, or template parts. Light and Dark show resolvable resource literals. / 下表为主题声明，选择器对应变体、交互状态或模板部件，深浅主题列给出可追溯的资源值。
+
+| Source / 来源 | Scope / 范围 | Property / 属性 | Declaration / 声明 | Light | Dark |
+| --- | --- | --- | --- | --- | --- |
+| [StatusIndicators.axaml](../../../src/Alder.Avalonia/Themes/StatusIndicators.axaml) | Theme / 主题 | `Foreground` | `{DynamicResource AlderInk}` | `#18181B` | `#FCFCFC` |
+| [StatusIndicators.axaml](../../../src/Alder.Avalonia/Themes/StatusIndicators.axaml) | Theme / 主题 | `Background` | `{DynamicResource AlderNeutral}` | `#EBEBEC` | `#27272A` |
+| [StatusIndicators.axaml](../../../src/Alder.Avalonia/Themes/StatusIndicators.axaml) | Theme / 主题 | `FontSize` | `12` | — | — |
+| [StatusIndicators.axaml](../../../src/Alder.Avalonia/Themes/StatusIndicators.axaml) | Theme / 主题 | `FontWeight` | `Medium` | — | — |
+| [StatusIndicators.axaml](../../../src/Alder.Avalonia/Themes/StatusIndicators.axaml) | Theme / 主题 | `CornerRadius` | `24` | — | — |
+| [StatusIndicators.axaml](../../../src/Alder.Avalonia/Themes/StatusIndicators.axaml) | Theme / 主题 | `MinWidth` | `28` | — | — |
+| [StatusIndicators.axaml](../../../src/Alder.Avalonia/Themes/StatusIndicators.axaml) | Theme / 主题 | `MinHeight` | `28` | — | — |
+| [StatusIndicators.axaml](../../../src/Alder.Avalonia/Themes/StatusIndicators.axaml) | Theme / 主题 | `BorderBrush` | `{DynamicResource AlderBadgeOutline}` | `#F5F5F5` | `#060607` |
+| [StatusIndicators.axaml](../../../src/Alder.Avalonia/Themes/StatusIndicators.axaml) | Theme / 主题 | `BorderThickness` | `1` | — | — |
+| [StatusIndicators.axaml](../../../src/Alder.Avalonia/Themes/StatusIndicators.axaml) | `Template #PART_ContentPresenter` | `Padding` | `2,0` | — | — |
+| [StatusIndicators.axaml](../../../src/Alder.Avalonia/Themes/StatusIndicators.axaml) | `^[Size=Small]` | `MinWidth` | `16` | — | — |
+| [StatusIndicators.axaml](../../../src/Alder.Avalonia/Themes/StatusIndicators.axaml) | `^[Size=Small]` | `MinHeight` | `16` | — | — |
+| [StatusIndicators.axaml](../../../src/Alder.Avalonia/Themes/StatusIndicators.axaml) | `^[Size=Small]` | `CornerRadius` | `12` | — | — |
+| [StatusIndicators.axaml](../../../src/Alder.Avalonia/Themes/StatusIndicators.axaml) | `^[Size=Small]` | `FontSize` | `10` | — | — |
+| [StatusIndicators.axaml](../../../src/Alder.Avalonia/Themes/StatusIndicators.axaml) | `^[Size=Large]` | `MinWidth` | `32` | — | — |
+| [StatusIndicators.axaml](../../../src/Alder.Avalonia/Themes/StatusIndicators.axaml) | `^[Size=Large]` | `MinHeight` | `32` | — | — |
+| [StatusIndicators.axaml](../../../src/Alder.Avalonia/Themes/StatusIndicators.axaml) | `^[Size=Large]` | `CornerRadius` | `16` | — | — |
+| [StatusIndicators.axaml](../../../src/Alder.Avalonia/Themes/StatusIndicators.axaml) | `^[Size=Large]` | `FontSize` | `14` | — | — |
+| [StatusIndicators.axaml](../../../src/Alder.Avalonia/Themes/StatusIndicators.axaml) | `^[Variant=Soft][Color=Default]` | `Background` | `{DynamicResource AlderAvatarNeutralSoft}` | `#80EBEBEB` | `#8028282A` |
+| [StatusIndicators.axaml](../../../src/Alder.Avalonia/Themes/StatusIndicators.axaml) | `^[Color=Accent]` | `Foreground` | `{DynamicResource AlderSoftInk}` | `#1E63AE` | `#61A8FB` |
+| [StatusIndicators.axaml](../../../src/Alder.Avalonia/Themes/StatusIndicators.axaml) | `^[Variant=Primary][Color=Accent]` | `Background` | `{DynamicResource AlderAccent}` | `#0485F7` | `#0485F7` |
+| [StatusIndicators.axaml](../../../src/Alder.Avalonia/Themes/StatusIndicators.axaml) | `^[Variant=Primary][Color=Accent]` | `Foreground` | `{DynamicResource AlderOnAccent}` | `#FCFCFC` | `#FCFCFC` |
+| [StatusIndicators.axaml](../../../src/Alder.Avalonia/Themes/StatusIndicators.axaml) | `^[Variant=Soft][Color=Accent]` | `Background` | `{DynamicResource AlderAvatarAccentSoft}` | `#260786F8` | `#1F0084F7` |
+| [StatusIndicators.axaml](../../../src/Alder.Avalonia/Themes/StatusIndicators.axaml) | `^[Color=Success]` | `Foreground` | `{DynamicResource AlderAvatarSuccessInk}` | `#2B7745` | `#74D88F` |
+| [StatusIndicators.axaml](../../../src/Alder.Avalonia/Themes/StatusIndicators.axaml) | `^[Variant=Primary][Color=Success]` | `Background` | `{DynamicResource AlderStatusSuccess}` | `#17C964` | `#17C964` |
+| [StatusIndicators.axaml](../../../src/Alder.Avalonia/Themes/StatusIndicators.axaml) | `^[Variant=Primary][Color=Success]` | `Foreground` | `{DynamicResource AlderOnStatusColor}` | `#18181B` | `#18181B` |
+| [StatusIndicators.axaml](../../../src/Alder.Avalonia/Themes/StatusIndicators.axaml) | `^[Variant=Soft][Color=Success]` | `Background` | `{DynamicResource AlderAvatarSuccessSoft}` | `#2614C965` | `#1F19C563` |
+| [StatusIndicators.axaml](../../../src/Alder.Avalonia/Themes/StatusIndicators.axaml) | `^[Color=Warning]` | `Foreground` | `{DynamicResource AlderAvatarWarningInk}` | `#855F2E` | `#F9CB86` |
+| [StatusIndicators.axaml](../../../src/Alder.Avalonia/Themes/StatusIndicators.axaml) | `^[Variant=Primary][Color=Warning]` | `Background` | `{DynamicResource AlderStatusWarning}` | `#F5A524` | `#F7B750` |
+| [StatusIndicators.axaml](../../../src/Alder.Avalonia/Themes/StatusIndicators.axaml) | `^[Variant=Primary][Color=Warning]` | `Foreground` | `{DynamicResource AlderOnStatusColor}` | `#18181B` | `#18181B` |
+| [StatusIndicators.axaml](../../../src/Alder.Avalonia/Themes/StatusIndicators.axaml) | `^[Variant=Soft][Color=Warning]` | `Background` | `{DynamicResource AlderAvatarWarningSoft}` | `#26F8A822` | `#1FF7B552` |
+| [StatusIndicators.axaml](../../../src/Alder.Avalonia/Themes/StatusIndicators.axaml) | `^[Color=Danger]` | `Foreground` | `{DynamicResource AlderDangerInk}` | `#A43533` | `#EB7872` |
+| [StatusIndicators.axaml](../../../src/Alder.Avalonia/Themes/StatusIndicators.axaml) | `^[Variant=Primary][Color=Danger]` | `Background` | `{DynamicResource AlderDanger}` | `#FF383C` | `#DB3B3E` |
+| [StatusIndicators.axaml](../../../src/Alder.Avalonia/Themes/StatusIndicators.axaml) | `^[Variant=Primary][Color=Danger]` | `Foreground` | `{DynamicResource AlderOnAccent}` | `#FCFCFC` | `#FCFCFC` |
+| [StatusIndicators.axaml](../../../src/Alder.Avalonia/Themes/StatusIndicators.axaml) | `^[Variant=Soft][Color=Danger]` | `Background` | `{DynamicResource AlderAvatarDangerSoft}` | `#26FF363C` | `#26DD3C3C` |
+
+[Render a version-matched preview / 按实际版本构建预览](../appearance.md)

@@ -45,4 +45,4 @@ Test the rail, drawer at narrow widths, Escape and focus return. Verify the effe
 
 [AXAML](../../samples/Alder.Avalonia.Scenarios/Views/WorkspaceWindow.axaml) · [ViewModel](../../samples/Alder.Avalonia.Scenarios/ViewModels/WorkspaceViewModel.cs) · [Gallery](../../samples/Alder.Avalonia.Gallery/Views/AppLayoutExample.axaml) · [API source](../../src/Alder.Avalonia/Controls/Layout/AlderAppLayout.cs)
 
-[Complete properties, events and command arguments](generated/alder-app-layout.api.md)
+[Complete properties, events and command arguments](generated/alder-app-layout.api.md) · [Appearance and motion](generated/alder-app-layout.api.md#appearance-and-motion--外观与动效)

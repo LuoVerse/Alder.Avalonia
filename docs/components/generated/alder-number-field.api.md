@@ -26,15 +26,21 @@ A native decimal editor with the Alder inline stepper layouts.
 
 [主题](../../guides/theming.zh-CN.md) · [动效](../../guides/motion.zh-CN.md) · [反馈](../../guides/feedback.zh-CN.md) · [MVVM](../../guides/mvvm-integration.zh-CN.md)
 
-Theme source / 主题源码 · [NumberField.axaml](../../../src/Alder.Avalonia/Themes/NumberField.axaml)
-
 ## Properties / 属性
 
 Defaults and binding modes come from Avalonia registration, before theme or style setters. A dash indicates no displayed registration value. / 默认值和绑定方向取自属性注册，主题和样式仍可能改变实际值。横线表示未列出注册值。
 
 | Property / 属性 | Type / 类型 | Access / 访问 | Default / 默认值 | Binding / 绑定 | Notes / 说明 |
 | --- | --- | --- | --- | --- | --- |
+| `Background` | `IBrush?` | Read/write | `null` | `OneWay` | — |
+| `BorderBrush` | `IBrush?` | Read/write | `null` | `OneWay` | — |
+| `BorderThickness` | `Thickness` | Read/write | — | `OneWay` | — |
+| `CornerRadius` | `CornerRadius` | Read/write | — | `OneWay` | — |
 | `DecreaseIcon` | `Geometry?` | Read/write | `null` | `OneWay` | The geometry used for the decrease icon. |
+| `FontFamily` | `FontFamily` | Read/write | — | `OneWay` | — |
+| `FontSize` | `double` | Read/write | `12` | `OneWay` | — |
+| `FontWeight` | `FontWeight` | Read/write | `Normal` | `OneWay` | Values / 取值 `Thin`, `ExtraLight`, `UltraLight`, `Light`, `SemiLight`, `Normal`, `Regular`, `Medium`, `DemiBold`, `SemiBold`, `Bold`, `ExtraBold`, `UltraBold`, `Black`, `Heavy`, `Solid`, `ExtraBlack`, `UltraBlack`. |
+| `Foreground` | `IBrush?` | Read/write | — | `OneWay` | — |
 | `FullWidth` | `bool` | Read/write | `false` | `OneWay` | Whether the control stretches to fill the available width. |
 | `IncreaseIcon` | `Geometry?` | Read/write | `null` | `OneWay` | The geometry used for the increase icon. |
 | `IsInvalid` | `bool` | Read/write | `false` | `OneWay` | Whether the control presents its invalid state. |
@@ -42,11 +48,50 @@ Defaults and binding modes come from Avalonia registration, before theme or styl
 | `IsRequired` | `bool` | Read/write | `false` | `OneWay` | Whether the field is presented as required. |
 | `Maximum` | `Decimal` | Read/write | `79228162514264337593543950335` | `OneWay` | — |
 | `Minimum` | `Decimal` | Read/write | `-79228162514264337593543950335` | `OneWay` | — |
+| `Padding` | `Thickness` | Read/write | — | `OneWay` | — |
 | `PlaceholderText` | `string?` | Read/write | `null` | `OneWay` | — |
 | `Text` | `string?` | Read/write | `null` | `TwoWay` | — |
 | `Value` | `Decimal?` | Read/write | `null` | `TwoWay` | — |
 | `Variant` | [`InputVariant`](../enums.md#inputvariant) | Read/write | `Primary` | `OneWay` | The visual treatment applied to the control. Values / 取值 `Primary`, `Secondary`. |
 | `VerticalStepper` | `bool` | Read/write | `false` | `OneWay` | Whether the increase and decrease buttons use a vertical layout. |
+
+## Appearance and motion / 外观与动效
+
+Theme source / 主题源码 · [AlderTheme.axaml](../../../src/Alder.Avalonia/Themes/AlderTheme.axaml) · [NumberField.axaml](../../../src/Alder.Avalonia/Themes/NumberField.axaml)
+
+Implementation / 控件实现 · [AlderNumberField.cs](../../../src/Alder.Avalonia/Controls/AlderNumberField.cs)
+
+The declarations below are theme inputs. Selectors identify variants, states, or template parts. Light and Dark show resolvable resource literals. / 下表为主题声明，选择器对应变体、交互状态或模板部件，深浅主题列给出可追溯的资源值。
+
+| Source / 来源 | Scope / 范围 | Property / 属性 | Declaration / 声明 | Light | Dark |
+| --- | --- | --- | --- | --- | --- |
+| [NumberField.axaml](../../../src/Alder.Avalonia/Themes/NumberField.axaml) | Theme / 主题 | `Width` | `200` | — | — |
+| [NumberField.axaml](../../../src/Alder.Avalonia/Themes/NumberField.axaml) | Theme / 主题 | `Height` | `36` | — | — |
+| [NumberField.axaml](../../../src/Alder.Avalonia/Themes/NumberField.axaml) | Theme / 主题 | `CornerRadius` | `12` | — | — |
+| [NumberField.axaml](../../../src/Alder.Avalonia/Themes/NumberField.axaml) | Theme / 主题 | `Padding` | `12,8` | — | — |
+| [NumberField.axaml](../../../src/Alder.Avalonia/Themes/NumberField.axaml) | Theme / 主题 | `Background` | `{DynamicResource AlderSurface}` | `White` | `#18181B` |
+| [NumberField.axaml](../../../src/Alder.Avalonia/Themes/NumberField.axaml) | `Template #FieldSurface` | `Background` | `{TemplateBinding Background}` | — | — |
+| [NumberField.axaml](../../../src/Alder.Avalonia/Themes/NumberField.axaml) | `Template #FieldSurface` | `CornerRadius` | `{TemplateBinding CornerRadius}` | — | — |
+| [NumberField.axaml](../../../src/Alder.Avalonia/Themes/NumberField.axaml) | `Template #PART_Spinner` | `Theme` | `{StaticResource AlderNumberFieldSpinnerTheme}` | — | — |
+| [NumberField.axaml](../../../src/Alder.Avalonia/Themes/NumberField.axaml) | `Template #PART_TextBox` | `Padding` | `{TemplateBinding Padding}` | — | — |
+| [NumberField.axaml](../../../src/Alder.Avalonia/Themes/NumberField.axaml) | `Template #PART_TextBox` | `Theme` | `{StaticResource AlderNumberFieldEditorTheme}` | — | — |
+| [NumberField.axaml](../../../src/Alder.Avalonia/Themes/NumberField.axaml) | `Template #FieldRing` | `CornerRadius` | `{TemplateBinding CornerRadius}` | — | — |
+| [NumberField.axaml](../../../src/Alder.Avalonia/Themes/NumberField.axaml) | `^[FullWidth=True]` | `Width` | `NaN` | — | — |
+| [NumberField.axaml](../../../src/Alder.Avalonia/Themes/NumberField.axaml) | `^ /template/ Border#FieldSurface` | `BoxShadow` | `{DynamicResource AlderFieldShadow}` | `0 2 4 0 #0A000000, 0 1 2 0 #0F000000, 0 0 1 0 #0F000000` | `0 3 7 0 #52000000, 0 1 4 0 #80303036` |
+| [NumberField.axaml](../../../src/Alder.Avalonia/Themes/NumberField.axaml) | `^ /template/ Border#FieldSurface` | `Transitions` | `BrushTransition Property=Background Duration=0:0:0.15 Easing=0.25,0.1,0.25,1` | — | — |
+| [NumberField.axaml](../../../src/Alder.Avalonia/Themes/NumberField.axaml) | `^[Variant=Secondary]` | `Background` | `{DynamicResource AlderNeutral}` | `#EBEBEC` | `#27272A` |
+| [NumberField.axaml](../../../src/Alder.Avalonia/Themes/NumberField.axaml) | `^[Variant=Secondary] /template/ Border#FieldSurface` | `BoxShadow` | `none` | — | — |
+| [NumberField.axaml](../../../src/Alder.Avalonia/Themes/NumberField.axaml) | `^:pointerover:not(:focus-within):not(:disabled) /template/ Border#FieldSurface` | `Background` | `{DynamicResource AlderInputHover}` | `#EBF8F8F8` | `#EB1C1C1F` |
+| [NumberField.axaml](../../../src/Alder.Avalonia/Themes/NumberField.axaml) | `^[Variant=Secondary]:pointerover:not(:focus-within):not(:disabled) /template/ Border#FieldSurface` | `Background` | `{DynamicResource AlderNeutralHover}` | `#E1E1E2` | `#2E2E31` |
+| [NumberField.axaml](../../../src/Alder.Avalonia/Themes/NumberField.axaml) | `^ /template/ alder\|InputFocusRing#FieldRing` | `BoxShadow` | `0 0 0 0 #000485F7` | — | — |
+| [NumberField.axaml](../../../src/Alder.Avalonia/Themes/NumberField.axaml) | `^ /template/ alder\|InputFocusRing#FieldRing` | `Transitions` | `BoxShadowsTransition Property=BoxShadow Duration=0:0:0.15 Easing=0,0,0.2,1` | — | — |
+| [NumberField.axaml](../../../src/Alder.Avalonia/Themes/NumberField.axaml) | `^ /template/ alder\|InputFocusRing#FieldRing.editing` | `BoxShadow` | `{DynamicResource AlderFocusShadow}` | `0 0 0 2 #0485F7` | `0 0 0 2 #0485F7` |
+| [NumberField.axaml](../../../src/Alder.Avalonia/Themes/NumberField.axaml) | `^:alder-invalid /template/ alder\|InputFocusRing#FieldRing, ^[(DataValidationErrors.HasErrors)=True] /template/ alder\|InputFocusRing#FieldRing` | `BoxShadow` | `{DynamicResource AlderFieldInvalidOutline}` | `0 0 0 1 #FF383C` | `0 0 0 1 #DB3B3E` |
+| [NumberField.axaml](../../../src/Alder.Avalonia/Themes/NumberField.axaml) | `^:alder-invalid /template/ alder\|InputFocusRing#FieldRing.editing, ^[(DataValidationErrors.HasErrors)=True] /template/ alder\|InputFocusRing#FieldRing.editing` | `BoxShadow` | `{DynamicResource AlderFieldInvalidRing}` | `0 0 0 2 #FF383C` | `0 0 0 2 #DB3B3E` |
+| [NumberField.axaml](../../../src/Alder.Avalonia/Themes/NumberField.axaml) | `^:disabled` | `Opacity` | `0.5` | — | — |
+| [NumberField.axaml](../../../src/Alder.Avalonia/Themes/NumberField.axaml) | `^[(alder\|AlderMotion.Reduced)=True] /template/ Border#FieldSurface, ^[(alder\|AlderMotion.Reduced)=True] /template/ alder\|InputFocusRing#FieldRing` | `Transitions` | `{x:Null}` | — | — |
+
+[Render a version-matched preview / 按实际版本构建预览](../appearance.md)
 
 ## Events / 事件
 

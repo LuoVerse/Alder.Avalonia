@@ -32,6 +32,7 @@ Defaults and binding modes come from Avalonia registration, before theme or styl
 
 | Property / 属性 | Type / 类型 | Access / 访问 | Default / 默认值 | Binding / 绑定 | Notes / 说明 |
 | --- | --- | --- | --- | --- | --- |
+| `Background` | `IBrush?` | Read/write | `null` | `OneWay` | — |
 | `Columns` | `int` | Read/write | `3` | `OneWay` | The maximum number of grid columns. |
 | `FullWidth` | `bool` | Read/write | `false` | `OneWay` | Whether the group stretches and distributes available space among its buttons. |
 | `HasValidationError` | `bool` | Read/write | `false` | `OneWay` | Whether the group should show a validation error for its current selection. |
@@ -47,5 +48,11 @@ Defaults and binding modes come from Avalonia registration, before theme or styl
 | `SelectedKey` | `string?` | Read/write | `null` | `TwoWay` | The currently selected card key, or null if no card is selected. |
 | `SelectedKeys` | `IReadOnlyList<string>` | Read/write | — | `TwoWay` | The keys representing the group's current selection. |
 | `ShowSeparators` | `bool` | Read/write | `true` | `OneWay` | Whether joined buttons show dividers unless an item supplies an override. |
-| `Size` | [`AlderSize?`](../enums.md#aldersize) | Read/write | `null` | `OneWay` | The size preset used for the control. Values / 取值 `Small`, `Medium`, `Large`. |
-| `Variant` | [`ButtonVariant?`](../enums.md#buttonvariant) | Read/write | `null` | `OneWay` | The visual treatment applied to the control. Values / 取值 `Primary`, `Secondary`, `Tertiary`, `Outline`, `Ghost`, `Danger`, `DangerSoft`. |
+| `Size` | [`AlderSize?`](../enums.md#aldersize) | Read/write | `null` | `OneWay` | The size preset used for the control. Values / 取值 `Small`, `Medium`, `Large`, `null`. |
+| `Variant` | [`ButtonVariant?`](../enums.md#buttonvariant) | Read/write | `null` | `OneWay` | The visual treatment applied to the control. Values / 取值 `Primary`, `Secondary`, `Tertiary`, `Outline`, `Ghost`, `Danger`, `DangerSoft`, `Soft`, `Solid`, `null`. |
+
+## Appearance and motion / 外观与动效
+
+Implementation / 控件实现 · [AlderRadioButtonGroup.cs](../../../src/Alder.Avalonia/Controls/Forms/AlderRadioButtonGroup.cs)
+
+[Render a version-matched preview / 按实际版本构建预览](../appearance.md)

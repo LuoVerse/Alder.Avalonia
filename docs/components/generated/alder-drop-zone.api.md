@@ -26,8 +26,6 @@ Accepts files from the platform file picker or a drop, with shared validation an
 
 [主题](../../guides/theming.zh-CN.md) · [动效](../../guides/motion.zh-CN.md) · [反馈](../../guides/feedback.zh-CN.md) · [MVVM](../../guides/mvvm-integration.zh-CN.md)
 
-Theme source / 主题源码 · [DropZone.axaml](../../../src/Alder.Avalonia/Themes/DropZone.axaml)
-
 ## Properties / 属性
 
 Defaults and binding modes come from Avalonia registration, before theme or style setters. A dash indicates no displayed registration value. / 默认值和绑定方向取自属性注册，主题和样式仍可能改变实际值。横线表示未列出注册值。
@@ -36,18 +34,27 @@ Defaults and binding modes come from Avalonia registration, before theme or styl
 | --- | --- | --- | --- | --- | --- |
 | `Actions` | `object?` | Read/write | `null` | `OneWay` | Optional controls displayed after the standard browse button. |
 | `AllowMultiple` | `bool` | Read/write | `false` | `OneWay` | Allows multiple files to be added. Single-file mode replaces the previous file on success. |
+| `Background` | `IBrush?` | Read/write | `null` | `OneWay` | — |
+| `BorderBrush` | `IBrush?` | Read/write | `null` | `OneWay` | — |
+| `BorderThickness` | `Thickness` | Read/write | — | `OneWay` | — |
 | `BrowseCommand` | `ICommand` | Read-only | — | — | Opens the system file picker. Command argument / 命令参数 `null`. |
 | `BrowseContent` | `object?` | Read/write | `null` | `OneWay` | Optional content of the button that opens the file picker. |
+| `CornerRadius` | `CornerRadius` | Read/write | — | `OneWay` | — |
 | `Description` | `string?` | Read/write | `null` | `OneWay` | The supporting instructions shown below the title. |
 | `FileRemovedCommand` | `ICommand?` | Read/write | `null` | `OneWay` | Receives the AlderDropZoneFile removed from the list or replaced in single-file mode. Command argument / 命令参数 [`AlderDropZoneFile`](alder-drop-zone-file.api.md). |
 | `FileTypeFilter` | `IReadOnlyList<FilePickerFileType>?` | Read/write | `null` | `OneWay` | File-picker filters. Each filter's file name patterns also validate dropped files. |
 | `Files` | [`ReadOnlyObservableCollection<AlderDropZoneFile>`](alder-drop-zone-file.api.md) | Read-only | — | — | The selected files and their current processing states. The application owns their storage handles. |
 | `FilesChangedCommand` | `ICommand?` | Read/write | `null` | `OneWay` | Receives DropZoneFilesChangedEventArgs after a selection or drop has been validated. Command argument / 命令参数 [`DropZoneFilesChangedEventArgs`](drop-zone-files-changed-event-args.api.md). |
+| `FontFamily` | `FontFamily` | Read/write | — | `OneWay` | — |
+| `FontSize` | `double` | Read/write | `12` | `OneWay` | — |
+| `FontWeight` | `FontWeight` | Read/write | `Normal` | `OneWay` | Values / 取值 `Thin`, `ExtraLight`, `UltraLight`, `Light`, `SemiLight`, `Normal`, `Regular`, `Medium`, `DemiBold`, `SemiBold`, `Bold`, `ExtraBold`, `UltraBold`, `Black`, `Heavy`, `Solid`, `ExtraBlack`, `UltraBlack`. |
+| `Foreground` | `IBrush?` | Read/write | — | `OneWay` | — |
 | `Icon` | `object?` | Read/write | `null` | `OneWay` | Optional artwork or icon above the title. |
 | `IsFileListCompact` | `bool` | Read/write | `false` | `OneWay` | Uses the more compact spacing for file rows. |
 | `LastError` | [`DropZoneFileError`](../enums.md#dropzonefileerror) | Read-only | — | — | The first error from the most recent selection or drop. Values / 取值 `None`, `Type`, `Size`, `Count`, `Unavailable`. |
 | `MaxFileSize` | `UInt64?` | Read/write | `null` | `OneWay` | The maximum individual file size in bytes. Null leaves the size unrestricted. |
 | `MaxFiles` | `int` | Read/write | `0` | `OneWay` | The maximum number of selected files. Zero leaves the number unrestricted in multiple-file mode. |
+| `Padding` | `Thickness` | Read/write | — | `OneWay` | — |
 | `RemoveFileCommand` | `ICommand` | Read-only | — | — | Removes the file record supplied as the command parameter. Command argument / 命令参数 [`AlderDropZoneFile`](alder-drop-zone-file.api.md). |
 | `RetryFileCommand` | `ICommand` | Read-only | — | — | Requests a retry for the file record supplied as the command parameter. Command argument / 命令参数 [`AlderDropZoneFile`](alder-drop-zone-file.api.md). |
 | `RetryRequestedCommand` | `ICommand?` | Read/write | `null` | `OneWay` | Receives the failed AlderDropZoneFile when the user requests a retry. Command argument / 命令参数 [`AlderDropZoneFile`](alder-drop-zone-file.api.md). |
@@ -55,6 +62,38 @@ Defaults and binding modes come from Avalonia registration, before theme or styl
 | `ShowDropArea` | `bool` | Read/write | `true` | `OneWay` | Shows the drop surface. Hide it to display and manage the file list by itself. |
 | `ShowFileList` | `bool` | Read/write | `true` | `OneWay` | Displays the selected files below the drop area. |
 | `Title` | `string?` | Read/write | `null` | `OneWay` | The title shown in the drop area. |
+
+## Appearance and motion / 外观与动效
+
+Theme source / 主题源码 · [AlderTheme.axaml](../../../src/Alder.Avalonia/Themes/AlderTheme.axaml) · [DropZone.axaml](../../../src/Alder.Avalonia/Themes/DropZone.axaml)
+
+Implementation / 控件实现 · [AlderDropZone.cs](../../../src/Alder.Avalonia/Controls/Forms/AlderDropZone.cs)
+
+The declarations below are theme inputs. Selectors identify variants, states, or template parts. Light and Dark show resolvable resource literals. / 下表为主题声明，选择器对应变体、交互状态或模板部件，深浅主题列给出可追溯的资源值。
+
+| Source / 来源 | Scope / 范围 | Property / 属性 | Declaration / 声明 | Light | Dark |
+| --- | --- | --- | --- | --- | --- |
+| [DropZone.axaml](../../../src/Alder.Avalonia/Themes/DropZone.axaml) | Theme / 主题 | `CornerRadius` | `16` | — | — |
+| [DropZone.axaml](../../../src/Alder.Avalonia/Themes/DropZone.axaml) | Theme / 主题 | `Padding` | `24,28` | — | — |
+| [DropZone.axaml](../../../src/Alder.Avalonia/Themes/DropZone.axaml) | Theme / 主题 | `Foreground` | `{DynamicResource AlderInk}` | `#18181B` | `#FCFCFC` |
+| [DropZone.axaml](../../../src/Alder.Avalonia/Themes/DropZone.axaml) | `Template #PART_DropArea` | `Background` | `#000485F7` | — | — |
+| [DropZone.axaml](../../../src/Alder.Avalonia/Themes/DropZone.axaml) | `Template #PART_DropArea` | `CornerRadius` | `{TemplateBinding CornerRadius}` | — | — |
+| [DropZone.axaml](../../../src/Alder.Avalonia/Themes/DropZone.axaml) | `Template #PART_DropArea` | `MinHeight` | `198` | — | — |
+| [DropZone.axaml](../../../src/Alder.Avalonia/Themes/DropZone.axaml) | `Template #DefaultIcon` | `Foreground` | `{DynamicResource AlderMuted}` | `#71717A` | `#9F9FA9` |
+| [DropZone.axaml](../../../src/Alder.Avalonia/Themes/DropZone.axaml) | `Template #DefaultIcon` | `Height` | `32` | — | — |
+| [DropZone.axaml](../../../src/Alder.Avalonia/Themes/DropZone.axaml) | `Template #DefaultIcon` | `Width` | `32` | — | — |
+| [DropZone.axaml](../../../src/Alder.Avalonia/Themes/DropZone.axaml) | `Template #DropTitle` | `FontSize` | `14` | — | — |
+| [DropZone.axaml](../../../src/Alder.Avalonia/Themes/DropZone.axaml) | `Template #DropTitle` | `FontWeight` | `Medium` | — | — |
+| [DropZone.axaml](../../../src/Alder.Avalonia/Themes/DropZone.axaml) | `Template #PART_Browse` | `CornerRadius` | `24` | — | — |
+| [DropZone.axaml](../../../src/Alder.Avalonia/Themes/DropZone.axaml) | `Template #DropError` | `FontSize` | `12` | — | — |
+| [DropZone.axaml](../../../src/Alder.Avalonia/Themes/DropZone.axaml) | `Template #DropError` | `Foreground` | `{DynamicResource AlderDangerInk}` | `#A43533` | `#EB7872` |
+| [DropZone.axaml](../../../src/Alder.Avalonia/Themes/DropZone.axaml) | `^ /template/ Border#PART_DropArea` | `Transitions` | `BrushTransition Property=Background Duration=0:0:0.15 Easing=0.25,0.1,0.25,1` | — | — |
+| [DropZone.axaml](../../../src/Alder.Avalonia/Themes/DropZone.axaml) | `^ /template/ Rectangle#Outline` | `Transitions` | `BrushTransition Property=Stroke Duration=0:0:0.15 Easing=0.25,0.1,0.25,1` | — | — |
+| [DropZone.axaml](../../../src/Alder.Avalonia/Themes/DropZone.axaml) | `^:drop-target /template/ Border#PART_DropArea` | `Background` | `{DynamicResource AlderDropHighlightBrush}` | `#260485F7` | `#260485F7` |
+| [DropZone.axaml](../../../src/Alder.Avalonia/Themes/DropZone.axaml) | `^:disabled /template/ Border#PART_DropArea` | `Opacity` | `.5` | — | — |
+| [DropZone.axaml](../../../src/Alder.Avalonia/Themes/DropZone.axaml) | `^[(alder\|AlderMotion.Reduced)=True] /template/ Border#PART_DropArea,                      ^[(alder\|AlderMotion.Reduced)=True] /template/ Rectangle#Outline` | `Transitions` | `{x:Null}` | — | — |
+
+[Render a version-matched preview / 按实际版本构建预览](../appearance.md)
 
 ## Events / 事件
 

@@ -142,6 +142,7 @@ internal static class PublicControlFactories
         Factory<AlderNativeSelect>(),
         Factory<AlderNavbar>(),
         Factory<AlderNavbarItem>(),
+        Factory<AlderNotificationCenter>(),
         Factory<AlderNumberField>(),
         Factory<AlderNumberStepper>(),
         Factory<AlderNumberValue>(),

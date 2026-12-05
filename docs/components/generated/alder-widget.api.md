@@ -26,8 +26,6 @@ A dashboard surface with a title, actions, content, legend, and footer slots.
 
 [主题](../../guides/theming.zh-CN.md) · [动效](../../guides/motion.zh-CN.md) · [反馈](../../guides/feedback.zh-CN.md) · [MVVM](../../guides/mvvm-integration.zh-CN.md)
 
-Theme source / 主题源码 · [ProDataDisplay.axaml](../../../src/Alder.Avalonia/Themes/ProDataDisplay.axaml)
-
 [Typed templates and page commands](../../guides/template-bindings.md) · [模板类型与页面命令](../../guides/template-bindings.zh-CN.md)
 
 ## Properties / 属性
@@ -37,19 +35,54 @@ Defaults and binding modes come from Avalonia registration, before theme or styl
 | Property / 属性 | Type / 类型 | Access / 访问 | Default / 默认值 | Binding / 绑定 | Notes / 说明 |
 | --- | --- | --- | --- | --- | --- |
 | `Actions` | `object?` | Read/write | `null` | `OneWay` | Gets or sets the actions. |
+| `Background` | `IBrush?` | Read/write | `null` | `OneWay` | — |
+| `BorderBrush` | `IBrush?` | Read/write | `null` | `OneWay` | — |
+| `BorderThickness` | `Thickness` | Read/write | — | `OneWay` | — |
 | `BoxShadow` | `BoxShadows` | Read/write | — | `OneWay` | The shadows drawn around the surface. |
 | `ClipContent` | `bool` | Read/write | `false` | `OneWay` | Clips content to the inner surface's rounded corners without clipping its shadow. |
 | `Content` | `object?` | Read/write | `null` | `OneWay` | — |
 | `ContentPadding` | `Thickness` | Read/write | — | `OneWay` | The inset inside the raised content surface. Use zero for edge-to-edge rows. |
 | `ContentTemplate` | `IDataTemplate?` | Read/write | `null` | `OneWay` | The value supplied to `Content`. / 模板的数据类型与传给 `Content` 的对象一致。 |
+| `CornerRadius` | `CornerRadius` | Read/write | — | `OneWay` | — |
 | `Description` | `string?` | Read/write | `null` | `OneWay` | Gets or sets the description. |
 | `EmptyContent` | `object?` | Read/write | `null` | `OneWay` | Gets or sets the empty content. |
+| `FontFamily` | `FontFamily` | Read/write | — | `OneWay` | — |
+| `FontSize` | `double` | Read/write | `12` | `OneWay` | — |
+| `FontWeight` | `FontWeight` | Read/write | `Normal` | `OneWay` | Values / 取值 `Thin`, `ExtraLight`, `UltraLight`, `Light`, `SemiLight`, `Normal`, `Regular`, `Medium`, `DemiBold`, `SemiBold`, `Bold`, `ExtraBold`, `UltraBold`, `Black`, `Heavy`, `Solid`, `ExtraBlack`, `UltraBlack`. |
 | `Footer` | `object?` | Read/write | `null` | `OneWay` | Gets or sets the footer. |
 | `FooterTemplate` | `IDataTemplate?` | Read/write | `null` | `OneWay` | Gets or sets the footer template. The value supplied to `Footer`. / 模板的数据类型与传给 `Footer` 的对象一致。 |
+| `Foreground` | `IBrush?` | Read/write | — | `OneWay` | — |
 | `Header` | `object?` | Read/write | `null` | `OneWay` | Gets or sets the header. |
 | `HeaderTemplate` | `IDataTemplate?` | Read/write | `null` | `OneWay` | Gets or sets the header template. The value supplied to `Header`. / 模板的数据类型与传给 `Header` 的对象一致。 |
 | `IsLoading` | `bool` | Read/write | `false` | `OneWay` | Gets or sets the is loading. |
 | `Legend` | `object?` | Read/write | `null` | `OneWay` | Gets or sets the legend. |
 | `LegendTemplate` | `IDataTemplate?` | Read/write | `null` | `OneWay` | Gets or sets the legend template. |
+| `Padding` | `Thickness` | Read/write | — | `OneWay` | — |
 | `Title` | `string?` | Read/write | `null` | `OneWay` | Gets or sets the title. |
 | `Variant` | [`SurfaceVariant`](../enums.md#surfacevariant) | Read/write | `Default` | `OneWay` | The visual treatment applied to the control. Values / 取值 `Default`, `Transparent`, `Secondary`, `Tertiary`. |
+
+## Appearance and motion / 外观与动效
+
+Theme source / 主题源码 · [AlderTheme.axaml](../../../src/Alder.Avalonia/Themes/AlderTheme.axaml) · [Layout.axaml](../../../src/Alder.Avalonia/Themes/Layout.axaml) · [ProDataDisplay.axaml](../../../src/Alder.Avalonia/Themes/ProDataDisplay.axaml)
+
+Implementation / 控件实现 · [AlderWidget.cs](../../../src/Alder.Avalonia/Controls/DataDisplay/AlderWidget.cs)
+
+The declarations below are theme inputs. Selectors identify variants, states, or template parts. Light and Dark show resolvable resource literals. / 下表为主题声明，选择器对应变体、交互状态或模板部件，深浅主题列给出可追溯的资源值。
+
+| Source / 来源 | Scope / 范围 | Property / 属性 | Declaration / 声明 | Light | Dark |
+| --- | --- | --- | --- | --- | --- |
+| [Layout.axaml](../../../src/Alder.Avalonia/Themes/Layout.axaml) | `BasedOn {x:Type alder:AlderSurface}` | `Background` | `{DynamicResource AlderSurface}` | `White` | `#18181B` |
+| [Layout.axaml](../../../src/Alder.Avalonia/Themes/Layout.axaml) | `BasedOn {x:Type alder:AlderSurface}` | `Foreground` | `{DynamicResource AlderInk}` | `#18181B` | `#FCFCFC` |
+| [Layout.axaml](../../../src/Alder.Avalonia/Themes/Layout.axaml) | `BasedOn {x:Type alder:AlderSurface}` → `^[Variant=Transparent]` | `Background` | `Transparent` | — | — |
+| [Layout.axaml](../../../src/Alder.Avalonia/Themes/Layout.axaml) | `BasedOn {x:Type alder:AlderSurface}` → `^[Variant=Secondary]` | `Background` | `{DynamicResource AlderSurfaceSecondary}` | `#EFEFF0` | `#232325` |
+| [Layout.axaml](../../../src/Alder.Avalonia/Themes/Layout.axaml) | `BasedOn {x:Type alder:AlderSurface}` → `^[Variant=Tertiary]` | `Background` | `{DynamicResource AlderSurfaceTertiary}` | `#EAEAEB` | `#262728` |
+| [ProDataDisplay.axaml](../../../src/Alder.Avalonia/Themes/ProDataDisplay.axaml) | Theme / 主题 | `Padding` | `6,2,6,6` | — | — |
+| [ProDataDisplay.axaml](../../../src/Alder.Avalonia/Themes/ProDataDisplay.axaml) | Theme / 主题 | `Background` | `{DynamicResource AlderSurfaceSecondary}` | `#EFEFF0` | `#232325` |
+| [ProDataDisplay.axaml](../../../src/Alder.Avalonia/Themes/ProDataDisplay.axaml) | Theme / 主题 | `CornerRadius` | `16` | — | — |
+| [ProDataDisplay.axaml](../../../src/Alder.Avalonia/Themes/ProDataDisplay.axaml) | `Template #ContentSurface` | `Background` | `{DynamicResource AlderSurface}` | `White` | `#18181B` |
+| [ProDataDisplay.axaml](../../../src/Alder.Avalonia/Themes/ProDataDisplay.axaml) | `Template #ContentSurface` | `BoxShadow` | `{DynamicResource AlderWidgetContentShadow}` | `0 0 0 1 #08000000, 0 1 2 0 #0A000000` | `0 0 0 1 #08000000, 0 1 2 0 #0A000000` |
+| [ProDataDisplay.axaml](../../../src/Alder.Avalonia/Themes/ProDataDisplay.axaml) | `Template #ContentSurface` | `CornerRadius` | `12` | — | — |
+| [ProDataDisplay.axaml](../../../src/Alder.Avalonia/Themes/ProDataDisplay.axaml) | `Template #ContentClip` | `CornerRadius` | `12` | — | — |
+| [ProDataDisplay.axaml](../../../src/Alder.Avalonia/Themes/ProDataDisplay.axaml) | `Template #ContentClip` | `Padding` | `{TemplateBinding ContentPadding}` | — | — |
+
+[Render a version-matched preview / 按实际版本构建预览](../appearance.md)

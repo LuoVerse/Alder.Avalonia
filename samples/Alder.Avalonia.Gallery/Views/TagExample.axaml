@@ -18,6 +18,106 @@
         tag[!AlderTag.IconProperty] = new DynamicResourceExtension("AlderIconGlobe");
       ]]></g:ExampleCard.CSharpSource>
     </g:ExampleCard>
+    <g:ExampleCard x:Name="SampleTagColors" Title="{DynamicResource GalleryText.TagColorsAndVariants}">
+      <g:ExampleCard.Preview>
+        <StackPanel Spacing="10" Margin="8,16">
+          <alder:AlderTextBlock Classes="detail" Text="{DynamicResource GalleryText.TagVariantSolid}" />
+          <WrapPanel ItemSpacing="8" LineSpacing="8">
+            <alder:AlderTag Color="Success" Variant="Solid" Icon="{DynamicResource AlderIconCheckCircle}"
+                            Content="{DynamicResource GalleryText.TagColorApproved}" />
+            <alder:AlderTag Color="Info" Variant="Solid" Icon="{DynamicResource AlderIconInfo}"
+                            Content="{DynamicResource GalleryText.TagColorUpdated}" />
+            <alder:AlderTag Color="Warning" Variant="Solid" Icon="{DynamicResource AlderIconWarning}"
+                            Content="{DynamicResource GalleryText.TagColorReview}" />
+            <alder:AlderTag Color="Error" Variant="Solid" Icon="{DynamicResource AlderIconAlert}"
+                            Content="{DynamicResource GalleryText.TagColorError}" />
+            <alder:AlderTag Color="Neutral" Variant="Solid" Icon="{DynamicResource AlderIconEllipsis}"
+                            Content="{DynamicResource GalleryText.TagColorUncategorized}" />
+            <alder:AlderTag Color="#356C62" Variant="Solid" Icon="{DynamicResource AlderIconBookmark}"
+                            Content="{DynamicResource GalleryText.TagDesign}" />
+          </WrapPanel>
+          <alder:AlderTextBlock Classes="detail" Text="{DynamicResource GalleryText.TagVariantFilled}" />
+          <WrapPanel ItemSpacing="8" LineSpacing="8">
+            <alder:AlderTag Color="Success" Variant="Filled" Icon="{DynamicResource AlderIconCheckCircle}"
+                            Content="{DynamicResource GalleryText.TagColorApproved}" />
+            <alder:AlderTag Color="Info" Variant="Filled" Icon="{DynamicResource AlderIconInfo}"
+                            Content="{DynamicResource GalleryText.TagColorUpdated}" />
+            <alder:AlderTag Color="Warning" Variant="Filled" Icon="{DynamicResource AlderIconWarning}"
+                            Content="{DynamicResource GalleryText.TagColorReview}" />
+            <alder:AlderTag Color="Error" Variant="Filled" Icon="{DynamicResource AlderIconAlert}"
+                            Content="{DynamicResource GalleryText.TagColorError}" />
+            <alder:AlderTag Color="Neutral" Variant="Filled" Icon="{DynamicResource AlderIconEllipsis}"
+                            Content="{DynamicResource GalleryText.TagColorUncategorized}" />
+            <alder:AlderTag Color="#356C62" Variant="Filled" Icon="{DynamicResource AlderIconBookmark}"
+                            Content="{DynamicResource GalleryText.TagDesign}" />
+          </WrapPanel>
+          <alder:AlderTextBlock Classes="detail" Text="{DynamicResource GalleryText.TagVariantOutlined}" />
+          <WrapPanel ItemSpacing="8" LineSpacing="8">
+            <alder:AlderTag Color="Success" Variant="Outlined" Icon="{DynamicResource AlderIconCheckCircle}"
+                            Content="{DynamicResource GalleryText.TagColorApproved}" />
+            <alder:AlderTag Color="Info" Variant="Outlined" Icon="{DynamicResource AlderIconInfo}"
+                            Content="{DynamicResource GalleryText.TagColorUpdated}" />
+            <alder:AlderTag Color="Warning" Variant="Outlined" Icon="{DynamicResource AlderIconWarning}"
+                            Content="{DynamicResource GalleryText.TagColorReview}" />
+            <alder:AlderTag Color="Error" Variant="Outlined" Icon="{DynamicResource AlderIconAlert}"
+                            Content="{DynamicResource GalleryText.TagColorError}" />
+            <alder:AlderTag Color="Neutral" Variant="Outlined" Icon="{DynamicResource AlderIconEllipsis}"
+                            Content="{DynamicResource GalleryText.TagColorUncategorized}" />
+            <alder:AlderTag Color="#356C62" Variant="Outlined" Icon="{DynamicResource AlderIconBookmark}"
+                            Content="{DynamicResource GalleryText.TagDesign}" />
+          </WrapPanel>
+        </StackPanel>
+      </g:ExampleCard.Preview>
+      <g:ExampleCard.CSharpSource><![CDATA[
+        var tones = new (TagColor Color, string Label, string Icon)[]
+        {
+            (TagColorPreset.Success, "TagColorApproved", "AlderIconCheckCircle"),
+            (TagColorPreset.Info, "TagColorUpdated", "AlderIconInfo"),
+            (TagColorPreset.Warning, "TagColorReview", "AlderIconWarning"),
+            (TagColorPreset.Error, "TagColorError", "AlderIconAlert"),
+            (TagColorPreset.Neutral, "TagColorUncategorized", "AlderIconEllipsis"),
+            (TagColor.Parse("#356C62"), "TagDesign", "AlderIconBookmark")
+        };
+        var preview = new StackPanel { Spacing = 10, Margin = new Thickness(8, 16) };
+        foreach (var variant in new[] { TagVariant.Solid, TagVariant.Filled, TagVariant.Outlined })
+        {
+            var heading = new AlderTextBlock { Classes = { "detail" } };
+            heading[!TextBlock.TextProperty] = new DynamicResourceExtension($"GalleryText.TagVariant{variant}");
+            preview.Children.Add(heading);
+            var row = new WrapPanel { ItemSpacing = 8, LineSpacing = 8 };
+            foreach (var (color, label, icon) in tones)
+            {
+                var tag = new AlderTag { Color = color, Variant = variant };
+                tag[!ContentControl.ContentProperty] = new DynamicResourceExtension($"GalleryText.{label}");
+                tag[!AlderTag.IconProperty] = new DynamicResourceExtension(icon);
+                row.Children.Add(tag);
+            }
+            preview.Children.Add(row);
+        }
+      ]]></g:ExampleCard.CSharpSource>
+    </g:ExampleCard>
+    <g:ExampleCard x:Name="SampleTagSizes" Title="{DynamicResource GalleryText.Sizes}">
+      <g:ExampleCard.Preview>
+        <WrapPanel ItemSpacing="8" LineSpacing="8" Margin="8,16">
+          <alder:AlderTag Size="Small" Color="Info" Variant="Solid" Icon="{DynamicResource AlderIconInfo}"
+                          Content="{DynamicResource GalleryText.Small}" />
+          <alder:AlderTag Size="Medium" Color="Info" Variant="Solid" Icon="{DynamicResource AlderIconInfo}"
+                          Content="{DynamicResource GalleryText.Medium}" />
+          <alder:AlderTag Size="Large" Color="Info" Variant="Solid" Icon="{DynamicResource AlderIconInfo}"
+                          Content="{DynamicResource GalleryText.Large}" />
+        </WrapPanel>
+      </g:ExampleCard.Preview>
+      <g:ExampleCard.CSharpSource><![CDATA[
+        var preview = new WrapPanel { ItemSpacing = 8, LineSpacing = 8, Margin = new Thickness(8, 16) };
+        foreach (var size in new[] { AlderSize.Small, AlderSize.Medium, AlderSize.Large })
+        {
+            var tag = new AlderTag { Size = size, Color = TagColorPreset.Info, Variant = TagVariant.Solid };
+            tag[!ContentControl.ContentProperty] = new DynamicResourceExtension($"GalleryText.{size}");
+            tag[!AlderTag.IconProperty] = new DynamicResourceExtension("AlderIconInfo");
+            preview.Children.Add(tag);
+        }
+      ]]></g:ExampleCard.CSharpSource>
+    </g:ExampleCard>
     <g:ExampleCard x:Name="SampleTagGroup" Title="{DynamicResource GalleryText.TagGroups}">
       <g:ExampleCard.Preview>
         <StackPanel Spacing="20" Margin="8,16" MaxWidth="316" HorizontalAlignment="Left">
@@ -34,7 +134,7 @@
           </alder:AlderTagGroup>
           <alder:AlderTagGroup Name="TopicsGroup" Label="{DynamicResource GalleryText.TagMultipleSelection}"
                                Description="{DynamicResource GalleryText.TagKeyboardHint}" EmptyContent="{DynamicResource GalleryText.TagEmpty}"
-                               SelectionMode="Multiple" IsRemovable="True"
+                               SelectionMode="Multiple" Variant="Outlined" Color="Info" IsRemovable="True"
                                RemoveButtonLabel="{DynamicResource GalleryText.TagRemove}" ItemsSource="{CompiledBinding Topics}"
                                SelectedItems="{CompiledBinding SelectedTopics, Mode=OneWay}" RemoveCommand="{CompiledBinding RemoveTopicCommand}">
             <alder:AlderTagGroup.ItemTemplate>
@@ -54,6 +154,8 @@
             Label = "Topics",
             ItemsSource = topics,
             SelectionMode = TagSelectionMode.Multiple,
+            Variant = TagVariant.Outlined,
+            Color = TagColorPreset.Info,
             IsRemovable = true,
             EmptyContent = "No tags left"
         };

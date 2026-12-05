@@ -70,7 +70,7 @@ public sealed partial class AlderDataGrid : AlderTable
     }
 
     internal ScrollViewer? GridScroll => NativeView?.Scroll as ScrollViewer;
-    internal double HorizontalOffset => GridScroll?.Offset.X ?? 0;
+    internal double HorizontalOffset => NativeView is AlderTableView table ? table.HorizontalLayoutOffset : GridScroll?.Offset.X ?? 0;
     private double measuredWidth;
     internal double ViewportWidth => GridScroll?.Viewport.Width is > 0 and var width ? width :
         Bounds.Width > 0 ? Bounds.Width : measuredWidth;
@@ -164,6 +164,7 @@ public sealed partial class AlderDataGrid : AlderTable
     {
         if (NativeView is not AlderTableView table) return;
         table.Classes.Set("grid-unvirtualized", !Virtualized);
+        table.UpdateRowPanel();
         table.RefreshRealizedRows();
     }
 
@@ -174,6 +175,8 @@ public sealed partial class AlderDataGrid : AlderTable
     }
 
     private protected override void OnColumnsUpdated() => InvalidateColumnLayout();
+
+    internal void OnAutoColumnWidthsChanged() => hasColumnLayout = false;
 
     private protected override void OnColumnUpdated(AvaloniaPropertyChangedEventArgs change)
     {

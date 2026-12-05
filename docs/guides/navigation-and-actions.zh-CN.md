@@ -6,6 +6,12 @@
 
 用 `AlderAppLayout` 放置 `Sidebar`、`Navbar`、`Toolbar`、`Content`、`Aside` 和 `Footer`。侧栏通过 `AlderSidebarGroup`、`AlderSidebarMenu` 组织项目，可以用 `IsSearchEnabled` 启用统一搜索。把 `AlderSidebar.SelectedItem` 绑定到导航模型，收到选择后根据项目的路由打开内容。
 
+当前主题中，侧栏展开时有标题的 `AlderSidebarGroup` 将内容向内缩进 8 DIP，收起为图标栏时菜单图标居中。每级子菜单再缩进 16 DIP。`AlderSidebarMenu.GuideLines` 默认为 `Hidden`。设置 `GuideLines="Always"` 可显示竖向引导线，设置 `GuideLines="Hover"` 可在悬停时显示。[Sidebar Group API](../components/generated/alder-sidebar-group.api.md) · [Sidebar Menu API](../components/generated/alder-sidebar-menu.api.md)
+
+使用 `SidebarCollapse="Icon"` 时，点击折叠栏中带子项的图标会在旁边打开菜单。侧栏位于左边时，菜单从图标右侧弹出。选中子项会更新同一个选中项，侧栏保持折叠。聚焦带子项的图标后可按 `Enter` 打开菜单，按 `Esc` 关闭。侧栏展开时，子项在原处展开，下方菜单随之让位。
+
+切换选中项时，底色沿滚动区滑过菜单行和分组间隔。启用减少动效后，指示器直接定位到选中行。
+
 保存路由键和独立的侧栏偏好，例如用户在桌面端选择的打开状态。恢复时先加载可用路由，再查找原路由对应的项。失效路由回到应用设定的默认页面。移动端侧栏的临时展开状态可随紧凑布局重新决定。[AppLayout 示例](../../samples/Alder.Avalonia.Gallery/Views/AppLayoutExample.axaml) · [Sidebar 示例](../../samples/Alder.Avalonia.Gallery/Views/SidebarExample.axaml) · [导航绑定 ViewModel](../../samples/Alder.Avalonia.Gallery/ViewModels/NavigationBindingViewModel.cs)
 
 | 控件 | 数据与恢复 |
@@ -13,6 +19,8 @@
 | Tabs、Expandable Tabs、Morphing Tabs | 从模型或模板建立页签和内容，绑定当前选择。保存业务页签键，加载完页签后解析成控件需要的项或索引。[Tabs](../../samples/Alder.Avalonia.Gallery/Views/TabsExample.axaml) · [Expandable](../../samples/Alder.Avalonia.Gallery/Views/ExpandableTabsExample.axaml) · [Morphing](../../samples/Alder.Avalonia.Gallery/Views/MorphingTabsExample.axaml) |
 | Segment | 给 `AlderSegmentItem.Key` 指定稳定值，双向绑定 `SelectedKey`。保存键可在选项换序后恢复同一选择。[示例](../../samples/Alder.Avalonia.Gallery/Views/SegmentExample.axaml) |
 | Stepper、Pagination | 从流程模型计算当前步骤及完成状态。分页用 `CurrentPage` 和 `PageCount`，按新结果页数恢复或重置页码。[Stepper](../../samples/Alder.Avalonia.Gallery/Views/StepperExample.axaml) · [Pagination](../../samples/Alder.Avalonia.Gallery/Views/PaginationExample.axaml) |
+
+分页器按 `CurrentPage` 高亮当前页。默认 `ActivePageVariant="Tertiary"` 使用 `AlderSoft` 底色、`AlderSoftInk` 文字和 `AlderSoftHoverTint` 交互反馈。其他页码使用 Ghost，悬停时显示 `AlderNeutral` 底色。这些画刷均随浅色和深色主题切换。宿主提供选中页对应的数据。[分页器 API](../components/generated/alder-pagination.api.md) · [主题源码](../../src/Alder.Avalonia/Themes/Pagination.axaml)
 | Accordion、Disclosure | 组合标题、展开项和内容，按需将展开状态对应到稳定的项目键。[Accordion](../../samples/Alder.Avalonia.Gallery/Views/AccordionExample.axaml) · [Disclosure Group](../../samples/Alder.Avalonia.Gallery/Views/DisclosureGroupExample.axaml) |
 | Breadcrumbs、Navbar、Link | 从应用的路由与当前页生成导航内容，链接或命令负责跳转。[Breadcrumbs](../../samples/Alder.Avalonia.Gallery/Views/BreadcrumbsExample.axaml) · [Navbar](../../samples/Alder.Avalonia.Gallery/Views/NavbarExample.axaml) · [Link](../../samples/Alder.Avalonia.Gallery/Views/LinkExample.axaml) |
 
@@ -28,7 +36,11 @@
 
 顶部文档页签使用 `AlderTabs Variant="Compact"`。绑定 `ItemsSource` 和双向 `SelectedItem`。把可关闭状态绑定到容器的 `AlderTabItem.CanClose`。`CloseTabCommand` 接收源数据项；`ReorderTabCommand` 接收 `AlderTabReorderRequest`，由宿主按 `OldIndex` 和 `NewIndex` 移动集合项。其他页签被拖动时，当前文档保持选中。
 
-方向键切换页签，Alt 加左右键排序，Delete 关闭允许关闭的页签。当前页签不接收键盘焦点，鼠标移入时保留选中外观。关闭按钮有独立的命中区域。宽度不足时出现滚动按钮，减少动效模式保留淡入淡出。[Gallery 示例](../components/examples/tabs.md)
+当前源码采用中性分层。浅色主题的页签栏为 `#E9E9EC`，选中页签与内容区为 `#F1F1F3`。深色主题分别为 `#202024` 和 `#0C0C0F`。默认卡片与内容区通过面色区分。通过 `Background` 覆盖页签栏底色，通过 `IndicatorBrush` 同时覆盖选中页签与内容区底色。
+
+方向键切换页签，Alt 加左右键排序，Delete 关闭允许关闭的页签。当前页签不接收键盘焦点，鼠标移入时保留选中外观。关闭按钮有独立的命中区域。宽度不足时出现滚动按钮。
+
+可见页签之间切换时，选中轮廓用 150 毫秒滑动就位。旧页签滚出视口后，点击可见页签，轮廓会在首个渲染帧出现在目标处。选择完整可见的页签时，页签栏保持当前滚动位置。内容区交叉淡入淡出，并伴随短距离的纵向移动。减少动效模式下，轮廓直接就位，内容区保留淡入淡出。[Gallery 示例](../components/examples/tabs.md)
 
 ## Transitioning Content
 
@@ -140,6 +152,30 @@ static async Task<bool> ConfirmAsync(Control owner)
 | Context Menu、Popover、Bloom Menu | 由触发器提供业务上下文，给各菜单条目绑定命令及参数。开关状态用于控制这次交互。[Context Menu](../../samples/Alder.Avalonia.Gallery/Views/ContextMenuExample.axaml) · [Popover](../../samples/Alder.Avalonia.Gallery/Views/PopoverExample.axaml) · [Bloom Menu](../../samples/Alder.Avalonia.Gallery/Views/BloomMenuExample.axaml) |
 | Emoji Picker | 绑定 `SelectedEmoji`，用 `RecentEmojis` 提供最近选择的可写列表。保存 Emoji 字符串，重新打开时填充该列表。[示例](../../samples/Alder.Avalonia.Gallery/Views/EmojiPickerExample.axaml) |
 | Toast、Tooltip、Hover Card | Toast 由操作结果触发，Tooltip 与 Hover Card 从当前元素及其数据生成提示内容。[Toast](../../samples/Alder.Avalonia.Gallery/Views/ToastExample.axaml) · [Tooltip](../../samples/Alder.Avalonia.Gallery/Views/ToolTipExample.axaml) · [Hover Card](../../samples/Alder.Avalonia.Gallery/Views/HoverCardExample.axaml) |
+
+## 按钮
+
+用 `Command` 和 `CommandParameter` 绑定操作，通过 `IsPending` 绑定进行中的请求。按钮默认使用 `Primary` 样式和横排布局。横排 Medium 最小高度为 36 DIP，Small 为 32 DIP。设置 `Shape="Capsule"`、`Shape="Rounded"` 或 `Shape="SmallRadius"`，分别使用 24、12、6 DIP 圆角。也可以直接设置 `CornerRadius` 自定义圆角。
+
+选择 `Variant="Soft"` 或 `Variant="Solid"` 后，用 `Color` 选取 Neutral、Success、Info、Warning 或 Error，默认为 Neutral。主题提供深浅配色下的默认、悬停、按下和中性禁用色，并显示键盘焦点环。Primary 和 Danger 沿用原有的 Alder 色彩资源。
+
+纯图标 Ghost 按钮可通过 `IsIconOnly="True"` 或 `Classes="icon"` 启用，并用 `Color` 设置图标颜色。Neutral 和禁用态用 Ghost 的默认前景色。按钮静止时透明，交互时使用原有的中性底色。自带显式前景色的图标控件会保留其颜色。
+
+```axaml
+<alder:AlderButton Variant="Ghost" IsIconOnly="True" Color="Error"
+                   Icon="{StaticResource AlderIconTrash}" AutomationProperties.Name="删除" />
+```
+
+设置 `Layout="Vertical"` 后，图标底座与下方文字分开绘制。Small、Medium、Large 的底座边长分别为 40、48、56 DIP，默认圆角为 12 DIP。选择 Capsule 可将底座设为圆形，`CornerRadius` 可覆盖底座圆角。图标和文字共用一个命令和 Tab 焦点。等待时，旋转指示器占用图标位置。没有图标时收起空底座，保留文字。对于只有图标的按钮，设置 `AutomationProperties.Name`。如果需要在按钮组中让竖排项单独排列，设置 `Joined="False"`。
+
+```axaml
+<alder:AlderButton Layout="Vertical" Shape="Rounded"
+                   Variant="Soft" Color="Info" Size="Small"
+                   Icon="{StaticResource AlderIconInfo}" Content="查看详情"
+                   Command="{CompiledBinding ViewDetailsCommand}" />
+```
+
+[按钮 API](../components/generated/alder-button.api.md) · [Gallery 示例](../components/examples/button.md)
 
 ## 放射菜单
 

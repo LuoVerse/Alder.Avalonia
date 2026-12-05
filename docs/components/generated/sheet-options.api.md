@@ -43,7 +43,7 @@ Defaults and binding modes come from Avalonia registration, before theme or styl
 | `DragFromHandleOnly` | `bool` | Init | — | — | Whether dragging the sheet requires starting from its handle. |
 | `Extent` | `double?` | Init | — | — | Optional width for side drawers or height for top and bottom drawers, in DIPs. |
 | `FadeBackdropAfterLastSnap` | `bool` | Init | — | — | Whether the backdrop fades as the sheet is dragged past its last snap point. |
-| `FlowDirection` | `FlowDirection?` | Init | — | — | An optional override for the content's layout and reading direction. Values / 取值 `LeftToRight`, `RightToLeft`. |
+| `FlowDirection` | `FlowDirection?` | Init | — | — | An optional override for the content's layout and reading direction. Values / 取值 `LeftToRight`, `RightToLeft`, `null`. |
 | `Footer` | `object?` | Init | — | — | Optional content for the overlay footer. |
 | `Icon` | `object?` | Init | — | — | The optional geometry displayed with the content. |
 | `InitialSnapPoint` | `double?` | Init | — | — | Preferred opening extent, using the same units as the stops. Defaults to the smallest stop. |

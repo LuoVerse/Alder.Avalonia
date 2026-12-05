@@ -26,8 +26,6 @@ An interactive anchored preview that can open on hover, keyboard focus or a touc
 
 [主题](../../guides/theming.zh-CN.md) · [动效](../../guides/motion.zh-CN.md) · [反馈](../../guides/feedback.zh-CN.md) · [MVVM](../../guides/mvvm-integration.zh-CN.md)
 
-Theme source / 主题源码 · [HoverCard.axaml](../../../src/Alder.Avalonia/Themes/HoverCard.axaml)
-
 [Typed templates and page commands](../../guides/template-bindings.md) · [模板类型与页面命令](../../guides/template-bindings.zh-CN.md)
 
 ## Properties / 属性
@@ -36,16 +34,42 @@ Defaults and binding modes come from Avalonia registration, before theme or styl
 
 | Property / 属性 | Type / 类型 | Access / 访问 | Default / 默认值 | Binding / 绑定 | Notes / 说明 |
 | --- | --- | --- | --- | --- | --- |
+| `Background` | `IBrush?` | Read/write | `null` | `OneWay` | — |
+| `BorderBrush` | `IBrush?` | Read/write | `null` | `OneWay` | — |
+| `BorderThickness` | `Thickness` | Read/write | — | `OneWay` | — |
 | `CloseDelay` | `int` | Read/write | `300` | `OneWay` | Dismissal delay in milliseconds after interaction leaves the trigger and preview. |
 | `Content` | `object?` | Read/write | `null` | `OneWay` | The content presented in the hover preview. |
 | `ContentTemplate` | `IDataTemplate?` | Read/write | `null` | `OneWay` | The data template used to present the content. The value supplied to `Content`. / 模板的数据类型与传给 `Content` 的对象一致。 |
+| `CornerRadius` | `CornerRadius` | Read/write | — | `OneWay` | — |
+| `FontFamily` | `FontFamily` | Read/write | — | `OneWay` | — |
+| `FontSize` | `double` | Read/write | `12` | `OneWay` | — |
+| `FontWeight` | `FontWeight` | Read/write | `Normal` | `OneWay` | Values / 取值 `Thin`, `ExtraLight`, `UltraLight`, `Light`, `SemiLight`, `Normal`, `Regular`, `Medium`, `DemiBold`, `SemiBold`, `Bold`, `ExtraBold`, `UltraBold`, `Black`, `Heavy`, `Solid`, `ExtraBlack`, `UltraBlack`. |
+| `Foreground` | `IBrush?` | Read/write | — | `OneWay` | — |
 | `IsOpen` | `bool` | Read/write | `false` | `TwoWay` | Whether the hover preview is currently open. |
 | `KeepShadowInsideViewport` | `bool` | Read/write | `false` | `OneWay` | Reserves horizontal space for the shadow on previews aligned to the trigger's left edge. |
 | `MaxContentWidth` | `double` | Read/write | `320` | `OneWay` | The maximum width of the content in device-independent pixels. |
 | `Offset` | `double` | Read/write | `8` | `OneWay` | The gap between the trigger and the preview surface. |
 | `OpenDelay` | `int` | Read/write | `700` | `OneWay` | Pointer hover delay in milliseconds. |
+| `Padding` | `Thickness` | Read/write | — | `OneWay` | — |
 | `Placement` | `PlacementMode` | Read/write | `Top` | `OneWay` | The preferred position of the preview relative to its trigger. Values / 取值 `Pointer`, `Bottom`, `Right`, `Left`, `Top`, `Center`, `AnchorAndGravity`, `TopEdgeAlignedLeft`, `TopEdgeAlignedRight`, `BottomEdgeAlignedLeft`, `BottomEdgeAlignedRight`, `LeftEdgeAlignedTop`, `LeftEdgeAlignedBottom`, `RightEdgeAlignedTop`, `RightEdgeAlignedBottom`, `Custom`. |
 | `PreviewName` | `string?` | Read/write | `null` | `OneWay` | An accessible name identifying the preview surface. |
 | `ShowArrow` | `bool` | Read/write | `false` | `OneWay` | Whether the surface includes an arrow pointing to its anchor. |
 | `SurfaceBackdropBlurRadius` | `double` | Read/write | `0` | `OneWay` | The blur radius in DIPs behind an arrowless preview. Zero disables the effect. |
 | `Trigger` | `Control?` | Read/write | `null` | `OneWay` | The control whose pointer and focus state drive the preview. |
+
+## Appearance and motion / 外观与动效
+
+Theme source / 主题源码 · [AlderTheme.axaml](../../../src/Alder.Avalonia/Themes/AlderTheme.axaml) · [HoverCard.axaml](../../../src/Alder.Avalonia/Themes/HoverCard.axaml)
+
+Implementation / 控件实现 · [AlderHoverCard.cs](../../../src/Alder.Avalonia/Controls/Overlays/AlderHoverCard.cs)
+
+The declarations below are theme inputs. Selectors identify variants, states, or template parts. Light and Dark show resolvable resource literals. / 下表为主题声明，选择器对应变体、交互状态或模板部件，深浅主题列给出可追溯的资源值。
+
+| Source / 来源 | Scope / 范围 | Property / 属性 | Declaration / 声明 | Light | Dark |
+| --- | --- | --- | --- | --- | --- |
+| [HoverCard.axaml](../../../src/Alder.Avalonia/Themes/HoverCard.axaml) | Theme / 主题 | `CornerRadius` | `16` | — | — |
+| [HoverCard.axaml](../../../src/Alder.Avalonia/Themes/HoverCard.axaml) | Theme / 主题 | `Padding` | `16` | — | — |
+| [HoverCard.axaml](../../../src/Alder.Avalonia/Themes/HoverCard.axaml) | Theme / 主题 | `Foreground` | `{DynamicResource AlderInk}` | `#18181B` | `#FCFCFC` |
+| [HoverCard.axaml](../../../src/Alder.Avalonia/Themes/HoverCard.axaml) | Theme / 主题 | `FontSize` | `14` | — | — |
+
+[Render a version-matched preview / 按实际版本构建预览](../appearance.md)

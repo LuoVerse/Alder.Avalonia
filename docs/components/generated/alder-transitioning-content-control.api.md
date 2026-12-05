@@ -28,8 +28,6 @@ The first content is displayed immediately. Set IsTransitionReversed before repl
 
 [主题](../../guides/theming.zh-CN.md) · [动效](../../guides/motion.zh-CN.md) · [反馈](../../guides/feedback.zh-CN.md) · [MVVM](../../guides/mvvm-integration.zh-CN.md)
 
-Theme source / 主题源码 · [TransitioningContent.axaml](../../../src/Alder.Avalonia/Themes/TransitioningContent.axaml)
-
 [Typed templates and page commands](../../guides/template-bindings.md) · [模板类型与页面命令](../../guides/template-bindings.zh-CN.md)
 
 ## Properties / 属性
@@ -38,7 +36,42 @@ Defaults and binding modes come from Avalonia registration, before theme or styl
 
 | Property / 属性 | Type / 类型 | Access / 访问 | Default / 默认值 | Binding / 绑定 | Notes / 说明 |
 | --- | --- | --- | --- | --- | --- |
+| `Background` | `IBrush?` | Read/write | `null` | `OneWay` | — |
+| `BorderBrush` | `IBrush?` | Read/write | `null` | `OneWay` | — |
+| `BorderThickness` | `Thickness` | Read/write | — | `OneWay` | — |
 | `Content` | `object?` | Read/write | `null` | `OneWay` | — |
 | `ContentTemplate` | `IDataTemplate?` | Read/write | `null` | `OneWay` | The value supplied to `Content`. / 模板的数据类型与传给 `Content` 的对象一致。 |
+| `CornerRadius` | `CornerRadius` | Read/write | — | `OneWay` | — |
 | `Duration` | `TimeSpan?` | Read/write | `null` | `OneWay` | Gets or sets the duration override. Null uses the selected transition's default. Zero or negative values switch immediately. |
+| `FontFamily` | `FontFamily` | Read/write | — | `OneWay` | — |
+| `FontSize` | `double` | Read/write | `12` | `OneWay` | — |
+| `FontWeight` | `FontWeight` | Read/write | `Normal` | `OneWay` | Values / 取值 `Thin`, `ExtraLight`, `UltraLight`, `Light`, `SemiLight`, `Normal`, `Regular`, `Medium`, `DemiBold`, `SemiBold`, `Bold`, `ExtraBold`, `UltraBold`, `Black`, `Heavy`, `Solid`, `ExtraBlack`, `UltraBlack`. |
+| `Foreground` | `IBrush?` | Read/write | — | `OneWay` | — |
+| `Padding` | `Thickness` | Read/write | — | `OneWay` | — |
+| `PageTransition` | `IPageTransition?` | Read/write | — | `OneWay` | — |
 | `Transition` | [`AlderContentTransition`](../enums.md#aldercontenttransition) | Read/write | `CrossFade` | `OneWay` | Gets or sets the built-in transition used for subsequent content changes. Values / 取值 `CrossFade`, `Slide`, `Rise`, `Scale`, `Blur`, `Reveal`, `None`. |
+
+## Appearance and motion / 外观与动效
+
+Theme source / 主题源码 · [AlderTheme.axaml](../../../src/Alder.Avalonia/Themes/AlderTheme.axaml) · [TransitioningContent.axaml](../../../src/Alder.Avalonia/Themes/TransitioningContent.axaml)
+
+Implementation / 控件实现 · [AlderTransitioningContentControl.cs](../../../src/Alder.Avalonia/Controls/Layout/AlderTransitioningContentControl.cs)
+
+The declarations below are theme inputs. Selectors identify variants, states, or template parts. Light and Dark show resolvable resource literals. / 下表为主题声明，选择器对应变体、交互状态或模板部件，深浅主题列给出可追溯的资源值。
+
+| Source / 来源 | Scope / 范围 | Property / 属性 | Declaration / 声明 | Light | Dark |
+| --- | --- | --- | --- | --- | --- |
+| [TransitioningContent.axaml](../../../src/Alder.Avalonia/Themes/TransitioningContent.axaml) | Theme / 主题 | `Background` | `{DynamicResource AlderSurface}` | `White` | `#18181B` |
+| [TransitioningContent.axaml](../../../src/Alder.Avalonia/Themes/TransitioningContent.axaml) | Theme / 主题 | `BorderBrush` | `{DynamicResource AlderBorder}` | `#DDDEE0` | `#28282C` |
+| [TransitioningContent.axaml](../../../src/Alder.Avalonia/Themes/TransitioningContent.axaml) | Theme / 主题 | `BorderThickness` | `1` | — | — |
+| [TransitioningContent.axaml](../../../src/Alder.Avalonia/Themes/TransitioningContent.axaml) | Theme / 主题 | `CornerRadius` | `14` | — | — |
+| [TransitioningContent.axaml](../../../src/Alder.Avalonia/Themes/TransitioningContent.axaml) | Theme / 主题 | `PageTransition` | `AlderContentPageTransition` | — | — |
+| [TransitioningContent.axaml](../../../src/Alder.Avalonia/Themes/TransitioningContent.axaml) | `Template #PART_Viewport` | `Background` | `{TemplateBinding Background}` | — | — |
+| [TransitioningContent.axaml](../../../src/Alder.Avalonia/Themes/TransitioningContent.axaml) | `Template #PART_Viewport` | `CornerRadius` | `{TemplateBinding CornerRadius}` | — | — |
+| [TransitioningContent.axaml](../../../src/Alder.Avalonia/Themes/TransitioningContent.axaml) | `Template #PART_ContentPresenter` | `Padding` | `{TemplateBinding Padding}` | — | — |
+| [TransitioningContent.axaml](../../../src/Alder.Avalonia/Themes/TransitioningContent.axaml) | `Template #PART_ContentPresenter2` | `Padding` | `{TemplateBinding Padding}` | — | — |
+| [TransitioningContent.axaml](../../../src/Alder.Avalonia/Themes/TransitioningContent.axaml) | `Template #PART_Frame` | `BorderBrush` | `{TemplateBinding BorderBrush}` | — | — |
+| [TransitioningContent.axaml](../../../src/Alder.Avalonia/Themes/TransitioningContent.axaml) | `Template #PART_Frame` | `BorderThickness` | `{TemplateBinding BorderThickness}` | — | — |
+| [TransitioningContent.axaml](../../../src/Alder.Avalonia/Themes/TransitioningContent.axaml) | `Template #PART_Frame` | `CornerRadius` | `{TemplateBinding CornerRadius}` | — | — |
+
+[Render a version-matched preview / 按实际版本构建预览](../appearance.md)

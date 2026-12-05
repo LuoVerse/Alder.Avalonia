@@ -27,23 +27,31 @@ A TabControl with a scrollable tab strip and a shared selection indicator.
 
 [主题](../../guides/theming.zh-CN.md) · [动效](../../guides/motion.zh-CN.md) · [反馈](../../guides/feedback.zh-CN.md) · [MVVM](../../guides/mvvm-integration.zh-CN.md)
 
-Theme source / 主题源码 · [AlderTheme.axaml](../../../src/Alder.Avalonia/Themes/AlderTheme.axaml) · [Tabs.axaml](../../../src/Alder.Avalonia/Themes/Tabs.axaml)
-
 ## Properties / 属性
 
 Defaults and binding modes come from Avalonia registration, before theme or style setters. A dash indicates no displayed registration value. / 默认值和绑定方向取自属性注册，主题和样式仍可能改变实际值。横线表示未列出注册值。
 
 | Property / 属性 | Type / 类型 | Access / 访问 | Default / 默认值 | Binding / 绑定 | Notes / 说明 |
 | --- | --- | --- | --- | --- | --- |
+| `Background` | `IBrush?` | Read/write | `null` | `OneWay` | — |
+| `BorderBrush` | `IBrush?` | Read/write | `null` | `OneWay` | — |
+| `BorderThickness` | `Thickness` | Read/write | — | `OneWay` | — |
 | `CloseTabCommand` | `ICommand?` | Read/write | `null` | `OneWay` | Closes a tab. The command receives the corresponding item from the source collection. Command argument / 命令参数 `tab item / 页签数据项`. |
 | `ContentTemplate` | `IDataTemplate?` | Read/write | `null` | `OneWay` | — |
+| `CornerRadius` | `CornerRadius` | Read/write | — | `OneWay` | — |
 | `FillTabStrip` | `bool` | Read/write | `true` | `OneWay` | Whether the headers share the available tab strip width. |
+| `FontFamily` | `FontFamily` | Read/write | — | `OneWay` | — |
+| `FontSize` | `double` | Read/write | `12` | `OneWay` | — |
+| `FontWeight` | `FontWeight` | Read/write | `Normal` | `OneWay` | Values / 取值 `Thin`, `ExtraLight`, `UltraLight`, `Light`, `SemiLight`, `Normal`, `Regular`, `Medium`, `DemiBold`, `SemiBold`, `Bold`, `ExtraBold`, `UltraBold`, `Black`, `Heavy`, `Solid`, `ExtraBlack`, `UltraBlack`. |
+| `Foreground` | `IBrush?` | Read/write | — | `OneWay` | — |
 | `HeaderAlignment` | [`AlderTabAlignment`](../enums.md#aldertabalignment) | Read/write | `Center` | `OneWay` | The placement of headers within the tab strip. Values / 取值 `Start`, `Center`, `End`. |
-| `IndicatorBrush` | `IBrush?` | Read/write | `null` | `OneWay` | An optional brush for the active tab indicator. |
+| `IndicatorBrush` | `IBrush?` | Read/write | `null` | `OneWay` | The active tab indicator brush. Compact tabs also use it for the content background. |
 | `ItemTemplate` | `IDataTemplate?` | Read/write | `null` | `OneWay` | — |
 | `Items` | `ItemCollection` | Read-only | — | — | — |
 | `ItemsPanel` | `ITemplate<Panel?>` | Read/write | — | `OneWay` | — |
 | `ItemsSource` | `IEnumerable?` | Read/write | `null` | `OneWay` | — |
+| `Padding` | `Thickness` | Read/write | — | `OneWay` | — |
+| `PageTransition` | `IPageTransition?` | Read/write | `null` | `OneWay` | — |
 | `ReorderTabCommand` | `ICommand?` | Read/write | `null` | `OneWay` | Reorders the source collection using a AlderTabReorderRequest. Command argument / 命令参数 [`AlderTabReorderRequest`](alder-tab-reorder-request.api.md). |
 | `SelectedIndex` | `int` | Read/write | — | `TwoWay` | — |
 | `SelectedItem` | `object?` | Read/write | — | `TwoWay` | — |
@@ -51,6 +59,126 @@ Defaults and binding modes come from Avalonia registration, before theme or styl
 | `ShowSeparator` | `bool?` | Attached | `null` | `OneWay` | Gets the per-tab separator override. Null uses the tab strip's setting. |
 | `ShowSeparators` | `bool` | Read/write | `false` | `OneWay` | Whether to show the separators. |
 | `Variant` | [`AlderTabsVariant`](../enums.md#aldertabsvariant) | Read/write | `Primary` | `OneWay` | The visual treatment applied to the control. Values / 取值 `Primary`, `Secondary`, `Morphing`, `Compact`. |
+
+## Appearance and motion / 外观与动效
+
+Theme source / 主题源码 · [AlderTheme.axaml](../../../src/Alder.Avalonia/Themes/AlderTheme.axaml) · [Tabs.axaml](../../../src/Alder.Avalonia/Themes/Tabs.axaml)
+
+Implementation / 控件实现 · [AlderTabs.CompactContent.cs](../../../src/Alder.Avalonia/Controls/AlderTabs.CompactContent.cs) · [AlderTabs.Morphing.cs](../../../src/Alder.Avalonia/Controls/AlderTabs.Morphing.cs) · [AlderTabs.MorphingClose.cs](../../../src/Alder.Avalonia/Controls/AlderTabs.MorphingClose.cs) · [AlderTabs.MorphingContent.cs](../../../src/Alder.Avalonia/Controls/AlderTabs.MorphingContent.cs) · [AlderTabs.cs](../../../src/Alder.Avalonia/Controls/AlderTabs.cs)
+
+[Visual behavior / 视觉行为](../appearance.md#aldertabs-and-aldercard)
+
+The declarations below are theme inputs. Selectors identify variants, states, or template parts. Light and Dark show resolvable resource literals. / 下表为主题声明，选择器对应变体、交互状态或模板部件，深浅主题列给出可追溯的资源值。
+
+| Source / 来源 | Scope / 范围 | Property / 属性 | Declaration / 声明 | Light | Dark |
+| --- | --- | --- | --- | --- | --- |
+| [AlderTheme.axaml](../../../src/Alder.Avalonia/Themes/AlderTheme.axaml) | `alder\|AlderTabs:compact > TabItem /template/ :is(Button)#PART_TabClose,                    alder\|AlderTabs:compact > TabItem:not(:selected) /template/ :is(Button)#PART_TabClose` | `Margin` | `0,0,3,0` | — | — |
+| [AlderTheme.axaml](../../../src/Alder.Avalonia/Themes/AlderTheme.axaml) | `alder\|AlderTabs:compact > TabItem /template/ Border#MorphingDragFace` | `CornerRadius` | `6,6,0,0` | — | — |
+| [AlderTheme.axaml](../../../src/Alder.Avalonia/Themes/AlderTheme.axaml) | `alder\|AlderTabs:compact > TabItem /template/ Border#MorphingHeaderFace` | `Margin` | `2,2,2,3` | — | — |
+| [AlderTheme.axaml](../../../src/Alder.Avalonia/Themes/AlderTheme.axaml) | `alder\|AlderTabs:compact > TabItem /template/ Border#MorphingHeaderFace` | `CornerRadius` | `5` | — | — |
+| [AlderTheme.axaml](../../../src/Alder.Avalonia/Themes/AlderTheme.axaml) | `alder\|AlderTabs:compact > TabItem /template/ Border#Separator` | `Height` | `12` | — | — |
+| [AlderTheme.axaml](../../../src/Alder.Avalonia/Themes/AlderTheme.axaml) | `alder\|AlderTabs:compact > TabItem, alder\|AlderTabs:compact > TabItem:not(:selected)` | `MinHeight` | `30` | — | — |
+| [AlderTheme.axaml](../../../src/Alder.Avalonia/Themes/AlderTheme.axaml) | `alder\|AlderTabs:compact > TabItem, alder\|AlderTabs:compact > TabItem:not(:selected)` | `Padding` | `12,0` | — | — |
+| [AlderTheme.axaml](../../../src/Alder.Avalonia/Themes/AlderTheme.axaml) | `alder\|AlderTabs:compact > TabItem, alder\|AlderTabs:compact > TabItem:not(:selected)` | `FontSize` | `13` | — | — |
+| [AlderTheme.axaml](../../../src/Alder.Avalonia/Themes/AlderTheme.axaml) | `alder\|AlderTabs:compact > TabItem, alder\|AlderTabs:compact > TabItem:not(:selected)` | `CornerRadius` | `6` | — | — |
+| [AlderTheme.axaml](../../../src/Alder.Avalonia/Themes/AlderTheme.axaml) | `alder\|AlderTabs:compact > TabItem:focus-visible:not(:disabled) /template/ Border#TabFace` | `Background` | `Transparent` | — | — |
+| [AlderTheme.axaml](../../../src/Alder.Avalonia/Themes/AlderTheme.axaml) | `alder\|AlderTabs:compact > TabItem:focus-visible:not(:selected):not(:disabled)` | `Foreground` | `{DynamicResource AlderInk}` | `#18181B` | `#FCFCFC` |
+| [AlderTheme.axaml](../../../src/Alder.Avalonia/Themes/AlderTheme.axaml) | `alder\|AlderTabs:compact > TabItem:focus-visible:not(:selected):not(:disabled) /template/ Border#MorphingHeaderFace` | `Opacity` | `1` | — | — |
+| [AlderTheme.axaml](../../../src/Alder.Avalonia/Themes/AlderTheme.axaml) | `alder\|AlderTabs:compact > TabItem:pressed:not(:disabled):not(.alder-tab-dragging) /template/ Border#MorphingHeaderFace` | `Transitions` | `{x:Null}` | — | — |
+| [AlderTheme.axaml](../../../src/Alder.Avalonia/Themes/AlderTheme.axaml) | `alder\|AlderTabs:compact > TabItem:pressed:not(:disabled):not(.alder-tab-dragging) /template/ Border#MorphingHeaderFace` | `Background` | `{DynamicResource AlderInk}` | `#18181B` | `#FCFCFC` |
+| [AlderTheme.axaml](../../../src/Alder.Avalonia/Themes/AlderTheme.axaml) | `alder\|AlderTabs:compact > TabItem:pressed:not(:disabled):not(.alder-tab-dragging) /template/ Border#MorphingHeaderFace` | `Opacity` | `0.1` | — | — |
+| [AlderTheme.axaml](../../../src/Alder.Avalonia/Themes/AlderTheme.axaml) | `alder\|AlderTabs:compact > TabItem:selected` | `FontWeight` | `SemiBold` | — | — |
+| [AlderTheme.axaml](../../../src/Alder.Avalonia/Themes/AlderTheme.axaml) | `alder\|AlderTabs:morphing > TabItem` | `MinHeight` | `56` | — | — |
+| [AlderTheme.axaml](../../../src/Alder.Avalonia/Themes/AlderTheme.axaml) | `alder\|AlderTabs:morphing > TabItem` | `Padding` | `12,0` | — | — |
+| [AlderTheme.axaml](../../../src/Alder.Avalonia/Themes/AlderTheme.axaml) | `alder\|AlderTabs:morphing > TabItem` | `FontSize` | `16` | — | — |
+| [AlderTheme.axaml](../../../src/Alder.Avalonia/Themes/AlderTheme.axaml) | `alder\|AlderTabs:morphing > TabItem` | `CornerRadius` | `24` | — | — |
+| [AlderTheme.axaml](../../../src/Alder.Avalonia/Themes/AlderTheme.axaml) | `alder\|AlderTabs:morphing > TabItem.alder-tab-closing` | `Opacity` | `0` | — | — |
+| [AlderTheme.axaml](../../../src/Alder.Avalonia/Themes/AlderTheme.axaml) | `alder\|AlderTabs:morphing > TabItem.alder-tab-closing[(alder\|AlderMotion.Reduced)=False]` | `Transitions` | `DoubleTransition Property=Opacity Duration=0:0:0.12 Easing=CubicEaseOut` | — | — |
+| [AlderTheme.axaml](../../../src/Alder.Avalonia/Themes/AlderTheme.axaml) | `alder\|AlderTabs:morphing > TabItem.alder-tab-dragging:selected /template/ Border#MorphingDragFace` | `Background` | `{CompiledBinding IndicatorBrush, RelativeSource={RelativeSource AncestorType=alder:AlderTabs}}` | — | — |
+| [AlderTheme.axaml](../../../src/Alder.Avalonia/Themes/AlderTheme.axaml) | `alder\|AlderTabs:morphing > TabItem:not(:selected)` | `Padding` | `12,0,12,8` | — | — |
+| [AlderTheme.axaml](../../../src/Alder.Avalonia/Themes/AlderTheme.axaml) | `alder\|AlderTabs:morphing > TabItem:not(:selected) /template/ :is(Button)#PART_TabClose` | `Margin` | `0,0,8,8` | — | — |
+| [AlderTheme.axaml](../../../src/Alder.Avalonia/Themes/AlderTheme.axaml) | `alder\|AlderTabs:morphing > TabItem:not(:selected):not(:disabled):pointerover /template/ Border#MorphingHeaderFace,                    alder\|AlderTabs:morphing > TabItem.alder-tab-dragging:not(:selected) /template/ Border#MorphingHeaderFace` | `Opacity` | `1` | — | — |
+| [AlderTheme.axaml](../../../src/Alder.Avalonia/Themes/AlderTheme.axaml) | `alder\|AlderTabs:morphing > TabItem:not(:selected):not(:disabled):pointerover,                    alder\|AlderTabs:morphing > TabItem.alder-tab-dragging:not(:selected)` | `Opacity` | `1` | — | — |
+| [AlderTheme.axaml](../../../src/Alder.Avalonia/Themes/AlderTheme.axaml) | `alder\|AlderTabs:morphing > TabItem:not(:selected):not(:disabled):pointerover,                    alder\|AlderTabs:morphing > TabItem.alder-tab-dragging:not(:selected)` | `Foreground` | `{DynamicResource AlderInk}` | `#18181B` | `#FCFCFC` |
+| [AlderTheme.axaml](../../../src/Alder.Avalonia/Themes/AlderTheme.axaml) | `alder\|AlderTabs:morphing > TabItem[(alder\|AlderMotion.Reduced)=False]:not(.alder-tab-dragging) /template/ Border#MorphingHeaderFace` | `Transitions` | `DoubleTransition Property=Opacity Duration=0:0:0.15 Easing=CubicEaseOut` | — | — |
+| [AlderTheme.axaml](../../../src/Alder.Avalonia/Themes/AlderTheme.axaml) | `alder\|AlderTabs:vertical > TabItem` | `MinWidth` | `80` | — | — |
+| [AlderTheme.axaml](../../../src/Alder.Avalonia/Themes/AlderTheme.axaml) | `alder\|AlderTabs:vertical > TabItem /template/ Border#Separator` | `Height` | `1` | — | — |
+| [AlderTheme.axaml](../../../src/Alder.Avalonia/Themes/AlderTheme.axaml) | `alder\|AlderTabs:vertical > TabItem /template/ Border#Separator` | `Width` | `NaN` | — | — |
+| [AlderTheme.axaml](../../../src/Alder.Avalonia/Themes/AlderTheme.axaml) | `alder\|AlderTabs:vertical > TabItem /template/ Border#Separator` | `Margin` | `8,-2,8,0` | — | — |
+| [AlderTheme.axaml](../../../src/Alder.Avalonia/Themes/AlderTheme.axaml) | `alder\|AlderTabs[Variant=Secondary] > TabItem` | `CornerRadius` | `0` | — | — |
+| [Tabs.axaml](../../../src/Alder.Avalonia/Themes/Tabs.axaml) | Theme / 主题 | `Padding` | `8,24,8,8` | — | — |
+| [Tabs.axaml](../../../src/Alder.Avalonia/Themes/Tabs.axaml) | Theme / 主题 | `CornerRadius` | `20` | — | — |
+| [Tabs.axaml](../../../src/Alder.Avalonia/Themes/Tabs.axaml) | Theme / 主题 | `BorderBrush` | `{DynamicResource AlderBorder}` | `#DDDEE0` | `#28282C` |
+| [Tabs.axaml](../../../src/Alder.Avalonia/Themes/Tabs.axaml) | Theme / 主题 | `IndicatorBrush` | `{DynamicResource AlderTabIndicator}` | `#FFFFFF` | `#3F3F46` |
+| [Tabs.axaml](../../../src/Alder.Avalonia/Themes/Tabs.axaml) | Theme / 主题 | `Background` | `{DynamicResource AlderNeutral}` | `#EBEBEC` | `#27272A` |
+| [Tabs.axaml](../../../src/Alder.Avalonia/Themes/Tabs.axaml) | `Template #StripFrame` | `Background` | `{TemplateBinding Background}` | — | — |
+| [Tabs.axaml](../../../src/Alder.Avalonia/Themes/Tabs.axaml) | `Template #StripFrame` | `BorderBrush` | `{TemplateBinding BorderBrush}` | — | — |
+| [Tabs.axaml](../../../src/Alder.Avalonia/Themes/Tabs.axaml) | `Template #StripFrame` | `BorderThickness` | `{TemplateBinding BorderThickness}` | — | — |
+| [Tabs.axaml](../../../src/Alder.Avalonia/Themes/Tabs.axaml) | `Template #StripFrame` | `CornerRadius` | `{TemplateBinding CornerRadius}` | — | — |
+| [Tabs.axaml](../../../src/Alder.Avalonia/Themes/Tabs.axaml) | `Template #PART_TabStrip` | `Margin` | `4` | — | — |
+| [Tabs.axaml](../../../src/Alder.Avalonia/Themes/Tabs.axaml) | `Template #Indicator` | `Background` | `{TemplateBinding IndicatorBrush}` | — | — |
+| [Tabs.axaml](../../../src/Alder.Avalonia/Themes/Tabs.axaml) | `Template #Indicator` | `BoxShadow` | `0 1 4 0 #16000000` | — | — |
+| [Tabs.axaml](../../../src/Alder.Avalonia/Themes/Tabs.axaml) | `Template #Indicator` | `CornerRadius` | `24` | — | — |
+| [Tabs.axaml](../../../src/Alder.Avalonia/Themes/Tabs.axaml) | `Template #PART_ScrollPrevious` | `Height` | `16` | — | — |
+| [Tabs.axaml](../../../src/Alder.Avalonia/Themes/Tabs.axaml) | `Template #PART_ScrollPrevious` | `Margin` | `4,0,0,0` | — | — |
+| [Tabs.axaml](../../../src/Alder.Avalonia/Themes/Tabs.axaml) | `Template #PART_ScrollPrevious` | `MinHeight` | `0` | — | — |
+| [Tabs.axaml](../../../src/Alder.Avalonia/Themes/Tabs.axaml) | `Template #PART_ScrollPrevious` | `Padding` | `0` | — | — |
+| [Tabs.axaml](../../../src/Alder.Avalonia/Themes/Tabs.axaml) | `Template #PART_ScrollPrevious` | `Width` | `16` | — | — |
+| [Tabs.axaml](../../../src/Alder.Avalonia/Themes/Tabs.axaml) | `Template #PART_ScrollNext` | `Height` | `16` | — | — |
+| [Tabs.axaml](../../../src/Alder.Avalonia/Themes/Tabs.axaml) | `Template #PART_ScrollNext` | `Margin` | `0,0,4,0` | — | — |
+| [Tabs.axaml](../../../src/Alder.Avalonia/Themes/Tabs.axaml) | `Template #PART_ScrollNext` | `MinHeight` | `0` | — | — |
+| [Tabs.axaml](../../../src/Alder.Avalonia/Themes/Tabs.axaml) | `Template #PART_ScrollNext` | `Padding` | `0` | — | — |
+| [Tabs.axaml](../../../src/Alder.Avalonia/Themes/Tabs.axaml) | `Template #PART_ScrollNext` | `Width` | `16` | — | — |
+| [Tabs.axaml](../../../src/Alder.Avalonia/Themes/Tabs.axaml) | `Template #PART_SelectedContentHost` | `Margin` | `{TemplateBinding Padding}` | — | — |
+| [Tabs.axaml](../../../src/Alder.Avalonia/Themes/Tabs.axaml) | `Template #PART_SelectedContentHost2` | `Margin` | `{TemplateBinding Padding}` | — | — |
+| [Tabs.axaml](../../../src/Alder.Avalonia/Themes/Tabs.axaml) | `^:vertical` | `Padding` | `16,8,8,8` | — | — |
+| [Tabs.axaml](../../../src/Alder.Avalonia/Themes/Tabs.axaml) | `^:vertical` → `^ /template/ alder\|AlderButton#PART_ScrollPrevious` | `Margin` | `0,4,0,0` | — | — |
+| [Tabs.axaml](../../../src/Alder.Avalonia/Themes/Tabs.axaml) | `^:vertical` → `^ /template/ alder\|AlderButton#PART_ScrollNext` | `Margin` | `0,0,0,4` | — | — |
+| [Tabs.axaml](../../../src/Alder.Avalonia/Themes/Tabs.axaml) | `^:morphing:not(:compact)` | `MinHeight` | `336` | — | — |
+| [Tabs.axaml](../../../src/Alder.Avalonia/Themes/Tabs.axaml) | `^:morphing:not(:compact)` | `Padding` | `20,16,20,20` | — | — |
+| [Tabs.axaml](../../../src/Alder.Avalonia/Themes/Tabs.axaml) | `^:morphing:not(:compact)` | `IndicatorBrush` | `{DynamicResource AlderSurface}` | `White` | `#18181B` |
+| [Tabs.axaml](../../../src/Alder.Avalonia/Themes/Tabs.axaml) | `^:morphing:not(:compact)` | `PageTransition` | `AlderMorphingTabContentTransition` | — | — |
+| [Tabs.axaml](../../../src/Alder.Avalonia/Themes/Tabs.axaml) | `^:morphing:not(:compact)` → `^ /template/ Border#StripFrame` | `Background` | `Transparent` | — | — |
+| [Tabs.axaml](../../../src/Alder.Avalonia/Themes/Tabs.axaml) | `^:morphing:not(:compact)` → `^ /template/ Border#StripFrame` | `CornerRadius` | `0` | — | — |
+| [Tabs.axaml](../../../src/Alder.Avalonia/Themes/Tabs.axaml) | `^:morphing:not(:compact)` → `^ /template/ Border#StripFrame` | `Height` | `80` | — | — |
+| [Tabs.axaml](../../../src/Alder.Avalonia/Themes/Tabs.axaml) | `^:morphing:not(:compact)` → `^ /template/ alder\|AlderTabStrip#PART_TabStrip` | `Margin` | `0,24,0,0` | — | — |
+| [Tabs.axaml](../../../src/Alder.Avalonia/Themes/Tabs.axaml) | `^:morphing:not(:compact)` → `^ /template/ :is(ScrollViewer)#PART_TabScroller` | `Margin` | `16,0` | — | — |
+| [Tabs.axaml](../../../src/Alder.Avalonia/Themes/Tabs.axaml) | `^:morphing:not(:compact)` → `^ /template/ alder\|AlderButton#PART_ScrollPrevious, ^ /template/ alder\|AlderButton#PART_ScrollNext` | `Margin` | `0,16,0,0` | — | — |
+| [Tabs.axaml](../../../src/Alder.Avalonia/Themes/Tabs.axaml) | `^:morphing:not(:compact)` → `^ /template/ Border#TabContentViewport` | `Margin` | `16,0` | — | — |
+| [Tabs.axaml](../../../src/Alder.Avalonia/Themes/Tabs.axaml) | `^:morphing:not(:compact)` → `^ /template/ Border#TabContentViewport` | `CornerRadius` | `28` | — | — |
+| [Tabs.axaml](../../../src/Alder.Avalonia/Themes/Tabs.axaml) | `^:morphing` → `^[(alder\|AlderMotion.Reduced)=False] /template/ Grid#TabContentLayers` | `RenderTransform` | `none` | — | — |
+| [Tabs.axaml](../../../src/Alder.Avalonia/Themes/Tabs.axaml) | `^:morphing` → `^[(alder\|AlderMotion.Reduced)=False] /template/ Grid#TabContentLayers` | `Transitions` | `DoubleTransition Property=Opacity Duration=0:0:0.12 Easing=CubicEaseOut · TransformOperationsTransition Property=RenderTransform Duration=0:0:0.12 Easing=CubicEaseOut` | — | — |
+| [Tabs.axaml](../../../src/Alder.Avalonia/Themes/Tabs.axaml) | `^:morphing` → `^:closing-active-tab /template/ Grid#TabContentLayers` | `Opacity` | `0` | — | — |
+| [Tabs.axaml](../../../src/Alder.Avalonia/Themes/Tabs.axaml) | `^:morphing` → `^:closing-active-tab /template/ Grid#TabContentLayers` | `RenderTransform` | `translateY(-5px)` | — | — |
+| [Tabs.axaml](../../../src/Alder.Avalonia/Themes/Tabs.axaml) | `^:compact` | `Padding` | `16,12` | — | — |
+| [Tabs.axaml](../../../src/Alder.Avalonia/Themes/Tabs.axaml) | `^:compact` | `CornerRadius` | `10` | — | — |
+| [Tabs.axaml](../../../src/Alder.Avalonia/Themes/Tabs.axaml) | `^:compact` | `BorderThickness` | `1` | — | — |
+| [Tabs.axaml](../../../src/Alder.Avalonia/Themes/Tabs.axaml) | `^:compact` | `Background` | `{DynamicResource AlderCompactTabsHeaderBackground}` | `#E9E9EC` | `#202024` |
+| [Tabs.axaml](../../../src/Alder.Avalonia/Themes/Tabs.axaml) | `^:compact` | `IndicatorBrush` | `{DynamicResource AlderCompactTabsContentBackground}` | `#F1F1F3` | `#0C0C0F` |
+| [Tabs.axaml](../../../src/Alder.Avalonia/Themes/Tabs.axaml) | `^:compact` | `PageTransition` | `AlderMorphingTabContentTransition` | — | — |
+| [Tabs.axaml](../../../src/Alder.Avalonia/Themes/Tabs.axaml) | `^:compact` → `Template #StripFrame` | `Background` | `{TemplateBinding Background}` | — | — |
+| [Tabs.axaml](../../../src/Alder.Avalonia/Themes/Tabs.axaml) | `^:compact` → `Template #PART_TabStrip` | `Margin` | `5,4,5,0` | — | — |
+| [Tabs.axaml](../../../src/Alder.Avalonia/Themes/Tabs.axaml) | `^:compact` → `Template #CompactScrollButtons` | `Margin` | `1,0,2,0` | — | — |
+| [Tabs.axaml](../../../src/Alder.Avalonia/Themes/Tabs.axaml) | `^:compact` → `Template #CompactScrollButtons` | `Spacing` | `0` | — | — |
+| [Tabs.axaml](../../../src/Alder.Avalonia/Themes/Tabs.axaml) | `^:compact` → `Template #PART_SelectedContentHost` | `Margin` | `{TemplateBinding Padding}` | — | — |
+| [Tabs.axaml](../../../src/Alder.Avalonia/Themes/Tabs.axaml) | `^:compact` → `Template #PART_SelectedContentHost2` | `Margin` | `{TemplateBinding Padding}` | — | — |
+| [Tabs.axaml](../../../src/Alder.Avalonia/Themes/Tabs.axaml) | `^:compact` → `^ /template/ alder\|AlderButton#PART_ScrollPrevious, ^ /template/ alder\|AlderButton#PART_ScrollNext` | `Width` | `22` | — | — |
+| [Tabs.axaml](../../../src/Alder.Avalonia/Themes/Tabs.axaml) | `^:compact` → `^ /template/ alder\|AlderButton#PART_ScrollPrevious, ^ /template/ alder\|AlderButton#PART_ScrollNext` | `Height` | `24` | — | — |
+| [Tabs.axaml](../../../src/Alder.Avalonia/Themes/Tabs.axaml) | `^:compact` → `^ /template/ alder\|AlderButton#PART_ScrollPrevious, ^ /template/ alder\|AlderButton#PART_ScrollNext` | `MinHeight` | `0` | — | — |
+| [Tabs.axaml](../../../src/Alder.Avalonia/Themes/Tabs.axaml) | `^:compact` → `^ /template/ alder\|AlderButton#PART_ScrollPrevious, ^ /template/ alder\|AlderButton#PART_ScrollNext` | `MinWidth` | `0` | — | — |
+| [Tabs.axaml](../../../src/Alder.Avalonia/Themes/Tabs.axaml) | `^:compact` → `^ /template/ alder\|AlderButton#PART_ScrollPrevious, ^ /template/ alder\|AlderButton#PART_ScrollNext` | `Padding` | `4` | — | — |
+| [Tabs.axaml](../../../src/Alder.Avalonia/Themes/Tabs.axaml) | `^[Variant=Secondary]` | `Background` | `Transparent` | — | — |
+| [Tabs.axaml](../../../src/Alder.Avalonia/Themes/Tabs.axaml) | `^[Variant=Secondary]` | `CornerRadius` | `0` | — | — |
+| [Tabs.axaml](../../../src/Alder.Avalonia/Themes/Tabs.axaml) | `^[Variant=Secondary]` | `IndicatorBrush` | `{DynamicResource AlderAccent}` | `#0485F7` | `#0485F7` |
+| [Tabs.axaml](../../../src/Alder.Avalonia/Themes/Tabs.axaml) | `^[Variant=Secondary]` | `BorderThickness` | `0,0,0,1` | — | — |
+| [Tabs.axaml](../../../src/Alder.Avalonia/Themes/Tabs.axaml) | `^[Variant=Secondary]` → `^[TabStripPlacement=Left]` | `BorderThickness` | `1,0,0,0` | — | — |
+| [Tabs.axaml](../../../src/Alder.Avalonia/Themes/Tabs.axaml) | `^[Variant=Secondary]` → `^[TabStripPlacement=Right]` | `BorderThickness` | `0,0,1,0` | — | — |
+| [Tabs.axaml](../../../src/Alder.Avalonia/Themes/Tabs.axaml) | `^[Variant=Secondary]` → `^[TabStripPlacement=Bottom]` | `BorderThickness` | `0,1,0,0` | — | — |
+| [Tabs.axaml](../../../src/Alder.Avalonia/Themes/Tabs.axaml) | `^[Variant=Secondary]` → `^ /template/ alder\|AlderTabStrip#PART_TabStrip` | `Margin` | `0` | — | — |
+| [Tabs.axaml](../../../src/Alder.Avalonia/Themes/Tabs.axaml) | `^[Variant=Secondary]` → `^ /template/ Border#Indicator` | `CornerRadius` | `0` | — | — |
+| [Tabs.axaml](../../../src/Alder.Avalonia/Themes/Tabs.axaml) | `^[Variant=Secondary]` → `^ /template/ Border#Indicator` | `BoxShadow` | `none` | — | — |
+
+[Render a version-matched preview / 按实际版本构建预览](../appearance.md)
 
 ## Events / 事件
 

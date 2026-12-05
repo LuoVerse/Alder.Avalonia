@@ -26,8 +26,6 @@ A responsive navigation bar that can track a separate scroll surface.
 
 [主题](../../guides/theming.zh-CN.md) · [动效](../../guides/motion.zh-CN.md) · [反馈](../../guides/feedback.zh-CN.md) · [MVVM](../../guides/mvvm-integration.zh-CN.md)
 
-Theme source / 主题源码 · [AlderTheme.axaml](../../../src/Alder.Avalonia/Themes/AlderTheme.axaml) · [Navbar.axaml](../../../src/Alder.Avalonia/Themes/Navbar.axaml)
-
 ## Properties / 属性
 
 Defaults and binding modes come from Avalonia registration, before theme or style setters. A dash indicates no displayed registration value. / 默认值和绑定方向取自属性注册，主题和样式仍可能改变实际值。横线表示未列出注册值。
@@ -36,10 +34,18 @@ Defaults and binding modes come from Avalonia registration, before theme or styl
 | --- | --- | --- | --- | --- | --- |
 | `Actions` | `object?` | Read/write | `null` | `OneWay` | The auxiliary actions presented in the header. |
 | `AlwaysShowMenuToggle` | `bool` | Read/write | `false` | `OneWay` | Whether to keep the menu toggle available at full width. |
+| `Background` | `IBrush?` | Read/write | `null` | `OneWay` | — |
+| `BorderBrush` | `IBrush?` | Read/write | `null` | `OneWay` | — |
+| `BorderThickness` | `Thickness` | Read/write | — | `OneWay` | — |
 | `Brand` | `object?` | Read/write | `null` | `OneWay` | The branding content shown in the header. |
 | `CollapseWidth` | `double` | Read/write | `768` | `OneWay` | The width threshold below which compact navigation is used. |
+| `CornerRadius` | `CornerRadius` | Read/write | — | `OneWay` | — |
 | `CurrentRoute` | `string?` | Read/write | `null` | `TwoWay` | The route shared with items to determine their current state. |
 | `CurrentRoute` | `string` | Attached | `null` | `TwoWay` | Identifies the CurrentRoute Avalonia property. |
+| `FontFamily` | `FontFamily` | Read/write | — | `OneWay` | — |
+| `FontSize` | `double` | Read/write | `12` | `OneWay` | — |
+| `FontWeight` | `FontWeight` | Read/write | `Normal` | `OneWay` | Values / 取值 `Thin`, `ExtraLight`, `UltraLight`, `Light`, `SemiLight`, `Normal`, `Regular`, `Medium`, `DemiBold`, `SemiBold`, `Bold`, `ExtraBold`, `UltraBold`, `Black`, `Heavy`, `Solid`, `ExtraBlack`, `UltraBlack`. |
+| `Foreground` | `IBrush?` | Read/write | — | `OneWay` | — |
 | `HeaderBackdropBlurRadius` | `double` | Read/write | `0` | `OneWay` | The blur radius in DIPs behind the header. Zero disables the effect. |
 | `HeaderHeight` | `double` | Read/write | `64` | `OneWay` | The height reserved for the navigation header. |
 | `HeaderMaxWidth` | `double` | Read/write | `1024` | `OneWay` | The maximum width of the inner header region. |
@@ -50,7 +56,67 @@ Defaults and binding modes come from Avalonia registration, before theme or styl
 | `Menu` | `object?` | Read/write | `null` | `OneWay` | The content shown when the compact menu is open. |
 | `NavigateCommand` | `ICommand?` | Read/write | `null` | `OneWay` | The command notified of navigation from a navbar item. Command argument / 命令参数 `string`. |
 | `Navigation` | `object?` | Read/write | `null` | `OneWay` | The primary navigation content presented at full header width. |
+| `Padding` | `Thickness` | Read/write | — | `OneWay` | — |
 | `Position` | [`AlderNavbarPosition`](../enums.md#aldernavbarposition) | Read/write | `Sticky` | `OneWay` | Sticky and floating bars stay at the top of an enclosing scroll viewer. Floating adds inset chrome. Values / 取值 `Sticky`, `Static`, `Floating`. |
 | `ScrollHost` | `ScrollViewer?` | Read/write | `null` | `OneWay` | The scroll viewer monitored for header visibility changes. |
 | `ShouldBlockScroll` | `bool` | Read/write | `true` | `OneWay` | Whether an open compact menu prevents scrolling the accompanying content. |
 | `Size` | [`AlderSize`](../enums.md#aldersize) | Read/write | `Medium` | `OneWay` | The size preset used for the control. Values / 取值 `Small`, `Medium`, `Large`. |
+
+## Appearance and motion / 外观与动效
+
+Theme source / 主题源码 · [AlderTheme.axaml](../../../src/Alder.Avalonia/Themes/AlderTheme.axaml) · [Navbar.axaml](../../../src/Alder.Avalonia/Themes/Navbar.axaml)
+
+Implementation / 控件实现 · [AlderNavbar.cs](../../../src/Alder.Avalonia/Controls/Navigation/AlderNavbar.cs)
+
+The declarations below are theme inputs. Selectors identify variants, states, or template parts. Light and Dark show resolvable resource literals. / 下表为主题声明，选择器对应变体、交互状态或模板部件，深浅主题列给出可追溯的资源值。
+
+| Source / 来源 | Scope / 范围 | Property / 属性 | Declaration / 声明 | Light | Dark |
+| --- | --- | --- | --- | --- | --- |
+| [AlderTheme.axaml](../../../src/Alder.Avalonia/Themes/AlderTheme.axaml) | `alder\|AlderNavbar:backdrop-blur alder\|AlderNavbarItem[IsMenuItem=False]:not(:current):not(:pointerover)` | `Foreground` | `{DynamicResource AlderNavbarBackdropItemInk}` | `#45454F` | `#B7B7BE` |
+| [AlderTheme.axaml](../../../src/Alder.Avalonia/Themes/AlderTheme.axaml) | `alder\|AlderNavbar[Size=Small] alder\|AlderNavbarItem[IsMenuItem=False]` | `FontSize` | `12` | — | — |
+| [AlderTheme.axaml](../../../src/Alder.Avalonia/Themes/AlderTheme.axaml) | `alder\|AlderNavbar[Size=Small] alder\|AlderNavbarItem[IsMenuItem=False]` | `MinHeight` | `28` | — | — |
+| [AlderTheme.axaml](../../../src/Alder.Avalonia/Themes/AlderTheme.axaml) | `alder\|AlderNavbar[Size=Small] alder\|AlderNavbarItem[IsMenuItem=False]` | `Padding` | `7,3` | — | — |
+| [Navbar.axaml](../../../src/Alder.Avalonia/Themes/Navbar.axaml) | Theme / 主题 | `Background` | `{DynamicResource AlderNavbarBackground}` | `#F5F5F5` | `#060607` |
+| [Navbar.axaml](../../../src/Alder.Avalonia/Themes/Navbar.axaml) | Theme / 主题 | `Foreground` | `{DynamicResource AlderInk}` | `#18181B` | `#FCFCFC` |
+| [Navbar.axaml](../../../src/Alder.Avalonia/Themes/Navbar.axaml) | Theme / 主题 | `BorderBrush` | `{DynamicResource AlderBorder}` | `#DDDEE0` | `#28282C` |
+| [Navbar.axaml](../../../src/Alder.Avalonia/Themes/Navbar.axaml) | Theme / 主题 | `Padding` | `24,0` | — | — |
+| [Navbar.axaml](../../../src/Alder.Avalonia/Themes/Navbar.axaml) | `Template #HeaderBackdrop` | `Opacity` | `{CompiledBinding #PART_Header.Opacity}` | — | — |
+| [Navbar.axaml](../../../src/Alder.Avalonia/Themes/Navbar.axaml) | `Template #HeaderBackdrop` | `RenderTransform` | `{CompiledBinding #PART_Header.RenderTransform}` | — | — |
+| [Navbar.axaml](../../../src/Alder.Avalonia/Themes/Navbar.axaml) | `Template #PART_HeaderBackdrop` | `CornerRadius` | `{TemplateBinding CornerRadius}` | — | — |
+| [Navbar.axaml](../../../src/Alder.Avalonia/Themes/Navbar.axaml) | `Template #PART_Header` | `Background` | `{TemplateBinding Background}` | — | — |
+| [Navbar.axaml](../../../src/Alder.Avalonia/Themes/Navbar.axaml) | `Template #PART_Header` | `BorderBrush` | `{TemplateBinding BorderBrush}` | — | — |
+| [Navbar.axaml](../../../src/Alder.Avalonia/Themes/Navbar.axaml) | `Template #PART_Header` | `BorderThickness` | `{TemplateBinding BorderThickness}` | — | — |
+| [Navbar.axaml](../../../src/Alder.Avalonia/Themes/Navbar.axaml) | `Template #PART_Header` | `CornerRadius` | `{TemplateBinding CornerRadius}` | — | — |
+| [Navbar.axaml](../../../src/Alder.Avalonia/Themes/Navbar.axaml) | `Template #HeaderLayout` | `Height` | `{TemplateBinding HeaderHeight}` | — | — |
+| [Navbar.axaml](../../../src/Alder.Avalonia/Themes/Navbar.axaml) | `Template #Brand` | `FontWeight` | `SemiBold` | — | — |
+| [Navbar.axaml](../../../src/Alder.Avalonia/Themes/Navbar.axaml) | `Template #PART_Toggle` | `Padding` | `0` | — | — |
+| [Navbar.axaml](../../../src/Alder.Avalonia/Themes/Navbar.axaml) | `Template #PART_Toggle` | `Theme` | `{StaticResource AlderNavbarToggleTheme}` | — | — |
+| [Navbar.axaml](../../../src/Alder.Avalonia/Themes/Navbar.axaml) | `Template #MenuToggleGlyph` | `Height` | `16` | — | — |
+| [Navbar.axaml](../../../src/Alder.Avalonia/Themes/Navbar.axaml) | `Template #MenuToggleGlyph` | `Width` | `16` | — | — |
+| [Navbar.axaml](../../../src/Alder.Avalonia/Themes/Navbar.axaml) | `Template #MenuToggleTop` | `Background` | `{TemplateBinding Foreground}` | — | — |
+| [Navbar.axaml](../../../src/Alder.Avalonia/Themes/Navbar.axaml) | `Template #MenuToggleTop` | `Height` | `1.5` | — | — |
+| [Navbar.axaml](../../../src/Alder.Avalonia/Themes/Navbar.axaml) | `Template #MenuToggleTop` | `Width` | `14` | — | — |
+| [Navbar.axaml](../../../src/Alder.Avalonia/Themes/Navbar.axaml) | `Template #MenuToggleBottom` | `Background` | `{TemplateBinding Foreground}` | — | — |
+| [Navbar.axaml](../../../src/Alder.Avalonia/Themes/Navbar.axaml) | `Template #MenuToggleBottom` | `Height` | `1.5` | — | — |
+| [Navbar.axaml](../../../src/Alder.Avalonia/Themes/Navbar.axaml) | `Template #MenuToggleBottom` | `Width` | `14` | — | — |
+| [Navbar.axaml](../../../src/Alder.Avalonia/Themes/Navbar.axaml) | `Template #MenuSurface` | `Background` | `{TemplateBinding Background}` | — | — |
+| [Navbar.axaml](../../../src/Alder.Avalonia/Themes/Navbar.axaml) | `Template #MenuSurface` | `Width` | `{CompiledBinding Bounds.Width, RelativeSource={RelativeSource TemplatedParent}}` | — | — |
+| [Navbar.axaml](../../../src/Alder.Avalonia/Themes/Navbar.axaml) | `Template #PART_MenuScroll` | `Padding` | `24,8,24,24` | — | — |
+| [Navbar.axaml](../../../src/Alder.Avalonia/Themes/Navbar.axaml) | `^[Size=Small]` | `Padding` | `14,0` | — | — |
+| [Navbar.axaml](../../../src/Alder.Avalonia/Themes/Navbar.axaml) | `^[Size=Small]` | `FontSize` | `12` | — | — |
+| [Navbar.axaml](../../../src/Alder.Avalonia/Themes/Navbar.axaml) | `^[Size=Small] /template/ Grid#MenuToggleGlyph` | `RenderTransform` | `scale(0.875)` | — | — |
+| [Navbar.axaml](../../../src/Alder.Avalonia/Themes/Navbar.axaml) | `^:backdrop-blur /template/ Border#PART_Header` | `Background` | `Transparent` | — | — |
+| [Navbar.axaml](../../../src/Alder.Avalonia/Themes/Navbar.axaml) | `^[Position=Floating]` | `Margin` | `8,6` | — | — |
+| [Navbar.axaml](../../../src/Alder.Avalonia/Themes/Navbar.axaml) | `^[Position=Floating]` | `CornerRadius` | `16` | — | — |
+| [Navbar.axaml](../../../src/Alder.Avalonia/Themes/Navbar.axaml) | `^[Position=Floating]` | `BorderThickness` | `1` | — | — |
+| [Navbar.axaml](../../../src/Alder.Avalonia/Themes/Navbar.axaml) | `^[Position=Floating]` → `^ /template/ Border#PART_Header` | `BoxShadow` | `{DynamicResource AlderFieldShadow}` | `0 2 4 0 #0A000000, 0 1 2 0 #0F000000, 0 0 1 0 #0F000000` | `0 3 7 0 #52000000, 0 1 4 0 #80303036` |
+| [Navbar.axaml](../../../src/Alder.Avalonia/Themes/Navbar.axaml) | `^:compact` | `Padding` | `12,0` | — | — |
+| [Navbar.axaml](../../../src/Alder.Avalonia/Themes/Navbar.axaml) | `^:scroll-hidden /template/ Border#PART_Header` | `Opacity` | `0` | — | — |
+| [Navbar.axaml](../../../src/Alder.Avalonia/Themes/Navbar.axaml) | `^ /template/ Border#MenuToggleTop` | `RenderTransform` | `translateY(-3.25px) rotate(0deg)` | — | — |
+| [Navbar.axaml](../../../src/Alder.Avalonia/Themes/Navbar.axaml) | `^ /template/ Border#MenuToggleBottom` | `RenderTransform` | `translateY(3.25px) rotate(0deg)` | — | — |
+| [Navbar.axaml](../../../src/Alder.Avalonia/Themes/Navbar.axaml) | `^[IsMenuOpen=True] /template/ Border#MenuToggleTop` | `RenderTransform` | `translateY(0px) rotate(45deg)` | — | — |
+| [Navbar.axaml](../../../src/Alder.Avalonia/Themes/Navbar.axaml) | `^[IsMenuOpen=True] /template/ Border#MenuToggleBottom` | `RenderTransform` | `translateY(0px) rotate(-45deg)` | — | — |
+| [Navbar.axaml](../../../src/Alder.Avalonia/Themes/Navbar.axaml) | `^[(alder\|AlderMotion.Reduced)=False] /template/ Border#MenuToggleTop,                      ^[(alder\|AlderMotion.Reduced)=False] /template/ Border#MenuToggleBottom` | `Transitions` | `TransformOperationsTransition Property=RenderTransform Duration=0:0:0.15 Easing=0.25,0.1,0.25,1` | — | — |
+| [Navbar.axaml](../../../src/Alder.Avalonia/Themes/Navbar.axaml) | `^[(alder\|AlderMotion.Reduced)=False] /template/ Border#PART_Header` | `Transitions` | `DoubleTransition Property=Opacity Duration=0:0:0.18` | — | — |
+
+[Render a version-matched preview / 按实际版本构建预览](../appearance.md)

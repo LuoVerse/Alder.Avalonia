@@ -32,7 +32,7 @@
                      SelectedKeys="{CompiledBinding SelectedKeys, Mode=TwoWay}"
                      SortDescriptor="{CompiledBinding Sort, Mode=TwoWay}">
   <alder:AlderDataGrid.Columns>
-    <alder:AlderTableColumn Key="title" Header="任务" Width="*"
+    <alder:AlderTableColumn Key="title" Header="任务" Width="Auto"
                             CanSort="True" SortComparison="{CompiledBinding ByTitle}">
       <alder:AlderTableColumn.CellTemplate>
         <DataTemplate x:DataType="local:TaskRow">
@@ -55,6 +55,16 @@
 | 从上次状态继续 | 保存选中和展开项的业务 ID，以及排序的列 `ColumnKey` 和 `Direction`。恢复时保留 ID 的原始类型，例如整数键恢复为整数。丢弃失效列和已删除的项 |
 
 为网格提供有限高度，例如放在 `Grid` 的星号行中，让网格内部滚动。`VisibleRowCount` 统计的是当前展开后展平视图中的总行数。验证虚拟化时，应在有限视口内检查实际生成的行容器。[Table 示例](../../samples/Alder.Avalonia.Gallery/Views/TableExample.axaml) · [Data Grid 示例](../../samples/Alder.Avalonia.Gallery/Views/DataGridExample.axaml) · [Data Grid ViewModel](../../samples/Alder.Avalonia.Gallery/ViewModels/DataGridViewModel.cs)
+
+### 列宽与对齐
+
+设置 `Width="Auto"`，列宽取可见表头与已测量行内容中所需的最大宽度，并应用 `MinWidth` 和 `MaxWidth`。仍可指定固定宽度，也可用默认星号宽度。Auto 和星号列混用时，星号列分配剩余空间。列总宽超过视口时，横向滚动即可查看。Auto 表头、行以及 DataGrid 的固定列使用同一个像素对齐后的滚动偏移。
+
+行虚拟化开启时，每次测量已生成的行都会覆盖横向视口外的 Auto 列。纵向滚动遇到更宽的行内容时会自动扩列。表头和普通单元格默认居中，两侧各留 6 DIP，可通过 `HorizontalContentAlignment` 覆盖。两种控件的固定行高普通单元格上下各留 7 DIP。`ActualWidth` 记录实际列宽，`Width` 保留配置值。
+
+设置固定 `RowHeight` 时，可滚动表格会在原位复用行容器，减少快速纵向滚动时的布局开销。自动行高与直接提供 `TableViewRow` 容器的集合使用原生列表面板。分页时，用 ViewModel 中同一个页码驱动 `AlderPagination.CurrentPage` 和表格的 `ItemsSource`。[分页器](navigation-and-actions.zh-CN.md)
+
+[列 API](../components/generated/alder-table-column.api.md)
 
 ## 键盘进入网格与窄窗详情
 
@@ -100,6 +110,8 @@ static bool FocusFirstGridRow(AlderDataGrid grid)
 [列与卡片模板](../../samples/Alder.Avalonia.Gallery/Views/KanbanExample.axaml) · [同列和跨列移动代码](../../samples/Alder.Avalonia.Gallery/ViewModels/KanbanViewModel.cs)
 
 ## File Tree
+
+当前源码的默认主题在相邻可见节点行之间留出 3 DIP，包括文件夹与第一个子节点之间。通过 `AlderFileTree.GuideLines` 可控制竖向缩进引导线。[File Tree API](../components/generated/alder-file-tree.api.md)
 
 ```csharp
 using Alder.Avalonia.Controls;
@@ -157,6 +169,28 @@ var map = new AlderMap
 ```
 
 上面的代码只提供一个点位。实际显示道路和边界时，从应用加载对应地理图层。用 `FlyTo(center, zoom)` 实现从结果列表定位。用户偏好可保存 `Center`、`Zoom` 与 `Bearing`。点位详情在应用中保存自己的 ID，加载后将 ID 对应到当前 `Markers` 的对象，再设置 `SelectedMarker`。[地图图层和定位示例](../../samples/Alder.Avalonia.Gallery/Views/MapExample.axaml) · [Map ViewModel](../../samples/Alder.Avalonia.Gallery/ViewModels/MapViewModel.cs)
+
+## 标签
+
+`AlderTag.Color` 接受 Neutral、Success、Info、Warning、Error 等语义色，也接受 Avalonia 十六进制色值。C# 可直接赋值 `TagColorPreset` 或 `Avalonia.Media.Color`，也可用 `TagColor.Parse` 解析字符串。颜色需要随数据变化时可绑定 `Color`。
+
+`Variant="Solid"` 使用实底和 1 DIP 细边，自定义色值直接用作底色。`Filled` 使用低强度填充，`Outlined` 使用透明底和 1 DIP 描边。Default 指定颜色时使用浅底。Surface 指定颜色时保留主题表面，并显示有色描边。Solid、Filled、Outlined 未指定颜色时使用 Neutral。语义色跟随当前主题。彩色标签选中后保留底色并显示内侧选中环，键盘焦点环位于外沿。
+
+| `Size` | 最小高度 | 文字 | 前置图标 | 移除叉号 | 移除点击区宽度 |
+| --- | --- | --- | --- | --- | --- |
+| Small | 20 DIP | 11 DIP | 10 DIP | 6 DIP | 20 DIP |
+| Medium（默认） | 24 DIP | 12 DIP | 12 DIP | 8 DIP | 24 DIP |
+| Large | 32 DIP | 14 DIP | 16 DIP | 10 DIP | 28 DIP |
+
+标签组为子项提供 `Color`、`Variant` 和 `Size` 默认值，子项可以分别覆盖。绑定 `IsRemovable` 后，可处理 `RemoveRequested`，也可绑定 `AlderTagGroup.RemoveCommand` 来更新集合。自定义内容可继承标签文字样式，也可以显式指定字号。
+
+```axaml
+<alder:AlderTag Color="Success" Variant="Solid" Size="Small"
+                Content="已通过" Icon="{StaticResource AlderIconCheckCircle}" />
+<alder:AlderTag Color="#356C62" Variant="Outlined" Content="设计" />
+```
+
+[标签 API](../components/generated/alder-tag.api.md) · [Gallery 示例](../components/examples/tag.md)
 
 ## 其他数据展示
 

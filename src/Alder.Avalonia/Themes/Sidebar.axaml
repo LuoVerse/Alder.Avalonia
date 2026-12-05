@@ -7,9 +7,23 @@
   <ResourceDictionary.ThemeDictionaries>
     <ResourceDictionary x:Key="Light">
       <SolidColorBrush x:Key="AlderSidebarGuide" Color="#1A18181B" />
+      <LinearGradientBrush x:Key="AlderSidebarSelectionFill" StartPoint="0%,0%" EndPoint="100%,0%">
+        <GradientStop Offset="0" Color="#E1EDFC" /><GradientStop Offset="1" Color="#E9F2FE" />
+      </LinearGradientBrush>
+      <LinearGradientBrush x:Key="AlderSidebarSelectionEdge" StartPoint="0,0" EndPoint="30,0">
+        <GradientStop Offset="0" Color="#E33F87D9" /><GradientStop Offset="1" Color="#1983A9DD" />
+      </LinearGradientBrush>
+      <SolidColorBrush x:Key="AlderSidebarSelectedInk" Color="#143D69" />
     </ResourceDictionary>
     <ResourceDictionary x:Key="Dark">
       <SolidColorBrush x:Key="AlderSidebarGuide" Color="#1AFCFCFC" />
+      <LinearGradientBrush x:Key="AlderSidebarSelectionFill" StartPoint="0%,0%" EndPoint="100%,0%">
+        <GradientStop Offset="0" Color="#40546B" /><GradientStop Offset="1" Color="#3C4C5E" />
+      </LinearGradientBrush>
+      <LinearGradientBrush x:Key="AlderSidebarSelectionEdge" StartPoint="0,0" EndPoint="30,0">
+        <GradientStop Offset="0" Color="#E399C9FF" /><GradientStop Offset="1" Color="#1991B1DF" />
+      </LinearGradientBrush>
+      <SolidColorBrush x:Key="AlderSidebarSelectedInk" Color="#F2F7FF" />
     </ResourceDictionary>
   </ResourceDictionary.ThemeDictionaries>
 
@@ -82,8 +96,8 @@
             <Grid RowDefinitions="Auto,Auto,*,Auto">
               <Border Name="PART_Header" Padding="16,16,16,8" MinHeight="64"
                       IsVisible="{TemplateBinding Header, Converter={x:Static conv:ObjectConverters.IsNotNull}}">
-                <DockPanel Name="HeaderLayout" VerticalAlignment="Center">
-                  <ContentPresenter Name="PART_HeaderIcon" DockPanel.Dock="Left" Content="{TemplateBinding HeaderIcon}"
+                <alder:AlderSidebarRowContent Name="HeaderLayout" ClipToBounds="True" VerticalAlignment="Center">
+                  <ContentPresenter Name="PART_HeaderIcon" Content="{TemplateBinding HeaderIcon}"
                                     ContentTemplate="{TemplateBinding HeaderIconTemplate}" VerticalContentAlignment="Center"
                                     IsVisible="{TemplateBinding HeaderIcon, Converter={x:Static conv:ObjectConverters.IsNotNull}}">
                     <ContentPresenter.DataTemplates>
@@ -95,7 +109,7 @@
                   <ContentPresenter Name="PART_HeaderPresenter" Content="{TemplateBinding Header}" ContentTemplate="{TemplateBinding HeaderTemplate}"
                                     VerticalContentAlignment="Center"
                                     IsVisible="{TemplateBinding Header, Converter={x:Static conv:ObjectConverters.IsNotNull}}" />
-                </DockPanel>
+                </alder:AlderSidebarRowContent>
               </Border>
               <alder:AlderButton Name="PART_Search" Grid.Row="1" Theme="{StaticResource AlderSidebarSearchButtonTheme}"
                                  Size="Small" Variant="Outline" FontSize="13" Height="32" CornerRadius="10" Margin="12,0,12,8"
@@ -116,9 +130,13 @@
               </alder:AlderButton>
               <alder:AlderScrollShadow Grid.Row="2" HideScrollBar="True" ShadowSize="24" Focusable="False"
                                        Background="Transparent" HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto">
-                <ContentPresenter Name="PART_ContentPresenter" Content="{TemplateBinding Content}" ContentTemplate="{TemplateBinding ContentTemplate}"
-                                  HorizontalContentAlignment="{TemplateBinding HorizontalContentAlignment}"
-                                  VerticalContentAlignment="{TemplateBinding VerticalContentAlignment}" Padding="12,0" />
+                <alder:AlderSidebarTrack Name="PART_SelectionTrack" ClipToBounds="True">
+                  <Border Name="PART_SelectionMarker" IsHitTestVisible="False" IsVisible="False" CornerRadius="12"
+                          Background="{DynamicResource AlderSidebarSelectionFill}" BorderBrush="{DynamicResource AlderSidebarSelectionEdge}" BorderThickness="1" />
+                  <ContentPresenter Name="PART_ContentPresenter" Content="{TemplateBinding Content}" ContentTemplate="{TemplateBinding ContentTemplate}"
+                                    HorizontalContentAlignment="{TemplateBinding HorizontalContentAlignment}"
+                                    VerticalContentAlignment="{TemplateBinding VerticalContentAlignment}" Padding="12,0" />
+                </alder:AlderSidebarTrack>
               </alder:AlderScrollShadow>
               <ContentPresenter Name="PART_Footer" Grid.Row="3" Content="{TemplateBinding Footer}" ContentTemplate="{TemplateBinding FooterTemplate}"
                                 Padding="12,8,12,16"
@@ -158,19 +176,27 @@
       <Setter Property="IsVisible" Value="True" />
     </Style>
     <Style Selector="^:has-header-icon /template/ ContentPresenter#PART_HeaderPresenter">
-      <Setter Property="Margin" Value="8,0,0,0" />
       <Setter Property="FontWeight" Value="SemiBold" />
     </Style>
+    <Style Selector="^[(alder|AlderMotion.Reduced)=False] /template/ ContentPresenter#PART_HeaderPresenter">
+      <Setter Property="Transitions">
+        <Transitions>
+          <DoubleTransition Property="Opacity" Duration="0:0:0.16" Easing="0.25,0.1,0.25,1" />
+          <TransformOperationsTransition Property="RenderTransform" Duration="0:0:0.2" />
+        </Transitions>
+      </Setter>
+    </Style>
     <Style Selector="^:has-header-icon[(alder|AlderSidebar.Rail)=True] /template/ ContentPresenter#PART_HeaderPresenter">
-      <Setter Property="IsVisible" Value="False" />
+      <Setter Property="Opacity" Value="0" /><Setter Property="RenderTransform" Value="translateX(-8px)" />
+      <Setter Property="IsHitTestVisible" Value="False" />
     </Style>
     <Style Selector="^[(alder|AlderSidebar.Rail)=True]">
       <Setter Property="Width" Value="48" />
+      <Style Selector="^:has-header-icon[(alder|AlderMotion.Reduced)=True] /template/ ContentPresenter#PART_HeaderPresenter">
+        <Setter Property="IsVisible" Value="False" />
+      </Style>
       <Style Selector="^ /template/ Border#PART_Header">
         <Setter Property="Padding" Value="0,16,0,8" />
-      </Style>
-      <Style Selector="^ /template/ DockPanel#HeaderLayout">
-        <Setter Property="HorizontalAlignment" Value="Center" />
       </Style>
       <Style Selector="^ /template/ ContentPresenter#PART_Footer">
         <Setter Property="Padding" Value="0,8,0,16" /><Setter Property="HorizontalContentAlignment" Value="Center" />
@@ -189,6 +215,16 @@
     <Style Selector="^[(alder|AlderMotion.Reduced)=False]:not(:hosted)">
       <Setter Property="Transitions">
         <Transitions><DoubleTransition Property="Width" Duration="0:0:0.2" Easing="0.25,0.1,0.25,1" /></Transitions>
+      </Setter>
+    </Style>
+    <Style Selector="^[(alder|AlderMotion.Reduced)=False] /template/ Border#PART_Header">
+      <Setter Property="Transitions">
+        <Transitions><ThicknessTransition Property="Padding" Duration="0:0:0.2" Easing="0.25,0.1,0.25,1" /></Transitions>
+      </Setter>
+    </Style>
+    <Style Selector="^[(alder|AlderMotion.Reduced)=False] /template/ ContentPresenter#PART_ContentPresenter">
+      <Setter Property="Transitions">
+        <Transitions><ThicknessTransition Property="Padding" Duration="0:0:0.2" Easing="0.25,0.1,0.25,1" /></Transitions>
       </Setter>
     </Style>
     <Style Selector="^:hosted">
@@ -210,6 +246,9 @@
         </StackPanel>
       </ControlTemplate>
     </Setter>
+    <Style Selector="^:has-header[(alder|AlderSidebar.Rail)=False] /template/ ContentPresenter#PART_ContentPresenter">
+      <Setter Property="Margin" Value="8,0,0,0" />
+    </Style>
     <Style Selector="^[(alder|AlderSidebar.Rail)=True] /template/ ContentPresenter#GroupLabel">
       <Setter Property="IsVisible" Value="False" />
     </Style>
@@ -237,38 +276,42 @@
     <Setter Property="Focusable" Value="True" />
     <Setter Property="FocusAdorner" Value="{x:Null}" />
     <Setter Property="Margin" Value="0,1" />
-    <Setter Property="CornerRadius" Value="16" />
+    <Setter Property="CornerRadius" Value="12" />
     <Setter Property="RailToolTip" Value="{Binding Header, RelativeSource={RelativeSource Self}}" />
     <Setter Property="ItemsPanel"><ItemsPanelTemplate><alder:AlderNavigationPanel /></ItemsPanelTemplate></Setter>
     <Setter Property="Template">
       <ControlTemplate>
         <StackPanel>
+          <alder:AlderSidebarRowFrame RailSize="{DynamicResource AlderSidebarRailRowSize}">
           <Border Name="RowSurface" Background="Transparent" CornerRadius="{TemplateBinding CornerRadius}">
             <Grid ColumnDefinitions="*,Auto">
               <alder:AlderButton Name="PART_Row" Theme="{StaticResource AlderSidebarRowButtonTheme}" CornerRadius="{TemplateBinding CornerRadius}">
                 <alder:AlderButton.Feedback>
                   <alder:AlderPressableFeedback Effects="SpringScale" ScaleTarget="{Binding #RowSurface}" />
                 </alder:AlderButton.Feedback>
-                <Grid Name="RowContent" ColumnDefinitions="Auto,*,Auto,Auto" ColumnSpacing="12">
+                <alder:AlderSidebarRowContent Name="RowContent" ClipToBounds="True">
                   <Panel Width="20" Height="20" VerticalAlignment="Center"
                          IsVisible="{TemplateBinding Icon, Converter={x:Static conv:ObjectConverters.IsNotNull}}">
                     <alder:AlderIconPresenter Name="RowIcon" Width="16" Height="16" Content="{TemplateBinding Icon}" Foreground="{DynamicResource AlderMuted}"
                               HorizontalAlignment="Center" VerticalAlignment="Center" />
                   </Panel>
-                  <ContentPresenter Name="Label" Grid.Column="1" Content="{TemplateBinding Header}" ContentTemplate="{TemplateBinding HeaderTemplate}"
+                  <ContentPresenter Name="Label" Content="{TemplateBinding Header}" ContentTemplate="{TemplateBinding HeaderTemplate}"
                                     VerticalAlignment="Center" TextBlock.TextTrimming="CharacterEllipsis" />
-                  <ContentPresenter Name="Badge" Grid.Column="2" Content="{TemplateBinding Badge}" ContentTemplate="{TemplateBinding BadgeTemplate}" VerticalAlignment="Center"
+                  <ContentPresenter Name="Badge" Content="{TemplateBinding Badge}" ContentTemplate="{TemplateBinding BadgeTemplate}" VerticalAlignment="Center"
                                     Foreground="{DynamicResource AlderMuted}" FontSize="11"
                                     IsVisible="{TemplateBinding Badge, Converter={x:Static conv:ObjectConverters.IsNotNull}}" />
-                  <alder:AlderPathIcon Name="Chevron" Grid.Column="3" Width="12" Height="12" Data="{StaticResource AlderIconChevronRight}" IsVisible="False"
+                  <alder:AlderPathIcon Name="Chevron" Width="12" Height="12" Data="{StaticResource AlderIconChevronRight}" IsVisible="False"
                             Foreground="{DynamicResource AlderMuted}" IsHitTestVisible="False" />
-                </Grid>
+                </alder:AlderSidebarRowContent>
               </alder:AlderButton>
               <ContentPresenter Name="Actions" Grid.Column="1" Content="{TemplateBinding Actions}" VerticalAlignment="Center"
                                 Opacity="0" IsHitTestVisible="False" IsEnabled="False"
                                 IsVisible="{TemplateBinding Actions, Converter={x:Static conv:ObjectConverters.IsNotNull}}" />
+              <Border Name="KeyboardFocusRing" Grid.ColumnSpan="2" IsVisible="False" IsHitTestVisible="False"
+                      CornerRadius="{TemplateBinding CornerRadius}" BorderBrush="{DynamicResource AlderAccent}" BorderThickness="1" />
             </Grid>
           </Border>
+          </alder:AlderSidebarRowFrame>
           <alder:AlderAccordionPanel Name="Submenu" ClipToBounds="True" IsEnabled="False" IsHitTestVisible="False">
             <Grid Margin="0,1,0,0">
               <Border Name="Guide" Width="1" Margin="8,0,0,2" HorizontalAlignment="Left" Background="{DynamicResource AlderSidebarGuide}" />
@@ -278,15 +321,36 @@
         </StackPanel>
       </ControlTemplate>
     </Setter>
-    <Style Selector="^:selected /template/ Border#RowSurface">
-      <Setter Property="Background" Value="{DynamicResource AlderNeutral}" />
+    <Style Selector="^:selected:not(:tracked-selection) /template/ Border#RowSurface">
+      <Setter Property="Background" Value="{DynamicResource AlderSidebarSelectionFill}" />
+      <Setter Property="BorderBrush" Value="{DynamicResource AlderSidebarSelectionEdge}" />
+      <Setter Property="BorderThickness" Value="1" />
     </Style>
-    <Style Selector="^ /template/ :is(Button)#PART_Row:pointerover"><Setter Property="Background" Value="{DynamicResource AlderNeutral}" /></Style>
-    <Style Selector="^:selected"><Setter Property="FontWeight" Value="Medium" /></Style>
-    <Style Selector="^:selected /template/ alder|AlderIconPresenter#RowIcon">
-      <Setter Property="Foreground" Value="{DynamicResource AlderInk}" />
+    <Style Selector="^:not(:selected):not(:current-row) /template/ Border#RowSurface:pointerover,
+                     ^:not(:selected):not(:current-row):focus-visible /template/ Border#RowSurface">
+      <Setter Property="Background" Value="{DynamicResource AlderNeutralHover}" />
     </Style>
-    <Style Selector="^:focus-visible:not(:disabled) /template/ Border#RowSurface"><Setter Property="Background" Value="{DynamicResource AlderNeutralHover}" /></Style>
+    <Style Selector="^:focus-visible:not(:disabled) /template/ Border#KeyboardFocusRing">
+      <Setter Property="IsVisible" Value="True" />
+    </Style>
+    <Style Selector="^:selected, ^:current-row">
+      <Setter Property="FontWeight" Value="Medium" />
+      <Setter Property="Foreground" Value="{DynamicResource AlderSidebarSelectedInk}" />
+    </Style>
+    <Style Selector="^:selected /template/ alder|AlderIconPresenter#RowIcon, ^:current-row /template/ alder|AlderIconPresenter#RowIcon">
+      <Setter Property="Foreground" Value="{DynamicResource AlderSidebarSelectedInk}" />
+    </Style>
+    <Style Selector="^[(alder|AlderMotion.Reduced)=False] /template/ Border#RowSurface">
+      <Setter Property="Transitions"><Transitions><BrushTransition Property="Background" Duration="0:0:0.125" /></Transitions></Setter>
+    </Style>
+    <Style Selector="^[(alder|AlderMotion.Reduced)=False] /template/ ContentPresenter#Label">
+      <Setter Property="Transitions">
+        <Transitions>
+          <DoubleTransition Property="Opacity" Duration="0:0:0.16" Easing="0.25,0.1,0.25,1" />
+          <TransformOperationsTransition Property="RenderTransform" Duration="0:0:0.18" />
+        </Transitions>
+      </Setter>
+    </Style>
     <Style Selector="^:disabled"><Setter Property="Opacity" Value="0.5" /></Style>
     <Style Selector="^:not(:empty) /template/ :is(PathIcon)#Chevron"><Setter Property="IsVisible" Value="True" /></Style>
     <Style Selector="^[IsExpanded=True] /template/ :is(PathIcon)#Chevron"><Setter Property="RenderTransform" Value="rotate(90deg)" /></Style>
@@ -295,7 +359,7 @@
     </Style>
     <Style Selector="^[(alder|AlderMotion.Reduced)=False] /template/ alder|AlderAccordionPanel#Submenu">
       <Setter Property="Transitions">
-        <Transitions><DoubleTransition Property="Progress" Duration="0:0:0.2" Easing="0.25,0.1,0.25,1" /></Transitions>
+        <Transitions><DoubleTransition Property="Progress" Duration="0:0:0.28" Easing="0.25,0.1,0.25,1" /></Transitions>
       </Setter>
     </Style>
     <Style Selector="^[(alder|AlderMotion.Reduced)=False] /template/ :is(PathIcon)#Chevron">
@@ -315,20 +379,25 @@
       <Setter Property="MinHeight" Value="30" /><Setter Property="Padding" Value="8,4" />
     </Style>
     <Style Selector="^[(alder|AlderSidebar.Rail)=True]">
-      <Style Selector="^ /template/ Border#RowSurface">
-        <Setter Property="Width" Value="{DynamicResource AlderSidebarRailRowSize}" />
-        <Setter Property="HorizontalAlignment" Value="Center" />
-      </Style>
-      <Style Selector="^ /template/ Grid#RowContent"><Setter Property="ColumnSpacing" Value="0" /></Style>
+      <Setter Property="CornerRadius" Value="8" />
       <Style Selector="^ /template/ :is(PathIcon)#Chevron, ^ /template/ ContentPresenter#Badge, ^ /template/ ContentPresenter#Actions">
         <Setter Property="IsVisible" Value="False" />
       </Style>
-      <Style Selector="^:has-icon /template/ ContentPresenter#Label"><Setter Property="IsVisible" Value="False" /></Style>
+      <Style Selector="^:has-icon /template/ ContentPresenter#Label">
+        <Setter Property="Opacity" Value="0" /><Setter Property="RenderTransform" Value="translateX(-8px)" />
+        <Setter Property="IsHitTestVisible" Value="False" />
+      </Style>
+      <Style Selector="^:has-icon[(alder|AlderMotion.Reduced)=True] /template/ ContentPresenter#Label">
+        <Setter Property="IsVisible" Value="False" />
+      </Style>
       <Style Selector="^ /template/ :is(Button)#PART_Row">
-        <Setter Property="HorizontalContentAlignment" Value="Center" /><Setter Property="Padding" Value="0" />
+        <Setter Property="Padding" Value="8,6" />
         <Setter Property="MinHeight" Value="{DynamicResource AlderSidebarRailRowSize}" />
         <Setter Property="alder:AlderToolTip.Tip" Value="{TemplateBinding RailToolTip}" />
       </Style>
+    </Style>
+    <Style Selector="^:rail-menu-open /template/ :is(Button)#PART_Row">
+      <Setter Property="alder:AlderToolTip.Tip" Value="{x:Null}" />
     </Style>
   </ControlTheme>
 
@@ -338,8 +407,22 @@
     <Setter Property="KeyboardNavigation.TabNavigation" Value="Once" />
     <Setter Property="Template">
       <ControlTemplate>
-        <ItemsPresenter Name="PART_ItemsPresenter" ItemsPanel="{TemplateBinding ItemsPanel}" />
+        <alder:AlderSidebarTrack Name="PART_SelectionTrack" ClipToBounds="True">
+          <Border Name="PART_SelectionMarker" IsHitTestVisible="False" IsVisible="False" CornerRadius="12"
+                  Background="{DynamicResource AlderSidebarSelectionFill}" BorderBrush="{DynamicResource AlderSidebarSelectionEdge}" BorderThickness="1" />
+          <ItemsPresenter Name="PART_ItemsPresenter" ItemsPanel="{TemplateBinding ItemsPanel}" />
+        </alder:AlderSidebarTrack>
       </ControlTemplate>
     </Setter>
+  </ControlTheme>
+
+  <ControlTheme x:Key="AlderSidebarFlyoutTheme" TargetType="MenuFlyoutPresenter" BasedOn="{StaticResource AlderDropdownPresenterTheme}">
+    <Setter Property="MinWidth" Value="164" />
+    <Setter Property="MaxWidth" Value="300" />
+  </ControlTheme>
+  <ControlTheme x:Key="AlderSidebarFlyoutItemTheme" TargetType="alder:AlderMenuItem" BasedOn="{StaticResource {x:Type alder:AlderMenuItem}}">
+    <Style Selector="^.sidebar-current /template/ Border#PART_LayoutRoot">
+      <Setter Property="Background" Value="{DynamicResource AlderSidebarSelectionFill}" />
+    </Style>
   </ControlTheme>
 </ResourceDictionary>

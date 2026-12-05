@@ -30,10 +30,12 @@ Defaults are the registered values before themes, styles, or bindings override t
 | `MaxDropDownHeight` | `double` | `PositiveInfinity` | Set a maximum for long lists; window constraints still apply. |
 | `Label` / `Description` / `ErrorText` | `string?` | `null` | Use field context and a readable error when applicable. |
 
+In the current source, a primary `AlderSelect` inside a default Card uses the Card field fill for its trigger. The option list uses the regular popup surface. [Forms in cards](../guides/forms.md#forms-in-cards)
+
 ## Verify
 
 Test pointer and keyboard selection, dismissal, focus restoration, long option labels, and the closed selection template in both themes.
 
 [AXAML](../../samples/Alder.Avalonia.Scenarios/Views/WorkItemsView.axaml) · [ViewModel](../../samples/Alder.Avalonia.Scenarios/ViewModels/WorkItemsViewModel.cs) · [Gallery](../../samples/Alder.Avalonia.Gallery/Views/SelectExample.axaml) · [API source](../../src/Alder.Avalonia/Controls/Pickers/AlderPicker.cs)
 
-[Complete properties, events and command arguments](generated/alder-select.api.md)
+[Complete properties, events and command arguments](generated/alder-select.api.md) · [Appearance and motion](generated/alder-select.api.md#appearance-and-motion--外观与动效)

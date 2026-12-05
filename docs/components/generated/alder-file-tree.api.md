@@ -6,6 +6,8 @@
 
 A selectable tree with folder indicators, optional indentation guides and command-driven moves.
 
+The default theme uses a 3-DIP gap between adjacent visible node rows.
+
 **Base type / 基类** `TreeView`
 
 ## Choose and integrate / 选型与接入
@@ -26,8 +28,6 @@ A selectable tree with folder indicators, optional indentation guides and comman
 
 [主题](../../guides/theming.zh-CN.md) · [动效](../../guides/motion.zh-CN.md) · [反馈](../../guides/feedback.zh-CN.md) · [MVVM](../../guides/mvvm-integration.zh-CN.md)
 
-Theme source / 主题源码 · [FileTree.axaml](../../../src/Alder.Avalonia/Themes/FileTree.axaml)
-
 [Typed templates and page commands](../../guides/template-bindings.md) · [模板类型与页面命令](../../guides/template-bindings.zh-CN.md)
 
 ## Properties / 属性
@@ -36,6 +36,14 @@ Defaults and binding modes come from Avalonia registration, before theme or styl
 
 | Property / 属性 | Type / 类型 | Access / 访问 | Default / 默认值 | Binding / 绑定 | Notes / 说明 |
 | --- | --- | --- | --- | --- | --- |
+| `Background` | `IBrush?` | Read/write | `null` | `OneWay` | — |
+| `BorderBrush` | `IBrush?` | Read/write | `null` | `OneWay` | — |
+| `BorderThickness` | `Thickness` | Read/write | — | `OneWay` | — |
+| `CornerRadius` | `CornerRadius` | Read/write | — | `OneWay` | — |
+| `FontFamily` | `FontFamily` | Read/write | — | `OneWay` | — |
+| `FontSize` | `double` | Read/write | `12` | `OneWay` | — |
+| `FontWeight` | `FontWeight` | Read/write | `Normal` | `OneWay` | Values / 取值 `Thin`, `ExtraLight`, `UltraLight`, `Light`, `SemiLight`, `Normal`, `Regular`, `Medium`, `DemiBold`, `SemiBold`, `Bold`, `ExtraBold`, `UltraBold`, `Black`, `Heavy`, `Solid`, `ExtraBlack`, `UltraBlack`. |
+| `Foreground` | `IBrush?` | Read/write | — | `OneWay` | — |
 | `GuideLines` | [`FileTreeGuideLines`](../enums.md#filetreeguidelines) | Read/write | `Always` | `OneWay` | When indentation guides are drawn for nested rows. Values / 取值 `Always`, `Hover`, `Hidden`. |
 | `IndicatorIcon` | `Geometry?` | Read/write | `null` | `OneWay` | The geometry for the node's expansion indicator. |
 | `ItemTemplate` | `IDataTemplate?` | Read/write | `null` | `OneWay` | With the built-in node model use `AlderFileTreeNode` and bind TreeDataTemplate.ItemsSource to Children. / 内置文件节点为 AlderFileTreeNode；层级模板的 ItemsSource 绑定 Children。 |
@@ -44,12 +52,31 @@ Defaults and binding modes come from Avalonia registration, before theme or styl
 | `ItemsSource` | `IEnumerable?` | Read/write | `null` | `OneWay` | — |
 | `MoveCommand` | `ICommand?` | Read/write | `null` | `OneWay` | The command that receives a node move request. Command argument / 命令参数 [`AlderFileTreeMove`](alder-file-tree-move.api.md). |
 | `MoveSelectionTogether` | `bool` | Read/write | `false` | `OneWay` | Pass all selected nodes to MoveCommand when a selected node is dragged. |
+| `Padding` | `Thickness` | Read/write | — | `OneWay` | — |
 | `SelectedItem` | `object?` | Read/write | — | `TwoWay` | — |
 | `SelectedItems` | `IList` | Read/write | — | `OneWay` | — |
 | `SelectionMode` | `SelectionMode` | Read/write | `Single` | `OneWay` | Values / 取值 `Single`, `Multiple`, `Toggle`, `AlwaysSelected`. |
 | `ShowIcons` | `bool` | Read/write | `false` | `OneWay` | Whether node icons are visible. |
 | `ShowSelectionCheckboxes` | `bool` | Read/write | `false` | `OneWay` | Whether rows expose a selection checkbox. |
 | `Size` | [`AlderSize`](../enums.md#aldersize) | Read/write | `Medium` | `OneWay` | The size preset used for the control. Values / 取值 `Small`, `Medium`, `Large`. |
+
+## Appearance and motion / 外观与动效
+
+Theme source / 主题源码 · [AlderTheme.axaml](../../../src/Alder.Avalonia/Themes/AlderTheme.axaml) · [FileTree.axaml](../../../src/Alder.Avalonia/Themes/FileTree.axaml)
+
+Implementation / 控件实现 · [AlderFileTree.cs](../../../src/Alder.Avalonia/Controls/DataDisplay/AlderFileTree.cs) · [AlderFileTreeDragPreview.cs](../../../src/Alder.Avalonia/Controls/DataDisplay/AlderFileTreeDragPreview.cs)
+
+[Visual behavior / 视觉行为](../appearance.md#aldersidebar-and-alderfiletree)
+
+The declarations below are theme inputs. Selectors identify variants, states, or template parts. Light and Dark show resolvable resource literals. / 下表为主题声明，选择器对应变体、交互状态或模板部件，深浅主题列给出可追溯的资源值。
+
+| Source / 来源 | Scope / 范围 | Property / 属性 | Declaration / 声明 | Light | Dark |
+| --- | --- | --- | --- | --- | --- |
+| [FileTree.axaml](../../../src/Alder.Avalonia/Themes/FileTree.axaml) | Theme / 主题 | `Padding` | `4` | — | — |
+| [FileTree.axaml](../../../src/Alder.Avalonia/Themes/FileTree.axaml) | `Template #Placeholder` | `Foreground` | `{DynamicResource AlderMuted}` | `#71717A` | `#9F9FA9` |
+| [FileTree.axaml](../../../src/Alder.Avalonia/Themes/FileTree.axaml) | `Template #Placeholder` | `Margin` | `12` | — | — |
+
+[Render a version-matched preview / 按实际版本构建预览](../appearance.md)
 
 ## Events / 事件
 

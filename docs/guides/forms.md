@@ -15,11 +15,26 @@ Bind editable fields two-way to ViewModel properties that raise change notificat
 | Slider, Cell Slider, Rating | Bind `Value` two-way, keep the application units, and restore the value within the same range. The basic Slider example uses Avalonia Slider with `AlderSliderTheme`. [Slider](../../samples/Alder.Avalonia.Gallery/Views/SliderExample.axaml) · [Cell Slider](../../samples/Alder.Avalonia.Gallery/Views/CellSliderExample.axaml) · [Rating](../../samples/Alder.Avalonia.Gallery/Views/RatingExample.axaml) |
 | Input OTP | Read the current code from `Text` and clear it according to the application's submission and timeout behavior. [Example](../../samples/Alder.Avalonia.Gallery/Views/InputOtpExample.axaml) |
 
+## Forms in cards
+
+Place primary `AlderInput` and `AlderSelect` controls in the content of a default `AlderCard`. The card paints one surface behind its header, body, and footer. Its Light and Dark fills are `#FBFBFB` and `#1D1D20`. The resting fields inside it use `#FFFFFF` and `#232325`, with the standard field borders and shadows. Cards with backdrop blur, standalone fields, Secondary fields, and Select popups use their usual theme fills. An explicit `Background` can override the default on the card or on an individual field. [Gallery project settings](../../samples/Alder.Avalonia.Gallery/Views/CardExample.axaml)
+
+## Input actions
+
+```xml
+<alder:AlderInput Text="{Binding Website}" ShowClearButton="True" ShowCopyButton="True" />
+<alder:AlderInput Type="Password" Text="{Binding Password}" ShowPasswordToggle="True" />
+```
+
+`AlderInputGroup` inherits the same actions from `AlderInput`. Clear, password visibility, and copy share the 28 DIP circular `AlderInputActionButtonTheme`. The last built-in action has a 3 DIP inset when it is the trailing content. Apply the same theme to an `AlderButton` for a custom icon action in `Suffix`. The built-in password action updates `RevealPassword`, which can be bound two-way when the view model needs to observe it. Copy writes the full text to the clipboard, works with read-only fields, and is available for non-password text. [Gallery Input](../../samples/Alder.Avalonia.Gallery/Views/InputExample.axaml) · [Gallery Input Group](../../samples/Alder.Avalonia.Gallery/Views/InputGroupExample.axaml)
+
 ## Paged search and persistent selection
 
 `AlderAutocomplete`, `AlderComboBox` and `AlderSelect` share `Text` and `LoadMoreCommand`. Enable popup search on Select with `IsSearchEnabled="True"`. Bind the query two-way and replace or append results in the ViewModel. Set `IsExternallyFiltered="True"` for prefiltered results. Bind `IsLoading` during a request and use the command's `CanExecute` to indicate that another page exists.
 
 For multi-select, configure `ItemKeySelector` and bind `SelectedKeys` two-way. Supply unique, stable keys and replace the collection to update it. `SelectedItems` reflects the available subset. Submit the full `SelectedKeys`. With `AlderAutocomplete.ShowSelectionTags`, users can remove a selection even after its result leaves the page. Only selected captions are cached. A key that has never appeared displays its own text. [Gallery example](../../samples/Alder.Avalonia.Gallery/Views/AutocompleteExample.axaml)
+
+In `AlderAutocomplete` with `SelectionMode="Multiple"`, the selection text and removable tags stay on one line and are vertically centered. A thin scrollbar appears at the bottom edge only when the selection exceeds the available width. The Gallery multiple-selection example starts with two tags. Select more items to see the scrollbar, then drag it to reach later items. The trigger keeps its standard 36 DIP height. [Gallery example](../../samples/Alder.Avalonia.Gallery/Views/AutocompleteExample.axaml) · [Autocomplete API](../components/generated/alder-autocomplete.api.md)
 
 
 ## Choosing and restoring settings values

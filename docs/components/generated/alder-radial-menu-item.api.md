@@ -34,18 +34,61 @@ Defaults and binding modes come from Avalonia registration, before theme or styl
 
 | Property / 属性 | Type / 类型 | Access / 访问 | Default / 默认值 | Binding / 绑定 | Notes / 说明 |
 | --- | --- | --- | --- | --- | --- |
+| `Background` | `IBrush?` | Read/write | `null` | `OneWay` | — |
+| `BorderBrush` | `IBrush?` | Read/write | `null` | `OneWay` | — |
+| `BorderThickness` | `Thickness` | Read/write | — | `OneWay` | — |
+| `Color` | [`ButtonColor`](../enums.md#buttoncolor) | Read/write | `Neutral` | `OneWay` | The palette for Soft, Solid, and the foreground of icon-only Ghost. Defaults to Neutral. Values / 取值 `Neutral`, `Success`, `Info`, `Warning`, `Error`. |
 | `Command` | `ICommand?` | Read/write | `null` | `OneWay` | Command argument / 命令参数 `CommandParameter (object?)`. |
 | `CommandParameter` | `object?` | Read/write | `null` | `OneWay` | — |
 | `Content` | `object?` | Read/write | `null` | `OneWay` | — |
 | `ContentTemplate` | `IDataTemplate?` | Read/write | `null` | `OneWay` | The value supplied to `Content`. / 模板的数据类型与传给 `Content` 的对象一致。 |
+| `CornerRadius` | `CornerRadius` | Read/write | — | `OneWay` | — |
 | `Feedback` | [`AlderPressableFeedback?`](alder-pressable-feedback.api.md) | Read/write | `null` | `OneWay` | Optional motion settings for this control's press and hover feedback. |
+| `FontFamily` | `FontFamily` | Read/write | — | `OneWay` | — |
+| `FontSize` | `double` | Read/write | `12` | `OneWay` | — |
+| `FontWeight` | `FontWeight` | Read/write | `Normal` | `OneWay` | Values / 取值 `Thin`, `ExtraLight`, `UltraLight`, `Light`, `SemiLight`, `Normal`, `Regular`, `Medium`, `DemiBold`, `SemiBold`, `Bold`, `ExtraBold`, `UltraBold`, `Black`, `Heavy`, `Solid`, `ExtraBlack`, `UltraBlack`. |
+| `Foreground` | `IBrush?` | Read/write | — | `OneWay` | — |
 | `FullWidth` | `bool` | Read/write | `false` | `OneWay` | Whether the control stretches to fill the available width. |
 | `Icon` | `object?` | Read/write | `null` | `OneWay` | An optional geometry or icon control displayed with the content. |
 | `IsIconOnly` | `bool` | Read/write | `false` | `OneWay` | Whether the template uses the icon-only sizing and spacing. |
 | `IsPending` | `bool` | Read/write | `false` | `OneWay` | Whether the button shows pending feedback and suppresses another click. |
 | `IsRippleEnabled` | `bool` | Read/write | `false` | `OneWay` | Whether pointer and keyboard activation can start a ripple when reduced motion is off. |
+| `Layout` | [`ButtonLayout`](../enums.md#buttonlayout) | Read/write | `Horizontal` | `OneWay` | The icon and content layout. Defaults to Horizontal. Values / 取值 `Horizontal`, `Vertical`. |
+| `Padding` | `Thickness` | Read/write | — | `OneWay` | — |
+| `Shape` | [`ButtonShape`](../enums.md#buttonshape) | Read/write | `Default` | `OneWay` | The corner preset. Set CornerRadius directly to use a custom radius. Values / 取值 `Default`, `Capsule`, `Rounded`, `SmallRadius`. |
 | `Size` | [`AlderSize`](../enums.md#aldersize) | Read/write | `Medium` | `OneWay` | The size preset used for the control. Values / 取值 `Small`, `Medium`, `Large`. |
-| `Variant` | [`ButtonVariant`](../enums.md#buttonvariant) | Read/write | `Primary` | `OneWay` | The visual treatment applied to the control. Values / 取值 `Primary`, `Secondary`, `Tertiary`, `Outline`, `Ghost`, `Danger`, `DangerSoft`. |
+| `Variant` | [`ButtonVariant`](../enums.md#buttonvariant) | Read/write | `Primary` | `OneWay` | The visual treatment applied to the control. Values / 取值 `Primary`, `Secondary`, `Tertiary`, `Outline`, `Ghost`, `Danger`, `DangerSoft`, `Soft`, `Solid`. |
+
+## Appearance and motion / 外观与动效
+
+Theme source / 主题源码 · [AlderTheme.axaml](../../../src/Alder.Avalonia/Themes/AlderTheme.axaml) · [RadialMenu.axaml](../../../src/Alder.Avalonia/Themes/RadialMenu.axaml)
+
+Implementation / 控件实现 · [AlderRadialMenuItem.cs](../../../src/Alder.Avalonia/Controls/Overlays/AlderRadialMenuItem.cs)
+
+The declarations below are theme inputs. Selectors identify variants, states, or template parts. Light and Dark show resolvable resource literals. / 下表为主题声明，选择器对应变体、交互状态或模板部件，深浅主题列给出可追溯的资源值。
+
+| Source / 来源 | Scope / 范围 | Property / 属性 | Declaration / 声明 | Light | Dark |
+| --- | --- | --- | --- | --- | --- |
+| [RadialMenu.axaml](../../../src/Alder.Avalonia/Themes/RadialMenu.axaml) | Theme / 主题 | `Foreground` | `{DynamicResource AlderInk}` | `#18181B` | `#FCFCFC` |
+| [RadialMenu.axaml](../../../src/Alder.Avalonia/Themes/RadialMenu.axaml) | Theme / 主题 | `FontSize` | `13` | — | — |
+| [RadialMenu.axaml](../../../src/Alder.Avalonia/Themes/RadialMenu.axaml) | Theme / 主题 | `FontWeight` | `Medium` | — | — |
+| [RadialMenu.axaml](../../../src/Alder.Avalonia/Themes/RadialMenu.axaml) | `Template #PART_Face` | `Height` | `364` | — | — |
+| [RadialMenu.axaml](../../../src/Alder.Avalonia/Themes/RadialMenu.axaml) | `Template #PART_Face` | `Width` | `364` | — | — |
+| [RadialMenu.axaml](../../../src/Alder.Avalonia/Themes/RadialMenu.axaml) | `Template #PART_Hover` | `Opacity` | `0` | — | — |
+| [RadialMenu.axaml](../../../src/Alder.Avalonia/Themes/RadialMenu.axaml) | `Template #PART_Confirmation` | `Opacity` | `0` | — | — |
+| [RadialMenu.axaml](../../../src/Alder.Avalonia/Themes/RadialMenu.axaml) | `Template #PART_Outline` | `Opacity` | `0` | — | — |
+| [RadialMenu.axaml](../../../src/Alder.Avalonia/Themes/RadialMenu.axaml) | `Template #PART_CaptionLayer` | `Height` | `364` | — | — |
+| [RadialMenu.axaml](../../../src/Alder.Avalonia/Themes/RadialMenu.axaml) | `Template #PART_CaptionLayer` | `Width` | `364` | — | — |
+| [RadialMenu.axaml](../../../src/Alder.Avalonia/Themes/RadialMenu.axaml) | `Template #PART_Caption` | `Height` | `45` | — | — |
+| [RadialMenu.axaml](../../../src/Alder.Avalonia/Themes/RadialMenu.axaml) | `Template #PART_Caption` | `Spacing` | `4` | — | — |
+| [RadialMenu.axaml](../../../src/Alder.Avalonia/Themes/RadialMenu.axaml) | `Template #PART_Hit` | `Background` | `Transparent` | — | — |
+| [RadialMenu.axaml](../../../src/Alder.Avalonia/Themes/RadialMenu.axaml) | `^:pointerover:not(:disabled) /template/ Path#PART_Hover, ^:focus-visible:not(:disabled) /template/ Path#PART_Hover` | `Opacity` | `1` | — | — |
+| [RadialMenu.axaml](../../../src/Alder.Avalonia/Themes/RadialMenu.axaml) | `^:pressed:not(:disabled) /template/ Path#PART_Confirmation` | `Opacity` | `0.38` | — | — |
+| [RadialMenu.axaml](../../../src/Alder.Avalonia/Themes/RadialMenu.axaml) | `^:confirmed /template/ Path#PART_Confirmation` | `Opacity` | `1` | — | — |
+| [RadialMenu.axaml](../../../src/Alder.Avalonia/Themes/RadialMenu.axaml) | `^:focus-visible /template/ Path#PART_Outline, ^:confirmed /template/ Path#PART_Outline` | `Opacity` | `1` | — | — |
+| [RadialMenu.axaml](../../../src/Alder.Avalonia/Themes/RadialMenu.axaml) | `^:disabled /template/ Canvas#PART_Face` | `Opacity` | `0.45` | — | — |
+
+[Render a version-matched preview / 按实际版本构建预览](../appearance.md)
 
 ## Events / 事件
 

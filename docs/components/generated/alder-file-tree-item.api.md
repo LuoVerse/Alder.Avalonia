@@ -30,8 +30,6 @@ Related scenarios
 
 [主题](../../guides/theming.zh-CN.md) · [动效](../../guides/motion.zh-CN.md) · [反馈](../../guides/feedback.zh-CN.md) · [MVVM](../../guides/mvvm-integration.zh-CN.md)
 
-Theme source / 主题源码 · [FileTree.axaml](../../../src/Alder.Avalonia/Themes/FileTree.axaml)
-
 [Typed templates and page commands](../../guides/template-bindings.md) · [模板类型与页面命令](../../guides/template-bindings.zh-CN.md)
 
 ## Properties / 属性
@@ -40,9 +38,17 @@ Defaults and binding modes come from Avalonia registration, before theme or styl
 
 | Property / 属性 | Type / 类型 | Access / 访问 | Default / 默认值 | Binding / 绑定 | Notes / 说明 |
 | --- | --- | --- | --- | --- | --- |
+| `Background` | `IBrush?` | Read/write | `null` | `OneWay` | — |
 | `Badge` | `object?` | Read/write | `null` | `OneWay` | The supporting content displayed beside the row's title. |
+| `BorderBrush` | `IBrush?` | Read/write | `null` | `OneWay` | — |
+| `BorderThickness` | `Thickness` | Read/write | — | `OneWay` | — |
+| `CornerRadius` | `CornerRadius` | Read/write | — | `OneWay` | — |
 | `DisplayIcon` | `object?` | Read-only | — | — | The icon selected for the row's current expansion state. |
 | `ExpandedIcon` | `Geometry?` | Read/write | `null` | `OneWay` | The geometry used for the expanded icon. |
+| `FontFamily` | `FontFamily` | Read/write | — | `OneWay` | — |
+| `FontSize` | `double` | Read/write | `12` | `OneWay` | — |
+| `FontWeight` | `FontWeight` | Read/write | `Normal` | `OneWay` | Values / 取值 `Thin`, `ExtraLight`, `UltraLight`, `Light`, `SemiLight`, `Normal`, `Regular`, `Medium`, `DemiBold`, `SemiBold`, `Bold`, `ExtraBold`, `UltraBold`, `Black`, `Heavy`, `Solid`, `ExtraBlack`, `UltraBlack`. |
+| `Foreground` | `IBrush?` | Read/write | — | `OneWay` | — |
 | `GuideIndent` | `Thickness` | Read-only | — | — | The indentation used to align the row's tree guides. |
 | `Header` | `object?` | Read/write | `null` | `OneWay` | — |
 | `HeaderTemplate` | `IDataTemplate?` | Read/write | `null` | `OneWay` | The value supplied to `Header`. / 模板的数据类型与传给 `Header` 的对象一致。 |
@@ -55,8 +61,79 @@ Defaults and binding modes come from Avalonia registration, before theme or styl
 | `ItemsPanel` | `ITemplate<Panel?>` | Read/write | — | `OneWay` | — |
 | `ItemsSource` | `IEnumerable?` | Read/write | `null` | `OneWay` | — |
 | `MoveCommand` | `ICommand?` | Read-only | `null` | — | The command associated with the move action. Command argument / 命令参数 [`AlderFileTreeMove`](alder-file-tree-move.api.md). |
+| `Padding` | `Thickness` | Read/write | — | `OneWay` | — |
 | `RowIndent` | `Thickness` | Read-only | — | — | The indentation applied to the row content. |
 | `ShowGuides` | `bool` | Read-only | `true` | — | Whether the row currently draws its indentation guides. |
 | `ShowIcons` | `bool` | Read-only | `false` | — | Whether to show the icons. |
 | `ShowSelectionCheckboxes` | `bool` | Read-only | `false` | — | Whether to show the selection checkboxes. |
 | `Size` | [`AlderSize`](../enums.md#aldersize) | Read-only | `Medium` | — | The size preset used for the control. Values / 取值 `Small`, `Medium`, `Large`. |
+
+## Appearance and motion / 外观与动效
+
+Theme source / 主题源码 · [AlderTheme.axaml](../../../src/Alder.Avalonia/Themes/AlderTheme.axaml) · [FileTree.axaml](../../../src/Alder.Avalonia/Themes/FileTree.axaml)
+
+Implementation / 控件实现 · [AlderFileTree.cs](../../../src/Alder.Avalonia/Controls/DataDisplay/AlderFileTree.cs)
+
+[Visual behavior / 视觉行为](../appearance.md#aldersidebar-and-alderfiletree)
+
+The declarations below are theme inputs. Selectors identify variants, states, or template parts. Light and Dark show resolvable resource literals. / 下表为主题声明，选择器对应变体、交互状态或模板部件，深浅主题列给出可追溯的资源值。
+
+| Source / 来源 | Scope / 范围 | Property / 属性 | Declaration / 声明 | Light | Dark |
+| --- | --- | --- | --- | --- | --- |
+| [FileTree.axaml](../../../src/Alder.Avalonia/Themes/FileTree.axaml) | Theme / 主题 | `Foreground` | `{DynamicResource AlderInk}` | `#18181B` | `#FCFCFC` |
+| [FileTree.axaml](../../../src/Alder.Avalonia/Themes/FileTree.axaml) | Theme / 主题 | `FontSize` | `14` | — | — |
+| [FileTree.axaml](../../../src/Alder.Avalonia/Themes/FileTree.axaml) | Theme / 主题 | `CornerRadius` | `8` | — | — |
+| [FileTree.axaml](../../../src/Alder.Avalonia/Themes/FileTree.axaml) | `Template #PART_Row` | `Background` | `{DynamicResource AlderFileTreeRowRest}` | `#00EBEBEC` | `#0027272A` |
+| [FileTree.axaml](../../../src/Alder.Avalonia/Themes/FileTree.axaml) | `Template #PART_Row` | `CornerRadius` | `{TemplateBinding CornerRadius}` | — | — |
+| [FileTree.axaml](../../../src/Alder.Avalonia/Themes/FileTree.axaml) | `Template #PART_Row` | `Margin` | `0,0,0,3` | — | — |
+| [FileTree.axaml](../../../src/Alder.Avalonia/Themes/FileTree.axaml) | `Template #PART_Row` | `MinHeight` | `28` | — | — |
+| [FileTree.axaml](../../../src/Alder.Avalonia/Themes/FileTree.axaml) | `Template #PART_Row` | `Padding` | `8,0` | — | — |
+| [FileTree.axaml](../../../src/Alder.Avalonia/Themes/FileTree.axaml) | `Template #PART_DragHandle` | `Background` | `Transparent` | — | — |
+| [FileTree.axaml](../../../src/Alder.Avalonia/Themes/FileTree.axaml) | `Template #PART_DragHandle` | `MinWidth` | `16` | — | — |
+| [FileTree.axaml](../../../src/Alder.Avalonia/Themes/FileTree.axaml) | `Template #PART_DragHandle` | `Opacity` | `0` | — | — |
+| [FileTree.axaml](../../../src/Alder.Avalonia/Themes/FileTree.axaml) | `Template #PART_Selection` | `Margin` | `2,0,4,0` | — | — |
+| [FileTree.axaml](../../../src/Alder.Avalonia/Themes/FileTree.axaml) | `Template #Chevron` | `Theme` | `{StaticResource AlderFileTreeIndicatorTheme}` | — | — |
+| [FileTree.axaml](../../../src/Alder.Avalonia/Themes/FileTree.axaml) | `Template #Indicator` | `Foreground` | `{DynamicResource AlderMuted}` | `#71717A` | `#9F9FA9` |
+| [FileTree.axaml](../../../src/Alder.Avalonia/Themes/FileTree.axaml) | `Template #Indicator` | `Height` | `12` | — | — |
+| [FileTree.axaml](../../../src/Alder.Avalonia/Themes/FileTree.axaml) | `Template #Indicator` | `Theme` | `{StaticResource AlderFittedPathIconTheme}` | — | — |
+| [FileTree.axaml](../../../src/Alder.Avalonia/Themes/FileTree.axaml) | `Template #Indicator` | `Width` | `12` | — | — |
+| [FileTree.axaml](../../../src/Alder.Avalonia/Themes/FileTree.axaml) | `Template #DefaultIcon` | `Foreground` | `{DynamicResource AlderMuted}` | `#71717A` | `#9F9FA9` |
+| [FileTree.axaml](../../../src/Alder.Avalonia/Themes/FileTree.axaml) | `Template #DefaultIcon` | `Height` | `16` | — | — |
+| [FileTree.axaml](../../../src/Alder.Avalonia/Themes/FileTree.axaml) | `Template #DefaultIcon` | `Width` | `16` | — | — |
+| [FileTree.axaml](../../../src/Alder.Avalonia/Themes/FileTree.axaml) | `Template #CustomIcon` | `Foreground` | `{DynamicResource AlderMuted}` | `#71717A` | `#9F9FA9` |
+| [FileTree.axaml](../../../src/Alder.Avalonia/Themes/FileTree.axaml) | `Template #DropBefore` | `Background` | `{DynamicResource AlderAccent}` | `#0485F7` | `#0485F7` |
+| [FileTree.axaml](../../../src/Alder.Avalonia/Themes/FileTree.axaml) | `Template #DropBefore` | `CornerRadius` | `1` | — | — |
+| [FileTree.axaml](../../../src/Alder.Avalonia/Themes/FileTree.axaml) | `Template #DropBefore` | `Height` | `2` | — | — |
+| [FileTree.axaml](../../../src/Alder.Avalonia/Themes/FileTree.axaml) | `Template #DropAfter` | `Background` | `{DynamicResource AlderAccent}` | `#0485F7` | `#0485F7` |
+| [FileTree.axaml](../../../src/Alder.Avalonia/Themes/FileTree.axaml) | `Template #DropAfter` | `CornerRadius` | `1` | — | — |
+| [FileTree.axaml](../../../src/Alder.Avalonia/Themes/FileTree.axaml) | `Template #DropAfter` | `Height` | `2` | — | — |
+| [FileTree.axaml](../../../src/Alder.Avalonia/Themes/FileTree.axaml) | `Template #Guide` | `Background` | `{DynamicResource AlderSeparator}` | `#E4E4E7` | `#212124` |
+| [FileTree.axaml](../../../src/Alder.Avalonia/Themes/FileTree.axaml) | `Template #Guide` | `Margin` | `{TemplateBinding GuideIndent}` | — | — |
+| [FileTree.axaml](../../../src/Alder.Avalonia/Themes/FileTree.axaml) | `Template #Guide` | `Width` | `1` | — | — |
+| [FileTree.axaml](../../../src/Alder.Avalonia/Themes/FileTree.axaml) | `^:selected /template/ Border#PART_Row` | `Background` | `{DynamicResource AlderNeutral}` | `#EBEBEC` | `#27272A` |
+| [FileTree.axaml](../../../src/Alder.Avalonia/Themes/FileTree.axaml) | `^:focus-visible /template/ Border#PART_Row` | `Background` | `{DynamicResource AlderNeutralHover}` | `#E1E1E2` | `#2E2E31` |
+| [FileTree.axaml](../../../src/Alder.Avalonia/Themes/FileTree.axaml) | `^:disabled` | `Opacity` | `0.5` | — | — |
+| [FileTree.axaml](../../../src/Alder.Avalonia/Themes/FileTree.axaml) | `^[IsExpanded=True] /template/ :is(PathIcon)#Indicator` | `RenderTransform` | `rotate(90deg)` | — | — |
+| [FileTree.axaml](../../../src/Alder.Avalonia/Themes/FileTree.axaml) | `^[(alder\|AlderMotion.Reduced)=False] /template/ alder\|AlderAccordionPanel#Subtree` | `Transitions` | `DoubleTransition Property=Progress Duration=0:0:0.18 Easing=CubicEaseOut` | — | — |
+| [FileTree.axaml](../../../src/Alder.Avalonia/Themes/FileTree.axaml) | `^[(alder\|AlderMotion.Reduced)=False] /template/ :is(PathIcon)#Indicator` | `Transitions` | `TransformOperationsTransition Property=RenderTransform Duration=0:0:0.18` | — | — |
+| [FileTree.axaml](../../../src/Alder.Avalonia/Themes/FileTree.axaml) | `^ /template/ alder\|AlderIconPresenter#CustomIcon` | `Width` | `16` | — | — |
+| [FileTree.axaml](../../../src/Alder.Avalonia/Themes/FileTree.axaml) | `^ /template/ alder\|AlderIconPresenter#CustomIcon` | `Height` | `16` | — | — |
+| [FileTree.axaml](../../../src/Alder.Avalonia/Themes/FileTree.axaml) | `^[Size=Small] /template/ alder\|AlderIconPresenter#CustomIcon,                      ^[Size=Small] /template/ :is(PathIcon)#DefaultIcon` | `Width` | `14` | — | — |
+| [FileTree.axaml](../../../src/Alder.Avalonia/Themes/FileTree.axaml) | `^[Size=Small] /template/ alder\|AlderIconPresenter#CustomIcon,                      ^[Size=Small] /template/ :is(PathIcon)#DefaultIcon` | `Height` | `14` | — | — |
+| [FileTree.axaml](../../../src/Alder.Avalonia/Themes/FileTree.axaml) | `^[Size=Small] /template/ :is(PathIcon)#Indicator` | `Width` | `10` | — | — |
+| [FileTree.axaml](../../../src/Alder.Avalonia/Themes/FileTree.axaml) | `^[Size=Small] /template/ :is(PathIcon)#Indicator` | `Height` | `10` | — | — |
+| [FileTree.axaml](../../../src/Alder.Avalonia/Themes/FileTree.axaml) | `^[Size=Large] /template/ alder\|AlderIconPresenter#CustomIcon` | `Width` | `20` | — | — |
+| [FileTree.axaml](../../../src/Alder.Avalonia/Themes/FileTree.axaml) | `^[Size=Large] /template/ alder\|AlderIconPresenter#CustomIcon` | `Height` | `20` | — | — |
+| [FileTree.axaml](../../../src/Alder.Avalonia/Themes/FileTree.axaml) | `^[Size=Small]` | `FontSize` | `12` | — | — |
+| [FileTree.axaml](../../../src/Alder.Avalonia/Themes/FileTree.axaml) | `^[Size=Small] /template/ Border#PART_Row` | `MinHeight` | `24` | — | — |
+| [FileTree.axaml](../../../src/Alder.Avalonia/Themes/FileTree.axaml) | `^[Size=Large]` | `FontSize` | `16` | — | — |
+| [FileTree.axaml](../../../src/Alder.Avalonia/Themes/FileTree.axaml) | `^[Size=Large] /template/ Border#PART_Row` | `MinHeight` | `32` | — | — |
+| [FileTree.axaml](../../../src/Alder.Avalonia/Themes/FileTree.axaml) | `^:focus-visible /template/ Border#PART_DragHandle, ^.drag-grip-visible /template/ Border#PART_DragHandle` | `Opacity` | `1` | — | — |
+| [FileTree.axaml](../../../src/Alder.Avalonia/Themes/FileTree.axaml) | `^[(alder\|AlderMotion.Reduced)=False] /template/ Border#PART_Row` | `Transitions` | `DoubleTransition Property=Opacity Duration=0:0:0.13 · BrushTransition Property=Background Duration=0:0:0.12` | — | — |
+| [FileTree.axaml](../../../src/Alder.Avalonia/Themes/FileTree.axaml) | `^.dragging /template/ Border#PART_Row` | `Background` | `{DynamicResource AlderNeutral}` | `#EBEBEC` | `#27272A` |
+| [FileTree.axaml](../../../src/Alder.Avalonia/Themes/FileTree.axaml) | `^.dragging /template/ Border#PART_Row` | `Opacity` | `0.4` | — | — |
+| [FileTree.axaml](../../../src/Alder.Avalonia/Themes/FileTree.axaml) | `^:drop-into /template/ Border#PART_Row` | `Background` | `{DynamicResource AlderSoft}` | `#260485F7` | `#1F0485F7` |
+| [FileTree.axaml](../../../src/Alder.Avalonia/Themes/FileTree.axaml) | `^:drop-into /template/ Border#PART_Row` | `BorderBrush` | `{DynamicResource AlderAccent}` | `#0485F7` | `#0485F7` |
+| [FileTree.axaml](../../../src/Alder.Avalonia/Themes/FileTree.axaml) | `^:drop-into /template/ Border#PART_Row` | `BorderThickness` | `1` | — | — |
+
+[Render a version-matched preview / 按实际版本构建预览](../appearance.md)

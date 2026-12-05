@@ -26,25 +26,46 @@ An anchored color editor with live updates and an optional explicit commit.
 
 [主题](../../guides/theming.zh-CN.md) · [动效](../../guides/motion.zh-CN.md) · [反馈](../../guides/feedback.zh-CN.md) · [MVVM](../../guides/mvvm-integration.zh-CN.md)
 
-Theme source / 主题源码 · [Colors.axaml](../../../src/Alder.Avalonia/Themes/Colors.axaml)
-
 ## Properties / 属性
 
 Defaults and binding modes come from Avalonia registration, before theme or style setters. A dash indicates no displayed registration value. / 默认值和绑定方向取自属性注册，主题和样式仍可能改变实际值。横线表示未列出注册值。
 
 | Property / 属性 | Type / 类型 | Access / 访问 | Default / 默认值 | Binding / 绑定 | Notes / 说明 |
 | --- | --- | --- | --- | --- | --- |
+| `Background` | `IBrush?` | Read/write | `null` | `OneWay` | — |
+| `BorderBrush` | `IBrush?` | Read/write | `null` | `OneWay` | — |
+| `BorderThickness` | `Thickness` | Read/write | — | `OneWay` | — |
 | `CommitOnApply` | `bool` | Read/write | `false` | `OneWay` | Publishes editor changes only when Apply is invoked. |
+| `CornerRadius` | `CornerRadius` | Read/write | — | `OneWay` | — |
 | `DraftValue` | [`AlderColorValue`](alder-color-value.api.md) | Read/write | — | `TwoWay` | The color currently being edited in the open picker. |
+| `FontFamily` | `FontFamily` | Read/write | — | `OneWay` | — |
+| `FontSize` | `double` | Read/write | `12` | `OneWay` | — |
+| `FontWeight` | `FontWeight` | Read/write | `Normal` | `OneWay` | Values / 取值 `Thin`, `ExtraLight`, `UltraLight`, `Light`, `SemiLight`, `Normal`, `Regular`, `Medium`, `DemiBold`, `SemiBold`, `Bold`, `ExtraBold`, `UltraBold`, `Black`, `Heavy`, `Solid`, `ExtraBlack`, `UltraBlack`. |
+| `Foreground` | `IBrush?` | Read/write | — | `OneWay` | — |
 | `IsOpen` | `bool` | Read-only | — | — | Whether the surface is open. |
 | `IsReadOnly` | `bool` | Read/write | `false` | `OneWay` | Whether the value is protected from user edits. |
 | `Label` | `string?` | Read/write | `null` | `OneWay` | The text that identifies the control or value. |
+| `Padding` | `Thickness` | Read/write | — | `OneWay` | — |
 | `Placement` | `PlacementMode` | Read/write | `BottomEdgeAlignedLeft` | `OneWay` | The requested position of the color editor relative to the trigger. Values / 取值 `Pointer`, `Bottom`, `Right`, `Left`, `Top`, `Center`, `AnchorAndGravity`, `TopEdgeAlignedLeft`, `TopEdgeAlignedRight`, `BottomEdgeAlignedLeft`, `BottomEdgeAlignedRight`, `LeftEdgeAlignedTop`, `LeftEdgeAlignedBottom`, `RightEdgeAlignedTop`, `RightEdgeAlignedBottom`, `Custom`. |
 | `PopupHeaderTemplate` | `IDataTemplate?` | Read/write | `null` | `OneWay` | Optional content before the standard editor, with this picker as the data context. |
 | `PopupTemplate` | `IDataTemplate?` | Read/write | `null` | `OneWay` | A template with the picker as its data context. Bind editors to DraftValue. |
 | `ShowAlpha` | `bool` | Read/write | `false` | `OneWay` | Whether the picker exposes opacity editing. |
 | `ShowField` | `bool` | Read/write | `false` | `OneWay` | Whether a color text editor is visible in the picker. |
 | `Value` | [`AlderColorValue`](alder-color-value.api.md) | Read/write | — | `TwoWay` | The committed color shared with the caller. |
+
+## Appearance and motion / 外观与动效
+
+Theme source / 主题源码 · [AlderTheme.axaml](../../../src/Alder.Avalonia/Themes/AlderTheme.axaml) · [Colors.axaml](../../../src/Alder.Avalonia/Themes/Colors.axaml)
+
+Implementation / 控件实现 · [AlderColorPicker.cs](../../../src/Alder.Avalonia/Controls/Colors/AlderColorPicker.cs)
+
+The declarations below are theme inputs. Selectors identify variants, states, or template parts. Light and Dark show resolvable resource literals. / 下表为主题声明，选择器对应变体、交互状态或模板部件，深浅主题列给出可追溯的资源值。
+
+| Source / 来源 | Scope / 范围 | Property / 属性 | Declaration / 声明 | Light | Dark |
+| --- | --- | --- | --- | --- | --- |
+| [Colors.axaml](../../../src/Alder.Avalonia/Themes/Colors.axaml) | `Template #PART_Trigger` | `Theme` | `{StaticResource AlderColorPickerTriggerTheme}` | — | — |
+
+[Render a version-matched preview / 按实际版本构建预览](../appearance.md)
 
 ## Declared methods and constructors / 声明的方法与构造器
 

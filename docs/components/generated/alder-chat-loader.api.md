@@ -32,7 +32,43 @@ Defaults and binding modes come from Avalonia registration, before theme or styl
 
 | Property / 属性 | Type / 类型 | Access / 访问 | Default / 默认值 | Binding / 绑定 | Notes / 说明 |
 | --- | --- | --- | --- | --- | --- |
+| `Background` | `IBrush?` | Read/write | `null` | `OneWay` | — |
+| `BorderBrush` | `IBrush?` | Read/write | `null` | `OneWay` | — |
+| `BorderThickness` | `Thickness` | Read/write | — | `OneWay` | — |
 | `Color` | [`FeedbackColor`](../enums.md#feedbackcolor) | Read/write | `Accent` | `OneWay` | The indicator color. Default inherits the surrounding foreground. Values / 取值 `Default`, `Accent`, `Success`, `Warning`, `Danger`. |
+| `CornerRadius` | `CornerRadius` | Read/write | — | `OneWay` | — |
+| `FontFamily` | `FontFamily` | Read/write | — | `OneWay` | — |
+| `FontSize` | `double` | Read/write | `12` | `OneWay` | — |
+| `FontWeight` | `FontWeight` | Read/write | `Normal` | `OneWay` | Values / 取值 `Thin`, `ExtraLight`, `UltraLight`, `Light`, `SemiLight`, `Normal`, `Regular`, `Medium`, `DemiBold`, `SemiBold`, `Bold`, `ExtraBold`, `UltraBold`, `Black`, `Heavy`, `Solid`, `ExtraBlack`, `UltraBlack`. |
+| `Foreground` | `IBrush?` | Read/write | — | `OneWay` | — |
 | `Label` | `object?` | Read/write | `null` | `OneWay` | Optional status text or custom label content beside the indicator. |
+| `Padding` | `Thickness` | Read/write | — | `OneWay` | — |
 | `Size` | [`SpinnerSize`](../enums.md#spinnersize) | Read/write | `Medium` | `OneWay` | The nominal indicator height. Infinity is one and a half times as wide. Values / 取值 `Small`, `Medium`, `Large`, `ExtraLarge`. |
 | `Variant` | [`AiLoaderVariant`](../enums.md#ailoadervariant) | Read/write | `Dots` | `OneWay` | The pattern drawn by the indicator. Values / 取值 `Ring`, `Classic`, `Dots`, `Pulse`, `Scan`, `Grid`, `Shuffle`, `Wave`, `Sparkle`, `Atom`, `Morph`, `Helix`, `Twist`, `Infinity`. |
+
+## Appearance and motion / 外观与动效
+
+Theme source / 主题源码 · [AI.axaml](../../../src/Alder.Avalonia/Themes/AI.axaml) · [AlderTheme.axaml](../../../src/Alder.Avalonia/Themes/AlderTheme.axaml)
+
+Implementation / 控件实现 · [AlderLoader.cs](../../../src/Alder.Avalonia/Controls/AI/AlderLoader.cs)
+
+The declarations below are theme inputs. Selectors identify variants, states, or template parts. Light and Dark show resolvable resource literals. / 下表为主题声明，选择器对应变体、交互状态或模板部件，深浅主题列给出可追溯的资源值。
+
+| Source / 来源 | Scope / 范围 | Property / 属性 | Declaration / 声明 | Light | Dark |
+| --- | --- | --- | --- | --- | --- |
+| [AI.axaml](../../../src/Alder.Avalonia/Themes/AI.axaml) | `BasedOn {x:Type a:AlderLoader}` → `Template #IndicatorSlot` | `Height` | `20` | — | — |
+| [AI.axaml](../../../src/Alder.Avalonia/Themes/AI.axaml) | `BasedOn {x:Type a:AlderLoader}` → `Template #IndicatorSlot` | `Width` | `20` | — | — |
+| [AI.axaml](../../../src/Alder.Avalonia/Themes/AI.axaml) | `BasedOn {x:Type a:AlderLoader}` → `^[Color=Accent]` | `Foreground` | `{DynamicResource AlderAccent}` | `#0485F7` | `#0485F7` |
+| [AI.axaml](../../../src/Alder.Avalonia/Themes/AI.axaml) | `BasedOn {x:Type a:AlderLoader}` → `^[Color=Success]` | `Foreground` | `{DynamicResource AlderFeedbackSuccess}` | `#17C964` | `#17C964` |
+| [AI.axaml](../../../src/Alder.Avalonia/Themes/AI.axaml) | `BasedOn {x:Type a:AlderLoader}` → `^[Color=Warning]` | `Foreground` | `{DynamicResource AlderFeedbackWarning}` | `#F5A524` | `#F7B750` |
+| [AI.axaml](../../../src/Alder.Avalonia/Themes/AI.axaml) | `BasedOn {x:Type a:AlderLoader}` → `^[Color=Danger]` | `Foreground` | `{DynamicResource AlderDanger}` | `#FF383C` | `#DB3B3E` |
+| [AI.axaml](../../../src/Alder.Avalonia/Themes/AI.axaml) | `BasedOn {x:Type a:AlderLoader}` → `^[Size=Small] /template/ Border#IndicatorSlot` | `Width` | `16` | — | — |
+| [AI.axaml](../../../src/Alder.Avalonia/Themes/AI.axaml) | `BasedOn {x:Type a:AlderLoader}` → `^[Size=Small] /template/ Border#IndicatorSlot` | `Height` | `16` | — | — |
+| [AI.axaml](../../../src/Alder.Avalonia/Themes/AI.axaml) | `BasedOn {x:Type a:AlderLoader}` → `^[Size=Large] /template/ Border#IndicatorSlot, ^[Size=ExtraLarge] /template/ Border#IndicatorSlot` | `Width` | `24` | — | — |
+| [AI.axaml](../../../src/Alder.Avalonia/Themes/AI.axaml) | `BasedOn {x:Type a:AlderLoader}` → `^[Size=Large] /template/ Border#IndicatorSlot, ^[Size=ExtraLarge] /template/ Border#IndicatorSlot` | `Height` | `24` | — | — |
+| [AI.axaml](../../../src/Alder.Avalonia/Themes/AI.axaml) | `BasedOn {x:Type a:AlderLoader}` → `^[Variant=Infinity] /template/ Border#IndicatorSlot` | `Width` | `30` | — | — |
+| [AI.axaml](../../../src/Alder.Avalonia/Themes/AI.axaml) | `BasedOn {x:Type a:AlderLoader}` → `^[Variant=Infinity][Size=Small] /template/ Border#IndicatorSlot` | `Width` | `24` | — | — |
+| [AI.axaml](../../../src/Alder.Avalonia/Themes/AI.axaml) | `BasedOn {x:Type a:AlderLoader}` → `^[Variant=Infinity][Size=Large] /template/ Border#IndicatorSlot, ^[Variant=Infinity][Size=ExtraLarge] /template/ Border#IndicatorSlot` | `Width` | `36` | — | — |
+| [AI.axaml](../../../src/Alder.Avalonia/Themes/AI.axaml) | `^[Variant=Dots]` | `Foreground` | `{DynamicResource AlderMuted}` | `#71717A` | `#9F9FA9` |
+
+[Render a version-matched preview / 按实际版本构建预览](../appearance.md)

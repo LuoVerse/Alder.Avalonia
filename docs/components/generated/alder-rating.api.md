@@ -26,8 +26,6 @@ A selectable rating with icon customization and fractional read-only display.
 
 [主题](../../guides/theming.zh-CN.md) · [动效](../../guides/motion.zh-CN.md) · [反馈](../../guides/feedback.zh-CN.md) · [MVVM](../../guides/mvvm-integration.zh-CN.md)
 
-Theme source / 主题源码 · [FeedbackExtras.axaml](../../../src/Alder.Avalonia/Themes/FeedbackExtras.axaml)
-
 ## Properties / 属性
 
 Defaults and binding modes come from Avalonia registration, before theme or style setters. A dash indicates no displayed registration value. / 默认值和绑定方向取自属性注册，主题和样式仍可能改变实际值。横线表示未列出注册值。
@@ -36,16 +34,46 @@ Defaults and binding modes come from Avalonia registration, before theme or styl
 | --- | --- | --- | --- | --- | --- |
 | `ActiveBrush` | `IBrush?` | Read/write | `null` | `OneWay` | The foreground applied to active portions of rating items. |
 | `AllowClear` | `bool` | Read/write | `false` | `OneWay` | Whether tapping the currently selected item clears the rating. |
+| `Background` | `IBrush?` | Read/write | `null` | `OneWay` | — |
+| `BorderBrush` | `IBrush?` | Read/write | `null` | `OneWay` | — |
+| `BorderThickness` | `Thickness` | Read/write | — | `OneWay` | — |
+| `CornerRadius` | `CornerRadius` | Read/write | — | `OneWay` | — |
 | `Count` | `int` | Read/write | `5` | `OneWay` | The number of items when no custom items are supplied. |
+| `FontFamily` | `FontFamily` | Read/write | — | `OneWay` | — |
+| `FontSize` | `double` | Read/write | `12` | `OneWay` | — |
+| `FontWeight` | `FontWeight` | Read/write | `Normal` | `OneWay` | Values / 取值 `Thin`, `ExtraLight`, `UltraLight`, `Light`, `SemiLight`, `Normal`, `Regular`, `Medium`, `DemiBold`, `SemiBold`, `Bold`, `ExtraBold`, `UltraBold`, `Black`, `Heavy`, `Solid`, `ExtraBlack`, `UltraBlack`. |
+| `Foreground` | `IBrush?` | Read/write | — | `OneWay` | — |
 | `Icon` | `object?` | Read/write | `null` | `OneWay` | The geometry or icon control used when an item has no custom icon. |
 | `InactiveBrush` | `IBrush?` | Read/write | `null` | `OneWay` | The foreground applied to inactive portions of rating items. |
 | `IsReadOnly` | `bool` | Read/write | `false` | `OneWay` | Displays the rating without accepting user edits. |
 | `ItemTemplate` | `IDataTemplate?` | Read/write | `null` | `OneWay` | An optional template applied to all items, receiving their RatingItemState. |
 | `Items` | [`AvaloniaList<AlderRatingItem>`](alder-rating-item.api.md) | Read-only | — | — | Custom items. When empty, items from one to Count are generated. |
 | `Label` | `object?` | Read/write | `null` | `OneWay` | An optional label displayed above the rating. |
+| `Padding` | `Thickness` | Read/write | — | `OneWay` | — |
 | `Size` | [`AlderSize`](../enums.md#aldersize) | Read/write | `Medium` | `OneWay` | The size of each icon and its spacing. Values / 取值 `Small`, `Medium`, `Large`. |
 | `Value` | `double` | Read/write | `0` | `TwoWay` | The committed rating. Zero is unrated, and fractional values support display ratings. |
 | `ValueChangedCommand` | `ICommand?` | Read/write | `null` | `OneWay` | A command receiving the committed value after an interaction. Command argument / 命令参数 `double`. |
+
+## Appearance and motion / 外观与动效
+
+Theme source / 主题源码 · [AlderTheme.axaml](../../../src/Alder.Avalonia/Themes/AlderTheme.axaml) · [FeedbackExtras.axaml](../../../src/Alder.Avalonia/Themes/FeedbackExtras.axaml)
+
+Implementation / 控件实现 · [AlderRating.cs](../../../src/Alder.Avalonia/Controls/Feedback/AlderRating.cs)
+
+The declarations below are theme inputs. Selectors identify variants, states, or template parts. Light and Dark show resolvable resource literals. / 下表为主题声明，选择器对应变体、交互状态或模板部件，深浅主题列给出可追溯的资源值。
+
+| Source / 来源 | Scope / 范围 | Property / 属性 | Declaration / 声明 | Light | Dark |
+| --- | --- | --- | --- | --- | --- |
+| [FeedbackExtras.axaml](../../../src/Alder.Avalonia/Themes/FeedbackExtras.axaml) | `Template #RatingLabel` | `FontSize` | `14` | — | — |
+| [FeedbackExtras.axaml](../../../src/Alder.Avalonia/Themes/FeedbackExtras.axaml) | `Template #RatingLabel` | `FontWeight` | `Medium` | — | — |
+| [FeedbackExtras.axaml](../../../src/Alder.Avalonia/Themes/FeedbackExtras.axaml) | `Template #PART_IconSources` | `Height` | `0` | — | — |
+| [FeedbackExtras.axaml](../../../src/Alder.Avalonia/Themes/FeedbackExtras.axaml) | `Template #PART_IconSources` | `Width` | `0` | — | — |
+| [FeedbackExtras.axaml](../../../src/Alder.Avalonia/Themes/FeedbackExtras.axaml) | `Template #RatingSurface` | `Background` | `Transparent` | — | — |
+| [FeedbackExtras.axaml](../../../src/Alder.Avalonia/Themes/FeedbackExtras.axaml) | `Template #RatingSurface` | `CornerRadius` | `6` | — | — |
+| [FeedbackExtras.axaml](../../../src/Alder.Avalonia/Themes/FeedbackExtras.axaml) | `^:disabled` | `Opacity` | `0.5` | — | — |
+| [FeedbackExtras.axaml](../../../src/Alder.Avalonia/Themes/FeedbackExtras.axaml) | `^:focus-visible /template/ Border#RatingSurface` | `Background` | `{DynamicResource AlderSoft}` | `#260485F7` | `#1F0485F7` |
+
+[Render a version-matched preview / 按实际版本构建预览](../appearance.md)
 
 ## Events / 事件
 

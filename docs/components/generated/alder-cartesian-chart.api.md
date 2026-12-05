@@ -41,14 +41,23 @@ Defaults and binding modes come from Avalonia registration, before theme or styl
 | `ActiveData` | [`AlderChartTooltipData?`](alder-chart-tooltip-data.api.md) | Read-only | — | — | The current tooltip data under the pointer, or null when there is no hit. |
 | `AnimateDataChanges` | `bool` | Read/write | `false` | `OneWay` | Whether replacing the data animates the chart update. |
 | `AxisValueFormat` | `string?` | Read/write | `null` | `OneWay` | The numeric format string used on the primary value axis. |
+| `Background` | `IBrush?` | Read/write | `null` | `OneWay` | — |
+| `BorderBrush` | `IBrush?` | Read/write | `null` | `OneWay` | — |
+| `BorderThickness` | `Thickness` | Read/write | — | `OneWay` | — |
 | `Categories` | `IReadOnlyList<string>` | Read/write | — | `OneWay` | The category labels indexed by each series' values. |
 | `CategoryLabelInterval` | `int` | Read/write | `1` | `OneWay` | The minimum interval between category labels. Values below two use the automatic spacing. |
+| `CornerRadius` | `CornerRadius` | Read/write | — | `OneWay` | — |
 | `CursorBrush` | `IBrush?` | Read/write | `null` | `OneWay` | The brush used to draw the cursor. |
+| `FontFamily` | `FontFamily` | Read/write | — | `OneWay` | — |
+| `FontSize` | `double` | Read/write | `12` | `OneWay` | — |
+| `FontWeight` | `FontWeight` | Read/write | `Normal` | `OneWay` | Values / 取值 `Thin`, `ExtraLight`, `UltraLight`, `Light`, `SemiLight`, `Normal`, `Regular`, `Medium`, `DemiBold`, `SemiBold`, `Bold`, `ExtraBold`, `UltraBold`, `Black`, `Heavy`, `Solid`, `ExtraBlack`, `UltraBlack`. |
+| `Foreground` | `IBrush?` | Read/write | — | `OneWay` | — |
 | `GridBrush` | `IBrush?` | Read/write | `null` | `OneWay` | The brush used to draw the grid. |
 | `IncludeZero` | `bool` | Read/write | `true` | `OneWay` | Whether the computed value axis includes zero. |
 | `IsAnimationEnabled` | `bool` | Read/write | `true` | `OneWay` | Whether the plot animates when first shown, subject to the reduced-motion preference. |
 | `IsStacked` | `bool` | Read/write | `false` | `OneWay` | Whether compatible series accumulate at each category. |
 | `IsTooltipPinnedToTop` | `bool` | Read/write | `false` | `OneWay` | Whether the tooltip stays at the top of the plot while the pointer moves. |
+| `Padding` | `Thickness` | Read/write | — | `OneWay` | — |
 | `Series` | [`IReadOnlyList<AlderChartSeries>`](alder-chart-series.api.md) | Read/write | — | `OneWay` | The series to draw against the category and value axes. |
 | `ShowGrid` | `bool` | Read/write | `true` | `OneWay` | Whether to show the grid. |
 | `ShowHoverMarker` | `bool` | Read/write | `true` | `OneWay` | Highlights the nearest line or area data points independently of tooltip visibility. |
@@ -58,6 +67,12 @@ Defaults and binding modes come from Avalonia registration, before theme or styl
 | `TooltipTemplate` | `IDataTemplate?` | Read/write | `null` | `OneWay` | The optional data template for the active tooltip data. |
 | `ValueAxisTicks` | `IReadOnlyList<double>?` | Read/write | `null` | `OneWay` | Optional increasing, finite ticks defining the primary value axis and its displayed range. |
 | `ValueFormat` | `string?` | Read/write | `null` | `OneWay` | The default numeric format string for chart tooltip values. |
+
+## Appearance and motion / 外观与动效
+
+Implementation / 控件实现 · [AlderCartesianChart.Drawing.cs](../../../src/Alder.Avalonia/Controls/Charts/AlderCartesianChart.Drawing.cs) · [AlderCartesianChart.cs](../../../src/Alder.Avalonia/Controls/Charts/AlderCartesianChart.cs)
+
+[Render a version-matched preview / 按实际版本构建预览](../appearance.md)
 
 ## Declared methods and constructors / 声明的方法与构造器
 

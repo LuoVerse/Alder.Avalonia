@@ -3,6 +3,24 @@
                     xmlns:alder="using:Alder.Avalonia.Controls"
                     xmlns:conv="using:Avalonia.Data.Converters"
                     xmlns:ti="using:Avalonia.Input.TextInput">
+  <ControlTheme x:Key="AlderInputActionButtonTheme" TargetType="alder:AlderButton"
+                BasedOn="{StaticResource {x:Type alder:AlderButton}}">
+    <Setter Property="Size" Value="Small" />
+    <Setter Property="IsIconOnly" Value="True" />
+    <Setter Property="Variant" Value="Ghost" />
+    <Setter Property="Height" Value="28" />
+    <Setter Property="CornerRadius" Value="14" />
+    <Setter Property="VerticalAlignment" Value="Center" />
+    <Setter Property="KeyboardNavigation.IsTabStop" Value="False" />
+    <Style Selector="^[Size=Small][IsIconOnly=True]">
+      <Setter Property="Width" Value="28" />
+      <Setter Property="MinHeight" Value="28" />
+    </Style>
+    <Style Selector="^#PART_ClearButton[Size=Small] /template/ alder|AlderIconPresenter#LeadingIcon">
+      <Setter Property="MaxWidth" Value="12" />
+      <Setter Property="MaxHeight" Value="12" />
+    </Style>
+  </ControlTheme>
   <ControlTheme x:Key="AlderInputTheme" TargetType="TextBox">
     <Setter Property="FontSize" Value="14" />
     <Setter Property="LineHeight" Value="20" />
@@ -28,7 +46,7 @@
           <Border Name="FieldSurface" Background="{TemplateBinding Background}"
                   BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}"
                   CornerRadius="{TemplateBinding CornerRadius}">
-            <Grid ColumnDefinitions="Auto,*,Auto" Margin="{TemplateBinding Padding}">
+            <Grid Name="PART_FieldColumns" ColumnDefinitions="Auto,*,Auto" Margin="{TemplateBinding Padding}">
               <ContentPresenter Name="FieldPrefix" Content="{TemplateBinding InnerLeftContent}" VerticalContentAlignment="Center" />
               <alder:AlderScrollViewer Name="PART_ScrollViewer" Grid.Column="1"
                             HorizontalScrollBarVisibility="{TemplateBinding (ScrollViewer.HorizontalScrollBarVisibility)}"
@@ -57,12 +75,24 @@
                 </Panel>
               </alder:AlderScrollViewer>
               <StackPanel Grid.Column="2" Orientation="Horizontal" Spacing="4">
-                <alder:AlderButton Name="PART_ClearButton" IsVisible="False" Size="Small" IsIconOnly="True"
-                                   Variant="Ghost" Icon="{StaticResource AlderIconXmark}" Margin="0,-6"
-                                   VerticalAlignment="Center" KeyboardNavigation.IsTabStop="False"
-                                   AutomationProperties.Name="{DynamicResource AlderText.ClearInput}"
-                                   alder:AlderToolTip.Tip="{DynamicResource AlderText.ClearInput}" />
-                <ContentPresenter Name="FieldSuffix" Content="{TemplateBinding InnerRightContent}" VerticalContentAlignment="Center" />
+                <StackPanel Name="FieldActions" Orientation="Horizontal" Spacing="4" IsVisible="False"
+                            VerticalAlignment="Center" Margin="4,-4,0,-4">
+                  <alder:AlderButton Name="PART_ClearButton" Theme="{StaticResource AlderInputActionButtonTheme}"
+                                     IsVisible="False" Icon="{StaticResource AlderIconXmark}"
+                                     AutomationProperties.Name="{DynamicResource AlderText.ClearInput}"
+                                     alder:AlderToolTip.Tip="{DynamicResource AlderText.ClearInput}" />
+                  <!-- Keeping focus in the editor prevents TextBox from remasking before the toggle click. -->
+                  <alder:AlderButton Name="PART_PasswordToggle" Theme="{StaticResource AlderInputActionButtonTheme}"
+                                     Focusable="False" IsVisible="False" Icon="{StaticResource AlderIconEye}"
+                                     AutomationProperties.Name="{DynamicResource AlderText.InputShowPassword}"
+                                     alder:AlderToolTip.Tip="{DynamicResource AlderText.InputShowPassword}" />
+                  <alder:AlderButton Name="PART_CopyButton" Theme="{StaticResource AlderInputActionButtonTheme}"
+                                     IsVisible="False" Icon="{StaticResource AlderIconCopy}"
+                                     AutomationProperties.Name="{DynamicResource AlderText.InputCopyText}"
+                                     alder:AlderToolTip.Tip="{DynamicResource AlderText.InputCopyText}" />
+                </StackPanel>
+                <ContentPresenter Name="FieldSuffix" Content="{TemplateBinding InnerRightContent}" VerticalContentAlignment="Center"
+                                  IsVisible="{TemplateBinding InnerRightContent, Converter={x:Static conv:ObjectConverters.IsNotNull}}" />
               </StackPanel>
             </Grid>
           </Border>
@@ -134,6 +164,36 @@
     <Style Selector="^:clearable /template/ alder|AlderButton#PART_ClearButton">
       <Setter Property="IsVisible" Value="True" />
     </Style>
+    <Style Selector="^:clearable /template/ StackPanel#FieldActions">
+      <Setter Property="IsVisible" Value="True" />
+    </Style>
+    <Style Selector="^:password-toggle /template/ StackPanel#FieldActions, ^:copy-action /template/ StackPanel#FieldActions">
+      <Setter Property="IsVisible" Value="True" />
+    </Style>
+    <Style Selector="^:password-toggle /template/ alder|AlderButton#PART_PasswordToggle">
+      <Setter Property="IsVisible" Value="True" />
+    </Style>
+    <Style Selector="^[RevealPassword=True] /template/ alder|AlderButton#PART_PasswordToggle">
+      <Setter Property="Icon" Value="{StaticResource AlderIconEyeSlash}" />
+      <Setter Property="AutomationProperties.Name" Value="{DynamicResource AlderText.InputHidePassword}" />
+      <Setter Property="alder:AlderToolTip.Tip" Value="{DynamicResource AlderText.InputHidePassword}" />
+    </Style>
+    <Style Selector="^:copy-action /template/ alder|AlderButton#PART_CopyButton">
+      <Setter Property="IsVisible" Value="True" />
+    </Style>
+    <Style Selector="^:not(:copy-ready) /template/ alder|AlderButton#PART_CopyButton">
+      <Setter Property="IsEnabled" Value="False" />
+    </Style>
+    <Style Selector="^:copied /template/ alder|AlderButton#PART_CopyButton">
+      <Setter Property="Icon" Value="{StaticResource AlderIconCheck}" />
+      <Setter Property="AutomationProperties.Name" Value="{DynamicResource AlderText.InputCopied}" />
+      <Setter Property="alder:AlderToolTip.Tip" Value="{DynamicResource AlderText.InputCopied}" />
+    </Style>
+    <Style Selector="^:copy-unavailable /template/ alder|AlderButton#PART_CopyButton">
+      <Setter Property="Icon" Value="{StaticResource AlderIconWarning}" />
+      <Setter Property="AutomationProperties.Name" Value="{DynamicResource AlderText.InputCopyUnavailable}" />
+      <Setter Property="alder:AlderToolTip.Tip" Value="{DynamicResource AlderText.InputCopyUnavailable}" />
+    </Style>
     <Style Selector="^:alder-invalid"><Setter Property="alder:AlderLabel.IsInvalid" Value="True" /></Style>
   </ControlTheme>
   <ControlTheme x:Key="{x:Type alder:AlderInputGroup}" TargetType="alder:AlderInputGroup" BasedOn="{StaticResource {x:Type alder:AlderInput}}">
@@ -143,6 +203,9 @@
     <Setter Property="Padding" Value="0" />
     <Setter Property="InnerLeftContent" Value="{Binding Prefix, RelativeSource={RelativeSource Self}}" />
     <Setter Property="InnerRightContent" Value="{Binding Suffix, RelativeSource={RelativeSource Self}}" />
+    <Style Selector="^ /template/ StackPanel#FieldActions">
+      <Setter Property="Margin" Value="0" />
+    </Style>
     <Style Selector="^ /template/ ContentPresenter#FieldPrefix, ^ /template/ ContentPresenter#FieldSuffix">
       <Setter Property="Foreground" Value="{DynamicResource AlderMuted}" />
       <Setter Property="Cursor" Value="Arrow" />

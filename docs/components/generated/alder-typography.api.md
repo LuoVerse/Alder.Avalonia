@@ -26,17 +26,49 @@ A theme-aware text block with Alder's type scale and native inline content.
 
 [主题](../../guides/theming.zh-CN.md) · [动效](../../guides/motion.zh-CN.md) · [反馈](../../guides/feedback.zh-CN.md) · [MVVM](../../guides/mvvm-integration.zh-CN.md)
 
-Theme source / 主题源码 · [Typography.axaml](../../../src/Alder.Avalonia/Themes/Typography.axaml)
-
 ## Properties / 属性
 
 Defaults and binding modes come from Avalonia registration, before theme or style setters. A dash indicates no displayed registration value. / 默认值和绑定方向取自属性注册，主题和样式仍可能改变实际值。横线表示未列出注册值。
 
 | Property / 属性 | Type / 类型 | Access / 访问 | Default / 默认值 | Binding / 绑定 | Notes / 说明 |
 | --- | --- | --- | --- | --- | --- |
+| `Background` | `IBrush?` | Read/write | `null` | `OneWay` | — |
 | `CodeBackground` | `IBrush?` | Read/write | `null` | `OneWay` | The background brush applied to inline code presentation. |
 | `CodeCornerRadius` | `CornerRadius` | Read/write | — | `OneWay` | The corner radius of the inline code background. |
 | `Color` | [`TypographyColor`](../enums.md#typographycolor) | Read/write | `Default` | `OneWay` | The color applied to the control. Values / 取值 `Default`, `Muted`. |
+| `FontFamily` | `FontFamily` | Read/write | — | `OneWay` | — |
+| `FontSize` | `double` | Read/write | `12` | `OneWay` | — |
+| `FontWeight` | `FontWeight` | Read/write | `Normal` | `OneWay` | Values / 取值 `Thin`, `ExtraLight`, `UltraLight`, `Light`, `SemiLight`, `Normal`, `Regular`, `Medium`, `DemiBold`, `SemiBold`, `Bold`, `ExtraBold`, `UltraBold`, `Black`, `Heavy`, `Solid`, `ExtraBlack`, `UltraBlack`. |
+| `Foreground` | `IBrush?` | Read/write | — | `OneWay` | — |
+| `Padding` | `Thickness` | Read/write | — | `OneWay` | — |
 | `Text` | `string?` | Read/write | `null` | `OneWay` | — |
 | `Truncate` | `bool` | Read/write | `false` | `OneWay` | Whether overflowing text is trimmed. |
 | `Type` | [`TypographyType`](../enums.md#typographytype) | Read/write | `Body` | `OneWay` | The typography style used for this content. Values / 取值 `Body`, `H1`, `H2`, `H3`, `H4`, `H5`, `H6`, `BodySmall`, `BodyExtraSmall`, `Code`. |
+
+## Appearance and motion / 外观与动效
+
+Theme source / 主题源码 · [AlderTheme.axaml](../../../src/Alder.Avalonia/Themes/AlderTheme.axaml) · [Typography.axaml](../../../src/Alder.Avalonia/Themes/Typography.axaml)
+
+Implementation / 控件实现 · [AlderTypography.cs](../../../src/Alder.Avalonia/Controls/Typography/AlderTypography.cs)
+
+The declarations below are theme inputs. Selectors identify variants, states, or template parts. Light and Dark show resolvable resource literals. / 下表为主题声明，选择器对应变体、交互状态或模板部件，深浅主题列给出可追溯的资源值。
+
+| Source / 来源 | Scope / 范围 | Property / 属性 | Declaration / 声明 | Light | Dark |
+| --- | --- | --- | --- | --- | --- |
+| [Typography.axaml](../../../src/Alder.Avalonia/Themes/Typography.axaml) | Theme / 主题 | `Foreground` | `{DynamicResource AlderInk}` | `#18181B` | `#FCFCFC` |
+| [Typography.axaml](../../../src/Alder.Avalonia/Themes/Typography.axaml) | Theme / 主题 | `FontSize` | `16` | — | — |
+| [Typography.axaml](../../../src/Alder.Avalonia/Themes/Typography.axaml) | Theme / 主题 | `FontWeight` | `Normal` | — | — |
+| [Typography.axaml](../../../src/Alder.Avalonia/Themes/Typography.axaml) | `^[Type=H1], ^[Type=H2], ^[Type=H3], ^[Type=H4], ^[Type=H5], ^[Type=H6]` | `FontWeight` | `SemiBold` | — | — |
+| [Typography.axaml](../../../src/Alder.Avalonia/Themes/Typography.axaml) | `^[Type=H1]` | `FontSize` | `36` | — | — |
+| [Typography.axaml](../../../src/Alder.Avalonia/Themes/Typography.axaml) | `^[Type=H2]` | `FontSize` | `30` | — | — |
+| [Typography.axaml](../../../src/Alder.Avalonia/Themes/Typography.axaml) | `^[Type=H3]` | `FontSize` | `24` | — | — |
+| [Typography.axaml](../../../src/Alder.Avalonia/Themes/Typography.axaml) | `^[Type=H4]` | `FontSize` | `20` | — | — |
+| [Typography.axaml](../../../src/Alder.Avalonia/Themes/Typography.axaml) | `^[Type=H5]` | `FontSize` | `18` | — | — |
+| [Typography.axaml](../../../src/Alder.Avalonia/Themes/Typography.axaml) | `^[Type=H6]` | `FontSize` | `16` | — | — |
+| [Typography.axaml](../../../src/Alder.Avalonia/Themes/Typography.axaml) | `^[Type=BodySmall]` | `FontSize` | `14` | — | — |
+| [Typography.axaml](../../../src/Alder.Avalonia/Themes/Typography.axaml) | `^[Type=BodyExtraSmall]` | `FontSize` | `12` | — | — |
+| [Typography.axaml](../../../src/Alder.Avalonia/Themes/Typography.axaml) | `^[Type=Code]` | `FontSize` | `14` | — | — |
+| [Typography.axaml](../../../src/Alder.Avalonia/Themes/Typography.axaml) | `^[Type=Code]` | `Padding` | `6,2` | — | — |
+| [Typography.axaml](../../../src/Alder.Avalonia/Themes/Typography.axaml) | `^[Color=Muted]` | `Foreground` | `{DynamicResource AlderMuted}` | `#71717A` | `#9F9FA9` |
+
+[Render a version-matched preview / 按实际版本构建预览](../appearance.md)

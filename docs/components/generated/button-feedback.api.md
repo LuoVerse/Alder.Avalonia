@@ -39,5 +39,16 @@ Defaults and binding modes come from Avalonia registration, before theme or styl
 | Property / 属性 | Type / 类型 | Access / 访问 | Default / 默认值 | Binding / 绑定 | Notes / 说明 |
 | --- | --- | --- | --- | --- | --- |
 | `ActiveScale` | `double` | Read/write | `1` | `OneWay` | The current scale calculated from the button's interaction state. |
+| `Background` | `IBrush?` | Read/write | `null` | `OneWay` | — |
+| `BorderBrush` | `IBrush?` | Read/write | `null` | `OneWay` | — |
+| `BorderThickness` | `Thickness` | Read/write | — | `OneWay` | — |
+| `CornerRadius` | `CornerRadius` | Read/write | — | `OneWay` | — |
 | `DeferMotion` | `bool` | Init | — | — | Initialize the compositor animation when the surface first changes scale. |
+| `Padding` | `Thickness` | Read/write | — | `OneWay` | — |
 | `PressScale` | `double` | Read/write | `1` | `OneWay` | The scale used while the button is held down. |
+
+## Appearance and motion / 外观与动效
+
+Implementation / 控件实现 · [ButtonFeedback.cs](../../../src/Alder.Avalonia/Controls/ButtonFeedback.cs)
+
+[Render a version-matched preview / 按实际版本构建预览](../appearance.md)

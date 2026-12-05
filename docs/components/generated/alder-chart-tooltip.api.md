@@ -26,15 +26,21 @@ Formats and presents raw chart data as labeled rows with optional markers.
 
 [主题](../../guides/theming.zh-CN.md) · [动效](../../guides/motion.zh-CN.md) · [反馈](../../guides/feedback.zh-CN.md) · [MVVM](../../guides/mvvm-integration.zh-CN.md)
 
-Theme source / 主题源码 · [Charts.axaml](../../../src/Alder.Avalonia/Themes/Charts.axaml)
-
 ## Properties / 属性
 
 Defaults and binding modes come from Avalonia registration, before theme or style setters. A dash indicates no displayed registration value. / 默认值和绑定方向取自属性注册，主题和样式仍可能改变实际值。横线表示未列出注册值。
 
 | Property / 属性 | Type / 类型 | Access / 访问 | Default / 默认值 | Binding / 绑定 | Notes / 说明 |
 | --- | --- | --- | --- | --- | --- |
+| `Background` | `IBrush?` | Read/write | `null` | `OneWay` | — |
+| `BorderBrush` | `IBrush?` | Read/write | `null` | `OneWay` | — |
+| `BorderThickness` | `Thickness` | Read/write | — | `OneWay` | — |
+| `CornerRadius` | `CornerRadius` | Read/write | — | `OneWay` | — |
 | `Data` | [`AlderChartTooltipData?`](alder-chart-tooltip-data.api.md) | Read/write | `null` | `OneWay` | Preformatted tooltip data, as supplied by a chart. Use ItemsSource for numeric values. |
+| `FontFamily` | `FontFamily` | Read/write | — | `OneWay` | — |
+| `FontSize` | `double` | Read/write | `12` | `OneWay` | — |
+| `FontWeight` | `FontWeight` | Read/write | `Normal` | `OneWay` | Values / 取值 `Thin`, `ExtraLight`, `UltraLight`, `Light`, `SemiLight`, `Normal`, `Regular`, `Medium`, `DemiBold`, `SemiBold`, `Bold`, `ExtraBold`, `UltraBold`, `Black`, `Heavy`, `Solid`, `ExtraBlack`, `UltraBlack`. |
+| `Foreground` | `IBrush?` | Read/write | — | `OneWay` | — |
 | `HasContent` | `bool` | Read-only | — | — | Whether formatted tooltip rows are available. |
 | `Header` | `string?` | Read-only | — | — | The formatted text displayed above the rows. |
 | `Indicator` | [`AlderChartTooltipIndicator`](../enums.md#aldercharttooltipindicator) | Read/write | `Dot` | `OneWay` | The optional indicator displayed alongside the main content. Values / 取值 `Dot`, `Line`. |
@@ -42,6 +48,15 @@ Defaults and binding modes come from Avalonia registration, before theme or styl
 | `ItemsSource` | [`IReadOnlyList<AlderChartTooltipItem>`](alder-chart-tooltip-item.api.md) | Read/write | — | `OneWay` | The raw values presented as rows in the tooltip. |
 | `Label` | `string?` | Read/write | `null` | `OneWay` | The text that identifies the control or value. |
 | `LabelFormatter` | `Func<string, string>?` | Read/write | `null` | `OneWay` | A function that formats the tooltip's category label. |
+| `Padding` | `Thickness` | Read/write | — | `OneWay` | — |
 | `Rows` | [`IReadOnlyList<AlderChartTooltipRow>`](alder-chart-tooltip-row.api.md) | Read-only | — | — | The formatted entries and marker dimensions for the tooltip template. |
 | `ShowHeader` | `bool` | Read/write | `true` | `OneWay` | Whether to display the formatted category header. |
 | `ValueFormatter` | `Func<double, string>?` | Read/write | `null` | `OneWay` | A function that formats the row's numeric value. |
+
+## Appearance and motion / 外观与动效
+
+Theme source / 主题源码 · [AlderTheme.axaml](../../../src/Alder.Avalonia/Themes/AlderTheme.axaml) · [Charts.axaml](../../../src/Alder.Avalonia/Themes/Charts.axaml)
+
+Implementation / 控件实现 · [AlderChartTooltip.cs](../../../src/Alder.Avalonia/Controls/Charts/AlderChartTooltip.cs)
+
+[Render a version-matched preview / 按实际版本构建预览](../appearance.md)

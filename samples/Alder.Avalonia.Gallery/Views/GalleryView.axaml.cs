@@ -133,6 +133,7 @@ public partial class GalleryView : UserControl
         ["RadialMenu"] = () => CreatePage(CreateExamples(new RadialMenuExample(), new RadialMenuViewModel())),
         ["Sheet"] = () => CreatePage(CreateExamples(new SheetExample(), new SheetViewModel())),
         ["Toast"] = () => CreatePage(CreateExamples(new ToastExample(), new ToastViewModel())),
+        ["NotificationCenter"] = () => CreatePage(CreateExamples(new NotificationCenterExample(), new NotificationCenterViewModel())),
         ["ToolTip"] = () => CreatePage(CreateExamples(new ToolTipExample(), new ToolTipViewModel())),
         ["Alert"] = () => CreatePage(CreateExamples(new AlertExample(), new FeedbackViewModel())),
         ["Meter"] = () => CreatePage(CreateExamples(new MeterExample(), new FeedbackViewModel())),

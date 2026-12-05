@@ -181,15 +181,17 @@
         <Border Padding="8,12" MinHeight="180" TextElement.FontFamily="fonts:Inter#Inter">
           <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center" Spacing="8">
             <alder:AlderAutocomplete Label="{DynamicResource GalleryText.AutocompleteStates}" PlaceholderText="{DynamicResource GalleryText.AutocompleteSelectStates}"
-                                SearchPlaceholderText="{DynamicResource GalleryText.PickerSearch}" ItemsSource="{CompiledBinding AlternateStates}"
-                                SelectionMode="Multiple" ShowSelectionTags="True" SelectedItems="{CompiledBinding MultipleStates}" />
+                                SearchPlaceholderText="{DynamicResource GalleryText.PickerSearch}" ItemsSource="{CompiledBinding ControlledStates}"
+                                SelectionMode="Multiple" ShowSelectionTags="True" TextSelector="{CompiledBinding StateText}"
+                                SelectedItems="{CompiledBinding MultipleStates}" />
             <alder:AlderButton Content="{DynamicResource GalleryText.Reset}" Command="{CompiledBinding ResetMultipleStates}" Variant="Secondary" Size="Small" HorizontalAlignment="Right" />
           </StackPanel>
         </Border>
       </g:ExampleCard.Preview>
       <g:ExampleCard.CSharpSource><![CDATA[
         var picker = new AlderAutocomplete { Label = "States", SelectionMode = SelectionMode.Multiple, ShowSelectionTags = true };
-        picker.Bind(ItemsControl.ItemsSourceProperty, CompiledBinding.Create((AutocompleteViewModel model) => model.AlternateStates));
+        picker.Bind(ItemsControl.ItemsSourceProperty, CompiledBinding.Create((AutocompleteViewModel model) => model.ControlledStates));
+        picker.Bind(AlderPicker.TextSelectorProperty, CompiledBinding.Create((AutocompleteViewModel model) => model.StateText));
         picker.Bind(AlderPicker.SelectedItemsProperty, CompiledBinding.Create((AutocompleteViewModel model) => model.MultipleStates));
 
         var reset = new AlderButton { Content = "Reset", Size = AlderSize.Small, Variant = ButtonVariant.Secondary, HorizontalAlignment = HorizontalAlignment.Right };

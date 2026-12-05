@@ -26,17 +26,23 @@ A segmented time field with a flyout for choosing and confirming a time.
 
 [主题](../../guides/theming.zh-CN.md) · [动效](../../guides/motion.zh-CN.md) · [反馈](../../guides/feedback.zh-CN.md) · [MVVM](../../guides/mvvm-integration.zh-CN.md)
 
-Theme source / 主题源码 · [TimePicker.axaml](../../../src/Alder.Avalonia/Themes/TimePicker.axaml)
-
 ## Properties / 属性
 
 Defaults and binding modes come from Avalonia registration, before theme or style setters. A dash indicates no displayed registration value. / 默认值和绑定方向取自属性注册，主题和样式仍可能改变实际值。横线表示未列出注册值。
 
 | Property / 属性 | Type / 类型 | Access / 访问 | Default / 默认值 | Binding / 绑定 | Notes / 说明 |
 | --- | --- | --- | --- | --- | --- |
+| `Background` | `IBrush?` | Read/write | `null` | `OneWay` | — |
+| `BorderBrush` | `IBrush?` | Read/write | `null` | `OneWay` | — |
+| `BorderThickness` | `Thickness` | Read/write | — | `OneWay` | — |
 | `Clock` | [`TimeFieldClock`](../enums.md#timefieldclock) | Read/write | `Automatic` | `OneWay` | The clock convention applied to the editing pattern. Values / 取值 `Automatic`, `TwelveHour`, `TwentyFourHour`. |
+| `CornerRadius` | `CornerRadius` | Read/write | — | `OneWay` | — |
 | `Culture` | `CultureInfo?` | Read/write | `null` | `OneWay` | The culture used to format or interpret displayed values. |
 | `DisplayFormat` | `string?` | Read/write | `null` | `OneWay` | The format of the displayed date or time segments. Null or whitespace uses the existing culture-based pattern. |
+| `FontFamily` | `FontFamily` | Read/write | — | `OneWay` | — |
+| `FontSize` | `double` | Read/write | `12` | `OneWay` | — |
+| `FontWeight` | `FontWeight` | Read/write | `Normal` | `OneWay` | Values / 取值 `Thin`, `ExtraLight`, `UltraLight`, `Light`, `SemiLight`, `Normal`, `Regular`, `Medium`, `DemiBold`, `SemiBold`, `Bold`, `ExtraBold`, `UltraBold`, `Black`, `Heavy`, `Solid`, `ExtraBlack`, `UltraBlack`. |
+| `Foreground` | `IBrush?` | Read/write | — | `OneWay` | — |
 | `FullWidth` | `bool` | Read/write | `false` | `OneWay` | Whether the control stretches to fill the available width. |
 | `Granularity` | [`TimeFieldGranularity`](../enums.md#timefieldgranularity) | Read/write | `Minute` | `OneWay` | The finest editable time unit. Values / 取值 `Minute`, `Second`. |
 | `HasInvalidInput` | `bool` | Read-only | — | — | Whether the text currently in the editor fails parsing or validation. |
@@ -47,11 +53,63 @@ Defaults and binding modes come from Avalonia registration, before theme or styl
 | `IsRequired` | `bool` | Read/write | `false` | `OneWay` | Whether the field is presented as required. |
 | `Maximum` | `TimeOnly?` | Read/write | `null` | `OneWay` | The latest time accepted by the editor. |
 | `Minimum` | `TimeOnly?` | Read/write | `null` | `OneWay` | The earliest time accepted by the editor. |
+| `Padding` | `Thickness` | Read/write | — | `OneWay` | — |
 | `ParseFormat` | `string?` | Read/write | `null` | `OneWay` | The exact format accepted for pasted or whole-text input. Null or whitespace uses culture-based parsing. |
 | `Prefix` | `object?` | Read/write | `null` | `OneWay` | Optional leading content. |
 | `Suffix` | `object?` | Read/write | `null` | `OneWay` | Optional trailing content. |
 | `Value` | `TimeOnly?` | Read/write | `null` | `TwoWay` | The committed time of day. Null represents an empty field. |
 | `Variant` | [`InputVariant`](../enums.md#inputvariant) | Read/write | `Primary` | `OneWay` | The visual treatment applied to the control. Values / 取值 `Primary`, `Secondary`. |
+
+## Appearance and motion / 外观与动效
+
+Theme source / 主题源码 · [AlderTheme.axaml](../../../src/Alder.Avalonia/Themes/AlderTheme.axaml) · [TemporalFields.axaml](../../../src/Alder.Avalonia/Themes/TemporalFields.axaml) · [TimePicker.axaml](../../../src/Alder.Avalonia/Themes/TimePicker.axaml)
+
+Implementation / 控件实现 · [AlderTimePicker.cs](../../../src/Alder.Avalonia/Controls/AlderTimePicker.cs)
+
+The declarations below are theme inputs. Selectors identify variants, states, or template parts. Light and Dark show resolvable resource literals. / 下表为主题声明，选择器对应变体、交互状态或模板部件，深浅主题列给出可追溯的资源值。
+
+| Source / 来源 | Scope / 范围 | Property / 属性 | Declaration / 声明 | Light | Dark |
+| --- | --- | --- | --- | --- | --- |
+| [TemporalFields.axaml](../../../src/Alder.Avalonia/Themes/TemporalFields.axaml) | `BasedOn AlderTemporalInputTheme` | `Height` | `36` | — | — |
+| [TemporalFields.axaml](../../../src/Alder.Avalonia/Themes/TemporalFields.axaml) | `BasedOn AlderTemporalInputTheme` | `CornerRadius` | `12` | — | — |
+| [TemporalFields.axaml](../../../src/Alder.Avalonia/Themes/TemporalFields.axaml) | `BasedOn AlderTemporalInputTheme` | `Padding` | `10,0` | — | — |
+| [TemporalFields.axaml](../../../src/Alder.Avalonia/Themes/TemporalFields.axaml) | `BasedOn AlderTemporalInputTheme` | `FontSize` | `14` | — | — |
+| [TemporalFields.axaml](../../../src/Alder.Avalonia/Themes/TemporalFields.axaml) | `BasedOn AlderTemporalInputTheme` | `Background` | `{DynamicResource AlderSurface}` | `White` | `#18181B` |
+| [TemporalFields.axaml](../../../src/Alder.Avalonia/Themes/TemporalFields.axaml) | `BasedOn AlderTemporalInputTheme` | `Foreground` | `{DynamicResource AlderInk}` | `#18181B` | `#FCFCFC` |
+| [TemporalFields.axaml](../../../src/Alder.Avalonia/Themes/TemporalFields.axaml) | `BasedOn AlderTemporalInputTheme` → `^[Variant=Secondary]` | `Background` | `{DynamicResource AlderNeutral}` | `#EBEBEC` | `#27272A` |
+| [TemporalFields.axaml](../../../src/Alder.Avalonia/Themes/TemporalFields.axaml) | `BasedOn AlderTemporalInputTheme` → `^ /template/ Border#FieldSurface` | `BoxShadow` | `{DynamicResource AlderFieldShadow}` | `0 2 4 0 #0A000000, 0 1 2 0 #0F000000, 0 0 1 0 #0F000000` | `0 3 7 0 #52000000, 0 1 4 0 #80303036` |
+| [TemporalFields.axaml](../../../src/Alder.Avalonia/Themes/TemporalFields.axaml) | `BasedOn AlderTemporalInputTheme` → `^ /template/ Border#FieldSurface` | `Transitions` | `BrushTransition Property=Background Duration=0:0:0.15 Easing=0.25,0.1,0.25,1` | — | — |
+| [TemporalFields.axaml](../../../src/Alder.Avalonia/Themes/TemporalFields.axaml) | `BasedOn AlderTemporalInputTheme` → `^[Variant=Secondary] /template/ Border#FieldSurface` | `BoxShadow` | `none` | — | — |
+| [TemporalFields.axaml](../../../src/Alder.Avalonia/Themes/TemporalFields.axaml) | `BasedOn AlderTemporalInputTheme` → `^:pointerover:not(:focus-within):not(:disabled):not(:alder-invalid) /template/ Border#FieldSurface` | `Background` | `{DynamicResource AlderInputHover}` | `#EBF8F8F8` | `#EB1C1C1F` |
+| [TemporalFields.axaml](../../../src/Alder.Avalonia/Themes/TemporalFields.axaml) | `BasedOn AlderTemporalInputTheme` → `^[Variant=Secondary]:pointerover:not(:focus-within):not(:disabled):not(:alder-invalid) /template/ Border#FieldSurface` | `Background` | `{DynamicResource AlderNeutralHover}` | `#E1E1E2` | `#2E2E31` |
+| [TemporalFields.axaml](../../../src/Alder.Avalonia/Themes/TemporalFields.axaml) | `BasedOn AlderTemporalInputTheme` → `^ /template/ alder\|InputFocusRing#FieldRing` | `BoxShadow` | `0 0 0 0 #000485F7` | — | — |
+| [TemporalFields.axaml](../../../src/Alder.Avalonia/Themes/TemporalFields.axaml) | `BasedOn AlderTemporalInputTheme` → `^ /template/ alder\|InputFocusRing#FieldRing` | `Transitions` | `BoxShadowsTransition Property=BoxShadow Duration=0:0:0.15 Easing=0,0,0.2,1` | — | — |
+| [TemporalFields.axaml](../../../src/Alder.Avalonia/Themes/TemporalFields.axaml) | `BasedOn AlderTemporalInputTheme` → `^ /template/ alder\|InputFocusRing#FieldRing.editing` | `BoxShadow` | `{DynamicResource AlderFocusShadow}` | `0 0 0 2 #0485F7` | `0 0 0 2 #0485F7` |
+| [TemporalFields.axaml](../../../src/Alder.Avalonia/Themes/TemporalFields.axaml) | `BasedOn AlderTemporalInputTheme` → `^:alder-invalid /template/ alder\|InputFocusRing#FieldRing` | `BoxShadow` | `{DynamicResource AlderFieldInvalidOutline}` | `0 0 0 1 #FF383C` | `0 0 0 1 #DB3B3E` |
+| [TemporalFields.axaml](../../../src/Alder.Avalonia/Themes/TemporalFields.axaml) | `BasedOn AlderTemporalInputTheme` → `^:alder-invalid /template/ alder\|InputFocusRing#FieldRing.editing` | `BoxShadow` | `{DynamicResource AlderFieldInvalidRing}` | `0 0 0 2 #FF383C` | `0 0 0 2 #DB3B3E` |
+| [TemporalFields.axaml](../../../src/Alder.Avalonia/Themes/TemporalFields.axaml) | `BasedOn AlderTemporalInputTheme` → `^:disabled` | `Opacity` | `0.5` | — | — |
+| [TemporalFields.axaml](../../../src/Alder.Avalonia/Themes/TemporalFields.axaml) | `BasedOn AlderTemporalInputTheme` → `^[(alder\|AlderMotion.Reduced)=True] /template/ Border#FieldSurface,                      ^[(alder\|AlderMotion.Reduced)=True] /template/ alder\|InputFocusRing#FieldRing` | `Transitions` | `{x:Null}` | — | — |
+| [TemporalFields.axaml](../../../src/Alder.Avalonia/Themes/TemporalFields.axaml) | `BasedOn AlderTemporalFieldTheme` | `MinWidth` | `168` | — | — |
+| [TemporalFields.axaml](../../../src/Alder.Avalonia/Themes/TemporalFields.axaml) | `BasedOn AlderTemporalFieldTheme` → `Template #FieldSurface` | `Background` | `{TemplateBinding Background}` | — | — |
+| [TemporalFields.axaml](../../../src/Alder.Avalonia/Themes/TemporalFields.axaml) | `BasedOn AlderTemporalFieldTheme` → `Template #FieldSurface` | `CornerRadius` | `{TemplateBinding CornerRadius}` | — | — |
+| [TemporalFields.axaml](../../../src/Alder.Avalonia/Themes/TemporalFields.axaml) | `BasedOn AlderTemporalFieldTheme` → `Template #FieldRing` | `CornerRadius` | `{TemplateBinding CornerRadius}` | — | — |
+| [TemporalFields.axaml](../../../src/Alder.Avalonia/Themes/TemporalFields.axaml) | `BasedOn AlderTemporalFieldTheme` → `^ /template/ ContentPresenter#Prefix:not(:empty)` | `Margin` | `0,0,6,0` | — | — |
+| [TemporalFields.axaml](../../../src/Alder.Avalonia/Themes/TemporalFields.axaml) | `BasedOn AlderTemporalFieldTheme` → `^ /template/ ContentPresenter#Suffix:not(:empty)` | `Margin` | `6,0,0,0` | — | — |
+| [TemporalFields.axaml](../../../src/Alder.Avalonia/Themes/TemporalFields.axaml) | `BasedOn AlderTemporalFieldTheme` → `^.range-endpoint` | `MinWidth` | `0` | — | — |
+| [TemporalFields.axaml](../../../src/Alder.Avalonia/Themes/TemporalFields.axaml) | `BasedOn AlderTemporalFieldTheme` → `^.range-endpoint` | `Padding` | `0` | — | — |
+| [TemporalFields.axaml](../../../src/Alder.Avalonia/Themes/TemporalFields.axaml) | `BasedOn AlderTemporalFieldTheme` → `^.range-endpoint` | `Background` | `Transparent` | — | — |
+| [TemporalFields.axaml](../../../src/Alder.Avalonia/Themes/TemporalFields.axaml) | `BasedOn AlderTemporalFieldTheme` → `^.range-endpoint /template/ Border#FieldSurface, ^.range-endpoint:pointerover /template/ Border#FieldSurface` | `Background` | `Transparent` | — | — |
+| [TemporalFields.axaml](../../../src/Alder.Avalonia/Themes/TemporalFields.axaml) | `BasedOn AlderTemporalFieldTheme` → `^.range-endpoint /template/ Border#FieldSurface, ^.range-endpoint:pointerover /template/ Border#FieldSurface` | `BoxShadow` | `none` | — | — |
+| [TemporalFields.axaml](../../../src/Alder.Avalonia/Themes/TemporalFields.axaml) | `BasedOn AlderTemporalFieldTheme` → `^.range-endpoint /template/ Border#FieldSurface, ^.range-endpoint:pointerover /template/ Border#FieldSurface` | `Transitions` | `{x:Null}` | — | — |
+| [TemporalFields.axaml](../../../src/Alder.Avalonia/Themes/TemporalFields.axaml) | `BasedOn AlderTemporalFieldTheme` → `^.range-endpoint:disabled` | `Opacity` | `1` | — | — |
+| [TimePicker.axaml](../../../src/Alder.Avalonia/Themes/TimePicker.axaml) | Theme / 主题 | `MinWidth` | `184` | — | — |
+| [TimePicker.axaml](../../../src/Alder.Avalonia/Themes/TimePicker.axaml) | `Template #FieldSurface` | `Background` | `{TemplateBinding Background}` | — | — |
+| [TimePicker.axaml](../../../src/Alder.Avalonia/Themes/TimePicker.axaml) | `Template #FieldSurface` | `CornerRadius` | `{TemplateBinding CornerRadius}` | — | — |
+| [TimePicker.axaml](../../../src/Alder.Avalonia/Themes/TimePicker.axaml) | `Template #PART_TimeTrigger` | `Margin` | `6,0,0,0` | — | — |
+| [TimePicker.axaml](../../../src/Alder.Avalonia/Themes/TimePicker.axaml) | `Template #PART_TimeTrigger` | `Theme` | `{StaticResource AlderDateTriggerTheme}` | — | — |
+| [TimePicker.axaml](../../../src/Alder.Avalonia/Themes/TimePicker.axaml) | `Template #FieldRing` | `CornerRadius` | `{TemplateBinding CornerRadius}` | — | — |
+
+[Render a version-matched preview / 按实际版本构建预览](../appearance.md)
 
 ## Declared methods and constructors / 声明的方法与构造器
 

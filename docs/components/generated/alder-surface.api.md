@@ -26,8 +26,6 @@ A themed container whose surface variant is available to descendant controls.
 
 [主题](../../guides/theming.zh-CN.md) · [动效](../../guides/motion.zh-CN.md) · [反馈](../../guides/feedback.zh-CN.md) · [MVVM](../../guides/mvvm-integration.zh-CN.md)
 
-Theme source / 主题源码 · [Layout.axaml](../../../src/Alder.Avalonia/Themes/Layout.axaml)
-
 [Typed templates and page commands](../../guides/template-bindings.md) · [模板类型与页面命令](../../guides/template-bindings.zh-CN.md)
 
 ## Properties / 属性
@@ -36,11 +34,38 @@ Defaults and binding modes come from Avalonia registration, before theme or styl
 
 | Property / 属性 | Type / 类型 | Access / 访问 | Default / 默认值 | Binding / 绑定 | Notes / 说明 |
 | --- | --- | --- | --- | --- | --- |
+| `Background` | `IBrush?` | Read/write | `null` | `OneWay` | — |
+| `BorderBrush` | `IBrush?` | Read/write | `null` | `OneWay` | — |
+| `BorderThickness` | `Thickness` | Read/write | — | `OneWay` | — |
 | `BoxShadow` | `BoxShadows` | Read/write | — | `OneWay` | The shadows drawn around the surface. |
 | `Content` | `object?` | Read/write | `null` | `OneWay` | — |
 | `ContentTemplate` | `IDataTemplate?` | Read/write | `null` | `OneWay` | The value supplied to `Content`. / 模板的数据类型与传给 `Content` 的对象一致。 |
 | `ContextVariant` | [`SurfaceVariant`](../enums.md#surfacevariant) | Attached | `Default` | `OneWay` | Gets the effective surface variant inherited by a descendant. Values / 取值 `Default`, `Transparent`, `Secondary`, `Tertiary`. |
+| `CornerRadius` | `CornerRadius` | Read/write | — | `OneWay` | — |
+| `FontFamily` | `FontFamily` | Read/write | — | `OneWay` | — |
+| `FontSize` | `double` | Read/write | `12` | `OneWay` | — |
+| `FontWeight` | `FontWeight` | Read/write | `Normal` | `OneWay` | Values / 取值 `Thin`, `ExtraLight`, `UltraLight`, `Light`, `SemiLight`, `Normal`, `Regular`, `Medium`, `DemiBold`, `SemiBold`, `Bold`, `ExtraBold`, `UltraBold`, `Black`, `Heavy`, `Solid`, `ExtraBlack`, `UltraBlack`. |
+| `Foreground` | `IBrush?` | Read/write | — | `OneWay` | — |
+| `Padding` | `Thickness` | Read/write | — | `OneWay` | — |
 | `Variant` | [`SurfaceVariant`](../enums.md#surfacevariant) | Read/write | `Default` | `OneWay` | The visual treatment applied to the control. Values / 取值 `Default`, `Transparent`, `Secondary`, `Tertiary`. |
+
+## Appearance and motion / 外观与动效
+
+Theme source / 主题源码 · [AlderTheme.axaml](../../../src/Alder.Avalonia/Themes/AlderTheme.axaml) · [Layout.axaml](../../../src/Alder.Avalonia/Themes/Layout.axaml)
+
+Implementation / 控件实现 · [AlderSurface.cs](../../../src/Alder.Avalonia/Controls/Layout/AlderSurface.cs)
+
+The declarations below are theme inputs. Selectors identify variants, states, or template parts. Light and Dark show resolvable resource literals. / 下表为主题声明，选择器对应变体、交互状态或模板部件，深浅主题列给出可追溯的资源值。
+
+| Source / 来源 | Scope / 范围 | Property / 属性 | Declaration / 声明 | Light | Dark |
+| --- | --- | --- | --- | --- | --- |
+| [Layout.axaml](../../../src/Alder.Avalonia/Themes/Layout.axaml) | Theme / 主题 | `Background` | `{DynamicResource AlderSurface}` | `White` | `#18181B` |
+| [Layout.axaml](../../../src/Alder.Avalonia/Themes/Layout.axaml) | Theme / 主题 | `Foreground` | `{DynamicResource AlderInk}` | `#18181B` | `#FCFCFC` |
+| [Layout.axaml](../../../src/Alder.Avalonia/Themes/Layout.axaml) | `^[Variant=Transparent]` | `Background` | `Transparent` | — | — |
+| [Layout.axaml](../../../src/Alder.Avalonia/Themes/Layout.axaml) | `^[Variant=Secondary]` | `Background` | `{DynamicResource AlderSurfaceSecondary}` | `#EFEFF0` | `#232325` |
+| [Layout.axaml](../../../src/Alder.Avalonia/Themes/Layout.axaml) | `^[Variant=Tertiary]` | `Background` | `{DynamicResource AlderSurfaceTertiary}` | `#EAEAEB` | `#262728` |
+
+[Render a version-matched preview / 按实际版本构建预览](../appearance.md)
 
 ## Declared methods and constructors / 声明的方法与构造器
 

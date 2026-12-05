@@ -30,8 +30,6 @@ Related scenarios
 
 [主题](../../guides/theming.zh-CN.md) · [动效](../../guides/motion.zh-CN.md) · [反馈](../../guides/feedback.zh-CN.md) · [MVVM](../../guides/mvvm-integration.zh-CN.md)
 
-Theme source / 主题源码 · [Cells.axaml](../../../src/Alder.Avalonia/Themes/Cells.axaml) · [Colors.axaml](../../../src/Alder.Avalonia/Themes/Colors.axaml)
-
 [Typed templates and page commands](../../guides/template-bindings.md) · [模板类型与页面命令](../../guides/template-bindings.zh-CN.md)
 
 ## Properties / 属性
@@ -40,10 +38,83 @@ Defaults and binding modes come from Avalonia registration, before theme or styl
 
 | Property / 属性 | Type / 类型 | Access / 访问 | Default / 默认值 | Binding / 绑定 | Notes / 说明 |
 | --- | --- | --- | --- | --- | --- |
+| `Background` | `IBrush?` | Read/write | `null` | `OneWay` | — |
+| `BorderBrush` | `IBrush?` | Read/write | `null` | `OneWay` | — |
+| `BorderThickness` | `Thickness` | Read/write | — | `OneWay` | — |
 | `Color` | `Color` | Read/write | `#ff0485f7` | `OneWay` | The color applied to the control. |
 | `ColorName` | `string?` | Read/write | `null` | `OneWay` | An optional display name for this swatch's color. |
 | `Content` | `object?` | Read/write | `null` | `OneWay` | — |
 | `ContentTemplate` | `IDataTemplate?` | Read/write | `null` | `OneWay` | The value supplied to `Content`. / 模板的数据类型与传给 `Content` 的对象一致。 |
+| `CornerRadius` | `CornerRadius` | Read/write | — | `OneWay` | — |
 | `DisplayName` | `string` | Read-only | — | — | The supplied swatch name or a formatted color value when the name is absent. |
+| `FontFamily` | `FontFamily` | Read/write | — | `OneWay` | — |
+| `FontSize` | `double` | Read/write | `12` | `OneWay` | — |
+| `FontWeight` | `FontWeight` | Read/write | `Normal` | `OneWay` | Values / 取值 `Thin`, `ExtraLight`, `UltraLight`, `Light`, `SemiLight`, `Normal`, `Regular`, `Medium`, `DemiBold`, `SemiBold`, `Bold`, `ExtraBold`, `UltraBold`, `Black`, `Heavy`, `Solid`, `ExtraBlack`, `UltraBlack`. |
+| `Foreground` | `IBrush?` | Read/write | — | `OneWay` | — |
+| `Padding` | `Thickness` | Read/write | — | `OneWay` | — |
 | `Shape` | [`ColorSwatchShape`](../enums.md#colorswatchshape) | Read/write | `Circle` | `OneWay` | The outline of this item's swatch. Values / 取值 `Circle`, `Square`. |
 | `Size` | [`ColorSwatchSize`](../enums.md#colorswatchsize) | Read/write | `Medium` | `OneWay` | The size preset used for the control. Values / 取值 `ExtraSmall`, `Small`, `Medium`, `Large`, `ExtraLarge`. |
+
+## Appearance and motion / 外观与动效
+
+Theme source / 主题源码 · [AlderTheme.axaml](../../../src/Alder.Avalonia/Themes/AlderTheme.axaml) · [Colors.axaml](../../../src/Alder.Avalonia/Themes/Colors.axaml)
+
+Implementation / 控件实现 · [AlderColorSwatchPicker.cs](../../../src/Alder.Avalonia/Controls/Colors/AlderColorSwatchPicker.cs)
+
+The declarations below are theme inputs. Selectors identify variants, states, or template parts. Light and Dark show resolvable resource literals. / 下表为主题声明，选择器对应变体、交互状态或模板部件，深浅主题列给出可追溯的资源值。
+
+| Source / 来源 | Scope / 范围 | Property / 属性 | Declaration / 声明 | Light | Dark |
+| --- | --- | --- | --- | --- | --- |
+| [Colors.axaml](../../../src/Alder.Avalonia/Themes/Colors.axaml) | Theme / 主题 | `Width` | `32` | — | — |
+| [Colors.axaml](../../../src/Alder.Avalonia/Themes/Colors.axaml) | Theme / 主题 | `Height` | `32` | — | — |
+| [Colors.axaml](../../../src/Alder.Avalonia/Themes/Colors.axaml) | Theme / 主题 | `CornerRadius` | `16` | — | — |
+| [Colors.axaml](../../../src/Alder.Avalonia/Themes/Colors.axaml) | Theme / 主题 | `BorderThickness` | `2` | — | — |
+| [Colors.axaml](../../../src/Alder.Avalonia/Themes/Colors.axaml) | `Template #Frame` | `Background` | `Transparent` | — | — |
+| [Colors.axaml](../../../src/Alder.Avalonia/Themes/Colors.axaml) | `Template #Frame` | `BorderBrush` | `Transparent` | — | — |
+| [Colors.axaml](../../../src/Alder.Avalonia/Themes/Colors.axaml) | `Template #Frame` | `BorderThickness` | `{TemplateBinding BorderThickness}` | — | — |
+| [Colors.axaml](../../../src/Alder.Avalonia/Themes/Colors.axaml) | `Template #Frame` | `CornerRadius` | `{TemplateBinding CornerRadius}` | — | — |
+| [Colors.axaml](../../../src/Alder.Avalonia/Themes/Colors.axaml) | `Template #Frame` | `Padding` | `{TemplateBinding Padding}` | — | — |
+| [Colors.axaml](../../../src/Alder.Avalonia/Themes/Colors.axaml) | `Template #Frame` | `Transitions` | `BrushTransition Property=BorderBrush Duration=0:0:0.1 Easing=0,0,0.2,1 · BoxShadowsTransition Property=BoxShadow Duration=0:0:0.1 Easing=0,0,0.2,1` | — | — |
+| [Colors.axaml](../../../src/Alder.Avalonia/Themes/Colors.axaml) | `Template #Swatch` | `RenderTransform` | `scale(1)` | — | — |
+| [Colors.axaml](../../../src/Alder.Avalonia/Themes/Colors.axaml) | `Template #Swatch` | `Theme` | `{StaticResource AlderColorPaletteSwatchTheme}` | — | — |
+| [Colors.axaml](../../../src/Alder.Avalonia/Themes/Colors.axaml) | `Template #Swatch` | `Transitions` | `TransformOperationsTransition Property=RenderTransform Duration=0:0:0.1 Easing=0,0,0.2,1` | — | — |
+| [Colors.axaml](../../../src/Alder.Avalonia/Themes/Colors.axaml) | `Template #SelectedMark` | `Foreground` | `{TemplateBinding Color, Converter={x:Static alder:AlderColorRendering.SwatchIndicatorBrush}}` | — | — |
+| [Colors.axaml](../../../src/Alder.Avalonia/Themes/Colors.axaml) | `Template #SelectedMark` | `Height` | `10` | — | — |
+| [Colors.axaml](../../../src/Alder.Avalonia/Themes/Colors.axaml) | `Template #SelectedMark` | `RenderTransform` | `scale(0)` | — | — |
+| [Colors.axaml](../../../src/Alder.Avalonia/Themes/Colors.axaml) | `Template #SelectedMark` | `Width` | `10` | — | — |
+| [Colors.axaml](../../../src/Alder.Avalonia/Themes/Colors.axaml) | `Template #SelectedMark` | `Transitions` | `TransformOperationsTransition Property=RenderTransform Duration=0:0:0.15 Easing=0,0,0.2,1` | — | — |
+| [Colors.axaml](../../../src/Alder.Avalonia/Themes/Colors.axaml) | `^[Size=ExtraSmall]` | `Width` | `16` | — | — |
+| [Colors.axaml](../../../src/Alder.Avalonia/Themes/Colors.axaml) | `^[Size=ExtraSmall]` | `Height` | `16` | — | — |
+| [Colors.axaml](../../../src/Alder.Avalonia/Themes/Colors.axaml) | `^[Size=ExtraSmall]` | `CornerRadius` | `8` | — | — |
+| [Colors.axaml](../../../src/Alder.Avalonia/Themes/Colors.axaml) | `^[Size=ExtraSmall]` | `BorderThickness` | `1` | — | — |
+| [Colors.axaml](../../../src/Alder.Avalonia/Themes/Colors.axaml) | `^[Size=Small]` | `Width` | `24` | — | — |
+| [Colors.axaml](../../../src/Alder.Avalonia/Themes/Colors.axaml) | `^[Size=Small]` | `Height` | `24` | — | — |
+| [Colors.axaml](../../../src/Alder.Avalonia/Themes/Colors.axaml) | `^[Size=Small]` | `CornerRadius` | `12` | — | — |
+| [Colors.axaml](../../../src/Alder.Avalonia/Themes/Colors.axaml) | `^[Size=Large]` | `Width` | `36` | — | — |
+| [Colors.axaml](../../../src/Alder.Avalonia/Themes/Colors.axaml) | `^[Size=Large]` | `Height` | `36` | — | — |
+| [Colors.axaml](../../../src/Alder.Avalonia/Themes/Colors.axaml) | `^[Size=Large]` | `CornerRadius` | `24` | — | — |
+| [Colors.axaml](../../../src/Alder.Avalonia/Themes/Colors.axaml) | `^[Size=Large]` | `BorderThickness` | `3` | — | — |
+| [Colors.axaml](../../../src/Alder.Avalonia/Themes/Colors.axaml) | `^[Size=ExtraLarge]` | `Width` | `40` | — | — |
+| [Colors.axaml](../../../src/Alder.Avalonia/Themes/Colors.axaml) | `^[Size=ExtraLarge]` | `Height` | `40` | — | — |
+| [Colors.axaml](../../../src/Alder.Avalonia/Themes/Colors.axaml) | `^[Size=ExtraLarge]` | `CornerRadius` | `24` | — | — |
+| [Colors.axaml](../../../src/Alder.Avalonia/Themes/Colors.axaml) | `^[Size=ExtraLarge]` | `BorderThickness` | `3` | — | — |
+| [Colors.axaml](../../../src/Alder.Avalonia/Themes/Colors.axaml) | `^[Shape=Square]` | `CornerRadius` | `12` | — | — |
+| [Colors.axaml](../../../src/Alder.Avalonia/Themes/Colors.axaml) | `^[Shape=Square][Size=Small]` | `CornerRadius` | `8` | — | — |
+| [Colors.axaml](../../../src/Alder.Avalonia/Themes/Colors.axaml) | `^[Shape=Square][Size=ExtraSmall]` | `CornerRadius` | `6` | — | — |
+| [Colors.axaml](../../../src/Alder.Avalonia/Themes/Colors.axaml) | `^[Shape=Square][Size=ExtraSmall] /template/ alder\|AlderColorSwatch#Swatch` | `CornerRadius` | `6` | — | — |
+| [Colors.axaml](../../../src/Alder.Avalonia/Themes/Colors.axaml) | `^[Size=ExtraSmall] /template/ :is(PathIcon)#SelectedMark` | `Width` | `5` | — | — |
+| [Colors.axaml](../../../src/Alder.Avalonia/Themes/Colors.axaml) | `^[Size=ExtraSmall] /template/ :is(PathIcon)#SelectedMark` | `Height` | `5` | — | — |
+| [Colors.axaml](../../../src/Alder.Avalonia/Themes/Colors.axaml) | `^[Size=Small] /template/ :is(PathIcon)#SelectedMark` | `Width` | `7` | — | — |
+| [Colors.axaml](../../../src/Alder.Avalonia/Themes/Colors.axaml) | `^[Size=Small] /template/ :is(PathIcon)#SelectedMark` | `Height` | `7` | — | — |
+| [Colors.axaml](../../../src/Alder.Avalonia/Themes/Colors.axaml) | `^[Size=ExtraLarge] /template/ :is(PathIcon)#SelectedMark` | `Width` | `11` | — | — |
+| [Colors.axaml](../../../src/Alder.Avalonia/Themes/Colors.axaml) | `^[Size=ExtraLarge] /template/ :is(PathIcon)#SelectedMark` | `Height` | `11` | — | — |
+| [Colors.axaml](../../../src/Alder.Avalonia/Themes/Colors.axaml) | `^:pointerover:not(:selected):not(:disabled) /template/ alder\|AlderColorSwatch#Swatch` | `RenderTransform` | `scale(1.1)` | — | — |
+| [Colors.axaml](../../../src/Alder.Avalonia/Themes/Colors.axaml) | `^:selected /template/ Border#Frame` | `BorderBrush` | `{Binding Color, RelativeSource={RelativeSource TemplatedParent}, Converter={x:Static alder:AlderColorRendering.SwatchBrush}}` | — | — |
+| [Colors.axaml](../../../src/Alder.Avalonia/Themes/Colors.axaml) | `^:selected /template/ Border#Frame` | `BoxShadow` | `{DynamicResource AlderFieldShadow}` | `0 2 4 0 #0A000000, 0 1 2 0 #0F000000, 0 0 1 0 #0F000000` | `0 3 7 0 #52000000, 0 1 4 0 #80303036` |
+| [Colors.axaml](../../../src/Alder.Avalonia/Themes/Colors.axaml) | `^:selected /template/ alder\|AlderColorSwatch#Swatch` | `RenderTransform` | `scale(0.77)` | — | — |
+| [Colors.axaml](../../../src/Alder.Avalonia/Themes/Colors.axaml) | `^:selected /template/ :is(PathIcon)#SelectedMark` | `RenderTransform` | `scale(1)` | — | — |
+| [Colors.axaml](../../../src/Alder.Avalonia/Themes/Colors.axaml) | `^:focus-visible:not(:disabled) /template/ Border#Frame` | `Background` | `{DynamicResource AlderNeutralHover}` | `#E1E1E2` | `#2E2E31` |
+| [Colors.axaml](../../../src/Alder.Avalonia/Themes/Colors.axaml) | `^[(alder\|AlderMotion.Reduced)=True] /template/ Border#Frame, ^[(alder\|AlderMotion.Reduced)=True] /template/ alder\|AlderColorSwatch#Swatch, ^[(alder\|AlderMotion.Reduced)=True] /template/ :is(PathIcon)#SelectedMark` | `Transitions` | `{x:Null}` | — | — |
+| [Colors.axaml](../../../src/Alder.Avalonia/Themes/Colors.axaml) | `^:disabled` | `Opacity` | `0.5` | — | — |
+
+[Render a version-matched preview / 按实际版本构建预览](../appearance.md)

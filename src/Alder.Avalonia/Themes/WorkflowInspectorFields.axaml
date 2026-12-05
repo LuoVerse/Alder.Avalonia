@@ -85,10 +85,13 @@
                    :is(alder|AlderPicker).workflow-field:clearable /template/ ContentPresenter#SelectedItem">
     <Setter Property="Margin" Value="0,0,24,0" />
   </Style>
-  <Style Selector="alder|AlderAutocomplete.workflow-compact-selection-tags /template/ WrapPanel#PART_SelectionTags">
+  <Style Selector="alder|AlderAutocomplete.workflow-compact-selection-tags /template/ StackPanel#PART_SelectionTags">
     <Setter Property="VerticalAlignment" Value="Center" />
     <Setter Property="MaxHeight" Value="20" />
     <Setter Property="ClipToBounds" Value="True" />
+  </Style>
+  <Style Selector="alder|AlderAutocomplete.workflow-field /template/ alder|AlderScrollViewer#PART_SelectionScroll">
+    <Setter Property="Padding" Value="0" />
   </Style>
 
   <Style Selector="alder|AlderNumberField.workflow-field">

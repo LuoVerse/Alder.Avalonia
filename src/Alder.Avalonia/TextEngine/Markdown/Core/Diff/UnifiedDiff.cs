@@ -3,10 +3,14 @@ using System.Collections.Immutable;
 
 namespace Alder.NativeMarkdown.Core.Diff;
 
+/// <summary>统一差异视图中的行类型。</summary>
 public enum DiffLineKind : byte
 {
+    /// <summary>用于提供上下文的未更改行。</summary>
     Context,
+    /// <summary>新增行。</summary>
     Added,
+    /// <summary>删除行。</summary>
     Deleted,
     /// <summary><c>\ No newline at end of file</c>。</summary>
     NoNewline,

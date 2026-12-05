@@ -32,7 +32,7 @@ Use `AlderTable` to show rows, columns, and selection. For pinned columns, drag 
                      SelectedKeys="{CompiledBinding SelectedKeys, Mode=TwoWay}"
                      SortDescriptor="{CompiledBinding Sort, Mode=TwoWay}">
   <alder:AlderDataGrid.Columns>
-    <alder:AlderTableColumn Key="title" Header="Task" Width="*"
+    <alder:AlderTableColumn Key="title" Header="Task" Width="Auto"
                             CanSort="True" SortComparison="{CompiledBinding ByTitle}">
       <alder:AlderTableColumn.CellTemplate>
         <DataTemplate x:DataType="local:TaskRow">
@@ -55,6 +55,16 @@ For example, define `TaskRow` as `record TaskRow(string Id, string Title)` and `
 | Restoring view state | Save the application IDs for selected and expanded items, along with the sort's `ColumnKey` and `Direction`. Restore the original ID types, such as integers for integer keys. Drop missing columns and deleted items. |
 
 Give the grid a bounded height, for example by placing it in a star-sized `Grid` row, so it can scroll internally. `VisibleRowCount` counts all rows in the flattened view after expansion. To verify virtualization, inspect the row containers actually created within a bounded viewport. [Table example](../../samples/Alder.Avalonia.Gallery/Views/TableExample.axaml) · [Data Grid example](../../samples/Alder.Avalonia.Gallery/Views/DataGridExample.axaml) · [Data Grid ViewModel](../../samples/Alder.Avalonia.Gallery/ViewModels/DataGridViewModel.cs)
+
+### Column sizing
+
+Set `Width="Auto"` to use the largest natural width of the visible header and measured row content, within `MinWidth` and `MaxWidth`. Fixed widths and the default star sizing are also supported. With a mix of Auto and star widths, star columns share the remaining viewport width. If the columns exceed the viewport, scroll horizontally to reach them. Auto headers and rows use the same pixel-aligned scroll offset, including the pinned columns in DataGrid.
+
+With row virtualization, Auto also measures columns beyond the horizontal viewport in each realized row. A newly realized row can widen a column as you scroll vertically. The default header and data cell alignment is Center, with 6 DIP of padding on each side. Ordinary fixed-height cells use 7 DIP of top and bottom padding, including in `AlderTable`. Set `HorizontalContentAlignment` on a column to override the alignment. `ActualWidth` reports the resolved width without changing the column's `Width` setting.
+
+With a fixed `RowHeight`, a scrollable table rebinds ordinary row containers in place as rows enter the viewport. This reduces layout work during fast vertical scrolling. A collection that supplies its own `TableViewRow` containers uses the native items panel, as does automatic row height. Use the same ViewModel page value for `AlderPagination.CurrentPage` and the table's `ItemsSource`. [Pagination](navigation-and-actions.md)
+
+[Column API](../components/generated/alder-table-column.api.md)
 
 ## Keyboard access and compact details
 
@@ -100,6 +110,8 @@ The following record is an example of what to persist. Use the drag command to u
 [Column and card templates](../../samples/Alder.Avalonia.Gallery/Views/KanbanExample.axaml) · [Moving cards within and between columns](../../samples/Alder.Avalonia.Gallery/ViewModels/KanbanViewModel.cs)
 
 ## File Tree
+
+The default theme in the current source places 3 DIP between adjacent visible node rows, including the gap from a folder to its first child. `AlderFileTree.GuideLines` controls the vertical indentation guides. [File Tree API](../components/generated/alder-file-tree.api.md)
 
 ```csharp
 using Alder.Avalonia.Controls;
@@ -157,6 +169,28 @@ var map = new AlderMap
 ```
 
 The example supplies one marker. Load the corresponding geographic layers from the application to show roads and boundaries. Use `FlyTo(center, zoom)` to navigate from a result list. Save `Center`, `Zoom`, and `Bearing` as user preferences. Persist application IDs for places, resolve an ID to the current object in `Markers` on load, and set `SelectedMarker`. [Map layers and navigation example](../../samples/Alder.Avalonia.Gallery/Views/MapExample.axaml) · [Map ViewModel](../../samples/Alder.Avalonia.Gallery/ViewModels/MapViewModel.cs)
+
+## Tags
+
+Set `AlderTag.Color` to a semantic preset (Neutral, Success, Info, Warning, or Error) or an Avalonia hex color. In C# assign a `TagColorPreset` or `Avalonia.Media.Color` directly, or use `TagColor.Parse` for strings. Bind `Color` for dynamic values.
+
+Use `Variant="Solid"` for an opaque accent when the hex is opaque, plus a 1-DIP edge. A custom hex supplies the exact fill. `Filled` uses a tint, and `Outlined` uses a transparent background and 1-DIP outline. An explicit color with the Default variant uses the tint, and with the Surface variant it uses the theme surface and a colored outline. Solid, Filled, and Outlined use Neutral if no color is set. Semantic colors use the active theme. A colored selected tag keeps its fill and shows an inner selection ring. The theme's keyboard focus ring stays on the outer edge.
+
+| `Size` | Minimum height | Text | Leading icon | Remove glyph | Remove target width |
+| --- | --- | --- | --- | --- | --- |
+| Small | 20 DIP | 11 DIP | 10 DIP | 6 DIP | 20 DIP |
+| Medium (default) | 24 DIP | 12 DIP | 12 DIP | 8 DIP | 24 DIP |
+| Large | 32 DIP | 14 DIP | 16 DIP | 10 DIP | 28 DIP |
+
+A group supplies inherited `Color`, `Variant`, and `Size` defaults. A tag can override each value. Bind `IsRemovable` and handle `RemoveRequested`, or bind `AlderTagGroup.RemoveCommand` to update the collection. Custom content can inherit the tag's text style or provide explicit typography.
+
+```axaml
+<alder:AlderTag Color="Success" Variant="Solid" Size="Small"
+                Content="Approved" Icon="{StaticResource AlderIconCheckCircle}" />
+<alder:AlderTag Color="#356C62" Variant="Outlined" Content="Design" />
+```
+
+[Tag API](../components/generated/alder-tag.api.md) · [Gallery examples](../components/examples/tag.md)
 
 ## Other data displays
 

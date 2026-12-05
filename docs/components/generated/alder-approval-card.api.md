@@ -36,16 +36,65 @@ Defaults and binding modes come from Avalonia registration, before theme or styl
 | --- | --- | --- | --- | --- | --- |
 | `ApproveCommand` | `ICommand?` | Read/write | `null` | `OneWay` | Receives the approved request. Command argument / 命令参数 `CommandParameter (object?)`. |
 | `ApproveLabel` | `string?` | Read/write | `null` | `OneWay` | Label for the positive action. |
+| `Background` | `IBrush?` | Read/write | `null` | `OneWay` | — |
+| `BorderBrush` | `IBrush?` | Read/write | `null` | `OneWay` | — |
+| `BorderThickness` | `Thickness` | Read/write | — | `OneWay` | — |
 | `BoxShadow` | `BoxShadows` | Read/write | — | `OneWay` | The shadow painted outside the approval card. |
 | `CanApprove` | `bool` | Read/write | `true` | `OneWay` | Whether the current step has enough information to confirm. |
 | `CommandParameter` | `object?` | Read/write | `null` | `OneWay` | Request identity passed to the decision handler. |
 | `Content` | `object?` | Read/write | `null` | `OneWay` | — |
 | `ContentTemplate` | `IDataTemplate?` | Read/write | `null` | `OneWay` | The value supplied to `Content`. / 模板的数据类型与传给 `Content` 的对象一致。 |
+| `CornerRadius` | `CornerRadius` | Read/write | — | `OneWay` | — |
 | `Decision` | [`AiDecision`](../enums.md#aidecision) | Read/write | `Pending` | `TwoWay` | Current decision. Set Pending when presenting a new request. Values / 取值 `Pending`, `Approved`, `Rejected`. |
 | `DismissCommand` | `ICommand?` | Read/write | `null` | `OneWay` | Optional dismissal action, independent of the decision. Command argument / 命令参数 `null`. |
+| `FontFamily` | `FontFamily` | Read/write | — | `OneWay` | — |
+| `FontSize` | `double` | Read/write | `12` | `OneWay` | — |
+| `FontWeight` | `FontWeight` | Read/write | `Normal` | `OneWay` | Values / 取值 `Thin`, `ExtraLight`, `UltraLight`, `Light`, `SemiLight`, `Normal`, `Regular`, `Medium`, `DemiBold`, `SemiBold`, `Bold`, `ExtraBold`, `UltraBold`, `Black`, `Heavy`, `Solid`, `ExtraBlack`, `UltraBlack`. |
 | `Footer` | `object?` | Read/write | `null` | `OneWay` | Optional step counter or persistent choice at the leading edge of the footer. |
+| `Foreground` | `IBrush?` | Read/write | — | `OneWay` | — |
 | `Header` | `object?` | Read/write | `null` | `OneWay` | — |
 | `HeaderTemplate` | `IDataTemplate?` | Read/write | `null` | `OneWay` | The value supplied to `Header`. / 模板的数据类型与传给 `Header` 的对象一致。 |
+| `Padding` | `Thickness` | Read/write | — | `OneWay` | — |
 | `RejectCommand` | `ICommand?` | Read/write | `null` | `OneWay` | Receives the rejected request. Command argument / 命令参数 `CommandParameter (object?)`. |
 | `RejectLabel` | `string?` | Read/write | `null` | `OneWay` | Label for the negative action. |
-| `RejectVariant` | [`ButtonVariant`](../enums.md#buttonvariant) | Read/write | `Ghost` | `OneWay` | The visual emphasis of the negative action. Values / 取值 `Primary`, `Secondary`, `Tertiary`, `Outline`, `Ghost`, `Danger`, `DangerSoft`. |
+| `RejectVariant` | [`ButtonVariant`](../enums.md#buttonvariant) | Read/write | `Ghost` | `OneWay` | The visual emphasis of the negative action. Values / 取值 `Primary`, `Secondary`, `Tertiary`, `Outline`, `Ghost`, `Danger`, `DangerSoft`, `Soft`, `Solid`. |
+
+## Appearance and motion / 外观与动效
+
+Theme source / 主题源码 · [AI.axaml](../../../src/Alder.Avalonia/Themes/AI.axaml) · [AlderTheme.axaml](../../../src/Alder.Avalonia/Themes/AlderTheme.axaml)
+
+Implementation / 控件实现 · [AlderApprovalCard.cs](../../../src/Alder.Avalonia/Controls/AI/AlderApprovalCard.cs)
+
+The declarations below are theme inputs. Selectors identify variants, states, or template parts. Light and Dark show resolvable resource literals. / 下表为主题声明，选择器对应变体、交互状态或模板部件，深浅主题列给出可追溯的资源值。
+
+| Source / 来源 | Scope / 范围 | Property / 属性 | Declaration / 声明 | Light | Dark |
+| --- | --- | --- | --- | --- | --- |
+| [AI.axaml](../../../src/Alder.Avalonia/Themes/AI.axaml) | Theme / 主题 | `Background` | `{DynamicResource AlderSurface}` | `White` | `#18181B` |
+| [AI.axaml](../../../src/Alder.Avalonia/Themes/AI.axaml) | Theme / 主题 | `Foreground` | `{DynamicResource AlderInk}` | `#18181B` | `#FCFCFC` |
+| [AI.axaml](../../../src/Alder.Avalonia/Themes/AI.axaml) | Theme / 主题 | `BorderBrush` | `{DynamicResource AlderBorder}` | `#DDDEE0` | `#28282C` |
+| [AI.axaml](../../../src/Alder.Avalonia/Themes/AI.axaml) | Theme / 主题 | `BorderThickness` | `1` | — | — |
+| [AI.axaml](../../../src/Alder.Avalonia/Themes/AI.axaml) | Theme / 主题 | `CornerRadius` | `18` | — | — |
+| [AI.axaml](../../../src/Alder.Avalonia/Themes/AI.axaml) | Theme / 主题 | `BoxShadow` | `{DynamicResource AlderFieldShadow}` | `0 2 4 0 #0A000000, 0 1 2 0 #0F000000, 0 0 1 0 #0F000000` | `0 3 7 0 #52000000, 0 1 4 0 #80303036` |
+| [AI.axaml](../../../src/Alder.Avalonia/Themes/AI.axaml) | Theme / 主题 | `Padding` | `16` | — | — |
+| [AI.axaml](../../../src/Alder.Avalonia/Themes/AI.axaml) | Theme / 主题 | `FontSize` | `14` | — | — |
+| [AI.axaml](../../../src/Alder.Avalonia/Themes/AI.axaml) | `Template #ApprovalSurface` | `Background` | `{TemplateBinding Background}` | — | — |
+| [AI.axaml](../../../src/Alder.Avalonia/Themes/AI.axaml) | `Template #ApprovalSurface` | `BorderBrush` | `{TemplateBinding BorderBrush}` | — | — |
+| [AI.axaml](../../../src/Alder.Avalonia/Themes/AI.axaml) | `Template #ApprovalSurface` | `BorderThickness` | `{TemplateBinding BorderThickness}` | — | — |
+| [AI.axaml](../../../src/Alder.Avalonia/Themes/AI.axaml) | `Template #ApprovalSurface` | `BoxShadow` | `{TemplateBinding BoxShadow}` | — | — |
+| [AI.axaml](../../../src/Alder.Avalonia/Themes/AI.axaml) | `Template #ApprovalSurface` | `CornerRadius` | `{TemplateBinding CornerRadius}` | — | — |
+| [AI.axaml](../../../src/Alder.Avalonia/Themes/AI.axaml) | `Template #ApprovalSurface` | `Padding` | `{TemplateBinding Padding}` | — | — |
+| [AI.axaml](../../../src/Alder.Avalonia/Themes/AI.axaml) | `Template #ApprovalTitle` | `FontSize` | `16` | — | — |
+| [AI.axaml](../../../src/Alder.Avalonia/Themes/AI.axaml) | `Template #ApprovalTitle` | `FontWeight` | `SemiBold` | — | — |
+| [AI.axaml](../../../src/Alder.Avalonia/Themes/AI.axaml) | `Template #Dismiss` | `Theme` | `{StaticResource AlderCloseButtonTheme}` | — | — |
+| [AI.axaml](../../../src/Alder.Avalonia/Themes/AI.axaml) | `Template #Footer` | `Margin` | `0,4,0,0` | — | — |
+| [AI.axaml](../../../src/Alder.Avalonia/Themes/AI.axaml) | `Template #Choices` | `Spacing` | `8` | — | — |
+| [AI.axaml](../../../src/Alder.Avalonia/Themes/AI.axaml) | `Template #PART_Approve` | `MinWidth` | `84` | — | — |
+| [AI.axaml](../../../src/Alder.Avalonia/Themes/AI.axaml) | `Template #Decision` | `Foreground` | `{DynamicResource AlderMuted}` | `#71717A` | `#9F9FA9` |
+| [AI.axaml](../../../src/Alder.Avalonia/Themes/AI.axaml) | `^.tool-approval /template/ Border#ApprovalSurface` | `BoxShadow` | `none` | — | — |
+| [AI.axaml](../../../src/Alder.Avalonia/Themes/AI.axaml) | `^.tool-approval /template/ Border#ApprovalSurface` | `Background` | `Transparent` | — | — |
+| [AI.axaml](../../../src/Alder.Avalonia/Themes/AI.axaml) | `^.tool-approval /template/ Border#ApprovalSurface` | `BorderThickness` | `0` | — | — |
+| [AI.axaml](../../../src/Alder.Avalonia/Themes/AI.axaml) | `^.tool-approval /template/ Border#ApprovalSurface` | `Padding` | `0` | — | — |
+| [AI.axaml](../../../src/Alder.Avalonia/Themes/AI.axaml) | `^.tool-approval /template/ Grid#Footer` | `Margin` | `0` | — | — |
+| [AI.axaml](../../../src/Alder.Avalonia/Themes/AI.axaml) | `^.tool-approval /template/ a\|AlderButton#PART_Approve, ^.tool-approval /template/ a\|AlderButton#PART_Reject` | `MinWidth` | `0` | — | — |
+
+[Render a version-matched preview / 按实际版本构建预览](../appearance.md)

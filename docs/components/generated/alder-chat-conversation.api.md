@@ -38,16 +38,25 @@ Defaults and binding modes come from Avalonia registration, before theme or styl
 
 | Property / 属性 | Type / 类型 | Access / 访问 | Default / 默认值 | Binding / 绑定 | Notes / 说明 |
 | --- | --- | --- | --- | --- | --- |
+| `Background` | `IBrush?` | Read/write | `null` | `OneWay` | — |
+| `BorderBrush` | `IBrush?` | Read/write | `null` | `OneWay` | — |
+| `BorderThickness` | `Thickness` | Read/write | — | `OneWay` | — |
 | `Content` | `object?` | Read/write | `null` | `OneWay` | — |
 | `ContentTemplate` | `IDataTemplate?` | Read/write | `null` | `OneWay` | The value supplied to `Content`. / 模板的数据类型与传给 `Content` 的对象一致。 |
+| `CornerRadius` | `CornerRadius` | Read/write | — | `OneWay` | — |
 | `Entries` | [`ObservableCollection<Alder.NativeMarkdown.UI.Transcript.TranscriptEntry>`](../related/Alder.NativeMarkdown.UI.Transcript.TranscriptEntry.md) | Read-only | — | — | — |
 | `EntrySpacing` | `double` | Read/write | — | — | — |
+| `FontFamily` | `FontFamily` | Read/write | — | `OneWay` | — |
+| `FontSize` | `double` | Read/write | `12` | `OneWay` | — |
+| `FontWeight` | `FontWeight` | Read/write | `Normal` | `OneWay` | Values / 取值 `Thin`, `ExtraLight`, `UltraLight`, `Light`, `SemiLight`, `Normal`, `Regular`, `Medium`, `DemiBold`, `SemiBold`, `Bold`, `ExtraBold`, `UltraBold`, `Black`, `Heavy`, `Solid`, `ExtraBlack`, `UltraBlack`. |
+| `Foreground` | `IBrush?` | Read/write | — | `OneWay` | — |
 | `HorizontalScrollBarVisibility` | `ScrollBarVisibility` | Read/write | `Disabled` | `OneWay` | Values / 取值 `Disabled`, `Auto`, `Hidden`, `Visible`. |
 | `IsPinnedToBottom` | `bool` | Read-only | — | — | — |
 | `IsSmoothScrollingEnabled` | `bool` | Read/write | `true` | `OneWay` | Animates scrolling to the latest message and follows growing replies smoothly. |
 | `ItemsSource` | [`IReadOnlyList<Alder.NativeMarkdown.UI.Transcript.TranscriptEntry>?`](../related/Alder.NativeMarkdown.UI.Transcript.TranscriptEntry.md) | Read/write | `null` | `OneWay` | Optional observable entry collection owned by the application. |
 | `LargeChange` | `Size` | Read-only | — | — | — |
 | `MaxContentWidth` | `double` | Read/write | — | — | 内容列的最大宽度（居中）。 |
+| `Padding` | `Thickness` | Read/write | — | `OneWay` | — |
 | `Panel` | [`Alder.NativeMarkdown.UI.Transcript.TranscriptPanel`](../related/Alder.NativeMarkdown.UI.Transcript.TranscriptPanel.md) | Read-only | — | — | — |
 | `ScrollOnUserMessage` | `bool` | Read/write | `false` | `OneWay` | Returns to the latest message when an appended entry is a user message. |
 | `Search` | [`Alder.NativeMarkdown.UI.Selection.SearchModel`](../related/Alder.NativeMarkdown.UI.Selection.SearchModel.md) | Read-only | — | — | 会话内查找（高亮全部结果，Next / Previous 跳转）。 |
@@ -56,6 +65,31 @@ Defaults and binding modes come from Avalonia registration, before theme or styl
 | `ShowScrollButton` | `bool` | Read/write | `false` | `OneWay` | Shows a floating scroll-to-bottom button when the reader moves away from the end. |
 | `SmallChange` | `Size` | Read-only | — | — | — |
 | `VerticalScrollBarVisibility` | `ScrollBarVisibility` | Read/write | `Auto` | `OneWay` | Values / 取值 `Disabled`, `Auto`, `Hidden`, `Visible`. |
+
+## Appearance and motion / 外观与动效
+
+Theme source / 主题源码 · [AI.axaml](../../../src/Alder.Avalonia/Themes/AI.axaml) · [AlderTheme.axaml](../../../src/Alder.Avalonia/Themes/AlderTheme.axaml)
+
+Implementation / 控件实现 · [AlderChatConversation.cs](../../../src/Alder.Avalonia/Controls/AI/AlderChatConversation.cs)
+
+The declarations below are theme inputs. Selectors identify variants, states, or template parts. Light and Dark show resolvable resource literals. / 下表为主题声明，选择器对应变体、交互状态或模板部件，深浅主题列给出可追溯的资源值。
+
+| Source / 来源 | Scope / 范围 | Property / 属性 | Declaration / 声明 | Light | Dark |
+| --- | --- | --- | --- | --- | --- |
+| [AI.axaml](../../../src/Alder.Avalonia/Themes/AI.axaml) | `Template #PART_ContentPresenter` | `Background` | `{TemplateBinding Background}` | — | — |
+| [AI.axaml](../../../src/Alder.Avalonia/Themes/AI.axaml) | `Template #PART_ContentPresenter` | `Padding` | `{TemplateBinding Padding}` | — | — |
+| [AI.axaml](../../../src/Alder.Avalonia/Themes/AI.axaml) | `Template #ScrollButtonMotion` | `Margin` | `0,0,0,16` | — | — |
+| [AI.axaml](../../../src/Alder.Avalonia/Themes/AI.axaml) | `Template #ScrollButtonMotion` | `Opacity` | `0` | — | — |
+| [AI.axaml](../../../src/Alder.Avalonia/Themes/AI.axaml) | `Template #ScrollButtonMotion` | `RenderTransform` | `translateY(5px) scale(0.9)` | — | — |
+| [AI.axaml](../../../src/Alder.Avalonia/Themes/AI.axaml) | `Template #ScrollButtonMotion` | `Transitions` | `DoubleTransition Property=Opacity Duration=0:0:0.16 · TransformOperationsTransition Property=RenderTransform Duration=0:0:0.2 Easing=0.23,1,0.32,1` | — | — |
+| [AI.axaml](../../../src/Alder.Avalonia/Themes/AI.axaml) | `Template #PART_ScrollButton` | `Theme` | `{StaticResource AlderChatConversationJumpTheme}` | — | — |
+| [AI.axaml](../../../src/Alder.Avalonia/Themes/AI.axaml) | `^:scroll-button-visible /template/ Panel#ScrollButtonMotion` | `Opacity` | `1` | — | — |
+| [AI.axaml](../../../src/Alder.Avalonia/Themes/AI.axaml) | `^:scroll-button-visible /template/ Panel#ScrollButtonMotion` | `RenderTransform` | `none` | — | — |
+| [AI.axaml](../../../src/Alder.Avalonia/Themes/AI.axaml) | `^[(a\|AlderMotion.Reduced)=True] /template/ Panel#ScrollButtonMotion` | `Transitions` | `{x:Null}` | — | — |
+| [AI.axaml](../../../src/Alder.Avalonia/Themes/AI.axaml) | `^:compact-width /template/ a\|AlderButton#PART_ScrollButton` | `Width` | `36` | — | — |
+| [AI.axaml](../../../src/Alder.Avalonia/Themes/AI.axaml) | `^:compact-width /template/ a\|AlderButton#PART_ScrollButton` | `Height` | `36` | — | — |
+
+[Render a version-matched preview / 按实际版本构建预览](../appearance.md)
 
 ## Declared methods and constructors / 声明的方法与构造器
 

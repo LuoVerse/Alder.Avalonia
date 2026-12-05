@@ -2,6 +2,47 @@
                     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
                     xmlns:conv="using:Avalonia.Data.Converters"
                     xmlns:alder="using:Alder.Avalonia.Controls">
+  <ResourceDictionary.ThemeDictionaries>
+    <ResourceDictionary x:Key="Light">
+      <alder:ButtonPalette x:Key="AlderButtonSuccessPalette"
+                           Soft="#EDF3EF" SoftHover="#E3EEE7" SoftPressed="#D6E6DB" SoftInk="#315A4A"
+                           Solid="#326D57" SolidHover="#39765F" SolidPressed="#285A49" />
+      <alder:ButtonPalette x:Key="AlderButtonInfoPalette"
+                           Soft="#EDF1F6" SoftHover="#E4EBF3" SoftPressed="#D7E2EF" SoftInk="#3A5474"
+                           Solid="#45668B" SolidHover="#4D7094" SolidPressed="#3B5878" />
+      <alder:ButtonPalette x:Key="AlderButtonWarningPalette"
+                           Soft="#F5F0E6" SoftHover="#EFE7D6" SoftPressed="#E7DAC1" SoftInk="#684722"
+                           Solid="#8A622F" SolidHover="#906734" SolidPressed="#795327" />
+      <alder:ButtonPalette x:Key="AlderButtonErrorPalette"
+                           Soft="#F6ECEE" SoftHover="#F2E3E6" SoftPressed="#EDD6DC" SoftInk="#743E4A"
+                           Solid="#995061" SolidHover="#A35869" SolidPressed="#844353" />
+      <alder:ButtonPalette x:Key="AlderButtonNeutralPalette"
+                           Soft="#EFEFF1" SoftHover="#E7E7EA" SoftPressed="#DDDDDF" SoftInk="#44454E"
+                           Solid="#3F4149" SolidHover="#4D505A" SolidPressed="#32343C" />
+      <SolidColorBrush x:Key="AlderButtonDisabledFill" Color="#F2F2F3" />
+      <SolidColorBrush x:Key="AlderButtonDisabledInk" Color="#85858E" />
+    </ResourceDictionary>
+    <ResourceDictionary x:Key="Dark">
+      <alder:ButtonPalette x:Key="AlderButtonSuccessPalette"
+                           Soft="#222D28" SoftHover="#283831" SoftPressed="#304439" SoftInk="#A7CABB"
+                           Solid="#397661" SolidHover="#407D68" SolidPressed="#346F59" />
+      <alder:ButtonPalette x:Key="AlderButtonInfoPalette"
+                           Soft="#232B35" SoftHover="#2A3544" SoftPressed="#324054" SoftInk="#AFC7E1"
+                           Solid="#4C6C91" SolidHover="#53749A" SolidPressed="#466789" />
+      <alder:ButtonPalette x:Key="AlderButtonWarningPalette"
+                           Soft="#322B21" SoftHover="#3D3426" SoftPressed="#493D2C" SoftInk="#D8BD92"
+                           Solid="#886637" SolidHover="#906C3B" SolidPressed="#815F32" />
+      <alder:ButtonPalette x:Key="AlderButtonErrorPalette"
+                           Soft="#33262C" SoftHover="#3E2D35" SoftPressed="#4B343F" SoftInk="#D9AAB4"
+                           Solid="#9C5668" SolidHover="#A25B6C" SolidPressed="#975163" />
+      <alder:ButtonPalette x:Key="AlderButtonNeutralPalette"
+                           Soft="#27272A" SoftHover="#2E2E33" SoftPressed="#37373D" SoftInk="#CBCCD3"
+                           Solid="#686B76" SolidHover="#6C6F7C" SolidPressed="#646572" />
+      <SolidColorBrush x:Key="AlderButtonDisabledFill" Color="#28282B" />
+      <SolidColorBrush x:Key="AlderButtonDisabledInk" Color="#777781" />
+    </ResourceDictionary>
+  </ResourceDictionary.ThemeDictionaries>
+
   <ControlTheme x:Key="AlderButtonTheme" TargetType="Button">
     <Setter Property="Background" Value="{DynamicResource AlderAccent}" />
     <Setter Property="Foreground" Value="{DynamicResource AlderOnAccent}" />
@@ -83,6 +124,20 @@
   </ControlTheme>
   <ControlTheme x:Key="{x:Type alder:AlderButton}" TargetType="alder:AlderButton" BasedOn="{StaticResource AlderButtonTheme}">
     <Setter Property="HorizontalAlignment" Value="Left" />
+    <Setter Property="Palette" Value="{DynamicResource AlderButtonNeutralPalette}" />
+    <Setter Property="VerticalLabelForeground" Value="{DynamicResource AlderSoftInk}" />
+    <Style Selector="^[Color=Success]">
+      <Setter Property="Palette" Value="{DynamicResource AlderButtonSuccessPalette}" />
+    </Style>
+    <Style Selector="^[Color=Info]">
+      <Setter Property="Palette" Value="{DynamicResource AlderButtonInfoPalette}" />
+    </Style>
+    <Style Selector="^[Color=Warning]">
+      <Setter Property="Palette" Value="{DynamicResource AlderButtonWarningPalette}" />
+    </Style>
+    <Style Selector="^[Color=Error]">
+      <Setter Property="Palette" Value="{DynamicResource AlderButtonErrorPalette}" />
+    </Style>
     <Style Selector="^[Variant=Secondary]">
       <Setter Property="Background" Value="{DynamicResource AlderNeutral}" />
       <Setter Property="Foreground" Value="{DynamicResource AlderSoftInk}" />
@@ -94,6 +149,12 @@
     <Style Selector="^[Variant=Ghost]">
       <Setter Property="Background" Value="Transparent" />
       <Setter Property="Foreground" Value="{DynamicResource AlderInk}" />
+      <Style Selector="^[IsIconOnly=True]:not(:disabled), ^.icon:not(:disabled)">
+        <Setter Property="Foreground" Value="{CompiledBinding Palette?.SoftInk, RelativeSource={RelativeSource Self}, x:DataType=alder:AlderButton}" />
+        <Style Selector="^[Color=Neutral]">
+          <Setter Property="Foreground" Value="{DynamicResource AlderInk}" />
+        </Style>
+      </Style>
     </Style>
     <Style Selector="^[Variant=Outline]">
       <Setter Property="Background" Value="Transparent" />
@@ -108,6 +169,43 @@
     <Style Selector="^[Variant=DangerSoft]">
       <Setter Property="Background" Value="{DynamicResource AlderDangerSoft}" />
       <Setter Property="Foreground" Value="{DynamicResource AlderDangerInk}" />
+    </Style>
+    <Style Selector="^[Variant=Soft]">
+      <Setter Property="Background" Value="{CompiledBinding Palette?.Soft, RelativeSource={RelativeSource Self}, x:DataType=alder:AlderButton}" />
+      <Setter Property="Foreground" Value="{CompiledBinding Palette?.SoftInk, RelativeSource={RelativeSource Self}, x:DataType=alder:AlderButton}" />
+      <Style Selector="^ /template/ alder|ButtonTint#Tint">
+        <Setter Property="Background" Value="{CompiledBinding Palette?.SoftHover, RelativeSource={RelativeSource TemplatedParent}, x:DataType=alder:AlderButton}" />
+        <Setter Property="Opacity" Value="0" />
+      </Style>
+      <Style Selector="^:pointerover /template/ alder|ButtonTint#Tint, ^:pressed /template/ alder|ButtonTint#Tint">
+        <Setter Property="Opacity" Value="1" />
+      </Style>
+      <Style Selector="^:pressed /template/ alder|ButtonTint#Tint">
+        <Setter Property="Background" Value="{CompiledBinding Palette?.SoftPressed, RelativeSource={RelativeSource TemplatedParent}, x:DataType=alder:AlderButton}" />
+      </Style>
+    </Style>
+    <Style Selector="^[Variant=Solid]">
+      <Setter Property="Background" Value="{CompiledBinding Palette?.Solid, RelativeSource={RelativeSource Self}, x:DataType=alder:AlderButton}" />
+      <Setter Property="Foreground" Value="{DynamicResource AlderOnAccent}" />
+      <Style Selector="^ /template/ alder|ButtonTint#Tint">
+        <Setter Property="Background" Value="{CompiledBinding Palette?.SolidHover, RelativeSource={RelativeSource TemplatedParent}, x:DataType=alder:AlderButton}" />
+        <Setter Property="Opacity" Value="0" />
+      </Style>
+      <Style Selector="^:pointerover /template/ alder|ButtonTint#Tint, ^:pressed /template/ alder|ButtonTint#Tint">
+        <Setter Property="Opacity" Value="1" />
+      </Style>
+      <Style Selector="^:pressed /template/ alder|ButtonTint#Tint">
+        <Setter Property="Background" Value="{CompiledBinding Palette?.SolidPressed, RelativeSource={RelativeSource TemplatedParent}, x:DataType=alder:AlderButton}" />
+      </Style>
+    </Style>
+    <Style Selector="^[Variant=Soft], ^[Variant=Solid]">
+      <Setter Property="VerticalLabelForeground" Value="{CompiledBinding Palette?.SoftInk, RelativeSource={RelativeSource Self}, x:DataType=alder:AlderButton}" />
+      <Style Selector="^:disabled">
+        <Setter Property="Background" Value="{DynamicResource AlderButtonDisabledFill}" />
+        <Setter Property="Foreground" Value="{DynamicResource AlderButtonDisabledInk}" />
+        <Setter Property="VerticalLabelForeground" Value="{DynamicResource AlderButtonDisabledInk}" />
+        <Setter Property="Opacity" Value="1" />
+      </Style>
     </Style>
     <Style Selector="^[Size=Small]">
       <Setter Property="MinHeight" Value="32" />
@@ -200,6 +298,104 @@
     </Style>
     <Style Selector="^[IsPending=True]:not(:focus-visible) /template/ alder|ButtonTint#Tint, ^:disabled /template/ alder|ButtonTint#Tint">
       <Setter Property="Opacity" Value="0" />
+    </Style>
+    <Style Selector="^[Shape=Rounded]">
+      <Setter Property="CornerRadius" Value="12" />
+      <Style Selector="^[Layout=Horizontal].alder-leading"><Setter Property="CornerRadius" Value="12,0,0,12" /></Style>
+      <Style Selector="^[Layout=Horizontal].alder-trailing"><Setter Property="CornerRadius" Value="0,12,12,0" /></Style>
+      <Style Selector="^[Layout=Horizontal].alder-top"><Setter Property="CornerRadius" Value="12,12,0,0" /></Style>
+      <Style Selector="^[Layout=Horizontal].alder-bottom"><Setter Property="CornerRadius" Value="0,0,12,12" /></Style>
+    </Style>
+    <Style Selector="^[Shape=SmallRadius]">
+      <Setter Property="CornerRadius" Value="6" />
+      <Style Selector="^[Layout=Horizontal].alder-leading"><Setter Property="CornerRadius" Value="6,0,0,6" /></Style>
+      <Style Selector="^[Layout=Horizontal].alder-trailing"><Setter Property="CornerRadius" Value="0,6,6,0" /></Style>
+      <Style Selector="^[Layout=Horizontal].alder-top"><Setter Property="CornerRadius" Value="6,6,0,0" /></Style>
+      <Style Selector="^[Layout=Horizontal].alder-bottom"><Setter Property="CornerRadius" Value="0,0,6,6" /></Style>
+    </Style>
+    <Style Selector="^[Layout=Horizontal].alder-middle"><Setter Property="CornerRadius" Value="0" /></Style>
+    <Style Selector="^[Layout=Vertical]">
+      <Setter Property="Padding" Value="8,4" />
+      <Setter Property="Width" Value="NaN" />
+      <Setter Property="Template">
+        <ControlTemplate>
+          <alder:ButtonFeedback Name="Face" Background="Transparent" CornerRadius="12">
+            <Grid>
+              <Border Name="RippleClip" CornerRadius="12" ClipToBounds="True" IsHitTestVisible="False" />
+              <StackPanel Margin="{TemplateBinding Padding}" Spacing="5"
+                          HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
+                          VerticalAlignment="{TemplateBinding VerticalContentAlignment}">
+                <Border Name="IconTile" Width="48" Height="48" HorizontalAlignment="Center"
+                        IsVisible="False" IsHitTestVisible="False"
+                        Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}"
+                        BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="{TemplateBinding CornerRadius}">
+                  <Grid>
+                    <alder:ButtonTint Name="Tint" CornerRadius="{TemplateBinding CornerRadius}" IsHitTestVisible="False" />
+                    <alder:AlderIconPresenter Name="LeadingIcon" HorizontalAlignment="Center" VerticalAlignment="Center"
+                                              Foreground="{TemplateBinding Foreground}" IsHitTestVisible="False" />
+                    <alder:ButtonSpinner Name="Spinner" Width="16" Height="16"
+                                         HorizontalAlignment="Center" VerticalAlignment="Center"
+                                         Foreground="{TemplateBinding Foreground}" IsHitTestVisible="False"
+                                         Data="{StaticResource AlderSpinnerGlyph}" OpacityMask="{StaticResource AlderSpinnerMask}" />
+                  </Grid>
+                </Border>
+                <ContentPresenter Name="PART_ContentPresenter"
+                                  Content="{TemplateBinding Content}" ContentTemplate="{TemplateBinding ContentTemplate}"
+                                  Foreground="{TemplateBinding VerticalLabelForeground}"
+                                  RecognizesAccessKey="True" HorizontalAlignment="Center" />
+              </StackPanel>
+            </Grid>
+          </alder:ButtonFeedback>
+        </ControlTemplate>
+      </Setter>
+      <Style Selector="^[Shape=Default], ^[Shape=Rounded]"><Setter Property="CornerRadius" Value="12" /></Style>
+      <Style Selector="^[Shape=Capsule]"><Setter Property="CornerRadius" Value="24" /></Style>
+      <Style Selector="^[Shape=Capsule][Size=Small]"><Setter Property="CornerRadius" Value="20" /></Style>
+      <Style Selector="^[Shape=Capsule][Size=Large]"><Setter Property="CornerRadius" Value="28" /></Style>
+      <Style Selector="^:has-icon /template/ Border#IconTile, ^[IsPending=True] /template/ Border#IconTile">
+        <Setter Property="IsVisible" Value="True" />
+      </Style>
+      <Style Selector="^[Size=Small] /template/ Border#IconTile">
+        <Setter Property="Width" Value="40" /><Setter Property="Height" Value="40" />
+      </Style>
+      <Style Selector="^[Size=Large] /template/ Border#IconTile">
+        <Setter Property="Width" Value="56" /><Setter Property="Height" Value="56" />
+      </Style>
+      <Style Selector="^ /template/ alder|AlderIconPresenter#LeadingIcon">
+        <Setter Property="Width" Value="24" /><Setter Property="Height" Value="24" />
+      </Style>
+      <Style Selector="^[Size=Small] /template/ alder|AlderIconPresenter#LeadingIcon">
+        <Setter Property="Width" Value="18" /><Setter Property="Height" Value="18" />
+      </Style>
+      <Style Selector="^[Size=Large] /template/ alder|AlderIconPresenter#LeadingIcon">
+        <Setter Property="Width" Value="28" /><Setter Property="Height" Value="28" />
+      </Style>
+      <Style Selector="^[Size=Small] /template/ ContentPresenter#PART_ContentPresenter">
+        <Setter Property="FontSize" Value="13" />
+      </Style>
+      <Style Selector="^ /template/ ContentPresenter#PART_ContentPresenter:empty,
+                       ^[IsIconOnly=True] /template/ ContentPresenter#PART_ContentPresenter,
+                       ^.icon /template/ ContentPresenter#PART_ContentPresenter">
+        <Setter Property="IsVisible" Value="False" />
+      </Style>
+      <Style Selector="^[Variant=Ghost], ^[Variant=Outline], ^[Variant=Tertiary]">
+        <Setter Property="VerticalLabelForeground" Value="{DynamicResource AlderInk}" />
+      </Style>
+      <Style Selector="^[Variant=Danger], ^[Variant=DangerSoft]">
+        <Setter Property="VerticalLabelForeground" Value="{DynamicResource AlderDangerInk}" />
+      </Style>
+    </Style>
+    <Style Selector="^[Layout=Vertical], ^[Variant=Soft], ^[Variant=Solid]">
+      <Style Selector="^:focus-visible">
+        <Setter Property="ClipToBounds" Value="False" />
+        <Style Selector="^ /template/ alder|ButtonFeedback#Face">
+          <Setter Property="ClipToBounds" Value="False" />
+          <Setter Property="BoxShadow" Value="{DynamicResource AlderButtonFocusShadow}" />
+        </Style>
+      </Style>
+      <Style Selector="^[Layout=Horizontal].alder-grouped:focus-visible /template/ alder|ButtonFeedback#Face">
+        <Setter Property="BoxShadow" Value="{DynamicResource AlderButtonInsetFocusShadow}" />
+      </Style>
     </Style>
   </ControlTheme>
   <ControlTheme x:Key="AlderToggleButtonTheme" TargetType="ToggleButton" BasedOn="{StaticResource AlderButtonTheme}">

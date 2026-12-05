@@ -614,6 +614,50 @@
         }, "Get now");
       ]]></gallery:ExampleCard.CSharpSource>
     </gallery:ExampleCard>
+    <gallery:ExampleCard x:Name="SampleProjectSettings" Title="{DynamicResource GalleryText.CardProjectSettings}">
+      <gallery:ExampleCard.Preview>
+        <Border Classes="cardPreview" Padding="8,12">
+          <alder:AlderCard MaxWidth="448" Title="{DynamicResource GalleryText.CardProjectSettings}" Spacing="8">
+            <StackPanel Spacing="12">
+              <StackPanel Spacing="4">
+                <alder:AlderLabel x:Name="ProjectNameLabel" Target="{CompiledBinding #ProjectNameInput}"
+                                  Content="{DynamicResource GalleryText.FormProjectName}" />
+                <alder:AlderInput x:Name="ProjectNameInput" FullWidth="True"
+                                  PlaceholderText="{DynamicResource GalleryText.CardProjectNamePlaceholder}"
+                                  AutomationProperties.LabeledBy="{CompiledBinding #ProjectNameLabel}" />
+              </StackPanel>
+              <alder:AlderSelect Label="{DynamicResource GalleryText.Visibility}" FullWidth="True"
+                                 ItemsSource="{CompiledBinding VisibilityOptions}" SelectedIndex="0" />
+            </StackPanel>
+          </alder:AlderCard>
+        </Border>
+      </gallery:ExampleCard.Preview>
+      <gallery:ExampleCard.CSharpSource><![CDATA[
+        var projectName = new AlderInput { FullWidth = true, PlaceholderText = "Enter a project name" };
+        var nameLabel = new AlderLabel { Target = projectName, Content = "Project name" };
+        AutomationProperties.SetLabeledBy(projectName, nameLabel);
+
+        var visibility = new AlderSelect
+        {
+            Label = "Visibility",
+            FullWidth = true,
+            ItemsSource = new[] { "Team members", "Everyone" },
+            SelectedIndex = 0
+        };
+
+        var card = new AlderCard
+        {
+            MaxWidth = 448,
+            Title = "Project settings",
+            Spacing = 8,
+            Content = new StackPanel
+            {
+                Spacing = 12,
+                Children = { new StackPanel { Spacing = 4, Children = { nameLabel, projectName } }, visibility }
+            }
+        };
+      ]]></gallery:ExampleCard.CSharpSource>
+    </gallery:ExampleCard>
     <gallery:ExampleCard x:Name="SampleForm" Title="{DynamicResource GalleryText.CardWithForm}">
       <gallery:ExampleCard.Preview>
         <Border Classes="cardPreview" Padding="8,12" MinHeight="180">

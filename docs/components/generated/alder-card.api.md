@@ -26,8 +26,6 @@ A surface with optional header, title, description and footer slots.
 
 [主题](../../guides/theming.zh-CN.md) · [动效](../../guides/motion.zh-CN.md) · [反馈](../../guides/feedback.zh-CN.md) · [MVVM](../../guides/mvvm-integration.zh-CN.md)
 
-Theme source / 主题源码 · [Layout.axaml](../../../src/Alder.Avalonia/Themes/Layout.axaml)
-
 [Typed templates and page commands](../../guides/template-bindings.md) · [模板类型与页面命令](../../guides/template-bindings.zh-CN.md)
 
 ## Properties / 属性
@@ -36,17 +34,62 @@ Defaults and binding modes come from Avalonia registration, before theme or styl
 
 | Property / 属性 | Type / 类型 | Access / 访问 | Default / 默认值 | Binding / 绑定 | Notes / 说明 |
 | --- | --- | --- | --- | --- | --- |
+| `Background` | `IBrush?` | Read/write | `null` | `OneWay` | — |
+| `BorderBrush` | `IBrush?` | Read/write | `null` | `OneWay` | — |
+| `BorderThickness` | `Thickness` | Read/write | — | `OneWay` | — |
 | `BoxShadow` | `BoxShadows` | Read/write | — | `OneWay` | The shadows drawn around the surface. |
 | `Content` | `object?` | Read/write | `null` | `OneWay` | — |
 | `ContentTemplate` | `IDataTemplate?` | Read/write | `null` | `OneWay` | The value supplied to `Content`. / 模板的数据类型与传给 `Content` 的对象一致。 |
+| `CornerRadius` | `CornerRadius` | Read/write | — | `OneWay` | — |
 | `Description` | `string?` | Read/write | `null` | `OneWay` | The optional supporting text displayed with the content. |
+| `FontFamily` | `FontFamily` | Read/write | — | `OneWay` | — |
+| `FontSize` | `double` | Read/write | `12` | `OneWay` | — |
+| `FontWeight` | `FontWeight` | Read/write | `Normal` | `OneWay` | Values / 取值 `Thin`, `ExtraLight`, `UltraLight`, `Light`, `SemiLight`, `Normal`, `Regular`, `Medium`, `DemiBold`, `SemiBold`, `Bold`, `ExtraBold`, `UltraBold`, `Black`, `Heavy`, `Solid`, `ExtraBlack`, `UltraBlack`. |
 | `Footer` | `object?` | Read/write | `null` | `OneWay` | The optional content displayed in the footer. |
 | `FooterTemplate` | `IDataTemplate?` | Read/write | `null` | `OneWay` | The data template used to present the footer. The value supplied to `Footer`. / 模板的数据类型与传给 `Footer` 的对象一致。 |
+| `Foreground` | `IBrush?` | Read/write | — | `OneWay` | — |
 | `HasHeader` | `bool` | Read-only | — | — | Whether the card has content for the header region. |
 | `Header` | `object?` | Read/write | `null` | `OneWay` | The optional content displayed in the header. |
 | `HeaderTemplate` | `IDataTemplate?` | Read/write | `null` | `OneWay` | The data template used to present the header. The value supplied to `Header`. / 模板的数据类型与传给 `Header` 的对象一致。 |
 | `Orientation` | `Orientation` | Read/write | `Vertical` | `OneWay` | Whether the control is laid out horizontally or vertically. Values / 取值 `Horizontal`, `Vertical`. |
+| `Padding` | `Thickness` | Read/write | — | `OneWay` | — |
 | `Spacing` | `double` | Read/write | `12` | `OneWay` | The space between items in device-independent pixels. |
 | `SurfaceBackdropBlurRadius` | `double` | Read/write | `0` | `OneWay` | The blur radius in DIPs behind the card surface. Zero disables the effect. |
 | `Title` | `string?` | Read/write | `null` | `OneWay` | The primary text displayed for the content. |
 | `Variant` | [`SurfaceVariant`](../enums.md#surfacevariant) | Read/write | `Default` | `OneWay` | The visual treatment applied to the control. Values / 取值 `Default`, `Transparent`, `Secondary`, `Tertiary`. |
+
+## Appearance and motion / 外观与动效
+
+Theme source / 主题源码 · [AlderTheme.axaml](../../../src/Alder.Avalonia/Themes/AlderTheme.axaml) · [Layout.axaml](../../../src/Alder.Avalonia/Themes/Layout.axaml)
+
+Implementation / 控件实现 · [AlderCard.cs](../../../src/Alder.Avalonia/Controls/Layout/AlderCard.cs)
+
+[Visual behavior / 视觉行为](../appearance.md#aldertabs-and-aldercard)
+
+The declarations below are theme inputs. Selectors identify variants, states, or template parts. Light and Dark show resolvable resource literals. / 下表为主题声明，选择器对应变体、交互状态或模板部件，深浅主题列给出可追溯的资源值。
+
+| Source / 来源 | Scope / 范围 | Property / 属性 | Declaration / 声明 | Light | Dark |
+| --- | --- | --- | --- | --- | --- |
+| [AlderTheme.axaml](../../../src/Alder.Avalonia/Themes/AlderTheme.axaml) | `alder\|AlderCard[Variant=Default]:not(:backdrop-blur) alder\|AlderInput[Variant=Primary],                    alder\|AlderCard[Variant=Default]:not(:backdrop-blur) alder\|AlderSelect[Variant=Primary]` | `Background` | `{DynamicResource AlderCardFieldBackground}` | `#FFFFFF` | `#232325` |
+| [Layout.axaml](../../../src/Alder.Avalonia/Themes/Layout.axaml) | `BasedOn {x:Type alder:AlderSurface}` | `Background` | `{DynamicResource AlderSurface}` | `White` | `#18181B` |
+| [Layout.axaml](../../../src/Alder.Avalonia/Themes/Layout.axaml) | `BasedOn {x:Type alder:AlderSurface}` | `Foreground` | `{DynamicResource AlderInk}` | `#18181B` | `#FCFCFC` |
+| [Layout.axaml](../../../src/Alder.Avalonia/Themes/Layout.axaml) | `BasedOn {x:Type alder:AlderSurface}` → `^[Variant=Transparent]` | `Background` | `Transparent` | — | — |
+| [Layout.axaml](../../../src/Alder.Avalonia/Themes/Layout.axaml) | `BasedOn {x:Type alder:AlderSurface}` → `^[Variant=Secondary]` | `Background` | `{DynamicResource AlderSurfaceSecondary}` | `#EFEFF0` | `#232325` |
+| [Layout.axaml](../../../src/Alder.Avalonia/Themes/Layout.axaml) | `BasedOn {x:Type alder:AlderSurface}` → `^[Variant=Tertiary]` | `Background` | `{DynamicResource AlderSurfaceTertiary}` | `#EAEAEB` | `#262728` |
+| [Layout.axaml](../../../src/Alder.Avalonia/Themes/Layout.axaml) | Theme / 主题 | `Background` | `{DynamicResource AlderCardBackground}` | `#FBFBFB` | `#1D1D20` |
+| [Layout.axaml](../../../src/Alder.Avalonia/Themes/Layout.axaml) | Theme / 主题 | `CornerRadius` | `24` | — | — |
+| [Layout.axaml](../../../src/Alder.Avalonia/Themes/Layout.axaml) | Theme / 主题 | `Padding` | `16` | — | — |
+| [Layout.axaml](../../../src/Alder.Avalonia/Themes/Layout.axaml) | Theme / 主题 | `FontSize` | `14` | — | — |
+| [Layout.axaml](../../../src/Alder.Avalonia/Themes/Layout.axaml) | Theme / 主题 | `BoxShadow` | `{DynamicResource AlderFieldShadow}` | `0 2 4 0 #0A000000, 0 1 2 0 #0F000000, 0 0 1 0 #0F000000` | `0 3 7 0 #52000000, 0 1 4 0 #80303036` |
+| [Layout.axaml](../../../src/Alder.Avalonia/Themes/Layout.axaml) | `Template #SurfaceBackdrop` | `CornerRadius` | `{TemplateBinding CornerRadius}` | — | — |
+| [Layout.axaml](../../../src/Alder.Avalonia/Themes/Layout.axaml) | `Template #SurfaceBackdrop` | `Margin` | `{TemplateBinding BorderThickness}` | — | — |
+| [Layout.axaml](../../../src/Alder.Avalonia/Themes/Layout.axaml) | `Template #CardSlots` | `Spacing` | `{TemplateBinding Spacing}` | — | — |
+| [Layout.axaml](../../../src/Alder.Avalonia/Themes/Layout.axaml) | `Template #CardTitle` | `FontWeight` | `Medium` | — | — |
+| [Layout.axaml](../../../src/Alder.Avalonia/Themes/Layout.axaml) | `Template #CardDescription` | `Foreground` | `{DynamicResource AlderMuted}` | `#71717A` | `#9F9FA9` |
+| [Layout.axaml](../../../src/Alder.Avalonia/Themes/Layout.axaml) | `^[Variant=Transparent]` | `BoxShadow` | `none` | — | — |
+| [Layout.axaml](../../../src/Alder.Avalonia/Themes/Layout.axaml) | `^:backdrop-blur[Variant=Default]` | `Background` | `{DynamicResource AlderToolbarBackdropTint}` | `#D9FFFFFF` | `#D918181B` |
+| [Layout.axaml](../../../src/Alder.Avalonia/Themes/Layout.axaml) | `^:backdrop-blur[Variant=Secondary]` | `Background` | `{DynamicResource AlderCardBackdropSecondaryTint}` | `#D9EFEFF0` | `#D9232325` |
+| [Layout.axaml](../../../src/Alder.Avalonia/Themes/Layout.axaml) | `^:backdrop-blur[Variant=Tertiary]` | `Background` | `{DynamicResource AlderCardBackdropTertiaryTint}` | `#D9EAEAEB` | `#D9262728` |
+| [Layout.axaml](../../../src/Alder.Avalonia/Themes/Layout.axaml) | `^:backdrop-blur /template/ TextBlock#CardDescription` | `Foreground` | `{CompiledBinding Foreground, RelativeSource={RelativeSource TemplatedParent}}` | — | — |
+
+[Render a version-matched preview / 按实际版本构建预览](../appearance.md)

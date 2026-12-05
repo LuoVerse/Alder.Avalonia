@@ -113,7 +113,11 @@ internal sealed class AlderNavigationPanel : VirtualizingPanel
     protected override Size ArrangeOverride(Size finalSize)
     {
         foreach (var (index, entry) in realized)
+        {
             entry.Control.Arrange(new Rect(0, Offset(index), finalSize.Width, RowHeightOf(index)));
+            if (entry.Control is AlderSidebarItem row)
+                row.SetSubmenuReveal((ItemsControl as AlderSidebarItem)?.SubmenuProgress ?? 1, index);
+        }
         return finalSize;
     }
 
@@ -145,6 +149,8 @@ internal sealed class AlderNavigationPanel : VirtualizingPanel
         visible.Contains(RevealBounds(child).Translate(new Vector(child.Bounds.X, child.Bounds.Y)));
 
     protected override IEnumerable<Control> GetRealizedContainers() => realized.Values.Select(entry => entry.Control);
+    internal AlderSidebarItem? RealizeForInvocation(int index) =>
+        this.IsAttachedToVisualTree() && (uint)index < (uint)Items.Count ? GetOrCreate(index) as AlderSidebarItem : null;
     protected override Control? ContainerFromIndex(int index) => realized.GetValueOrDefault(index)?.Control;
     protected override int IndexFromContainer(Control container) =>
         realized.FirstOrDefault(pair => ReferenceEquals(pair.Value.Control, container), new(-1, null!)).Key;
@@ -256,6 +262,7 @@ internal sealed class AlderNavigationPanel : VirtualizingPanel
         if (entry.Control is AlderSidebarItem row)
         {
             if (entry.Generated) OwnerMenu()?.RememberExpansion(row, entry.Item);
+            if (!entry.Generated || row.ItemCount > 0) row.RestoreSelectionOnRealization = true;
             if (row.ItemsPanelRoot is AlderNavigationPanel children) children.ReleaseAll();
         }
         else if (entry.Control is MenuItem menuItem)

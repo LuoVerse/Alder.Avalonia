@@ -36,19 +36,19 @@ Defaults and binding modes come from Avalonia registration, before theme or styl
 | --- | --- | --- | --- | --- | --- |
 | `ApprovalCategory` | `string?` | Init | — | — | Optional approval category metadata retained for existing workflow definitions. |
 | `ApprovalObject` | [`AlderWorkflowApprovalObject?`](alder-workflow-approval-object.api.md) | Read-only | — | — | The selected user's or role's ID and display name for a single approval. |
-| `ApprovalType` | [`WorkflowApprovalType?`](../enums.md#workflowapprovaltype) | Read-only | — | — | The directory shared by the approval node's selected objects. Values / 取值 `User`, `Role`. |
+| `ApprovalType` | [`WorkflowApprovalType?`](../enums.md#workflowapprovaltype) | Read-only | — | — | The directory shared by the approval node's selected objects. Values / 取值 `User`, `Role`, `null`. |
 | `Assignee` | [`AlderWorkflowAssignee?`](alder-workflow-assignee.api.md) | Init | — | — | The selection for a single approval node. |
 | `Condition` | [`AlderWorkflowCondition?`](alder-workflow-condition.api.md) | Init | — | — | The first comparison on the first matching output, for compatibility with single-rule definitions. |
-| `CopyRecipientKind` | [`WorkflowAssigneeKind?`](../enums.md#workflowassigneekind) | Init | — | — | The directory used by a copy node. Values / 取值 `Role`, `Person`. |
+| `CopyRecipientKind` | [`WorkflowAssigneeKind?`](../enums.md#workflowassigneekind) | Init | — | — | The directory used by a copy node. Values / 取值 `Role`, `Person`, `null`. |
 | `CopyRecipients` | [`ImmutableArray<AlderWorkflowAssignee>`](alder-workflow-assignee.api.md) | Init | — | — | Recipients selected for a copy node. |
-| `CopyTiming` | [`WorkflowCopyTiming?`](../enums.md#workflowcopytiming) | Init | — | — | When the host sends this copy notification. An absent setting uses OnArrival. Values / 取值 `OnArrival`, `AfterPreviousNode`. |
+| `CopyTiming` | [`WorkflowCopyTiming?`](../enums.md#workflowcopytiming) | Init | — | — | When the host sends this copy notification. An absent setting uses OnArrival. Values / 取值 `OnArrival`, `AfterPreviousNode`, `null`. |
 | `Deadline` | [`AlderWorkflowDeadline?`](alder-workflow-deadline.api.md) | Init | — | — | The deadline settings for an approval node. |
 | `Description` | `string?` | Init | — | — | An optional description of the node in the design. |
 | `Id` | `Guid` | Init | — | — | The stable node identifier used by edges. |
 | `Kind` | [`WorkflowNodeKind`](../enums.md#workflownodekind) | Init | — | — | The node's role in the graph. Values / 取值 `Start`, `SingleApproval`, `Countersign`, `Condition`, `Copy`, `End`. |
 | `LegacyRecipients` | `string?` | Init | — | — | An unresolved free-text recipient list from an older definition. |
 | `Name` | `string` | Init | — | — | The node's display name. |
-| `SignerKind` | [`WorkflowAssigneeKind?`](../enums.md#workflowassigneekind) | Init | — | — | The countersignature directory, including when the draft has no selected signers. Values / 取值 `Role`, `Person`. |
+| `SignerKind` | [`WorkflowAssigneeKind?`](../enums.md#workflowassigneekind) | Init | — | — | The countersignature directory, including when the draft has no selected signers. Values / 取值 `Role`, `Person`, `null`. |
 | `Signers` | [`ImmutableArray<AlderWorkflowAssignee>`](alder-workflow-assignee.api.md) | Init | — | — | References from the selected countersignature directory. Each role is stored as a single reference. |
 | `X` | `double` | Init | — | — | The horizontal canvas position in DIPs. |
 | `Y` | `double` | Init | — | — | The vertical canvas position in DIPs. |

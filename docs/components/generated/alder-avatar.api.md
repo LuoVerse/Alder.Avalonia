@@ -26,8 +26,6 @@ A portrait with a fallback that is available before an image is assigned.
 
 [主题](../../guides/theming.zh-CN.md) · [动效](../../guides/motion.zh-CN.md) · [反馈](../../guides/feedback.zh-CN.md) · [MVVM](../../guides/mvvm-integration.zh-CN.md)
 
-Theme source / 主题源码 · [Avatars.axaml](../../../src/Alder.Avalonia/Themes/Avatars.axaml)
-
 ## Properties / 属性
 
 Defaults and binding modes come from Avalonia registration, before theme or style setters. A dash indicates no displayed registration value. / 默认值和绑定方向取自属性注册，主题和样式仍可能改变实际值。横线表示未列出注册值。
@@ -35,12 +33,64 @@ Defaults and binding modes come from Avalonia registration, before theme or styl
 | Property / 属性 | Type / 类型 | Access / 访问 | Default / 默认值 | Binding / 绑定 | Notes / 说明 |
 | --- | --- | --- | --- | --- | --- |
 | `Alt` | `string?` | Read/write | `null` | `OneWay` | The alternative text identifying the avatar for assistive technology. |
+| `Background` | `IBrush?` | Read/write | `null` | `OneWay` | — |
+| `BorderBrush` | `IBrush?` | Read/write | `null` | `OneWay` | — |
+| `BorderThickness` | `Thickness` | Read/write | — | `OneWay` | — |
 | `Color` | [`AvatarColor`](../enums.md#avatarcolor) | Read/write | `Default` | `OneWay` | The color applied to the control. Values / 取值 `Default`, `Accent`, `Success`, `Warning`, `Danger`. |
+| `CornerRadius` | `CornerRadius` | Read/write | — | `OneWay` | — |
 | `Fallback` | `object?` | Read/write | `null` | `OneWay` | The content shown in place of an unavailable image. |
 | `FallbackDelay` | `TimeSpan` | Read/write | `00:00:00` | `OneWay` | The delay before fallback content is shown while an image is unavailable. |
 | `FallbackTemplate` | `IDataTemplate?` | Read/write | `null` | `OneWay` | The data template used to present the fallback content. |
+| `FontFamily` | `FontFamily` | Read/write | — | `OneWay` | — |
+| `FontSize` | `double` | Read/write | `12` | `OneWay` | — |
+| `FontWeight` | `FontWeight` | Read/write | `Normal` | `OneWay` | Values / 取值 `Thin`, `ExtraLight`, `UltraLight`, `Light`, `SemiLight`, `Normal`, `Regular`, `Medium`, `DemiBold`, `SemiBold`, `Bold`, `ExtraBold`, `UltraBold`, `Black`, `Heavy`, `Solid`, `ExtraBlack`, `UltraBlack`. |
+| `Foreground` | `IBrush?` | Read/write | — | `OneWay` | — |
 | `ImageTemplate` | `IDataTemplate?` | Read/write | `null` | `OneWay` | The template used in place of the default image presenter. |
 | `IsFallbackVisible` | `bool` | Read-only | — | — | Whether the template currently presents fallback content. |
+| `Padding` | `Thickness` | Read/write | — | `OneWay` | — |
 | `Size` | [`AlderSize`](../enums.md#aldersize) | Read/write | `Medium` | `OneWay` | The size preset used for the control. Values / 取值 `Small`, `Medium`, `Large`. |
 | `Source` | `IImage?` | Read/write | `null` | `OneWay` | The image source shown when available. |
 | `Variant` | [`AvatarVariant`](../enums.md#avatarvariant) | Read/write | `Default` | `OneWay` | The visual treatment applied to the control. Values / 取值 `Default`, `Soft`. |
+
+## Appearance and motion / 外观与动效
+
+Theme source / 主题源码 · [AlderTheme.axaml](../../../src/Alder.Avalonia/Themes/AlderTheme.axaml) · [Avatars.axaml](../../../src/Alder.Avalonia/Themes/Avatars.axaml)
+
+Implementation / 控件实现 · [AlderAvatar.cs](../../../src/Alder.Avalonia/Controls/Media/AlderAvatar.cs)
+
+The declarations below are theme inputs. Selectors identify variants, states, or template parts. Light and Dark show resolvable resource literals. / 下表为主题声明，选择器对应变体、交互状态或模板部件，深浅主题列给出可追溯的资源值。
+
+| Source / 来源 | Scope / 范围 | Property / 属性 | Declaration / 声明 | Light | Dark |
+| --- | --- | --- | --- | --- | --- |
+| [Avatars.axaml](../../../src/Alder.Avalonia/Themes/Avatars.axaml) | Theme / 主题 | `Width` | `40` | — | — |
+| [Avatars.axaml](../../../src/Alder.Avalonia/Themes/Avatars.axaml) | Theme / 主题 | `Height` | `40` | — | — |
+| [Avatars.axaml](../../../src/Alder.Avalonia/Themes/Avatars.axaml) | Theme / 主题 | `CornerRadius` | `20` | — | — |
+| [Avatars.axaml](../../../src/Alder.Avalonia/Themes/Avatars.axaml) | Theme / 主题 | `FontSize` | `14` | — | — |
+| [Avatars.axaml](../../../src/Alder.Avalonia/Themes/Avatars.axaml) | Theme / 主题 | `FontWeight` | `Medium` | — | — |
+| [Avatars.axaml](../../../src/Alder.Avalonia/Themes/Avatars.axaml) | Theme / 主题 | `Background` | `{DynamicResource AlderNeutral}` | `#EBEBEC` | `#27272A` |
+| [Avatars.axaml](../../../src/Alder.Avalonia/Themes/Avatars.axaml) | Theme / 主题 | `Foreground` | `{DynamicResource AlderTertiaryInk}` | `#E618181B` | `#E6FCFCFC` |
+| [Avatars.axaml](../../../src/Alder.Avalonia/Themes/Avatars.axaml) | `Template #FallbackLayer` | `Background` | `{TemplateBinding Background}` | — | — |
+| [Avatars.axaml](../../../src/Alder.Avalonia/Themes/Avatars.axaml) | `Template #FallbackGlyph` | `Foreground` | `{TemplateBinding Foreground}` | — | — |
+| [Avatars.axaml](../../../src/Alder.Avalonia/Themes/Avatars.axaml) | `Template #FallbackGlyph` | `Height` | `14` | — | — |
+| [Avatars.axaml](../../../src/Alder.Avalonia/Themes/Avatars.axaml) | `Template #FallbackGlyph` | `Width` | `14` | — | — |
+| [Avatars.axaml](../../../src/Alder.Avalonia/Themes/Avatars.axaml) | `^[Size=Small]` | `Width` | `32` | — | — |
+| [Avatars.axaml](../../../src/Alder.Avalonia/Themes/Avatars.axaml) | `^[Size=Small]` | `Height` | `32` | — | — |
+| [Avatars.axaml](../../../src/Alder.Avalonia/Themes/Avatars.axaml) | `^[Size=Small]` | `CornerRadius` | `16` | — | — |
+| [Avatars.axaml](../../../src/Alder.Avalonia/Themes/Avatars.axaml) | `^[Size=Small]` | `FontSize` | `12` | — | — |
+| [Avatars.axaml](../../../src/Alder.Avalonia/Themes/Avatars.axaml) | `^[Size=Large]` | `Width` | `48` | — | — |
+| [Avatars.axaml](../../../src/Alder.Avalonia/Themes/Avatars.axaml) | `^[Size=Large]` | `Height` | `48` | — | — |
+| [Avatars.axaml](../../../src/Alder.Avalonia/Themes/Avatars.axaml) | `^[Size=Large]` | `CornerRadius` | `24` | — | — |
+| [Avatars.axaml](../../../src/Alder.Avalonia/Themes/Avatars.axaml) | `^[Size=Large]` | `FontSize` | `16` | — | — |
+| [Avatars.axaml](../../../src/Alder.Avalonia/Themes/Avatars.axaml) | `^[Size=Small] /template/ alder\|AlderPathIcon#FallbackGlyph` | `Width` | `12` | — | — |
+| [Avatars.axaml](../../../src/Alder.Avalonia/Themes/Avatars.axaml) | `^[Size=Small] /template/ alder\|AlderPathIcon#FallbackGlyph` | `Height` | `12` | — | — |
+| [Avatars.axaml](../../../src/Alder.Avalonia/Themes/Avatars.axaml) | `^[Color=Accent]` | `Foreground` | `{DynamicResource AlderSoftInk}` | `#1E63AE` | `#61A8FB` |
+| [Avatars.axaml](../../../src/Alder.Avalonia/Themes/Avatars.axaml) | `^[Color=Success]` | `Foreground` | `{DynamicResource AlderAvatarSuccessInk}` | `#2B7745` | `#74D88F` |
+| [Avatars.axaml](../../../src/Alder.Avalonia/Themes/Avatars.axaml) | `^[Color=Warning]` | `Foreground` | `{DynamicResource AlderAvatarWarningInk}` | `#855F2E` | `#F9CB86` |
+| [Avatars.axaml](../../../src/Alder.Avalonia/Themes/Avatars.axaml) | `^[Color=Danger]` | `Foreground` | `{DynamicResource AlderDangerInk}` | `#A43533` | `#EB7872` |
+| [Avatars.axaml](../../../src/Alder.Avalonia/Themes/Avatars.axaml) | `^[Variant=Soft]` | `Background` | `{DynamicResource AlderAvatarNeutralSoft}` | `#80EBEBEB` | `#8028282A` |
+| [Avatars.axaml](../../../src/Alder.Avalonia/Themes/Avatars.axaml) | `^[Variant=Soft][Color=Accent]` | `Background` | `{DynamicResource AlderAvatarAccentSoft}` | `#260786F8` | `#1F0084F7` |
+| [Avatars.axaml](../../../src/Alder.Avalonia/Themes/Avatars.axaml) | `^[Variant=Soft][Color=Success]` | `Background` | `{DynamicResource AlderAvatarSuccessSoft}` | `#2614C965` | `#1F19C563` |
+| [Avatars.axaml](../../../src/Alder.Avalonia/Themes/Avatars.axaml) | `^[Variant=Soft][Color=Warning]` | `Background` | `{DynamicResource AlderAvatarWarningSoft}` | `#26F8A822` | `#1FF7B552` |
+| [Avatars.axaml](../../../src/Alder.Avalonia/Themes/Avatars.axaml) | `^[Variant=Soft][Color=Danger]` | `Background` | `{DynamicResource AlderAvatarDangerSoft}` | `#26FF363C` | `#26DD3C3C` |
+
+[Render a version-matched preview / 按实际版本构建预览](../appearance.md)

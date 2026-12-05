@@ -26,8 +26,6 @@ Presents values as concentric progress rings with optional shared center content
 
 [主题](../../guides/theming.zh-CN.md) · [动效](../../guides/motion.zh-CN.md) · [反馈](../../guides/feedback.zh-CN.md) · [MVVM](../../guides/mvvm-integration.zh-CN.md)
 
-Theme source / 主题源码 · [Charts.axaml](../../../src/Alder.Avalonia/Themes/Charts.axaml)
-
 ## Properties / 属性
 
 Defaults and binding modes come from Avalonia registration, before theme or style setters. A dash indicates no displayed registration value. / 默认值和绑定方向取自属性注册，主题和样式仍可能改变实际值。横线表示未列出注册值。
@@ -35,12 +33,21 @@ Defaults and binding modes come from Avalonia registration, before theme or styl
 | Property / 属性 | Type / 类型 | Access / 访问 | Default / 默认值 | Binding / 绑定 | Notes / 说明 |
 | --- | --- | --- | --- | --- | --- |
 | `ActiveData` | [`AlderChartTooltipData?`](alder-chart-tooltip-data.api.md) | Read-only | — | — | The current tooltip data under the pointer, or null when there is no hit. |
+| `Background` | `IBrush?` | Read/write | `null` | `OneWay` | — |
+| `BorderBrush` | `IBrush?` | Read/write | `null` | `OneWay` | — |
+| `BorderThickness` | `Thickness` | Read/write | — | `OneWay` | — |
 | `CenterContent` | `object?` | Read/write | `null` | `OneWay` | The content to display in the open center of the plot. |
 | `CenterContentTemplate` | `IDataTemplate?` | Read/write | `null` | `OneWay` | The data template for rendering the plot's center content. |
+| `CornerRadius` | `CornerRadius` | Read/write | — | `OneWay` | — |
 | `CursorBrush` | `IBrush?` | Read/write | `null` | `OneWay` | The brush used to draw the cursor. |
+| `FontFamily` | `FontFamily` | Read/write | — | `OneWay` | — |
+| `FontSize` | `double` | Read/write | `12` | `OneWay` | — |
+| `FontWeight` | `FontWeight` | Read/write | `Normal` | `OneWay` | Values / 取值 `Thin`, `ExtraLight`, `UltraLight`, `Light`, `SemiLight`, `Normal`, `Regular`, `Medium`, `DemiBold`, `SemiBold`, `Bold`, `ExtraBold`, `UltraBold`, `Black`, `Heavy`, `Solid`, `ExtraBlack`, `UltraBlack`. |
+| `Foreground` | `IBrush?` | Read/write | — | `OneWay` | — |
 | `GridBrush` | `IBrush?` | Read/write | `null` | `OneWay` | The brush used to draw the grid. |
 | `IsAnimationEnabled` | `bool` | Read/write | `true` | `OneWay` | Whether the plot animates when first shown, subject to the reduced-motion preference. |
 | `IsTooltipPinnedToTop` | `bool` | Read/write | `false` | `OneWay` | Whether the tooltip stays at the top of the plot while the pointer moves. |
+| `Padding` | `Thickness` | Read/write | — | `OneWay` | — |
 | `RingSpacing` | `double` | Read/write | `6` | `OneWay` | The gap between adjacent rings in device-independent pixels. |
 | `RingThickness` | `double` | Read/write | `10` | `OneWay` | The thickness of each ring in device-independent pixels. |
 | `Rings` | [`IReadOnlyList<AlderRadialSeries>`](alder-radial-series.api.md) | Read/write | — | `OneWay` | The series drawn as concentric rings. |
@@ -51,6 +58,28 @@ Defaults and binding modes come from Avalonia registration, before theme or styl
 | `TooltipTemplate` | `IDataTemplate?` | Read/write | `null` | `OneWay` | The optional data template for the active tooltip data. |
 | `TrackBrush` | `IBrush?` | Read/write | `null` | `OneWay` | The brush used to draw the track. |
 | `ValueFormat` | `string?` | Read/write | `null` | `OneWay` | The default numeric format string for chart tooltip values. |
+
+## Appearance and motion / 外观与动效
+
+Theme source / 主题源码 · [AlderTheme.axaml](../../../src/Alder.Avalonia/Themes/AlderTheme.axaml) · [Charts.axaml](../../../src/Alder.Avalonia/Themes/Charts.axaml)
+
+Implementation / 控件实现 · [AlderRadialChart.cs](../../../src/Alder.Avalonia/Controls/Charts/AlderRadialChart.cs)
+
+The declarations below are theme inputs. Selectors identify variants, states, or template parts. Light and Dark show resolvable resource literals. / 下表为主题声明，选择器对应变体、交互状态或模板部件，深浅主题列给出可追溯的资源值。
+
+| Source / 来源 | Scope / 范围 | Property / 属性 | Declaration / 声明 | Light | Dark |
+| --- | --- | --- | --- | --- | --- |
+| [Charts.axaml](../../../src/Alder.Avalonia/Themes/Charts.axaml) | `BasedOn AlderPlotChartTheme` | `FontSize` | `10` | — | — |
+| [Charts.axaml](../../../src/Alder.Avalonia/Themes/Charts.axaml) | `BasedOn AlderPlotChartTheme` | `Foreground` | `{DynamicResource AlderMuted}` | `#71717A` | `#9F9FA9` |
+| [Charts.axaml](../../../src/Alder.Avalonia/Themes/Charts.axaml) | `BasedOn AlderPlotChartTheme` | `Padding` | `4,8,4,0` | — | — |
+| [Charts.axaml](../../../src/Alder.Avalonia/Themes/Charts.axaml) | `BasedOn AlderPlotChartTheme` → `Template #PlotHighlight` | `CornerRadius` | `6` | — | — |
+| [Charts.axaml](../../../src/Alder.Avalonia/Themes/Charts.axaml) | `BasedOn AlderPlotChartTheme` → `Template #PART_Tooltip` | `Opacity` | `0` | — | — |
+| [Charts.axaml](../../../src/Alder.Avalonia/Themes/Charts.axaml) | `BasedOn AlderPlotChartTheme` → `^:focus-visible /template/ Border#PlotHighlight` | `Background` | `{DynamicResource AlderSoftHoverTint}` | `#0F0485F7` | `#0C0485F7` |
+| [Charts.axaml](../../../src/Alder.Avalonia/Themes/Charts.axaml) | `BasedOn AlderCircularChartTheme` | `Padding` | `20` | — | — |
+| [Charts.axaml](../../../src/Alder.Avalonia/Themes/Charts.axaml) | `BasedOn AlderCircularChartTheme` → `Template #PlotHighlight` | `CornerRadius` | `6` | — | — |
+| [Charts.axaml](../../../src/Alder.Avalonia/Themes/Charts.axaml) | `BasedOn AlderCircularChartTheme` → `Template #PART_Tooltip` | `Opacity` | `0` | — | — |
+
+[Render a version-matched preview / 按实际版本构建预览](../appearance.md)
 
 ## Declared methods and constructors / 声明的方法与构造器
 

@@ -28,8 +28,6 @@ Add AlderTheme to the application styles to use the default template. The defaul
 
 [主题](../../guides/theming.zh-CN.md) · [动效](../../guides/motion.zh-CN.md) · [反馈](../../guides/feedback.zh-CN.md) · [MVVM](../../guides/mvvm-integration.zh-CN.md)
 
-Theme source / 主题源码 · [Window.axaml](../../../src/Alder.Avalonia/Themes/Window.axaml)
-
 [Typed templates and page commands](../../guides/template-bindings.md) · [模板类型与页面命令](../../guides/template-bindings.zh-CN.md)
 
 ## Properties / 属性
@@ -39,13 +37,65 @@ Defaults and binding modes come from Avalonia registration, before theme or styl
 | Property / 属性 | Type / 类型 | Access / 访问 | Default / 默认值 | Binding / 绑定 | Notes / 说明 |
 | --- | --- | --- | --- | --- | --- |
 | `AnimateWindowState` | `bool` | Read/write | `true` | `OneWay` | Whether the caption icon animates when the borderless window maximizes or restores. |
+| `Background` | `IBrush?` | Read/write | — | `OneWay` | — |
+| `BorderBrush` | `IBrush?` | Read/write | `null` | `OneWay` | — |
+| `BorderThickness` | `Thickness` | Read/write | — | `OneWay` | — |
 | `CaptionMargin` | `Thickness` | Read/write | — | `OneWay` | The margin around the caption buttons in the borderless window template. |
 | `Content` | `object?` | Read/write | `null` | `OneWay` | — |
 | `ContentTemplate` | `IDataTemplate?` | Read/write | `null` | `OneWay` | The value supplied to `Content`. / 模板的数据类型与传给 `Content` 的对象一致。 |
+| `CornerRadius` | `CornerRadius` | Read/write | — | `OneWay` | — |
+| `FontFamily` | `FontFamily` | Read/write | — | `OneWay` | — |
+| `FontSize` | `double` | Read/write | `12` | `OneWay` | — |
+| `FontWeight` | `FontWeight` | Read/write | `Normal` | `OneWay` | Values / 取值 `Thin`, `ExtraLight`, `UltraLight`, `Light`, `SemiLight`, `Normal`, `Regular`, `Medium`, `DemiBold`, `SemiBold`, `Bold`, `ExtraBold`, `UltraBold`, `Black`, `Heavy`, `Solid`, `ExtraBlack`, `UltraBlack`. |
+| `Foreground` | `IBrush?` | Read/write | — | `OneWay` | — |
 | `Icon` | `WindowIcon?` | Read/write | `null` | `OneWay` | — |
+| `Padding` | `Thickness` | Read/write | — | `OneWay` | — |
 | `ShowTitleBar` | `bool` | Read/write | `true` | `OneWay` | Whether to reserve a title strip. Disable it when the content provides a draggable title region. |
 | `ToastMaxVisible` | `int` | Read/write | `3` | `OneWay` | The default toast host's capacity per placement. Defaults to three. |
 | `ToastSafePadding` | `Thickness` | Read/write | — | `OneWay` | The space between the default toast queue and the window edges. |
+| `WindowNotification` | [`WindowNotificationSettings`](window-notification-settings.api.md) | Read-only | — | — | Settings for this window's notification host. |
+| `WindowNotificationMaxCount` | `int` | Read/write | `3` | `OneWay` | The maximum number of window notifications per position. Defaults to three. |
+
+## Appearance and motion / 外观与动效
+
+Theme source / 主题源码 · [AlderTheme.axaml](../../../src/Alder.Avalonia/Themes/AlderTheme.axaml) · [Window.axaml](../../../src/Alder.Avalonia/Themes/Window.axaml)
+
+Implementation / 控件实现 · [AlderWindow.cs](../../../src/Alder.Avalonia/Controls/AlderWindow.cs)
+
+The declarations below are theme inputs. Selectors identify variants, states, or template parts. Light and Dark show resolvable resource literals. / 下表为主题声明，选择器对应变体、交互状态或模板部件，深浅主题列给出可追溯的资源值。
+
+| Source / 来源 | Scope / 范围 | Property / 属性 | Declaration / 声明 | Light | Dark |
+| --- | --- | --- | --- | --- | --- |
+| [Window.axaml](../../../src/Alder.Avalonia/Themes/Window.axaml) | Theme / 主题 | `Background` | `{DynamicResource AlderSurface}` | `White` | `#18181B` |
+| [Window.axaml](../../../src/Alder.Avalonia/Themes/Window.axaml) | Theme / 主题 | `Foreground` | `{DynamicResource AlderInk}` | `#18181B` | `#FCFCFC` |
+| [Window.axaml](../../../src/Alder.Avalonia/Themes/Window.axaml) | `Template #PART_TitleBar` | `Background` | `Transparent` | — | — |
+| [Window.axaml](../../../src/Alder.Avalonia/Themes/Window.axaml) | `Template #PART_TitleBar` | `Height` | `40` | — | — |
+| [Window.axaml](../../../src/Alder.Avalonia/Themes/Window.axaml) | `Template #PART_Title` | `FontSize` | `13` | — | — |
+| [Window.axaml](../../../src/Alder.Avalonia/Themes/Window.axaml) | `Template #PART_Title` | `Margin` | `12,0,144,0` | — | — |
+| [Window.axaml](../../../src/Alder.Avalonia/Themes/Window.axaml) | `Template #PART_ContentPresenter` | `Margin` | `{TemplateBinding Padding}` | — | — |
+| [Window.axaml](../../../src/Alder.Avalonia/Themes/Window.axaml) | `Template #PART_SalashTitleBar` | `Background` | `Transparent` | — | — |
+| [Window.axaml](../../../src/Alder.Avalonia/Themes/Window.axaml) | `Template #PART_SalashTitleBar` | `Height` | `40` | — | — |
+| [Window.axaml](../../../src/Alder.Avalonia/Themes/Window.axaml) | `Template #PART_DesktopCaption` | `Margin` | `{TemplateBinding CaptionMargin}` | — | — |
+| [Window.axaml](../../../src/Alder.Avalonia/Themes/Window.axaml) | `Template #PART_DesktopCaption` | `Spacing` | `3` | — | — |
+| [Window.axaml](../../../src/Alder.Avalonia/Themes/Window.axaml) | `Template #PART_MinimizeButton` | `Theme` | `{StaticResource AlderWindowCaptionButton}` | — | — |
+| [Window.axaml](../../../src/Alder.Avalonia/Themes/Window.axaml) | `Template #PART_MaximizeButton` | `Theme` | `{StaticResource AlderWindowCaptionButton}` | — | — |
+| [Window.axaml](../../../src/Alder.Avalonia/Themes/Window.axaml) | `Template #PART_MaximizeIcon` | `Height` | `10` | — | — |
+| [Window.axaml](../../../src/Alder.Avalonia/Themes/Window.axaml) | `Template #PART_MaximizeIcon` | `Width` | `10` | — | — |
+| [Window.axaml](../../../src/Alder.Avalonia/Themes/Window.axaml) | `Template #PART_CloseButton` | `Theme` | `{StaticResource AlderWindowCaptionButton}` | — | — |
+| [Window.axaml](../../../src/Alder.Avalonia/Themes/Window.axaml) | `Template #PART_MacCaption` | `Margin` | `{TemplateBinding CaptionMargin}` | — | — |
+| [Window.axaml](../../../src/Alder.Avalonia/Themes/Window.axaml) | `Template #PART_MacCloseButton` | `Background` | `#FF5F57` | — | — |
+| [Window.axaml](../../../src/Alder.Avalonia/Themes/Window.axaml) | `Template #PART_MacCloseButton` | `Theme` | `{StaticResource AlderWindowMacCaptionButton}` | — | — |
+| [Window.axaml](../../../src/Alder.Avalonia/Themes/Window.axaml) | `Template #PART_MacMinimizeButton` | `Background` | `#FEBC2E` | — | — |
+| [Window.axaml](../../../src/Alder.Avalonia/Themes/Window.axaml) | `Template #PART_MacMinimizeButton` | `Theme` | `{StaticResource AlderWindowMacCaptionButton}` | — | — |
+| [Window.axaml](../../../src/Alder.Avalonia/Themes/Window.axaml) | `Template #PART_MacMaximizeButton` | `Background` | `#28C840` | — | — |
+| [Window.axaml](../../../src/Alder.Avalonia/Themes/Window.axaml) | `Template #PART_MacMaximizeButton` | `Theme` | `{StaticResource AlderWindowMacCaptionButton}` | — | — |
+| [Window.axaml](../../../src/Alder.Avalonia/Themes/Window.axaml) | `Template #PART_WindowOutline` | `BorderBrush` | `{TemplateBinding BorderBrush}` | — | — |
+| [Window.axaml](../../../src/Alder.Avalonia/Themes/Window.axaml) | `Template #PART_WindowOutline` | `BorderThickness` | `{TemplateBinding BorderThickness}` | — | — |
+| [Window.axaml](../../../src/Alder.Avalonia/Themes/Window.axaml) | `Template #PART_WindowOutline` | `CornerRadius` | `{CompiledBinding #PART_WindowFrame.CornerRadius}` | — | — |
+| [Window.axaml](../../../src/Alder.Avalonia/Themes/Window.axaml) | `^.mac /template/ TextBlock#PART_Title` | `Margin` | `82,0,82,0` | — | — |
+| [Window.axaml](../../../src/Alder.Avalonia/Themes/Window.axaml) | `^:not(:restore) /template/ alder\|AlderRoundedFrame#PART_WindowFrame` | `CornerRadius` | `{TemplateBinding CornerRadius}` | — | — |
+
+[Render a version-matched preview / 按实际版本构建预览](../appearance.md)
 
 ## Events / 事件
 

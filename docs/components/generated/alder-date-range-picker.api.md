@@ -26,8 +26,6 @@ Edits a nullable date range through two date fields or a shared calendar flyout.
 
 [主题](../../guides/theming.zh-CN.md) · [动效](../../guides/motion.zh-CN.md) · [反馈](../../guides/feedback.zh-CN.md) · [MVVM](../../guides/mvvm-integration.zh-CN.md)
 
-Theme source / 主题源码 · [DatePickers.axaml](../../../src/Alder.Avalonia/Themes/DatePickers.axaml)
-
 ## Properties / 属性
 
 Defaults and binding modes come from Avalonia registration, before theme or style setters. A dash indicates no displayed registration value. / 默认值和绑定方向取自属性注册，主题和样式仍可能改变实际值。横线表示未列出注册值。
@@ -35,9 +33,17 @@ Defaults and binding modes come from Avalonia registration, before theme or styl
 | Property / 属性 | Type / 类型 | Access / 访问 | Default / 默认值 | Binding / 绑定 | Notes / 说明 |
 | --- | --- | --- | --- | --- | --- |
 | `AllowNonContiguousRanges` | `bool` | Read/write | `false` | `OneWay` | Whether an interval may cross unavailable interior dates. |
+| `Background` | `IBrush?` | Read/write | `null` | `OneWay` | — |
+| `BorderBrush` | `IBrush?` | Read/write | `null` | `OneWay` | — |
+| `BorderThickness` | `Thickness` | Read/write | — | `OneWay` | — |
+| `CornerRadius` | `CornerRadius` | Read/write | — | `OneWay` | — |
 | `Culture` | `CultureInfo?` | Read/write | `null` | `OneWay` | The culture used to format or interpret displayed values. |
 | `DateIndicator` | `Func<DateOnly, IBrush?>?` | Read/write | `null` | `OneWay` | A callback that supplies an optional brush for each cell in the popup calendar. |
 | `DisplayFormat` | `string?` | Read/write | `null` | `OneWay` | The format of the displayed date or time segments. Null or whitespace uses the existing culture-based pattern. |
+| `FontFamily` | `FontFamily` | Read/write | — | `OneWay` | — |
+| `FontSize` | `double` | Read/write | `12` | `OneWay` | — |
+| `FontWeight` | `FontWeight` | Read/write | `Normal` | `OneWay` | Values / 取值 `Thin`, `ExtraLight`, `UltraLight`, `Light`, `SemiLight`, `Normal`, `Regular`, `Medium`, `DemiBold`, `SemiBold`, `Bold`, `ExtraBold`, `UltraBold`, `Black`, `Heavy`, `Solid`, `ExtraBlack`, `UltraBlack`. |
+| `Foreground` | `IBrush?` | Read/write | — | `OneWay` | — |
 | `FullWidth` | `bool` | Read/write | `false` | `OneWay` | Whether the control stretches to fill the available width. |
 | `HasInvalidInput` | `bool` | Read-only | — | — | Whether the text currently in the editor fails parsing or validation. |
 | `Indicator` | `Geometry?` | Read/write | `null` | `OneWay` | The geometry for opening the range calendar. |
@@ -48,6 +54,7 @@ Defaults and binding modes come from Avalonia registration, before theme or styl
 | `IsRequired` | `bool` | Read/write | `false` | `OneWay` | Whether the field is presented as required. |
 | `Maximum` | `DateOnly?` | Read/write | `null` | `OneWay` | The latest acceptable endpoint, inclusive. |
 | `Minimum` | `DateOnly?` | Read/write | `null` | `OneWay` | The earliest acceptable endpoint, inclusive. |
+| `Padding` | `Thickness` | Read/write | — | `OneWay` | — |
 | `ParseFormat` | `string?` | Read/write | `null` | `OneWay` | The exact format accepted for pasted or whole-text input. Null or whitespace uses culture-based parsing. |
 | `Prefix` | `object?` | Read/write | `null` | `OneWay` | Optional leading content. |
 | `ShowYearPicker` | `bool` | Read/write | `true` | `OneWay` | Whether to show the year picker. |
@@ -55,6 +62,43 @@ Defaults and binding modes come from Avalonia registration, before theme or styl
 | `Value` | [`AlderDateRange?`](alder-date-range.api.md) | Read/write | `null` | `TwoWay` | The committed inclusive date interval. Partial input is held in the editor until a valid interval is available. |
 | `Variant` | [`InputVariant`](../enums.md#inputvariant) | Read/write | `Primary` | `OneWay` | The visual treatment applied to the control. Values / 取值 `Primary`, `Secondary`. |
 | `VisibleMonths` | `int` | Read/write | `1` | `OneWay` | The number of months shown in the popup calendar, from one to three. |
+
+## Appearance and motion / 外观与动效
+
+Theme source / 主题源码 · [AlderTheme.axaml](../../../src/Alder.Avalonia/Themes/AlderTheme.axaml) · [DatePickers.axaml](../../../src/Alder.Avalonia/Themes/DatePickers.axaml) · [TemporalFields.axaml](../../../src/Alder.Avalonia/Themes/TemporalFields.axaml)
+
+Implementation / 控件实现 · [AlderDateRangePicker.cs](../../../src/Alder.Avalonia/Controls/AlderDateRangePicker.cs)
+
+The declarations below are theme inputs. Selectors identify variants, states, or template parts. Light and Dark show resolvable resource literals. / 下表为主题声明，选择器对应变体、交互状态或模板部件，深浅主题列给出可追溯的资源值。
+
+| Source / 来源 | Scope / 范围 | Property / 属性 | Declaration / 声明 | Light | Dark |
+| --- | --- | --- | --- | --- | --- |
+| [TemporalFields.axaml](../../../src/Alder.Avalonia/Themes/TemporalFields.axaml) | `BasedOn AlderTemporalInputTheme` | `Height` | `36` | — | — |
+| [TemporalFields.axaml](../../../src/Alder.Avalonia/Themes/TemporalFields.axaml) | `BasedOn AlderTemporalInputTheme` | `CornerRadius` | `12` | — | — |
+| [TemporalFields.axaml](../../../src/Alder.Avalonia/Themes/TemporalFields.axaml) | `BasedOn AlderTemporalInputTheme` | `Padding` | `10,0` | — | — |
+| [TemporalFields.axaml](../../../src/Alder.Avalonia/Themes/TemporalFields.axaml) | `BasedOn AlderTemporalInputTheme` | `FontSize` | `14` | — | — |
+| [TemporalFields.axaml](../../../src/Alder.Avalonia/Themes/TemporalFields.axaml) | `BasedOn AlderTemporalInputTheme` | `Background` | `{DynamicResource AlderSurface}` | `White` | `#18181B` |
+| [TemporalFields.axaml](../../../src/Alder.Avalonia/Themes/TemporalFields.axaml) | `BasedOn AlderTemporalInputTheme` | `Foreground` | `{DynamicResource AlderInk}` | `#18181B` | `#FCFCFC` |
+| [TemporalFields.axaml](../../../src/Alder.Avalonia/Themes/TemporalFields.axaml) | `BasedOn AlderTemporalInputTheme` → `^[Variant=Secondary]` | `Background` | `{DynamicResource AlderNeutral}` | `#EBEBEC` | `#27272A` |
+| [TemporalFields.axaml](../../../src/Alder.Avalonia/Themes/TemporalFields.axaml) | `BasedOn AlderTemporalInputTheme` → `^ /template/ Border#FieldSurface` | `BoxShadow` | `{DynamicResource AlderFieldShadow}` | `0 2 4 0 #0A000000, 0 1 2 0 #0F000000, 0 0 1 0 #0F000000` | `0 3 7 0 #52000000, 0 1 4 0 #80303036` |
+| [TemporalFields.axaml](../../../src/Alder.Avalonia/Themes/TemporalFields.axaml) | `BasedOn AlderTemporalInputTheme` → `^ /template/ Border#FieldSurface` | `Transitions` | `BrushTransition Property=Background Duration=0:0:0.15 Easing=0.25,0.1,0.25,1` | — | — |
+| [TemporalFields.axaml](../../../src/Alder.Avalonia/Themes/TemporalFields.axaml) | `BasedOn AlderTemporalInputTheme` → `^[Variant=Secondary] /template/ Border#FieldSurface` | `BoxShadow` | `none` | — | — |
+| [TemporalFields.axaml](../../../src/Alder.Avalonia/Themes/TemporalFields.axaml) | `BasedOn AlderTemporalInputTheme` → `^:pointerover:not(:focus-within):not(:disabled):not(:alder-invalid) /template/ Border#FieldSurface` | `Background` | `{DynamicResource AlderInputHover}` | `#EBF8F8F8` | `#EB1C1C1F` |
+| [TemporalFields.axaml](../../../src/Alder.Avalonia/Themes/TemporalFields.axaml) | `BasedOn AlderTemporalInputTheme` → `^[Variant=Secondary]:pointerover:not(:focus-within):not(:disabled):not(:alder-invalid) /template/ Border#FieldSurface` | `Background` | `{DynamicResource AlderNeutralHover}` | `#E1E1E2` | `#2E2E31` |
+| [TemporalFields.axaml](../../../src/Alder.Avalonia/Themes/TemporalFields.axaml) | `BasedOn AlderTemporalInputTheme` → `^ /template/ alder\|InputFocusRing#FieldRing` | `BoxShadow` | `0 0 0 0 #000485F7` | — | — |
+| [TemporalFields.axaml](../../../src/Alder.Avalonia/Themes/TemporalFields.axaml) | `BasedOn AlderTemporalInputTheme` → `^ /template/ alder\|InputFocusRing#FieldRing` | `Transitions` | `BoxShadowsTransition Property=BoxShadow Duration=0:0:0.15 Easing=0,0,0.2,1` | — | — |
+| [TemporalFields.axaml](../../../src/Alder.Avalonia/Themes/TemporalFields.axaml) | `BasedOn AlderTemporalInputTheme` → `^ /template/ alder\|InputFocusRing#FieldRing.editing` | `BoxShadow` | `{DynamicResource AlderFocusShadow}` | `0 0 0 2 #0485F7` | `0 0 0 2 #0485F7` |
+| [TemporalFields.axaml](../../../src/Alder.Avalonia/Themes/TemporalFields.axaml) | `BasedOn AlderTemporalInputTheme` → `^:alder-invalid /template/ alder\|InputFocusRing#FieldRing` | `BoxShadow` | `{DynamicResource AlderFieldInvalidOutline}` | `0 0 0 1 #FF383C` | `0 0 0 1 #DB3B3E` |
+| [TemporalFields.axaml](../../../src/Alder.Avalonia/Themes/TemporalFields.axaml) | `BasedOn AlderTemporalInputTheme` → `^:alder-invalid /template/ alder\|InputFocusRing#FieldRing.editing` | `BoxShadow` | `{DynamicResource AlderFieldInvalidRing}` | `0 0 0 2 #FF383C` | `0 0 0 2 #DB3B3E` |
+| [TemporalFields.axaml](../../../src/Alder.Avalonia/Themes/TemporalFields.axaml) | `BasedOn AlderTemporalInputTheme` → `^:disabled` | `Opacity` | `0.5` | — | — |
+| [TemporalFields.axaml](../../../src/Alder.Avalonia/Themes/TemporalFields.axaml) | `BasedOn AlderTemporalInputTheme` → `^[(alder\|AlderMotion.Reduced)=True] /template/ Border#FieldSurface,                      ^[(alder\|AlderMotion.Reduced)=True] /template/ alder\|InputFocusRing#FieldRing` | `Transitions` | `{x:Null}` | — | — |
+| [DatePickers.axaml](../../../src/Alder.Avalonia/Themes/DatePickers.axaml) | `Template #FieldSurface` | `Background` | `{TemplateBinding Background}` | — | — |
+| [DatePickers.axaml](../../../src/Alder.Avalonia/Themes/DatePickers.axaml) | `Template #FieldSurface` | `CornerRadius` | `{TemplateBinding CornerRadius}` | — | — |
+| [DatePickers.axaml](../../../src/Alder.Avalonia/Themes/DatePickers.axaml) | `Template #PART_CalendarTrigger` | `Margin` | `6,0,0,0` | — | — |
+| [DatePickers.axaml](../../../src/Alder.Avalonia/Themes/DatePickers.axaml) | `Template #PART_CalendarTrigger` | `Theme` | `{StaticResource AlderDateTriggerTheme}` | — | — |
+| [DatePickers.axaml](../../../src/Alder.Avalonia/Themes/DatePickers.axaml) | `Template #FieldRing` | `CornerRadius` | `{TemplateBinding CornerRadius}` | — | — |
+
+[Render a version-matched preview / 按实际版本构建预览](../appearance.md)
 
 ## Declared methods and constructors / 声明的方法与构造器
 

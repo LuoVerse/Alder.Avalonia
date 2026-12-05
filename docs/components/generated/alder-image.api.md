@@ -34,3 +34,9 @@ Defaults and binding modes come from Avalonia registration, before theme or styl
 | --- | --- | --- | --- | --- | --- |
 | `Source` | `IImage?` | Read/write | `null` | `OneWay` | — |
 | `Stretch` | `Stretch` | Read/write | `Uniform` | `OneWay` | Values / 取值 `None`, `Fill`, `Uniform`, `UniformToFill`. |
+
+## Appearance and motion / 外观与动效
+
+Implementation / 控件实现 · [AlderTemplateControls.cs](../../../src/Alder.Avalonia/Controls/AlderTemplateControls.cs)
+
+[Render a version-matched preview / 按实际版本构建预览](../appearance.md)

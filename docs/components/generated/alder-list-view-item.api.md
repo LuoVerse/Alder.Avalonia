@@ -30,8 +30,6 @@ Related scenarios
 
 [主题](../../guides/theming.zh-CN.md) · [动效](../../guides/motion.zh-CN.md) · [反馈](../../guides/feedback.zh-CN.md) · [MVVM](../../guides/mvvm-integration.zh-CN.md)
 
-Theme source / 主题源码 · [ProDataDisplay.axaml](../../../src/Alder.Avalonia/Themes/ProDataDisplay.axaml)
-
 [Typed templates and page commands](../../guides/template-bindings.md) · [模板类型与页面命令](../../guides/template-bindings.zh-CN.md)
 
 ## Properties / 属性
@@ -41,8 +39,40 @@ Defaults and binding modes come from Avalonia registration, before theme or styl
 | Property / 属性 | Type / 类型 | Access / 访问 | Default / 默认值 | Binding / 绑定 | Notes / 说明 |
 | --- | --- | --- | --- | --- | --- |
 | `Action` | `object?` | Read/write | `null` | `OneWay` | Gets or sets the action. |
+| `Background` | `IBrush?` | Read/write | `null` | `OneWay` | — |
+| `BorderBrush` | `IBrush?` | Read/write | `null` | `OneWay` | — |
+| `BorderThickness` | `Thickness` | Read/write | — | `OneWay` | — |
 | `Content` | `object?` | Read/write | `null` | `OneWay` | — |
 | `ContentTemplate` | `IDataTemplate?` | Read/write | `null` | `OneWay` | The value supplied to `Content`. / 模板的数据类型与传给 `Content` 的对象一致。 |
+| `CornerRadius` | `CornerRadius` | Read/write | — | `OneWay` | — |
 | `Description` | `string?` | Read/write | `null` | `OneWay` | Gets or sets the description. |
+| `FontFamily` | `FontFamily` | Read/write | — | `OneWay` | — |
+| `FontSize` | `double` | Read/write | `12` | `OneWay` | — |
+| `FontWeight` | `FontWeight` | Read/write | `Normal` | `OneWay` | Values / 取值 `Thin`, `ExtraLight`, `UltraLight`, `Light`, `SemiLight`, `Normal`, `Regular`, `Medium`, `DemiBold`, `SemiBold`, `Bold`, `ExtraBold`, `UltraBold`, `Black`, `Heavy`, `Solid`, `ExtraBlack`, `UltraBlack`. |
+| `Foreground` | `IBrush?` | Read/write | — | `OneWay` | — |
 | `Icon` | `object?` | Read/write | `null` | `OneWay` | Gets or sets the icon. |
+| `Padding` | `Thickness` | Read/write | — | `OneWay` | — |
 | `Title` | `string?` | Read/write | `null` | `OneWay` | Gets or sets the title. |
+
+## Appearance and motion / 外观与动效
+
+Theme source / 主题源码 · [AlderTheme.axaml](../../../src/Alder.Avalonia/Themes/AlderTheme.axaml) · [ProDataDisplay.axaml](../../../src/Alder.Avalonia/Themes/ProDataDisplay.axaml)
+
+Implementation / 控件实现 · [AlderListView.cs](../../../src/Alder.Avalonia/Controls/DataDisplay/AlderListView.cs)
+
+The declarations below are theme inputs. Selectors identify variants, states, or template parts. Light and Dark show resolvable resource literals. / 下表为主题声明，选择器对应变体、交互状态或模板部件，深浅主题列给出可追溯的资源值。
+
+| Source / 来源 | Scope / 范围 | Property / 属性 | Declaration / 声明 | Light | Dark |
+| --- | --- | --- | --- | --- | --- |
+| [ProDataDisplay.axaml](../../../src/Alder.Avalonia/Themes/ProDataDisplay.axaml) | `BasedOn AlderProListViewItemTheme` | `Background` | `Transparent` | — | — |
+| [ProDataDisplay.axaml](../../../src/Alder.Avalonia/Themes/ProDataDisplay.axaml) | `BasedOn AlderProListViewItemTheme` | `Padding` | `16,12` | — | — |
+| [ProDataDisplay.axaml](../../../src/Alder.Avalonia/Themes/ProDataDisplay.axaml) | `BasedOn AlderProListViewItemTheme` → `Template #RowSurface` | `Background` | `{TemplateBinding Background}` | — | — |
+| [ProDataDisplay.axaml](../../../src/Alder.Avalonia/Themes/ProDataDisplay.axaml) | `BasedOn AlderProListViewItemTheme` → `Template #RowSurface` | `BorderBrush` | `{DynamicResource AlderSeparator}` | `#E4E4E7` | `#212124` |
+| [ProDataDisplay.axaml](../../../src/Alder.Avalonia/Themes/ProDataDisplay.axaml) | `BasedOn AlderProListViewItemTheme` → `Template #RowSurface` | `BorderThickness` | `0,0,0,1` | — | — |
+| [ProDataDisplay.axaml](../../../src/Alder.Avalonia/Themes/ProDataDisplay.axaml) | `BasedOn AlderProListViewItemTheme` → `Template #RowSurface` | `Padding` | `{TemplateBinding Padding}` | — | — |
+| [ProDataDisplay.axaml](../../../src/Alder.Avalonia/Themes/ProDataDisplay.axaml) | `BasedOn AlderProListViewItemTheme` → `^:pointerover` | `Background` | `{DynamicResource AlderSurfaceSecondary}` | `#EFEFF0` | `#232325` |
+| [ProDataDisplay.axaml](../../../src/Alder.Avalonia/Themes/ProDataDisplay.axaml) | `BasedOn AlderProListViewItemTheme` → `^:selected` | `Background` | `{DynamicResource AlderSurfaceSecondary}` | `#EFEFF0` | `#232325` |
+| [ProDataDisplay.axaml](../../../src/Alder.Avalonia/Themes/ProDataDisplay.axaml) | `BasedOn AlderProListViewItemTheme` → `^:focus-visible /template/ Border#RowSurface` | `Background` | `{DynamicResource AlderNeutralHover}` | `#E1E1E2` | `#2E2E31` |
+| [ProDataDisplay.axaml](../../../src/Alder.Avalonia/Themes/ProDataDisplay.axaml) | `BasedOn AlderProListViewItemTheme` → `^:disabled` | `Opacity` | `.5` | — | — |
+
+[Render a version-matched preview / 按实际版本构建预览](../appearance.md)

@@ -26,23 +26,49 @@ A single native code editor presented as groups of character slots.
 
 [主题](../../guides/theming.zh-CN.md) · [动效](../../guides/motion.zh-CN.md) · [反馈](../../guides/feedback.zh-CN.md) · [MVVM](../../guides/mvvm-integration.zh-CN.md)
 
-Theme source / 主题源码 · [InputOtp.axaml](../../../src/Alder.Avalonia/Themes/InputOtp.axaml)
-
 ## Properties / 属性
 
 Defaults and binding modes come from Avalonia registration, before theme or style setters. A dash indicates no displayed registration value. / 默认值和绑定方向取自属性注册，主题和样式仍可能改变实际值。横线表示未列出注册值。
 
 | Property / 属性 | Type / 类型 | Access / 访问 | Default / 默认值 | Binding / 绑定 | Notes / 说明 |
 | --- | --- | --- | --- | --- | --- |
+| `Background` | `IBrush?` | Read/write | `null` | `OneWay` | — |
+| `BorderBrush` | `IBrush?` | Read/write | `null` | `OneWay` | — |
+| `BorderThickness` | `Thickness` | Read/write | — | `OneWay` | — |
 | `CompletedCommand` | `ICommand?` | Read/write | `null` | `OneWay` | Receives the code when the value first reaches MaxLength. Command argument / 命令参数 `string`. |
+| `CornerRadius` | `CornerRadius` | Read/write | — | `OneWay` | — |
+| `FontFamily` | `FontFamily` | Read/write | — | `OneWay` | — |
+| `FontSize` | `double` | Read/write | `12` | `OneWay` | — |
+| `FontWeight` | `FontWeight` | Read/write | `Normal` | `OneWay` | Values / 取值 `Thin`, `ExtraLight`, `UltraLight`, `Light`, `SemiLight`, `Normal`, `Regular`, `Medium`, `DemiBold`, `SemiBold`, `Bold`, `ExtraBold`, `UltraBold`, `Black`, `Heavy`, `Solid`, `ExtraBlack`, `UltraBlack`. |
+| `Foreground` | `IBrush?` | Read/write | — | `OneWay` | — |
 | `GroupSize` | `int` | Read/write | `3` | `OneWay` | The number of slots between visual group separators. |
 | `IsInvalid` | `bool` | Read/write | `false` | `OneWay` | Whether the control presents its invalid state. |
 | `IsReadOnly` | `bool` | Read/write | `false` | `OneWay` | — |
+| `Padding` | `Thickness` | Read/write | — | `OneWay` | — |
 | `PasteTransformer` | `Func<string, string>?` | Read/write | `null` | `OneWay` | A function that preprocesses clipboard text before the editor filters and inserts it. |
 | `Pattern` | `string?` | Read/write | `null` | `OneWay` | A regular expression matching the whole edited value, including partial codes. |
 | `PlaceholderText` | `string?` | Read/write | `null` | `OneWay` | — |
 | `Text` | `string?` | Read/write | `null` | `TwoWay` | — |
 | `Variant` | [`InputVariant`](../enums.md#inputvariant) | Read/write | `Primary` | `OneWay` | The visual treatment applied to the control. Values / 取值 `Primary`, `Secondary`. |
+
+## Appearance and motion / 外观与动效
+
+Theme source / 主题源码 · [AlderTheme.axaml](../../../src/Alder.Avalonia/Themes/AlderTheme.axaml) · [InputOtp.axaml](../../../src/Alder.Avalonia/Themes/InputOtp.axaml)
+
+Implementation / 控件实现 · [AlderInputOtp.cs](../../../src/Alder.Avalonia/Controls/AlderInputOtp.cs)
+
+The declarations below are theme inputs. Selectors identify variants, states, or template parts. Light and Dark show resolvable resource literals. / 下表为主题声明，选择器对应变体、交互状态或模板部件，深浅主题列给出可追溯的资源值。
+
+| Source / 来源 | Scope / 范围 | Property / 属性 | Declaration / 声明 | Light | Dark |
+| --- | --- | --- | --- | --- | --- |
+| [InputOtp.axaml](../../../src/Alder.Avalonia/Themes/InputOtp.axaml) | Theme / 主题 | `CornerRadius` | `12` | — | — |
+| [InputOtp.axaml](../../../src/Alder.Avalonia/Themes/InputOtp.axaml) | Theme / 主题 | `FontSize` | `18` | — | — |
+| [InputOtp.axaml](../../../src/Alder.Avalonia/Themes/InputOtp.axaml) | Theme / 主题 | `FontWeight` | `SemiBold` | — | — |
+| [InputOtp.axaml](../../../src/Alder.Avalonia/Themes/InputOtp.axaml) | `Template #PART_TextPresenter` | `Opacity` | `0` | — | — |
+| [InputOtp.axaml](../../../src/Alder.Avalonia/Themes/InputOtp.axaml) | `Template #PART_Slots` | `Height` | `40` | — | — |
+| [InputOtp.axaml](../../../src/Alder.Avalonia/Themes/InputOtp.axaml) | `^:disabled` | `Opacity` | `0.5` | — | — |
+
+[Render a version-matched preview / 按实际版本构建预览](../appearance.md)
 
 ## Events / 事件
 

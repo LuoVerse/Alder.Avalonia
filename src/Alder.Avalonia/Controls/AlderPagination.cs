@@ -115,6 +115,7 @@ public sealed class AlderPagination : TemplatedControl
     /// <summary>Whether navigation to the next page is unavailable.</summary>
     public bool IsNextDisabled { get => GetValue(IsNextDisabledProperty); set => SetValue(IsNextDisabledProperty, value); }
     /// <summary>The button variant used for the current page.</summary>
+    /// <remarks>The default Tertiary variant uses the Alder accent tint in the pagination theme.</remarks>
     public ButtonVariant ActivePageVariant { get => GetValue(ActivePageVariantProperty); set => SetValue(ActivePageVariantProperty, value); }
     /// <summary>The alignment of the previous and next page buttons.</summary>
     public HorizontalAlignment NavigationAlignment { get => GetValue(NavigationAlignmentProperty); set => SetValue(NavigationAlignmentProperty, value); }

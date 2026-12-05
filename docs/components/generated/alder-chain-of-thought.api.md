@@ -34,14 +34,56 @@ Defaults and binding modes come from Avalonia registration, before theme or styl
 
 | Property / 属性 | Type / 类型 | Access / 访问 | Default / 默认值 | Binding / 绑定 | Notes / 说明 |
 | --- | --- | --- | --- | --- | --- |
+| `Background` | `IBrush?` | Read/write | `null` | `OneWay` | — |
+| `BorderBrush` | `IBrush?` | Read/write | `null` | `OneWay` | — |
+| `BorderThickness` | `Thickness` | Read/write | — | `OneWay` | — |
 | `Content` | `object?` | Read/write | `null` | `OneWay` | — |
 | `ContentTemplate` | `IDataTemplate?` | Read/write | `null` | `OneWay` | The value supplied to `Content`. / 模板的数据类型与传给 `Content` 的对象一致。 |
+| `CornerRadius` | `CornerRadius` | Read/write | — | `OneWay` | — |
 | `ExpandedIndicatorIcon` | `Geometry?` | Read/write | `null` | `OneWay` | The optional replacement geometry shown in the expanded state. |
+| `FontFamily` | `FontFamily` | Read/write | — | `OneWay` | — |
+| `FontSize` | `double` | Read/write | `12` | `OneWay` | — |
+| `FontWeight` | `FontWeight` | Read/write | `Normal` | `OneWay` | Values / 取值 `Thin`, `ExtraLight`, `UltraLight`, `Light`, `SemiLight`, `Normal`, `Regular`, `Medium`, `DemiBold`, `SemiBold`, `Bold`, `ExtraBold`, `UltraBold`, `Black`, `Heavy`, `Solid`, `ExtraBlack`, `UltraBlack`. |
+| `Foreground` | `IBrush?` | Read/write | — | `OneWay` | — |
 | `Header` | `object?` | Read/write | `null` | `OneWay` | — |
 | `HeaderTemplate` | `IDataTemplate?` | Read/write | `null` | `OneWay` | The value supplied to `Header`. / 模板的数据类型与传给 `Header` 的对象一致。 |
 | `Icon` | `object?` | Read/write | `null` | `OneWay` | An optional geometry or icon control displayed with the content. |
 | `IndicatorIcon` | `Geometry?` | Read/write | `null` | `OneWay` | The geometry shown in the collapsed state. |
 | `IndicatorRotation` | `double` | Read/write | `-180` | `OneWay` | The current rotation applied to the disclosure indicator. |
 | `Key` | `string?` | Read/write | `null` | `OneWay` | The identifier used when a containing group tracks expanded items. |
+| `Padding` | `Thickness` | Read/write | — | `OneWay` | — |
 | `Status` | [`AiRunStatus`](../enums.md#airunstatus) | Read/write | `Pending` | `OneWay` | Overall status of the progress timeline. Values / 取值 `Pending`, `Running`, `Completed`, `Failed`, `Stopped`. |
 | `TriggerTheme` | `ControlTheme?` | Read/write | `null` | `OneWay` | The optional theme applied to the button that toggles the disclosure. |
+
+## Appearance and motion / 外观与动效
+
+Theme source / 主题源码 · [AI.axaml](../../../src/Alder.Avalonia/Themes/AI.axaml) · [AlderTheme.axaml](../../../src/Alder.Avalonia/Themes/AlderTheme.axaml)
+
+Implementation / 控件实现 · [AlderChainOfThought.cs](../../../src/Alder.Avalonia/Controls/AI/AlderChainOfThought.cs)
+
+The declarations below are theme inputs. Selectors identify variants, states, or template parts. Light and Dark show resolvable resource literals. / 下表为主题声明，选择器对应变体、交互状态或模板部件，深浅主题列给出可追溯的资源值。
+
+| Source / 来源 | Scope / 范围 | Property / 属性 | Declaration / 声明 | Light | Dark |
+| --- | --- | --- | --- | --- | --- |
+| [AI.axaml](../../../src/Alder.Avalonia/Themes/AI.axaml) | Theme / 主题 | `Padding` | `0,8,0,0` | — | — |
+| [AI.axaml](../../../src/Alder.Avalonia/Themes/AI.axaml) | `Template #PART_Trigger` | `Margin` | `-8,0,0,0` | — | — |
+| [AI.axaml](../../../src/Alder.Avalonia/Themes/AI.axaml) | `Template #PART_Trigger` | `Theme` | `{TemplateBinding TriggerTheme}` | — | — |
+| [AI.axaml](../../../src/Alder.Avalonia/Themes/AI.axaml) | `Template #PART_Indicator` | `Height` | `11` | — | — |
+| [AI.axaml](../../../src/Alder.Avalonia/Themes/AI.axaml) | `Template #PART_Indicator` | `Theme` | `{StaticResource AlderAiTimelineGlyph}` | — | — |
+| [AI.axaml](../../../src/Alder.Avalonia/Themes/AI.axaml) | `Template #PART_Indicator` | `Width` | `11` | — | — |
+| [AI.axaml](../../../src/Alder.Avalonia/Themes/AI.axaml) | `Template #RunLoader` | `Height` | `16` | — | — |
+| [AI.axaml](../../../src/Alder.Avalonia/Themes/AI.axaml) | `Template #RunLoader` | `Width` | `16` | — | — |
+| [AI.axaml](../../../src/Alder.Avalonia/Themes/AI.axaml) | `Template #CustomRunIcon` | `Height` | `14` | — | — |
+| [AI.axaml](../../../src/Alder.Avalonia/Themes/AI.axaml) | `Template #CustomRunIcon` | `Margin` | `0,0,8,0` | — | — |
+| [AI.axaml](../../../src/Alder.Avalonia/Themes/AI.axaml) | `Template #CustomRunIcon` | `Width` | `14` | — | — |
+| [AI.axaml](../../../src/Alder.Avalonia/Themes/AI.axaml) | `Template #PART_ContentPresenter` | `Padding` | `{TemplateBinding Padding}` | — | — |
+| [AI.axaml](../../../src/Alder.Avalonia/Themes/AI.axaml) | `^ /template/ :is(PathIcon)#PART_Indicator` | `Transitions` | `TransformOperationsTransition Property=RenderTransform Duration=0:0:0.25 Easing=0.4,0,0.2,1` | — | — |
+| [AI.axaml](../../../src/Alder.Avalonia/Themes/AI.axaml) | `^ /template/ Border#TimelineLoaderSlot` | `Width` | `0` | — | — |
+| [AI.axaml](../../../src/Alder.Avalonia/Themes/AI.axaml) | `^ /template/ Border#TimelineLoaderSlot` | `Transitions` | `DoubleTransition Property=Width Duration=0:0:0.15 Easing=0.23,1,0.32,1` | — | — |
+| [AI.axaml](../../../src/Alder.Avalonia/Themes/AI.axaml) | `^ /template/ a\|AlderLoader#RunLoader` | `Opacity` | `0` | — | — |
+| [AI.axaml](../../../src/Alder.Avalonia/Themes/AI.axaml) | `^ /template/ a\|AlderLoader#RunLoader` | `Transitions` | `DoubleTransition Property=Opacity Duration=0:0:0.15 Easing=0.23,1,0.32,1` | — | — |
+| [AI.axaml](../../../src/Alder.Avalonia/Themes/AI.axaml) | `^[Status=Running] /template/ Border#TimelineLoaderSlot` | `Width` | `24` | — | — |
+| [AI.axaml](../../../src/Alder.Avalonia/Themes/AI.axaml) | `^[Status=Running] /template/ a\|AlderLoader#RunLoader` | `Opacity` | `1` | — | — |
+| [AI.axaml](../../../src/Alder.Avalonia/Themes/AI.axaml) | `^[(a\|AlderMotion.Reduced)=True] /template/ :is(PathIcon)#PART_Indicator,                      ^[(a\|AlderMotion.Reduced)=True] /template/ Border#TimelineLoaderSlot,                      ^[(a\|AlderMotion.Reduced)=True] /template/ a\|AlderLoader#RunLoader` | `Transitions` | `{x:Null}` | — | — |
+
+[Render a version-matched preview / 按实际版本构建预览](../appearance.md)

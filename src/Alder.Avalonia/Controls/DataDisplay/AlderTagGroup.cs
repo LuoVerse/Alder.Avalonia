@@ -34,6 +34,8 @@ public sealed class AlderTagGroup : ListBox
     public static readonly StyledProperty<AlderSize> SizeProperty = AlderTag.SizeProperty.AddOwner<AlderTagGroup>();
     /// <summary>Identifies the <see cref="Variant"/> Avalonia property.</summary>
     public static readonly StyledProperty<TagVariant> VariantProperty = AlderTag.VariantProperty.AddOwner<AlderTagGroup>();
+    /// <summary>Identifies the <see cref="Color"/> Avalonia property.</summary>
+    public static readonly StyledProperty<TagColor> ColorProperty = AlderTag.ColorProperty.AddOwner<AlderTagGroup>();
     /// <summary>Identifies the <see cref="IsRemovable"/> Avalonia property.</summary>
     public static readonly StyledProperty<bool> IsRemovableProperty = AlderTag.IsRemovableProperty.AddOwner<AlderTagGroup>();
     /// <summary>Identifies the <see cref="RemoveButtonLabel"/> Avalonia property.</summary>
@@ -64,6 +66,8 @@ public sealed class AlderTagGroup : ListBox
     public AlderSize Size { get => GetValue(SizeProperty); set => SetValue(SizeProperty, value); }
     /// <summary>Gets or sets the surface treatment inherited by tags in the group.</summary>
     public TagVariant Variant { get => GetValue(VariantProperty); set => SetValue(VariantProperty, value); }
+    /// <summary>Gets or sets the color inherited by tags in the group.</summary>
+    public TagColor Color { get => GetValue(ColorProperty); set => SetValue(ColorProperty, value); }
     /// <summary>Gets or sets whether tags offer removal by default.</summary>
     public bool IsRemovable { get => GetValue(IsRemovableProperty); set => SetValue(IsRemovableProperty, value); }
     /// <summary>Gets or sets the accessible name inherited by the remove buttons.</summary>

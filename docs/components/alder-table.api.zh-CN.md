@@ -14,7 +14,7 @@
 <alder:AlderTable Height="240" ItemsSource="{CompiledBinding VisibleRows}"
                   RowKeySelector="{CompiledBinding RowKey}" SelectionMode="Multiple"
                   SelectedKeys="{CompiledBinding SelectedKeys, Mode=TwoWay}">
-  <alder:AlderTableColumn Key="title" Header="Work item" Width="*"
+  <alder:AlderTableColumn Key="title" Header="Work item" Width="Auto"
                          x:DataType="vm:WorkItem" Binding="{CompiledBinding Title}" />
 </alder:AlderTable>
 ~~~
@@ -37,10 +37,14 @@
 
 复核清单中的“已完成”属于业务记录。在列的 `CellTemplate` 中把 `AlderCheckBox.IsChecked` 或 `AlderSwitch.IsChecked` 双向绑定到行模型的布尔字段，从这些字段统计剩余数。表格的 `SelectedKeys` 用于选中记录和批量操作。验收时单独按方向键移动焦点，再用空格或鼠标切换复选框，只有实际修改字段才应改变计数。 [AXAML](../../samples/Alder.Avalonia.Scenarios/Views/EditableGridView.axaml) · [ViewModel](../../samples/Alder.Avalonia.Scenarios/ViewModels/EditableGridViewModel.cs)
 
+使用 `Width="Auto"` 按表头和已测量的行内容调整列宽。表头和普通单元格默认居中，左右各留 6 DIP。每列可单独设置 `MinWidth`、`MaxWidth` 和 `HorizontalContentAlignment`。[列宽与对齐](../guides/data-controls.zh-CN.md#列宽与对齐)
+
+设置固定 `RowHeight` 且内容超出视口时，AlderTable 滚动时会在原位复用行容器。分页数据由宿主通过 `ItemsSource` 提供。
+
 ## 验证
 
 给表格有限高度。检查滚动、隐藏或删除的选中项、排序，以及启用批量操作前如何处理过滤掉的键。
 
 [AXAML](../../samples/Alder.Avalonia.Scenarios/Views/WorkItemsView.axaml) · [ViewModel](../../samples/Alder.Avalonia.Scenarios/ViewModels/WorkItemsViewModel.cs) · [Gallery 示例](../../samples/Alder.Avalonia.Gallery/Views/TableExample.axaml) · [API 源码](../../src/Alder.Avalonia/Controls/DataDisplay/AlderTable.cs)
 
-[完整属性、事件和命令参数](generated/alder-table.api.md)
+[完整属性、事件和命令参数](generated/alder-table.api.md) · [外观与动效](generated/alder-table.api.md#appearance-and-motion--外观与动效)

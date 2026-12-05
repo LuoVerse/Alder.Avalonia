@@ -26,22 +26,29 @@ Displays a culture-aware formatted number with optional inline content.
 
 [主题](../../guides/theming.zh-CN.md) · [动效](../../guides/motion.zh-CN.md) · [反馈](../../guides/feedback.zh-CN.md) · [MVVM](../../guides/mvvm-integration.zh-CN.md)
 
-Theme source / 主题源码 · [FeedbackExtras.axaml](../../../src/Alder.Avalonia/Themes/FeedbackExtras.axaml)
-
 ## Properties / 属性
 
 Defaults and binding modes come from Avalonia registration, before theme or style setters. A dash indicates no displayed registration value. / 默认值和绑定方向取自属性注册，主题和样式仍可能改变实际值。横线表示未列出注册值。
 
 | Property / 属性 | Type / 类型 | Access / 访问 | Default / 默认值 | Binding / 绑定 | Notes / 说明 |
 | --- | --- | --- | --- | --- | --- |
+| `Background` | `IBrush?` | Read/write | `null` | `OneWay` | — |
+| `BorderBrush` | `IBrush?` | Read/write | `null` | `OneWay` | — |
+| `BorderThickness` | `Thickness` | Read/write | — | `OneWay` | — |
+| `CornerRadius` | `CornerRadius` | Read/write | — | `OneWay` | — |
 | `Culture` | `CultureInfo?` | Read/write | `null` | `OneWay` | The formatting culture. Null uses CurrentCulture. |
 | `Currency` | `string?` | Read/write | `null` | `OneWay` | The ISO 4217 currency code. |
+| `FontFamily` | `FontFamily` | Read/write | — | `OneWay` | — |
+| `FontSize` | `double` | Read/write | `12` | `OneWay` | — |
+| `FontWeight` | `FontWeight` | Read/write | `Normal` | `OneWay` | Values / 取值 `Thin`, `ExtraLight`, `UltraLight`, `Light`, `SemiLight`, `Normal`, `Regular`, `Medium`, `DemiBold`, `SemiBold`, `Bold`, `ExtraBold`, `UltraBold`, `Black`, `Heavy`, `Solid`, `ExtraBlack`, `UltraBlack`. |
+| `Foreground` | `IBrush?` | Read/write | — | `OneWay` | — |
 | `FormatOptions` | [`NumberValueFormatOptions?`](number-value-format-options.api.md) | Read/write | `null` | `OneWay` | Overrides individual formatting properties. |
 | `FormattedValue` | `string` | Read-only | — | — | The current formatted value without prefix or suffix content. |
 | `Formatter` | `Func<double, CultureInfo, string>?` | Read/write | `null` | `OneWay` | An optional host-supplied formatter for specialized formats or units. |
 | `MaximumFractionDigits` | `int?` | Read/write | `null` | `OneWay` | The maximum fraction digits, or null to use the style default. |
 | `MinimumFractionDigits` | `int?` | Read/write | `null` | `OneWay` | The minimum fraction digits, or null to use the style default. |
 | `Notation` | [`NumberValueNotation`](../enums.md#numbervaluenotation) | Read/write | `Standard` | `OneWay` | Controls scaling or exponent notation. Values / 取值 `Standard`, `Compact`, `Scientific`, `Engineering`. |
+| `Padding` | `Thickness` | Read/write | — | `OneWay` | — |
 | `Prefix` | `object?` | Read/write | `null` | `OneWay` | Content positioned before the formatted value. |
 | `SignDisplay` | [`NumberValueSignDisplay`](../enums.md#numbervaluesigndisplay) | Read/write | `Auto` | `OneWay` | Controls when to display the sign. Values / 取值 `Auto`, `Always`, `ExceptZero`, `Never`, `Negative`. |
 | `Style` | [`NumberValueStyle`](../enums.md#numbervaluestyle) | Read/write | `Decimal` | `OneWay` | Applies decimal, currency, percentage or unit formatting. Values / 取值 `Decimal`, `Currency`, `Percent`, `Unit`. |
@@ -50,3 +57,17 @@ Defaults and binding modes come from Avalonia registration, before theme or styl
 | `Unit` | `string?` | Read/write | `null` | `OneWay` | The unit identifier, for example degree or kilometer. |
 | `Value` | `double` | Read/write | `0` | `OneWay` | The source number, before formatting. |
 | `ValueTemplate` | `IDataTemplate?` | Read/write | `null` | `OneWay` | A template that receives the formatted value as its data context. |
+
+## Appearance and motion / 外观与动效
+
+Theme source / 主题源码 · [AlderTheme.axaml](../../../src/Alder.Avalonia/Themes/AlderTheme.axaml) · [FeedbackExtras.axaml](../../../src/Alder.Avalonia/Themes/FeedbackExtras.axaml)
+
+Implementation / 控件实现 · [AlderNumberValue.cs](../../../src/Alder.Avalonia/Controls/Feedback/AlderNumberValue.cs)
+
+The declarations below are theme inputs. Selectors identify variants, states, or template parts. Light and Dark show resolvable resource literals. / 下表为主题声明，选择器对应变体、交互状态或模板部件，深浅主题列给出可追溯的资源值。
+
+| Source / 来源 | Scope / 范围 | Property / 属性 | Declaration / 声明 | Light | Dark |
+| --- | --- | --- | --- | --- | --- |
+| [FeedbackExtras.axaml](../../../src/Alder.Avalonia/Themes/FeedbackExtras.axaml) | Theme / 主题 | `Foreground` | `{DynamicResource AlderInk}` | `#18181B` | `#FCFCFC` |
+
+[Render a version-matched preview / 按实际版本构建预览](../appearance.md)

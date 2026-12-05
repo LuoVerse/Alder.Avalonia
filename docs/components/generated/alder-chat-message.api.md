@@ -36,7 +36,55 @@ Defaults and binding modes come from Avalonia registration, before theme or styl
 | --- | --- | --- | --- | --- | --- |
 | `Actions` | `object?` | Read/write | `null` | `OneWay` | Optional actions below the message body. |
 | `Avatar` | `object?` | Read/write | `null` | `OneWay` | Optional leading avatar. |
+| `Background` | `IBrush?` | Read/write | `null` | `OneWay` | — |
+| `BorderBrush` | `IBrush?` | Read/write | `null` | `OneWay` | — |
+| `BorderThickness` | `Thickness` | Read/write | — | `OneWay` | — |
 | `Content` | `object?` | Read/write | `null` | `OneWay` | — |
 | `ContentTemplate` | `IDataTemplate?` | Read/write | `null` | `OneWay` | The value supplied to `Content`. / 模板的数据类型与传给 `Content` 的对象一致。 |
+| `CornerRadius` | `CornerRadius` | Read/write | — | `OneWay` | — |
+| `FontFamily` | `FontFamily` | Read/write | — | `OneWay` | — |
+| `FontSize` | `double` | Read/write | `12` | `OneWay` | — |
+| `FontWeight` | `FontWeight` | Read/write | `Normal` | `OneWay` | Values / 取值 `Thin`, `ExtraLight`, `UltraLight`, `Light`, `SemiLight`, `Normal`, `Regular`, `Medium`, `DemiBold`, `SemiBold`, `Bold`, `ExtraBold`, `UltraBold`, `Black`, `Heavy`, `Solid`, `ExtraBlack`, `UltraBlack`. |
+| `Foreground` | `IBrush?` | Read/write | — | `OneWay` | — |
 | `IsCard` | `bool` | Read/write | `false` | `OneWay` | Displays the assistant response on a card surface. |
 | `IsUser` | `bool` | Read/write | `false` | `OneWay` | Aligns a user bubble to the trailing edge. |
+| `Padding` | `Thickness` | Read/write | — | `OneWay` | — |
+
+## Appearance and motion / 外观与动效
+
+Theme source / 主题源码 · [AI.axaml](../../../src/Alder.Avalonia/Themes/AI.axaml) · [AlderTheme.axaml](../../../src/Alder.Avalonia/Themes/AlderTheme.axaml)
+
+Implementation / 控件实现 · [AlderChatMessage.cs](../../../src/Alder.Avalonia/Controls/AI/AlderChatMessage.cs)
+
+The declarations below are theme inputs. Selectors identify variants, states, or template parts. Light and Dark show resolvable resource literals. / 下表为主题声明，选择器对应变体、交互状态或模板部件，深浅主题列给出可追溯的资源值。
+
+| Source / 来源 | Scope / 范围 | Property / 属性 | Declaration / 声明 | Light | Dark |
+| --- | --- | --- | --- | --- | --- |
+| [AI.axaml](../../../src/Alder.Avalonia/Themes/AI.axaml) | Theme / 主题 | `Foreground` | `{DynamicResource AlderInk}` | `#18181B` | `#FCFCFC` |
+| [AI.axaml](../../../src/Alder.Avalonia/Themes/AI.axaml) | Theme / 主题 | `FontSize` | `14` | — | — |
+| [AI.axaml](../../../src/Alder.Avalonia/Themes/AI.axaml) | `Template #AvatarSlot` | `Background` | `{DynamicResource AlderNeutral}` | `#EBEBEC` | `#27272A` |
+| [AI.axaml](../../../src/Alder.Avalonia/Themes/AI.axaml) | `Template #AvatarSlot` | `CornerRadius` | `16` | — | — |
+| [AI.axaml](../../../src/Alder.Avalonia/Themes/AI.axaml) | `Template #AvatarSlot` | `Height` | `32` | — | — |
+| [AI.axaml](../../../src/Alder.Avalonia/Themes/AI.axaml) | `Template #AvatarSlot` | `Margin` | `0,0,12,0` | — | — |
+| [AI.axaml](../../../src/Alder.Avalonia/Themes/AI.axaml) | `Template #AvatarSlot` | `MinWidth` | `32` | — | — |
+| [AI.axaml](../../../src/Alder.Avalonia/Themes/AI.axaml) | `Template #Avatar` | `FontSize` | `12` | — | — |
+| [AI.axaml](../../../src/Alder.Avalonia/Themes/AI.axaml) | `Template #Avatar` | `FontWeight` | `Medium` | — | — |
+| [AI.axaml](../../../src/Alder.Avalonia/Themes/AI.axaml) | `Template #Bubble` | `CornerRadius` | `16` | — | — |
+| [AI.axaml](../../../src/Alder.Avalonia/Themes/AI.axaml) | `Template #ActionSlot` | `Transitions` | `DoubleTransition Property=Opacity Duration=0:0:0.15` | — | — |
+| [AI.axaml](../../../src/Alder.Avalonia/Themes/AI.axaml) | `^ /template/ Grid#MessageRow` | `Margin` | `0,8` | — | — |
+| [AI.axaml](../../../src/Alder.Avalonia/Themes/AI.axaml) | `^[IsUser=True] /template/ Grid#MessageRow, ^[IsCard=True] /template/ Grid#MessageRow` | `Margin` | `0` | — | — |
+| [AI.axaml](../../../src/Alder.Avalonia/Themes/AI.axaml) | `^[IsUser=True] /template/ Border#Bubble` | `Background` | `{DynamicResource AlderNeutral}` | `#EBEBEC` | `#27272A` |
+| [AI.axaml](../../../src/Alder.Avalonia/Themes/AI.axaml) | `^[IsUser=True] /template/ Border#Bubble` | `Padding` | `16,8` | — | — |
+| [AI.axaml](../../../src/Alder.Avalonia/Themes/AI.axaml) | `^[IsUser=False][IsCard=True] /template/ Border#MessageCard` | `Background` | `{TemplateBinding Background}` | — | — |
+| [AI.axaml](../../../src/Alder.Avalonia/Themes/AI.axaml) | `^[IsUser=False][IsCard=True] /template/ Border#MessageCard` | `BorderBrush` | `{TemplateBinding BorderBrush}` | — | — |
+| [AI.axaml](../../../src/Alder.Avalonia/Themes/AI.axaml) | `^[IsUser=False][IsCard=True] /template/ Border#MessageCard` | `BorderThickness` | `{TemplateBinding BorderThickness}` | — | — |
+| [AI.axaml](../../../src/Alder.Avalonia/Themes/AI.axaml) | `^[IsUser=False][IsCard=True] /template/ Border#MessageCard` | `CornerRadius` | `{TemplateBinding CornerRadius}` | — | — |
+| [AI.axaml](../../../src/Alder.Avalonia/Themes/AI.axaml) | `^[IsUser=False][IsCard=True] /template/ Border#MessageCard` | `BoxShadow` | `{DynamicResource AlderFieldShadow}` | `0 2 4 0 #0A000000, 0 1 2 0 #0F000000, 0 0 1 0 #0F000000` | `0 3 7 0 #52000000, 0 1 4 0 #80303036` |
+| [AI.axaml](../../../src/Alder.Avalonia/Themes/AI.axaml) | `^[IsUser=False][IsCard=True] /template/ Border#MessageCard` | `Padding` | `20,16,20,20` | — | — |
+| [AI.axaml](../../../src/Alder.Avalonia/Themes/AI.axaml) | `^[IsUser=False][IsCard=True]` | `Background` | `{DynamicResource AlderSurface}` | `White` | `#18181B` |
+| [AI.axaml](../../../src/Alder.Avalonia/Themes/AI.axaml) | `^[IsUser=False][IsCard=True]` | `CornerRadius` | `16` | — | — |
+| [AI.axaml](../../../src/Alder.Avalonia/Themes/AI.axaml) | `^ /template/ ContentPresenter#ActionSlot` | `Opacity` | `0.5` | — | — |
+| [AI.axaml](../../../src/Alder.Avalonia/Themes/AI.axaml) | `^:pointerover /template/ ContentPresenter#ActionSlot, ^:focus-within /template/ ContentPresenter#ActionSlot` | `Opacity` | `1` | — | — |
+| [AI.axaml](../../../src/Alder.Avalonia/Themes/AI.axaml) | `^[(a\|AlderMotion.Reduced)=True] /template/ ContentPresenter#ActionSlot` | `Transitions` | `{x:Null}` | — | — |
+
+[Render a version-matched preview / 按实际版本构建预览](../appearance.md)

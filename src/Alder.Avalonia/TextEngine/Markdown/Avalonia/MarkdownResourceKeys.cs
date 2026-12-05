@@ -46,7 +46,10 @@ public static class MarkdownResourceKeys
 /// <summary>Determines how headings, lists and adjacent blocks are laid out.</summary>
 public enum MarkdownTypography
 {
+    /// <summary>Uses the standard Markdown layout.</summary>
     Default,
+    /// <summary>Adapts block spacing for chat messages.</summary>
     Chat,
+    /// <summary>Adapts heading and block spacing for prose.</summary>
     Prose,
 }

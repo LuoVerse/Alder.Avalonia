@@ -36,6 +36,7 @@ Defaults and binding modes come from Avalonia registration, before theme or styl
 
 | Property / 属性 | Type / 类型 | Access / 访问 | Default / 默认值 | Binding / 绑定 | Notes / 说明 |
 | --- | --- | --- | --- | --- | --- |
+| `Background` | `IBrush?` | Read/write | `null` | `OneWay` | — |
 | `Gap` | `double` | Read/write | `12` | `OneWay` | The spacing between items when the stack is expanded. |
 | `HostId` | `string?` | Read-only | — | — | The identifier used to resolve the host within its top level. |
 | `IsExpanded` | `bool` | Read/write | `false` | `OneWay` | Whether notifications are currently shown as an expanded stack. |
@@ -44,6 +45,12 @@ Defaults and binding modes come from Avalonia registration, before theme or styl
 | `SafePadding` | `Thickness` | Read/write | — | `OneWay` | The padding between the notification stack and the host's edges. |
 | `StackScaleFactor` | `double` | Read/write | `0.05` | `OneWay` | The scale change applied at each depth of the collapsed stack. |
 | `ToastWidth` | `double` | Read/write | `460` | `OneWay` | The width reserved for each notification. |
+
+## Appearance and motion / 外观与动效
+
+Implementation / 控件实现 · [ToastHost.cs](../../../src/Alder.Avalonia/Controls/Overlays/ToastHost.cs)
+
+[Render a version-matched preview / 按实际版本构建预览](../appearance.md)
 
 ## Declared methods and constructors / 声明的方法与构造器
 

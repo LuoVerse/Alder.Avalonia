@@ -26,27 +26,34 @@ Displays a calendar for selecting one date or a set of independent dates.
 
 [主题](../../guides/theming.zh-CN.md) · [动效](../../guides/motion.zh-CN.md) · [反馈](../../guides/feedback.zh-CN.md) · [MVVM](../../guides/mvvm-integration.zh-CN.md)
 
-Theme source / 主题源码 · [Calendars.axaml](../../../src/Alder.Avalonia/Themes/Calendars.axaml)
-
 ## Properties / 属性
 
 Defaults and binding modes come from Avalonia registration, before theme or style setters. A dash indicates no displayed registration value. / 默认值和绑定方向取自属性注册，主题和样式仍可能改变实际值。横线表示未列出注册值。
 
 | Property / 属性 | Type / 类型 | Access / 访问 | Default / 默认值 | Binding / 绑定 | Notes / 说明 |
 | --- | --- | --- | --- | --- | --- |
+| `Background` | `IBrush?` | Read/write | `null` | `OneWay` | — |
+| `BorderBrush` | `IBrush?` | Read/write | `null` | `OneWay` | — |
+| `BorderThickness` | `Thickness` | Read/write | — | `OneWay` | — |
+| `CornerRadius` | `CornerRadius` | Read/write | — | `OneWay` | — |
 | `Culture` | `CultureInfo?` | Read/write | `null` | `OneWay` | The culture used to format dates and determine calendar conventions. |
 | `DateIndicator` | `Func<DateOnly, IBrush?>?` | Read/write | `null` | `OneWay` | A function that supplies an optional indicator brush for each date cell. |
 | `DisplayDate` | `DateOnly?` | Read/write | `null` | `TwoWay` | The date that anchors the visible period. Null starts from the calendar's today value. |
 | `DisplayFormat` | `string?` | Read/write | `null` | `OneWay` | The date format used in calendar headings. Null or whitespace uses the default for the current view. |
-| `FirstDayOfWeek` | `DayOfWeek?` | Read/write | `null` | `OneWay` | The first day in the week layout. Null uses the culture's first day. Values / 取值 `Sunday`, `Monday`, `Tuesday`, `Wednesday`, `Thursday`, `Friday`, `Saturday`. |
+| `FirstDayOfWeek` | `DayOfWeek?` | Read/write | `null` | `OneWay` | The first day in the week layout. Null uses the culture's first day. Values / 取值 `Sunday`, `Monday`, `Tuesday`, `Wednesday`, `Thursday`, `Friday`, `Saturday`, `null`. |
 | `FixedWeeks` | `bool` | Read/write | `false` | `OneWay` | Whether month grids reserve space for six weeks. |
 | `FocusedDate` | `DateOnly?` | Read/write | `null` | `TwoWay` | The date that receives calendar keyboard navigation focus. |
+| `FontFamily` | `FontFamily` | Read/write | — | `OneWay` | — |
+| `FontSize` | `double` | Read/write | `12` | `OneWay` | — |
+| `FontWeight` | `FontWeight` | Read/write | `Normal` | `OneWay` | Values / 取值 `Thin`, `ExtraLight`, `UltraLight`, `Light`, `SemiLight`, `Normal`, `Regular`, `Medium`, `DemiBold`, `SemiBold`, `Bold`, `ExtraBold`, `UltraBold`, `Black`, `Heavy`, `Solid`, `ExtraBlack`, `UltraBlack`. |
+| `Foreground` | `IBrush?` | Read/write | — | `OneWay` | — |
 | `IsDateUnavailable` | `Func<DateOnly, bool>?` | Read/write | `null` | `OneWay` | A predicate that returns true for a date that cannot be selected. |
 | `IsInvalid` | `bool` | Read/write | `false` | `OneWay` | Whether the template presents the calendar as invalid. |
 | `IsReadOnly` | `bool` | Read/write | `false` | `OneWay` | Whether the current selection is displayed without permitting edits. |
 | `Maximum` | `DateOnly?` | Read/write | `null` | `OneWay` | The latest user-selectable date, inclusive. |
 | `Minimum` | `DateOnly?` | Read/write | `null` | `OneWay` | The earliest user-selectable date, inclusive. |
 | `NextIcon` | `Geometry?` | Read/write | `null` | `OneWay` | The geometry for moving to the next period. |
+| `Padding` | `Thickness` | Read/write | — | `OneWay` | — |
 | `PreviousIcon` | `Geometry?` | Read/write | `null` | `OneWay` | The geometry for moving to the previous period. |
 | `SelectedDates` | `IReadOnlyList<DateOnly>` | Read/write | — | `TwoWay` | The current list of selected dates in multiple-selection mode. The calendar replaces the list when a date is toggled. |
 | `SelectionMode` | [`AlderCalendarSelection`](../enums.md#aldercalendarselection) | Read/write | `Single` | `OneWay` | Whether the calendar selects a single date or multiple independent dates. Values / 取值 `Single`, `Multiple`. |
@@ -55,6 +62,41 @@ Defaults and binding modes come from Avalonia registration, before theme or styl
 | `Value` | `DateOnly?` | Read/write | `null` | `TwoWay` | The selected date in single-selection mode. Multiple selection is represented by SelectedDates. |
 | `View` | [`AlderCalendarView`](../enums.md#aldercalendarview) | Read/write | `Month` | `OneWay` | The visible month, week, or day layout. Values / 取值 `Month`, `Week`, `Day`. |
 | `VisibleMonths` | `int` | Read/write | `1` | `OneWay` | The number of months in month view, coerced to the range from one to three. |
+
+## Appearance and motion / 外观与动效
+
+Theme source / 主题源码 · [AlderTheme.axaml](../../../src/Alder.Avalonia/Themes/AlderTheme.axaml) · [Calendars.axaml](../../../src/Alder.Avalonia/Themes/Calendars.axaml)
+
+Implementation / 控件实现 · [AlderCalendar.cs](../../../src/Alder.Avalonia/Controls/AlderCalendar.cs)
+
+The declarations below are theme inputs. Selectors identify variants, states, or template parts. Light and Dark show resolvable resource literals. / 下表为主题声明，选择器对应变体、交互状态或模板部件，深浅主题列给出可追溯的资源值。
+
+| Source / 来源 | Scope / 范围 | Property / 属性 | Declaration / 声明 | Light | Dark |
+| --- | --- | --- | --- | --- | --- |
+| [Calendars.axaml](../../../src/Alder.Avalonia/Themes/Calendars.axaml) | `BasedOn AlderCalendarTheme` | `Foreground` | `{DynamicResource AlderInk}` | `#18181B` | `#FCFCFC` |
+| [Calendars.axaml](../../../src/Alder.Avalonia/Themes/Calendars.axaml) | `BasedOn AlderCalendarTheme` → `Template #PART_Heading` | `Theme` | `{StaticResource AlderCalendarHeadingTheme}` | — | — |
+| [Calendars.axaml](../../../src/Alder.Avalonia/Themes/Calendars.axaml) | `BasedOn AlderCalendarTheme` → `Template #PART_HeadingIcon` | `Foreground` | `{DynamicResource AlderSoftInk}` | `#1E63AE` | `#61A8FB` |
+| [Calendars.axaml](../../../src/Alder.Avalonia/Themes/Calendars.axaml) | `BasedOn AlderCalendarTheme` → `Template #PART_HeadingIcon` | `Height` | `8` | — | — |
+| [Calendars.axaml](../../../src/Alder.Avalonia/Themes/Calendars.axaml) | `BasedOn AlderCalendarTheme` → `Template #PART_HeadingIcon` | `Width` | `8` | — | — |
+| [Calendars.axaml](../../../src/Alder.Avalonia/Themes/Calendars.axaml) | `BasedOn AlderCalendarTheme` → `Template #PART_Previous` | `Theme` | `{StaticResource AlderCalendarNavigationTheme}` | — | — |
+| [Calendars.axaml](../../../src/Alder.Avalonia/Themes/Calendars.axaml) | `BasedOn AlderCalendarTheme` → `Template #PART_Next` | `Theme` | `{StaticResource AlderCalendarNavigationTheme}` | — | — |
+| [Calendars.axaml](../../../src/Alder.Avalonia/Themes/Calendars.axaml) | `BasedOn AlderCalendarTheme` → `Template #PART_Months` | `Transitions` | `DoubleTransition Property=Opacity Duration=0:0:0.15 Easing=0,0,0.2,1` | — | — |
+| [Calendars.axaml](../../../src/Alder.Avalonia/Themes/Calendars.axaml) | `BasedOn AlderCalendarTheme` → `Template #PART_Years` | `Background` | `Transparent` | — | — |
+| [Calendars.axaml](../../../src/Alder.Avalonia/Themes/Calendars.axaml) | `BasedOn AlderCalendarTheme` → `Template #PART_Years` | `BorderThickness` | `0` | — | — |
+| [Calendars.axaml](../../../src/Alder.Avalonia/Themes/Calendars.axaml) | `BasedOn AlderCalendarTheme` → `Template #PART_Years` | `Foreground` | `{DynamicResource AlderInk}` | `#18181B` | `#FCFCFC` |
+| [Calendars.axaml](../../../src/Alder.Avalonia/Themes/Calendars.axaml) | `BasedOn AlderCalendarTheme` → `Template #PART_Years` | `Height` | `235` | — | — |
+| [Calendars.axaml](../../../src/Alder.Avalonia/Themes/Calendars.axaml) | `BasedOn AlderCalendarTheme` → `Template #PART_Years` | `Opacity` | `0` | — | — |
+| [Calendars.axaml](../../../src/Alder.Avalonia/Themes/Calendars.axaml) | `BasedOn AlderCalendarTheme` → `Template #PART_Years` | `Padding` | `0` | — | — |
+| [Calendars.axaml](../../../src/Alder.Avalonia/Themes/Calendars.axaml) | `BasedOn AlderCalendarTheme` → `Template #PART_Years` | `Width` | `252` | — | — |
+| [Calendars.axaml](../../../src/Alder.Avalonia/Themes/Calendars.axaml) | `BasedOn AlderCalendarTheme` → `Template #PART_Years` | `Transitions` | `DoubleTransition Property=Opacity Duration=0:0:0.2 Easing=0,0,0.2,1` | — | — |
+| [Calendars.axaml](../../../src/Alder.Avalonia/Themes/Calendars.axaml) | `BasedOn AlderCalendarTheme` → `^ /template/ :is(PathIcon)#PART_HeadingIcon` | `RenderTransform` | `rotate(0deg)` | — | — |
+| [Calendars.axaml](../../../src/Alder.Avalonia/Themes/Calendars.axaml) | `BasedOn AlderCalendarTheme` → `^ /template/ :is(PathIcon)#PART_HeadingIcon` | `Transitions` | `TransformOperationsTransition Property=RenderTransform Duration=0:0:0.15 Easing=0,0,0.2,1` | — | — |
+| [Calendars.axaml](../../../src/Alder.Avalonia/Themes/Calendars.axaml) | `BasedOn AlderCalendarTheme` → `^ /template/ :is(PathIcon)#PART_HeadingIcon.expanded` | `RenderTransform` | `rotate(90deg)` | — | — |
+| [Calendars.axaml](../../../src/Alder.Avalonia/Themes/Calendars.axaml) | `BasedOn AlderCalendarTheme` → `^[(alder\|AlderMotion.Reduced)=True] /template/ :is(PathIcon)#PART_HeadingIcon` | `Transitions` | `{x:Null}` | — | — |
+| [Calendars.axaml](../../../src/Alder.Avalonia/Themes/Calendars.axaml) | `BasedOn AlderCalendarTheme` → `^[(alder\|AlderMotion.Reduced)=True] /template/ WrapPanel#PART_Months, ^[(alder\|AlderMotion.Reduced)=True] /template/ :is(ListBox)#PART_Years` | `Transitions` | `{x:Null}` | — | — |
+| [Calendars.axaml](../../../src/Alder.Avalonia/Themes/Calendars.axaml) | `BasedOn AlderCalendarTheme` → `^:disabled` | `Opacity` | `0.5` | — | — |
+
+[Render a version-matched preview / 按实际版本构建预览](../appearance.md)
 
 ## Events / 事件
 

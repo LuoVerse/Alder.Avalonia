@@ -26,19 +26,56 @@ Edits two channels. Arrow keys adjust the axes and Shift increases the step size
 
 [主题](../../guides/theming.zh-CN.md) · [动效](../../guides/motion.zh-CN.md) · [反馈](../../guides/feedback.zh-CN.md) · [MVVM](../../guides/mvvm-integration.zh-CN.md)
 
-Theme source / 主题源码 · [Colors.axaml](../../../src/Alder.Avalonia/Themes/Colors.axaml)
-
 ## Properties / 属性
 
 Defaults and binding modes come from Avalonia registration, before theme or style setters. A dash indicates no displayed registration value. / 默认值和绑定方向取自属性注册，主题和样式仍可能改变实际值。横线表示未列出注册值。
 
 | Property / 属性 | Type / 类型 | Access / 访问 | Default / 默认值 | Binding / 绑定 | Notes / 说明 |
 | --- | --- | --- | --- | --- | --- |
+| `Background` | `IBrush?` | Read/write | `null` | `OneWay` | — |
+| `BorderBrush` | `IBrush?` | Read/write | `null` | `OneWay` | — |
+| `BorderThickness` | `Thickness` | Read/write | — | `OneWay` | — |
 | `ColorSpace` | [`ColorSpace`](../enums.md#colorspace) | Read/write | `Hsb` | `OneWay` | The color model used to interpret the editable channels. Values / 取值 `Rgb`, `Hsl`, `Hsb`. |
+| `CornerRadius` | `CornerRadius` | Read/write | — | `OneWay` | — |
+| `FontFamily` | `FontFamily` | Read/write | — | `OneWay` | — |
+| `FontSize` | `double` | Read/write | `12` | `OneWay` | — |
+| `FontWeight` | `FontWeight` | Read/write | `Normal` | `OneWay` | Values / 取值 `Thin`, `ExtraLight`, `UltraLight`, `Light`, `SemiLight`, `Normal`, `Regular`, `Medium`, `DemiBold`, `SemiBold`, `Bold`, `ExtraBold`, `UltraBold`, `Black`, `Heavy`, `Solid`, `ExtraBlack`, `UltraBlack`. |
+| `Foreground` | `IBrush?` | Read/write | — | `OneWay` | — |
+| `Padding` | `Thickness` | Read/write | — | `OneWay` | — |
 | `ShowDots` | `bool` | Read/write | `false` | `OneWay` | Whether to draw dots over the color area. |
 | `Value` | [`AlderColorValue`](alder-color-value.api.md) | Read/write | — | `TwoWay` | The color updated by moving in the two-dimensional channel area. |
-| `XChannel` | [`ColorChannel?`](../enums.md#colorchannel) | Read/write | `null` | `OneWay` | The channel varied along the horizontal axis. Values / 取值 `Red`, `Green`, `Blue`, `Hue`, `Saturation`, `Lightness`, `Brightness`, `Alpha`. |
-| `YChannel` | [`ColorChannel?`](../enums.md#colorchannel) | Read/write | `null` | `OneWay` | The channel varied along the vertical axis. Values / 取值 `Red`, `Green`, `Blue`, `Hue`, `Saturation`, `Lightness`, `Brightness`, `Alpha`. |
+| `XChannel` | [`ColorChannel?`](../enums.md#colorchannel) | Read/write | `null` | `OneWay` | The channel varied along the horizontal axis. Values / 取值 `Red`, `Green`, `Blue`, `Hue`, `Saturation`, `Lightness`, `Brightness`, `Alpha`, `null`. |
+| `YChannel` | [`ColorChannel?`](../enums.md#colorchannel) | Read/write | `null` | `OneWay` | The channel varied along the vertical axis. Values / 取值 `Red`, `Green`, `Blue`, `Hue`, `Saturation`, `Lightness`, `Brightness`, `Alpha`, `null`. |
+
+## Appearance and motion / 外观与动效
+
+Theme source / 主题源码 · [AlderTheme.axaml](../../../src/Alder.Avalonia/Themes/AlderTheme.axaml) · [Colors.axaml](../../../src/Alder.Avalonia/Themes/Colors.axaml)
+
+Implementation / 控件实现 · [AlderColorArea.cs](../../../src/Alder.Avalonia/Controls/Colors/AlderColorArea.cs)
+
+The declarations below are theme inputs. Selectors identify variants, states, or template parts. Light and Dark show resolvable resource literals. / 下表为主题声明，选择器对应变体、交互状态或模板部件，深浅主题列给出可追溯的资源值。
+
+| Source / 来源 | Scope / 范围 | Property / 属性 | Declaration / 声明 | Light | Dark |
+| --- | --- | --- | --- | --- | --- |
+| [Colors.axaml](../../../src/Alder.Avalonia/Themes/Colors.axaml) | Theme / 主题 | `Width` | `224` | — | — |
+| [Colors.axaml](../../../src/Alder.Avalonia/Themes/Colors.axaml) | Theme / 主题 | `Height` | `224` | — | — |
+| [Colors.axaml](../../../src/Alder.Avalonia/Themes/Colors.axaml) | Theme / 主题 | `CornerRadius` | `16` | — | — |
+| [Colors.axaml](../../../src/Alder.Avalonia/Themes/Colors.axaml) | Theme / 主题 | `BorderBrush` | `{StaticResource AlderColorInset}` | `#1A000000` | `#1A000000` |
+| [Colors.axaml](../../../src/Alder.Avalonia/Themes/Colors.axaml) | `Template #PART_Thumb` | `Background` | `{TemplateBinding Value, Converter={x:Static alder:AlderColorRendering.ToBrush}}` | — | — |
+| [Colors.axaml](../../../src/Alder.Avalonia/Themes/Colors.axaml) | `Template #PART_Thumb` | `BorderBrush` | `White` | — | — |
+| [Colors.axaml](../../../src/Alder.Avalonia/Themes/Colors.axaml) | `Template #PART_Thumb` | `BorderThickness` | `3` | — | — |
+| [Colors.axaml](../../../src/Alder.Avalonia/Themes/Colors.axaml) | `Template #PART_Thumb` | `BoxShadow` | `{StaticResource AlderColorThumbShadow}` | `0 0 0 1 #1A000000, inset 0 0 0 1 #1A000000` | `0 0 0 1 #1A000000, inset 0 0 0 1 #1A000000` |
+| [Colors.axaml](../../../src/Alder.Avalonia/Themes/Colors.axaml) | `Template #PART_Thumb` | `CornerRadius` | `12` | — | — |
+| [Colors.axaml](../../../src/Alder.Avalonia/Themes/Colors.axaml) | `Template #PART_Thumb` | `Height` | `16` | — | — |
+| [Colors.axaml](../../../src/Alder.Avalonia/Themes/Colors.axaml) | `Template #PART_Thumb` | `Width` | `16` | — | — |
+| [Colors.axaml](../../../src/Alder.Avalonia/Themes/Colors.axaml) | `Template #PART_Thumb` | `Transitions` | `DoubleTransition Property=Width Duration=0:0:0.15 Easing=0,0,0.2,1 · DoubleTransition Property=Height Duration=0:0:0.15 Easing=0,0,0.2,1` | — | — |
+| [Colors.axaml](../../../src/Alder.Avalonia/Themes/Colors.axaml) | `^:color-dragging /template/ Border#PART_Thumb` | `Width` | `20` | — | — |
+| [Colors.axaml](../../../src/Alder.Avalonia/Themes/Colors.axaml) | `^:color-dragging /template/ Border#PART_Thumb` | `Height` | `20` | — | — |
+| [Colors.axaml](../../../src/Alder.Avalonia/Themes/Colors.axaml) | `^:focus-visible /template/ Border#PART_Thumb` | `BorderThickness` | `4` | — | — |
+| [Colors.axaml](../../../src/Alder.Avalonia/Themes/Colors.axaml) | `^[(alder\|AlderMotion.Reduced)=True] /template/ Border#PART_Thumb` | `Transitions` | `{x:Null}` | — | — |
+| [Colors.axaml](../../../src/Alder.Avalonia/Themes/Colors.axaml) | `^:disabled` | `Opacity` | `0.5` | — | — |
+
+[Render a version-matched preview / 按实际版本构建预览](../appearance.md)
 
 ## Events / 事件
 

@@ -9,9 +9,13 @@ namespace Alder.NativeMarkdown.UI.Selection;
 /// <summary>右键菜单的命令。</summary>
 public enum MarkdownMenuCommand
 {
+    /// <summary>复制选中的可见文本。</summary>
     Copy,
+    /// <summary>复制选中的 Markdown 源文本。</summary>
     CopyAsMarkdown,
+    /// <summary>选中当前视图中的全部内容。</summary>
     SelectAll,
+    /// <summary>向宿主发出查找请求。</summary>
     Find,
 }
 

@@ -134,11 +134,7 @@
                     Theme="{StaticResource GallerySidebarScenarioTheme}"
                     Sidebar="{Binding}" Content="{Binding}"
                     CollapsedSidebarWidth="56" IsSidebarOpen="False" ShowToggleButtons="False"
-                    ContentTemplate="{StaticResource NavigationPreviewTitleAndSummary}">
-            <alder:AlderSidebarHost.Resources>
-              <x:Double x:Key="AlderSidebarRailRowSize">40</x:Double>
-            </alder:AlderSidebarHost.Resources>
-          </alder:AlderSidebarHost>
+                    ContentTemplate="{StaticResource NavigationPreviewTitleAndSummary}" />
         </Viewbox>
       </gallery:ExampleCard.Preview>
     </gallery:ExampleCard>

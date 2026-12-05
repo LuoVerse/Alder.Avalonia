@@ -11,7 +11,7 @@ from urllib.parse import quote, unquote, urlsplit
 import xml.etree.ElementTree as ET
 from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 
-from alder_theme_sources import theme_documents
+from alder_theme_sources import appearance_source_digest, declared_appearance_digest, implementation_sources, theme_documents
 
 ROOT = Path(__file__).resolve().parent.parent
 REPOSITORY = "https://github.com/LuoVerse/Alder.Avalonia"
@@ -40,7 +40,20 @@ def git(*args):
 
 def publish(root, destination, revision, package_version=None, archive=None):
     files = {source for pattern in DOC_FILES for source in root.glob(pattern) if source.is_file()}
-    files.update(root / path for path in theme_documents(lambda path: (root / path).read_bytes()))
+    def read(path):
+        return (root / path).read_bytes()
+
+    themes = theme_documents(read)
+    files.update(root / path for path in themes)
+    theme_index = root / "docs/components/themes.md"
+    appearance_digest = declared_appearance_digest(theme_index.read_text(encoding="utf-8")) if theme_index.is_file() else None
+    if not appearance_digest and (root / "docs/components/appearance.md").is_file():
+        raise ValueError("Appearance documentation lacks a source fingerprint. Run python3 tools/generate_component_docs.py.")
+    if appearance_digest:
+        controls = implementation_sources(root)
+        if appearance_source_digest([*themes, *controls], read) != appearance_digest:
+            raise ValueError("Appearance documentation is stale. Run python3 tools/generate_component_docs.py.")
+        files.update(root / path for path in controls)
     pending = list(files)
     version = ET.parse(root / "Directory.Build.props").findtext(".//Version")
     if package_version and version != package_version:
@@ -80,10 +93,13 @@ def publish(root, destination, revision, package_version=None, archive=None):
             contents = contents.replace("\n\n", f"\n\n{description} [Source metadata](docs/source.json)\n\n", 1)
         published[relative] = contents.encode()
 
-    published[Path("docs/source.json")] = (json.dumps({
+    metadata = {
         "commit": revision, "sourceVersion": version, "packageVersion": package_version,
         "releaseTags": f"{REPOSITORY}/tags",
-    }, indent=2) + "\n").encode()
+    }
+    if appearance_digest:
+        metadata["appearanceSha256"] = appearance_digest
+    published[Path("docs/source.json")] = (json.dumps(metadata, indent=2) + "\n").encode()
     for relative, data in published.items():
         target = destination / relative
         target.parent.mkdir(parents=True, exist_ok=True)

@@ -51,6 +51,15 @@ internal sealed class ToastCard : Border
         AutomationProperties.SetLiveSetting(this, options.Variant == ToastVariant.Danger
             ? AutomationLiveSetting.Assertive : AutomationLiveSetting.Polite);
 
+        if (options.Content is WindowNotificationContent notification)
+        {
+            CornerRadius = new CornerRadius(15);
+            Padding = new Thickness(10, 8);
+            notification.Dismiss = () => close(ToastCloseReason.Dismissed);
+            if (!ReferenceEquals(Child, notification)) Child = notification;
+            return;
+        }
+
         var layout = new Grid
         {
             Margin = new Thickness(16, 12), ColumnSpacing = 6, RowSpacing = 8

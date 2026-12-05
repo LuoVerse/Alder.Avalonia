@@ -35,13 +35,22 @@ Defaults and binding modes come from Avalonia registration, before theme or styl
 | `AllowEmpty` | `bool` | Read/write | `false` | `OneWay` | Allows attachment-only prompts. |
 | `AttachCommand` | `ICommand?` | Read/write | `null` | `OneWay` | Opens an application-owned attachment picker. Command argument / 命令参数 `null`. |
 | `Attachments` | `object?` | Read/write | `null` | `OneWay` | Optional attachments, queued prompts or review context. |
+| `Background` | `IBrush?` | Read/write | `null` | `OneWay` | — |
+| `BorderBrush` | `IBrush?` | Read/write | `null` | `OneWay` | — |
+| `BorderThickness` | `Thickness` | Read/write | — | `OneWay` | — |
+| `CornerRadius` | `CornerRadius` | Read/write | — | `OneWay` | — |
 | `EmptyAction` | `object?` | Read/write | `null` | `OneWay` | Optional action, such as voice input, in place of send when the draft is empty. |
 | `FileDropCommand` | `ICommand?` | Read/write | `null` | `OneWay` | Receives an IReadOnlyList<IStorageFile> when files are dropped on the composer. Command argument / 命令参数 `Avalonia.Platform.Storage.IStorageFile[]`. |
+| `FontFamily` | `FontFamily` | Read/write | — | `OneWay` | — |
+| `FontSize` | `double` | Read/write | `12` | `OneWay` | — |
+| `FontWeight` | `FontWeight` | Read/write | `Normal` | `OneWay` | Values / 取值 `Thin`, `ExtraLight`, `UltraLight`, `Light`, `SemiLight`, `Normal`, `Regular`, `Medium`, `DemiBold`, `SemiBold`, `Bold`, `ExtraBold`, `UltraBold`, `Black`, `Heavy`, `Solid`, `ExtraBlack`, `UltraBlack`. |
+| `Foreground` | `IBrush?` | Read/write | — | `OneWay` | — |
 | `IsRunning` | `bool` | Read/write | `false` | `OneWay` | Shows the stop action for an active reply. |
 | `IsSubmitting` | `bool` | Read/write | `false` | `OneWay` | Shows a pending indicator while the submitted draft is being accepted. |
 | `LeadingTools` | `object?` | Read/write | `null` | `OneWay` | Optional leading toolbar next to the attachment action in a multiline composer. |
 | `LockInputOnRun` | `bool` | Read/write | `true` | `OneWay` | Prevents editing while the composer is submitting or generating. |
 | `MaxEditorHeight` | `double` | Read/write | `240` | `OneWay` | Caps the height of the editable area before it scrolls. |
+| `Padding` | `Thickness` | Read/write | — | `OneWay` | — |
 | `Placeholder` | `string?` | Read/write | `null` | `OneWay` | Hint shown when the draft is empty. |
 | `SendCommand` | `ICommand?` | Read/write | `null` | `OneWay` | Receives the draft when the user submits it. Command argument / 命令参数 `Text (string?)`. |
 | `StopCommand` | `ICommand?` | Read/write | `null` | `OneWay` | Stops the active response. Command argument / 命令参数 `null`. |
@@ -50,3 +59,79 @@ Defaults and binding modes come from Avalonia registration, before theme or styl
 | `Tokens` | `IReadOnlyList<string>?` | Read/write | `null` | `OneWay` | Optional mention and slash-command candidates, including their @ or / prefix. |
 | `Tools` | `object?` | Read/write | `null` | `OneWay` | Content alongside the submit button. |
 | `Variant` | [`AiPromptVariant`](../enums.md#aipromptvariant) | Read/write | `Primary` | `OneWay` | Layout and surface used by the composer. Values / 取值 `Primary`, `Secondary`, `Compact`, `Inline`. |
+
+## Appearance and motion / 外观与动效
+
+Theme source / 主题源码 · [AI.axaml](../../../src/Alder.Avalonia/Themes/AI.axaml) · [AlderTheme.axaml](../../../src/Alder.Avalonia/Themes/AlderTheme.axaml)
+
+Implementation / 控件实现 · [AlderPromptInput.cs](../../../src/Alder.Avalonia/Controls/AI/AlderPromptInput.cs)
+
+The declarations below are theme inputs. Selectors identify variants, states, or template parts. Light and Dark show resolvable resource literals. / 下表为主题声明，选择器对应变体、交互状态或模板部件，深浅主题列给出可追溯的资源值。
+
+| Source / 来源 | Scope / 范围 | Property / 属性 | Declaration / 声明 | Light | Dark |
+| --- | --- | --- | --- | --- | --- |
+| [AI.axaml](../../../src/Alder.Avalonia/Themes/AI.axaml) | `BasedOn AlderPromptInputBaseTheme` | `Background` | `{DynamicResource AlderSurface}` | `White` | `#18181B` |
+| [AI.axaml](../../../src/Alder.Avalonia/Themes/AI.axaml) | `BasedOn AlderPromptInputBaseTheme` → `Template #StarterSurface` | `Background` | `{TemplateBinding Background}` | — | — |
+| [AI.axaml](../../../src/Alder.Avalonia/Themes/AI.axaml) | `BasedOn AlderPromptInputBaseTheme` → `Template #StarterSurface` | `BorderThickness` | `{CompiledBinding #Surface.BorderThickness}` | — | — |
+| [AI.axaml](../../../src/Alder.Avalonia/Themes/AI.axaml) | `BasedOn AlderPromptInputBaseTheme` → `Template #StarterSurface` | `CornerRadius` | `{CompiledBinding #Surface.CornerRadius}` | — | — |
+| [AI.axaml](../../../src/Alder.Avalonia/Themes/AI.axaml) | `BasedOn AlderPromptInputBaseTheme` → `Template #Surface` | `Background` | `{TemplateBinding Background}` | — | — |
+| [AI.axaml](../../../src/Alder.Avalonia/Themes/AI.axaml) | `BasedOn AlderPromptInputBaseTheme` → `Template #FileDropHighlight` | `Background` | `{DynamicResource AlderSoft}` | `#260485F7` | `#1F0485F7` |
+| [AI.axaml](../../../src/Alder.Avalonia/Themes/AI.axaml) | `BasedOn AlderPromptInputBaseTheme` → `Template #FileDropHighlight` | `Transitions` | `DoubleTransition Property=Opacity Duration=0:0:0.15` | — | — |
+| [AI.axaml](../../../src/Alder.Avalonia/Themes/AI.axaml) | `BasedOn AlderPromptInputBaseTheme` → `Template #PART_Editor` | `Background` | `Transparent` | — | — |
+| [AI.axaml](../../../src/Alder.Avalonia/Themes/AI.axaml) | `BasedOn AlderPromptInputBaseTheme` → `Template #PART_Editor` | `BorderThickness` | `0` | — | — |
+| [AI.axaml](../../../src/Alder.Avalonia/Themes/AI.axaml) | `BasedOn AlderPromptInputBaseTheme` → `Template #PART_Editor` | `Height` | `NaN` | — | — |
+| [AI.axaml](../../../src/Alder.Avalonia/Themes/AI.axaml) | `BasedOn AlderPromptInputBaseTheme` → `Template #PART_Editor` | `Theme` | `{StaticResource AlderAiPromptEditorTheme}` | — | — |
+| [AI.axaml](../../../src/Alder.Avalonia/Themes/AI.axaml) | `BasedOn AlderPromptInputBaseTheme` → `Template #PART_Highlights` | `Foreground` | `{DynamicResource AlderAccent}` | `#0485F7` | `#0485F7` |
+| [AI.axaml](../../../src/Alder.Avalonia/Themes/AI.axaml) | `BasedOn AlderPromptInputBaseTheme` → `Template #LeadingToolbar` | `Spacing` | `8` | — | — |
+| [AI.axaml](../../../src/Alder.Avalonia/Themes/AI.axaml) | `BasedOn AlderPromptInputBaseTheme` → `Template #StopGlyph` | `Background` | `{DynamicResource AlderOnAccent}` | `#FCFCFC` | `#FCFCFC` |
+| [AI.axaml](../../../src/Alder.Avalonia/Themes/AI.axaml) | `BasedOn AlderPromptInputBaseTheme` → `Template #StopGlyph` | `CornerRadius` | `2` | — | — |
+| [AI.axaml](../../../src/Alder.Avalonia/Themes/AI.axaml) | `BasedOn AlderPromptInputBaseTheme` → `Template #StopGlyph` | `Height` | `10` | — | — |
+| [AI.axaml](../../../src/Alder.Avalonia/Themes/AI.axaml) | `BasedOn AlderPromptInputBaseTheme` → `Template #StopGlyph` | `Width` | `10` | — | — |
+| [AI.axaml](../../../src/Alder.Avalonia/Themes/AI.axaml) | `BasedOn AlderPromptInputBaseTheme` → `Template #Pending` | `Opacity` | `.8` | — | — |
+| [AI.axaml](../../../src/Alder.Avalonia/Themes/AI.axaml) | `BasedOn AlderPromptInputBaseTheme` → `Template #PendingGlyph` | `Foreground` | `{DynamicResource AlderOnAccent}` | `#FCFCFC` | `#FCFCFC` |
+| [AI.axaml](../../../src/Alder.Avalonia/Themes/AI.axaml) | `BasedOn AlderPromptInputBaseTheme` → `Template #PendingGlyph` | `Height` | `16` | — | — |
+| [AI.axaml](../../../src/Alder.Avalonia/Themes/AI.axaml) | `BasedOn AlderPromptInputBaseTheme` → `Template #PendingGlyph` | `Width` | `16` | — | — |
+| [AI.axaml](../../../src/Alder.Avalonia/Themes/AI.axaml) | `BasedOn AlderPromptInputBaseTheme` → `Template #PART_Tokens` | `Background` | `Transparent` | — | — |
+| [AI.axaml](../../../src/Alder.Avalonia/Themes/AI.axaml) | `BasedOn AlderPromptInputBaseTheme` → `Template #PART_Tokens` | `BorderThickness` | `0` | — | — |
+| [AI.axaml](../../../src/Alder.Avalonia/Themes/AI.axaml) | `BasedOn AlderPromptInputBaseTheme` → `Template #PART_Tokens` | `Padding` | `0` | — | — |
+| [AI.axaml](../../../src/Alder.Avalonia/Themes/AI.axaml) | `BasedOn AlderPromptInputBaseTheme` → `Template #PART_Tokens` | `Width` | `216` | — | — |
+| [AI.axaml](../../../src/Alder.Avalonia/Themes/AI.axaml) | `BasedOn AlderPromptInputBaseTheme` → `^ /template/ Border#Inset` | `Padding` | `10` | — | — |
+| [AI.axaml](../../../src/Alder.Avalonia/Themes/AI.axaml) | `BasedOn AlderPromptInputBaseTheme` → `^ /template/ Border#Surface, ^ /template/ Border#FileDropHighlight` | `CornerRadius` | `16` | — | — |
+| [AI.axaml](../../../src/Alder.Avalonia/Themes/AI.axaml) | `BasedOn AlderPromptInputBaseTheme` → `^ /template/ Border#FileDropHighlight` | `Opacity` | `0` | — | — |
+| [AI.axaml](../../../src/Alder.Avalonia/Themes/AI.axaml) | `BasedOn AlderPromptInputBaseTheme` → `^:file-over /template/ Border#FileDropHighlight` | `Opacity` | `1` | — | — |
+| [AI.axaml](../../../src/Alder.Avalonia/Themes/AI.axaml) | `BasedOn AlderPromptInputBaseTheme` → `^[(a\|AlderMotion.Reduced)=True] /template/ Border#FileDropHighlight` | `Transitions` | `{x:Null}` | — | — |
+| [AI.axaml](../../../src/Alder.Avalonia/Themes/AI.axaml) | `BasedOn AlderPromptInputBaseTheme` → `^ /template/ :is(TextBox)#PART_Editor` | `MinHeight` | `38` | — | — |
+| [AI.axaml](../../../src/Alder.Avalonia/Themes/AI.axaml) | `BasedOn AlderPromptInputBaseTheme` → `^:line-layout /template/ Border#Inset` | `Padding` | `6,2` | — | — |
+| [AI.axaml](../../../src/Alder.Avalonia/Themes/AI.axaml) | `BasedOn AlderPromptInputBaseTheme` → `^:line-layout:not(:multiline) /template/ Border#Surface, ^:line-layout:not(:multiline) /template/ Border#FileDropHighlight` | `CornerRadius` | `24` | — | — |
+| [AI.axaml](../../../src/Alder.Avalonia/Themes/AI.axaml) | `BasedOn AlderPromptInputBaseTheme` → `^[Variant=Secondary]` | `Background` | `{DynamicResource AlderNeutral}` | `#EBEBEC` | `#27272A` |
+| [AI.axaml](../../../src/Alder.Avalonia/Themes/AI.axaml) | `BasedOn AlderConversationComposerTheme` → `^ /template/ Border#Inset` | `Padding` | `12,12,12,8` | — | — |
+| [AI.axaml](../../../src/Alder.Avalonia/Themes/AI.axaml) | `BasedOn AlderConversationComposerTheme` → `^ /template/ :is(TextBox)#PART_Editor` | `MinHeight` | `44` | — | — |
+| [AI.axaml](../../../src/Alder.Avalonia/Themes/AI.axaml) | `BasedOn AlderConversationComposerTheme` → `^ /template/ :is(TextBox)#PART_Editor` | `Padding` | `0,0,0,8` | — | — |
+| [AI.axaml](../../../src/Alder.Avalonia/Themes/AI.axaml) | `BasedOn AlderConversationComposerTheme` → `^ /template/ a\|AlderButton#Send, ^ /template/ a\|AlderButton#Stop` | `Height` | `36` | — | — |
+| [AI.axaml](../../../src/Alder.Avalonia/Themes/AI.axaml) | `BasedOn AlderConversationComposerTheme` → `^:compact-width /template/ :is(TextBox)#PART_Editor` | `MinHeight` | `40` | — | — |
+| [AI.axaml](../../../src/Alder.Avalonia/Themes/AI.axaml) | `BasedOn AlderConversationComposerTheme` → `^:compact-width /template/ a\|AlderButton#Send, ^:compact-width /template/ a\|AlderButton#Stop` | `Width` | `40` | — | — |
+| [AI.axaml](../../../src/Alder.Avalonia/Themes/AI.axaml) | `BasedOn AlderConversationComposerTheme` → `^:compact-width /template/ a\|AlderButton#Send, ^:compact-width /template/ a\|AlderButton#Stop` | `Height` | `40` | — | — |
+| [AI.axaml](../../../src/Alder.Avalonia/Themes/AI.axaml) | `BasedOn AlderPromptComposerTheme` → `^ /template/ ContentPresenter#TrailingTools` | `Margin` | `0,0,8,0` | — | — |
+| [AI.axaml](../../../src/Alder.Avalonia/Themes/AI.axaml) | `BasedOn AlderPromptComposerTheme` → `^ /template/ a\|AlderButton#Pending` | `Height` | `36` | — | — |
+| [AI.axaml](../../../src/Alder.Avalonia/Themes/AI.axaml) | `BasedOn AlderPromptComposerTheme` → `^:compact-width /template/ a\|AlderButton#Pending, ^:compact-width /template/ a\|AlderButton#Attach` | `Width` | `40` | — | — |
+| [AI.axaml](../../../src/Alder.Avalonia/Themes/AI.axaml) | `BasedOn AlderPromptComposerTheme` → `^:compact-width /template/ a\|AlderButton#Pending, ^:compact-width /template/ a\|AlderButton#Attach` | `Height` | `40` | — | — |
+| [AI.axaml](../../../src/Alder.Avalonia/Themes/AI.axaml) | `BasedOn AlderPromptComposerTheme` → `^:line-layout /template/ Border#Inset` | `Padding` | `8` | — | — |
+| [AI.axaml](../../../src/Alder.Avalonia/Themes/AI.axaml) | `BasedOn AlderPromptComposerTheme` → `^:line-layout /template/ :is(TextBox)#PART_Editor` | `MinHeight` | `32` | — | — |
+| [AI.axaml](../../../src/Alder.Avalonia/Themes/AI.axaml) | `BasedOn AlderPromptComposerTheme` → `^:line-layout /template/ :is(TextBox)#PART_Editor` | `Padding` | `0,6` | — | — |
+| [AI.axaml](../../../src/Alder.Avalonia/Themes/AI.axaml) | `BasedOn AlderPromptComposerTheme` → `^:line-layout /template/ :is(TextBox)#PART_Editor` | `Margin` | `8,0` | — | — |
+| [AI.axaml](../../../src/Alder.Avalonia/Themes/AI.axaml) | `BasedOn AlderPromptComposerTheme` → `^:line-layout /template/ ContentPresenter#TrailingTools` | `Margin` | `0` | — | — |
+| [AI.axaml](../../../src/Alder.Avalonia/Themes/AI.axaml) | `BasedOn AlderPromptComposerTheme` → `^[Variant=Compact] /template/ a\|AlderButton#Send, ^[Variant=Compact] /template/ a\|AlderButton#Stop,                      ^[Variant=Compact] /template/ a\|AlderButton#Attach, ^[Variant=Compact] /template/ a\|AlderButton#Pending,                      ^:line-layout /template/ a\|AlderButton#Send, ^:line-layout /template/ a\|AlderButton#Stop,                      ^:line-layout /template/ a\|AlderButton#Attach, ^:line-layout /template/ a\|AlderButton#Pending` | `Width` | `32` | — | — |
+| [AI.axaml](../../../src/Alder.Avalonia/Themes/AI.axaml) | `BasedOn AlderPromptComposerTheme` → `^[Variant=Compact] /template/ a\|AlderButton#Send, ^[Variant=Compact] /template/ a\|AlderButton#Stop,                      ^[Variant=Compact] /template/ a\|AlderButton#Attach, ^[Variant=Compact] /template/ a\|AlderButton#Pending,                      ^:line-layout /template/ a\|AlderButton#Send, ^:line-layout /template/ a\|AlderButton#Stop,                      ^:line-layout /template/ a\|AlderButton#Attach, ^:line-layout /template/ a\|AlderButton#Pending` | `Height` | `32` | — | — |
+| [AI.axaml](../../../src/Alder.Avalonia/Themes/AI.axaml) | `BasedOn AlderPromptComposerTheme` → `^.review-composer /template/ a\|AlderButton#Send, ^.review-composer /template/ a\|AlderButton#Stop,                      ^.review-composer /template/ a\|AlderButton#Pending` | `Background` | `{DynamicResource AlderInk}` | `#18181B` | `#FCFCFC` |
+| [AI.axaml](../../../src/Alder.Avalonia/Themes/AI.axaml) | `BasedOn AlderPromptComposerTheme` → `^.review-composer /template/ a\|AlderButton#Send, ^.review-composer /template/ a\|AlderButton#Stop,                      ^.review-composer /template/ a\|AlderButton#Pending` | `Foreground` | `{DynamicResource AlderSurface}` | `White` | `#18181B` |
+| [AI.axaml](../../../src/Alder.Avalonia/Themes/AI.axaml) | `BasedOn AlderPromptComposerTheme` → `^.review-composer /template/ Border#StopGlyph` | `Background` | `{DynamicResource AlderSurface}` | `White` | `#18181B` |
+| [AI.axaml](../../../src/Alder.Avalonia/Themes/AI.axaml) | `BasedOn AlderPromptComposerTheme` → `^.review-composer /template/ a\|AlderLoader#PendingGlyph` | `Foreground` | `{DynamicResource AlderSurface}` | `White` | `#18181B` |
+| [AI.axaml](../../../src/Alder.Avalonia/Themes/AI.axaml) | `BasedOn AlderPromptComposerTheme` → `^.review-composer:line-layout /template/ Border#Inset` | `Padding` | `8,6` | — | — |
+| [AI.axaml](../../../src/Alder.Avalonia/Themes/AI.axaml) | `BasedOn AlderPromptComposerTheme` → `^.starter-composer /template/ a\|SurfaceFill#StarterSurface` | `BoxShadow` | `{DynamicResource AlderPromptStarterShadow}` | `0 2 8 0 #0F000000, 0 -6 12 0 #08000000, 0 14 28 0 #14000000` | `0 10 20 0 #66000000, 0 4 12 0 #883A3A42` |
+| [AI.axaml](../../../src/Alder.Avalonia/Themes/AI.axaml) | `BasedOn AlderPromptComposerTheme` → `^.starter-composer /template/ Border#Surface` | `Background` | `Transparent` | — | — |
+| [AI.axaml](../../../src/Alder.Avalonia/Themes/AI.axaml) | `BasedOn AlderPromptComposerTheme` → `^.starter-composer /template/ Border#Surface` | `BorderThickness` | `1` | — | — |
+| [AI.axaml](../../../src/Alder.Avalonia/Themes/AI.axaml) | `BasedOn AlderPromptComposerTheme` → `^.starter-composer /template/ Border#Surface` | `BorderBrush` | `{DynamicResource AlderPromptStarterEdge}` | `Transparent` | `#08FFFFFF` |
+| [AI.axaml](../../../src/Alder.Avalonia/Themes/AI.axaml) | `BasedOn AlderPromptComposerTheme` → `^.starter-composer /template/ :is(TextBox)#PART_Editor` | `MinHeight` | `64` | — | — |
+| [AI.axaml](../../../src/Alder.Avalonia/Themes/AI.axaml) | `BasedOn AlderPromptComposerTheme` → `^.starter-composer:compact-width /template/ :is(TextBox)#PART_Editor` | `MinHeight` | `60` | — | — |
+
+[Render a version-matched preview / 按实际版本构建预览](../appearance.md)

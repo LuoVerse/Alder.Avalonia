@@ -45,7 +45,7 @@ Defaults and binding modes come from Avalonia registration, before theme or styl
 | `CancelText` | `string?` | Init | — | — | An optional label that replaces the standard cancel action text. |
 | `ContentTemplate` | `IDataTemplate?` | Init | — | — | The data template used to present the overlay content. |
 | `Extent` | `double?` | Init | — | — | Optional width for side drawers or height for top and bottom drawers, in DIPs. |
-| `FlowDirection` | `FlowDirection?` | Init | — | — | An optional override for the content's layout and reading direction. Values / 取值 `LeftToRight`, `RightToLeft`. |
+| `FlowDirection` | `FlowDirection?` | Init | — | — | An optional override for the content's layout and reading direction. Values / 取值 `LeftToRight`, `RightToLeft`, `null`. |
 | `Footer` | `object?` | Init | — | — | Optional content for the overlay footer. |
 | `Icon` | `object?` | Init | — | — | The optional geometry displayed with the content. |
 | `IsDestructive` | `bool` | Init | — | — | Whether the primary action uses destructive emphasis. |

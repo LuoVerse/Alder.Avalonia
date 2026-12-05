@@ -30,8 +30,6 @@ Related scenarios
 
 [主题](../../guides/theming.zh-CN.md) · [动效](../../guides/motion.zh-CN.md) · [反馈](../../guides/feedback.zh-CN.md) · [MVVM](../../guides/mvvm-integration.zh-CN.md)
 
-Theme source / 主题源码 · [Stepper.axaml](../../../src/Alder.Avalonia/Themes/Stepper.axaml)
-
 [Typed templates and page commands](../../guides/template-bindings.md) · [模板类型与页面命令](../../guides/template-bindings.zh-CN.md)
 
 ## Properties / 属性
@@ -40,17 +38,98 @@ Defaults and binding modes come from Avalonia registration, before theme or styl
 
 | Property / 属性 | Type / 类型 | Access / 访问 | Default / 默认值 | Binding / 绑定 | Notes / 说明 |
 | --- | --- | --- | --- | --- | --- |
+| `Background` | `IBrush?` | Read/write | `null` | `OneWay` | — |
+| `BorderBrush` | `IBrush?` | Read/write | `null` | `OneWay` | — |
+| `BorderThickness` | `Thickness` | Read/write | — | `OneWay` | — |
 | `Command` | `ICommand?` | Read/write | `null` | `OneWay` | Command argument / 命令参数 `CommandParameter (object?)`. |
 | `CommandParameter` | `object?` | Read/write | `null` | `OneWay` | — |
 | `Content` | `object?` | Read/write | `null` | `OneWay` | — |
 | `ContentTemplate` | `IDataTemplate?` | Read/write | `null` | `OneWay` | The value supplied to `Content`. / 模板的数据类型与传给 `Content` 的对象一致。 |
+| `CornerRadius` | `CornerRadius` | Read/write | — | `OneWay` | — |
 | `Description` | `string?` | Read/write | `null` | `OneWay` | The optional supporting text displayed with the content. |
+| `FontFamily` | `FontFamily` | Read/write | — | `OneWay` | — |
+| `FontSize` | `double` | Read/write | `12` | `OneWay` | — |
+| `FontWeight` | `FontWeight` | Read/write | `Normal` | `OneWay` | Values / 取值 `Thin`, `ExtraLight`, `UltraLight`, `Light`, `SemiLight`, `Normal`, `Regular`, `Medium`, `DemiBold`, `SemiBold`, `Bold`, `ExtraBold`, `UltraBold`, `Black`, `Heavy`, `Solid`, `ExtraBlack`, `UltraBlack`. |
+| `Foreground` | `IBrush?` | Read/write | — | `OneWay` | — |
 | `Icon` | `object?` | Read/write | `null` | `OneWay` | An optional geometry or icon control displayed with the content. |
 | `IndicatorTemplate` | `IDataTemplate?` | Read/write | `null` | `OneWay` | An optional indicator template whose data is this step, including its current status. |
 | `Number` | `int` | Read-only | — | — | The one-based number displayed for the step. |
+| `Padding` | `Thickness` | Read/write | — | `OneWay` | — |
 | `Status` | [`AlderStepStatus`](../enums.md#alderstepstatus) | Read-only | — | — | The state of the step relative to the active step. Values / 取值 `Inactive`, `Active`, `Complete`. |
 | `Title` | `string?` | Read/write | `null` | `OneWay` | The primary text displayed for the content. |
 | `TrailingContent` | `object?` | Read/write | `null` | `OneWay` | Optional content aligned to the trailing edge of the step title. |
+
+## Appearance and motion / 外观与动效
+
+Theme source / 主题源码 · [AlderTheme.axaml](../../../src/Alder.Avalonia/Themes/AlderTheme.axaml) · [Stepper.axaml](../../../src/Alder.Avalonia/Themes/Stepper.axaml)
+
+Implementation / 控件实现 · [AlderStepper.cs](../../../src/Alder.Avalonia/Controls/Navigation/AlderStepper.cs)
+
+The declarations below are theme inputs. Selectors identify variants, states, or template parts. Light and Dark show resolvable resource literals. / 下表为主题声明，选择器对应变体、交互状态或模板部件，深浅主题列给出可追溯的资源值。
+
+| Source / 来源 | Scope / 范围 | Property / 属性 | Declaration / 声明 | Light | Dark |
+| --- | --- | --- | --- | --- | --- |
+| [Stepper.axaml](../../../src/Alder.Avalonia/Themes/Stepper.axaml) | Theme / 主题 | `FontSize` | `12` | — | — |
+| [Stepper.axaml](../../../src/Alder.Avalonia/Themes/Stepper.axaml) | Theme / 主题 | `Foreground` | `{DynamicResource AlderInk}` | `#18181B` | `#FCFCFC` |
+| [Stepper.axaml](../../../src/Alder.Avalonia/Themes/Stepper.axaml) | Theme / 主题 | `Background` | `Transparent` | — | — |
+| [Stepper.axaml](../../../src/Alder.Avalonia/Themes/Stepper.axaml) | `Template #StepLayout` | `Background` | `{TemplateBinding Background}` | — | — |
+| [Stepper.axaml](../../../src/Alder.Avalonia/Themes/Stepper.axaml) | `Template #LeadingRail` | `Height` | `2` | — | — |
+| [Stepper.axaml](../../../src/Alder.Avalonia/Themes/Stepper.axaml) | `Template #TrailingRail` | `Height` | `2` | — | — |
+| [Stepper.axaml](../../../src/Alder.Avalonia/Themes/Stepper.axaml) | `Template #Indicator` | `BorderBrush` | `{DynamicResource AlderBorder}` | `#DDDEE0` | `#28282C` |
+| [Stepper.axaml](../../../src/Alder.Avalonia/Themes/Stepper.axaml) | `Template #Indicator` | `BorderThickness` | `2` | — | — |
+| [Stepper.axaml](../../../src/Alder.Avalonia/Themes/Stepper.axaml) | `Template #Indicator` | `CornerRadius` | `20` | — | — |
+| [Stepper.axaml](../../../src/Alder.Avalonia/Themes/Stepper.axaml) | `Template #Indicator` | `Height` | `28` | — | — |
+| [Stepper.axaml](../../../src/Alder.Avalonia/Themes/Stepper.axaml) | `Template #Indicator` | `Width` | `28` | — | — |
+| [Stepper.axaml](../../../src/Alder.Avalonia/Themes/Stepper.axaml) | `Template #Number` | `FontWeight` | `SemiBold` | — | — |
+| [Stepper.axaml](../../../src/Alder.Avalonia/Themes/Stepper.axaml) | `Template #Number` | `Foreground` | `{DynamicResource AlderMuted}` | `#71717A` | `#9F9FA9` |
+| [Stepper.axaml](../../../src/Alder.Avalonia/Themes/Stepper.axaml) | `Template #Glyph` | `Foreground` | `{DynamicResource AlderMuted}` | `#71717A` | `#9F9FA9` |
+| [Stepper.axaml](../../../src/Alder.Avalonia/Themes/Stepper.axaml) | `Template #Glyph` | `Height` | `14` | — | — |
+| [Stepper.axaml](../../../src/Alder.Avalonia/Themes/Stepper.axaml) | `Template #Glyph` | `Width` | `14` | — | — |
+| [Stepper.axaml](../../../src/Alder.Avalonia/Themes/Stepper.axaml) | `Template #Dot` | `Background` | `{DynamicResource AlderMuted}` | `#71717A` | `#9F9FA9` |
+| [Stepper.axaml](../../../src/Alder.Avalonia/Themes/Stepper.axaml) | `Template #Dot` | `CornerRadius` | `4` | — | — |
+| [Stepper.axaml](../../../src/Alder.Avalonia/Themes/Stepper.axaml) | `Template #Dot` | `Height` | `7` | — | — |
+| [Stepper.axaml](../../../src/Alder.Avalonia/Themes/Stepper.axaml) | `Template #Dot` | `Width` | `7` | — | — |
+| [Stepper.axaml](../../../src/Alder.Avalonia/Themes/Stepper.axaml) | `Template #Labels` | `Margin` | `3,6,3,0` | — | — |
+| [Stepper.axaml](../../../src/Alder.Avalonia/Themes/Stepper.axaml) | `Template #Copy` | `Spacing` | `2` | — | — |
+| [Stepper.axaml](../../../src/Alder.Avalonia/Themes/Stepper.axaml) | `Template #Title` | `FontWeight` | `Medium` | — | — |
+| [Stepper.axaml](../../../src/Alder.Avalonia/Themes/Stepper.axaml) | `Template #Title` | `Foreground` | `{DynamicResource AlderMuted}` | `#71717A` | `#9F9FA9` |
+| [Stepper.axaml](../../../src/Alder.Avalonia/Themes/Stepper.axaml) | `Template #Description` | `Foreground` | `{DynamicResource AlderMuted}` | `#71717A` | `#9F9FA9` |
+| [Stepper.axaml](../../../src/Alder.Avalonia/Themes/Stepper.axaml) | `Template #TrailingContent` | `Margin` | `8,0,0,0` | — | — |
+| [Stepper.axaml](../../../src/Alder.Avalonia/Themes/Stepper.axaml) | `^:small` | `FontSize` | `11` | — | — |
+| [Stepper.axaml](../../../src/Alder.Avalonia/Themes/Stepper.axaml) | `^:small` → `^ /template/ Border#Indicator` | `Width` | `22` | — | — |
+| [Stepper.axaml](../../../src/Alder.Avalonia/Themes/Stepper.axaml) | `^:small` → `^ /template/ Border#Indicator` | `Height` | `22` | — | — |
+| [Stepper.axaml](../../../src/Alder.Avalonia/Themes/Stepper.axaml) | `^:small` → `^ /template/ alder\|AlderIconPresenter#Glyph` | `Width` | `12` | — | — |
+| [Stepper.axaml](../../../src/Alder.Avalonia/Themes/Stepper.axaml) | `^:small` → `^ /template/ alder\|AlderIconPresenter#Glyph` | `Height` | `12` | — | — |
+| [Stepper.axaml](../../../src/Alder.Avalonia/Themes/Stepper.axaml) | `^:large` | `FontSize` | `14` | — | — |
+| [Stepper.axaml](../../../src/Alder.Avalonia/Themes/Stepper.axaml) | `^:large` → `^ /template/ Border#Indicator` | `Width` | `36` | — | — |
+| [Stepper.axaml](../../../src/Alder.Avalonia/Themes/Stepper.axaml) | `^:large` → `^ /template/ Border#Indicator` | `Height` | `36` | — | — |
+| [Stepper.axaml](../../../src/Alder.Avalonia/Themes/Stepper.axaml) | `^:large` → `^ /template/ alder\|AlderIconPresenter#Glyph` | `Width` | `18` | — | — |
+| [Stepper.axaml](../../../src/Alder.Avalonia/Themes/Stepper.axaml) | `^:large` → `^ /template/ alder\|AlderIconPresenter#Glyph` | `Height` | `18` | — | — |
+| [Stepper.axaml](../../../src/Alder.Avalonia/Themes/Stepper.axaml) | `^:vertical /template/ alder\|AlderStepperRail#TrailingRail` | `Height` | `NaN` | — | — |
+| [Stepper.axaml](../../../src/Alder.Avalonia/Themes/Stepper.axaml) | `^:vertical /template/ alder\|AlderStepperRail#TrailingRail` | `Width` | `2` | — | — |
+| [Stepper.axaml](../../../src/Alder.Avalonia/Themes/Stepper.axaml) | `^:vertical /template/ Grid#Labels` | `Margin` | `10,1,0,16` | — | — |
+| [Stepper.axaml](../../../src/Alder.Avalonia/Themes/Stepper.axaml) | `^:vertical:small /template/ Grid#Labels` | `Margin` | `8,0,0,12` | — | — |
+| [Stepper.axaml](../../../src/Alder.Avalonia/Themes/Stepper.axaml) | `^:vertical:large /template/ Grid#Labels` | `Margin` | `12,1,0,24` | — | — |
+| [Stepper.axaml](../../../src/Alder.Avalonia/Themes/Stepper.axaml) | `^:vertical:last /template/ Grid#Labels` | `Margin` | `10,1,0,0` | — | — |
+| [Stepper.axaml](../../../src/Alder.Avalonia/Themes/Stepper.axaml) | `^[Status=Active] /template/ TextBlock#Title, ^[Status=Complete] /template/ TextBlock#Title` | `Foreground` | `{DynamicResource AlderInk}` | `#18181B` | `#FCFCFC` |
+| [Stepper.axaml](../../../src/Alder.Avalonia/Themes/Stepper.axaml) | `^[Status=Active] /template/ Border#Indicator, ^[Status=Complete] /template/ Border#Indicator` | `BorderBrush` | `{CompiledBinding StepAccent, RelativeSource={RelativeSource AncestorType=alder:AlderStepperStep}}` | — | — |
+| [Stepper.axaml](../../../src/Alder.Avalonia/Themes/Stepper.axaml) | `^[Status=Complete] /template/ Border#Indicator` | `Background` | `{CompiledBinding StepAccent, RelativeSource={RelativeSource AncestorType=alder:AlderStepperStep}}` | — | — |
+| [Stepper.axaml](../../../src/Alder.Avalonia/Themes/Stepper.axaml) | `^[Status=Complete] /template/ Border#Indicator` | `BoxShadow` | `0 1 3 0 #1A000000, 0 1 2 -1 #1A000000` | — | — |
+| [Stepper.axaml](../../../src/Alder.Avalonia/Themes/Stepper.axaml) | `^[Status=Active] /template/ TextBlock#Number` | `Foreground` | `{CompiledBinding StepAccent, RelativeSource={RelativeSource AncestorType=alder:AlderStepperStep}}` | — | — |
+| [Stepper.axaml](../../../src/Alder.Avalonia/Themes/Stepper.axaml) | `^[Status=Active] /template/ alder\|AlderIconPresenter#Glyph` | `Foreground` | `{CompiledBinding StepAccent, RelativeSource={RelativeSource AncestorType=alder:AlderStepperStep}}` | — | — |
+| [Stepper.axaml](../../../src/Alder.Avalonia/Themes/Stepper.axaml) | `^[Status=Complete] /template/ TextBlock#Number` | `Foreground` | `{CompiledBinding StepOnAccent, RelativeSource={RelativeSource AncestorType=alder:AlderStepperStep}}` | — | — |
+| [Stepper.axaml](../../../src/Alder.Avalonia/Themes/Stepper.axaml) | `^[Status=Complete] /template/ alder\|AlderIconPresenter#Glyph` | `Foreground` | `{CompiledBinding StepOnAccent, RelativeSource={RelativeSource AncestorType=alder:AlderStepperStep}}` | — | — |
+| [Stepper.axaml](../../../src/Alder.Avalonia/Themes/Stepper.axaml) | `^[Status=Active] /template/ Border#Dot` | `Background` | `{CompiledBinding StepAccent, RelativeSource={RelativeSource AncestorType=alder:AlderStepperStep}}` | — | — |
+| [Stepper.axaml](../../../src/Alder.Avalonia/Themes/Stepper.axaml) | `^[Status=Complete] /template/ Border#Dot` | `Background` | `{CompiledBinding StepOnAccent, RelativeSource={RelativeSource AncestorType=alder:AlderStepperStep}}` | — | — |
+| [Stepper.axaml](../../../src/Alder.Avalonia/Themes/Stepper.axaml) | `^:focus-visible:not(:display-only):not(:disabled) /template/ Border#Indicator` | `Background` | `{DynamicResource AlderNeutralHover}` | `#E1E1E2` | `#2E2E31` |
+| [Stepper.axaml](../../../src/Alder.Avalonia/Themes/Stepper.axaml) | `^[Status=Active]:focus-visible:not(:display-only):not(:disabled) /template/ Border#Indicator` | `Background` | `{DynamicResource AlderSoftHover}` | `#330485F7` | `#290485F7` |
+| [Stepper.axaml](../../../src/Alder.Avalonia/Themes/Stepper.axaml) | `^[Status=Complete]:focus-visible:not(:display-only):not(:disabled) /template/ Border#Indicator` | `Background` | `{DynamicResource AlderAccentHover}` | `#3592F9` | `#3592F9` |
+| [Stepper.axaml](../../../src/Alder.Avalonia/Themes/Stepper.axaml) | `^:pointerover:not(:display-only) /template/ TextBlock#Title, ^:focus-visible:not(:display-only) /template/ TextBlock#Title` | `Foreground` | `{DynamicResource AlderInk}` | `#18181B` | `#FCFCFC` |
+| [Stepper.axaml](../../../src/Alder.Avalonia/Themes/Stepper.axaml) | `^:disabled /template/ Grid#StepLayout` | `Opacity` | `0.5` | — | — |
+| [Stepper.axaml](../../../src/Alder.Avalonia/Themes/Stepper.axaml) | `^[(alder\|AlderMotion.Reduced)=False] /template/ alder\|AlderStepperRail#LeadingRail,                      ^[(alder\|AlderMotion.Reduced)=False] /template/ alder\|AlderStepperRail#TrailingRail` | `Transitions` | `DoubleTransition Property=Progress Duration=0:0:0.3 Easing=0.25,0.1,0.25,1` | — | — |
+| [Stepper.axaml](../../../src/Alder.Avalonia/Themes/Stepper.axaml) | `^[(alder\|AlderMotion.Reduced)=False] /template/ TextBlock#Title` | `Transitions` | `BrushTransition Property=Foreground Duration=0:0:0.3` | — | — |
+
+[Render a version-matched preview / 按实际版本构建预览](../appearance.md)
 
 ## Events / 事件
 

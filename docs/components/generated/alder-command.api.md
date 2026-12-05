@@ -26,8 +26,6 @@ A searchable command palette that can be embedded or shown in a DialogHost.
 
 [主题](../../guides/theming.zh-CN.md) · [动效](../../guides/motion.zh-CN.md) · [反馈](../../guides/feedback.zh-CN.md) · [MVVM](../../guides/mvvm-integration.zh-CN.md)
 
-Theme source / 主题源码 · [AlderTheme.axaml](../../../src/Alder.Avalonia/Themes/AlderTheme.axaml) · [Command.axaml](../../../src/Alder.Avalonia/Themes/Command.axaml)
-
 ## Properties / 属性
 
 Defaults and binding modes come from Avalonia registration, before theme or style setters. A dash indicates no displayed registration value. / 默认值和绑定方向取自属性注册，主题和样式仍可能改变实际值。横线表示未列出注册值。
@@ -35,17 +33,67 @@ Defaults and binding modes come from Avalonia registration, before theme or styl
 | Property / 属性 | Type / 类型 | Access / 访问 | Default / 默认值 | Binding / 绑定 | Notes / 说明 |
 | --- | --- | --- | --- | --- | --- |
 | `ActiveItem` | [`AlderCommandItem?`](alder-command-item.api.md) | Read-only | — | — | The enabled item targeted by keyboard navigation. |
+| `Background` | `IBrush?` | Read/write | `null` | `OneWay` | — |
+| `BorderBrush` | `IBrush?` | Read/write | `null` | `OneWay` | — |
+| `BorderThickness` | `Thickness` | Read/write | — | `OneWay` | — |
+| `CornerRadius` | `CornerRadius` | Read/write | — | `OneWay` | — |
 | `EmptyContent` | `object?` | Read/write | `null` | `OneWay` | The content displayed when no command matches the current query. |
 | `Filter` | [`Func<AlderCommandItem, string, bool>?`](alder-command-item.api.md) | Read/write | `null` | `OneWay` | A predicate that decides whether a command item matches the current query. |
+| `FontFamily` | `FontFamily` | Read/write | — | `OneWay` | — |
+| `FontSize` | `double` | Read/write | `12` | `OneWay` | — |
+| `FontWeight` | `FontWeight` | Read/write | `Normal` | `OneWay` | Values / 取值 `Thin`, `ExtraLight`, `UltraLight`, `Light`, `SemiLight`, `Normal`, `Regular`, `Medium`, `DemiBold`, `SemiBold`, `Bold`, `ExtraBold`, `UltraBold`, `Black`, `Heavy`, `Solid`, `ExtraBlack`, `UltraBlack`. |
 | `Footer` | `object?` | Read/write | `null` | `OneWay` | The optional content displayed in the footer. |
+| `Foreground` | `IBrush?` | Read/write | — | `OneWay` | — |
 | `Groups` | [`IReadOnlyList<AlderCommandGroup>`](alder-command-group.api.md) | Read/write | — | `OneWay` | The root groups and items shown by the command palette. |
 | `Header` | `object?` | Read/write | `null` | `OneWay` | The optional content displayed in the header. |
+| `Padding` | `Thickness` | Read/write | — | `OneWay` | — |
 | `Placeholder` | `string?` | Read/write | `null` | `OneWay` | The text displayed when no user input has been entered. |
 | `PreviewTemplate` | `IDataTemplate?` | Read/write | `null` | `OneWay` | Displays a preview of the active action next to the results. |
 | `Query` | `string?` | Read/write | `null` | `TwoWay` | The search text used to filter the current level of command items. |
 | `SearchFooter` | `object?` | Read/write | `null` | `OneWay` | Optional content between the search row and the results, such as search filters. |
 | `ShowDismissButton` | `bool` | Read/write | `true` | `OneWay` | Whether to show the palette's close button. |
 | `Size` | [`AlderSize`](../enums.md#aldersize) | Read/write | `Medium` | `OneWay` | The size preset used for the control. Values / 取值 `Small`, `Medium`, `Large`. |
+
+## Appearance and motion / 外观与动效
+
+Theme source / 主题源码 · [AlderTheme.axaml](../../../src/Alder.Avalonia/Themes/AlderTheme.axaml) · [Command.axaml](../../../src/Alder.Avalonia/Themes/Command.axaml)
+
+Implementation / 控件实现 · [AlderCommand.cs](../../../src/Alder.Avalonia/Controls/AlderCommand.cs)
+
+The declarations below are theme inputs. Selectors identify variants, states, or template parts. Light and Dark show resolvable resource literals. / 下表为主题声明，选择器对应变体、交互状态或模板部件，深浅主题列给出可追溯的资源值。
+
+| Source / 来源 | Scope / 范围 | Property / 属性 | Declaration / 声明 | Light | Dark |
+| --- | --- | --- | --- | --- | --- |
+| [AlderTheme.axaml](../../../src/Alder.Avalonia/Themes/AlderTheme.axaml) | `alder\|AlderCommand[Size=Small] alder\|AlderPathIcon#PageChevron` | `RenderTransform` | `scale(0.8571428571)` | — | — |
+| [Command.axaml](../../../src/Alder.Avalonia/Themes/Command.axaml) | Theme / 主题 | `Background` | `{DynamicResource AlderSurface}` | `White` | `#18181B` |
+| [Command.axaml](../../../src/Alder.Avalonia/Themes/Command.axaml) | Theme / 主题 | `Foreground` | `{DynamicResource AlderInk}` | `#18181B` | `#FCFCFC` |
+| [Command.axaml](../../../src/Alder.Avalonia/Themes/Command.axaml) | Theme / 主题 | `BorderBrush` | `{DynamicResource AlderBorder}` | `#DDDEE0` | `#28282C` |
+| [Command.axaml](../../../src/Alder.Avalonia/Themes/Command.axaml) | Theme / 主题 | `BorderThickness` | `0` | — | — |
+| [Command.axaml](../../../src/Alder.Avalonia/Themes/Command.axaml) | Theme / 主题 | `CornerRadius` | `16` | — | — |
+| [Command.axaml](../../../src/Alder.Avalonia/Themes/Command.axaml) | `Template #PART_Back` | `Height` | `24` | — | — |
+| [Command.axaml](../../../src/Alder.Avalonia/Themes/Command.axaml) | `Template #PART_Back` | `MinHeight` | `24` | — | — |
+| [Command.axaml](../../../src/Alder.Avalonia/Themes/Command.axaml) | `Template #PART_Back` | `MinWidth` | `24` | — | — |
+| [Command.axaml](../../../src/Alder.Avalonia/Themes/Command.axaml) | `Template #PART_Back` | `Width` | `24` | — | — |
+| [Command.axaml](../../../src/Alder.Avalonia/Themes/Command.axaml) | `Template #PART_Search` | `Theme` | `{StaticResource AlderCommandSearchTheme}` | — | — |
+| [Command.axaml](../../../src/Alder.Avalonia/Themes/Command.axaml) | `Template #PART_Dismiss` | `Background` | `{DynamicResource AlderNeutral}` | `#EBEBEC` | `#27272A` |
+| [Command.axaml](../../../src/Alder.Avalonia/Themes/Command.axaml) | `Template #PART_Dismiss` | `CornerRadius` | `8` | — | — |
+| [Command.axaml](../../../src/Alder.Avalonia/Themes/Command.axaml) | `Template #PART_Dismiss` | `FontSize` | `12` | — | — |
+| [Command.axaml](../../../src/Alder.Avalonia/Themes/Command.axaml) | `Template #PART_Dismiss` | `FontWeight` | `Normal` | — | — |
+| [Command.axaml](../../../src/Alder.Avalonia/Themes/Command.axaml) | `Template #PART_Dismiss` | `Foreground` | `{DynamicResource AlderMuted}` | `#71717A` | `#9F9FA9` |
+| [Command.axaml](../../../src/Alder.Avalonia/Themes/Command.axaml) | `Template #PART_Dismiss` | `Height` | `24` | — | — |
+| [Command.axaml](../../../src/Alder.Avalonia/Themes/Command.axaml) | `Template #PART_Dismiss` | `Margin` | `12,0,16,0` | — | — |
+| [Command.axaml](../../../src/Alder.Avalonia/Themes/Command.axaml) | `Template #PART_Dismiss` | `MinHeight` | `24` | — | — |
+| [Command.axaml](../../../src/Alder.Avalonia/Themes/Command.axaml) | `Template #PART_Dismiss` | `Padding` | `8,0` | — | — |
+| [Command.axaml](../../../src/Alder.Avalonia/Themes/Command.axaml) | `Template #PART_Dismiss` | `Theme` | `{StaticResource AlderButtonTheme}` | — | — |
+| [Command.axaml](../../../src/Alder.Avalonia/Themes/Command.axaml) | `Template #PART_Results` | `Background` | `Transparent` | — | — |
+| [Command.axaml](../../../src/Alder.Avalonia/Themes/Command.axaml) | `Template #PART_Results` | `BorderThickness` | `0` | — | — |
+| [Command.axaml](../../../src/Alder.Avalonia/Themes/Command.axaml) | `Template #PART_Results` | `Padding` | `6` | — | — |
+| [Command.axaml](../../../src/Alder.Avalonia/Themes/Command.axaml) | `Template #PageChevron` | `Foreground` | `{DynamicResource AlderMuted}` | `#71717A` | `#9F9FA9` |
+| [Command.axaml](../../../src/Alder.Avalonia/Themes/Command.axaml) | `Template #PageChevron` | `Height` | `14` | — | — |
+| [Command.axaml](../../../src/Alder.Avalonia/Themes/Command.axaml) | `Template #PageChevron` | `Margin` | `10,0,0,0` | — | — |
+| [Command.axaml](../../../src/Alder.Avalonia/Themes/Command.axaml) | `Template #PageChevron` | `Width` | `14` | — | — |
+
+[Render a version-matched preview / 按实际版本构建预览](../appearance.md)
 
 ## Events / 事件
 

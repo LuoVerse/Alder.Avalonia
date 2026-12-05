@@ -36,9 +36,21 @@ Defaults and binding modes come from Avalonia registration, before theme or styl
 
 | Property / 属性 | Type / 类型 | Access / 访问 | Default / 默认值 | Binding / 绑定 | Notes / 说明 |
 | --- | --- | --- | --- | --- | --- |
+| `Background` | `IBrush?` | Read/write | `null` | `OneWay` | — |
 | `CodeBackground` | `IBrush?` | Read/write | `null` | `OneWay` | The background brush applied to inline code presentation. |
 | `CodeCornerRadius` | `CornerRadius` | Read/write | — | `OneWay` | The corner radius of the inline code background. |
 | `Color` | [`TypographyColor`](../enums.md#typographycolor) | Read/write | `Default` | `OneWay` | The color applied to the control. Values / 取值 `Default`, `Muted`. |
+| `FontFamily` | `FontFamily` | Read/write | — | `OneWay` | — |
+| `FontSize` | `double` | Read/write | `12` | `OneWay` | — |
+| `FontWeight` | `FontWeight` | Read/write | `Normal` | `OneWay` | Values / 取值 `Thin`, `ExtraLight`, `UltraLight`, `Light`, `SemiLight`, `Normal`, `Regular`, `Medium`, `DemiBold`, `SemiBold`, `Bold`, `ExtraBold`, `UltraBold`, `Black`, `Heavy`, `Solid`, `ExtraBlack`, `UltraBlack`. |
+| `Foreground` | `IBrush?` | Read/write | — | `OneWay` | — |
+| `Padding` | `Thickness` | Read/write | — | `OneWay` | — |
 | `Text` | `string?` | Read/write | `null` | `OneWay` | — |
 | `Truncate` | `bool` | Read/write | `false` | `OneWay` | Whether overflowing text is trimmed. |
 | `Type` | [`TypographyType`](../enums.md#typographytype) | Read/write | `Code` | `OneWay` | The typography style used for this content. Values / 取值 `Body`, `H1`, `H2`, `H3`, `H4`, `H5`, `H6`, `BodySmall`, `BodyExtraSmall`, `Code`. |
+
+## Appearance and motion / 外观与动效
+
+Implementation / 控件实现 · [AlderTypography.cs](../../../src/Alder.Avalonia/Controls/Typography/AlderTypography.cs)
+
+[Render a version-matched preview / 按实际版本构建预览](../appearance.md)

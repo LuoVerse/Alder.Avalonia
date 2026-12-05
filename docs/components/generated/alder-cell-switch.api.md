@@ -26,8 +26,6 @@ A switch whose entire settings row toggles the value. Content supplies the label
 
 [主题](../../guides/theming.zh-CN.md) · [动效](../../guides/motion.zh-CN.md) · [反馈](../../guides/feedback.zh-CN.md) · [MVVM](../../guides/mvvm-integration.zh-CN.md)
 
-Theme source / 主题源码 · [Cells.axaml](../../../src/Alder.Avalonia/Themes/Cells.axaml)
-
 [Typed templates and page commands](../../guides/template-bindings.md) · [模板类型与页面命令](../../guides/template-bindings.zh-CN.md)
 
 ## Properties / 属性
@@ -36,14 +34,75 @@ Defaults and binding modes come from Avalonia registration, before theme or styl
 
 | Property / 属性 | Type / 类型 | Access / 访问 | Default / 默认值 | Binding / 绑定 | Notes / 说明 |
 | --- | --- | --- | --- | --- | --- |
+| `Background` | `IBrush?` | Read/write | `null` | `OneWay` | — |
+| `BorderBrush` | `IBrush?` | Read/write | `null` | `OneWay` | — |
+| `BorderThickness` | `Thickness` | Read/write | — | `OneWay` | — |
 | `BoxShadow` | `BoxShadows` | Read/write | — | `OneWay` | The shadow drawn outside the settings row. |
 | `Command` | `ICommand?` | Read/write | `null` | `OneWay` | Command argument / 命令参数 `CommandParameter (object?)`. |
 | `CommandParameter` | `object?` | Read/write | `null` | `OneWay` | — |
 | `Content` | `object?` | Read/write | `null` | `OneWay` | — |
 | `ContentTemplate` | `IDataTemplate?` | Read/write | `null` | `OneWay` | The value supplied to `Content`. / 模板的数据类型与传给 `Content` 的对象一致。 |
+| `CornerRadius` | `CornerRadius` | Read/write | — | `OneWay` | — |
 | `Description` | `string?` | Read/write | `null` | `OneWay` | Optional supporting text underneath the label. |
+| `FontFamily` | `FontFamily` | Read/write | — | `OneWay` | — |
+| `FontSize` | `double` | Read/write | `12` | `OneWay` | — |
+| `FontWeight` | `FontWeight` | Read/write | `Normal` | `OneWay` | Values / 取值 `Thin`, `ExtraLight`, `UltraLight`, `Light`, `SemiLight`, `Normal`, `Regular`, `Medium`, `DemiBold`, `SemiBold`, `Bold`, `ExtraBold`, `UltraBold`, `Black`, `Heavy`, `Solid`, `ExtraBlack`, `UltraBlack`. |
+| `Foreground` | `IBrush?` | Read/write | — | `OneWay` | — |
 | `IsChecked` | `bool?` | Read/write | `false` | `TwoWay` | — |
+| `Padding` | `Thickness` | Read/write | — | `OneWay` | — |
 | `Variant` | [`InputVariant`](../enums.md#inputvariant) | Read/write | `Primary` | `OneWay` | The visual treatment of the row. Values / 取值 `Primary`, `Secondary`. |
+
+## Appearance and motion / 外观与动效
+
+Theme source / 主题源码 · [AlderTheme.axaml](../../../src/Alder.Avalonia/Themes/AlderTheme.axaml) · [Cells.axaml](../../../src/Alder.Avalonia/Themes/Cells.axaml)
+
+Implementation / 控件实现 · [AlderCellSwitch.cs](../../../src/Alder.Avalonia/Controls/Forms/AlderCellSwitch.cs)
+
+The declarations below are theme inputs. Selectors identify variants, states, or template parts. Light and Dark show resolvable resource literals. / 下表为主题声明，选择器对应变体、交互状态或模板部件，深浅主题列给出可追溯的资源值。
+
+| Source / 来源 | Scope / 范围 | Property / 属性 | Declaration / 声明 | Light | Dark |
+| --- | --- | --- | --- | --- | --- |
+| [Cells.axaml](../../../src/Alder.Avalonia/Themes/Cells.axaml) | Theme / 主题 | `MinHeight` | `36` | — | — |
+| [Cells.axaml](../../../src/Alder.Avalonia/Themes/Cells.axaml) | Theme / 主题 | `Padding` | `12,8` | — | — |
+| [Cells.axaml](../../../src/Alder.Avalonia/Themes/Cells.axaml) | Theme / 主题 | `CornerRadius` | `12` | — | — |
+| [Cells.axaml](../../../src/Alder.Avalonia/Themes/Cells.axaml) | Theme / 主题 | `Background` | `{DynamicResource AlderSurface}` | `White` | `#18181B` |
+| [Cells.axaml](../../../src/Alder.Avalonia/Themes/Cells.axaml) | Theme / 主题 | `BoxShadow` | `{DynamicResource AlderCellShadow}` | `0 2 4 0 #0A000000, 0 1 2 0 #0F000000, 0 0 1 0 #0F000000` | `0 3 7 0 #52000000, 0 1 4 0 #80303036` |
+| [Cells.axaml](../../../src/Alder.Avalonia/Themes/Cells.axaml) | Theme / 主题 | `Foreground` | `{DynamicResource AlderInk}` | `#18181B` | `#FCFCFC` |
+| [Cells.axaml](../../../src/Alder.Avalonia/Themes/Cells.axaml) | Theme / 主题 | `FontWeight` | `Medium` | — | — |
+| [Cells.axaml](../../../src/Alder.Avalonia/Themes/Cells.axaml) | Theme / 主题 | `FontSize` | `14` | — | — |
+| [Cells.axaml](../../../src/Alder.Avalonia/Themes/Cells.axaml) | `Template #CellSurface` | `Background` | `{TemplateBinding Background}` | — | — |
+| [Cells.axaml](../../../src/Alder.Avalonia/Themes/Cells.axaml) | `Template #CellSurface` | `BorderBrush` | `{TemplateBinding BorderBrush}` | — | — |
+| [Cells.axaml](../../../src/Alder.Avalonia/Themes/Cells.axaml) | `Template #CellSurface` | `BorderThickness` | `{TemplateBinding BorderThickness}` | — | — |
+| [Cells.axaml](../../../src/Alder.Avalonia/Themes/Cells.axaml) | `Template #CellSurface` | `BoxShadow` | `{TemplateBinding BoxShadow}` | — | — |
+| [Cells.axaml](../../../src/Alder.Avalonia/Themes/Cells.axaml) | `Template #CellSurface` | `CornerRadius` | `{TemplateBinding CornerRadius}` | — | — |
+| [Cells.axaml](../../../src/Alder.Avalonia/Themes/Cells.axaml) | `Template #CellSurface` | `Padding` | `{TemplateBinding Padding}` | — | — |
+| [Cells.axaml](../../../src/Alder.Avalonia/Themes/Cells.axaml) | `Template #CellSurface` | `Transitions` | `BrushTransition Property=Background Duration=0:0:0.15 Easing=0.25,0.1,0.25,1` | — | — |
+| [Cells.axaml](../../../src/Alder.Avalonia/Themes/Cells.axaml) | `Template #Track` | `CornerRadius` | `10` | — | — |
+| [Cells.axaml](../../../src/Alder.Avalonia/Themes/Cells.axaml) | `Template #Track` | `Height` | `20` | — | — |
+| [Cells.axaml](../../../src/Alder.Avalonia/Themes/Cells.axaml) | `Template #Track` | `Width` | `40` | — | — |
+| [Cells.axaml](../../../src/Alder.Avalonia/Themes/Cells.axaml) | `Template #Track` | `Transitions` | `BrushTransition Property=Background Duration=0:0:0.25 Easing=0.25,0.1,0.25,1` | — | — |
+| [Cells.axaml](../../../src/Alder.Avalonia/Themes/Cells.axaml) | `Template #PART_SwitchKnob` | `Height` | `20` | — | — |
+| [Cells.axaml](../../../src/Alder.Avalonia/Themes/Cells.axaml) | `Template #PART_SwitchKnob` | `Margin` | `2,0` | — | — |
+| [Cells.axaml](../../../src/Alder.Avalonia/Themes/Cells.axaml) | `Template #PART_SwitchKnob` | `Width` | `14` | — | — |
+| [Cells.axaml](../../../src/Alder.Avalonia/Themes/Cells.axaml) | `Template #PART_MovingKnobs` | `Height` | `20` | — | — |
+| [Cells.axaml](../../../src/Alder.Avalonia/Themes/Cells.axaml) | `Template #PART_MovingKnobs` | `Width` | `22` | — | — |
+| [Cells.axaml](../../../src/Alder.Avalonia/Themes/Cells.axaml) | `Template #Knob` | `Background` | `White` | — | — |
+| [Cells.axaml](../../../src/Alder.Avalonia/Themes/Cells.axaml) | `Template #Knob` | `BoxShadow` | `{DynamicResource AlderFieldShadow}` | `0 2 4 0 #0A000000, 0 1 2 0 #0F000000, 0 0 1 0 #0F000000` | `0 3 7 0 #52000000, 0 1 4 0 #80303036` |
+| [Cells.axaml](../../../src/Alder.Avalonia/Themes/Cells.axaml) | `Template #Knob` | `CornerRadius` | `8` | — | — |
+| [Cells.axaml](../../../src/Alder.Avalonia/Themes/Cells.axaml) | `Template #Knob` | `Height` | `16` | — | — |
+| [Cells.axaml](../../../src/Alder.Avalonia/Themes/Cells.axaml) | `Template #Knob` | `Transitions` | `BrushTransition Property=Background Duration=0:0:0.2 Easing=0,0,0.2,1` | — | — |
+| [Cells.axaml](../../../src/Alder.Avalonia/Themes/Cells.axaml) | `^:pointerover:not(:disabled) /template/ Border#CellSurface` | `Background` | `{DynamicResource AlderFieldHover}` | `#EBF7F7F7` | `#EB1B1B1F` |
+| [Cells.axaml](../../../src/Alder.Avalonia/Themes/Cells.axaml) | `^:focus-visible:not(:disabled) /template/ Border#CellSurface` | `Background` | `{DynamicResource AlderNeutral}` | `#EBEBEC` | `#27272A` |
+| [Cells.axaml](../../../src/Alder.Avalonia/Themes/Cells.axaml) | `^[Variant=Secondary]` | `Background` | `{DynamicResource AlderCellSecondarySurface}` | `#EBEBEC` | `#27272A` |
+| [Cells.axaml](../../../src/Alder.Avalonia/Themes/Cells.axaml) | `^[Variant=Secondary]` | `BoxShadow` | `none` | — | — |
+| [Cells.axaml](../../../src/Alder.Avalonia/Themes/Cells.axaml) | `^[Variant=Secondary]:pointerover:not(:disabled) /template/ Border#CellSurface,                      ^[Variant=Secondary]:focus-visible:not(:disabled) /template/ Border#CellSurface` | `Background` | `{DynamicResource AlderNeutralHover}` | `#E1E1E2` | `#2E2E31` |
+| [Cells.axaml](../../../src/Alder.Avalonia/Themes/Cells.axaml) | `^:checked /template/ Border#Knob` | `Background` | `{DynamicResource AlderOnAccent}` | `#FCFCFC` | `#FCFCFC` |
+| [Cells.axaml](../../../src/Alder.Avalonia/Themes/Cells.axaml) | `^:checked /template/ Border#Knob` | `BoxShadow` | `0 0 5 0 #05000000, 0 2 10 0 #0F000000, 0 0 1 0 #4D000000` | — | — |
+| [Cells.axaml](../../../src/Alder.Avalonia/Themes/Cells.axaml) | `^:disabled /template/ Border#Knob` | `Background` | `{DynamicResource AlderCellDisabledKnob}` | `#3318181B` | `#33FCFCFC` |
+| [Cells.axaml](../../../src/Alder.Avalonia/Themes/Cells.axaml) | `^:disabled` | `Opacity` | `0.5` | — | — |
+| [Cells.axaml](../../../src/Alder.Avalonia/Themes/Cells.axaml) | `^[(alder\|AlderMotion.Reduced)=True] /template/ Border#CellSurface,                      ^[(alder\|AlderMotion.Reduced)=True] /template/ Border#Knob,                      ^[(alder\|AlderMotion.Reduced)=True] /template/ alder\|SwitchTrack#Track` | `Transitions` | `{x:Null}` | — | — |
+
+[Render a version-matched preview / 按实际版本构建预览](../appearance.md)
 
 ## Events / 事件
 

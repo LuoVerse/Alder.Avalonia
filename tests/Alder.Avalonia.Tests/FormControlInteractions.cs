@@ -7,6 +7,7 @@ using Avalonia.Data;
 using Avalonia.Headless;
 using Avalonia.Headless.XUnit;
 using Avalonia.Input;
+using Avalonia.Input.Platform;
 using Avalonia.Layout;
 
 using Avalonia.Media;
@@ -25,18 +26,19 @@ public sealed class FormControlInteractions
     public void InputClearButtonUpdatesTheBindingAndMatchesOtherSuffixActions()
     {
         var model = new InputTextModel();
-        var suffix = new AlderButton { Size = AlderSize.Small, IsIconOnly = true, Variant = ButtonVariant.Ghost };
-        var input = new AlderInputGroup { ShowClearButton = true, Suffix = suffix, Width = 260 };
+        var input = new AlderInputGroup { ShowClearButton = true, ShowCopyButton = true, Width = 260 };
         input.Bind(AlderInput.TextProperty, CompiledBinding.Create((InputTextModel vm) => vm.Text,
             mode: BindingMode.TwoWay, source: model));
         var window = Show(input);
         try
         {
             var clear = Part<AlderButton>(input, "PART_ClearButton");
+            var copy = Part<AlderButton>(input, "PART_CopyButton");
             Assert.True(clear.IsEffectivelyVisible);
-            Assert.Equal(suffix.Bounds.Size, clear.Bounds.Size);
-            Assert.Equal(suffix.Size, clear.Size);
-            Assert.Equal(suffix.Variant, clear.Variant);
+            Assert.Equal(new Size(28, 28), clear.Bounds.Size);
+            Assert.Equal(clear.Bounds.Size, copy.Bounds.Size);
+            Assert.Same(clear.Theme, copy.Theme);
+            Assert.Equal(new Size(12, 12), Part<AlderIconPresenter>(clear, "LeadingIcon").Bounds.Size);
 
             var point = clear.TranslatePoint(new Rect(clear.Bounds.Size).Center, window)!.Value;
             window.MouseDown(point, MouseButton.Left);
@@ -45,7 +47,8 @@ public sealed class FormControlInteractions
             Assert.Equal("", model.Text);
             Assert.False(clear.IsEffectivelyVisible);
             Assert.True(input.IsFocused);
-            Assert.True(suffix.IsEffectivelyVisible);
+            Assert.True(copy.IsEffectivelyVisible);
+            Assert.False(copy.IsEnabled);
 
             input.SetCurrentValue(AlderInput.TextProperty, "New text");
             Assert.Equal("New text", model.Text);
@@ -60,17 +63,93 @@ public sealed class FormControlInteractions
     private sealed class InputTextModel
     {
         public string? Text { get; set; } = "Alder";
+        public bool RevealPassword { get; set; }
+    }
+
+    [AvaloniaTheory]
+    [InlineData(false, false)]
+    [InlineData(false, true)]
+    [InlineData(true, false)]
+    [InlineData(true, true)]
+    public async Task InputsUseCircularTrailingActionsWithAnInset(bool useGroup, bool dark)
+    {
+        var model = new InputTextModel();
+        var clear = CreateInput();
+        clear.Text = "Clearable text";
+        clear.ShowClearButton = true;
+        var password = CreateInput();
+        password.Text = "Secret";
+        password.Type = InputType.Password;
+        password.ShowPasswordToggle = true;
+        password.ShowCopyButton = true;
+        password.Bind(AlderInput.RevealPasswordProperty, CompiledBinding.Create(
+            (InputTextModel vm) => vm.RevealPassword, mode: BindingMode.TwoWay, source: model));
+        var copy = CreateInput();
+        copy.Text = "Copied from a read-only field";
+        copy.IsReadOnly = true;
+        copy.ShowCopyButton = true;
+        var window = Show(new StackPanel { Children = { clear, password, copy } });
+        window.RequestedThemeVariant = dark ? ThemeVariant.Dark : ThemeVariant.Light;
+        Pump(window);
+        try
+        {
+            var clearButton = Part<AlderButton>(clear, "PART_ClearButton");
+            var revealButton = Part<AlderButton>(password, "PART_PasswordToggle");
+            var copyButton = Part<AlderButton>(copy, "PART_CopyButton");
+            foreach (var action in new[] { clearButton, revealButton, copyButton })
+            {
+                Assert.Equal(new Size(28, 28), action.Bounds.Size);
+                Assert.Same(clearButton.Theme, action.Theme);
+                var field = Assert.IsAssignableFrom<AlderInput>(action.TemplatedParent);
+                var surface = Part<Border>(field, "FieldSurface");
+                var bounds = new Rect(action.TranslatePoint(default, surface)!.Value, action.Bounds.Size);
+                Assert.True(new Rect(surface.Bounds.Size).Contains(bounds));
+                Assert.Equal(3, surface.Bounds.Width - bounds.Right);
+
+                window.MouseMove(action.TranslatePoint(new Rect(action.Bounds.Size).Center, window)!.Value);
+                Pump(window);
+                var tint = Part<ButtonTint>(action, "Tint");
+                Assert.True(tint.Opacity > 0);
+                Assert.Equal(new CornerRadius(14), tint.CornerRadius);
+            }
+
+            Assert.False(Part<AlderButton>(password, "PART_CopyButton").IsEffectivelyVisible);
+            var originalIcon = revealButton.Icon;
+            Click(revealButton);
+            Assert.True(model.RevealPassword);
+            Assert.NotSame(originalIcon, revealButton.Icon);
+            Assert.False(Part<AlderButton>(password, "PART_CopyButton").IsEffectivelyVisible);
+            Click(revealButton);
+            Assert.False(model.RevealPassword);
+            Assert.Same(originalIcon, revealButton.Icon);
+
+            Click(copyButton);
+            Assert.Equal(copy.Text, await window.Clipboard!.TryGetTextAsync());
+            Assert.Contains(":copied", copy.Classes);
+            copy.Text = "";
+            Assert.False(copyButton.IsEnabled);
+            Assert.DoesNotContain(":copied", copy.Classes);
+        }
+        finally { window.Close(); }
+
+        AlderInput CreateInput() => useGroup ? new AlderInputGroup { Width = 150 } : new AlderInput { Width = 150 };
+
+        void Click(Button button)
+        {
+            var point = button.TranslatePoint(new Rect(button.Bounds.Size).Center, window)!.Value;
+            window.MouseDown(point, MouseButton.Left);
+            window.MouseUp(point, MouseButton.Left);
+            Pump(window);
+        }
     }
 
     [AvaloniaFact]
     public void TabSkipsInputSuffixButtonsWhilePointerActionsStillWork()
     {
         var input = new AlderInput { Text = "Name", ShowClearButton = true };
-        var reveal = new AlderButton { Content = "Reveal" };
         var action = new AlderButton { Content = "Action" };
         var password = new AlderInputGroup { Text = "Secret", Type = InputType.Password, ShowClearButton = true,
-            Suffix = new StackPanel { Orientation = Orientation.Horizontal, Children = { reveal, action } } };
-        reveal.Click += (_, _) => password.RevealPassword = !password.RevealPassword;
+            ShowPasswordToggle = true, Suffix = action };
         var search = new AlderSearchField { Text = "Search" };
         var area = new AlderTextArea { Text = "Notes", ShowClearButton = true, Rows = 2 };
         var outside = new AlderButton { Content = "Outside" };
@@ -95,7 +174,7 @@ public sealed class FormControlInteractions
             Click(Part<AlderButton>(input, "PART_ClearButton"));
             Assert.Equal("", input.Text);
             Assert.True(input.IsFocused);
-            Click(reveal);
+            Click(Part<AlderButton>(password, "PART_PasswordToggle"));
             Assert.True(password.RevealPassword);
             Assert.True(search.Focus());
             Press(window, PhysicalKey.Escape);

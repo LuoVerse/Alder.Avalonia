@@ -97,6 +97,7 @@ Each entry links the view to its model, supporting source and local assets. Ever
 - [NativeSelect](examples/native-select.md)
 - [Navbar](examples/navbar.md)
 - [Notification](examples/notification.md)
+- [Gallery examples / Gallery 示例](examples/notification-center.md)
 - [NumberField](examples/number-field.md)
 - [NumberStepper](examples/number-stepper.md)
 - [NumberValue](examples/number-value.md)

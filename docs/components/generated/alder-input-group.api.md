@@ -26,27 +26,98 @@ A text editor with inline prefix and suffix content in the same field surface.
 
 [主题](../../guides/theming.zh-CN.md) · [动效](../../guides/motion.zh-CN.md) · [反馈](../../guides/feedback.zh-CN.md) · [MVVM](../../guides/mvvm-integration.zh-CN.md)
 
-Theme source / 主题源码 · [Inputs.axaml](../../../src/Alder.Avalonia/Themes/Inputs.axaml)
-
 ## Properties / 属性
 
 Defaults and binding modes come from Avalonia registration, before theme or style setters. A dash indicates no displayed registration value. / 默认值和绑定方向取自属性注册，主题和样式仍可能改变实际值。横线表示未列出注册值。
 
 | Property / 属性 | Type / 类型 | Access / 访问 | Default / 默认值 | Binding / 绑定 | Notes / 说明 |
 | --- | --- | --- | --- | --- | --- |
+| `Background` | `IBrush?` | Read/write | `null` | `OneWay` | — |
+| `BorderBrush` | `IBrush?` | Read/write | `null` | `OneWay` | — |
+| `BorderThickness` | `Thickness` | Read/write | — | `OneWay` | — |
+| `CornerRadius` | `CornerRadius` | Read/write | — | `OneWay` | — |
+| `FontFamily` | `FontFamily` | Read/write | — | `OneWay` | — |
+| `FontSize` | `double` | Read/write | `12` | `OneWay` | — |
+| `FontWeight` | `FontWeight` | Read/write | `Normal` | `OneWay` | Values / 取值 `Thin`, `ExtraLight`, `UltraLight`, `Light`, `SemiLight`, `Normal`, `Regular`, `Medium`, `DemiBold`, `SemiBold`, `Bold`, `ExtraBold`, `UltraBold`, `Black`, `Heavy`, `Solid`, `ExtraBlack`, `UltraBlack`. |
+| `Foreground` | `IBrush?` | Read/write | — | `OneWay` | — |
 | `FullWidth` | `bool` | Read/write | `false` | `OneWay` | Whether the control stretches to fill the available width. |
 | `IsInvalid` | `bool` | Read/write | `false` | `OneWay` | Whether the control presents its invalid state. |
 | `IsReadOnly` | `bool` | Read/write | `false` | `OneWay` | — |
 | `IsRequired` | `bool` | Read/write | `false` | `OneWay` | Whether the field is presented as required. |
+| `Padding` | `Thickness` | Read/write | — | `OneWay` | — |
 | `PlaceholderText` | `string?` | Read/write | `null` | `OneWay` | — |
 | `Prefix` | `object?` | Read/write | `null` | `OneWay` | Optional leading content. |
 | `PrefixPadding` | `Thickness` | Read/write | — | `OneWay` | The room reserved inside the field for leading content. |
 | `ShowClearButton` | `bool` | Read/write | `false` | `OneWay` | Shows a clear button when the editable input contains text. |
+| `ShowCopyButton` | `bool` | Read/write | `false` | `OneWay` | Shows a button that copies the current text of a non-password field to the clipboard. |
+| `ShowPasswordToggle` | `bool` | Read/write | `false` | `OneWay` | Shows a button that toggles RevealPassword on password fields. |
 | `Suffix` | `object?` | Read/write | `null` | `OneWay` | Optional trailing content. |
 | `SuffixPadding` | `Thickness` | Read/write | — | `OneWay` | The room reserved inside the field for trailing content. |
 | `Text` | `string?` | Read/write | `null` | `TwoWay` | — |
 | `Type` | [`InputType`](../enums.md#inputtype) | Read/write | `Text` | `OneWay` | The expected input kind and the corresponding password masking behavior. Values / 取值 `Text`, `Email`, `Password`. |
 | `Variant` | [`InputVariant`](../enums.md#inputvariant) | Read/write | `Primary` | `OneWay` | The visual treatment applied to the control. Values / 取值 `Primary`, `Secondary`. |
+
+## Appearance and motion / 外观与动效
+
+Theme source / 主题源码 · [AlderTheme.axaml](../../../src/Alder.Avalonia/Themes/AlderTheme.axaml) · [Inputs.axaml](../../../src/Alder.Avalonia/Themes/Inputs.axaml)
+
+Implementation / 控件实现 · [AlderInputGroup.cs](../../../src/Alder.Avalonia/Controls/AlderInputGroup.cs)
+
+The declarations below are theme inputs. Selectors identify variants, states, or template parts. Light and Dark show resolvable resource literals. / 下表为主题声明，选择器对应变体、交互状态或模板部件，深浅主题列给出可追溯的资源值。
+
+| Source / 来源 | Scope / 范围 | Property / 属性 | Declaration / 声明 | Light | Dark |
+| --- | --- | --- | --- | --- | --- |
+| [Inputs.axaml](../../../src/Alder.Avalonia/Themes/Inputs.axaml) | `BasedOn AlderInputTheme` | `FontSize` | `14` | — | — |
+| [Inputs.axaml](../../../src/Alder.Avalonia/Themes/Inputs.axaml) | `BasedOn AlderInputTheme` | `Background` | `{DynamicResource AlderSurface}` | `White` | `#18181B` |
+| [Inputs.axaml](../../../src/Alder.Avalonia/Themes/Inputs.axaml) | `BasedOn AlderInputTheme` | `Foreground` | `{DynamicResource AlderInk}` | `#18181B` | `#FCFCFC` |
+| [Inputs.axaml](../../../src/Alder.Avalonia/Themes/Inputs.axaml) | `BasedOn AlderInputTheme` | `MinWidth` | `0` | — | — |
+| [Inputs.axaml](../../../src/Alder.Avalonia/Themes/Inputs.axaml) | `BasedOn AlderInputTheme` | `Height` | `36` | — | — |
+| [Inputs.axaml](../../../src/Alder.Avalonia/Themes/Inputs.axaml) | `BasedOn AlderInputTheme` | `Padding` | `12,8` | — | — |
+| [Inputs.axaml](../../../src/Alder.Avalonia/Themes/Inputs.axaml) | `BasedOn AlderInputTheme` | `BorderThickness` | `0` | — | — |
+| [Inputs.axaml](../../../src/Alder.Avalonia/Themes/Inputs.axaml) | `BasedOn AlderInputTheme` | `CornerRadius` | `12` | — | — |
+| [Inputs.axaml](../../../src/Alder.Avalonia/Themes/Inputs.axaml) | `BasedOn AlderInputTheme` → `Template #FieldSurface` | `Background` | `{TemplateBinding Background}` | — | — |
+| [Inputs.axaml](../../../src/Alder.Avalonia/Themes/Inputs.axaml) | `BasedOn AlderInputTheme` → `Template #FieldSurface` | `BorderBrush` | `{TemplateBinding BorderBrush}` | — | — |
+| [Inputs.axaml](../../../src/Alder.Avalonia/Themes/Inputs.axaml) | `BasedOn AlderInputTheme` → `Template #FieldSurface` | `BorderThickness` | `{TemplateBinding BorderThickness}` | — | — |
+| [Inputs.axaml](../../../src/Alder.Avalonia/Themes/Inputs.axaml) | `BasedOn AlderInputTheme` → `Template #FieldSurface` | `CornerRadius` | `{TemplateBinding CornerRadius}` | — | — |
+| [Inputs.axaml](../../../src/Alder.Avalonia/Themes/Inputs.axaml) | `BasedOn AlderInputTheme` → `Template #PART_FieldColumns` | `Margin` | `{TemplateBinding Padding}` | — | — |
+| [Inputs.axaml](../../../src/Alder.Avalonia/Themes/Inputs.axaml) | `BasedOn AlderInputTheme` → `Template #PART_Placeholder` | `Foreground` | `{TemplateBinding PlaceholderForeground}` | — | — |
+| [Inputs.axaml](../../../src/Alder.Avalonia/Themes/Inputs.axaml) | `BasedOn AlderInputTheme` → `Template #FieldActions` | `Margin` | `4,-4,0,-4` | — | — |
+| [Inputs.axaml](../../../src/Alder.Avalonia/Themes/Inputs.axaml) | `BasedOn AlderInputTheme` → `Template #FieldActions` | `Spacing` | `4` | — | — |
+| [Inputs.axaml](../../../src/Alder.Avalonia/Themes/Inputs.axaml) | `BasedOn AlderInputTheme` → `Template #PART_ClearButton` | `Theme` | `{StaticResource AlderInputActionButtonTheme}` | — | — |
+| [Inputs.axaml](../../../src/Alder.Avalonia/Themes/Inputs.axaml) | `BasedOn AlderInputTheme` → `Template #PART_PasswordToggle` | `Theme` | `{StaticResource AlderInputActionButtonTheme}` | — | — |
+| [Inputs.axaml](../../../src/Alder.Avalonia/Themes/Inputs.axaml) | `BasedOn AlderInputTheme` → `Template #PART_CopyButton` | `Theme` | `{StaticResource AlderInputActionButtonTheme}` | — | — |
+| [Inputs.axaml](../../../src/Alder.Avalonia/Themes/Inputs.axaml) | `BasedOn AlderInputTheme` → `Template #FieldRing` | `CornerRadius` | `{TemplateBinding CornerRadius}` | — | — |
+| [Inputs.axaml](../../../src/Alder.Avalonia/Themes/Inputs.axaml) | `BasedOn AlderInputTheme` → `^ /template/ Border#FieldSurface` | `BoxShadow` | `{DynamicResource AlderFieldShadow}` | `0 2 4 0 #0A000000, 0 1 2 0 #0F000000, 0 0 1 0 #0F000000` | `0 3 7 0 #52000000, 0 1 4 0 #80303036` |
+| [Inputs.axaml](../../../src/Alder.Avalonia/Themes/Inputs.axaml) | `BasedOn AlderInputTheme` → `^ /template/ Border#FieldSurface` | `Transitions` | `BrushTransition Property=Background Duration=0:0:0.15 Easing=0.25,0.1,0.25,1 · BrushTransition Property=BorderBrush Duration=0:0:0.15 Easing=0.25,0.1,0.25,1` | — | — |
+| [Inputs.axaml](../../../src/Alder.Avalonia/Themes/Inputs.axaml) | `BasedOn AlderInputTheme` → `^ /template/ alder\|InputFocusRing#FieldRing` | `BoxShadow` | `0 0 0 0 #000485F7` | — | — |
+| [Inputs.axaml](../../../src/Alder.Avalonia/Themes/Inputs.axaml) | `BasedOn AlderInputTheme` → `^ /template/ alder\|InputFocusRing#FieldRing` | `Transitions` | `BoxShadowsTransition Property=BoxShadow Duration=0:0:0.15 Easing=0,0,0.2,1` | — | — |
+| [Inputs.axaml](../../../src/Alder.Avalonia/Themes/Inputs.axaml) | `BasedOn AlderInputTheme` → `^:pointerover:not(:focus-within):not(:disabled):not(:alder-invalid):not(:error) /template/ Border#FieldSurface` | `Background` | `{DynamicResource AlderInputHover}` | `#EBF8F8F8` | `#EB1C1C1F` |
+| [Inputs.axaml](../../../src/Alder.Avalonia/Themes/Inputs.axaml) | `BasedOn AlderInputTheme` → `^:focus /template/ alder\|InputFocusRing#FieldRing` | `BoxShadow` | `{DynamicResource AlderFocusShadow}` | `0 0 0 2 #0485F7` | `0 0 0 2 #0485F7` |
+| [Inputs.axaml](../../../src/Alder.Avalonia/Themes/Inputs.axaml) | `BasedOn AlderInputTheme` → `^:alder-invalid /template/ alder\|InputFocusRing#FieldRing, ^:error /template/ alder\|InputFocusRing#FieldRing` | `BoxShadow` | `{DynamicResource AlderFieldInvalidOutline}` | `0 0 0 1 #FF383C` | `0 0 0 1 #DB3B3E` |
+| [Inputs.axaml](../../../src/Alder.Avalonia/Themes/Inputs.axaml) | `BasedOn AlderInputTheme` → `^:alder-invalid:focus /template/ alder\|InputFocusRing#FieldRing, ^:error:focus /template/ alder\|InputFocusRing#FieldRing` | `BoxShadow` | `{DynamicResource AlderFieldInvalidRing}` | `0 0 0 2 #FF383C` | `0 0 0 2 #DB3B3E` |
+| [Inputs.axaml](../../../src/Alder.Avalonia/Themes/Inputs.axaml) | `BasedOn AlderInputTheme` → `^:disabled` | `Opacity` | `0.5` | — | — |
+| [Inputs.axaml](../../../src/Alder.Avalonia/Themes/Inputs.axaml) | `BasedOn AlderInputTheme` → `^[(alder\|AlderMotion.Reduced)=True] /template/ Border#FieldSurface,                      ^[(alder\|AlderMotion.Reduced)=True] /template/ alder\|InputFocusRing#FieldRing` | `Transitions` | `{x:Null}` | — | — |
+| [Inputs.axaml](../../../src/Alder.Avalonia/Themes/Inputs.axaml) | `BasedOn {x:Type alder:AlderInput}` | `Width` | `200` | — | — |
+| [Inputs.axaml](../../../src/Alder.Avalonia/Themes/Inputs.axaml) | `BasedOn {x:Type alder:AlderInput}` → `^[FullWidth=True]` | `Width` | `NaN` | — | — |
+| [Inputs.axaml](../../../src/Alder.Avalonia/Themes/Inputs.axaml) | `BasedOn {x:Type alder:AlderInput}` → `^:secondary` | `Background` | `{DynamicResource AlderNeutral}` | `#EBEBEC` | `#27272A` |
+| [Inputs.axaml](../../../src/Alder.Avalonia/Themes/Inputs.axaml) | `BasedOn {x:Type alder:AlderInput}` → `^:secondary /template/ Border#FieldSurface` | `BoxShadow` | `none` | — | — |
+| [Inputs.axaml](../../../src/Alder.Avalonia/Themes/Inputs.axaml) | `BasedOn {x:Type alder:AlderInput}` → `^:secondary:pointerover:not(:focus-within):not(:disabled):not(:alder-invalid):not(:error) /template/ Border#FieldSurface` | `Background` | `{DynamicResource AlderNeutralHover}` | `#E1E1E2` | `#2E2E31` |
+| [Inputs.axaml](../../../src/Alder.Avalonia/Themes/Inputs.axaml) | Theme / 主题 | `Width` | `280` | — | — |
+| [Inputs.axaml](../../../src/Alder.Avalonia/Themes/Inputs.axaml) | Theme / 主题 | `Height` | `NaN` | — | — |
+| [Inputs.axaml](../../../src/Alder.Avalonia/Themes/Inputs.axaml) | Theme / 主题 | `MinHeight` | `36` | — | — |
+| [Inputs.axaml](../../../src/Alder.Avalonia/Themes/Inputs.axaml) | Theme / 主题 | `Padding` | `0` | — | — |
+| [Inputs.axaml](../../../src/Alder.Avalonia/Themes/Inputs.axaml) | `^ /template/ StackPanel#FieldActions` | `Margin` | `0` | — | — |
+| [Inputs.axaml](../../../src/Alder.Avalonia/Themes/Inputs.axaml) | `^ /template/ ContentPresenter#FieldPrefix, ^ /template/ ContentPresenter#FieldSuffix` | `Foreground` | `{DynamicResource AlderMuted}` | `#71717A` | `#9F9FA9` |
+| [Inputs.axaml](../../../src/Alder.Avalonia/Themes/Inputs.axaml) | `^:has-prefix /template/ ContentPresenter#FieldPrefix` | `Padding` | `{Binding PrefixPadding, RelativeSource={RelativeSource TemplatedParent}}` | — | — |
+| [Inputs.axaml](../../../src/Alder.Avalonia/Themes/Inputs.axaml) | `^:has-suffix /template/ ContentPresenter#FieldSuffix` | `Padding` | `{Binding SuffixPadding, RelativeSource={RelativeSource TemplatedParent}}` | — | — |
+| [Inputs.axaml](../../../src/Alder.Avalonia/Themes/Inputs.axaml) | `^ /template/ :is(ScrollViewer)#PART_ScrollViewer` | `Margin` | `12,8` | — | — |
+| [Inputs.axaml](../../../src/Alder.Avalonia/Themes/Inputs.axaml) | `^:has-prefix /template/ :is(ScrollViewer)#PART_ScrollViewer` | `Margin` | `0,8,12,8` | — | — |
+| [Inputs.axaml](../../../src/Alder.Avalonia/Themes/Inputs.axaml) | `^:has-suffix /template/ :is(ScrollViewer)#PART_ScrollViewer` | `Margin` | `12,8,0,8` | — | — |
+| [Inputs.axaml](../../../src/Alder.Avalonia/Themes/Inputs.axaml) | `^:has-prefix:has-suffix /template/ :is(ScrollViewer)#PART_ScrollViewer` | `Margin` | `0,8` | — | — |
+| [Inputs.axaml](../../../src/Alder.Avalonia/Themes/Inputs.axaml) | `^[AcceptsReturn=True]` | `MinHeight` | `38` | — | — |
+| [Inputs.axaml](../../../src/Alder.Avalonia/Themes/Inputs.axaml) | `^[AcceptsReturn=True] /template/ ContentPresenter#FieldPrefix,                      ^[AcceptsReturn=True] /template/ ContentPresenter#FieldSuffix` | `Margin` | `0,8,0,0` | — | — |
+
+[Render a version-matched preview / 按实际版本构建预览](../appearance.md)
 
 ## Events / 事件
 

@@ -30,8 +30,6 @@ Related scenarios
 
 [主题](../../guides/theming.zh-CN.md) · [动效](../../guides/motion.zh-CN.md) · [反馈](../../guides/feedback.zh-CN.md) · [MVVM](../../guides/mvvm-integration.zh-CN.md)
 
-Theme source / 主题源码 · [UserMenu.axaml](../../../src/Alder.Avalonia/Themes/UserMenu.axaml)
-
 [Typed templates and page commands](../../guides/template-bindings.md) · [模板类型与页面命令](../../guides/template-bindings.zh-CN.md)
 
 ## Properties / 属性
@@ -40,8 +38,16 @@ Defaults and binding modes come from Avalonia registration, before theme or styl
 
 | Property / 属性 | Type / 类型 | Access / 访问 | Default / 默认值 | Binding / 绑定 | Notes / 说明 |
 | --- | --- | --- | --- | --- | --- |
+| `Background` | `IBrush?` | Read/write | `null` | `OneWay` | — |
+| `BorderBrush` | `IBrush?` | Read/write | `null` | `OneWay` | — |
+| `BorderThickness` | `Thickness` | Read/write | — | `OneWay` | — |
 | `Command` | `ICommand?` | Read/write | `null` | `OneWay` | Command argument / 命令参数 `CommandParameter (object?)`. |
 | `CommandParameter` | `object?` | Read/write | `null` | `OneWay` | — |
+| `CornerRadius` | `CornerRadius` | Read/write | — | `OneWay` | — |
+| `FontFamily` | `FontFamily` | Read/write | — | `OneWay` | — |
+| `FontSize` | `double` | Read/write | `12` | `OneWay` | — |
+| `FontWeight` | `FontWeight` | Read/write | `Normal` | `OneWay` | Values / 取值 `Thin`, `ExtraLight`, `UltraLight`, `Light`, `SemiLight`, `Normal`, `Regular`, `Medium`, `DemiBold`, `SemiBold`, `Bold`, `ExtraBold`, `UltraBold`, `Black`, `Heavy`, `Solid`, `ExtraBlack`, `UltraBlack`. |
+| `Foreground` | `IBrush?` | Read/write | — | `OneWay` | — |
 | `Header` | `object?` | Read/write | `null` | `OneWay` | — |
 | `HeaderTemplate` | `IDataTemplate?` | Read/write | `null` | `OneWay` | The value supplied to `Header`. / 模板的数据类型与传给 `Header` 的对象一致。 |
 | `Icon` | `object?` | Read/write | `null` | `OneWay` | — |
@@ -50,9 +56,56 @@ Defaults and binding modes come from Avalonia registration, before theme or styl
 | `Items` | `ItemCollection` | Read-only | — | — | — |
 | `ItemsPanel` | `ITemplate<Panel?>` | Read/write | — | `OneWay` | — |
 | `ItemsSource` | `IEnumerable?` | Read/write | `null` | `OneWay` | — |
+| `Padding` | `Thickness` | Read/write | — | `OneWay` | — |
 | `SelectedIndex` | `int` | Read/write | — | `TwoWay` | — |
 | `SelectedItem` | `object?` | Read/write | — | `TwoWay` | — |
 | `SelectedValue` | `object?` | Read/write | `null` | `TwoWay` | — |
+
+## Appearance and motion / 外观与动效
+
+Theme source / 主题源码 · [AlderTheme.axaml](../../../src/Alder.Avalonia/Themes/AlderTheme.axaml) · [ContextMenu.axaml](../../../src/Alder.Avalonia/Themes/ContextMenu.axaml) · [UserMenu.axaml](../../../src/Alder.Avalonia/Themes/UserMenu.axaml)
+
+Implementation / 控件实现 · [AlderTemplateControls.cs](../../../src/Alder.Avalonia/Controls/AlderTemplateControls.cs)
+
+The declarations below are theme inputs. Selectors identify variants, states, or template parts. Light and Dark show resolvable resource literals. / 下表为主题声明，选择器对应变体、交互状态或模板部件，深浅主题列给出可追溯的资源值。
+
+| Source / 来源 | Scope / 范围 | Property / 属性 | Declaration / 声明 | Light | Dark |
+| --- | --- | --- | --- | --- | --- |
+| [ContextMenu.axaml](../../../src/Alder.Avalonia/Themes/ContextMenu.axaml) | `BasedOn AlderContextMenuItemTheme` | `Background` | `Transparent` | — | — |
+| [ContextMenu.axaml](../../../src/Alder.Avalonia/Themes/ContextMenu.axaml) | `BasedOn AlderContextMenuItemTheme` | `Foreground` | `{DynamicResource AlderInk}` | `#18181B` | `#FCFCFC` |
+| [ContextMenu.axaml](../../../src/Alder.Avalonia/Themes/ContextMenu.axaml) | `BasedOn AlderContextMenuItemTheme` | `CornerRadius` | `16` | — | — |
+| [ContextMenu.axaml](../../../src/Alder.Avalonia/Themes/ContextMenu.axaml) | `BasedOn AlderContextMenuItemTheme` | `Padding` | `8,6` | — | — |
+| [ContextMenu.axaml](../../../src/Alder.Avalonia/Themes/ContextMenu.axaml) | `BasedOn AlderContextMenuItemTheme` | `MinHeight` | `36` | — | — |
+| [ContextMenu.axaml](../../../src/Alder.Avalonia/Themes/ContextMenu.axaml) | `BasedOn AlderContextMenuItemTheme` | `FontSize` | `14` | — | — |
+| [ContextMenu.axaml](../../../src/Alder.Avalonia/Themes/ContextMenu.axaml) | `BasedOn AlderContextMenuItemTheme` → `Template #PART_LayoutRoot` | `Background` | `{TemplateBinding Background}` | — | — |
+| [ContextMenu.axaml](../../../src/Alder.Avalonia/Themes/ContextMenu.axaml) | `BasedOn AlderContextMenuItemTheme` → `Template #PART_LayoutRoot` | `CornerRadius` | `{TemplateBinding CornerRadius}` | — | — |
+| [ContextMenu.axaml](../../../src/Alder.Avalonia/Themes/ContextMenu.axaml) | `BasedOn AlderContextMenuItemTheme` → `Template #PART_LayoutRoot` | `Padding` | `{TemplateBinding Padding}` | — | — |
+| [ContextMenu.axaml](../../../src/Alder.Avalonia/Themes/ContextMenu.axaml) | `BasedOn AlderContextMenuItemTheme` → `Template #PART_IconPresenter` | `Height` | `16` | — | — |
+| [ContextMenu.axaml](../../../src/Alder.Avalonia/Themes/ContextMenu.axaml) | `BasedOn AlderContextMenuItemTheme` → `Template #PART_IconPresenter` | `Margin` | `0,0,8,0` | — | — |
+| [ContextMenu.axaml](../../../src/Alder.Avalonia/Themes/ContextMenu.axaml) | `BasedOn AlderContextMenuItemTheme` → `Template #PART_IconPresenter` | `Width` | `16` | — | — |
+| [ContextMenu.axaml](../../../src/Alder.Avalonia/Themes/ContextMenu.axaml) | `BasedOn AlderContextMenuItemTheme` → `Template #PART_InputGestureText` | `FontSize` | `12` | — | — |
+| [ContextMenu.axaml](../../../src/Alder.Avalonia/Themes/ContextMenu.axaml) | `BasedOn AlderContextMenuItemTheme` → `Template #PART_InputGestureText` | `Foreground` | `{DynamicResource AlderMuted}` | `#71717A` | `#9F9FA9` |
+| [ContextMenu.axaml](../../../src/Alder.Avalonia/Themes/ContextMenu.axaml) | `BasedOn AlderContextMenuItemTheme` → `Template #PART_InputGestureText` | `Margin` | `12,0,0,0` | — | — |
+| [ContextMenu.axaml](../../../src/Alder.Avalonia/Themes/ContextMenu.axaml) | `BasedOn AlderContextMenuItemTheme` → `Template #Check` | `Height` | `14` | — | — |
+| [ContextMenu.axaml](../../../src/Alder.Avalonia/Themes/ContextMenu.axaml) | `BasedOn AlderContextMenuItemTheme` → `Template #Check` | `Margin` | `8,0,0,0` | — | — |
+| [ContextMenu.axaml](../../../src/Alder.Avalonia/Themes/ContextMenu.axaml) | `BasedOn AlderContextMenuItemTheme` → `Template #Check` | `Width` | `14` | — | — |
+| [ContextMenu.axaml](../../../src/Alder.Avalonia/Themes/ContextMenu.axaml) | `BasedOn AlderContextMenuItemTheme` → `Template #Chevron` | `Foreground` | `{DynamicResource AlderMuted}` | `#71717A` | `#9F9FA9` |
+| [ContextMenu.axaml](../../../src/Alder.Avalonia/Themes/ContextMenu.axaml) | `BasedOn AlderContextMenuItemTheme` → `Template #Chevron` | `Height` | `12` | — | — |
+| [ContextMenu.axaml](../../../src/Alder.Avalonia/Themes/ContextMenu.axaml) | `BasedOn AlderContextMenuItemTheme` → `Template #Chevron` | `Margin` | `8,0,0,0` | — | — |
+| [ContextMenu.axaml](../../../src/Alder.Avalonia/Themes/ContextMenu.axaml) | `BasedOn AlderContextMenuItemTheme` → `Template #Chevron` | `Width` | `12` | — | — |
+| [ContextMenu.axaml](../../../src/Alder.Avalonia/Themes/ContextMenu.axaml) | `BasedOn AlderContextMenuItemTheme` → `^:selected /template/ Border#PART_LayoutRoot, ^:open /template/ Border#PART_LayoutRoot` | `Background` | `{DynamicResource AlderNeutral}` | `#EBEBEC` | `#27272A` |
+| [ContextMenu.axaml](../../../src/Alder.Avalonia/Themes/ContextMenu.axaml) | `BasedOn AlderContextMenuItemTheme` → `^:pressed /template/ Border#PART_LayoutRoot:pointerover` | `Background` | `{DynamicResource AlderNeutralHover}` | `#E1E1E2` | `#2E2E31` |
+| [ContextMenu.axaml](../../../src/Alder.Avalonia/Themes/ContextMenu.axaml) | `BasedOn AlderContextMenuItemTheme` → `^:disabled /template/ Border#PART_LayoutRoot` | `Opacity` | `0.5` | — | — |
+| [ContextMenu.axaml](../../../src/Alder.Avalonia/Themes/ContextMenu.axaml) | `BasedOn AlderContextMenuItemTheme` → `^.danger` | `Foreground` | `{DynamicResource AlderDangerInk}` | `#A43533` | `#EB7872` |
+| [ContextMenu.axaml](../../../src/Alder.Avalonia/Themes/ContextMenu.axaml) | `BasedOn AlderContextMenuItemTheme` → `^.danger:selected /template/ Border#PART_LayoutRoot` | `Background` | `{DynamicResource AlderDangerSoft}` | `#26FF383C` | `#26DB3B3E` |
+| [ContextMenu.axaml](../../../src/Alder.Avalonia/Themes/ContextMenu.axaml) | `BasedOn AlderContextMenuItemTheme` → `^:separator` | `MinHeight` | `0` | — | — |
+| [UserMenu.axaml](../../../src/Alder.Avalonia/Themes/UserMenu.axaml) | `BasedOn AlderDropdownItemTheme` | `Padding` | `10,6` | — | — |
+| [UserMenu.axaml](../../../src/Alder.Avalonia/Themes/UserMenu.axaml) | `BasedOn AlderDropdownItemTheme` | `CornerRadius` | `16` | — | — |
+| [UserMenu.axaml](../../../src/Alder.Avalonia/Themes/UserMenu.axaml) | `BasedOn AlderDropdownItemTheme` → `^ /template/ alder\|AlderIconPresenter#PART_IconPresenter` | `Margin` | `0,0,12,0` | — | — |
+| [UserMenu.axaml](../../../src/Alder.Avalonia/Themes/UserMenu.axaml) | `BasedOn AlderDropdownItemTheme` → `^:pointerover:not(:pressed) /template/ Border#PART_LayoutRoot, ^:focus-visible:not(:pressed) /template/ Border#PART_LayoutRoot` | `Background` | `{DynamicResource AlderNeutral}` | `#EBEBEC` | `#27272A` |
+| [UserMenu.axaml](../../../src/Alder.Avalonia/Themes/UserMenu.axaml) | `BasedOn AlderDropdownItemTheme` → `^.danger:pointerover /template/ Border#PART_LayoutRoot, ^.danger:focus-visible /template/ Border#PART_LayoutRoot` | `Background` | `{DynamicResource AlderDangerSoft}` | `#26FF383C` | `#26DB3B3E` |
+
+[Render a version-matched preview / 按实际版本构建预览](../appearance.md)
 
 ## Events / 事件
 

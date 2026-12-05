@@ -409,7 +409,7 @@ public sealed class WorkflowLayoutInteractions
             var finance = Assert.Single(roles.Items.Cast<object>());
             roles.SelectedItems = new List<object> { finance };
             Pump(window);
-            var tags = Assert.Single(roles.GetVisualDescendants().OfType<WrapPanel>(), panel => panel.Name == "PART_SelectionTags");
+            var tags = Assert.Single(roles.GetVisualDescendants().OfType<StackPanel>(), panel => panel.Name == "PART_SelectionTags");
             Assert.True(tags.IsEffectivelyVisible);
             var remove = Assert.Single(tags.GetVisualDescendants().OfType<AlderButton>(), button => AutomationProperties.GetName(button) == "财务");
             Click(remove, window);

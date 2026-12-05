@@ -44,4 +44,4 @@ Test empty submit, first-invalid focus, pending duplicate prevention, and retry 
 
 [Full AXAML and ViewModel](../../docs/guides/mvvm-integration.md#copy-a-validated-save-form) · [Gallery](../../samples/Alder.Avalonia.Gallery/Views/FormExample.axaml) · [API source](../../src/Alder.Avalonia/Controls/Forms/AlderForm.cs)
 
-[Complete properties, events and command arguments](generated/alder-form.api.md)
+[Complete properties, events and command arguments](generated/alder-form.api.md) · [Appearance and motion](generated/alder-form.api.md#appearance-and-motion--外观与动效)

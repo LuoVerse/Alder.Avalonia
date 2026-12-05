@@ -26,8 +26,6 @@ A native scroll viewer that fades content at the edges where more content is ava
 
 [主题](../../guides/theming.zh-CN.md) · [动效](../../guides/motion.zh-CN.md) · [反馈](../../guides/feedback.zh-CN.md) · [MVVM](../../guides/mvvm-integration.zh-CN.md)
 
-Theme source / 主题源码 · [ScrollShadow.axaml](../../../src/Alder.Avalonia/Themes/ScrollShadow.axaml)
-
 [Typed templates and page commands](../../guides/template-bindings.md) · [模板类型与页面命令](../../guides/template-bindings.zh-CN.md)
 
 ## Properties / 属性
@@ -36,19 +34,47 @@ Defaults and binding modes come from Avalonia registration, before theme or styl
 
 | Property / 属性 | Type / 类型 | Access / 访问 | Default / 默认值 | Binding / 绑定 | Notes / 说明 |
 | --- | --- | --- | --- | --- | --- |
+| `Background` | `IBrush?` | Read/write | `null` | `OneWay` | — |
+| `BorderBrush` | `IBrush?` | Read/write | `null` | `OneWay` | — |
+| `BorderThickness` | `Thickness` | Read/write | — | `OneWay` | — |
 | `Content` | `object?` | Read/write | `null` | `OneWay` | — |
 | `ContentTemplate` | `IDataTemplate?` | Read/write | `null` | `OneWay` | The value supplied to `Content`. / 模板的数据类型与传给 `Content` 的对象一致。 |
+| `CornerRadius` | `CornerRadius` | Read/write | — | `OneWay` | — |
+| `FontFamily` | `FontFamily` | Read/write | — | `OneWay` | — |
+| `FontSize` | `double` | Read/write | `12` | `OneWay` | — |
+| `FontWeight` | `FontWeight` | Read/write | `Normal` | `OneWay` | Values / 取值 `Thin`, `ExtraLight`, `UltraLight`, `Light`, `SemiLight`, `Normal`, `Regular`, `Medium`, `DemiBold`, `SemiBold`, `Bold`, `ExtraBold`, `UltraBold`, `Black`, `Heavy`, `Solid`, `ExtraBlack`, `UltraBlack`. |
+| `Foreground` | `IBrush?` | Read/write | — | `OneWay` | — |
 | `HideScrollBar` | `bool` | Read/write | `false` | `OneWay` | Whether the scroll bar is hidden while scrolling remains available. |
 | `HorizontalScrollBarVisibility` | `ScrollBarVisibility` | Read/write | `Auto` | `OneWay` | Values / 取值 `Disabled`, `Auto`, `Hidden`, `Visible`. |
 | `IsShadowEnabled` | `bool` | Read/write | `true` | `OneWay` | Enables automatic fade detection. Explicit shadow visibility remains available. |
 | `LargeChange` | `Size` | Read-only | — | — | — |
 | `Orientation` | `Orientation` | Read/write | `Vertical` | `OneWay` | Whether the control is laid out horizontally or vertically. Values / 取值 `Horizontal`, `Vertical`. |
+| `Padding` | `Thickness` | Read/write | — | `OneWay` | — |
 | `ShadowOffset` | `double` | Read/write | `0` | `OneWay` | Distance from a scroll boundary before its fade begins, in device-independent pixels. |
 | `ShadowSize` | `double` | Read/write | `40` | `OneWay` | The depth of the fade at each scrollable edge in device-independent pixels. |
 | `ShadowVisibility` | [`ScrollShadowVisibility`](../enums.md#scrollshadowvisibility) | Read/write | `Auto` | `OneWay` | The scroll edges at which the fade is allowed to appear. Values / 取值 `Auto`, `Both`, `Top`, `Bottom`, `Left`, `Right`, `None`. |
 | `SmallChange` | `Size` | Read-only | — | — | — |
 | `VerticalScrollBarVisibility` | `ScrollBarVisibility` | Read/write | `Auto` | `OneWay` | Values / 取值 `Disabled`, `Auto`, `Hidden`, `Visible`. |
 | `VisibleShadows` | [`ScrollShadowVisibility`](../enums.md#scrollshadowvisibility) | Read-only | — | — | The currently visible edges, as determined from the viewport and configuration. Values / 取值 `Auto`, `Both`, `Top`, `Bottom`, `Left`, `Right`, `None`. |
+
+## Appearance and motion / 外观与动效
+
+Theme source / 主题源码 · [AlderTheme.axaml](../../../src/Alder.Avalonia/Themes/AlderTheme.axaml) · [ScrollShadow.axaml](../../../src/Alder.Avalonia/Themes/ScrollShadow.axaml) · [Tables.axaml](../../../src/Alder.Avalonia/Themes/Tables.axaml)
+
+Implementation / 控件实现 · [AlderScrollShadow.cs](../../../src/Alder.Avalonia/Controls/Utilities/AlderScrollShadow.cs)
+
+The declarations below are theme inputs. Selectors identify variants, states, or template parts. Light and Dark show resolvable resource literals. / 下表为主题声明，选择器对应变体、交互状态或模板部件，深浅主题列给出可追溯的资源值。
+
+| Source / 来源 | Scope / 范围 | Property / 属性 | Declaration / 声明 | Light | Dark |
+| --- | --- | --- | --- | --- | --- |
+| [Tables.axaml](../../../src/Alder.Avalonia/Themes/Tables.axaml) | `BasedOn {x:Type alder:AlderScrollViewer}` | `Background` | `Transparent` | — | — |
+| [Tables.axaml](../../../src/Alder.Avalonia/Themes/Tables.axaml) | `BasedOn {x:Type alder:AlderScrollViewer}` → `Template #PART_ContentPresenter` | `Background` | `{TemplateBinding Background}` | — | — |
+| [Tables.axaml](../../../src/Alder.Avalonia/Themes/Tables.axaml) | `BasedOn {x:Type alder:AlderScrollViewer}` → `Template #PART_ContentPresenter` | `Padding` | `{TemplateBinding Padding}` | — | — |
+| [ScrollShadow.axaml](../../../src/Alder.Avalonia/Themes/ScrollShadow.axaml) | `^ /template/ ScrollContentPresenter#PART_ContentPresenter` | `BorderBrush` | `{TemplateBinding BorderBrush}` | — | — |
+| [ScrollShadow.axaml](../../../src/Alder.Avalonia/Themes/ScrollShadow.axaml) | `^ /template/ ScrollContentPresenter#PART_ContentPresenter` | `BorderThickness` | `{TemplateBinding BorderThickness}` | — | — |
+| [ScrollShadow.axaml](../../../src/Alder.Avalonia/Themes/ScrollShadow.axaml) | `^ /template/ ScrollContentPresenter#PART_ContentPresenter` | `CornerRadius` | `{TemplateBinding CornerRadius}` | — | — |
+
+[Render a version-matched preview / 按实际版本构建预览](../appearance.md)
 
 ## Events / 事件
 

@@ -27,8 +27,40 @@ public enum TableSortDirection
 public sealed record AlderTableSort(string ColumnKey, TableSortDirection Direction);
 
 /// <summary>A typed-binding column with an optional sort key and local comparison.</summary>
+/// <remarks>Auto width fits the header and measured row content. The requested Width stays Auto while ActualWidth describes the layout.</remarks>
 public sealed class AlderTableColumn : TableViewColumn
 {
+    static AlderTableColumn() =>
+        HorizontalContentAlignmentProperty.OverrideDefaultValue<AlderTableColumn>(global::Avalonia.Layout.HorizontalAlignment.Center);
+
+    /// <summary>Identifies the <see cref="ActualWidth"/> Avalonia property.</summary>
+    public new static readonly DirectProperty<AlderTableColumn, double> ActualWidthProperty =
+        TableViewColumn.ActualWidthProperty.AddOwner<AlderTableColumn>(column => column.ActualWidth);
+    private double? arrangedWidth;
+
+    /// <summary>The width resolved by the current table layout, in device-independent pixels.</summary>
+    public new double ActualWidth => arrangedWidth ?? base.ActualWidth;
+
+    internal bool SetArrangedWidth(double? width)
+    {
+        double previous = ActualWidth;
+        arrangedWidth = width;
+        double current = ActualWidth;
+        if (previous.Equals(current)) return false;
+        RaisePropertyChanged(ActualWidthProperty, previous, current);
+        return true;
+    }
+
+    /// <inheritdoc />
+    protected override void OnPropertyChanged(AvaloniaPropertyChangedEventArgs change)
+    {
+        base.OnPropertyChanged(change);
+        if (change.Property == TableViewProperty && TableView is null) SetArrangedWidth(null);
+    }
+
+    internal static double LayoutWidth(TableViewColumn column) =>
+        column is AlderTableColumn definition ? definition.ActualWidth : column.ActualWidth;
+
     /// <summary>Identifies the <see cref="Pin"/> Avalonia property.</summary>
     public static readonly StyledProperty<TableColumnPin> PinProperty =
         AvaloniaProperty.Register<AlderTableColumn, TableColumnPin>(nameof(Pin));

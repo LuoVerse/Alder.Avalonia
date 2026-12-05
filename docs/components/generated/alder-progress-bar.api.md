@@ -26,16 +26,22 @@ Presents a value or an indeterminate operation as a horizontal progress track.
 
 [主题](../../guides/theming.zh-CN.md) · [动效](../../guides/motion.zh-CN.md) · [反馈](../../guides/feedback.zh-CN.md) · [MVVM](../../guides/mvvm-integration.zh-CN.md)
 
-Theme source / 主题源码 · [Feedback.axaml](../../../src/Alder.Avalonia/Themes/Feedback.axaml)
-
 ## Properties / 属性
 
 Defaults and binding modes come from Avalonia registration, before theme or style setters. A dash indicates no displayed registration value. / 默认值和绑定方向取自属性注册，主题和样式仍可能改变实际值。横线表示未列出注册值。
 
 | Property / 属性 | Type / 类型 | Access / 访问 | Default / 默认值 | Binding / 绑定 | Notes / 说明 |
 | --- | --- | --- | --- | --- | --- |
+| `Background` | `IBrush?` | Read/write | `null` | `OneWay` | — |
+| `BorderBrush` | `IBrush?` | Read/write | `null` | `OneWay` | — |
+| `BorderThickness` | `Thickness` | Read/write | — | `OneWay` | — |
 | `Color` | [`FeedbackColor`](../enums.md#feedbackcolor) | Read/write | `Accent` | `OneWay` | The color applied to the control. Values / 取值 `Default`, `Accent`, `Success`, `Warning`, `Danger`. |
+| `CornerRadius` | `CornerRadius` | Read/write | — | `OneWay` | — |
 | `CustomValueText` | `string?` | Read/write | `null` | `OneWay` | Optional text that replaces the default format of the current value. |
+| `FontFamily` | `FontFamily` | Read/write | — | `OneWay` | — |
+| `FontSize` | `double` | Read/write | `12` | `OneWay` | — |
+| `FontWeight` | `FontWeight` | Read/write | `Normal` | `OneWay` | Values / 取值 `Thin`, `ExtraLight`, `UltraLight`, `Light`, `SemiLight`, `Normal`, `Regular`, `Medium`, `DemiBold`, `SemiBold`, `Bold`, `ExtraBold`, `UltraBold`, `Black`, `Heavy`, `Solid`, `ExtraBlack`, `UltraBlack`. |
+| `Foreground` | `IBrush?` | Read/write | — | `OneWay` | — |
 | `FormatCulture` | `CultureInfo?` | Read/write | `null` | `OneWay` | The culture used to format the displayed value. |
 | `Fraction` | `double` | Read-only | — | — | The normalized position of the value in the range, from zero to one. |
 | `IndicatorBrush` | `IBrush?` | Read/write | `null` | `OneWay` | The brush used to draw the indicator. |
@@ -44,6 +50,7 @@ Defaults and binding modes come from Avalonia registration, before theme or styl
 | `LargeChange` | `double` | Read/write | `10` | `OneWay` | — |
 | `Maximum` | `double` | Read/write | `100` | `OneWay` | — |
 | `Minimum` | `double` | Read/write | `0` | `OneWay` | — |
+| `Padding` | `Thickness` | Read/write | — | `OneWay` | — |
 | `ShowValue` | `bool` | Read/write | `true` | `OneWay` | Whether to display the formatted value text. |
 | `Size` | [`AlderSize`](../enums.md#aldersize) | Read/write | `Medium` | `OneWay` | The size preset used for the control. Values / 取值 `Small`, `Medium`, `Large`. |
 | `SmallChange` | `double` | Read/write | `1` | `OneWay` | — |
@@ -51,6 +58,38 @@ Defaults and binding modes come from Avalonia registration, before theme or styl
 | `Value` | `double` | Read/write | `0` | `TwoWay` | — |
 | `ValueFormat` | `string?` | Read/write | `null` | `OneWay` | A standard .NET numeric format for the raw value. The default formats the fraction as a percentage. |
 | `ValueText` | `string` | Read-only | — | — | The formatted text presented for the current value. |
+
+## Appearance and motion / 外观与动效
+
+Theme source / 主题源码 · [AlderTheme.axaml](../../../src/Alder.Avalonia/Themes/AlderTheme.axaml) · [Feedback.axaml](../../../src/Alder.Avalonia/Themes/Feedback.axaml)
+
+Implementation / 控件实现 · [AlderRangeIndicator.cs](../../../src/Alder.Avalonia/Controls/Feedback/AlderRangeIndicator.cs)
+
+The declarations below are theme inputs. Selectors identify variants, states, or template parts. Light and Dark show resolvable resource literals. / 下表为主题声明，选择器对应变体、交互状态或模板部件，深浅主题列给出可追溯的资源值。
+
+| Source / 来源 | Scope / 范围 | Property / 属性 | Declaration / 声明 | Light | Dark |
+| --- | --- | --- | --- | --- | --- |
+| [Feedback.axaml](../../../src/Alder.Avalonia/Themes/Feedback.axaml) | `BasedOn AlderRangeIndicatorTheme` | `IndicatorBrush` | `{DynamicResource AlderAccent}` | `#0485F7` | `#0485F7` |
+| [Feedback.axaml](../../../src/Alder.Avalonia/Themes/Feedback.axaml) | `BasedOn AlderRangeIndicatorTheme` | `Foreground` | `{DynamicResource AlderInk}` | `#18181B` | `#FCFCFC` |
+| [Feedback.axaml](../../../src/Alder.Avalonia/Themes/Feedback.axaml) | `BasedOn AlderRangeIndicatorTheme` | `FontSize` | `14` | — | — |
+| [Feedback.axaml](../../../src/Alder.Avalonia/Themes/Feedback.axaml) | `BasedOn AlderRangeIndicatorTheme` | `FontWeight` | `Medium` | — | — |
+| [Feedback.axaml](../../../src/Alder.Avalonia/Themes/Feedback.axaml) | `BasedOn AlderRangeIndicatorTheme` → `^[Color=Default]` | `IndicatorBrush` | `{DynamicResource AlderInk}` | `#18181B` | `#FCFCFC` |
+| [Feedback.axaml](../../../src/Alder.Avalonia/Themes/Feedback.axaml) | `BasedOn AlderRangeIndicatorTheme` → `^[Color=Success]` | `IndicatorBrush` | `{DynamicResource AlderFeedbackSuccess}` | `#17C964` | `#17C964` |
+| [Feedback.axaml](../../../src/Alder.Avalonia/Themes/Feedback.axaml) | `BasedOn AlderRangeIndicatorTheme` → `^[Color=Warning]` | `IndicatorBrush` | `{DynamicResource AlderFeedbackWarning}` | `#F5A524` | `#F7B750` |
+| [Feedback.axaml](../../../src/Alder.Avalonia/Themes/Feedback.axaml) | `BasedOn AlderRangeIndicatorTheme` → `^[Color=Danger]` | `IndicatorBrush` | `{DynamicResource AlderDanger}` | `#FF383C` | `#DB3B3E` |
+| [Feedback.axaml](../../../src/Alder.Avalonia/Themes/Feedback.axaml) | `BasedOn AlderRangeIndicatorTheme` → `^:disabled` | `Opacity` | `0.5` | — | — |
+| [Feedback.axaml](../../../src/Alder.Avalonia/Themes/Feedback.axaml) | `BasedOn AlderLinearIndicatorTheme` | `CornerRadius` | `4` | — | — |
+| [Feedback.axaml](../../../src/Alder.Avalonia/Themes/Feedback.axaml) | `BasedOn AlderLinearIndicatorTheme` → `Template #Track` | `Background` | `{TemplateBinding TrackBrush}` | — | — |
+| [Feedback.axaml](../../../src/Alder.Avalonia/Themes/Feedback.axaml) | `BasedOn AlderLinearIndicatorTheme` → `Template #Track` | `CornerRadius` | `{TemplateBinding CornerRadius}` | — | — |
+| [Feedback.axaml](../../../src/Alder.Avalonia/Themes/Feedback.axaml) | `BasedOn AlderLinearIndicatorTheme` → `Template #Track` | `Height` | `8` | — | — |
+| [Feedback.axaml](../../../src/Alder.Avalonia/Themes/Feedback.axaml) | `BasedOn AlderLinearIndicatorTheme` → `Template #Fill` | `Transitions` | `DoubleTransition Property=Fraction Duration=0:0:0.3 Easing=0,0,0.2,1` | — | — |
+| [Feedback.axaml](../../../src/Alder.Avalonia/Themes/Feedback.axaml) | `BasedOn AlderLinearIndicatorTheme` → `^[Size=Small]` | `CornerRadius` | `2` | — | — |
+| [Feedback.axaml](../../../src/Alder.Avalonia/Themes/Feedback.axaml) | `BasedOn AlderLinearIndicatorTheme` → `^[Size=Small]` → `^ /template/ Border#Track` | `Height` | `4` | — | — |
+| [Feedback.axaml](../../../src/Alder.Avalonia/Themes/Feedback.axaml) | `BasedOn AlderLinearIndicatorTheme` → `^[Size=Large]` | `CornerRadius` | `6` | — | — |
+| [Feedback.axaml](../../../src/Alder.Avalonia/Themes/Feedback.axaml) | `BasedOn AlderLinearIndicatorTheme` → `^[Size=Large]` → `^ /template/ Border#Track` | `Height` | `12` | — | — |
+| [Feedback.axaml](../../../src/Alder.Avalonia/Themes/Feedback.axaml) | `BasedOn AlderLinearIndicatorTheme` → `^[(alder\|AlderMotion.Reduced)=True] /template/ alder\|FeedbackSweep#Fill` | `Transitions` | `{x:Null}` | — | — |
+
+[Render a version-matched preview / 按实际版本构建预览](../appearance.md)
 
 ## Events / 事件
 

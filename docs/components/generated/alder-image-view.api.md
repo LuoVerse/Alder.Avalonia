@@ -26,8 +26,6 @@ Views a single image or a selectable collection with zoom, pan, and an immersive
 
 [主题](../../guides/theming.zh-CN.md) · [动效](../../guides/motion.zh-CN.md) · [反馈](../../guides/feedback.zh-CN.md) · [MVVM](../../guides/mvvm-integration.zh-CN.md)
 
-Theme source / 主题源码 · [ImageView.axaml](../../../src/Alder.Avalonia/Themes/ImageView.axaml)
-
 ## Properties / 属性
 
 Defaults and binding modes come from Avalonia registration, before theme or style setters. A dash indicates no displayed registration value. / 默认值和绑定方向取自属性注册，主题和样式仍可能改变实际值。横线表示未列出注册值。
@@ -35,12 +33,21 @@ Defaults and binding modes come from Avalonia registration, before theme or styl
 | Property / 属性 | Type / 类型 | Access / 访问 | Default / 默认值 | Binding / 绑定 | Notes / 说明 |
 | --- | --- | --- | --- | --- | --- |
 | `AllowImmersivePreview` | `bool` | Read/write | `true` | `OneWay` | Whether the viewer can open in the owning top level's overlay. |
+| `Background` | `IBrush?` | Read/write | `null` | `OneWay` | — |
+| `BorderBrush` | `IBrush?` | Read/write | `null` | `OneWay` | — |
+| `BorderThickness` | `Thickness` | Read/write | — | `OneWay` | — |
+| `CornerRadius` | `CornerRadius` | Read/write | — | `OneWay` | — |
+| `FontFamily` | `FontFamily` | Read/write | — | `OneWay` | — |
+| `FontSize` | `double` | Read/write | `12` | `OneWay` | — |
+| `FontWeight` | `FontWeight` | Read/write | `Normal` | `OneWay` | Values / 取值 `Thin`, `ExtraLight`, `UltraLight`, `Light`, `SemiLight`, `Normal`, `Regular`, `Medium`, `DemiBold`, `SemiBold`, `Bold`, `ExtraBold`, `UltraBold`, `Black`, `Heavy`, `Solid`, `ExtraBlack`, `UltraBlack`. |
+| `Foreground` | `IBrush?` | Read/write | — | `OneWay` | — |
 | `ImageTransition` | [`AlderImageViewTransition`](../enums.md#alderimageviewtransition) | Read/write | `CrossFade` | `OneWay` | The transition played when the displayed image changes. Reduced motion skips this transition. Values / 取值 `CrossFade`, `Slide`, `Zoom`, `Lift`, `None`. |
 | `IsImmersive` | `bool` | Read-only | — | — | Whether the viewer currently occupies the immersive overlay. |
 | `ItemTemplate` | `IDataTemplate?` | Read/write | `null` | `OneWay` | — |
 | `Items` | `ItemCollection` | Read-only | — | — | — |
 | `ItemsPanel` | `ITemplate<Panel?>` | Read/write | — | `OneWay` | — |
 | `ItemsSource` | `IEnumerable?` | Read/write | `null` | `OneWay` | — |
+| `Padding` | `Thickness` | Read/write | — | `OneWay` | — |
 | `SelectedIndex` | `int` | Read/write | — | `TwoWay` | — |
 | `SelectedItem` | `object?` | Read/write | — | `TwoWay` | — |
 | `SelectedValue` | `object?` | Read/write | `null` | `TwoWay` | — |
@@ -50,6 +57,69 @@ Defaults and binding modes come from Avalonia registration, before theme or styl
 | `ToolbarBackdropBlurRadius` | `double` | Read/write | `0` | `OneWay` | The blur radius in DIPs behind the floating toolbar. Zero keeps the toolbar below the image. |
 | `ViewportHeight` | `double` | Read/write | `320` | `OneWay` | The inline image canvas height, in device-independent pixels. |
 | `Zoom` | `double` | Read-only | — | — | The current zoom factor. A value of 1 displays bitmap pixels at the monitor's physical pixel size. |
+
+## Appearance and motion / 外观与动效
+
+Theme source / 主题源码 · [AlderTheme.axaml](../../../src/Alder.Avalonia/Themes/AlderTheme.axaml) · [ImageView.axaml](../../../src/Alder.Avalonia/Themes/ImageView.axaml)
+
+Implementation / 控件实现 · [AlderImageView.Immersive.cs](../../../src/Alder.Avalonia/Controls/Media/AlderImageView.Immersive.cs) · [AlderImageView.cs](../../../src/Alder.Avalonia/Controls/Media/AlderImageView.cs)
+
+The declarations below are theme inputs. Selectors identify variants, states, or template parts. Light and Dark show resolvable resource literals. / 下表为主题声明，选择器对应变体、交互状态或模板部件，深浅主题列给出可追溯的资源值。
+
+| Source / 来源 | Scope / 范围 | Property / 属性 | Declaration / 声明 | Light | Dark |
+| --- | --- | --- | --- | --- | --- |
+| [ImageView.axaml](../../../src/Alder.Avalonia/Themes/ImageView.axaml) | Theme / 主题 | `Background` | `{DynamicResource AlderSurface}` | `White` | `#18181B` |
+| [ImageView.axaml](../../../src/Alder.Avalonia/Themes/ImageView.axaml) | Theme / 主题 | `Foreground` | `{DynamicResource AlderInk}` | `#18181B` | `#FCFCFC` |
+| [ImageView.axaml](../../../src/Alder.Avalonia/Themes/ImageView.axaml) | Theme / 主题 | `BorderBrush` | `{DynamicResource AlderBorder}` | `#DDDEE0` | `#28282C` |
+| [ImageView.axaml](../../../src/Alder.Avalonia/Themes/ImageView.axaml) | Theme / 主题 | `BorderThickness` | `1` | — | — |
+| [ImageView.axaml](../../../src/Alder.Avalonia/Themes/ImageView.axaml) | Theme / 主题 | `CornerRadius` | `20` | — | — |
+| [ImageView.axaml](../../../src/Alder.Avalonia/Themes/ImageView.axaml) | Theme / 主题 | `Padding` | `12` | — | — |
+| [ImageView.axaml](../../../src/Alder.Avalonia/Themes/ImageView.axaml) | `Template #PART_Surface` | `Background` | `{TemplateBinding Background}` | — | — |
+| [ImageView.axaml](../../../src/Alder.Avalonia/Themes/ImageView.axaml) | `Template #PART_Surface` | `BorderBrush` | `{TemplateBinding BorderBrush}` | — | — |
+| [ImageView.axaml](../../../src/Alder.Avalonia/Themes/ImageView.axaml) | `Template #PART_Surface` | `BorderThickness` | `{TemplateBinding BorderThickness}` | — | — |
+| [ImageView.axaml](../../../src/Alder.Avalonia/Themes/ImageView.axaml) | `Template #PART_Surface` | `CornerRadius` | `{TemplateBinding CornerRadius}` | — | — |
+| [ImageView.axaml](../../../src/Alder.Avalonia/Themes/ImageView.axaml) | `Template #PART_Surface` | `Padding` | `{TemplateBinding Padding}` | — | — |
+| [ImageView.axaml](../../../src/Alder.Avalonia/Themes/ImageView.axaml) | `Template #PART_Header` | `Margin` | `8,3,8,2` | — | — |
+| [ImageView.axaml](../../../src/Alder.Avalonia/Themes/ImageView.axaml) | `Template #PART_Title` | `FontSize` | `16` | — | — |
+| [ImageView.axaml](../../../src/Alder.Avalonia/Themes/ImageView.axaml) | `Template #PART_Title` | `FontWeight` | `SemiBold` | — | — |
+| [ImageView.axaml](../../../src/Alder.Avalonia/Themes/ImageView.axaml) | `Template #PART_Dimensions` | `FontSize` | `12` | — | — |
+| [ImageView.axaml](../../../src/Alder.Avalonia/Themes/ImageView.axaml) | `Template #PART_Dimensions` | `Foreground` | `{DynamicResource AlderMuted}` | `#71717A` | `#9F9FA9` |
+| [ImageView.axaml](../../../src/Alder.Avalonia/Themes/ImageView.axaml) | `Template #PART_Position` | `FontSize` | `13` | — | — |
+| [ImageView.axaml](../../../src/Alder.Avalonia/Themes/ImageView.axaml) | `Template #PART_Position` | `Foreground` | `{DynamicResource AlderMuted}` | `#71717A` | `#9F9FA9` |
+| [ImageView.axaml](../../../src/Alder.Avalonia/Themes/ImageView.axaml) | `Template #PART_Stage` | `Background` | `{DynamicResource AlderAppLayoutBackground}` | `#F5F5F5` | `#060607` |
+| [ImageView.axaml](../../../src/Alder.Avalonia/Themes/ImageView.axaml) | `Template #PART_Stage` | `CornerRadius` | `14` | — | — |
+| [ImageView.axaml](../../../src/Alder.Avalonia/Themes/ImageView.axaml) | `Template #PART_CanvasClip` | `CornerRadius` | `14,14,0,0` | — | — |
+| [ImageView.axaml](../../../src/Alder.Avalonia/Themes/ImageView.axaml) | `Template #PART_Viewport` | `Background` | `Transparent` | — | — |
+| [ImageView.axaml](../../../src/Alder.Avalonia/Themes/ImageView.axaml) | `Template #PART_Empty` | `Foreground` | `{DynamicResource AlderMuted}` | `#71717A` | `#9F9FA9` |
+| [ImageView.axaml](../../../src/Alder.Avalonia/Themes/ImageView.axaml) | `Template #PART_Empty` | `Margin` | `8` | — | — |
+| [ImageView.axaml](../../../src/Alder.Avalonia/Themes/ImageView.axaml) | `Template #ToolsLayout` | `Margin` | `8,0,8,16` | — | — |
+| [ImageView.axaml](../../../src/Alder.Avalonia/Themes/ImageView.axaml) | `Template #ToolsBackdrop` | `CornerRadius` | `24` | — | — |
+| [ImageView.axaml](../../../src/Alder.Avalonia/Themes/ImageView.axaml) | `Template #PART_Tools` | `Background` | `{DynamicResource AlderSurface}` | `White` | `#18181B` |
+| [ImageView.axaml](../../../src/Alder.Avalonia/Themes/ImageView.axaml) | `Template #PART_Tools` | `BorderBrush` | `{DynamicResource AlderBorder}` | `#DDDEE0` | `#28282C` |
+| [ImageView.axaml](../../../src/Alder.Avalonia/Themes/ImageView.axaml) | `Template #PART_Tools` | `BorderThickness` | `1` | — | — |
+| [ImageView.axaml](../../../src/Alder.Avalonia/Themes/ImageView.axaml) | `Template #PART_Tools` | `BoxShadow` | `{DynamicResource AlderToolbarShadow}` | `0 2 8 0 #0F000000, 0 -6 12 0 #08000000, 0 14 28 0 #14000000` | `0 10 20 0 #66000000, 0 4 12 0 #883A3A42, inset 0 0 1 0 #4DFFFFFF` |
+| [ImageView.axaml](../../../src/Alder.Avalonia/Themes/ImageView.axaml) | `Template #PART_Tools` | `CornerRadius` | `24` | — | — |
+| [ImageView.axaml](../../../src/Alder.Avalonia/Themes/ImageView.axaml) | `Template #PART_Tools` | `Padding` | `5` | — | — |
+| [ImageView.axaml](../../../src/Alder.Avalonia/Themes/ImageView.axaml) | `Template #PART_ZoomOut` | `Theme` | `{StaticResource AlderImageViewToolTheme}` | — | — |
+| [ImageView.axaml](../../../src/Alder.Avalonia/Themes/ImageView.axaml) | `Template #PART_Zoom` | `FontSize` | `13` | — | — |
+| [ImageView.axaml](../../../src/Alder.Avalonia/Themes/ImageView.axaml) | `Template #PART_Zoom` | `FontWeight` | `SemiBold` | — | — |
+| [ImageView.axaml](../../../src/Alder.Avalonia/Themes/ImageView.axaml) | `Template #PART_Zoom` | `MinWidth` | `45` | — | — |
+| [ImageView.axaml](../../../src/Alder.Avalonia/Themes/ImageView.axaml) | `Template #PART_ZoomIn` | `Theme` | `{StaticResource AlderImageViewToolTheme}` | — | — |
+| [ImageView.axaml](../../../src/Alder.Avalonia/Themes/ImageView.axaml) | `Template #PART_Fit` | `Theme` | `{StaticResource AlderImageViewModeTheme}` | — | — |
+| [ImageView.axaml](../../../src/Alder.Avalonia/Themes/ImageView.axaml) | `Template #PART_Actual` | `Theme` | `{StaticResource AlderImageViewModeTheme}` | — | — |
+| [ImageView.axaml](../../../src/Alder.Avalonia/Themes/ImageView.axaml) | `Template #PART_Open` | `Theme` | `{StaticResource AlderImageViewToolTheme}` | — | — |
+| [ImageView.axaml](../../../src/Alder.Avalonia/Themes/ImageView.axaml) | `Template #PART_Close` | `Theme` | `{StaticResource AlderImageViewToolTheme}` | — | — |
+| [ImageView.axaml](../../../src/Alder.Avalonia/Themes/ImageView.axaml) | `Template #PART_Previous` | `Theme` | `{StaticResource AlderImageViewToolTheme}` | — | — |
+| [ImageView.axaml](../../../src/Alder.Avalonia/Themes/ImageView.axaml) | `Template #PART_Thumbnails` | `Margin` | `2` | — | — |
+| [ImageView.axaml](../../../src/Alder.Avalonia/Themes/ImageView.axaml) | `Template #PART_Thumbnails` | `Spacing` | `4` | — | — |
+| [ImageView.axaml](../../../src/Alder.Avalonia/Themes/ImageView.axaml) | `Template #PART_Next` | `Theme` | `{StaticResource AlderImageViewToolTheme}` | — | — |
+| [ImageView.axaml](../../../src/Alder.Avalonia/Themes/ImageView.axaml) | `^:viewport-focus-visible /template/ Border#PART_Tools` | `Background` | `{DynamicResource AlderSurfaceSecondary}` | `#EFEFF0` | `#232325` |
+| [ImageView.axaml](../../../src/Alder.Avalonia/Themes/ImageView.axaml) | `^:toolbar-backdrop[IsImmersive=False] /template/ Border#PART_Stage` | `Height` | `{CompiledBinding ViewportHeight, RelativeSource={RelativeSource TemplatedParent}}` | — | — |
+| [ImageView.axaml](../../../src/Alder.Avalonia/Themes/ImageView.axaml) | `^:toolbar-backdrop /template/ Border#PART_Tools` | `Background` | `{DynamicResource AlderToolbarBackdropTint}` | `#D9FFFFFF` | `#D918181B` |
+| [ImageView.axaml](../../../src/Alder.Avalonia/Themes/ImageView.axaml) | `^:toolbar-backdrop:viewport-focus-visible /template/ Border#PART_Tools` | `Background` | `{DynamicResource AlderToolbarBackdropFocusTint}` | `#F2EFEFF0` | `#F2232325` |
+| [ImageView.axaml](../../../src/Alder.Avalonia/Themes/ImageView.axaml) | `^:viewport-focus-visible /template/ TextBlock#PART_Zoom` | `Foreground` | `{DynamicResource AlderSoftInk}` | `#1E63AE` | `#61A8FB` |
+
+[Render a version-matched preview / 按实际版本构建预览](../appearance.md)
 
 ## Events / 事件
 

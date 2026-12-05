@@ -4,6 +4,8 @@
 
 Use `AlderMarkdown` to render Markdown and `AlderChatConversation` to organize a scrollable conversation. The host application handles sending messages, calling models, approving tool calls, and uploading attachments. For editable rich text, see the editor guide. [Rich Text Editor](rich-text-editor.md)
 
+Start from the conversation example for the resolved package version. It links the AXAML, ViewModel, theme, and public API together. Review Markdown typography, highlighting and selection enums before overriding those parts of the renderer. [Conversation example](../components/examples/chat-conversation.md) · [Enum reference](../components/related/Alder.NativeMarkdown.UI.MarkdownTypography.md) · [AI integration](../AI-USAGE.md#connect-a-real-ai-request)
+
 ## Static content and streaming responses
 
 Bind completed Markdown directly through `Markdown`. To show source code, pass the source and language name to `AlderCodeBlock.Code` and `Language`.

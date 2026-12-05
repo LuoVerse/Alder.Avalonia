@@ -14,6 +14,7 @@ using Avalonia.Controls.Presenters;
 using Avalonia.Controls.Primitives.PopupPositioning;
 using Avalonia.Controls.Templates;
 using Avalonia.Data;
+using Avalonia.Data.Converters;
 using Avalonia.Input;
 using Avalonia.Interactivity;
 using Avalonia.Layout;
@@ -198,7 +199,7 @@ public abstract partial class AlderPicker : SelectingItemsControl
     private Button? toggle;
     private Button? clear;
     private AlderInput? editor;
-    private WrapPanel? selectionTags;
+    private Panel? selectionTags;
     private AlderSearchField? search;
     private PickerList? list;
     private StackPanel? panel;
@@ -285,7 +286,7 @@ public abstract partial class AlderPicker : SelectingItemsControl
         toggle = e.NameScope.Find<Button>("PART_Toggle");
         clear = e.NameScope.Find<Button>("PART_Clear");
         editor = e.NameScope.Find<AlderInput>("PART_Editor");
-        selectionTags = HasSearch ? e.NameScope.Find<WrapPanel>("PART_SelectionTags") : null;
+        selectionTags = HasSearch ? e.NameScope.Find<Panel>("PART_SelectionTags") : null;
         if (trigger is not null) trigger.Click += TogglePopup;
         if (toggle is not null) toggle.Click += TogglePopup;
         if (clear is not null) clear.Click += ClearSelection;
@@ -537,8 +538,8 @@ public abstract partial class AlderPicker : SelectingItemsControl
     {
         var label = new AlderTextBlock
         {
-            Text = text, FontSize = compact ? 10 : 12, LineHeight = compact ? 13 : 16,
-            TextWrapping = compact ? TextWrapping.NoWrap : TextWrapping.Wrap,
+            Text = text.ReplaceLineEndings(" "), FontSize = compact ? 10 : 11, LineHeight = compact ? 13 : 14,
+            TextWrapping = TextWrapping.NoWrap,
             TextTrimming = compact ? TextTrimming.CharacterEllipsis : TextTrimming.None,
             MaxWidth = compact ? 90 : double.PositiveInfinity,
             VerticalAlignment = VerticalAlignment.Center
@@ -567,7 +568,7 @@ public abstract partial class AlderPicker : SelectingItemsControl
         }
         var tag = new Border
         {
-            MinHeight = compact ? 16 : 20, Padding = compact ? new Thickness(5, 0, 3, 0) : new Thickness(8, 2),
+            MinHeight = compact ? 16 : 18, Padding = compact ? new Thickness(5, 0, 3, 0) : new Thickness(8, 1),
             CornerRadius = new CornerRadius(compact ? 5 : 12),
             Child = contents
         };
@@ -1319,6 +1320,13 @@ public partial class AlderSelect : AlderPicker
     /// <summary>Requests another page when the open list reaches the end of its loaded items.</summary>
     public new ICommand? LoadMoreCommand { get => GetValue(LoadMoreCommandProperty); set => SetValue(LoadMoreCommandProperty, value); }
 }
+internal static class PickerThemeValues
+{
+    // Balance the scrollbar's 7 DIP row and its 1 DIP gap so the text stays centered.
+    public static IValueConverter SelectionScrollPadding { get; } =
+        new FuncValueConverter<Vector, Thickness>(maximum => new Thickness(0, maximum.X > 0 ? 8 : 0, 0, 0));
+}
+
 /// <summary>Presents filtered suggestions while the user edits a text value.</summary>
 public sealed class AlderAutocomplete : AlderPicker
 {
@@ -1328,7 +1336,7 @@ public sealed class AlderAutocomplete : AlderPicker
 
     static AlderAutocomplete() => MaxDropDownHeightProperty.OverrideDefaultValue<AlderAutocomplete>(312);
 
-    /// <summary>Displays individually removable tags when multiple items are selected.</summary>
+    /// <summary>Displays removable tags in a single horizontally scrollable row when multiple items are selected.</summary>
     public bool ShowSelectionTags { get => GetValue(ShowSelectionTagsProperty); set => SetValue(ShowSelectionTagsProperty, value); }
 }
 /// <summary>Combines an editable value with a separately configurable drop-down list.</summary>

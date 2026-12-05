@@ -40,3 +40,27 @@ static ToastHandle ShowSaved(Control owner) =>
 ~~~
 
 Toast 跟踪后台操作时，保留返回的 `ToastHandle`。`TryUpdate` 可更新仍然存在的提示并重启它的显示时长，`Completion` 返回提示关闭原因。操作是否成功仍由应用任务决定。在 MVVM 中，由拥有正确窗口控件的视图或通知呈现服务发出提示。[Toast 源码](../../src/Alder.Avalonia/Controls/Overlays/Toast.cs) · [Toast 与宿主示例](../../samples/Alder.Avalonia.Gallery/ViewModels/ToastViewModel.cs)
+
+## 通知中心与窗口通知
+
+将 `AlderNotificationCenter.ItemsSource` 绑定到按展示顺序排列的 `ObservableCollection<AlderNotificationItem>`。条目支持标题、描述、分组、时间、类型和可选命令。打开一条消息会标记已读并执行该条目的命令。未读筛选和全部标为已读使用同一份数据。应用可以保存 `IsRead`，也可以通过 `OpenInboxCommand` 打开完整历史页面。
+
+`AlderWindowNotification.Show` 显示 304 DIP 宽的紧凑消息。`NotificationType` 决定图标和颜色。纯文本消息显示标题和正文。通过 `WindowNotificationOptions.Content` 和可选的 `ContentTemplate` 提供富内容正文。
+
+~~~csharp
+using Alder.Avalonia.Controls;
+using Avalonia.Controls.Notifications;
+
+var handle = AlderWindowNotification.Show("构建失败", NotificationType.Error,
+    "Gallery 预览未生成。", new WindowNotificationOptions
+    {
+        Owner = ownerControl,
+        Key = "gallery-build",
+        Position = NotificationPosition.BottomRight
+    });
+handle.TryUpdate("构建完成", NotificationType.Success);
+~~~
+
+默认位置为 `BottomRight`，支持 `NotificationPosition` 的六个位置。默认 `Expiration` 为零，消息保持显示直到关闭。使用句柄或同一窗口内的相同键，可原位更新正在显示的消息。每个位置默认显示三条。可以在 `AlderWindow` 中设置 `this.WindowNotification.MaxCount = 5`，绑定 `WindowNotificationMaxCount`，或调用 `AlderWindowNotification.SetMaxCount(5, owner: ownerControl)`。达到上限后，新消息入场，同时该位置最早的消息退出，关闭原因为 `ToastCloseReason.Evicted`。调低上限时，从最早的消息开始关闭超出的条目。顶部弹出新消息时，旧消息向下让位。底部弹出时，旧消息向上让位。关闭一条后，剩余消息平滑补位。减少动效模式下直接定位到最终位置。`Close` 和 `CloseAll` 关闭窗口弹窗，通知中心继续通过应用的数据保留历史和已读状态。
+
+`AlderWindow` 自动挂载和卸载宿主。使用单视图宿主时，在视图附加后调用 `AlderWindowNotification.Register(topLevel)`。需要投递到指定窗口时，显式传入 `Owner`。[Gallery 示例](../../samples/Alder.Avalonia.Gallery/Views/NotificationCenterExample.axaml)

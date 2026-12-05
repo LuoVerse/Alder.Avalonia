@@ -8,16 +8,24 @@ Read the scenario guide first when the request describes a page or workflow. Fol
 
 ## Component integration
 
+- In the current source, combine `AlderTag.Color` (preset or hex) with Solid, Filled, or Outlined. Small, Medium, and Large scale the text, leading icon, and remove glyph. [Tag colors and sizes](docs/guides/data-controls.md#tags) · [标签配色与尺寸](docs/guides/data-controls.zh-CN.md#标签)
+
+- The current Bloom Menu uses a compact Ghost close button. Bind `CloseLabel` for its accessible name. [Bloom Menu](docs/COMPONENTS.md#actions--menus) · [菜单组件](docs/COMPONENTS.zh-CN.md#操作与菜单)
 - [Radial Menu commands and open/close motion](docs/guides/navigation-and-actions.md#radial-menu) · [放射菜单的命令与开合动效](docs/guides/navigation-and-actions.zh-CN.md#放射菜单)
 
 - [Workflow editor binding and JSON](samples/Alder.Avalonia.WorkflowPrototype/README.md) · [工作流编辑器绑定与 JSON](samples/Alder.Avalonia.WorkflowPrototype/README.zh-CN.md) · [Gallery sources](docs/components/examples/workflow-editor.md)
 - [AI conversation integration and streaming](docs/guides/chat-and-markdown.md) · [AI 对话接入与流式输出](docs/guides/chat-and-markdown.zh-CN.md)
+- In the current source, titled Sidebar groups inset expanded menu content by 8 DIP and center their rows in the icon rail. `AlderSidebarMenu.GuideLines` defaults to `Hidden`, with `Always` and `Hover` available. The selected background slides across groups in the scroll area. Collapsed branches open a menu beside the icon and keep the rail collapsed after selection. [Sidebar navigation](docs/guides/navigation-and-actions.md#applayout-and-sidebar) · [侧栏导航与缩进](docs/guides/navigation-and-actions.zh-CN.md#applayout-与-sidebar)
 - [Sidebar account menu, theme selection, and sign-out](docs/guides/navigation-and-actions.md#sidebar-account-menu) · [侧栏账号菜单、主题切换与退出](docs/guides/navigation-and-actions.zh-CN.md#侧栏账号菜单)
 - [Report designer and document model](docs/guides/data-controls.md#report-template-design) · [Template, record data and runnable example](docs/components/examples/report-design.md)
-- [Compact workspace tabs](docs/guides/navigation-and-actions.md#compact-workspace-tabs)
+- In the current source, Compact workspace tabs use neutral layers to separate the strip, content and default card surfaces. `Background` sets the strip and `IndicatorBrush` sets the selected tab and content surface. The outline slides between visible headers and appears immediately on the clicked header when the previous selection is outside the viewport. [Compact workspace tabs](docs/guides/navigation-and-actions.md#compact-workspace-tabs) · [紧凑工作区页签](docs/guides/navigation-and-actions.zh-CN.md#紧凑工作区页签)
 - [Required-field validation](docs/components/alder-form.api.md) · [Paged selection and removable tags](docs/guides/forms.md#paged-search-and-persistent-selection)
+- Set `ShowPasswordToggle` or `ShowCopyButton` on `AlderInput` or `AlderInputGroup`. Built-in actions share a 28 DIP circle and a 3 DIP trailing inset. [Input actions](docs/guides/forms.md#input-actions) · [输入框操作](docs/guides/forms.zh-CN.md#输入框操作)
+- Default Card uses a single surface with slightly brighter primary Input and Select fields in the current source. [Forms in cards](docs/guides/forms.md#forms-in-cards) · [卡片内表单](docs/guides/forms.zh-CN.md#卡片内表单)
+- Autocomplete multi-select centers its selection on one row and places the horizontal scrollbar at the bottom edge when the content overflows. [Picker guide](docs/guides/forms.md#paged-search-and-persistent-selection) · [选择器](docs/guides/forms.zh-CN.md#分页搜索与跨页多选)
 - [Checked trees and on-demand children](docs/guides/data-controls.md#tree-checks-and-on-demand-children)
-- [2.1.1 changes and distribution](docs/releases/2.1.1.md) · [简体中文发布说明](docs/releases/2.1.1.zh-CN.md)
+- The File Tree theme in the current source uses 3 DIP between adjacent visible rows at every level. [File Tree layout](docs/guides/data-controls.md#file-tree) · [文件树布局与节点交互](docs/guides/data-controls.zh-CN.md#file-tree)
+- [2.1.2 changes and distribution](docs/releases/2.1.2.md) · [简体中文发布说明](docs/releases/2.1.2.zh-CN.md)
 
 ## Start here
 
@@ -39,11 +47,13 @@ Read the scenario guide first when the request describes a page or workflow. Fol
 
 ## Implement a page
 
+- [Build a native preview / 构建原生预览](docs/components/appearance.md) with the matching Gallery example, Light/Dark surfaces, and built-in motion.
 - [Theme dictionaries by control / 按控件查主题源码](docs/components/themes.md)
 - [Typed templates and page commands](docs/guides/template-bindings.md) · [模板类型与页面命令](docs/guides/template-bindings.zh-CN.md)
 
 - [Theme selection, semantic resources, and scoped overrides](docs/guides/theming.md)
 - [Built-in transitions, press effects, and reduced motion](docs/guides/motion.md)
+- Window notifications slide in as the visible stack makes room. Configure the per-position limit through the window or `AlderWindowNotification.SetMaxCount`; at capacity the oldest exits as the new message enters. [Notification center and window notifications](docs/guides/feedback.md#notification-center-and-window-notifications) · [通知中心与窗口通知](docs/guides/feedback.zh-CN.md#通知中心与窗口通知)
 - [Feedback by request state and toast ownership](docs/guides/feedback.md)
 - [MVVM state ownership, binding types, command contracts, and a copyable form](docs/guides/mvvm-integration.md)
 
@@ -52,13 +62,15 @@ Read the scenario guide first when the request describes a page or workflow. Fol
 - [Gallery example source and data files](docs/components/examples.md) lists each view, ViewModel, supporting source and local assets.
 - [Related type contracts](docs/components/related-types.md) links types used in public signatures, constructors and concrete implementations.
 
-- [Full component API index](docs/components/index.md) links public types by class name and Gallery example. Use it to find properties, default binding modes, events, and integration examples.
-- [Enum values](docs/components/enums.md) covers control variants, feedback, motion, selection, and other option types.
+- [Full component API index](docs/components/index.md) links property types, registration defaults, bindings, and examples. Each control's appearance section links the implementation and the theme's declarations by variant and state.
+- [Enum values](docs/components/enums.md) lists exact member names and numeric values, including flags where supported.
+- [AlderButton](docs/components/generated/alder-button.api.md): Commands, horizontal and vertical icon layouts, corner presets, and semantic colors for Soft, Solid, and icon-only Ghost buttons. [Button guide](docs/guides/navigation-and-actions.md#buttons) · [按钮指南](docs/guides/navigation-and-actions.zh-CN.md#按钮)
 - [AlderAppLayout](docs/components/alder-app-layout.api.md): Application shell, sidebar, drawer navigation.
 - [AlderSelect](docs/components/alder-select.api.md): Fixed dropdown, option picker, single choice.
 - [AlderForm](docs/components/alder-form.api.md): Validated submission, required fields, save flow.
-- [AlderTable](docs/components/alder-table.api.md): Tabular records, keyed selection, selection checkboxes.
-- [AlderDataGrid](docs/components/alder-data-grid.api.md): Pinned columns, virtualization, external sorting and row reordering.
+- [AlderTable](docs/components/alder-table.api.md): Tabular records, keyed selection, and content-sized columns. `Width="Auto"` fits headers and measured rows, which share pixel alignment while scrolling. The theme centers their content with 6 DIP horizontal padding and gives ordinary fixed-height cells 7 DIP vertical padding.
+- [AlderDataGrid](docs/components/alder-data-grid.api.md): Pinned columns, virtualization, external sorting and row reordering. Both table controls reuse row containers in place when a fixed `RowHeight` is configured and the rows scroll.
+- [AlderPagination](docs/components/generated/alder-pagination.api.md): Bind `CurrentPage` and `PageCount` to the host's paged data. The default current page has an accent tint, and other page numbers use a neutral hover fill.
 - [AlderActionBar](docs/components/alder-action-bar.api.md): Contextual toolbar, selected rows, bulk operations.
 
 ## Usage guides
@@ -77,6 +89,7 @@ Read the scenario guide first when the request describes a page or workflow. Fol
 - [组件目录和 Gallery 示例](docs/COMPONENTS.zh-CN.md)
 - [安装和主题配置](docs/NuGet.zh-CN.md)
 - [主题资源与覆盖](docs/guides/theming.zh-CN.md)
+- [按实际版本构建原生预览](docs/components/appearance.md#构建原生预览)
 - [内置动效与减少动效](docs/guides/motion.zh-CN.md)
 - [反馈、请求状态和 Toast](docs/guides/feedback.zh-CN.md)
 - [MVVM 状态、绑定、命令和可复制表单](docs/guides/mvvm-integration.zh-CN.md)

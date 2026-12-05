@@ -26,14 +26,48 @@ Displays an indeterminate loading indicator with a configurable size and spin pe
 
 [主题](../../guides/theming.zh-CN.md) · [动效](../../guides/motion.zh-CN.md) · [反馈](../../guides/feedback.zh-CN.md) · [MVVM](../../guides/mvvm-integration.zh-CN.md)
 
-Theme source / 主题源码 · [Feedback.axaml](../../../src/Alder.Avalonia/Themes/Feedback.axaml)
-
 ## Properties / 属性
 
 Defaults and binding modes come from Avalonia registration, before theme or style setters. A dash indicates no displayed registration value. / 默认值和绑定方向取自属性注册，主题和样式仍可能改变实际值。横线表示未列出注册值。
 
 | Property / 属性 | Type / 类型 | Access / 访问 | Default / 默认值 | Binding / 绑定 | Notes / 说明 |
 | --- | --- | --- | --- | --- | --- |
+| `Background` | `IBrush?` | Read/write | `null` | `OneWay` | — |
+| `BorderBrush` | `IBrush?` | Read/write | `null` | `OneWay` | — |
+| `BorderThickness` | `Thickness` | Read/write | — | `OneWay` | — |
 | `Color` | [`FeedbackColor`](../enums.md#feedbackcolor) | Read/write | `Accent` | `OneWay` | Accent is the initial color. Select Default to inherit the foreground. Values / 取值 `Default`, `Accent`, `Success`, `Warning`, `Danger`. |
+| `CornerRadius` | `CornerRadius` | Read/write | — | `OneWay` | — |
+| `FontFamily` | `FontFamily` | Read/write | — | `OneWay` | — |
+| `FontSize` | `double` | Read/write | `12` | `OneWay` | — |
+| `FontWeight` | `FontWeight` | Read/write | `Normal` | `OneWay` | Values / 取值 `Thin`, `ExtraLight`, `UltraLight`, `Light`, `SemiLight`, `Normal`, `Regular`, `Medium`, `DemiBold`, `SemiBold`, `Bold`, `ExtraBold`, `UltraBold`, `Black`, `Heavy`, `Solid`, `ExtraBlack`, `UltraBlack`. |
+| `Foreground` | `IBrush?` | Read/write | — | `OneWay` | — |
+| `Padding` | `Thickness` | Read/write | — | `OneWay` | — |
 | `Size` | [`SpinnerSize`](../enums.md#spinnersize) | Read/write | `Medium` | `OneWay` | The size preset used for the control. Values / 取值 `Small`, `Medium`, `Large`, `ExtraLarge`. |
 | `SpinDuration` | `TimeSpan` | Read/write | `00:00:00.7500000` | `OneWay` | The duration of one full spinner rotation. |
+
+## Appearance and motion / 外观与动效
+
+Theme source / 主题源码 · [AlderTheme.axaml](../../../src/Alder.Avalonia/Themes/AlderTheme.axaml) · [Feedback.axaml](../../../src/Alder.Avalonia/Themes/Feedback.axaml)
+
+Implementation / 控件实现 · [AlderSpinner.cs](../../../src/Alder.Avalonia/Controls/Feedback/AlderSpinner.cs)
+
+The declarations below are theme inputs. Selectors identify variants, states, or template parts. Light and Dark show resolvable resource literals. / 下表为主题声明，选择器对应变体、交互状态或模板部件，深浅主题列给出可追溯的资源值。
+
+| Source / 来源 | Scope / 范围 | Property / 属性 | Declaration / 声明 | Light | Dark |
+| --- | --- | --- | --- | --- | --- |
+| [Feedback.axaml](../../../src/Alder.Avalonia/Themes/Feedback.axaml) | `Template #SpinnerGlyph` | `Foreground` | `{TemplateBinding Foreground}` | — | — |
+| [Feedback.axaml](../../../src/Alder.Avalonia/Themes/Feedback.axaml) | `Template #SpinnerGlyph` | `Height` | `24` | — | — |
+| [Feedback.axaml](../../../src/Alder.Avalonia/Themes/Feedback.axaml) | `Template #SpinnerGlyph` | `Theme` | `{StaticResource AlderFittedPathIconTheme}` | — | — |
+| [Feedback.axaml](../../../src/Alder.Avalonia/Themes/Feedback.axaml) | `Template #SpinnerGlyph` | `Width` | `24` | — | — |
+| [Feedback.axaml](../../../src/Alder.Avalonia/Themes/Feedback.axaml) | `^[Size=Small] /template/ :is(PathIcon)#SpinnerGlyph` | `Width` | `16` | — | — |
+| [Feedback.axaml](../../../src/Alder.Avalonia/Themes/Feedback.axaml) | `^[Size=Small] /template/ :is(PathIcon)#SpinnerGlyph` | `Height` | `16` | — | — |
+| [Feedback.axaml](../../../src/Alder.Avalonia/Themes/Feedback.axaml) | `^[Size=Large] /template/ :is(PathIcon)#SpinnerGlyph` | `Width` | `32` | — | — |
+| [Feedback.axaml](../../../src/Alder.Avalonia/Themes/Feedback.axaml) | `^[Size=Large] /template/ :is(PathIcon)#SpinnerGlyph` | `Height` | `32` | — | — |
+| [Feedback.axaml](../../../src/Alder.Avalonia/Themes/Feedback.axaml) | `^[Size=ExtraLarge] /template/ :is(PathIcon)#SpinnerGlyph` | `Width` | `40` | — | — |
+| [Feedback.axaml](../../../src/Alder.Avalonia/Themes/Feedback.axaml) | `^[Size=ExtraLarge] /template/ :is(PathIcon)#SpinnerGlyph` | `Height` | `40` | — | — |
+| [Feedback.axaml](../../../src/Alder.Avalonia/Themes/Feedback.axaml) | `^[Color=Accent]` | `Foreground` | `{DynamicResource AlderAccent}` | `#0485F7` | `#0485F7` |
+| [Feedback.axaml](../../../src/Alder.Avalonia/Themes/Feedback.axaml) | `^[Color=Success]` | `Foreground` | `{DynamicResource AlderFeedbackSuccess}` | `#17C964` | `#17C964` |
+| [Feedback.axaml](../../../src/Alder.Avalonia/Themes/Feedback.axaml) | `^[Color=Warning]` | `Foreground` | `{DynamicResource AlderFeedbackWarning}` | `#F5A524` | `#F7B750` |
+| [Feedback.axaml](../../../src/Alder.Avalonia/Themes/Feedback.axaml) | `^[Color=Danger]` | `Foreground` | `{DynamicResource AlderDanger}` | `#FF383C` | `#DB3B3E` |
+
+[Render a version-matched preview / 按实际版本构建预览](../appearance.md)

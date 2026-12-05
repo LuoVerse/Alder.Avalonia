@@ -26,8 +26,6 @@ Displays a collection of slides with drag, keyboard, and optional automatic navi
 
 [主题](../../guides/theming.zh-CN.md) · [动效](../../guides/motion.zh-CN.md) · [反馈](../../guides/feedback.zh-CN.md) · [MVVM](../../guides/mvvm-integration.zh-CN.md)
 
-Theme source / 主题源码 · [Carousel.axaml](../../../src/Alder.Avalonia/Themes/Carousel.axaml)
-
 ## Properties / 属性
 
 Defaults and binding modes come from Avalonia registration, before theme or style setters. A dash indicates no displayed registration value. / 默认值和绑定方向取自属性注册，主题和样式仍可能改变实际值。横线表示未列出注册值。
@@ -35,9 +33,17 @@ Defaults and binding modes come from Avalonia registration, before theme or styl
 | Property / 属性 | Type / 类型 | Access / 访问 | Default / 默认值 | Binding / 绑定 | Notes / 说明 |
 | --- | --- | --- | --- | --- | --- |
 | `AutoPlayInterval` | `TimeSpan` | Read/write | `00:00:04` | `OneWay` | The delay between automatic advances. |
+| `Background` | `IBrush?` | Read/write | `null` | `OneWay` | — |
+| `BorderBrush` | `IBrush?` | Read/write | `null` | `OneWay` | — |
+| `BorderThickness` | `Thickness` | Read/write | — | `OneWay` | — |
 | `CanMoveNext` | `bool` | Read-only | — | — | Whether the track can currently move to a following position. |
 | `CanMovePrevious` | `bool` | Read-only | — | — | Whether the track can currently move to a previous position. |
+| `CornerRadius` | `CornerRadius` | Read/write | — | `OneWay` | — |
 | `Culture` | `CultureInfo?` | Read/write | `null` | `OneWay` | The culture used to format or interpret displayed values. |
+| `FontFamily` | `FontFamily` | Read/write | — | `OneWay` | — |
+| `FontSize` | `double` | Read/write | `12` | `OneWay` | — |
+| `FontWeight` | `FontWeight` | Read/write | `Normal` | `OneWay` | Values / 取值 `Thin`, `ExtraLight`, `UltraLight`, `Light`, `SemiLight`, `Normal`, `Regular`, `Medium`, `DemiBold`, `SemiBold`, `Bold`, `ExtraBold`, `UltraBold`, `Black`, `Heavy`, `Solid`, `ExtraBlack`, `UltraBlack`. |
+| `Foreground` | `IBrush?` | Read/write | — | `OneWay` | — |
 | `IsAutoPlayEnabled` | `bool` | Read/write | `false` | `TwoWay` | Whether the carousel initially advances without user navigation. |
 | `IsDragEnabled` | `bool` | Read/write | `true` | `OneWay` | Whether dragging can change the selected slide. |
 | `ItemTemplate` | `IDataTemplate?` | Read/write | `null` | `OneWay` | — |
@@ -47,6 +53,7 @@ Defaults and binding modes come from Avalonia registration, before theme or styl
 | `Layout` | [`AlderCarouselLayout`](../enums.md#aldercarousellayout) | Read/write | `InPlace` | `OneWay` | The visual presentation of the slides and their navigation. Values / 取值 `InPlace`, `Modal`, `Miniatures`. |
 | `Loop` | `bool` | Read/write | `false` | `OneWay` | Whether navigation can wrap between the first and last slides. |
 | `NextIcon` | `Geometry?` | Read/write | `null` | `OneWay` | The geometry used for the next icon. |
+| `Padding` | `Thickness` | Read/write | — | `OneWay` | — |
 | `PauseOnHover` | `bool` | Read/write | `true` | `OneWay` | Whether automatic advances pause when the pointer is over the carousel. |
 | `PreviousIcon` | `Geometry?` | Read/write | `null` | `OneWay` | The geometry used for the previous icon. |
 | `SelectedIndex` | `int` | Read/write | `0` | `TwoWay` | The zero-based index of the current snap position. |
@@ -61,6 +68,49 @@ Defaults and binding modes come from Avalonia registration, before theme or styl
 | `StageMaxWidth` | `double` | Read/write | `PositiveInfinity` | `OneWay` | Limits the width of the slides and their side arrows independently of the thumbnail row. |
 | `ThumbnailTemplate` | `IDataTemplate?` | Read/write | `null` | `OneWay` | The template used to present slide thumbnails. |
 | `ViewportAspectRatio` | `double` | Read/write | `0` | `OneWay` | The slide viewport's width divided by its height. Zero uses the content's preferred height. |
+
+## Appearance and motion / 外观与动效
+
+Theme source / 主题源码 · [AlderTheme.axaml](../../../src/Alder.Avalonia/Themes/AlderTheme.axaml) · [Carousel.axaml](../../../src/Alder.Avalonia/Themes/Carousel.axaml)
+
+Implementation / 控件实现 · [AlderCarousel.cs](../../../src/Alder.Avalonia/Controls/DataDisplay/AlderCarousel.cs)
+
+The declarations below are theme inputs. Selectors identify variants, states, or template parts. Light and Dark show resolvable resource literals. / 下表为主题声明，选择器对应变体、交互状态或模板部件，深浅主题列给出可追溯的资源值。
+
+| Source / 来源 | Scope / 范围 | Property / 属性 | Declaration / 声明 | Light | Dark |
+| --- | --- | --- | --- | --- | --- |
+| [Carousel.axaml](../../../src/Alder.Avalonia/Themes/Carousel.axaml) | Theme / 主题 | `Background` | `{DynamicResource AlderSurfaceSecondary}` | `#EFEFF0` | `#232325` |
+| [Carousel.axaml](../../../src/Alder.Avalonia/Themes/Carousel.axaml) | Theme / 主题 | `BorderBrush` | `{DynamicResource AlderBorder}` | `#DDDEE0` | `#28282C` |
+| [Carousel.axaml](../../../src/Alder.Avalonia/Themes/Carousel.axaml) | Theme / 主题 | `BorderThickness` | `1` | — | — |
+| [Carousel.axaml](../../../src/Alder.Avalonia/Themes/Carousel.axaml) | Theme / 主题 | `CornerRadius` | `20` | — | — |
+| [Carousel.axaml](../../../src/Alder.Avalonia/Themes/Carousel.axaml) | `Template #PART_Viewport` | `Background` | `{TemplateBinding Background}` | — | — |
+| [Carousel.axaml](../../../src/Alder.Avalonia/Themes/Carousel.axaml) | `Template #PART_Viewport` | `BorderBrush` | `{TemplateBinding BorderBrush}` | — | — |
+| [Carousel.axaml](../../../src/Alder.Avalonia/Themes/Carousel.axaml) | `Template #PART_Viewport` | `BorderThickness` | `{TemplateBinding BorderThickness}` | — | — |
+| [Carousel.axaml](../../../src/Alder.Avalonia/Themes/Carousel.axaml) | `Template #PART_Viewport` | `CornerRadius` | `{TemplateBinding CornerRadius}` | — | — |
+| [Carousel.axaml](../../../src/Alder.Avalonia/Themes/Carousel.axaml) | `Template #PART_Viewport` | `MinHeight` | `96` | — | — |
+| [Carousel.axaml](../../../src/Alder.Avalonia/Themes/Carousel.axaml) | `Template #PART_Previous` | `Theme` | `{StaticResource AlderCarouselArrowTheme}` | — | — |
+| [Carousel.axaml](../../../src/Alder.Avalonia/Themes/Carousel.axaml) | `Template #PART_Next` | `Theme` | `{StaticResource AlderCarouselArrowTheme}` | — | — |
+| [Carousel.axaml](../../../src/Alder.Avalonia/Themes/Carousel.axaml) | `Template #PART_DotStrip` | `Margin` | `2,8,2,0` | — | — |
+| [Carousel.axaml](../../../src/Alder.Avalonia/Themes/Carousel.axaml) | `Template #PART_PlayPause` | `Margin` | `4,4,0,0` | — | — |
+| [Carousel.axaml](../../../src/Alder.Avalonia/Themes/Carousel.axaml) | `Template #PART_ThumbnailStrip` | `Margin` | `0,8,0,0` | — | — |
+| [Carousel.axaml](../../../src/Alder.Avalonia/Themes/Carousel.axaml) | `Template #PART_Thumbnails` | `Margin` | `2` | — | — |
+| [Carousel.axaml](../../../src/Alder.Avalonia/Themes/Carousel.axaml) | `Template #PART_Thumbnails` | `Spacing` | `6` | — | — |
+| [Carousel.axaml](../../../src/Alder.Avalonia/Themes/Carousel.axaml) | `^:not(:modal):not(:miniatures) /template/ :is(Button)#PART_Previous` | `Margin` | `20,0,0,0` | — | — |
+| [Carousel.axaml](../../../src/Alder.Avalonia/Themes/Carousel.axaml) | `^:not(:modal):not(:miniatures) /template/ :is(Button)#PART_Next` | `Margin` | `0,0,20,0` | — | — |
+| [Carousel.axaml](../../../src/Alder.Avalonia/Themes/Carousel.axaml) | `^:modal /template/ :is(Button)#PART_Previous` | `Margin` | `0,0,28,0` | — | — |
+| [Carousel.axaml](../../../src/Alder.Avalonia/Themes/Carousel.axaml) | `^:modal /template/ :is(Button)#PART_Next` | `Margin` | `28,0,0,0` | — | — |
+| [Carousel.axaml](../../../src/Alder.Avalonia/Themes/Carousel.axaml) | `^:modal:compact /template/ :is(Button)#PART_Previous` | `Margin` | `0,0,12,0` | — | — |
+| [Carousel.axaml](../../../src/Alder.Avalonia/Themes/Carousel.axaml) | `^:modal:compact /template/ :is(Button)#PART_Next` | `Margin` | `12,0,0,0` | — | — |
+| [Carousel.axaml](../../../src/Alder.Avalonia/Themes/Carousel.axaml) | `^:modal /template/ alder\|AlderScrollShadow#PART_ThumbnailStrip` | `Margin` | `0,32,0,0` | — | — |
+| [Carousel.axaml](../../../src/Alder.Avalonia/Themes/Carousel.axaml) | `^:miniatures /template/ :is(Button)#PART_Previous` | `Margin` | `0,0,8,0` | — | — |
+| [Carousel.axaml](../../../src/Alder.Avalonia/Themes/Carousel.axaml) | `^:miniatures /template/ :is(Button)#PART_Next` | `Margin` | `8,0,0,0` | — | — |
+| [Carousel.axaml](../../../src/Alder.Avalonia/Themes/Carousel.axaml) | `^:miniatures /template/ Grid#PART_MiniatureBar` | `Margin` | `0,10,0,0` | — | — |
+| [Carousel.axaml](../../../src/Alder.Avalonia/Themes/Carousel.axaml) | `^:miniatures /template/ alder\|AlderScrollShadow#PART_ThumbnailStrip` | `Margin` | `0` | — | — |
+| [Carousel.axaml](../../../src/Alder.Avalonia/Themes/Carousel.axaml) | `^:focus-visible /template/ :is(Button)#PART_Previous, ^:focus-visible /template/ :is(Button)#PART_Next` | `Background` | `{DynamicResource AlderNeutralHover}` | `#E1E1E2` | `#2E2E31` |
+| [Carousel.axaml](../../../src/Alder.Avalonia/Themes/Carousel.axaml) | `^:focus-visible /template/ :is(Button)#PART_Previous, ^:focus-visible /template/ :is(Button)#PART_Next` | `Foreground` | `{DynamicResource AlderSoftInk}` | `#1E63AE` | `#61A8FB` |
+| [Carousel.axaml](../../../src/Alder.Avalonia/Themes/Carousel.axaml) | `^:focus-visible /template/ alder\|AlderScrollViewer#PART_DotStrip` | `Background` | `{DynamicResource AlderSurfaceSecondary}` | `#EFEFF0` | `#232325` |
+
+[Render a version-matched preview / 按实际版本构建预览](../appearance.md)
 
 ## Declared methods and constructors / 声明的方法与构造器
 

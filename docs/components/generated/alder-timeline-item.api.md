@@ -30,8 +30,6 @@ Related scenarios
 
 [主题](../../guides/theming.zh-CN.md) · [动效](../../guides/motion.zh-CN.md) · [反馈](../../guides/feedback.zh-CN.md) · [MVVM](../../guides/mvvm-integration.zh-CN.md)
 
-Theme source / 主题源码 · [ProDataDisplay.axaml](../../../src/Alder.Avalonia/Themes/ProDataDisplay.axaml)
-
 [Typed templates and page commands](../../guides/template-bindings.md) · [模板类型与页面命令](../../guides/template-bindings.zh-CN.md)
 
 ## Properties / 属性
@@ -40,9 +38,17 @@ Defaults and binding modes come from Avalonia registration, before theme or styl
 
 | Property / 属性 | Type / 类型 | Access / 访问 | Default / 默认值 | Binding / 绑定 | Notes / 说明 |
 | --- | --- | --- | --- | --- | --- |
+| `Background` | `IBrush?` | Read/write | `null` | `OneWay` | — |
+| `BorderBrush` | `IBrush?` | Read/write | `null` | `OneWay` | — |
+| `BorderThickness` | `Thickness` | Read/write | — | `OneWay` | — |
 | `Content` | `object?` | Read/write | `null` | `OneWay` | — |
 | `ContentTemplate` | `IDataTemplate?` | Read/write | `null` | `OneWay` | The value supplied to `Content`. / 模板的数据类型与传给 `Content` 的对象一致。 |
+| `CornerRadius` | `CornerRadius` | Read/write | — | `OneWay` | — |
 | `Description` | `string?` | Read/write | `null` | `OneWay` | Gets or sets the description. |
+| `FontFamily` | `FontFamily` | Read/write | — | `OneWay` | — |
+| `FontSize` | `double` | Read/write | `12` | `OneWay` | — |
+| `FontWeight` | `FontWeight` | Read/write | `Normal` | `OneWay` | Values / 取值 `Thin`, `ExtraLight`, `UltraLight`, `Light`, `SemiLight`, `Normal`, `Regular`, `Medium`, `DemiBold`, `SemiBold`, `Bold`, `ExtraBold`, `UltraBold`, `Black`, `Heavy`, `Solid`, `ExtraBlack`, `UltraBlack`. |
+| `Foreground` | `IBrush?` | Read/write | — | `OneWay` | — |
 | `Header` | `object?` | Read/write | `null` | `OneWay` | — |
 | `HeaderTemplate` | `IDataTemplate?` | Read/write | `null` | `OneWay` | The value supplied to `Header`. / 模板的数据类型与传给 `Header` 的对象一致。 |
 | `IsMarkerCentered` | `bool` | Read/write | `false` | `OneWay` | Centers the marker vertically alongside the entry. |
@@ -51,6 +57,52 @@ Defaults and binding modes come from Avalonia registration, before theme or styl
 | `Marker` | `object?` | Read/write | `null` | `OneWay` | Gets or sets the marker. |
 | `MarkerBrush` | `IBrush?` | Read/write | `null` | `OneWay` | Overrides the foreground brush of the marker. |
 | `MarkerColor` | [`AlderStatusColor`](../enums.md#alderstatuscolor) | Read/write | `Default` | `OneWay` | Sets the semantic foreground, outline and background of the marker. Values / 取值 `Default`, `Accent`, `Success`, `Warning`, `Danger`. |
+| `Padding` | `Thickness` | Read/write | — | `OneWay` | — |
 | `ShowMarkerDot` | `bool` | Read/write | `true` | `OneWay` | Whether an empty marker shows a dot. |
 | `ShowMarkerFrame` | `bool` | Read/write | `true` | `OneWay` | Whether to draw the circular frame behind the marker. |
 | `Time` | `string?` | Read/write | `null` | `OneWay` | Gets or sets the time. |
+
+## Appearance and motion / 外观与动效
+
+Theme source / 主题源码 · [AlderTheme.axaml](../../../src/Alder.Avalonia/Themes/AlderTheme.axaml) · [ProDataDisplay.axaml](../../../src/Alder.Avalonia/Themes/ProDataDisplay.axaml)
+
+Implementation / 控件实现 · [AlderTimeline.cs](../../../src/Alder.Avalonia/Controls/DataDisplay/AlderTimeline.cs)
+
+The declarations below are theme inputs. Selectors identify variants, states, or template parts. Light and Dark show resolvable resource literals. / 下表为主题声明，选择器对应变体、交互状态或模板部件，深浅主题列给出可追溯的资源值。
+
+| Source / 来源 | Scope / 范围 | Property / 属性 | Declaration / 声明 | Light | Dark |
+| --- | --- | --- | --- | --- | --- |
+| [ProDataDisplay.axaml](../../../src/Alder.Avalonia/Themes/ProDataDisplay.axaml) | `Template #PART_Rail` | `Width` | `22` | — | — |
+| [ProDataDisplay.axaml](../../../src/Alder.Avalonia/Themes/ProDataDisplay.axaml) | `Template #Before` | `Background` | `{DynamicResource AlderSeparator}` | `#E4E4E7` | `#212124` |
+| [ProDataDisplay.axaml](../../../src/Alder.Avalonia/Themes/ProDataDisplay.axaml) | `Template #Before` | `Width` | `2` | — | — |
+| [ProDataDisplay.axaml](../../../src/Alder.Avalonia/Themes/ProDataDisplay.axaml) | `Template #After` | `Background` | `{DynamicResource AlderSeparator}` | `#E4E4E7` | `#212124` |
+| [ProDataDisplay.axaml](../../../src/Alder.Avalonia/Themes/ProDataDisplay.axaml) | `Template #After` | `Width` | `2` | — | — |
+| [ProDataDisplay.axaml](../../../src/Alder.Avalonia/Themes/ProDataDisplay.axaml) | `Template #MarkerFrame` | `BorderBrush` | `{DynamicResource AlderBorder}` | `#DDDEE0` | `#28282C` |
+| [ProDataDisplay.axaml](../../../src/Alder.Avalonia/Themes/ProDataDisplay.axaml) | `Template #MarkerFrame` | `BorderThickness` | `1` | — | — |
+| [ProDataDisplay.axaml](../../../src/Alder.Avalonia/Themes/ProDataDisplay.axaml) | `Template #MarkerFrame` | `CornerRadius` | `11` | — | — |
+| [ProDataDisplay.axaml](../../../src/Alder.Avalonia/Themes/ProDataDisplay.axaml) | `Template #MarkerFrame` | `Height` | `22` | — | — |
+| [ProDataDisplay.axaml](../../../src/Alder.Avalonia/Themes/ProDataDisplay.axaml) | `Template #MarkerFrame` | `Width` | `22` | — | — |
+| [ProDataDisplay.axaml](../../../src/Alder.Avalonia/Themes/ProDataDisplay.axaml) | `Template #MarkerContent` | `Foreground` | `{TemplateBinding MarkerBrush}` | — | — |
+| [ProDataDisplay.axaml](../../../src/Alder.Avalonia/Themes/ProDataDisplay.axaml) | `Template #Entry` | `Margin` | `10,0,10,16` | — | — |
+| [ProDataDisplay.axaml](../../../src/Alder.Avalonia/Themes/ProDataDisplay.axaml) | `Template #Entry` | `Spacing` | `4` | — | — |
+| [ProDataDisplay.axaml](../../../src/Alder.Avalonia/Themes/ProDataDisplay.axaml) | `Template #LeadingContext` | `Margin` | `10,0,10,16` | — | — |
+| [ProDataDisplay.axaml](../../../src/Alder.Avalonia/Themes/ProDataDisplay.axaml) | `^[ShowMarkerFrame=False] /template/ ContentPresenter#MarkerContent` | `Margin` | `-3,0` | — | — |
+| [ProDataDisplay.axaml](../../../src/Alder.Avalonia/Themes/ProDataDisplay.axaml) | `^.compact /template/ StackPanel#Entry, ^.compact /template/ ContentPresenter#LeadingContext` | `Margin` | `10,0,10,12` | — | — |
+| [ProDataDisplay.axaml](../../../src/Alder.Avalonia/Themes/ProDataDisplay.axaml) | `^.spacious /template/ StackPanel#Entry` | `Margin` | `12,2,12,24` | — | — |
+| [ProDataDisplay.axaml](../../../src/Alder.Avalonia/Themes/ProDataDisplay.axaml) | `^.last-entry /template/ StackPanel#Entry, ^.last-entry /template/ ContentPresenter#LeadingContext` | `Margin` | `10,0` | — | — |
+| [ProDataDisplay.axaml](../../../src/Alder.Avalonia/Themes/ProDataDisplay.axaml) | `^.centered /template/ StackPanel#Entry` | `Margin` | `10,0,0,16` | — | — |
+| [ProDataDisplay.axaml](../../../src/Alder.Avalonia/Themes/ProDataDisplay.axaml) | `^.centered.leading-entry /template/ StackPanel#Entry` | `Margin` | `0,0,10,16` | — | — |
+| [ProDataDisplay.axaml](../../../src/Alder.Avalonia/Themes/ProDataDisplay.axaml) | `^.centered.compact /template/ StackPanel#Entry` | `Margin` | `10,0,0,12` | — | — |
+| [ProDataDisplay.axaml](../../../src/Alder.Avalonia/Themes/ProDataDisplay.axaml) | `^.centered.compact.leading-entry /template/ StackPanel#Entry` | `Margin` | `0,0,10,12` | — | — |
+| [ProDataDisplay.axaml](../../../src/Alder.Avalonia/Themes/ProDataDisplay.axaml) | `^.centered.last-entry /template/ StackPanel#Entry` | `Margin` | `10,0,0,0` | — | — |
+| [ProDataDisplay.axaml](../../../src/Alder.Avalonia/Themes/ProDataDisplay.axaml) | `^.centered.last-entry.leading-entry /template/ StackPanel#Entry` | `Margin` | `0,0,10,0` | — | — |
+| [ProDataDisplay.axaml](../../../src/Alder.Avalonia/Themes/ProDataDisplay.axaml) | `^[MarkerColor=Accent] /template/ Border#MarkerFrame` | `Background` | `{DynamicResource AlderSoft}` | `#260485F7` | `#1F0485F7` |
+| [ProDataDisplay.axaml](../../../src/Alder.Avalonia/Themes/ProDataDisplay.axaml) | `^[MarkerColor=Accent] /template/ Border#MarkerFrame` | `BorderBrush` | `{DynamicResource AlderAccent}` | `#0485F7` | `#0485F7` |
+| [ProDataDisplay.axaml](../../../src/Alder.Avalonia/Themes/ProDataDisplay.axaml) | `^[MarkerColor=Success] /template/ Border#MarkerFrame` | `Background` | `{DynamicResource AlderAvatarSuccessSoft}` | `#2614C965` | `#1F19C563` |
+| [ProDataDisplay.axaml](../../../src/Alder.Avalonia/Themes/ProDataDisplay.axaml) | `^[MarkerColor=Success] /template/ Border#MarkerFrame` | `BorderBrush` | `{DynamicResource AlderTimelineSuccessStroke}` | `#70D29C` | `#236941` |
+| [ProDataDisplay.axaml](../../../src/Alder.Avalonia/Themes/ProDataDisplay.axaml) | `^[MarkerColor=Warning] /template/ Border#MarkerFrame` | `Background` | `{DynamicResource AlderAvatarWarningSoft}` | `#26F8A822` | `#1FF7B552` |
+| [ProDataDisplay.axaml](../../../src/Alder.Avalonia/Themes/ProDataDisplay.axaml) | `^[MarkerColor=Warning] /template/ Border#MarkerFrame` | `BorderBrush` | `{DynamicResource AlderTimelineWarningStroke}` | `#EABE79` | `#80561D` |
+| [ProDataDisplay.axaml](../../../src/Alder.Avalonia/Themes/ProDataDisplay.axaml) | `^[MarkerColor=Danger] /template/ Border#MarkerFrame` | `Background` | `{DynamicResource AlderDangerSoft}` | `#26FF383C` | `#26DB3B3E` |
+| [ProDataDisplay.axaml](../../../src/Alder.Avalonia/Themes/ProDataDisplay.axaml) | `^[MarkerColor=Danger] /template/ Border#MarkerFrame` | `BorderBrush` | `{DynamicResource AlderTimelineDangerStroke}` | `#E79695` | `#8A3535` |
+
+[Render a version-matched preview / 按实际版本构建预览](../appearance.md)

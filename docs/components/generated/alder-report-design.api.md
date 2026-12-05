@@ -34,9 +34,24 @@ Defaults and binding modes come from Avalonia registration, before theme or styl
 
 | Property / 属性 | Type / 类型 | Access / 访问 | Default / 默认值 | Binding / 绑定 | Notes / 说明 |
 | --- | --- | --- | --- | --- | --- |
+| `Background` | `IBrush?` | Read/write | `null` | `OneWay` | — |
+| `BorderBrush` | `IBrush?` | Read/write | `null` | `OneWay` | — |
+| `BorderThickness` | `Thickness` | Read/write | — | `OneWay` | — |
 | `Content` | `object?` | Read/write | `null` | `OneWay` | — |
 | `ContentTemplate` | `IDataTemplate?` | Read/write | `null` | `OneWay` | The value supplied to `Content`. / 模板的数据类型与传给 `Content` 的对象一致。 |
+| `CornerRadius` | `CornerRadius` | Read/write | — | `OneWay` | — |
 | `Document` | [`AlderReportDocument`](alder-report-document.api.md) | Read/write | — | `TwoWay` | Gets the current immutable template or replaces the open document. |
 | `EditorLanguage` | `string?` | Read/write | `null` | `OneWay` | Language tag for the editor chrome. Defaults to the current UI culture. |
+| `FontFamily` | `FontFamily` | Read/write | — | `OneWay` | — |
+| `FontSize` | `double` | Read/write | `12` | `OneWay` | — |
+| `FontWeight` | `FontWeight` | Read/write | `Normal` | `OneWay` | Values / 取值 `Thin`, `ExtraLight`, `UltraLight`, `Light`, `SemiLight`, `Normal`, `Regular`, `Medium`, `DemiBold`, `SemiBold`, `Bold`, `ExtraBold`, `UltraBold`, `Black`, `Heavy`, `Solid`, `ExtraBlack`, `UltraBlack`. |
+| `Foreground` | `IBrush?` | Read/write | — | `OneWay` | — |
 | `IsModified` | `bool` | Read-only | — | — | Whether the current template differs from the last opened or saved snapshot. |
+| `Padding` | `Thickness` | Read/write | — | `OneWay` | — |
 | `SampleData` | `JsonObject?` | Read/write | `null` | `OneWay` | Root data for field and table bindings. Replace this value to refresh the preview. |
+
+## Appearance and motion / 外观与动效
+
+Implementation / 控件实现 · [AlderReportDesign.Files.cs](../../../src/Alder.Avalonia/Controls/ReportDesign/AlderReportDesign.Files.cs) · [AlderReportDesign.Inspector.cs](../../../src/Alder.Avalonia/Controls/ReportDesign/AlderReportDesign.Inspector.cs) · [AlderReportDesign.Layout.cs](../../../src/Alder.Avalonia/Controls/ReportDesign/AlderReportDesign.Layout.cs) · [AlderReportDesign.Ribbon.cs](../../../src/Alder.Avalonia/Controls/ReportDesign/AlderReportDesign.Ribbon.cs) · [AlderReportDesign.cs](../../../src/Alder.Avalonia/Controls/ReportDesign/AlderReportDesign.cs)
+
+[Render a version-matched preview / 按实际版本构建预览](../appearance.md)

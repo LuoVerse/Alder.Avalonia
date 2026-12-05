@@ -30,8 +30,6 @@ Related scenarios
 
 [主题](../../guides/theming.zh-CN.md) · [动效](../../guides/motion.zh-CN.md) · [反馈](../../guides/feedback.zh-CN.md) · [MVVM](../../guides/mvvm-integration.zh-CN.md)
 
-Theme source / 主题源码 · [CheckboxButtonGroup.axaml](../../../src/Alder.Avalonia/Themes/CheckboxButtonGroup.axaml)
-
 [Typed templates and page commands](../../guides/template-bindings.md) · [模板类型与页面命令](../../guides/template-bindings.zh-CN.md)
 
 ## Properties / 属性
@@ -40,15 +38,23 @@ Defaults and binding modes come from Avalonia registration, before theme or styl
 
 | Property / 属性 | Type / 类型 | Access / 访问 | Default / 默认值 | Binding / 绑定 | Notes / 说明 |
 | --- | --- | --- | --- | --- | --- |
+| `Background` | `IBrush?` | Read/write | `null` | `OneWay` | — |
+| `BorderBrush` | `IBrush?` | Read/write | `null` | `OneWay` | — |
+| `BorderThickness` | `Thickness` | Read/write | — | `OneWay` | — |
 | `CheckedIcon` | `Geometry?` | Read/write | `null` | `OneWay` | Overrides the built-in animated checkmark when supplied. |
 | `Command` | `ICommand?` | Read/write | `null` | `OneWay` | Command argument / 命令参数 `CommandParameter (object?)`. |
 | `CommandParameter` | `object?` | Read/write | `null` | `OneWay` | — |
 | `Content` | `object?` | Read/write | `null` | `OneWay` | — |
 | `ContentTemplate` | `IDataTemplate?` | Read/write | `null` | `OneWay` | The value supplied to `Content`. / 模板的数据类型与传给 `Content` 的对象一致。 |
+| `CornerRadius` | `CornerRadius` | Read/write | — | `OneWay` | — |
 | `Description` | `string?` | Read/write | `null` | `OneWay` | Supporting text displayed beside the checkbox label. |
 | `Details` | `object?` | Read/write | `null` | `OneWay` | Optional content shown below the card description. |
 | `ErrorMessage` | `string?` | Read/write | `null` | `OneWay` | The error text visible in the invalid state. |
 | `Feedback` | [`AlderPressableFeedback?`](alder-pressable-feedback.api.md) | Read/write | `null` | `OneWay` | Optional motion settings for this control's press and hover feedback. |
+| `FontFamily` | `FontFamily` | Read/write | — | `OneWay` | — |
+| `FontSize` | `double` | Read/write | `12` | `OneWay` | — |
+| `FontWeight` | `FontWeight` | Read/write | `Normal` | `OneWay` | Values / 取值 `Thin`, `ExtraLight`, `UltraLight`, `Light`, `SemiLight`, `Normal`, `Regular`, `Medium`, `DemiBold`, `SemiBold`, `Bold`, `ExtraBold`, `UltraBold`, `Black`, `Heavy`, `Solid`, `ExtraBlack`, `UltraBlack`. |
+| `Foreground` | `IBrush?` | Read/write | — | `OneWay` | — |
 | `Icon` | `object?` | Read/write | `null` | `OneWay` | The optional content displayed before the card label. |
 | `IndeterminateIcon` | `Geometry?` | Read/write | `null` | `OneWay` | The geometry displayed when the checkbox state is indeterminate. |
 | `Indicator` | `object?` | Read/write | `null` | `OneWay` | The custom content shown at the top end of the card while selected. |
@@ -59,9 +65,54 @@ Defaults and binding modes come from Avalonia registration, before theme or styl
 | `IsReadOnly` | `bool` | Read/write | `false` | `OneWay` | Whether the value is protected from user edits. |
 | `IsRequired` | `bool` | Read/write | `false` | `OneWay` | Whether the field is presented as required. |
 | `IsRippleEnabled` | `bool` | Read/write | `false` | `OneWay` | Whether activating the card produces a clipped ripple. |
+| `Padding` | `Thickness` | Read/write | — | `OneWay` | — |
 | `SelectionBrush` | `IBrush?` | Read/write | `null` | `OneWay` | The brush used for the inset selection ring. |
 | `ShowIndicator` | `bool` | Read/write | `true` | `OneWay` | Whether to display the default or custom selection indicator. |
 | `Variant` | [`CheckBoxVariant`](../enums.md#checkboxvariant) | Read/write | `Primary` | `OneWay` | The visual treatment applied to the control. Values / 取值 `Primary`, `Secondary`. |
+
+## Appearance and motion / 外观与动效
+
+Theme source / 主题源码 · [AlderTheme.axaml](../../../src/Alder.Avalonia/Themes/AlderTheme.axaml) · [CheckboxButtonGroup.axaml](../../../src/Alder.Avalonia/Themes/CheckboxButtonGroup.axaml)
+
+Implementation / 控件实现 · [AlderCheckboxButtonGroupItem.cs](../../../src/Alder.Avalonia/Controls/Forms/AlderCheckboxButtonGroupItem.cs)
+
+The declarations below are theme inputs. Selectors identify variants, states, or template parts. Light and Dark show resolvable resource literals. / 下表为主题声明，选择器对应变体、交互状态或模板部件，深浅主题列给出可追溯的资源值。
+
+| Source / 来源 | Scope / 范围 | Property / 属性 | Declaration / 声明 | Light | Dark |
+| --- | --- | --- | --- | --- | --- |
+| [CheckboxButtonGroup.axaml](../../../src/Alder.Avalonia/Themes/CheckboxButtonGroup.axaml) | Theme / 主题 | `Background` | `{DynamicResource AlderSurface}` | `White` | `#18181B` |
+| [CheckboxButtonGroup.axaml](../../../src/Alder.Avalonia/Themes/CheckboxButtonGroup.axaml) | Theme / 主题 | `Foreground` | `{DynamicResource AlderInk}` | `#18181B` | `#FCFCFC` |
+| [CheckboxButtonGroup.axaml](../../../src/Alder.Avalonia/Themes/CheckboxButtonGroup.axaml) | Theme / 主题 | `BorderBrush` | `{DynamicResource AlderBorder}` | `#DDDEE0` | `#28282C` |
+| [CheckboxButtonGroup.axaml](../../../src/Alder.Avalonia/Themes/CheckboxButtonGroup.axaml) | Theme / 主题 | `BorderThickness` | `1` | — | — |
+| [CheckboxButtonGroup.axaml](../../../src/Alder.Avalonia/Themes/CheckboxButtonGroup.axaml) | Theme / 主题 | `CornerRadius` | `16` | — | — |
+| [CheckboxButtonGroup.axaml](../../../src/Alder.Avalonia/Themes/CheckboxButtonGroup.axaml) | Theme / 主题 | `Padding` | `20,16` | — | — |
+| [CheckboxButtonGroup.axaml](../../../src/Alder.Avalonia/Themes/CheckboxButtonGroup.axaml) | Theme / 主题 | `FontSize` | `14` | — | — |
+| [CheckboxButtonGroup.axaml](../../../src/Alder.Avalonia/Themes/CheckboxButtonGroup.axaml) | Theme / 主题 | `FontWeight` | `Medium` | — | — |
+| [CheckboxButtonGroup.axaml](../../../src/Alder.Avalonia/Themes/CheckboxButtonGroup.axaml) | `Template #CardFace` | `Background` | `{TemplateBinding Background}` | — | — |
+| [CheckboxButtonGroup.axaml](../../../src/Alder.Avalonia/Themes/CheckboxButtonGroup.axaml) | `Template #CardFace` | `BorderBrush` | `{TemplateBinding BorderBrush}` | — | — |
+| [CheckboxButtonGroup.axaml](../../../src/Alder.Avalonia/Themes/CheckboxButtonGroup.axaml) | `Template #CardFace` | `BorderThickness` | `{TemplateBinding BorderThickness}` | — | — |
+| [CheckboxButtonGroup.axaml](../../../src/Alder.Avalonia/Themes/CheckboxButtonGroup.axaml) | `Template #CardFace` | `CornerRadius` | `{TemplateBinding CornerRadius}` | — | — |
+| [CheckboxButtonGroup.axaml](../../../src/Alder.Avalonia/Themes/CheckboxButtonGroup.axaml) | `Template #RippleClip` | `CornerRadius` | `{TemplateBinding CornerRadius}` | — | — |
+| [CheckboxButtonGroup.axaml](../../../src/Alder.Avalonia/Themes/CheckboxButtonGroup.axaml) | `Template #SelectionRing` | `BorderBrush` | `{TemplateBinding SelectionBrush}` | — | — |
+| [CheckboxButtonGroup.axaml](../../../src/Alder.Avalonia/Themes/CheckboxButtonGroup.axaml) | `Template #SelectionRing` | `BorderThickness` | `2` | — | — |
+| [CheckboxButtonGroup.axaml](../../../src/Alder.Avalonia/Themes/CheckboxButtonGroup.axaml) | `Template #SelectionRing` | `CornerRadius` | `{TemplateBinding CornerRadius}` | — | — |
+| [CheckboxButtonGroup.axaml](../../../src/Alder.Avalonia/Themes/CheckboxButtonGroup.axaml) | `Template #SelectionRing` | `Opacity` | `0` | — | — |
+| [CheckboxButtonGroup.axaml](../../../src/Alder.Avalonia/Themes/CheckboxButtonGroup.axaml) | `Template #SelectionRing` | `Transitions` | `DoubleTransition Property=Opacity Duration=0:0:0.15 Easing=CubicEaseOut` | — | — |
+| [CheckboxButtonGroup.axaml](../../../src/Alder.Avalonia/Themes/CheckboxButtonGroup.axaml) | `Template #LeadingIcon` | `Height` | `22` | — | — |
+| [CheckboxButtonGroup.axaml](../../../src/Alder.Avalonia/Themes/CheckboxButtonGroup.axaml) | `Template #LeadingIcon` | `Margin` | `0,0,16,0` | — | — |
+| [CheckboxButtonGroup.axaml](../../../src/Alder.Avalonia/Themes/CheckboxButtonGroup.axaml) | `Template #LeadingIcon` | `Width` | `22` | — | — |
+| [CheckboxButtonGroup.axaml](../../../src/Alder.Avalonia/Themes/CheckboxButtonGroup.axaml) | `Template #IndicatorSlot` | `Margin` | `8,-6,-5,0` | — | — |
+| [CheckboxButtonGroup.axaml](../../../src/Alder.Avalonia/Themes/CheckboxButtonGroup.axaml) | `Template #DefaultCheck` | `MinHeight` | `16` | — | — |
+| [CheckboxButtonGroup.axaml](../../../src/Alder.Avalonia/Themes/CheckboxButtonGroup.axaml) | `Template #CustomIndicator` | `Opacity` | `0` | — | — |
+| [CheckboxButtonGroup.axaml](../../../src/Alder.Avalonia/Themes/CheckboxButtonGroup.axaml) | `Template #CustomIndicator` | `Transitions` | `DoubleTransition Property=Opacity Duration=0:0:0.15 Easing=CubicEaseOut` | — | — |
+| [CheckboxButtonGroup.axaml](../../../src/Alder.Avalonia/Themes/CheckboxButtonGroup.axaml) | `^:checked /template/ Border#SelectionRing, ^:indeterminate /template/ Border#SelectionRing,                      ^:checked /template/ ContentPresenter#CustomIndicator, ^:indeterminate /template/ ContentPresenter#CustomIndicator` | `Opacity` | `1` | — | — |
+| [CheckboxButtonGroup.axaml](../../../src/Alder.Avalonia/Themes/CheckboxButtonGroup.axaml) | `^:focus-visible:not(:disabled) /template/ Border#CardFace` | `Background` | `{DynamicResource AlderNeutralHover}` | `#E1E1E2` | `#2E2E31` |
+| [CheckboxButtonGroup.axaml](../../../src/Alder.Avalonia/Themes/CheckboxButtonGroup.axaml) | `^.alder-invalid /template/ Border#CardFace, ^:alder-invalid /template/ Border#CardFace` | `BorderBrush` | `{DynamicResource AlderDanger}` | `#FF383C` | `#DB3B3E` |
+| [CheckboxButtonGroup.axaml](../../../src/Alder.Avalonia/Themes/CheckboxButtonGroup.axaml) | `^:disabled` | `Opacity` | `.5` | — | — |
+| [CheckboxButtonGroup.axaml](../../../src/Alder.Avalonia/Themes/CheckboxButtonGroup.axaml) | `^:disabled /template/ alder\|AlderCheckBox#DefaultCheck` | `Opacity` | `1` | — | — |
+| [CheckboxButtonGroup.axaml](../../../src/Alder.Avalonia/Themes/CheckboxButtonGroup.axaml) | `^[(alder\|AlderMotion.Reduced)=True] /template/ Border#SelectionRing,                      ^[(alder\|AlderMotion.Reduced)=True] /template/ ContentPresenter#CustomIndicator` | `Transitions` | `{x:Null}` | — | — |
+
+[Render a version-matched preview / 按实际版本构建预览](../appearance.md)
 
 ## Events / 事件
 

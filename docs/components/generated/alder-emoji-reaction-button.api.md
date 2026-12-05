@@ -26,8 +26,6 @@ A compact emoji toggle with an animated reaction count.
 
 [主题](../../guides/theming.zh-CN.md) · [动效](../../guides/motion.zh-CN.md) · [反馈](../../guides/feedback.zh-CN.md) · [MVVM](../../guides/mvvm-integration.zh-CN.md)
 
-Theme source / 主题源码 · [Emoji.axaml](../../../src/Alder.Avalonia/Themes/Emoji.axaml)
-
 [Typed templates and page commands](../../guides/template-bindings.md) · [模板类型与页面命令](../../guides/template-bindings.zh-CN.md)
 
 ## Properties / 属性
@@ -37,15 +35,74 @@ Defaults and binding modes come from Avalonia registration, before theme or styl
 | Property / 属性 | Type / 类型 | Access / 访问 | Default / 默认值 | Binding / 绑定 | Notes / 说明 |
 | --- | --- | --- | --- | --- | --- |
 | `AutoUpdateCount` | `bool` | Read/write | `true` | `OneWay` | Whether a user toggle adjusts Count by one. |
+| `Background` | `IBrush?` | Read/write | `null` | `OneWay` | — |
+| `BorderBrush` | `IBrush?` | Read/write | `null` | `OneWay` | — |
+| `BorderThickness` | `Thickness` | Read/write | — | `OneWay` | — |
 | `Command` | `ICommand?` | Read/write | `null` | `OneWay` | Command argument / 命令参数 `CommandParameter (object?)`. |
 | `CommandParameter` | `object?` | Read/write | `null` | `OneWay` | — |
 | `Content` | `object?` | Read/write | `null` | `OneWay` | — |
 | `ContentTemplate` | `IDataTemplate?` | Read/write | `null` | `OneWay` | The value supplied to `Content`. / 模板的数据类型与传给 `Content` 的对象一致。 |
+| `CornerRadius` | `CornerRadius` | Read/write | — | `OneWay` | — |
 | `Count` | `int` | Read/write | `0` | `TwoWay` | The number of reactions represented by the button. |
 | `Emoji` | `string` | Read/write | `"\uD83D\uDC4D"` | `OneWay` | The emoji displayed beside the count. |
+| `FontFamily` | `FontFamily` | Read/write | — | `OneWay` | — |
+| `FontSize` | `double` | Read/write | `12` | `OneWay` | — |
+| `FontWeight` | `FontWeight` | Read/write | `Normal` | `OneWay` | Values / 取值 `Thin`, `ExtraLight`, `UltraLight`, `Light`, `SemiLight`, `Normal`, `Regular`, `Medium`, `DemiBold`, `SemiBold`, `Bold`, `ExtraBold`, `UltraBold`, `Black`, `Heavy`, `Solid`, `ExtraBlack`, `UltraBlack`. |
+| `Foreground` | `IBrush?` | Read/write | — | `OneWay` | — |
 | `IsChecked` | `bool?` | Read/write | `false` | `TwoWay` | — |
 | `IsReadOnly` | `bool` | Read/write | `false` | `OneWay` | Whether the selection and count are protected from user input. |
+| `Padding` | `Thickness` | Read/write | — | `OneWay` | — |
 | `Size` | [`AlderSize`](../enums.md#aldersize) | Read/write | `Medium` | `OneWay` | The visual size of the reaction button. Values / 取值 `Small`, `Medium`, `Large`. |
+
+## Appearance and motion / 外观与动效
+
+Theme source / 主题源码 · [AlderTheme.axaml](../../../src/Alder.Avalonia/Themes/AlderTheme.axaml) · [Emoji.axaml](../../../src/Alder.Avalonia/Themes/Emoji.axaml)
+
+Implementation / 控件实现 · [AlderEmojiReactionButton.cs](../../../src/Alder.Avalonia/Controls/Feedback/AlderEmojiReactionButton.cs)
+
+The declarations below are theme inputs. Selectors identify variants, states, or template parts. Light and Dark show resolvable resource literals. / 下表为主题声明，选择器对应变体、交互状态或模板部件，深浅主题列给出可追溯的资源值。
+
+| Source / 来源 | Scope / 范围 | Property / 属性 | Declaration / 声明 | Light | Dark |
+| --- | --- | --- | --- | --- | --- |
+| [Emoji.axaml](../../../src/Alder.Avalonia/Themes/Emoji.axaml) | Theme / 主题 | `Height` | `24` | — | — |
+| [Emoji.axaml](../../../src/Alder.Avalonia/Themes/Emoji.axaml) | Theme / 主题 | `Padding` | `6,0` | — | — |
+| [Emoji.axaml](../../../src/Alder.Avalonia/Themes/Emoji.axaml) | Theme / 主题 | `FontSize` | `14` | — | — |
+| [Emoji.axaml](../../../src/Alder.Avalonia/Themes/Emoji.axaml) | Theme / 主题 | `FontWeight` | `Medium` | — | — |
+| [Emoji.axaml](../../../src/Alder.Avalonia/Themes/Emoji.axaml) | Theme / 主题 | `CornerRadius` | `999` | — | — |
+| [Emoji.axaml](../../../src/Alder.Avalonia/Themes/Emoji.axaml) | Theme / 主题 | `Background` | `{DynamicResource AlderNeutral}` | `#EBEBEC` | `#27272A` |
+| [Emoji.axaml](../../../src/Alder.Avalonia/Themes/Emoji.axaml) | Theme / 主题 | `BorderBrush` | `Transparent` | — | — |
+| [Emoji.axaml](../../../src/Alder.Avalonia/Themes/Emoji.axaml) | Theme / 主题 | `BorderThickness` | `1` | — | — |
+| [Emoji.axaml](../../../src/Alder.Avalonia/Themes/Emoji.axaml) | Theme / 主题 | `Foreground` | `{DynamicResource AlderMuted}` | `#71717A` | `#9F9FA9` |
+| [Emoji.axaml](../../../src/Alder.Avalonia/Themes/Emoji.axaml) | `Template #Pill` | `RenderTransform` | `scale(1)` | — | — |
+| [Emoji.axaml](../../../src/Alder.Avalonia/Themes/Emoji.axaml) | `Template #Face` | `Background` | `{TemplateBinding Background}` | — | — |
+| [Emoji.axaml](../../../src/Alder.Avalonia/Themes/Emoji.axaml) | `Template #Face` | `BorderBrush` | `{TemplateBinding BorderBrush}` | — | — |
+| [Emoji.axaml](../../../src/Alder.Avalonia/Themes/Emoji.axaml) | `Template #Face` | `BorderThickness` | `{TemplateBinding BorderThickness}` | — | — |
+| [Emoji.axaml](../../../src/Alder.Avalonia/Themes/Emoji.axaml) | `Template #Face` | `CornerRadius` | `{TemplateBinding CornerRadius}` | — | — |
+| [Emoji.axaml](../../../src/Alder.Avalonia/Themes/Emoji.axaml) | `Template #Face` | `Padding` | `{TemplateBinding Padding}` | — | — |
+| [Emoji.axaml](../../../src/Alder.Avalonia/Themes/Emoji.axaml) | `Template #PART_Emoji` | `FontSize` | `{TemplateBinding FontSize}` | — | — |
+| [Emoji.axaml](../../../src/Alder.Avalonia/Themes/Emoji.axaml) | `Template #PART_Emoji` | `Width` | `18` | — | — |
+| [Emoji.axaml](../../../src/Alder.Avalonia/Themes/Emoji.axaml) | `Template #PART_Count` | `FontSize` | `{TemplateBinding FontSize}` | — | — |
+| [Emoji.axaml](../../../src/Alder.Avalonia/Themes/Emoji.axaml) | `Template #PART_Count` | `Foreground` | `{TemplateBinding Foreground}` | — | — |
+| [Emoji.axaml](../../../src/Alder.Avalonia/Themes/Emoji.axaml) | `^ /template/ Panel#Pill` | `Transitions` | `TransformOperationsTransition Property=RenderTransform Duration=0:0:0.25 Easing=0.25,0.1,0.25,1` | — | — |
+| [Emoji.axaml](../../../src/Alder.Avalonia/Themes/Emoji.axaml) | `^ /template/ Border#Face` | `Transitions` | `BrushTransition Property=Background Duration=0:0:0.15 · BrushTransition Property=BorderBrush Duration=0:0:0.15` | — | — |
+| [Emoji.axaml](../../../src/Alder.Avalonia/Themes/Emoji.axaml) | `^[Size=Small]` | `Height` | `22` | — | — |
+| [Emoji.axaml](../../../src/Alder.Avalonia/Themes/Emoji.axaml) | `^[Size=Small]` | `FontSize` | `12` | — | — |
+| [Emoji.axaml](../../../src/Alder.Avalonia/Themes/Emoji.axaml) | `^[Size=Small] /template/ TextBlock#PART_Emoji` | `Width` | `15` | — | — |
+| [Emoji.axaml](../../../src/Alder.Avalonia/Themes/Emoji.axaml) | `^[Size=Large]` | `Height` | `30` | — | — |
+| [Emoji.axaml](../../../src/Alder.Avalonia/Themes/Emoji.axaml) | `^[Size=Large]` | `FontSize` | `16` | — | — |
+| [Emoji.axaml](../../../src/Alder.Avalonia/Themes/Emoji.axaml) | `^[Size=Large]` | `Padding` | `10,0` | — | — |
+| [Emoji.axaml](../../../src/Alder.Avalonia/Themes/Emoji.axaml) | `^[Size=Large] /template/ TextBlock#PART_Emoji` | `Width` | `20` | — | — |
+| [Emoji.axaml](../../../src/Alder.Avalonia/Themes/Emoji.axaml) | `^:checked` | `Foreground` | `{DynamicResource AlderAccent}` | `#0485F7` | `#0485F7` |
+| [Emoji.axaml](../../../src/Alder.Avalonia/Themes/Emoji.axaml) | `^:checked` | `Background` | `{StaticResource AlderReactionSelectedFill}` | `#1A0485F7` | `#1A0485F7` |
+| [Emoji.axaml](../../../src/Alder.Avalonia/Themes/Emoji.axaml) | `^:checked` | `BorderBrush` | `{StaticResource AlderReactionSelectedBorder}` | `#4D0485F7` | `#4D0485F7` |
+| [Emoji.axaml](../../../src/Alder.Avalonia/Themes/Emoji.axaml) | `^[IsReadOnly=False]:pointerover:not(:checked):not(:disabled), ^[IsReadOnly=False]:focus-visible:not(:checked):not(:disabled)` | `Background` | `{DynamicResource AlderNeutralHover}` | `#E1E1E2` | `#2E2E31` |
+| [Emoji.axaml](../../../src/Alder.Avalonia/Themes/Emoji.axaml) | `^[IsReadOnly=False]:checked:pointerover:not(:disabled), ^[IsReadOnly=False]:checked:focus-visible:not(:disabled)` | `Background` | `{StaticResource AlderReactionSelectedHover}` | `#260485F7` | `#260485F7` |
+| [Emoji.axaml](../../../src/Alder.Avalonia/Themes/Emoji.axaml) | `^[IsReadOnly=False]:pressed /template/ Panel#Pill` | `RenderTransform` | `scale(0.97)` | — | — |
+| [Emoji.axaml](../../../src/Alder.Avalonia/Themes/Emoji.axaml) | `^:disabled` | `Opacity` | `0.5` | — | — |
+| [Emoji.axaml](../../../src/Alder.Avalonia/Themes/Emoji.axaml) | `^[(alder\|AlderMotion.Reduced)=True] /template/ Border#Face,                      ^[(alder\|AlderMotion.Reduced)=True] /template/ Panel#Pill` | `Transitions` | `{x:Null}` | — | — |
+| [Emoji.axaml](../../../src/Alder.Avalonia/Themes/Emoji.axaml) | `^[(alder\|AlderMotion.Reduced)=True]:pressed /template/ Panel#Pill` | `RenderTransform` | `scale(1)` | — | — |
+
+[Render a version-matched preview / 按实际版本构建预览](../appearance.md)
 
 ## Events / 事件
 

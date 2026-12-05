@@ -26,8 +26,6 @@ Inline status message with optional custom content, indicator and actions.
 
 [主题](../../guides/theming.zh-CN.md) · [动效](../../guides/motion.zh-CN.md) · [反馈](../../guides/feedback.zh-CN.md) · [MVVM](../../guides/mvvm-integration.zh-CN.md)
 
-Theme source / 主题源码 · [Feedback.axaml](../../../src/Alder.Avalonia/Themes/Feedback.axaml)
-
 [Typed templates and page commands](../../guides/template-bindings.md) · [模板类型与页面命令](../../guides/template-bindings.zh-CN.md)
 
 ## Properties / 属性
@@ -37,11 +35,60 @@ Defaults and binding modes come from Avalonia registration, before theme or styl
 | Property / 属性 | Type / 类型 | Access / 访问 | Default / 默认值 | Binding / 绑定 | Notes / 说明 |
 | --- | --- | --- | --- | --- | --- |
 | `Actions` | `object?` | Read/write | `null` | `OneWay` | The optional actions shown alongside the alert description. |
+| `Background` | `IBrush?` | Read/write | `null` | `OneWay` | — |
+| `BorderBrush` | `IBrush?` | Read/write | `null` | `OneWay` | — |
+| `BorderThickness` | `Thickness` | Read/write | — | `OneWay` | — |
 | `BoxShadow` | `BoxShadows` | Read/write | — | `OneWay` | The shadows drawn around the surface. |
 | `Color` | [`FeedbackColor`](../enums.md#feedbackcolor) | Read/write | `Default` | `OneWay` | The color applied to the control. Values / 取值 `Default`, `Accent`, `Success`, `Warning`, `Danger`. |
 | `Content` | `object?` | Read/write | `null` | `OneWay` | — |
 | `ContentTemplate` | `IDataTemplate?` | Read/write | `null` | `OneWay` | The value supplied to `Content`. / 模板的数据类型与传给 `Content` 的对象一致。 |
+| `CornerRadius` | `CornerRadius` | Read/write | — | `OneWay` | — |
 | `Description` | `string?` | Read/write | `null` | `OneWay` | The optional supporting text displayed with the content. |
+| `FontFamily` | `FontFamily` | Read/write | — | `OneWay` | — |
+| `FontSize` | `double` | Read/write | `12` | `OneWay` | — |
+| `FontWeight` | `FontWeight` | Read/write | `Normal` | `OneWay` | Values / 取值 `Thin`, `ExtraLight`, `UltraLight`, `Light`, `SemiLight`, `Normal`, `Regular`, `Medium`, `DemiBold`, `SemiBold`, `Bold`, `ExtraBold`, `UltraBold`, `Black`, `Heavy`, `Solid`, `ExtraBlack`, `UltraBlack`. |
+| `Foreground` | `IBrush?` | Read/write | — | `OneWay` | — |
 | `Indicator` | `object?` | Read/write | `null` | `OneWay` | The optional indicator displayed alongside the main content. |
+| `Padding` | `Thickness` | Read/write | — | `OneWay` | — |
 | `ShowIndicator` | `bool` | Read/write | `true` | `OneWay` | Whether to show the indicator. |
 | `Title` | `string?` | Read/write | `null` | `OneWay` | The primary text displayed for the content. |
+
+## Appearance and motion / 外观与动效
+
+Theme source / 主题源码 · [AlderTheme.axaml](../../../src/Alder.Avalonia/Themes/AlderTheme.axaml) · [Feedback.axaml](../../../src/Alder.Avalonia/Themes/Feedback.axaml)
+
+Implementation / 控件实现 · [AlderAlert.cs](../../../src/Alder.Avalonia/Controls/Feedback/AlderAlert.cs)
+
+The declarations below are theme inputs. Selectors identify variants, states, or template parts. Light and Dark show resolvable resource literals. / 下表为主题声明，选择器对应变体、交互状态或模板部件，深浅主题列给出可追溯的资源值。
+
+| Source / 来源 | Scope / 范围 | Property / 属性 | Declaration / 声明 | Light | Dark |
+| --- | --- | --- | --- | --- | --- |
+| [Feedback.axaml](../../../src/Alder.Avalonia/Themes/Feedback.axaml) | Theme / 主题 | `Background` | `{DynamicResource AlderSurface}` | `White` | `#18181B` |
+| [Feedback.axaml](../../../src/Alder.Avalonia/Themes/Feedback.axaml) | Theme / 主题 | `Foreground` | `{DynamicResource AlderInk}` | `#18181B` | `#FCFCFC` |
+| [Feedback.axaml](../../../src/Alder.Avalonia/Themes/Feedback.axaml) | Theme / 主题 | `CornerRadius` | `24` | — | — |
+| [Feedback.axaml](../../../src/Alder.Avalonia/Themes/Feedback.axaml) | Theme / 主题 | `Padding` | `16,12` | — | — |
+| [Feedback.axaml](../../../src/Alder.Avalonia/Themes/Feedback.axaml) | Theme / 主题 | `FontSize` | `14` | — | — |
+| [Feedback.axaml](../../../src/Alder.Avalonia/Themes/Feedback.axaml) | Theme / 主题 | `BoxShadow` | `{DynamicResource AlderFieldShadow}` | `0 2 4 0 #0A000000, 0 1 2 0 #0F000000, 0 0 1 0 #0F000000` | `0 3 7 0 #52000000, 0 1 4 0 #80303036` |
+| [Feedback.axaml](../../../src/Alder.Avalonia/Themes/Feedback.axaml) | `Template #AlertSurface` | `Background` | `{TemplateBinding Background}` | — | — |
+| [Feedback.axaml](../../../src/Alder.Avalonia/Themes/Feedback.axaml) | `Template #AlertSurface` | `BorderThickness` | `{TemplateBinding BorderThickness}` | — | — |
+| [Feedback.axaml](../../../src/Alder.Avalonia/Themes/Feedback.axaml) | `Template #AlertSurface` | `BoxShadow` | `{TemplateBinding BoxShadow}` | — | — |
+| [Feedback.axaml](../../../src/Alder.Avalonia/Themes/Feedback.axaml) | `Template #AlertSurface` | `CornerRadius` | `{TemplateBinding CornerRadius}` | — | — |
+| [Feedback.axaml](../../../src/Alder.Avalonia/Themes/Feedback.axaml) | `Template #AlertOutline` | `BorderBrush` | `{TemplateBinding BorderBrush}` | — | — |
+| [Feedback.axaml](../../../src/Alder.Avalonia/Themes/Feedback.axaml) | `Template #AlertOutline` | `BorderThickness` | `{TemplateBinding BorderThickness}` | — | — |
+| [Feedback.axaml](../../../src/Alder.Avalonia/Themes/Feedback.axaml) | `Template #AlertOutline` | `CornerRadius` | `{TemplateBinding CornerRadius}` | — | — |
+| [Feedback.axaml](../../../src/Alder.Avalonia/Themes/Feedback.axaml) | `Template #AlertOutline` | `Padding` | `{TemplateBinding Padding}` | — | — |
+| [Feedback.axaml](../../../src/Alder.Avalonia/Themes/Feedback.axaml) | `Template #IndicatorSlot` | `Margin` | `4,4,20,0` | — | — |
+| [Feedback.axaml](../../../src/Alder.Avalonia/Themes/Feedback.axaml) | `Template #IndicatorSlot` | `MinWidth` | `16` | — | — |
+| [Feedback.axaml](../../../src/Alder.Avalonia/Themes/Feedback.axaml) | `Template #DefaultIndicator` | `Height` | `16` | — | — |
+| [Feedback.axaml](../../../src/Alder.Avalonia/Themes/Feedback.axaml) | `Template #DefaultIndicator` | `Width` | `16` | — | — |
+| [Feedback.axaml](../../../src/Alder.Avalonia/Themes/Feedback.axaml) | `Template #AlertActions` | `Margin` | `12,0,0,0` | — | — |
+| [Feedback.axaml](../../../src/Alder.Avalonia/Themes/Feedback.axaml) | `Template #AlertTitle` | `FontSize` | `{TemplateBinding FontSize}` | — | — |
+| [Feedback.axaml](../../../src/Alder.Avalonia/Themes/Feedback.axaml) | `Template #AlertTitle` | `FontWeight` | `Medium` | — | — |
+| [Feedback.axaml](../../../src/Alder.Avalonia/Themes/Feedback.axaml) | `Template #AlertDescription` | `FontSize` | `{TemplateBinding FontSize}` | — | — |
+| [Feedback.axaml](../../../src/Alder.Avalonia/Themes/Feedback.axaml) | `Template #AlertDescription` | `Foreground` | `{DynamicResource AlderMuted}` | `#71717A` | `#9F9FA9` |
+| [Feedback.axaml](../../../src/Alder.Avalonia/Themes/Feedback.axaml) | `^[Color=Accent]` | `Foreground` | `{DynamicResource AlderSoftInk}` | `#1E63AE` | `#61A8FB` |
+| [Feedback.axaml](../../../src/Alder.Avalonia/Themes/Feedback.axaml) | `^[Color=Success]` | `Foreground` | `{DynamicResource AlderAlertSuccessInk}` | `#2B7745` | `#74D88F` |
+| [Feedback.axaml](../../../src/Alder.Avalonia/Themes/Feedback.axaml) | `^[Color=Warning]` | `Foreground` | `{DynamicResource AlderAlertWarningInk}` | `#855F2E` | `#F9CB86` |
+| [Feedback.axaml](../../../src/Alder.Avalonia/Themes/Feedback.axaml) | `^[Color=Danger]` | `Foreground` | `{DynamicResource AlderDangerInk}` | `#A43533` | `#EB7872` |
+
+[Render a version-matched preview / 按实际版本构建预览](../appearance.md)

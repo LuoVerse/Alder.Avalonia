@@ -15,11 +15,26 @@
 | Slider、Cell Slider、Rating | 双向绑定 `Value`，保留业务单位并以同一范围恢复。Slider 的基本示例通过 `AlderSliderTheme` 使用 Avalonia Slider。[Slider](../../samples/Alder.Avalonia.Gallery/Views/SliderExample.axaml) · [Cell Slider](../../samples/Alder.Avalonia.Gallery/Views/CellSliderExample.axaml) · [Rating](../../samples/Alder.Avalonia.Gallery/Views/RatingExample.axaml) |
 | Input OTP | 用 `Text` 取得当前验证码，按应用的提交和超时逻辑清除。[示例](../../samples/Alder.Avalonia.Gallery/Views/InputOtpExample.axaml) |
 
+## 卡片内表单
+
+将主样式的 `AlderInput` 和 `AlderSelect` 放进默认 `AlderCard` 的内容区。卡片的标题、正文和底部共用一层底色，浅色为 `#FBFBFB`，深色为 `#1D1D20`。卡片内的控件在静止时分别用 `#FFFFFF` 和 `#232325`，并沿用主题的边框和阴影。启用背景模糊的卡片、独立字段、Secondary 字段及 Select 弹层各自使用原有主题底色。可通过 `Background` 单独覆盖卡片或字段的默认底色。[Gallery 项目设置示例](../../samples/Alder.Avalonia.Gallery/Views/CardExample.axaml)
+
+## 输入框操作
+
+```xml
+<alder:AlderInput Text="{Binding Website}" ShowClearButton="True" ShowCopyButton="True" />
+<alder:AlderInput Type="Password" Text="{Binding Password}" ShowPasswordToggle="True" />
+```
+
+`AlderInputGroup` 从 `AlderInput` 继承相同操作。清除、密码显隐和复制共用直径 28 DIP 的圆形 `AlderInputActionButtonTheme`。内置按钮位于字段末尾时，最后一个按钮离输入框内侧边缘 3 DIP。自定义 `Suffix` 图标按钮也可将 `AlderButton.Theme` 设为这个资源。内置的显隐按钮会更新 `RevealPassword`，需要把状态同步给 ViewModel 时可双向绑定。复制按钮把完整文本写入剪贴板，支持只读字段，适用于非密码文本。[Gallery Input](../../samples/Alder.Avalonia.Gallery/Views/InputExample.axaml) · [Gallery Input Group](../../samples/Alder.Avalonia.Gallery/Views/InputGroupExample.axaml)
+
 ## 分页搜索与跨页多选
 
 `AlderAutocomplete`、`AlderComboBox` 和 `AlderSelect` 共用 `Text` 和 `LoadMoreCommand`。Select 可用 `IsSearchEnabled="True"` 开启弹层搜索。在 ViewModel 中双向绑定查询文本，替换当前结果或追加下一页。接口已经筛选结果时设置 `IsExternallyFiltered="True"`。用 `IsLoading` 表示正在请求，用命令的 `CanExecute` 表示还有下一页。
 
 多选时设置 `ItemKeySelector` 并双向绑定 `SelectedKeys`，集合中的键须唯一、稳定。更新选择时替换整个键集合。`SelectedItems` 反映当前候选中选中的对象，提交表单使用完整的 `SelectedKeys`。`AlderAutocomplete.ShowSelectionTags` 可显示和删除已离开结果页的选项。控件只缓存已选项的显示文字，尚未出现在任何结果中的键先显示键本身。[Gallery 示例](../../samples/Alder.Avalonia.Gallery/Views/AutocompleteExample.axaml)
+
+`AlderAutocomplete` 在 `SelectionMode="Multiple"` 时，已选文本和可删除标签都在单行内垂直居中。只有内容超出可用宽度时，字段底边才会出现细滚动条。Gallery 多选示例初始选中两项，继续选择到超宽后，可拖动滑块查看后面的选项。字段保持默认 36 DIP 高度。[Gallery 示例](../../samples/Alder.Avalonia.Gallery/Views/AutocompleteExample.axaml) · [Autocomplete API](../components/generated/alder-autocomplete.api.md)
 
 
 ## 选择和恢复设置值

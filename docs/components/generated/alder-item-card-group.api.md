@@ -26,8 +26,6 @@ A set of item cards with a shared surface and a responsive list or grid layout.
 
 [主题](../../guides/theming.zh-CN.md) · [动效](../../guides/motion.zh-CN.md) · [反馈](../../guides/feedback.zh-CN.md) · [MVVM](../../guides/mvvm-integration.zh-CN.md)
 
-Theme source / 主题源码 · [AlderTheme.axaml](../../../src/Alder.Avalonia/Themes/AlderTheme.axaml) · [ProDataDisplay.axaml](../../../src/Alder.Avalonia/Themes/ProDataDisplay.axaml)
-
 [Typed templates and page commands](../../guides/template-bindings.md) · [模板类型与页面命令](../../guides/template-bindings.zh-CN.md)
 
 ## Properties / 属性
@@ -36,8 +34,16 @@ Defaults and binding modes come from Avalonia registration, before theme or styl
 
 | Property / 属性 | Type / 类型 | Access / 访问 | Default / 默认值 | Binding / 绑定 | Notes / 说明 |
 | --- | --- | --- | --- | --- | --- |
+| `Background` | `IBrush?` | Read/write | `null` | `OneWay` | — |
+| `BorderBrush` | `IBrush?` | Read/write | `null` | `OneWay` | — |
+| `BorderThickness` | `Thickness` | Read/write | — | `OneWay` | — |
 | `Columns` | `int` | Read/write | `2` | `OneWay` | Gets or sets the columns. |
+| `CornerRadius` | `CornerRadius` | Read/write | — | `OneWay` | — |
 | `Description` | `string?` | Read/write | `null` | `OneWay` | Gets or sets the description. |
+| `FontFamily` | `FontFamily` | Read/write | — | `OneWay` | — |
+| `FontSize` | `double` | Read/write | `12` | `OneWay` | — |
+| `FontWeight` | `FontWeight` | Read/write | `Normal` | `OneWay` | Values / 取值 `Thin`, `ExtraLight`, `UltraLight`, `Light`, `SemiLight`, `Normal`, `Regular`, `Medium`, `DemiBold`, `SemiBold`, `Bold`, `ExtraBold`, `UltraBold`, `Black`, `Heavy`, `Solid`, `ExtraBlack`, `UltraBlack`. |
+| `Foreground` | `IBrush?` | Read/write | — | `OneWay` | — |
 | `Header` | `object?` | Read/write | `null` | `OneWay` | — |
 | `HeaderTemplate` | `IDataTemplate?` | Read/write | `null` | `OneWay` | The value supplied to `Header`. / 模板的数据类型与传给 `Header` 的对象一致。 |
 | `ItemTemplate` | `IDataTemplate?` | Read/write | `null` | `OneWay` | — |
@@ -46,5 +52,41 @@ Defaults and binding modes come from Avalonia registration, before theme or styl
 | `ItemsSource` | `IEnumerable?` | Read/write | `null` | `OneWay` | — |
 | `Layout` | [`ItemCardLayout`](../enums.md#itemcardlayout) | Read/write | `List` | `OneWay` | Gets or sets the layout. Values / 取值 `List`, `Grid`. |
 | `MinColumnWidth` | `double` | Read/write | `220` | `OneWay` | Gets or sets the min column width. |
+| `Padding` | `Thickness` | Read/write | — | `OneWay` | — |
 | `Title` | `string?` | Read/write | `null` | `OneWay` | Gets or sets the title. |
 | `Variant` | [`ItemCardVariant`](../enums.md#itemcardvariant) | Read/write | `Default` | `OneWay` | Gets or sets the variant. Values / 取值 `Default`, `Secondary`, `Tertiary`, `Outline`, `Transparent`. |
+
+## Appearance and motion / 外观与动效
+
+Theme source / 主题源码 · [AlderTheme.axaml](../../../src/Alder.Avalonia/Themes/AlderTheme.axaml) · [ProDataDisplay.axaml](../../../src/Alder.Avalonia/Themes/ProDataDisplay.axaml)
+
+Implementation / 控件实现 · [AlderItemCard.cs](../../../src/Alder.Avalonia/Controls/DataDisplay/AlderItemCard.cs)
+
+The declarations below are theme inputs. Selectors identify variants, states, or template parts. Light and Dark show resolvable resource literals. / 下表为主题声明，选择器对应变体、交互状态或模板部件，深浅主题列给出可追溯的资源值。
+
+| Source / 来源 | Scope / 范围 | Property / 属性 | Declaration / 声明 | Light | Dark |
+| --- | --- | --- | --- | --- | --- |
+| [AlderTheme.axaml](../../../src/Alder.Avalonia/Themes/AlderTheme.axaml) | `alder\|AlderItemCardGroup[Layout=List] alder\|AlderItemCard` | `Background` | `Transparent` | — | — |
+| [AlderTheme.axaml](../../../src/Alder.Avalonia/Themes/AlderTheme.axaml) | `alder\|AlderItemCardGroup[Layout=List] alder\|AlderItemCard` | `BorderThickness` | `0` | — | — |
+| [AlderTheme.axaml](../../../src/Alder.Avalonia/Themes/AlderTheme.axaml) | `alder\|AlderItemCardGroup[Layout=List] alder\|AlderItemCard` | `CornerRadius` | `0` | — | — |
+| [ProDataDisplay.axaml](../../../src/Alder.Avalonia/Themes/ProDataDisplay.axaml) | Theme / 主题 | `Background` | `{DynamicResource AlderSurface}` | `White` | `#18181B` |
+| [ProDataDisplay.axaml](../../../src/Alder.Avalonia/Themes/ProDataDisplay.axaml) | Theme / 主题 | `BorderBrush` | `{DynamicResource AlderBorder}` | `#DDDEE0` | `#28282C` |
+| [ProDataDisplay.axaml](../../../src/Alder.Avalonia/Themes/ProDataDisplay.axaml) | Theme / 主题 | `CornerRadius` | `16` | — | — |
+| [ProDataDisplay.axaml](../../../src/Alder.Avalonia/Themes/ProDataDisplay.axaml) | `Template #GroupSurface` | `Background` | `{TemplateBinding Background}` | — | — |
+| [ProDataDisplay.axaml](../../../src/Alder.Avalonia/Themes/ProDataDisplay.axaml) | `Template #GroupSurface` | `BorderBrush` | `{TemplateBinding BorderBrush}` | — | — |
+| [ProDataDisplay.axaml](../../../src/Alder.Avalonia/Themes/ProDataDisplay.axaml) | `Template #GroupSurface` | `BorderThickness` | `{TemplateBinding BorderThickness}` | — | — |
+| [ProDataDisplay.axaml](../../../src/Alder.Avalonia/Themes/ProDataDisplay.axaml) | `Template #GroupSurface` | `BoxShadow` | `{CompiledBinding (alder:DataDisplaySurface.Shadow), RelativeSource={RelativeSource TemplatedParent}}` | — | — |
+| [ProDataDisplay.axaml](../../../src/Alder.Avalonia/Themes/ProDataDisplay.axaml) | `Template #GroupSurface` | `CornerRadius` | `{TemplateBinding CornerRadius}` | — | — |
+| [ProDataDisplay.axaml](../../../src/Alder.Avalonia/Themes/ProDataDisplay.axaml) | `Template #GroupClip` | `CornerRadius` | `{TemplateBinding CornerRadius}` | — | — |
+| [ProDataDisplay.axaml](../../../src/Alder.Avalonia/Themes/ProDataDisplay.axaml) | `^[Variant=Secondary]` | `Background` | `{DynamicResource AlderSurfaceSecondary}` | `#EFEFF0` | `#232325` |
+| [ProDataDisplay.axaml](../../../src/Alder.Avalonia/Themes/ProDataDisplay.axaml) | `^[Variant=Tertiary]` | `Background` | `{DynamicResource AlderSurfaceTertiary}` | `#EAEAEB` | `#262728` |
+| [ProDataDisplay.axaml](../../../src/Alder.Avalonia/Themes/ProDataDisplay.axaml) | `^[Variant=Outline]` | `Background` | `Transparent` | — | — |
+| [ProDataDisplay.axaml](../../../src/Alder.Avalonia/Themes/ProDataDisplay.axaml) | `^[Variant=Outline]` | `BorderThickness` | `1` | — | — |
+| [ProDataDisplay.axaml](../../../src/Alder.Avalonia/Themes/ProDataDisplay.axaml) | `^[Variant=Outline]` | `CornerRadius` | `15.5` | — | — |
+| [ProDataDisplay.axaml](../../../src/Alder.Avalonia/Themes/ProDataDisplay.axaml) | `^[Variant=Transparent]` | `Background` | `Transparent` | — | — |
+| [ProDataDisplay.axaml](../../../src/Alder.Avalonia/Themes/ProDataDisplay.axaml) | `^[Variant=Transparent]` | `CornerRadius` | `0` | — | — |
+| [ProDataDisplay.axaml](../../../src/Alder.Avalonia/Themes/ProDataDisplay.axaml) | `^[Layout=Grid]` | `Background` | `Transparent` | — | — |
+| [ProDataDisplay.axaml](../../../src/Alder.Avalonia/Themes/ProDataDisplay.axaml) | `^ /template/ Grid#GroupHeader` | `Margin` | `16,16,16,8` | — | — |
+| [ProDataDisplay.axaml](../../../src/Alder.Avalonia/Themes/ProDataDisplay.axaml) | `^[Layout=Grid] /template/ Grid#GroupHeader` | `Margin` | `0,0,0,12` | — | — |
+
+[Render a version-matched preview / 按实际版本构建预览](../appearance.md)

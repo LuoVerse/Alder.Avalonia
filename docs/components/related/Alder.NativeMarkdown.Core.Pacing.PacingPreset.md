@@ -6,6 +6,6 @@
 
 ## Values / 取值
 
-- `Responsive` 目标落后约 40ms。
-- `Balanced` 目标落后约 120ms（默认）。
-- `Smooth` 目标落后约 200ms。
+- `Responsive = 0` 目标落后约 40ms。
+- `Balanced = 1` 目标落后约 120ms（默认）。
+- `Smooth = 2` 目标落后约 200ms。

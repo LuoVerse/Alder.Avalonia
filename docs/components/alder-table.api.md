@@ -14,7 +14,7 @@ Load `AlderTheme` and declare `alder`, the ViewModel and `x:DataType` in the con
 <alder:AlderTable Height="240" ItemsSource="{CompiledBinding VisibleRows}"
                   RowKeySelector="{CompiledBinding RowKey}" SelectionMode="Multiple"
                   SelectedKeys="{CompiledBinding SelectedKeys, Mode=TwoWay}">
-  <alder:AlderTableColumn Key="title" Header="Work item" Width="*"
+  <alder:AlderTableColumn Key="title" Header="Work item" Width="Auto"
                          x:DataType="vm:WorkItem" Binding="{CompiledBinding Title}" />
 </alder:AlderTable>
 ~~~
@@ -37,10 +37,14 @@ Defaults are the registered values before themes, styles, or bindings override t
 
 For a review checklist, keep completion on each business record. In the column’s `CellTemplate`, bind `AlderCheckBox.IsChecked` or `AlderSwitch.IsChecked` two-way to a notifying row property and count the unfinished records. Use the table’s `SelectedKeys` for row selection and bulk commands. Verify that arrow navigation preserves the count and that toggling the checkbox with Space or a pointer updates it. [AXAML](../../samples/Alder.Avalonia.Scenarios/Views/EditableGridView.axaml) · [ViewModel](../../samples/Alder.Avalonia.Scenarios/ViewModels/EditableGridViewModel.cs)
 
+Set `Width="Auto"` to fit the header and measured row content. Both are centered by default with 6 DIP of padding on each side. You can set `MinWidth`, `MaxWidth`, and `HorizontalContentAlignment` per column. [Column sizing](../guides/data-controls.md#column-sizing)
+
+With a fixed `RowHeight` and a scrollable viewport, AlderTable rebinds visible row containers in place while scrolling. Paged records remain supplied by the host through `ItemsSource`.
+
 ## Verify
 
 Give the table finite height. Test scrolling, hidden or removed selections, sorting, and policy for filtered-out keys before exposing bulk actions.
 
 [AXAML](../../samples/Alder.Avalonia.Scenarios/Views/WorkItemsView.axaml) · [ViewModel](../../samples/Alder.Avalonia.Scenarios/ViewModels/WorkItemsViewModel.cs) · [Gallery](../../samples/Alder.Avalonia.Gallery/Views/TableExample.axaml) · [API source](../../src/Alder.Avalonia/Controls/DataDisplay/AlderTable.cs)
 
-[Complete properties, events and command arguments](generated/alder-table.api.md)
+[Complete properties, events and command arguments](generated/alder-table.api.md) · [Appearance and motion](generated/alder-table.api.md#appearance-and-motion--外观与动效)

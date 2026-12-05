@@ -157,11 +157,16 @@ public sealed record ListItemBlock(bool? Task, ImmutableArray<MarkdownBlock> Chi
     }
 }
 
+/// <summary>Markdown 表格列声明的水平对齐方式。</summary>
 public enum TableAlignment : byte
 {
+    /// <summary>使用表格的默认对齐方式。</summary>
     None,
+    /// <summary>左对齐。</summary>
     Left,
+    /// <summary>居中。</summary>
     Center,
+    /// <summary>右对齐。</summary>
     Right,
 }
 

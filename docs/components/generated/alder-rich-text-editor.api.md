@@ -28,8 +28,6 @@ A native rich text editor with a two-way JSON document value and composable comm
 
 [主题](../../guides/theming.zh-CN.md) · [动效](../../guides/motion.zh-CN.md) · [反馈](../../guides/feedback.zh-CN.md) · [MVVM](../../guides/mvvm-integration.zh-CN.md)
 
-Theme source / 主题源码 · [RichTextEditor.axaml](../../../src/Alder.Avalonia/Themes/RichTextEditor.axaml)
-
 ## Properties / 属性
 
 Defaults and binding modes come from Avalonia registration, before theme or style setters. A dash indicates no displayed registration value. / 默认值和绑定方向取自属性注册，主题和样式仍可能改变实际值。横线表示未列出注册值。
@@ -37,12 +35,21 @@ Defaults and binding modes come from Avalonia registration, before theme or styl
 | Property / 属性 | Type / 类型 | Access / 访问 | Default / 默认值 | Binding / 绑定 | Notes / 说明 |
 | --- | --- | --- | --- | --- | --- |
 | `AdditionalToolbarContent` | `object?` | Read/write | `null` | `OneWay` | — |
+| `Background` | `IBrush?` | Read/write | `null` | `OneWay` | — |
+| `BorderBrush` | `IBrush?` | Read/write | `null` | `OneWay` | — |
+| `BorderThickness` | `Thickness` | Read/write | — | `OneWay` | — |
 | `CharacterCount` | `int` | Read-only | — | — | — |
+| `CornerRadius` | `CornerRadius` | Read/write | — | `OneWay` | — |
 | `EmptyParagraphPlaceholder` | `string?` | Read/write | `null` | `OneWay` | — |
 | `FloatingCommands` | [`IReadOnlyList<RichTextSuggestion>?`](rich-text-suggestion.api.md) | Read/write | `null` | `OneWay` | — |
+| `FontFamily` | `FontFamily` | Read/write | — | `OneWay` | — |
+| `FontSize` | `double` | Read/write | `12` | `OneWay` | — |
+| `FontWeight` | `FontWeight` | Read/write | `Normal` | `OneWay` | Values / 取值 `Thin`, `ExtraLight`, `UltraLight`, `Light`, `SemiLight`, `Normal`, `Regular`, `Medium`, `DemiBold`, `SemiBold`, `Bold`, `ExtraBold`, `UltraBold`, `Black`, `Heavy`, `Solid`, `ExtraBlack`, `UltraBlack`. |
 | `Footer` | `string?` | Read/write | `null` | `OneWay` | — |
+| `Foreground` | `IBrush?` | Read/write | — | `OneWay` | — |
 | `IsReadOnly` | `bool` | Read/write | `false` | `OneWay` | — |
 | `MaxLength` | `int` | Read/write | `0` | `OneWay` | — |
+| `Padding` | `Thickness` | Read/write | — | `OneWay` | — |
 | `Placeholder` | `string?` | Read/write | `null` | `OneWay` | — |
 | `PlainText` | `string` | Read-only | — | — | — |
 | `ShowBubbleMenu` | `bool` | Read/write | `true` | `OneWay` | — |
@@ -52,10 +59,45 @@ Defaults and binding modes come from Avalonia registration, before theme or styl
 | `ShowWordCount` | `bool` | Read/write | `true` | `OneWay` | — |
 | `Suggestions` | [`IReadOnlyList<RichTextSuggestion>?`](rich-text-suggestion.api.md) | Read/write | `null` | `OneWay` | — |
 | `ToolbarAtBottom` | `bool` | Read/write | `false` | `OneWay` | — |
-| `ToolbarCommands` | [`IReadOnlyList<RichTextCommand>?`](../enums.md#richtextcommand) | Read/write | `null` | `OneWay` | — |
+| `ToolbarCommands` | [`IReadOnlyList<RichTextCommand>?`](../enums.md#richtextcommand) | Read/write | `null` | `OneWay` | Values / 取值 `Undo`, `Redo`, `Bold`, `Italic`, `Underline`, `Strike`, `Code`, `Heading1`, `Heading2`, `Heading3`, `Quote`, `CodeBlock`, `BulletList`, `OrderedList`, `Link`, `ClearFormatting`, `ClearContent`. |
 | `Value` | `string` | Read/write | `"{\u0022type\u0022:\u0022doc\u0022,\u0022content\u0022:[{\u0022type\u0022:\u0022paragraph\u0022}]}"` | `TwoWay` | — |
 | `Variant` | [`RichTextEditorVariant`](../enums.md#richtexteditorvariant) | Read/write | `Primary` | `OneWay` | Values / 取值 `Primary`, `Secondary`. |
 | `WordCount` | `int` | Read-only | — | — | — |
+
+## Appearance and motion / 外观与动效
+
+Theme source / 主题源码 · [AlderTheme.axaml](../../../src/Alder.Avalonia/Themes/AlderTheme.axaml) · [RichTextEditor.axaml](../../../src/Alder.Avalonia/Themes/RichTextEditor.axaml)
+
+Implementation / 控件实现 · [AlderRichTextEditor.cs](../../../src/Alder.Avalonia/Controls/Forms/RichText/AlderRichTextEditor.cs) · [RichTextMenus.cs](../../../src/Alder.Avalonia/Controls/Forms/RichText/RichTextMenus.cs)
+
+The declarations below are theme inputs. Selectors identify variants, states, or template parts. Light and Dark show resolvable resource literals. / 下表为主题声明，选择器对应变体、交互状态或模板部件，深浅主题列给出可追溯的资源值。
+
+| Source / 来源 | Scope / 范围 | Property / 属性 | Declaration / 声明 | Light | Dark |
+| --- | --- | --- | --- | --- | --- |
+| [RichTextEditor.axaml](../../../src/Alder.Avalonia/Themes/RichTextEditor.axaml) | Theme / 主题 | `Background` | `{DynamicResource AlderSurface}` | `White` | `#18181B` |
+| [RichTextEditor.axaml](../../../src/Alder.Avalonia/Themes/RichTextEditor.axaml) | Theme / 主题 | `Foreground` | `{DynamicResource AlderInk}` | `#18181B` | `#FCFCFC` |
+| [RichTextEditor.axaml](../../../src/Alder.Avalonia/Themes/RichTextEditor.axaml) | Theme / 主题 | `FontSize` | `14` | — | — |
+| [RichTextEditor.axaml](../../../src/Alder.Avalonia/Themes/RichTextEditor.axaml) | Theme / 主题 | `CornerRadius` | `16` | — | — |
+| [RichTextEditor.axaml](../../../src/Alder.Avalonia/Themes/RichTextEditor.axaml) | `Template #Shell` | `Background` | `{TemplateBinding Background}` | — | — |
+| [RichTextEditor.axaml](../../../src/Alder.Avalonia/Themes/RichTextEditor.axaml) | `Template #Shell` | `BorderBrush` | `{TemplateBinding BorderBrush}` | — | — |
+| [RichTextEditor.axaml](../../../src/Alder.Avalonia/Themes/RichTextEditor.axaml) | `Template #Shell` | `BorderThickness` | `{TemplateBinding BorderThickness}` | — | — |
+| [RichTextEditor.axaml](../../../src/Alder.Avalonia/Themes/RichTextEditor.axaml) | `Template #Shell` | `CornerRadius` | `{TemplateBinding CornerRadius}` | — | — |
+| [RichTextEditor.axaml](../../../src/Alder.Avalonia/Themes/RichTextEditor.axaml) | `Template #Tools` | `Margin` | `8` | — | — |
+| [RichTextEditor.axaml](../../../src/Alder.Avalonia/Themes/RichTextEditor.axaml) | `Template #PART_Input` | `Background` | `Transparent` | — | — |
+| [RichTextEditor.axaml](../../../src/Alder.Avalonia/Themes/RichTextEditor.axaml) | `Template #PART_Input` | `FontSize` | `{TemplateBinding FontSize}` | — | — |
+| [RichTextEditor.axaml](../../../src/Alder.Avalonia/Themes/RichTextEditor.axaml) | `Template #PART_Input` | `Foreground` | `{TemplateBinding Foreground}` | — | — |
+| [RichTextEditor.axaml](../../../src/Alder.Avalonia/Themes/RichTextEditor.axaml) | `Template #PART_Input` | `Theme` | `{StaticResource AlderRichInput}` | — | — |
+| [RichTextEditor.axaml](../../../src/Alder.Avalonia/Themes/RichTextEditor.axaml) | `Template #PART_Placeholder` | `Foreground` | `{DynamicResource AlderMuted}` | `#71717A` | `#9F9FA9` |
+| [RichTextEditor.axaml](../../../src/Alder.Avalonia/Themes/RichTextEditor.axaml) | `Template #PART_Placeholder` | `Margin` | `0,2` | — | — |
+| [RichTextEditor.axaml](../../../src/Alder.Avalonia/Themes/RichTextEditor.axaml) | `Template #FooterPanel` | `Margin` | `12,0` | — | — |
+| [RichTextEditor.axaml](../../../src/Alder.Avalonia/Themes/RichTextEditor.axaml) | `Template #FooterPanel` | `MinHeight` | `40` | — | — |
+| [RichTextEditor.axaml](../../../src/Alder.Avalonia/Themes/RichTextEditor.axaml) | `Template #PART_Count` | `FontSize` | `12` | — | — |
+| [RichTextEditor.axaml](../../../src/Alder.Avalonia/Themes/RichTextEditor.axaml) | `Template #PART_Count` | `Foreground` | `{DynamicResource AlderMuted}` | `#71717A` | `#9F9FA9` |
+| [RichTextEditor.axaml](../../../src/Alder.Avalonia/Themes/RichTextEditor.axaml) | `Template #PART_Count` | `Margin` | `4,0,0,0` | — | — |
+| [RichTextEditor.axaml](../../../src/Alder.Avalonia/Themes/RichTextEditor.axaml) | `^[Variant=Secondary]` | `Background` | `{DynamicResource AlderNeutral}` | `#EBEBEC` | `#27272A` |
+| [RichTextEditor.axaml](../../../src/Alder.Avalonia/Themes/RichTextEditor.axaml) | `^:disabled` | `Opacity` | `.5` | — | — |
+
+[Render a version-matched preview / 按实际版本构建预览](../appearance.md)
 
 ## Declared methods and constructors / 声明的方法与构造器
 

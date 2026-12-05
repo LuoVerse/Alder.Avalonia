@@ -37,6 +37,10 @@ public partial class AlderWindow : Window
     public static readonly StyledProperty<int> ToastMaxVisibleProperty =
         AvaloniaProperty.Register<AlderWindow, int>(nameof(ToastMaxVisible), ToastHost.DefaultMaxVisible,
             validate: value => value > 0);
+    /// <summary>Identifies the <see cref="WindowNotificationMaxCount"/> property.</summary>
+    public static readonly StyledProperty<int> WindowNotificationMaxCountProperty =
+        AvaloniaProperty.Register<AlderWindow, int>(nameof(WindowNotificationMaxCount), ToastHost.DefaultMaxVisible,
+            validate: value => value > 0);
 
     /// <summary>Whether the caption icon animates when the borderless window maximizes or restores.</summary>
     [GeneratedStyledProperty(DefaultValue = true)]
@@ -47,6 +51,11 @@ public partial class AlderWindow : Window
     private Control? maximizeIcon;
     private Button? macMaximizeButton;
     private ToastHost? defaultToasts;
+    private ToastHost? windowNotifications;
+    private WindowNotificationSettings? notificationSettings;
+    private IDisposable? windowNotificationLimit;
+    private Control? windowNotificationTitleBar;
+    private Control? windowNotificationOverlayTitleBar;
     private IDisposable? toastPadding;
     private IDisposable? toastLimit;
     private bool opened;
@@ -82,6 +91,16 @@ public partial class AlderWindow : Window
         set => SetValue(ToastMaxVisibleProperty, value);
     }
 
+    /// <summary>Settings for this window's notification host.</summary>
+    public WindowNotificationSettings WindowNotification => notificationSettings ??= new WindowNotificationSettings(this);
+
+    /// <summary>The maximum number of window notifications per position. Defaults to three.</summary>
+    public int WindowNotificationMaxCount
+    {
+        get => GetValue(WindowNotificationMaxCountProperty);
+        set => SetValue(WindowNotificationMaxCountProperty, value);
+    }
+
     /// <inheritdoc />
     protected override Type StyleKeyOverride => typeof(AlderWindow);
 
@@ -93,11 +112,14 @@ public partial class AlderWindow : Window
         ResetCaptionMotion();
         base.OnApplyTemplate(e);
         DefaultDialogHost = e.NameScope.Find<DialogHost>("PART_DialogHost");
+        windowNotificationTitleBar = e.NameScope.Find<Control>("PART_TitleBar");
+        windowNotificationOverlayTitleBar = e.NameScope.Find<Control>("PART_SalashTitleBar");
         maximizeIcon = e.NameScope.Find<Control>("PART_MaximizeIcon");
         macMaximizeButton = e.NameScope.Find<Button>("PART_MacMaximizeButton");
         if (e.NameScope.Find<Panel>("PART_ResizeGrips") is { } grips)
             AlderWindowResize.Attach(this, grips);
         EnsureDefaultToastHost();
+        if (opened) EnsureWindowNotificationHost();
     }
 
     /// <inheritdoc />
@@ -105,6 +127,8 @@ public partial class AlderWindow : Window
     {
         opened = true;
         EnsureDefaultToastHost();
+        EnsureWindowNotificationHost();
+        LayoutUpdated += UpdateNotificationSafePadding;
         base.OnOpened(e);
     }
 
@@ -113,6 +137,11 @@ public partial class AlderWindow : Window
     {
         opened = false;
         ResetCaptionMotion();
+        LayoutUpdated -= UpdateNotificationSafePadding;
+        windowNotificationLimit?.Dispose();
+        windowNotificationLimit = null;
+        windowNotifications?.Unregister();
+        windowNotifications = null;
         defaultToasts?.Unregister();
         toastPadding?.Dispose();
         toastPadding = null;
@@ -190,6 +219,29 @@ public partial class AlderWindow : Window
         toastPadding = host.Bind(ToastHost.SafePaddingProperty, this.GetBindingObservable(ToastSafePaddingProperty), BindingPriority.Template);
         toastLimit = host.Bind(ToastHost.MaxVisibleProperty, this.GetBindingObservable(ToastMaxVisibleProperty), BindingPriority.Template);
         return host;
+    }
+
+    private void EnsureWindowNotificationHost()
+    {
+        if (OverlayLayer.GetOverlayLayer(this) is null) return;
+        var host = AlderWindowNotification.Register(this);
+        if (!ReferenceEquals(windowNotifications, host))
+        {
+            windowNotificationLimit?.Dispose();
+            windowNotifications = host;
+            windowNotificationLimit = host.Bind(ToastHost.MaxVisibleProperty,
+                this.GetBindingObservable(WindowNotificationMaxCountProperty), BindingPriority.Template);
+        }
+        UpdateNotificationSafePadding(this, EventArgs.Empty);
+    }
+
+    private void UpdateNotificationSafePadding(object? sender, EventArgs e)
+    {
+        if (windowNotifications is not { } host) return;
+        var titleBar = windowNotificationTitleBar is { IsVisible: true } ? windowNotificationTitleBar : windowNotificationOverlayTitleBar;
+        var top = titleBar is { IsVisible: true } ? titleBar.Bounds.Height : 0;
+        var padding = new Thickness(14, 14 + top, 14, 14);
+        if (host.SafePadding != padding) host.SafePadding = padding;
     }
 
     private void PlayCaptionMotion()

@@ -39,16 +39,25 @@ Defaults and binding modes come from Avalonia registration, before theme or styl
 | `ApproveCommand` | `ICommand?` | Read/write | `null` | `OneWay` | Optional command shown in the default approval actions while the tool is pending. Command argument / 命令参数 `ApprovalCommandParameter (object?)`. |
 | `Arguments` | `string?` | Read/write | `null` | `OneWay` | Literal input payload. |
 | `ArgumentsLabel` | `string?` | Read/write | `null` | `OneWay` | Optional caption above the input payload. |
+| `Background` | `IBrush?` | Read/write | `null` | `OneWay` | — |
+| `BorderBrush` | `IBrush?` | Read/write | `null` | `OneWay` | — |
+| `BorderThickness` | `Thickness` | Read/write | — | `OneWay` | — |
 | `Content` | `object?` | Read/write | `null` | `OneWay` | — |
 | `ContentTemplate` | `IDataTemplate?` | Read/write | `null` | `OneWay` | The value supplied to `Content`. / 模板的数据类型与传给 `Content` 的对象一致。 |
+| `CornerRadius` | `CornerRadius` | Read/write | — | `OneWay` | — |
 | `DisplayTitle` | `string` | Read-only | — | — | The combined plain text label used for the trigger and its streaming highlight. |
 | `ExpandedIndicatorIcon` | `Geometry?` | Read/write | `null` | `OneWay` | The optional replacement geometry shown in the expanded state. |
+| `FontFamily` | `FontFamily` | Read/write | — | `OneWay` | — |
+| `FontSize` | `double` | Read/write | `12` | `OneWay` | — |
+| `FontWeight` | `FontWeight` | Read/write | `Normal` | `OneWay` | Values / 取值 `Thin`, `ExtraLight`, `UltraLight`, `Light`, `SemiLight`, `Normal`, `Regular`, `Medium`, `DemiBold`, `SemiBold`, `Bold`, `ExtraBold`, `UltraBold`, `Black`, `Heavy`, `Solid`, `ExtraBlack`, `UltraBlack`. |
+| `Foreground` | `IBrush?` | Read/write | — | `OneWay` | — |
 | `Header` | `object?` | Read/write | `null` | `OneWay` | — |
 | `HeaderTemplate` | `IDataTemplate?` | Read/write | `null` | `OneWay` | The value supplied to `Header`. / 模板的数据类型与传给 `Header` 的对象一致。 |
 | `Icon` | `object?` | Read/write | `null` | `OneWay` | An optional geometry or icon control displayed with the content. |
 | `IndicatorIcon` | `Geometry?` | Read/write | `null` | `OneWay` | The geometry shown in the collapsed state. |
 | `IndicatorRotation` | `double` | Read/write | `-180` | `OneWay` | The current rotation applied to the disclosure indicator. |
 | `Key` | `string?` | Read/write | `null` | `OneWay` | The identifier used when a containing group tracks expanded items. |
+| `Padding` | `Thickness` | Read/write | — | `OneWay` | — |
 | `PayloadServices` | [`Alder.NativeMarkdown.UI.Extensions.MarkdownServices`](../related/Alder.NativeMarkdown.UI.Extensions.MarkdownServices.md) | Static; Read-only | — | — | Shared compact JSON renderer for literal tool payloads, with no toolbar or collapsing. |
 | `RejectCommand` | `ICommand?` | Read/write | `null` | `OneWay` | Optional rejection command shown in the default approval actions while the tool is pending. Command argument / 命令参数 `ApprovalCommandParameter (object?)`. |
 | `Result` | `string?` | Read/write | `null` | `OneWay` | Literal result or error text. |
@@ -56,3 +65,58 @@ Defaults and binding modes come from Avalonia registration, before theme or styl
 | `Status` | [`AiRunStatus`](../enums.md#airunstatus) | Read/write | `Pending` | `OneWay` | Lifecycle state of this tool call. Values / 取值 `Pending`, `Running`, `Completed`, `Failed`, `Stopped`. |
 | `ToolName` | `string?` | Read/write | `null` | `OneWay` | Optional emphasized tool name following the trigger header. |
 | `TriggerTheme` | `ControlTheme?` | Read/write | `null` | `OneWay` | The optional theme applied to the button that toggles the disclosure. |
+
+## Appearance and motion / 外观与动效
+
+Theme source / 主题源码 · [AI.axaml](../../../src/Alder.Avalonia/Themes/AI.axaml) · [AlderTheme.axaml](../../../src/Alder.Avalonia/Themes/AlderTheme.axaml)
+
+Implementation / 控件实现 · [AlderChatTool.cs](../../../src/Alder.Avalonia/Controls/AI/AlderChatTool.cs)
+
+The declarations below are theme inputs. Selectors identify variants, states, or template parts. Light and Dark show resolvable resource literals. / 下表为主题声明，选择器对应变体、交互状态或模板部件，深浅主题列给出可追溯的资源值。
+
+| Source / 来源 | Scope / 范围 | Property / 属性 | Declaration / 声明 | Light | Dark |
+| --- | --- | --- | --- | --- | --- |
+| [AI.axaml](../../../src/Alder.Avalonia/Themes/AI.axaml) | Theme / 主题 | `CornerRadius` | `12` | — | — |
+| [AI.axaml](../../../src/Alder.Avalonia/Themes/AI.axaml) | Theme / 主题 | `BorderBrush` | `{DynamicResource AlderNeutral}` | `#EBEBEC` | `#27272A` |
+| [AI.axaml](../../../src/Alder.Avalonia/Themes/AI.axaml) | Theme / 主题 | `BorderThickness` | `1` | — | — |
+| [AI.axaml](../../../src/Alder.Avalonia/Themes/AI.axaml) | Theme / 主题 | `Background` | `Transparent` | — | — |
+| [AI.axaml](../../../src/Alder.Avalonia/Themes/AI.axaml) | `Template #ToolSurface` | `Background` | `{TemplateBinding Background}` | — | — |
+| [AI.axaml](../../../src/Alder.Avalonia/Themes/AI.axaml) | `Template #ToolSurface` | `BorderBrush` | `{TemplateBinding BorderBrush}` | — | — |
+| [AI.axaml](../../../src/Alder.Avalonia/Themes/AI.axaml) | `Template #ToolSurface` | `BorderThickness` | `{TemplateBinding BorderThickness}` | — | — |
+| [AI.axaml](../../../src/Alder.Avalonia/Themes/AI.axaml) | `Template #ToolSurface` | `CornerRadius` | `{TemplateBinding CornerRadius}` | — | — |
+| [AI.axaml](../../../src/Alder.Avalonia/Themes/AI.axaml) | `Template #PART_Trigger` | `Theme` | `{TemplateBinding TriggerTheme}` | — | — |
+| [AI.axaml](../../../src/Alder.Avalonia/Themes/AI.axaml) | `Template #StatusIcon` | `Foreground` | `{DynamicResource AlderMuted}` | `#71717A` | `#9F9FA9` |
+| [AI.axaml](../../../src/Alder.Avalonia/Themes/AI.axaml) | `Template #StatusIcon` | `Height` | `14` | — | — |
+| [AI.axaml](../../../src/Alder.Avalonia/Themes/AI.axaml) | `Template #StatusIcon` | `Margin` | `0,0,8,0` | — | — |
+| [AI.axaml](../../../src/Alder.Avalonia/Themes/AI.axaml) | `Template #StatusIcon` | `Width` | `14` | — | — |
+| [AI.axaml](../../../src/Alder.Avalonia/Themes/AI.axaml) | `Template #ToolName` | `FontWeight` | `Medium` | — | — |
+| [AI.axaml](../../../src/Alder.Avalonia/Themes/AI.axaml) | `Template #ToolName` | `Margin` | `8,0,0,0` | — | — |
+| [AI.axaml](../../../src/Alder.Avalonia/Themes/AI.axaml) | `Template #StreamingTitle` | `FontSize` | `12` | — | — |
+| [AI.axaml](../../../src/Alder.Avalonia/Themes/AI.axaml) | `Template #ToolIndicatorSlot` | `Height` | `14` | — | — |
+| [AI.axaml](../../../src/Alder.Avalonia/Themes/AI.axaml) | `Template #ToolIndicatorSlot` | `Margin` | `8,0,0,0` | — | — |
+| [AI.axaml](../../../src/Alder.Avalonia/Themes/AI.axaml) | `Template #ToolIndicatorSlot` | `Width` | `14` | — | — |
+| [AI.axaml](../../../src/Alder.Avalonia/Themes/AI.axaml) | `Template #PART_Indicator` | `Foreground` | `{DynamicResource AlderMuted}` | `#71717A` | `#9F9FA9` |
+| [AI.axaml](../../../src/Alder.Avalonia/Themes/AI.axaml) | `Template #PART_Indicator` | `Height` | `10` | — | — |
+| [AI.axaml](../../../src/Alder.Avalonia/Themes/AI.axaml) | `Template #PART_Indicator` | `Theme` | `{StaticResource AlderAiTimelineGlyph}` | — | — |
+| [AI.axaml](../../../src/Alder.Avalonia/Themes/AI.axaml) | `Template #PART_Indicator` | `Width` | `10` | — | — |
+| [AI.axaml](../../../src/Alder.Avalonia/Themes/AI.axaml) | `Template #ToolBody` | `Margin` | `12` | — | — |
+| [AI.axaml](../../../src/Alder.Avalonia/Themes/AI.axaml) | `Template #ToolBody` | `Spacing` | `4` | — | — |
+| [AI.axaml](../../../src/Alder.Avalonia/Themes/AI.axaml) | `Template #ArgumentsCaption` | `FontSize` | `10` | — | — |
+| [AI.axaml](../../../src/Alder.Avalonia/Themes/AI.axaml) | `Template #ArgumentsCaption` | `FontWeight` | `Medium` | — | — |
+| [AI.axaml](../../../src/Alder.Avalonia/Themes/AI.axaml) | `Template #ArgumentsCaption` | `Foreground` | `{DynamicResource AlderMuted}` | `#71717A` | `#9F9FA9` |
+| [AI.axaml](../../../src/Alder.Avalonia/Themes/AI.axaml) | `Template #ResultCaption` | `FontSize` | `10` | — | — |
+| [AI.axaml](../../../src/Alder.Avalonia/Themes/AI.axaml) | `Template #ResultCaption` | `FontWeight` | `Medium` | — | — |
+| [AI.axaml](../../../src/Alder.Avalonia/Themes/AI.axaml) | `Template #ResultCaption` | `Foreground` | `{DynamicResource AlderMuted}` | `#71717A` | `#9F9FA9` |
+| [AI.axaml](../../../src/Alder.Avalonia/Themes/AI.axaml) | `Template #ResultText` | `FontSize` | `12` | — | — |
+| [AI.axaml](../../../src/Alder.Avalonia/Themes/AI.axaml) | `Template #ResultText` | `Foreground` | `{DynamicResource AlderDanger}` | `#FF383C` | `#DB3B3E` |
+| [AI.axaml](../../../src/Alder.Avalonia/Themes/AI.axaml) | `Template #ToolApproval` | `Margin` | `0,12,0,0` | — | — |
+| [AI.axaml](../../../src/Alder.Avalonia/Themes/AI.axaml) | `Template #ApprovalActions` | `Margin` | `0,12,0,0` | — | — |
+| [AI.axaml](../../../src/Alder.Avalonia/Themes/AI.axaml) | `Template #ApprovalActions` | `Spacing` | `8` | — | — |
+| [AI.axaml](../../../src/Alder.Avalonia/Themes/AI.axaml) | `^[Status=Failed]` | `BorderBrush` | `{DynamicResource AlderChatToolErrorBorder}` | `#4DFF383C` | `#4DDB3B3E` |
+| [AI.axaml](../../../src/Alder.Avalonia/Themes/AI.axaml) | `^[Status=Failed] /template/ a\|AlderIconPresenter#StatusIcon` | `Foreground` | `{DynamicResource AlderDanger}` | `#FF383C` | `#DB3B3E` |
+| [AI.axaml](../../../src/Alder.Avalonia/Themes/AI.axaml) | `^[Status=Completed] /template/ a\|AlderIconPresenter#StatusIcon` | `Foreground` | `{DynamicResource AlderFeedbackSuccess}` | `#17C964` | `#17C964` |
+| [AI.axaml](../../../src/Alder.Avalonia/Themes/AI.axaml) | `^:requires-approval` | `BorderBrush` | `{DynamicResource AlderChatToolApprovalBorder}` | `#66F5A524` | `#66F7B750` |
+| [AI.axaml](../../../src/Alder.Avalonia/Themes/AI.axaml) | `^:requires-approval /template/ a\|AlderIconPresenter#StatusIcon` | `Foreground` | `{DynamicResource AlderFeedbackWarning}` | `#F5A524` | `#F7B750` |
+| [AI.axaml](../../../src/Alder.Avalonia/Themes/AI.axaml) | `^:compact /template/ a\|AlderButton.approval-action` | `MinHeight` | `36` | — | — |
+
+[Render a version-matched preview / 按实际版本构建预览](../appearance.md)

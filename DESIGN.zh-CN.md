@@ -25,7 +25,7 @@ colors:
 rounded:
   field: "12px"
   preview: "14px"
-  sidebar-row: "16px"
+  sidebar-row: "12px"
   gallery-example: "20px"
   select-popover: "22px"
   card: "24px"
@@ -58,10 +58,17 @@ Alder 是一套原生桌面控件。基础控件、布局壳、复杂数据组�
 | 强调 | `AlderAccent`、`AlderAccentHover`、`AlderOnAccent` | 主要操作、强调选中态、适用的键盘焦点 |
 | 文本 | `AlderInk`、`AlderMuted` | 标题与正文、辅助文案与次要图标 |
 | 表面 | `AlderSurface`、`AlderSurfaceSecondary`、`AlderNeutral` | 卡片和浮层表面、次级层与交互填充 |
+| 卡片和字段 | `AlderCardBackground`、`AlderCardFieldBackground` | 卡片使用一层底色，主样式 Input 和 Select 的底色略亮 |
 | 轮廓 | `AlderBorder`、`AlderSeparator` | 容器描边与内容分隔线 |
 | Gallery | `GalleryPreviewSurface`、`GalleryCodeSurface` | 预览底色与示例卡／代码区底色 |
 
 模板通过 `DynamicResource` 解析颜色和阴影。用 Light 和 Dark 主题字典校对同一状态。语义色、悬停填充、禁用态和细分隔线各自取自相应模板，组件有专用资源时从该资源入手。
+
+Compact 页签的页签栏与内容区使用不同的中性底色，选中页签与内容区共用底色。内容区和默认卡片的面色分层，即使卡片阴影较淡也能看清边缘。[紧凑工作区页签](docs/guides/navigation-and-actions.zh-CN.md#紧凑工作区页签)
+
+Compact 选中轮廓在视口内的页签之间滑动。旧选中项在视口外时，轮廓直接在目标处出现。内容区的交叉淡入淡出和小幅纵向移动由合成器执行。减少动效模式保留淡入淡出，选中轮廓直接就位。[紧凑工作区页签](docs/guides/navigation-and-actions.zh-CN.md#紧凑工作区页签)
+
+通知中心通过锚定浮层展示分组历史。未读项使用浅蓝底、圆点和较重的标题。窗口通知采用 304 DIP 宽的表面、类型图标和 24 DIP 点击区内的 10 DIP 关闭叉。新消息从设置的窗口边缘进入，已有消息平滑让位，关闭后堆叠滑动补位。达到该位置的数量上限时，新消息入场和最早消息退出同时进行。[通知接入](docs/guides/feedback.zh-CN.md#通知中心与窗口通知)
 
 ## Typography
 
@@ -81,11 +88,12 @@ Sidebar 和 AppLayout 用实际可用宽度决定布局状态。图标栏保留�
 
 ## Shapes
 
-普通字段使用 12 DIP 圆角，Gallery 预览面为 14 DIP，Sidebar 导航行常用 16 DIP。示例卡外壳为 20 DIP，默认 Select 弹层为 22 DIP，默认 AlderCard 为 24 DIP。组内项目、无框布局、圆形图标和细分隔线各有独立形状。尺寸变化通过所属组件主题实现。
+普通字段使用 12 DIP 圆角，Gallery 预览面为 14 DIP。Sidebar 展开时导航行圆角为 12 DIP，折叠时默认使用 36 DIP 的圆角正方形，圆角为 8 DIP。示例卡外壳为 20 DIP，默认 Select 弹层为 22 DIP，默认 AlderCard 为 24 DIP。组内项目、无框布局、圆形图标和细分隔线各有独立形状。尺寸变化通过所属组件主题实现。
 
 ## Components
 
 - 高级控件在 AXAML 和 C# 中统一由 Alder 的基础组件和主题搭建。需要主题的部件必须由 `AlderTheme` 提供模板，新增或修改高级控件时须在仅加载 `AlderTheme` 的宿主中验证。布局、绘制和输入底层可使用 Avalonia 基元。
+- 横排按钮默认使用 24 DIP 胶囊圆角，还可选 12 或 6 DIP。竖排按钮的图标底座位于文字上方，默认圆角为 12 DIP。Small、Medium、Large 的底座边长分别为 40、48、56 DIP。Soft 和 Solid 使用同一套区分深浅主题的语义配色。[按钮样式与接入](docs/guides/navigation-and-actions.zh-CN.md#按钮)
 - 普通动作使用 AlderButton。按压反馈复用 AlderPressableFeedback，连续拖拽跟随指针，收尾的回弹或吸附使用组件自身逻辑。
 - 按钮在键盘焦点下复用所属组件的悬停反馈或专用焦点样式。内容区的 Tab 顺序跳过窗口标题栏的系统按钮。
 - 表单在休息、悬停、编辑与校验状态间保持表面结构。Cell 的选中值与键盘焦点分别呈现。选择触发器、选项行与滑块在自身的圆角表面或手柄内提示键盘焦点。文本编辑和校验保留各自的状态轮廓。
@@ -93,6 +101,7 @@ Sidebar 和 AppLayout 用实际可用宽度决定布局状态。图标栏保留�
 - 短背景或透明度过渡常见 150 ms，部分布局、滑块定位和展开过渡常见 200 ms。准确时长与曲线以组件为准。交互验证包含有效的 `AlderMotion.Reduced` 状态。
 - 同时维护 [组件目录](docs/COMPONENTS.zh-CN.md) 和 Gallery 中与预览对应的 AXAML、C# 源码。
 - 放射菜单沿用绽放菜单从触发点展开的动效理念。底盘、独立投影的扇区与中性中心按钮构成层次。扇区顺时针展开、逆时针收起，图标和标签始终保持正向。中心按钮的底色持续显示，直到主按钮接替。
+- Sidebar 用一块带左侧细亮边的淡色底面标记选中项，切换时底面沿滚动区滑过菜单行与分组间隔。滚动到新选中项后，指示器可从视口边缘滑入。悬浮在未选中项上使用中性色反馈。折叠时文字滑动淡退，图标移到窄栏中央。展开态的子项依次出现，下方菜单同步让位。折叠态的子菜单从图标旁弹出，选中后侧栏保持折叠。
 
 ## Do's and Don'ts
 

@@ -15,9 +15,10 @@ public sealed partial class AlderTabs
     private sealed class CompactContentMotion(ContentPresenter from, ContentPresenter to, CompositionVisual outgoing,
         CompositionVisual incoming, bool reduced, CancellationToken token) : ITabContentMotion
     {
-        private static readonly CubicEaseOut Enter = new();
-        private static readonly QuinticEaseOut Exit = new();
-        private readonly TimeSpan enterTime = TimeSpan.FromMilliseconds(reduced ? 120 : 210);
+        private const double EnterOffset = 4;
+        private const double ExitOffset = -3;
+        private static readonly CubicEaseOut Ease = new();
+        private readonly TimeSpan enterTime = TimeSpan.FromMilliseconds(reduced ? 120 : 150);
         private readonly TimeSpan exitTime = TimeSpan.FromMilliseconds(reduced ? 80 : 120);
         private readonly double fromOpacity = from.Opacity;
         private readonly double fromY = (from.RenderTransform as TranslateTransform)?.Y ?? 0;
@@ -28,7 +29,7 @@ public sealed partial class AlderTabs
 
         public bool IsRunning => !completion.Task.IsCompleted;
         public bool KeepOutgoingOnCancel { get; set; }
-        public bool IncomingIsDominant => Progress(Enter, enterTime) >= fromOpacity * (1 - Progress(Exit, exitTime));
+        public bool IncomingIsDominant => Progress(enterTime) >= fromOpacity * (1 - Progress(exitTime));
 
         public Task Start()
         {
@@ -44,31 +45,31 @@ public sealed partial class AlderTabs
             {
                 if (!IsRunning) return;
                 start = Stopwatch.GetTimestamp();
-                Animate(outgoing, fromOpacity, 0, fromY, -5, exitTime, Exit);
-                Animate(incoming, 0, 1, 8, 0, enterTime, Enter);
+                Animate(outgoing, fromOpacity, 0, fromY, ExitOffset, exitTime);
+                Animate(incoming, 0, 1, EnterOffset, 0, enterTime);
                 timer = DispatcherTimer.RunOnce(() => Complete(), enterTime, DispatcherPriority.Render);
             });
             return completion.Task;
         }
 
         private void Animate(CompositionVisual visual, double opacity, double endOpacity,
-            double y, double endY, TimeSpan duration, Easing easing)
+            double y, double endY, TimeSpan duration)
         {
             var fade = visual.Compositor.CreateScalarKeyFrameAnimation();
             fade.Duration = duration;
             fade.InsertKeyFrame(0, (float)opacity);
-            fade.InsertKeyFrame(1, (float)endOpacity, easing);
+            fade.InsertKeyFrame(1, (float)endOpacity, Ease);
             visual.StartAnimation(nameof(CompositionVisual.Opacity), fade);
             if (reduced) return;
             var slide = visual.Compositor.CreateVector3DKeyFrameAnimation();
             slide.Duration = duration;
             slide.InsertKeyFrame(0, new Vector3D(0, y, 0));
-            slide.InsertKeyFrame(1, new Vector3D(0, endY, 0), easing);
+            slide.InsertKeyFrame(1, new Vector3D(0, endY, 0), Ease);
             visual.StartAnimation(nameof(CompositionVisual.Translation), slide);
         }
 
-        private double Progress(Easing easing, TimeSpan duration) => start == 0 ? 0 :
-            easing.Ease(Math.Clamp(Stopwatch.GetElapsedTime(start) / duration, 0, 1));
+        private double Progress(TimeSpan duration) => start == 0 ? 0 :
+            Ease.Ease(Math.Clamp(Stopwatch.GetElapsedTime(start) / duration, 0, 1));
 
         public void Complete(bool keepIncoming = false) => Finish(false, keepIncoming);
         private void Cancel() => Finish(true, false);
@@ -78,11 +79,11 @@ public sealed partial class AlderTabs
             if (!IsRunning) return;
             timer?.Dispose();
             cancellation.Dispose();
-            double exit = canceled && KeepOutgoingOnCancel ? Progress(Exit, exitTime) : 0;
-            double enter = keepIncoming ? Progress(Enter, enterTime) : 1;
+            double exit = canceled && KeepOutgoingOnCancel ? Progress(exitTime) : 0;
+            double enter = keepIncoming ? Progress(enterTime) : 1;
             Restore(from, outgoing, canceled && KeepOutgoingOnCancel ? fromOpacity * (1 - exit) : 1,
-                canceled && KeepOutgoingOnCancel && !reduced ? fromY + (-5 - fromY) * exit : 0);
-            Restore(to, incoming, enter, reduced ? 0 : 8 * (1 - enter));
+                canceled && KeepOutgoingOnCancel && !reduced ? fromY + (ExitOffset - fromY) * exit : 0);
+            Restore(to, incoming, enter, reduced ? 0 : EnterOffset * (1 - enter));
             if (canceled) completion.TrySetCanceled(token);
             else completion.TrySetResult();
         }

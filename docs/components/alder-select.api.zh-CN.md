@@ -30,10 +30,12 @@
 | `MaxDropDownHeight` | `double` | `PositiveInfinity` | 长列表可给出高度上限，仍受窗口范围约束。 |
 | `Label` / `Description` / `ErrorText` | `string?` | `null` | 提供字段标签、帮助和可读的错误说明。 |
 
+在当前源码中，默认 Card 内的主样式 `AlderSelect` 使用卡片字段底色。展开后的选项列表使用常规弹层底色。[卡片内表单](../guides/forms.zh-CN.md#卡片内表单)
+
 ## 验证
 
 检查鼠标和键盘选中、关闭、焦点回归、长选项标签，以及浅深色下关闭后的选项模板。
 
 [AXAML](../../samples/Alder.Avalonia.Scenarios/Views/WorkItemsView.axaml) · [ViewModel](../../samples/Alder.Avalonia.Scenarios/ViewModels/WorkItemsViewModel.cs) · [Gallery 示例](../../samples/Alder.Avalonia.Gallery/Views/SelectExample.axaml) · [API 源码](../../src/Alder.Avalonia/Controls/Pickers/AlderPicker.cs)
 
-[完整属性、事件和命令参数](generated/alder-select.api.md)
+[完整属性、事件和命令参数](generated/alder-select.api.md) · [外观与动效](generated/alder-select.api.md#appearance-and-motion--外观与动效)

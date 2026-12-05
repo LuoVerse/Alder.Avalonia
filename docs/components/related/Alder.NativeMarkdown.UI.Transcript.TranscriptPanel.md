@@ -12,6 +12,7 @@
 
 ## Properties / 属性
 
+- `IBrush? Background`
 - `bool CanHorizontallyScroll`
 - `bool CanVerticallyScroll`
 - `double EntrySpacing` 消息之间的间距。

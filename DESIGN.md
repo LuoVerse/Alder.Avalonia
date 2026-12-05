@@ -25,7 +25,7 @@ colors:
 rounded:
   field: "12px"
   preview: "14px"
-  sidebar-row: "16px"
+  sidebar-row: "12px"
   gallery-example: "20px"
   select-popover: "22px"
   card: "24px"
@@ -58,10 +58,17 @@ Dimensions in this document are Avalonia DIPs. The `px` values in the front matt
 | Accent | `AlderAccent`, `AlderAccentHover`, `AlderOnAccent` | Primary actions, emphasized selection, and relevant keyboard focus states |
 | Text | `AlderInk`, `AlderMuted` | Headings and body text, supporting copy, and secondary icons |
 | Surface | `AlderSurface`, `AlderSurfaceSecondary`, `AlderNeutral` | Cards, overlays, secondary layers, and interactive fills |
+| Card and fields | `AlderCardBackground`, `AlderCardFieldBackground` | One card surface with slightly brighter primary Input and Select fields |
 | Outline | `AlderBorder`, `AlderSeparator` | Container strokes and content dividers |
 | Gallery | `GalleryPreviewSurface`, `GalleryCodeSurface` | Backgrounds for previews, example cards, and code areas |
 
 Templates resolve colors and shadows using `DynamicResource`. Verify the same state with the Light and Dark theme dictionaries. Use the relevant template for semantic colors, hover fills, disabled states, and subtle dividers. Start with component-specific resources when available.
+
+Compact tabs use separate neutral surfaces for the tab strip and content panel. The selected header shares the panel's surface. The panel separates default cards from the surrounding page even where their shadows are faint. [Compact tabs](docs/guides/navigation-and-actions.md#compact-workspace-tabs)
+
+Compact tab selection slides the outline across headers that intersect the strip viewport. An offscreen selection starts the next outline at its destination. The content crossfade and short vertical travel run on compositor visuals. Reduced motion keeps the fade and places the outline immediately. [Compact tabs](docs/guides/navigation-and-actions.md#compact-workspace-tabs)
+
+The notification center groups its history in an anchored popover. Unread rows use a subtle blue fill, a dot, and a stronger title. Window notifications use a 304 DIP surface, severity icons, and a 10 DIP dismiss glyph in a 24 DIP target. New notifications enter from the configured edge as the visible stack slides away from it. The stack closes the gap when an item is dismissed. At the configured limit for a position, the incoming message and oldest outgoing message transition together. [Notifications](docs/guides/feedback.md#notification-center-and-window-notifications)
 
 ## Typography
 
@@ -81,11 +88,12 @@ Keep shadows, keyboard rings, and drag previews on layers that allow overflow. C
 
 ## Shapes
 
-Fields typically use 12 DIP corners, Gallery previews use 14 DIP, and Sidebar navigation rows often use 16 DIP. Example card shells use 20 DIP, the default Select popup uses 22 DIP, and the default AlderCard uses 24 DIP. Group items, borderless layouts, circular icons, and fine dividers have their own shapes. Variant sizing belongs in the relevant component theme.
+Fields typically use 12 DIP corners and Gallery previews use 14 DIP. Expanded Sidebar rows use 12 DIP corners. The icon rail uses 36 DIP squares with 8 DIP corners by default. Example card shells use 20 DIP, the default Select popup uses 22 DIP, and the default AlderCard uses 24 DIP. Group items, borderless layouts, circular icons, and fine dividers have their own shapes. Variant sizing belongs in the relevant component theme.
 
 ## Components
 
 - Build advanced controls from Alder primitives and themes in AXAML and C#. Parts that require templates get them from `AlderTheme`. Verify new or updated advanced controls in a host that loads only `AlderTheme`. Avalonia primitives can provide layout, drawing, and input.
+- Horizontal buttons use a 24-DIP capsule by default, with 12- and 6-DIP alternatives. Vertical buttons use a square icon tile above the label, with a default radius of 12 DIP. Tile edges are 40, 48, and 56 DIP for Small, Medium, and Large. The Soft and Solid variants draw from the same theme-specific semantic palettes. [Button design and integration](docs/guides/navigation-and-actions.md#buttons)
 - Use AlderButton for regular actions. Reuse AlderPressableFeedback for press states. Continuous drags follow the pointer. Each component handles its own snap or settle motion.
 - For keyboard focus, buttons use the component's hover feedback or a dedicated focus style. Content-area tab navigation skips system buttons in the title bar.
 - Keep form surfaces consistent across rest, hover, editing, and validation. Cell shows selection and keyboard focus separately. Selection triggers, option rows, and sliders show focus within their rounded surfaces or thumbs. Text editing and validation retain their respective outlines.
@@ -93,6 +101,7 @@ Fields typically use 12 DIP corners, Gallery previews use 14 DIP, and Sidebar na
 - Short background and opacity transitions commonly use 150 ms. Some layout, slider position, and expansion transitions use 200 ms. Refer to the component for its exact duration and easing. Interaction tests cover the effective `AlderMotion.Reduced` setting.
 - Maintain the component catalog and keep the Gallery's AXAML and C# source in sync with its previews. [Component catalog](docs/COMPONENTS.md)
 - Radial Menu follows the trigger-centered motion of Bloom Menu. Its tray, individually shadowed sectors, and neutral center button form the surface hierarchy. The sectors rotate clockwise on open and counterclockwise on close while captions stay upright. The center face stays painted until the trigger takes over.
+- Sidebar selection uses a single tinted surface with a bright leading edge that slides between rows across the scrolling navigation, including group gaps. If scrolling brings a newly selected row into view, the indicator can enter from the viewport edge. Unselected rows use neutral hover feedback. Labels move and fade during collapse, while icons center in the rail. Inline children reveal in order as following rows make room. A collapsed branch opens a menu beside its icon and keeps the rail collapsed after a selection.
 
 ## Do's and Don'ts
 

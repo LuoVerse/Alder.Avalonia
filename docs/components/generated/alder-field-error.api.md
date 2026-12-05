@@ -26,15 +26,35 @@ Displays an explicit error message or follows validation on another control.
 
 [主题](../../guides/theming.zh-CN.md) · [动效](../../guides/motion.zh-CN.md) · [反馈](../../guides/feedback.zh-CN.md) · [MVVM](../../guides/mvvm-integration.zh-CN.md)
 
-Theme source / 主题源码 · [Forms.axaml](../../../src/Alder.Avalonia/Themes/Forms.axaml)
-
 ## Properties / 属性
 
 Defaults and binding modes come from Avalonia registration, before theme or style setters. A dash indicates no displayed registration value. / 默认值和绑定方向取自属性注册，主题和样式仍可能改变实际值。横线表示未列出注册值。
 
 | Property / 属性 | Type / 类型 | Access / 访问 | Default / 默认值 | Binding / 绑定 | Notes / 说明 |
 | --- | --- | --- | --- | --- | --- |
+| `Background` | `IBrush?` | Read/write | `null` | `OneWay` | — |
+| `FontFamily` | `FontFamily` | Read/write | — | `OneWay` | — |
+| `FontSize` | `double` | Read/write | `12` | `OneWay` | — |
+| `FontWeight` | `FontWeight` | Read/write | `Normal` | `OneWay` | Values / 取值 `Thin`, `ExtraLight`, `UltraLight`, `Light`, `SemiLight`, `Normal`, `Regular`, `Medium`, `DemiBold`, `SemiBold`, `Bold`, `ExtraBold`, `UltraBold`, `Black`, `Heavy`, `Solid`, `ExtraBlack`, `UltraBlack`. |
+| `Foreground` | `IBrush?` | Read/write | — | `OneWay` | — |
 | `HasMessage` | `bool` | Read-only | — | — | Gets whether error text is available and the target, if supplied, is invalid. |
+| `Padding` | `Thickness` | Read/write | — | `OneWay` | — |
 | `Target` | `Control?` | Read/write | `null` | `OneWay` | Gets or sets the control supplying validation. Set Text to override the displayed message. |
 | `Text` | `string?` | Read/write | `null` | `OneWay` | — |
 | `ValidationText` | `string?` | Read-only | — | — | Gets the validation text supplied by the target control. |
+
+## Appearance and motion / 外观与动效
+
+Theme source / 主题源码 · [AlderTheme.axaml](../../../src/Alder.Avalonia/Themes/AlderTheme.axaml) · [Forms.axaml](../../../src/Alder.Avalonia/Themes/Forms.axaml)
+
+Implementation / 控件实现 · [AlderFieldMessages.cs](../../../src/Alder.Avalonia/Controls/Forms/AlderFieldMessages.cs)
+
+The declarations below are theme inputs. Selectors identify variants, states, or template parts. Light and Dark show resolvable resource literals. / 下表为主题声明，选择器对应变体、交互状态或模板部件，深浅主题列给出可追溯的资源值。
+
+| Source / 来源 | Scope / 范围 | Property / 属性 | Declaration / 声明 | Light | Dark |
+| --- | --- | --- | --- | --- | --- |
+| [Forms.axaml](../../../src/Alder.Avalonia/Themes/Forms.axaml) | `BasedOn {x:Type alder:AlderErrorMessage}` | `FontSize` | `12` | — | — |
+| [Forms.axaml](../../../src/Alder.Avalonia/Themes/Forms.axaml) | `BasedOn {x:Type alder:AlderErrorMessage}` | `FontWeight` | `Medium` | — | — |
+| [Forms.axaml](../../../src/Alder.Avalonia/Themes/Forms.axaml) | `BasedOn {x:Type alder:AlderErrorMessage}` | `Foreground` | `{DynamicResource AlderDangerInk}` | `#A43533` | `#EB7872` |
+
+[Render a version-matched preview / 按实际版本构建预览](../appearance.md)

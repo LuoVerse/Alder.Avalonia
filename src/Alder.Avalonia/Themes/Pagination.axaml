@@ -4,6 +4,13 @@
                     xmlns:conv="using:Avalonia.Data.Converters">
   <ControlTheme x:Key="AlderPaginationButtonTheme" TargetType="alder:AlderButton" BasedOn="{StaticResource {x:Type alder:AlderButton}}">
     <Style Selector="^ /template/ Border#FocusRing"><Setter Property="Margin" Value="1" /></Style>
+    <Style Selector="^[Variant=Tertiary]:not(:disabled)">
+      <Setter Property="Background" Value="{DynamicResource AlderSoft}" />
+      <Setter Property="Foreground" Value="{DynamicResource AlderSoftInk}" />
+      <Style Selector="^ /template/ alder|ButtonTint#Tint">
+        <Setter Property="Background" Value="{DynamicResource AlderSoftHoverTint}" />
+      </Style>
+    </Style>
   </ControlTheme>
   <ControlTheme x:Key="{x:Type alder:AlderPagination}" TargetType="alder:AlderPagination">
     <Setter Property="PreviousIcon" Value="{StaticResource AlderIconChevronLeft}" />

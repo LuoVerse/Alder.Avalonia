@@ -44,7 +44,7 @@ Defaults and binding modes come from Avalonia registration, before theme or styl
 | `CanLightDismiss` | `bool` | Init | — | — | Whether interaction outside the surface can dismiss it. |
 | `CancelText` | `string?` | Init | — | — | An optional label that replaces the standard cancel action text. |
 | `ContentTemplate` | `IDataTemplate?` | Init | — | — | The data template used to present the overlay content. |
-| `FlowDirection` | `FlowDirection?` | Init | — | — | An optional override for the content's layout and reading direction. Values / 取值 `LeftToRight`, `RightToLeft`. |
+| `FlowDirection` | `FlowDirection?` | Init | — | — | An optional override for the content's layout and reading direction. Values / 取值 `LeftToRight`, `RightToLeft`, `null`. |
 | `Footer` | `object?` | Init | — | — | Optional content for the overlay footer. |
 | `Icon` | `object?` | Init | — | — | The optional geometry displayed with the content. |
 | `IsContentFullBleed` | `bool` | Init | — | — | Lets custom content supply its own surface, padding and scrolling. |

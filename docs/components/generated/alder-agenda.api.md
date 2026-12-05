@@ -26,8 +26,6 @@ A day, week, and month schedule with selectable events and optional command-driv
 
 [主题](../../guides/theming.zh-CN.md) · [动效](../../guides/motion.zh-CN.md) · [反馈](../../guides/feedback.zh-CN.md) · [MVVM](../../guides/mvvm-integration.zh-CN.md)
 
-Theme source / 主题源码 · [Agenda.axaml](../../../src/Alder.Avalonia/Themes/Agenda.axaml)
-
 ## Properties / 属性
 
 Defaults and binding modes come from Avalonia registration, before theme or style setters. A dash indicates no displayed registration value. / 默认值和绑定方向取自属性注册，主题和样式仍可能改变实际值。横线表示未列出注册值。
@@ -35,6 +33,10 @@ Defaults and binding modes come from Avalonia registration, before theme or styl
 | Property / 属性 | Type / 类型 | Access / 访问 | Default / 默认值 | Binding / 绑定 | Notes / 说明 |
 | --- | --- | --- | --- | --- | --- |
 | `AllowsSwipe` | `bool` | Read/write | `false` | `OneWay` | Whether touch swipes can change the visible agenda period. |
+| `Background` | `IBrush?` | Read/write | `null` | `OneWay` | — |
+| `BorderBrush` | `IBrush?` | Read/write | `null` | `OneWay` | — |
+| `BorderThickness` | `Thickness` | Read/write | — | `OneWay` | — |
+| `CornerRadius` | `CornerRadius` | Read/write | — | `OneWay` | — |
 | `Culture` | `CultureInfo?` | Read/write | `null` | `OneWay` | The culture used to format or interpret displayed values. |
 | `DefaultEventDuration` | `int` | Read/write | `60` | `OneWay` | The initial duration, in minutes, of a newly requested event. |
 | `DisplayDate` | `DateOnly?` | Read/write | `null` | `TwoWay` | The date that anchors the visible day, week, or month. |
@@ -42,10 +44,15 @@ Defaults and binding modes come from Avalonia registration, before theme or styl
 | `EditCommand` | `ICommand?` | Read/write | `null` | `OneWay` | The command that receives an edit request to create, move, resize, or delete an event. Command argument / 命令参数 [`AlderAgendaEdit`](alder-agenda-edit.api.md). |
 | `EndHour` | `int` | Read/write | `24` | `OneWay` | The exclusive last hour of the time grid, from one to 24. |
 | `Events` | [`IEnumerable<AlderAgendaEvent>?`](alder-agenda-event.api.md) | Read/write | `null` | `OneWay` | The events to place on the agenda. The caller retains ownership of the collection. |
-| `FirstDayOfWeek` | `DayOfWeek?` | Read/write | `null` | `OneWay` | The first day in a week, or null to use the active culture's convention. Values / 取值 `Sunday`, `Monday`, `Tuesday`, `Wednesday`, `Thursday`, `Friday`, `Saturday`. |
+| `FirstDayOfWeek` | `DayOfWeek?` | Read/write | `null` | `OneWay` | The first day in a week, or null to use the active culture's convention. Values / 取值 `Sunday`, `Monday`, `Tuesday`, `Wednesday`, `Thursday`, `Friday`, `Saturday`, `null`. |
+| `FontFamily` | `FontFamily` | Read/write | — | `OneWay` | — |
+| `FontSize` | `double` | Read/write | `12` | `OneWay` | — |
+| `FontWeight` | `FontWeight` | Read/write | `Normal` | `OneWay` | Values / 取值 `Thin`, `ExtraLight`, `UltraLight`, `Light`, `SemiLight`, `Normal`, `Regular`, `Medium`, `DemiBold`, `SemiBold`, `Bold`, `ExtraBold`, `UltraBold`, `Black`, `Heavy`, `Solid`, `ExtraBlack`, `UltraBlack`. |
+| `Foreground` | `IBrush?` | Read/write | — | `OneWay` | — |
 | `HourCycle` | [`AlderAgendaHourCycle`](../enums.md#alderagendahourcycle) | Read/write | `Locale` | `OneWay` | The clock format used for the time axis. Values / 取值 `Locale`, `TwelveHour`, `TwentyFourHour`. |
 | `IsAllDayExpanded` | `bool` | Read/write | `true` | `TwoWay` | Whether additional all-day events in the header are exposed. |
 | `MonthEventLimit` | `int` | Read/write | `2` | `OneWay` | The maximum number of events shown directly in each month-view cell. |
+| `Padding` | `Thickness` | Read/write | — | `OneWay` | — |
 | `SelectedEventId` | `string?` | Read/write | `null` | `TwoWay` | The key of the selected event, or null when there is no selection. |
 | `SlotDuration` | `int` | Read/write | `60` | `OneWay` | The number of minutes between time-grid slots. |
 | `SlotHeight` | `double` | Read/write | `60` | `OneWay` | The height of one time-grid slot in device-independent pixels. |
@@ -54,3 +61,25 @@ Defaults and binding modes come from Avalonia registration, before theme or styl
 | `TimeZone` | `TimeZoneInfo?` | Read/write | `null` | `OneWay` | The time zone used to display event times. |
 | `View` | [`AlderCalendarView`](../enums.md#aldercalendarview) | Read/write | `Week` | `TwoWay` | The agenda layout. The default is week view. Values / 取值 `Month`, `Week`, `Day`. |
 | `WeekDays` | `int` | Read/write | `7` | `OneWay` | The number of days displayed in week view, from one to seven. |
+
+## Appearance and motion / 外观与动效
+
+Theme source / 主题源码 · [Agenda.axaml](../../../src/Alder.Avalonia/Themes/Agenda.axaml) · [AlderTheme.axaml](../../../src/Alder.Avalonia/Themes/AlderTheme.axaml)
+
+Implementation / 控件实现 · [AlderAgenda.Input.cs](../../../src/Alder.Avalonia/Controls/DataDisplay/AlderAgenda.Input.cs) · [AlderAgenda.Layout.cs](../../../src/Alder.Avalonia/Controls/DataDisplay/AlderAgenda.Layout.cs) · [AlderAgenda.Swipe.cs](../../../src/Alder.Avalonia/Controls/DataDisplay/AlderAgenda.Swipe.cs) · [AlderAgenda.cs](../../../src/Alder.Avalonia/Controls/DataDisplay/AlderAgenda.cs)
+
+The declarations below are theme inputs. Selectors identify variants, states, or template parts. Light and Dark show resolvable resource literals. / 下表为主题声明，选择器对应变体、交互状态或模板部件，深浅主题列给出可追溯的资源值。
+
+| Source / 来源 | Scope / 范围 | Property / 属性 | Declaration / 声明 | Light | Dark |
+| --- | --- | --- | --- | --- | --- |
+| [Agenda.axaml](../../../src/Alder.Avalonia/Themes/Agenda.axaml) | Theme / 主题 | `MinHeight` | `320` | — | — |
+| [Agenda.axaml](../../../src/Alder.Avalonia/Themes/Agenda.axaml) | Theme / 主题 | `Background` | `{DynamicResource AlderSurface}` | `White` | `#18181B` |
+| [Agenda.axaml](../../../src/Alder.Avalonia/Themes/Agenda.axaml) | Theme / 主题 | `Foreground` | `{DynamicResource AlderInk}` | `#18181B` | `#FCFCFC` |
+| [Agenda.axaml](../../../src/Alder.Avalonia/Themes/Agenda.axaml) | Theme / 主题 | `BorderBrush` | `{DynamicResource AlderBorder}` | `#DDDEE0` | `#28282C` |
+| [Agenda.axaml](../../../src/Alder.Avalonia/Themes/Agenda.axaml) | Theme / 主题 | `BorderThickness` | `1` | — | — |
+| [Agenda.axaml](../../../src/Alder.Avalonia/Themes/Agenda.axaml) | Theme / 主题 | `CornerRadius` | `14` | — | — |
+| [Agenda.axaml](../../../src/Alder.Avalonia/Themes/Agenda.axaml) | `Template #PART_Heading` | `FontSize` | `20` | — | — |
+| [Agenda.axaml](../../../src/Alder.Avalonia/Themes/Agenda.axaml) | `Template #PART_Heading` | `FontWeight` | `SemiBold` | — | — |
+| [Agenda.axaml](../../../src/Alder.Avalonia/Themes/Agenda.axaml) | `^:compact /template/ alder\|AlderSegment#PART_View` | `Margin` | `0,6,0,0` | — | — |
+
+[Render a version-matched preview / 按实际版本构建预览](../appearance.md)

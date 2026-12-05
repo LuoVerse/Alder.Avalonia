@@ -26,15 +26,21 @@ Two independently focusable native range-value controls on one shared axis.
 
 [主题](../../guides/theming.zh-CN.md) · [动效](../../guides/motion.zh-CN.md) · [反馈](../../guides/feedback.zh-CN.md) · [MVVM](../../guides/mvvm-integration.zh-CN.md)
 
-Theme source / 主题源码 · [Sliders.axaml](../../../src/Alder.Avalonia/Themes/Sliders.axaml)
-
 ## Properties / 属性
 
 Defaults and binding modes come from Avalonia registration, before theme or style setters. A dash indicates no displayed registration value. / 默认值和绑定方向取自属性注册，主题和样式仍可能改变实际值。横线表示未列出注册值。
 
 | Property / 属性 | Type / 类型 | Access / 访问 | Default / 默认值 | Binding / 绑定 | Notes / 说明 |
 | --- | --- | --- | --- | --- | --- |
+| `Background` | `IBrush?` | Read/write | `null` | `OneWay` | — |
+| `BorderBrush` | `IBrush?` | Read/write | `null` | `OneWay` | — |
+| `BorderThickness` | `Thickness` | Read/write | — | `OneWay` | — |
+| `CornerRadius` | `CornerRadius` | Read/write | — | `OneWay` | — |
 | `FillBrush` | `IBrush?` | Read/write | `null` | `OneWay` | Gets or sets the FillBrush appearance setting. |
+| `FontFamily` | `FontFamily` | Read/write | — | `OneWay` | — |
+| `FontSize` | `double` | Read/write | `12` | `OneWay` | — |
+| `FontWeight` | `FontWeight` | Read/write | `Normal` | `OneWay` | Values / 取值 `Thin`, `ExtraLight`, `UltraLight`, `Light`, `SemiLight`, `Normal`, `Regular`, `Medium`, `DemiBold`, `SemiBold`, `Bold`, `ExtraBold`, `UltraBold`, `Black`, `Heavy`, `Solid`, `ExtraBlack`, `UltraBlack`. |
+| `Foreground` | `IBrush?` | Read/write | — | `OneWay` | — |
 | `IsDirectionReversed` | `bool` | Read/write | `false` | `OneWay` | Whether the minimum and maximum swap ends along the track. |
 | `KnobBrush` | `IBrush?` | Read/write | `null` | `OneWay` | Gets or sets the KnobBrush appearance setting. |
 | `LowerValue` | `double` | Read/write | `0` | `TwoWay` | The value of the lower thumb, constrained by the upper thumb and minimum. |
@@ -44,7 +50,31 @@ Defaults and binding modes come from Avalonia registration, before theme or styl
 | `Maximum` | `double` | Read/write | `100` | `OneWay` | The upper bound of the supported value range. |
 | `Minimum` | `double` | Read/write | `0` | `OneWay` | The lower bound of the supported value range. |
 | `Orientation` | `Orientation` | Read/write | `Horizontal` | `OneWay` | Whether the control is laid out horizontally or vertically. Values / 取值 `Horizontal`, `Vertical`. |
+| `Padding` | `Thickness` | Read/write | — | `OneWay` | — |
 | `ShowSteps` | `bool` | Read/write | `false` | `OneWay` | Whether to draw the step marks on the track. |
 | `Step` | `double` | Read/write | `1` | `OneWay` | The increment used when snapping thumb positions to discrete values. |
 | `TrackBrush` | `IBrush?` | Read/write | `null` | `OneWay` | Gets or sets the TrackBrush appearance setting. |
 | `UpperValue` | `double` | Read/write | `100` | `TwoWay` | The value of the upper thumb, constrained by the lower thumb and maximum. |
+
+## Appearance and motion / 外观与动效
+
+Theme source / 主题源码 · [AlderTheme.axaml](../../../src/Alder.Avalonia/Themes/AlderTheme.axaml) · [Sliders.axaml](../../../src/Alder.Avalonia/Themes/Sliders.axaml)
+
+Implementation / 控件实现 · [AlderRangeSlider.cs](../../../src/Alder.Avalonia/Controls/AlderRangeSlider.cs)
+
+The declarations below are theme inputs. Selectors identify variants, states, or template parts. Light and Dark show resolvable resource literals. / 下表为主题声明，选择器对应变体、交互状态或模板部件，深浅主题列给出可追溯的资源值。
+
+| Source / 来源 | Scope / 范围 | Property / 属性 | Declaration / 声明 | Light | Dark |
+| --- | --- | --- | --- | --- | --- |
+| [Sliders.axaml](../../../src/Alder.Avalonia/Themes/Sliders.axaml) | Theme / 主题 | `MinHeight` | `26` | — | — |
+| [Sliders.axaml](../../../src/Alder.Avalonia/Themes/Sliders.axaml) | Theme / 主题 | `MinWidth` | `26` | — | — |
+| [Sliders.axaml](../../../src/Alder.Avalonia/Themes/Sliders.axaml) | `Template #PART_Surface` | `Background` | `Transparent` | — | — |
+| [Sliders.axaml](../../../src/Alder.Avalonia/Themes/Sliders.axaml) | `Template #PART_Lower` | `Background` | `{TemplateBinding FillBrush}` | — | — |
+| [Sliders.axaml](../../../src/Alder.Avalonia/Themes/Sliders.axaml) | `Template #PART_Lower` | `Foreground` | `{TemplateBinding KnobBrush}` | — | — |
+| [Sliders.axaml](../../../src/Alder.Avalonia/Themes/Sliders.axaml) | `Template #PART_Lower` | `Theme` | `{StaticResource AlderRangeValueThumb}` | — | — |
+| [Sliders.axaml](../../../src/Alder.Avalonia/Themes/Sliders.axaml) | `Template #PART_Upper` | `Background` | `{TemplateBinding FillBrush}` | — | — |
+| [Sliders.axaml](../../../src/Alder.Avalonia/Themes/Sliders.axaml) | `Template #PART_Upper` | `Foreground` | `{TemplateBinding KnobBrush}` | — | — |
+| [Sliders.axaml](../../../src/Alder.Avalonia/Themes/Sliders.axaml) | `Template #PART_Upper` | `Theme` | `{StaticResource AlderRangeValueThumb}` | — | — |
+| [Sliders.axaml](../../../src/Alder.Avalonia/Themes/Sliders.axaml) | `^:disabled` | `Opacity` | `0.5` | — | — |
+
+[Render a version-matched preview / 按实际版本构建预览](../appearance.md)

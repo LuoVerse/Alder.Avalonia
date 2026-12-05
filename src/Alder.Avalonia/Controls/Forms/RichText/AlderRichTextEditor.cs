@@ -12,9 +12,54 @@ using Alder.Editor.Lsp;
 namespace Alder.Avalonia.Controls;
 
 /// <summary>Formatting and editing operations supported by the rich text editor.</summary>
+public enum RichTextCommand
+{
+    /// <summary>Reverts the previous edit.</summary>
+    Undo,
+    /// <summary>Reapplies the last undone edit.</summary>
+    Redo,
+    /// <summary>Toggles bold weight.</summary>
+    Bold,
+    /// <summary>Toggles italic style.</summary>
+    Italic,
+    /// <summary>Toggles underlining.</summary>
+    Underline,
+    /// <summary>Toggles strikethrough.</summary>
+    Strike,
+    /// <summary>Toggles inline code styling.</summary>
+    Code,
+    /// <summary>Applies the first heading level.</summary>
+    Heading1,
+    /// <summary>Applies the second heading level.</summary>
+    Heading2,
+    /// <summary>Applies the third heading level.</summary>
+    Heading3,
+    /// <summary>Toggles the block quote format.</summary>
+    Quote,
+    /// <summary>Toggles the code block format.</summary>
+    CodeBlock,
+    /// <summary>Toggles an unordered list.</summary>
+    BulletList,
+    /// <summary>Toggles a numbered list.</summary>
+    OrderedList,
+    /// <summary>Opens the link editor.</summary>
+    Link,
+    /// <summary>Removes formatting from the selection.</summary>
+    ClearFormatting,
+    /// <summary>Removes the editor document's content.</summary>
+    ClearContent
+}
+
+/// <summary>Selects the editor surface treatment.</summary>
+public enum RichTextEditorVariant
+{
+    /// <summary>Uses the default editor surface.</summary>
+    Primary,
+    /// <summary>Uses the neutral fill for the editor surface.</summary>
+    Secondary
+}
+
 #pragma warning disable CS1591
-public enum RichTextCommand { Undo, Redo, Bold, Italic, Underline, Strike, Code, Heading1, Heading2, Heading3, Quote, CodeBlock, BulletList, OrderedList, Link, ClearFormatting, ClearContent }
-public enum RichTextEditorVariant { Primary, Secondary }
 
 /// <summary>An application-defined entry for the slash command menu.</summary>
 public sealed record RichTextSuggestion(string Title, Action<AlderRichTextEditor> Execute)

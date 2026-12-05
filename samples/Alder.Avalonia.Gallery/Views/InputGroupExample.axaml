@@ -125,66 +125,39 @@
     </gallery:ExampleCard>
     <gallery:ExampleCard x:Name="SampleSuffixActions" Title="{DynamicResource GalleryText.SuffixActions}">
       <gallery:ExampleCard.Preview>
-        <StackPanel Spacing="10">
-          <WrapPanel>
-            <StackPanel Spacing="4">
-              <alder:AlderLabel Theme="{StaticResource AlderLabelTheme}" x:Name="WebsiteLabel" Target="{Binding #WebsiteGroup}" Content="{DynamicResource GalleryText.Website}" />
-              <alder:AlderInputGroup x:Name="WebsiteGroup" Text="{Binding Website, Mode=TwoWay}" SuffixPadding="12,0,2,0"
-                                AutomationProperties.LabeledBy="{Binding #WebsiteLabel}">
-                <alder:AlderInputGroup.Prefix><alder:AlderPathIcon Data="{StaticResource AlderIconGlobe}" /></alder:AlderInputGroup.Prefix>
-                <alder:AlderInputGroup.Suffix>
-                  <alder:AlderButton x:Name="CopyButton" Size="Small" IsIconOnly="True" Variant="Ghost"
-                                Icon="{StaticResource AlderIconCopy}" AutomationProperties.Name="{DynamicResource GalleryText.CopyWebsite}"
-                                alder:AlderToolTip.Tip="{DynamicResource GalleryText.CopyWebsite}" Click="CopyWebsite" />
-                </alder:AlderInputGroup.Suffix>
-              </alder:AlderInputGroup>
-            </StackPanel>
-            <StackPanel Spacing="4">
-              <alder:AlderLabel Theme="{StaticResource AlderLabelTheme}" x:Name="PasswordLabel" Target="{Binding #PasswordGroup}" Content="{DynamicResource GalleryText.Password}" />
-              <alder:AlderInputGroup x:Name="PasswordGroup" Type="Password" PlaceholderText="{DynamicResource GalleryText.EnterPassword}"
-                                PasswordChar="{Binding PasswordMask}" SuffixPadding="12,0,2,0"
-                                AutomationProperties.LabeledBy="{Binding #PasswordLabel}">
-                <alder:AlderInputGroup.Suffix>
-                  <alder:AlderButton x:Name="PasswordToggle" Classes.revealed="{Binding IsPasswordVisible}"
-                                Size="Small" IsIconOnly="True" Variant="Ghost" Command="{Binding TogglePassword}">
-                    <alder:AlderButton.Styles>
-                      <Style Selector="alder|AlderButton#PasswordToggle">
-                        <Setter Property="Icon" Value="{StaticResource AlderIconEye}" />
-                        <Setter Property="AutomationProperties.Name" Value="Show password" />
-                        <Setter Property="alder:AlderToolTip.Tip" Value="Show password" />
-                      </Style>
-                      <Style Selector="alder|AlderButton#PasswordToggle.revealed">
-                        <Setter Property="Icon" Value="{StaticResource AlderIconEyeSlash}" />
-                        <Setter Property="AutomationProperties.Name" Value="Hide password" />
-                        <Setter Property="alder:AlderToolTip.Tip" Value="Hide password" />
-                      </Style>
-                    </alder:AlderButton.Styles>
-                  </alder:AlderButton>
-                </alder:AlderInputGroup.Suffix>
-              </alder:AlderInputGroup>
-            </StackPanel>
-          </WrapPanel>
-          <alder:AlderTextBlock Classes="hint" Text="{Binding CopyStatus}" IsVisible="{Binding CopyStatus, Converter={x:Static conv:StringConverters.IsNotNullOrEmpty}}"
-                     AutomationProperties.LiveSetting="Polite" />
-        </StackPanel>
+        <WrapPanel>
+          <StackPanel Spacing="4">
+            <alder:AlderLabel Theme="{StaticResource AlderLabelTheme}" x:Name="WebsiteLabel" Target="{Binding #WebsiteGroup}" Content="{DynamicResource GalleryText.Website}" />
+            <alder:AlderInputGroup x:Name="WebsiteGroup" Text="{Binding Website, Mode=TwoWay}"
+                                   ShowClearButton="True" ShowCopyButton="True"
+                                   AutomationProperties.LabeledBy="{Binding #WebsiteLabel}">
+              <alder:AlderInputGroup.Prefix><alder:AlderPathIcon Data="{StaticResource AlderIconGlobe}" /></alder:AlderInputGroup.Prefix>
+            </alder:AlderInputGroup>
+          </StackPanel>
+          <StackPanel Spacing="4">
+            <alder:AlderLabel Theme="{StaticResource AlderLabelTheme}" x:Name="PasswordLabel" Target="{Binding #PasswordGroup}" Content="{DynamicResource GalleryText.Password}" />
+            <alder:AlderInputGroup x:Name="PasswordGroup" Type="Password" ShowPasswordToggle="True"
+                                   Text="alder-demo" PlaceholderText="{DynamicResource GalleryText.EnterPassword}"
+                                   AutomationProperties.LabeledBy="{Binding #PasswordLabel}" />
+          </StackPanel>
+        </WrapPanel>
       </gallery:ExampleCard.Preview>
       <gallery:ExampleCard.CSharpSource><![CDATA[
-        var inputGroup1 = new AlderInputGroup
+        var website = new AlderInputGroup
         {
-            SuffixPadding = new Thickness(12, 0, 2, 0),
+            ShowClearButton = true,
+            ShowCopyButton = true,
             Prefix = new AlderPathIcon { Data = (Geometry)this.FindResource("AlderIconGlobe")! },
-            Suffix = new AlderButton { Name = "CopyButton", Size = AlderSize.Small, IsIconOnly = true, Variant = ButtonVariant.Ghost, Icon = (Geometry)this.FindResource("AlderIconCopy")! },
         };
-        inputGroup1.Bind(AlderInputGroup.TextProperty, CompiledBinding.Create((InputGroupViewModel model) => model.Website, mode: BindingMode.TwoWay));
+        website.Bind(AlderInputGroup.TextProperty, CompiledBinding.Create((InputGroupViewModel model) => model.Website, mode: BindingMode.TwoWay));
 
-        var inputGroup2 = new AlderInputGroup
+        var password = new AlderInputGroup
         {
             Type = InputType.Password,
+            Text = "alder-demo",
             PlaceholderText = "Enter password",
-            SuffixPadding = new Thickness(12, 0, 2, 0),
-            Suffix = new AlderButton { Name = "PasswordToggle", Size = AlderSize.Small, IsIconOnly = true, Variant = ButtonVariant.Ghost },
+            ShowPasswordToggle = true,
         };
-        inputGroup2.Bind(AlderInputGroup.PasswordCharProperty, CompiledBinding.Create((InputGroupViewModel model) => model.PasswordMask));
       ]]></gallery:ExampleCard.CSharpSource>
     </gallery:ExampleCard>
     <gallery:ExampleCard x:Name="SampleLoadingShortcutAndBadge" Title="{DynamicResource GalleryText.LoadingShortcutAndBadge}">

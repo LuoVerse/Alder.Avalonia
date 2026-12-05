@@ -53,7 +53,6 @@ public sealed class AutocompleteViewModel : GalleryViewModel
     public IReadOnlyList<string> States => Labels("PickerFlorida", "PickerDelaware", "PickerCalifornia",
         "PickerTexas", "PickerNewYork", "PickerWashington");
 
-    public IReadOnlyList<string> AlternateStates => Labels(StateKeys);
     public IReadOnlyList<string> ControlledStates => StateKeys;
 
     public Func<object?, string?> StateText
@@ -143,7 +142,7 @@ public sealed class AutocompleteViewModel : GalleryViewModel
     public ICommand ResetVariants { get; }
 
     public AvaloniaList<object> TripStates { get; } = [];
-    public AvaloniaList<object> MultipleStates { get; } = [];
+    public AvaloniaList<object> MultipleStates { get; } = [StateKeys[0], StateKeys[1]];
     public AvaloniaList<object> PrimaryTags { get; } = [];
     public AvaloniaList<object> SecondaryTags { get; } = [];
     public int PrimarySelection { get => field; set => this.RaiseAndSetIfChanged(ref field, value); } = -1;

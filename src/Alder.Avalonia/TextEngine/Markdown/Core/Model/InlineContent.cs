@@ -7,20 +7,31 @@ namespace Alder.NativeMarkdown.Core.Model;
 [Flags]
 public enum InlineStyle : ushort
 {
+    /// <summary>无附加行内样式。</summary>
     None = 0,
+    /// <summary>粗体强调。</summary>
     Bold = 1 << 0,
+    /// <summary>斜体强调。</summary>
     Italic = 1 << 1,
+    /// <summary>删除线。</summary>
     Strikethrough = 1 << 2,
+    /// <summary>行内代码。</summary>
     Code = 1 << 3,
+    /// <summary>具有链接目标的文字。</summary>
     Link = 1 << 4,
+    /// <summary>上标。</summary>
     Superscript = 1 << 5,
+    /// <summary>下标。</summary>
     Subscript = 1 << 6,
+    /// <summary>键盘按键标记。</summary>
     Keyboard = 1 << 7,
+    /// <summary>脚注引用。</summary>
     FootnoteReference = 1 << 8,
     /// <summary>未闭合（流式中由 remend 补全）的链接，渲染为占位样式且不可点击。</summary>
     IncompleteLink = 1 << 9,
     /// <summary>高亮（<c>&lt;mark&gt;</c>）。</summary>
     Mark = 1 << 10,
+    /// <summary>下划线。</summary>
     Underline = 1 << 11,
 }
 
@@ -36,10 +47,14 @@ public readonly record struct InlineSpan(int Start, int Length, InlineStyle Styl
 
 public sealed record LinkTarget(string Url, string? Title, bool IsAutoLink);
 
+/// <summary>占据行内位置的嵌入对象类型。</summary>
 public enum InlineObjectKind : byte
 {
+    /// <summary>行内数学公式。</summary>
     Math,
+    /// <summary>行内图片。</summary>
     Image,
+    /// <summary>任务列表的勾选标记。</summary>
     TaskCheckbox,
     /// <summary>自闭合的行内组件（如 <c>&lt;Citation id="1" /&gt;</c>），<see cref="InlineObject.Value"/> 为组件名。</summary>
     Component,

@@ -26,8 +26,6 @@ A native Web Mercator viewport for host-supplied geography, routes and markers.
 
 [主题](../../guides/theming.zh-CN.md) · [动效](../../guides/motion.zh-CN.md) · [反馈](../../guides/feedback.zh-CN.md) · [MVVM](../../guides/mvvm-integration.zh-CN.md)
 
-Theme source / 主题源码 · [Map.axaml](../../../src/Alder.Avalonia/Themes/Map.axaml)
-
 [Popup data and camera motion / 弹窗数据与镜头动效](../../../src/Alder.Avalonia/Controls/DataDisplay/AlderMap.cs)
 
 [Typed templates and page commands](../../guides/template-bindings.md) · [模板类型与页面命令](../../guides/template-bindings.zh-CN.md)
@@ -39,12 +37,20 @@ Defaults and binding modes come from Avalonia registration, before theme or styl
 | Property / 属性 | Type / 类型 | Access / 访问 | Default / 默认值 | Binding / 绑定 | Notes / 说明 |
 | --- | --- | --- | --- | --- | --- |
 | `Attribution` | `string?` | Read/write | `null` | `OneWay` | Gets or sets the attribution. |
+| `Background` | `IBrush?` | Read/write | `null` | `OneWay` | — |
 | `Basemap` | [`IEnumerable<AlderMapPath>?`](alder-map-path.api.md) | Read/write | `null` | `OneWay` | Gets or sets the basemap. |
 | `Bearing` | `double` | Read/write | `0` | `TwoWay` | Gets or sets the bearing. |
+| `BorderBrush` | `IBrush?` | Read/write | `null` | `OneWay` | — |
+| `BorderThickness` | `Thickness` | Read/write | — | `OneWay` | — |
 | `Center` | [`MapCoordinate`](map-coordinate.api.md) | Read/write | — | `TwoWay` | Gets or sets the center. |
 | `ClusterMarkers` | `bool` | Read/write | `false` | `OneWay` | Gets or sets the cluster markers. |
 | `CoastlineBrush` | `IBrush?` | Read/write | `null` | `OneWay` | Gets or sets the coastline brush. |
+| `CornerRadius` | `CornerRadius` | Read/write | — | `OneWay` | — |
 | `EmptyContent` | `object?` | Read/write | `null` | `OneWay` | Gets or sets the empty content. |
+| `FontFamily` | `FontFamily` | Read/write | — | `OneWay` | — |
+| `FontSize` | `double` | Read/write | `12` | `OneWay` | — |
+| `FontWeight` | `FontWeight` | Read/write | `Normal` | `OneWay` | Values / 取值 `Thin`, `ExtraLight`, `UltraLight`, `Light`, `SemiLight`, `Normal`, `Regular`, `Medium`, `DemiBold`, `SemiBold`, `Bold`, `ExtraBold`, `UltraBold`, `Black`, `Heavy`, `Solid`, `ExtraBlack`, `UltraBlack`. |
+| `Foreground` | `IBrush?` | Read/write | — | `OneWay` | — |
 | `FullscreenCommand` | `ICommand?` | Read/write | `null` | `OneWay` | Gets or sets the fullscreen command. Command argument / 命令参数 `null`. |
 | `IsFullscreen` | `bool` | Read/write | `false` | `OneWay` | Changes the fullscreen control's icon and label to indicate exit. |
 | `IsInteractive` | `bool` | Read/write | `true` | `OneWay` | Gets or sets the is interactive. |
@@ -60,6 +66,7 @@ Defaults and binding modes come from Avalonia registration, before theme or styl
 | `OverlayContentTemplate` | `IDataTemplate?` | Read/write | `null` | `OneWay` | Describes how to present the map's supplemental content. The value supplied to `OverlayContent`. / 模板的数据类型与传给 `OverlayContent` 的对象一致。 |
 | `OverlayHorizontalAlignment` | `HorizontalAlignment` | Read/write | `Left` | `OneWay` | Sets the horizontal position of the map's supplemental content. Values / 取值 `Stretch`, `Left`, `Center`, `Right`. |
 | `OverlayVerticalAlignment` | `VerticalAlignment` | Read/write | `Top` | `OneWay` | Sets the vertical position of the map's supplemental content. Values / 取值 `Stretch`, `Top`, `Center`, `Bottom`. |
+| `Padding` | `Thickness` | Read/write | — | `OneWay` | — |
 | `Paths` | [`IEnumerable<AlderMapPath>?`](alder-map-path.api.md) | Read/write | `null` | `OneWay` | Gets or sets the paths. |
 | `RoadBrush` | `IBrush?` | Read/write | `null` | `OneWay` | The road color for layers supplied through RoadLayers. |
 | `RoadLayers` | [`IReadOnlyList<AlderMapRoadLayer>?`](alder-map-road-layer.api.md) | Read/write | `null` | `OneWay` | Optional vector roads to draw above the geographic basemap. |
@@ -72,6 +79,58 @@ Defaults and binding modes come from Avalonia registration, before theme or styl
 | `WheelZoomRequiresFocus` | `bool` | Read/write | `false` | `OneWay` | Lets the parent scroll until the map has keyboard focus or the zoom modifier is held. |
 | `Zoom` | `double` | Read/write | `2` | `TwoWay` | Gets or sets the zoom. |
 | `ZoomControlsBackdropBlurRadius` | `double` | Read/write | `0` | `OneWay` | The blur radius in DIPs behind the zoom button group. Zero disables the effect. |
+
+## Appearance and motion / 外观与动效
+
+Theme source / 主题源码 · [AlderTheme.axaml](../../../src/Alder.Avalonia/Themes/AlderTheme.axaml) · [Map.axaml](../../../src/Alder.Avalonia/Themes/Map.axaml)
+
+Implementation / 控件实现 · [AlderMap.cs](../../../src/Alder.Avalonia/Controls/DataDisplay/AlderMap.cs) · [AlderMapClusters.cs](../../../src/Alder.Avalonia/Controls/DataDisplay/AlderMapClusters.cs) · [AlderMapRoads.cs](../../../src/Alder.Avalonia/Controls/DataDisplay/AlderMapRoads.cs)
+
+The declarations below are theme inputs. Selectors identify variants, states, or template parts. Light and Dark show resolvable resource literals. / 下表为主题声明，选择器对应变体、交互状态或模板部件，深浅主题列给出可追溯的资源值。
+
+| Source / 来源 | Scope / 范围 | Property / 属性 | Declaration / 声明 | Light | Dark |
+| --- | --- | --- | --- | --- | --- |
+| [Map.axaml](../../../src/Alder.Avalonia/Themes/Map.axaml) | Theme / 主题 | `CornerRadius` | `14` | — | — |
+| [Map.axaml](../../../src/Alder.Avalonia/Themes/Map.axaml) | Theme / 主题 | `BorderThickness` | `1` | — | — |
+| [Map.axaml](../../../src/Alder.Avalonia/Themes/Map.axaml) | Theme / 主题 | `BorderBrush` | `{DynamicResource AlderBorder}` | `#DDDEE0` | `#28282C` |
+| [Map.axaml](../../../src/Alder.Avalonia/Themes/Map.axaml) | Theme / 主题 | `Background` | `{DynamicResource AlderMapWater}` | `#C3CBCD` | `#222629` |
+| [Map.axaml](../../../src/Alder.Avalonia/Themes/Map.axaml) | Theme / 主题 | `MinHeight` | `230` | — | — |
+| [Map.axaml](../../../src/Alder.Avalonia/Themes/Map.axaml) | `Template #MapHighlight` | `CornerRadius` | `{TemplateBinding CornerRadius}` | — | — |
+| [Map.axaml](../../../src/Alder.Avalonia/Themes/Map.axaml) | `Template #PART_MarkerPopup` | `Background` | `{DynamicResource AlderSurface}` | `White` | `#18181B` |
+| [Map.axaml](../../../src/Alder.Avalonia/Themes/Map.axaml) | `Template #PART_MarkerPopup` | `BoxShadow` | `{DynamicResource AlderToolbarShadow}` | `0 2 8 0 #0F000000, 0 -6 12 0 #08000000, 0 14 28 0 #14000000` | `0 10 20 0 #66000000, 0 4 12 0 #883A3A42, inset 0 0 1 0 #4DFFFFFF` |
+| [Map.axaml](../../../src/Alder.Avalonia/Themes/Map.axaml) | `Template #PART_MarkerPopup` | `CornerRadius` | `18` | — | — |
+| [Map.axaml](../../../src/Alder.Avalonia/Themes/Map.axaml) | `Template #PART_MarkerPopup` | `MinWidth` | `146` | — | — |
+| [Map.axaml](../../../src/Alder.Avalonia/Themes/Map.axaml) | `Template #PART_MarkerPopup` | `Padding` | `14,9,8,12` | — | — |
+| [Map.axaml](../../../src/Alder.Avalonia/Themes/Map.axaml) | `Template #PART_PopupTitle` | `FontSize` | `13` | — | — |
+| [Map.axaml](../../../src/Alder.Avalonia/Themes/Map.axaml) | `Template #PART_PopupTitle` | `FontWeight` | `SemiBold` | — | — |
+| [Map.axaml](../../../src/Alder.Avalonia/Themes/Map.axaml) | `Template #PART_ClosePopup` | `Foreground` | `{DynamicResource AlderMuted}` | `#71717A` | `#9F9FA9` |
+| [Map.axaml](../../../src/Alder.Avalonia/Themes/Map.axaml) | `Template #PART_ClosePopup` | `Height` | `22` | — | — |
+| [Map.axaml](../../../src/Alder.Avalonia/Themes/Map.axaml) | `Template #PART_ClosePopup` | `MinHeight` | `22` | — | — |
+| [Map.axaml](../../../src/Alder.Avalonia/Themes/Map.axaml) | `Template #PART_ClosePopup` | `MinWidth` | `22` | — | — |
+| [Map.axaml](../../../src/Alder.Avalonia/Themes/Map.axaml) | `Template #PART_ClosePopup` | `Padding` | `4` | — | — |
+| [Map.axaml](../../../src/Alder.Avalonia/Themes/Map.axaml) | `Template #PART_ClosePopup` | `Width` | `22` | — | — |
+| [Map.axaml](../../../src/Alder.Avalonia/Themes/Map.axaml) | `Template #PART_PopupContent` | `FontSize` | `12` | — | — |
+| [Map.axaml](../../../src/Alder.Avalonia/Themes/Map.axaml) | `Template #PART_PopupContent` | `Foreground` | `{DynamicResource AlderMuted}` | `#71717A` | `#9F9FA9` |
+| [Map.axaml](../../../src/Alder.Avalonia/Themes/Map.axaml) | `Template #ControlStack` | `Margin` | `0,0,9,33` | — | — |
+| [Map.axaml](../../../src/Alder.Avalonia/Themes/Map.axaml) | `Template #ControlStack` | `Spacing` | `6` | — | — |
+| [Map.axaml](../../../src/Alder.Avalonia/Themes/Map.axaml) | `Template #ZoomControlsBackdrop` | `CornerRadius` | `16` | — | — |
+| [Map.axaml](../../../src/Alder.Avalonia/Themes/Map.axaml) | `Template #ZoomControlsSurface` | `Background` | `{DynamicResource AlderSurfaceSecondary}` | `#EFEFF0` | `#232325` |
+| [Map.axaml](../../../src/Alder.Avalonia/Themes/Map.axaml) | `Template #ZoomControlsSurface` | `CornerRadius` | `16` | — | — |
+| [Map.axaml](../../../src/Alder.Avalonia/Themes/Map.axaml) | `Template #PART_ZoomIn` | `Height` | `32` | — | — |
+| [Map.axaml](../../../src/Alder.Avalonia/Themes/Map.axaml) | `Template #PART_ZoomIn` | `Width` | `32` | — | — |
+| [Map.axaml](../../../src/Alder.Avalonia/Themes/Map.axaml) | `Template #PART_ZoomOut` | `Height` | `32` | — | — |
+| [Map.axaml](../../../src/Alder.Avalonia/Themes/Map.axaml) | `Template #PART_ZoomOut` | `Width` | `32` | — | — |
+| [Map.axaml](../../../src/Alder.Avalonia/Themes/Map.axaml) | `Template #PART_ResetBearing` | `Height` | `32` | — | — |
+| [Map.axaml](../../../src/Alder.Avalonia/Themes/Map.axaml) | `Template #PART_ResetBearing` | `Width` | `32` | — | — |
+| [Map.axaml](../../../src/Alder.Avalonia/Themes/Map.axaml) | `Template #PART_Compass` | `Height` | `14` | — | — |
+| [Map.axaml](../../../src/Alder.Avalonia/Themes/Map.axaml) | `Template #PART_Compass` | `Width` | `14` | — | — |
+| [Map.axaml](../../../src/Alder.Avalonia/Themes/Map.axaml) | `Template #PART_Fullscreen` | `Foreground` | `{DynamicResource AlderInk}` | `#18181B` | `#FCFCFC` |
+| [Map.axaml](../../../src/Alder.Avalonia/Themes/Map.axaml) | `Template #PART_Fullscreen` | `Height` | `32` | — | — |
+| [Map.axaml](../../../src/Alder.Avalonia/Themes/Map.axaml) | `Template #PART_Fullscreen` | `Width` | `32` | — | — |
+| [Map.axaml](../../../src/Alder.Avalonia/Themes/Map.axaml) | `^:zoom-backdrop /template/ Border#ZoomControlsSurface` | `Background` | `{DynamicResource AlderToolbarBackdropTint}` | `#D9FFFFFF` | `#D918181B` |
+| [Map.axaml](../../../src/Alder.Avalonia/Themes/Map.axaml) | `^:focus-visible /template/ Border#MapHighlight` | `Background` | `{DynamicResource AlderSoftHoverTint}` | `#0F0485F7` | `#0C0485F7` |
+
+[Render a version-matched preview / 按实际版本构建预览](../appearance.md)
 
 ## Declared methods and constructors / 声明的方法与构造器
 

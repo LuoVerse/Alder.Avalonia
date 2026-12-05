@@ -33,12 +33,21 @@ Defaults and binding modes come from Avalonia registration, before theme or styl
 | Property / 属性 | Type / 类型 | Access / 访问 | Default / 默认值 | Binding / 绑定 | Notes / 说明 |
 | --- | --- | --- | --- | --- | --- |
 | `ActivateCommand` | `ICommand?` | Read/write | `null` | `OneWay` | Gets or sets the activate command. Command argument / 命令参数 `activated item / 激活的数据项`. |
+| `Background` | `IBrush?` | Read/write | `null` | `OneWay` | — |
+| `BorderBrush` | `IBrush?` | Read/write | `null` | `OneWay` | — |
+| `BorderThickness` | `Thickness` | Read/write | — | `OneWay` | — |
+| `CornerRadius` | `CornerRadius` | Read/write | — | `OneWay` | — |
 | `Density` | [`ChatListDensity`](../enums.md#chatlistdensity) | Read/write | `Comfortable` | `OneWay` | Changes the density of existing and newly realized rows. Values / 取值 `Comfortable`, `Compact`. |
+| `FontFamily` | `FontFamily` | Read/write | — | `OneWay` | — |
+| `FontSize` | `double` | Read/write | `12` | `OneWay` | — |
+| `FontWeight` | `FontWeight` | Read/write | `Normal` | `OneWay` | Values / 取值 `Thin`, `ExtraLight`, `UltraLight`, `Light`, `SemiLight`, `Normal`, `Regular`, `Medium`, `DemiBold`, `SemiBold`, `Bold`, `ExtraBold`, `UltraBold`, `Black`, `Heavy`, `Solid`, `ExtraBlack`, `UltraBlack`. |
+| `Foreground` | `IBrush?` | Read/write | — | `OneWay` | — |
 | `IsItemEnabled` | `Func<object, bool>?` | Read/write | `null` | `OneWay` | Gets or sets the is item enabled. |
 | `ItemTemplate` | `IDataTemplate?` | Read/write | `null` | `OneWay` | — |
 | `Items` | `ItemCollection` | Read-only | — | — | — |
 | `ItemsPanel` | `ITemplate<Panel?>` | Read/write | — | `OneWay` | — |
 | `ItemsSource` | `IEnumerable?` | Read/write | `null` | `OneWay` | — |
+| `Padding` | `Thickness` | Read/write | — | `OneWay` | — |
 | `SelectedIndex` | `int` | Read/write | — | `TwoWay` | — |
 | `SelectedItem` | `object?` | Read/write | — | `TwoWay` | — |
 | `SelectedItems` | `IList?` | Read/write | — | `OneWay` | — |
@@ -47,6 +56,14 @@ Defaults and binding modes come from Avalonia registration, before theme or styl
 | `SelectionMode` | `SelectionMode` | Read/write | `Single` | `OneWay` | Values / 取值 `Single`, `Multiple`, `Toggle`, `AlwaysSelected`. |
 | `ShowSelectionIndicator` | `bool` | Read/write | `false` | `OneWay` | Gets or sets the show selection indicator. |
 | `Variant` | [`ListViewVariant`](../enums.md#listviewvariant) | Read/write | `Secondary` | `OneWay` | Gets or sets the variant. Values / 取值 `Primary`, `Secondary`. |
+
+## Appearance and motion / 外观与动效
+
+Theme source / 主题源码 · [AI.axaml](../../../src/Alder.Avalonia/Themes/AI.axaml) · [AlderTheme.axaml](../../../src/Alder.Avalonia/Themes/AlderTheme.axaml)
+
+Implementation / 控件实现 · [AlderChatListView.cs](../../../src/Alder.Avalonia/Controls/AI/AlderChatListView.cs)
+
+[Render a version-matched preview / 按实际版本构建预览](../appearance.md)
 
 ## Events / 事件
 

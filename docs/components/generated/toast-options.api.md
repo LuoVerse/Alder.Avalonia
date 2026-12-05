@@ -44,7 +44,7 @@ Defaults and binding modes come from Avalonia registration, before theme or styl
 | `Description` | `string?` | Init | — | — | The optional supporting text displayed with the content. |
 | `Duration` | `TimeSpan` | Init | — | — | Zero or Timeout.InfiniteTimeSpan keeps the toast open until dismissed. |
 | `Indicator` | `Geometry?` | Init | — | — | An optional replacement for the notification's default indicator. |
-| `Placement` | [`ToastPlacement?`](../enums.md#toastplacement) | Init | — | — | The per-toast placement override. Null uses the host's placement. Values / 取值 `Bottom`, `BottomStart`, `BottomEnd`, `Top`, `TopStart`, `TopEnd`. |
+| `Placement` | [`ToastPlacement?`](../enums.md#toastplacement) | Init | — | — | The per-toast placement override. Null uses the host's placement. Values / 取值 `Bottom`, `BottomStart`, `BottomEnd`, `Top`, `TopStart`, `TopEnd`, `null`. |
 | `ShowCloseButton` | `bool` | Init | — | — | Whether to show the close button. |
 | `ShowIndicator` | `bool` | Init | — | — | Whether to show the indicator. |
 | `Title` | `string` | Init | — | — | The main text for the notification. |

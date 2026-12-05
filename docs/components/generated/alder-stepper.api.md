@@ -26,8 +26,6 @@ An ordered progress indicator with optional step navigation.
 
 [主题](../../guides/theming.zh-CN.md) · [动效](../../guides/motion.zh-CN.md) · [反馈](../../guides/feedback.zh-CN.md) · [MVVM](../../guides/mvvm-integration.zh-CN.md)
 
-Theme source / 主题源码 · [Stepper.axaml](../../../src/Alder.Avalonia/Themes/Stepper.axaml)
-
 ## Properties / 属性
 
 Defaults and binding modes come from Avalonia registration, before theme or style setters. A dash indicates no displayed registration value. / 默认值和绑定方向取自属性注册，主题和样式仍可能改变实际值。横线表示未列出注册值。
@@ -36,7 +34,15 @@ Defaults and binding modes come from Avalonia registration, before theme or styl
 | --- | --- | --- | --- | --- | --- |
 | `AccentBrush` | `IBrush?` | Read/write | `null` | `OneWay` | The brush for the accented step indicator and connector. |
 | `ActiveStep` | `int` | Read/write | `0` | `TwoWay` | The zero-based index of the selected step. |
+| `Background` | `IBrush?` | Read/write | `null` | `OneWay` | — |
+| `BorderBrush` | `IBrush?` | Read/write | `null` | `OneWay` | — |
+| `BorderThickness` | `Thickness` | Read/write | — | `OneWay` | — |
 | `CompletedIcon` | `Geometry?` | Read/write | `null` | `OneWay` | The geometry displayed inside a completed step's indicator. |
+| `CornerRadius` | `CornerRadius` | Read/write | — | `OneWay` | — |
+| `FontFamily` | `FontFamily` | Read/write | — | `OneWay` | — |
+| `FontSize` | `double` | Read/write | `12` | `OneWay` | — |
+| `FontWeight` | `FontWeight` | Read/write | `Normal` | `OneWay` | Values / 取值 `Thin`, `ExtraLight`, `UltraLight`, `Light`, `SemiLight`, `Normal`, `Regular`, `Medium`, `DemiBold`, `SemiBold`, `Bold`, `ExtraBold`, `UltraBold`, `Black`, `Heavy`, `Solid`, `ExtraBlack`, `UltraBlack`. |
+| `Foreground` | `IBrush?` | Read/write | — | `OneWay` | — |
 | `Indicator` | [`AlderStepperIndicator`](../enums.md#alderstepperindicator) | Read/write | `Number` | `OneWay` | The default glyph for steps that do not supply a custom icon. Values / 取值 `Number`, `Bullet`. |
 | `IsInteractive` | `bool` | Read/write | `true` | `OneWay` | Whether the user can activate another step. |
 | `ItemTemplate` | `IDataTemplate?` | Read/write | `null` | `OneWay` | — |
@@ -45,4 +51,13 @@ Defaults and binding modes come from Avalonia registration, before theme or styl
 | `ItemsSource` | `IEnumerable?` | Read/write | `null` | `OneWay` | — |
 | `OnAccentBrush` | `IBrush?` | Read/write | `null` | `OneWay` | The foreground brush for content drawn over the accent brush. |
 | `Orientation` | `Orientation` | Read/write | `Horizontal` | `OneWay` | Whether the control is laid out horizontally or vertically. Values / 取值 `Horizontal`, `Vertical`. |
+| `Padding` | `Thickness` | Read/write | — | `OneWay` | — |
 | `Size` | [`AlderSize`](../enums.md#aldersize) | Read/write | `Medium` | `OneWay` | The size preset used for the control. Values / 取值 `Small`, `Medium`, `Large`. |
+
+## Appearance and motion / 外观与动效
+
+Theme source / 主题源码 · [AlderTheme.axaml](../../../src/Alder.Avalonia/Themes/AlderTheme.axaml) · [Stepper.axaml](../../../src/Alder.Avalonia/Themes/Stepper.axaml)
+
+Implementation / 控件实现 · [AlderStepper.cs](../../../src/Alder.Avalonia/Controls/Navigation/AlderStepper.cs)
+
+[Render a version-matched preview / 按实际版本构建预览](../appearance.md)
