@@ -28,6 +28,7 @@ internal sealed class GalleryLocalization
 
     private static readonly string[] ControlKeys =
     [
+        "QrCodeEmpty", "QrCodeInvalid", "BarcodeEmpty", "BarcodeInvalid", "BarcodeChecksum", "CodeTooSmall",
         "Notifications", "NotificationTriggerFormat", "NotificationUnreadFormat", "NotificationMarkAll",
         "NotificationAll", "NotificationUnread", "NotificationFilter", "NotificationOpenInbox", "NotificationNoUnread", "NotificationEmpty",
         "AiDismiss", "AiApprove", "AiReject", "AiApproved", "AiRejected", "AiAsk", "AiSend", "AiStop", "AiAttach", "AiRemove", "AiCopy", "AiCopyCode", "AiJump", "AiConversation",

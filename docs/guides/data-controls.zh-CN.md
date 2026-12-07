@@ -174,6 +174,23 @@ var map = new AlderMap
 
 上面的代码只提供一个点位。实际显示道路和边界时，从应用加载对应地理图层。用 `FlyTo(center, zoom)` 实现从结果列表定位。用户偏好可保存 `Center`、`Zoom` 与 `Bearing`。点位详情在应用中保存自己的 ID，加载后将 ID 对应到当前 `Markers` 的对象，再设置 `SelectedMarker`。[地图图层和定位示例](../../samples/Alder.Avalonia.Gallery/Views/MapExample.axaml) · [Map ViewModel](../../samples/Alder.Avalonia.Gallery/ViewModels/MapViewModel.cs)
 
+## 二维码与条形码
+
+将文本或链接绑定到 `AlderQrCode.Value`。二维码使用 UTF-8 编码和 M 级纠错。`Size` 默认为 Medium，Small、Medium、Large 对应推荐边长 112、144、176 DIP。
+
+将字符串绑定到 `AlderBarcode.Value`，用 `Format` 选择 `Code128` 或 `Ean13`。Code 128 接受可打印 ASCII 字符。EAN-13 接受 12 位数字并计算校验位，也可接收并校验完整的 13 位数字。下方编号显示完整编码值。条形码默认推荐尺寸为 320 × 104 DIP。设置 `ShowText="False"` 可隐藏编号，推荐高度为 84 DIP。
+
+```xml
+<alder:AlderQrCode Width="104" Height="88" Value="{CompiledBinding TrackingUrl}"
+                   AutomationProperties.Name="包裹跟踪二维码" />
+<alder:AlderBarcode Width="280" Height="70" Value="{CompiledBinding WarehouseNumber}"
+                    Format="Code128" AutomationProperties.Name="仓库条形码" />
+```
+
+显式 `Width` 和 `Height` 决定可用空间，二维码保持正方形并居中。浅色和深色主题均为白底黑码，保留扫描留白。布局完成后可读取或绑定 `Status`，区分 `Ready`、`Empty`、`Invalid` 和 `TooSmall`。无内容、值无效或空间不足时显示占位状态。
+
+每个最窄模块至少占两个完整设备像素。条形码还需至少 24 个设备像素的条高，并留出内边距和可选编号的高度。最小 DIP 尺寸取决于内容、渲染倍率和实际布局空间。相机、扫码枪和打印场景需在目标设备和介质上验证。[二维码示例](../components/examples/qr-code.md) · [条形码示例](../components/examples/barcode.md)
+
 ## 标签
 
 `AlderTag.Color` 接受 Neutral、Success、Info、Warning、Error 等语义色，也接受 Avalonia 十六进制色值。C# 可直接赋值 `TagColorPreset` 或 `Avalonia.Media.Color`，也可用 `TagColor.Parse` 解析字符串。颜色需要随数据变化时可绑定 `Color`。

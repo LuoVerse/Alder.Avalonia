@@ -70,6 +70,8 @@ Compact tab selection slides the outline across headers that intersect the strip
 
 The notification center groups its history in an anchored popover. Unread rows use a subtle blue fill, a dot, and a stronger title. Window notifications use a 304 DIP surface, severity icons, and a 10 DIP dismiss glyph in a 24 DIP target. New notifications enter from the configured edge as the visible stack slides away from it. The stack closes the gap when an item is dismissed. At the configured limit for a position, the incoming message and oldest outgoing message transition together. [Notifications](docs/guides/feedback.md#notification-center-and-window-notifications)
 
+QR codes and barcodes use the report designer’s ZXing formats and follow Alder Image and Empty State for presentation. Light and Dark share white code surfaces with square, device-pixel-aligned modules. The 10-DIP radius belongs to the outer frame. Quiet zones and the barcode caption stay inside the frame. Values that cannot be encoded or fitted show the applicable placeholder. [Code controls](docs/guides/data-controls.md#qr-codes-and-barcodes)
+
 ## Typography
 
 The Gallery loads Inter through `WithInterFont()`. Control templates inherit fonts. Body text and action labels typically use 14 DIP, and supporting text uses 12 DIP. Check multiline content with its actual `LineHeight` and wrapping. Single-line tables, options, and menus can truncate at limited widths. Keep font, language, and scale consistent during comparisons.

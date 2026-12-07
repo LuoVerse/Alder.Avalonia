@@ -42,6 +42,13 @@ if (args.Contains("--window-notifications", StringComparer.Ordinal))
     return;
 }
 
+if (args.Contains("--scannable-codes", StringComparer.Ordinal))
+{
+    ScannableCodesRenderSmoke.Run();
+    Check(bindingLog.Warnings.Count == 0, $"binding diagnostics:{Environment.NewLine}{string.Join(Environment.NewLine, bindingLog.Warnings)}");
+    return;
+}
+
 if (Array.IndexOf(args, "--all-controls") is int option and >= 0)
 {
     var theme = args.ElementAtOrDefault(option + 1) switch
@@ -74,6 +81,7 @@ try
     VerifyAlderWindowStateRendering();
     VerifyFeedback();
     VerifyLayout();
+    ScannableCodesRenderSmoke.Run();
     VerifyPickers();
     VerifyFormControls();
     ControlEdgeRenderSmoke.Run();

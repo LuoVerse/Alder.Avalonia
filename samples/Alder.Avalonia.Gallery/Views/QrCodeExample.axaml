@@ -1,0 +1,62 @@
+<UserControl xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:alder="using:Alder.Avalonia.Controls" xmlns:g="using:Alder.Avalonia.Gallery.Controls"
+             xmlns:vm="using:Alder.Avalonia.Gallery.ViewModels"
+             x:Class="Alder.Avalonia.Gallery.Views.QrCodeExample" x:DataType="vm:CodeSizeViewModel">
+  <StackPanel Spacing="20">
+    <g:ExampleCard x:Name="SampleQrSizes" Title="{DynamicResource GalleryText.Sizes}">
+      <g:ExampleCard.Preview>
+        <WrapPanel ItemSpacing="12" LineSpacing="12">
+          <alder:AlderQrCode Size="Small" Value="https://alder.example/t/7K2M"
+                             AutomationProperties.Name="{DynamicResource GalleryText.Small}" />
+          <alder:AlderQrCode Size="Medium" Value="https://alder.example/t/7K2M"
+                             AutomationProperties.Name="{DynamicResource GalleryText.Medium}" />
+          <alder:AlderQrCode Size="Large" Value="https://alder.example/t/7K2M"
+                             AutomationProperties.Name="{DynamicResource GalleryText.Large}" />
+        </WrapPanel>
+      </g:ExampleCard.Preview>
+      <g:ExampleCard.CSharpSource><![CDATA[
+        const string value = "https://alder.example/t/7K2M";
+        var small = new AlderQrCode { Value = value, Size = AlderSize.Small };
+        var medium = new AlderQrCode { Value = value };
+        var large = new AlderQrCode { Value = value, Size = AlderSize.Large };
+      ]]></g:ExampleCard.CSharpSource>
+    </g:ExampleCard>
+
+    <g:ExampleCard x:Name="SampleQrManualSize" Title="{DynamicResource GalleryText.CodeManualSize}">
+      <g:ExampleCard.Preview>
+        <StackPanel Spacing="12" HorizontalAlignment="Left">
+          <Grid ColumnDefinitions="*,Auto" RowDefinitions="Auto,Auto,Auto,Auto" RowSpacing="4" Width="216">
+            <alder:AlderTextBlock Text="{DynamicResource GalleryText.Width}" />
+            <alder:AlderTextBlock Grid.Column="1" Text="{CompiledBinding Width, StringFormat='{}{0:0} DIP'}" />
+            <alder:AlderSlider Grid.Row="1" Grid.ColumnSpan="2" Minimum="32" Maximum="216"
+                               Value="{CompiledBinding Width, Mode=TwoWay}" TickFrequency="1" IsSnapToTickEnabled="True"
+                               AutomationProperties.Name="{DynamicResource GalleryText.Width}" />
+            <alder:AlderTextBlock Grid.Row="2" Text="{DynamicResource GalleryText.Height}" />
+            <alder:AlderTextBlock Grid.Row="2" Grid.Column="1" Text="{CompiledBinding Height, StringFormat='{}{0:0} DIP'}" />
+            <alder:AlderSlider Grid.Row="3" Grid.ColumnSpan="2" Minimum="32" Maximum="216"
+                               Value="{CompiledBinding Height, Mode=TwoWay}" TickFrequency="1" IsSnapToTickEnabled="True"
+                               AutomationProperties.Name="{DynamicResource GalleryText.Height}" />
+          </Grid>
+          <alder:AlderQrCode Width="{CompiledBinding Width}" Height="{CompiledBinding Height}"
+                             Value="https://alder.example/t/7K2M"
+                             AutomationProperties.Name="{DynamicResource GalleryText.QrCode}" />
+        </StackPanel>
+      </g:ExampleCard.Preview>
+      <g:ExampleCard.CSharpSource><![CDATA[
+        var code = new AlderQrCode { Value = "https://alder.example/t/7K2M" };
+        code.Bind(Layoutable.WidthProperty, CompiledBinding.Create((CodeSizeViewModel model) => model.Width));
+        code.Bind(Layoutable.HeightProperty, CompiledBinding.Create((CodeSizeViewModel model) => model.Height));
+        // Read code.Status after layout.
+      ]]></g:ExampleCard.CSharpSource>
+    </g:ExampleCard>
+
+    <g:ExampleCard x:Name="SampleQrEmpty" Title="{DynamicResource GalleryText.QrCodeEmpty}">
+      <g:ExampleCard.Preview>
+        <alder:AlderQrCode />
+      </g:ExampleCard.Preview>
+      <g:ExampleCard.CSharpSource><![CDATA[
+        var code = new AlderQrCode { Value = null };
+      ]]></g:ExampleCard.CSharpSource>
+    </g:ExampleCard>
+  </StackPanel>
+</UserControl>

@@ -94,6 +94,13 @@ Controls how the agenda presents hours on its time axis.
 - `TwelveHour` = `1` Uses a 12-hour clock and an AM or PM period.
 - `TwentyFourHour` = `2` Uses a 24-hour clock.
 
+## AlderBarcodeFormat
+
+Selects the encoding used by AlderBarcode.
+
+- `Code128` = `0` Encodes printable ASCII for labels such as warehouse and stock identifiers.
+- `Ean13` = `1` Encodes a GTIN with a calculated or validated check digit.
+
 ## AlderCalendarSelection
 
 Controls how many independent dates the calendar can select.
@@ -131,6 +138,15 @@ Selects the marker used beside an entry in a chart tooltip.
 
 - `Dot` = `0` Shows a circular series marker.
 - `Line` = `1` Shows a short line in the series color.
+
+## AlderCodeStatus
+
+Describes the current value and available drawing space of a code control.
+
+- `Empty` = `0` The value is null or empty.
+- `Invalid` = `1` The value cannot be encoded in the selected format.
+- `TooSmall` = `2` The allocated size cannot fit the symbol and its quiet zones at the current render scale.
+- `Ready` = `3` The value can be drawn at the current size.
 
 ## AlderContentTransition
 

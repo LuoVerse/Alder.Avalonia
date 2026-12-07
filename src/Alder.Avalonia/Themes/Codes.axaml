@@ -1,0 +1,99 @@
+<ResourceDictionary xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:alder="using:Alder.Avalonia.Controls">
+  <ResourceDictionary.ThemeDictionaries>
+    <ResourceDictionary x:Key="Light">
+      <SolidColorBrush x:Key="AlderCodePlaceholderSurface" Color="#F5F5F6" />
+      <SolidColorBrush x:Key="AlderCodeInvalidSurface" Color="#FBF5F5" />
+      <SolidColorBrush x:Key="AlderCodeInvalidBorder" Color="#ECD7DA" />
+      <SolidColorBrush x:Key="AlderCodeInvalidInk" Color="#773D4C" />
+    </ResourceDictionary>
+    <ResourceDictionary x:Key="Dark">
+      <SolidColorBrush x:Key="AlderCodePlaceholderSurface" Color="#232325" />
+      <SolidColorBrush x:Key="AlderCodeInvalidSurface" Color="#2C2024" />
+      <SolidColorBrush x:Key="AlderCodeInvalidBorder" Color="#4E333D" />
+      <SolidColorBrush x:Key="AlderCodeInvalidInk" Color="#E9ABB8" />
+    </ResourceDictionary>
+  </ResourceDictionary.ThemeDictionaries>
+
+  <SolidColorBrush x:Key="AlderCodeSurface" Color="White" />
+  <x:String x:Key="AlderText.QrCodeEmpty">No QR code</x:String>
+  <x:String x:Key="AlderText.QrCodeInvalid">QR code cannot be generated</x:String>
+  <x:String x:Key="AlderText.BarcodeEmpty">No barcode</x:String>
+  <x:String x:Key="AlderText.BarcodeInvalid">Invalid barcode value</x:String>
+  <x:String x:Key="AlderText.BarcodeChecksum">Check digit does not match</x:String>
+  <x:String x:Key="AlderText.CodeTooSmall">Increase the code size</x:String>
+  <StreamGeometry x:Key="AlderIconCodeScan">F0 M2 6V2H6V3H3V6Z M10 2H14V6H13V3H10Z M2 10H3V13H6V14H2Z M13 10H14V14H10V13H13Z M5 7.5H11V8.5H5Z</StreamGeometry>
+
+  <StreamGeometry x:Key="AlderIconBarcode">F0 M2 3H3V13H2Z M4 3H6V13H4Z M7 3H8V13H7Z M9 3H10V13H9Z M11 3H13V13H11Z M14 3H15V13H14Z</StreamGeometry>
+
+  <ControlTheme x:Key="AlderCodeDisplayTheme" TargetType="TemplatedControl">
+    <Setter Property="HorizontalAlignment" Value="Left" />
+    <Setter Property="VerticalAlignment" Value="Top" />
+    <Setter Property="CornerRadius" Value="10" />
+    <Setter Property="BorderThickness" Value="1" />
+    <Setter Property="BorderBrush" Value="{DynamicResource AlderBorder}" />
+    <Setter Property="UseLayoutRounding" Value="True" />
+    <Setter Property="Template">
+      <ControlTemplate>
+        <Border Name="CodeFrame" Background="{DynamicResource AlderCodeSurface}" BorderBrush="{TemplateBinding BorderBrush}"
+                BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="{TemplateBinding CornerRadius}">
+          <alder:AlderCodePresenter Name="PART_Code" ClipToBounds="True" FlowDirection="LeftToRight" IsHitTestVisible="False">
+            <StackPanel Name="CodePlaceholder" IsVisible="False" Margin="4" Spacing="4"
+                        HorizontalAlignment="Center" VerticalAlignment="Center" IsHitTestVisible="False">
+              <Path Name="CodeStateIcon" Width="22" Height="22" Data="{StaticResource AlderIconCodeScan}" Stretch="Uniform"
+                    Fill="{DynamicResource AlderMuted}" HorizontalAlignment="Center" />
+              <alder:AlderTextBlock Name="CodeStateText" FontSize="12" TextWrapping="Wrap" TextAlignment="Center"
+                                    Foreground="{DynamicResource AlderMuted}" AutomationProperties.LiveSetting="Polite" />
+            </StackPanel>
+          </alder:AlderCodePresenter>
+        </Border>
+      </ControlTemplate>
+    </Setter>
+    <Style Selector="^:empty /template/ Border#CodeFrame, ^:too-small /template/ Border#CodeFrame">
+      <Setter Property="Background" Value="{DynamicResource AlderCodePlaceholderSurface}" />
+    </Style>
+    <Style Selector="^:invalid /template/ Border#CodeFrame">
+      <Setter Property="Background" Value="{DynamicResource AlderCodeInvalidSurface}" />
+      <Setter Property="BorderBrush" Value="{DynamicResource AlderCodeInvalidBorder}" />
+    </Style>
+    <Style Selector="^:empty /template/ StackPanel#CodePlaceholder,
+                     ^:too-small /template/ StackPanel#CodePlaceholder,
+                     ^:invalid /template/ StackPanel#CodePlaceholder">
+      <Setter Property="IsVisible" Value="True" />
+    </Style>
+    <Style Selector="^:invalid /template/ Path#CodeStateIcon">
+      <Setter Property="Data" Value="{StaticResource AlderIconAlert}" />
+      <Setter Property="Fill" Value="{DynamicResource AlderCodeInvalidInk}" />
+    </Style>
+    <Style Selector="^:invalid /template/ TextBlock#CodeStateText">
+      <Setter Property="Foreground" Value="{DynamicResource AlderCodeInvalidInk}" />
+    </Style>
+    <Style Selector="^:too-small /template/ Path#CodeStateIcon">
+      <Setter Property="IsVisible" Value="False" />
+    </Style>
+    <Style Selector="^:too-small /template/ TextBlock#CodeStateText">
+      <Setter Property="Text" Value="{DynamicResource AlderText.CodeTooSmall}" />
+    </Style>
+  </ControlTheme>
+
+  <ControlTheme x:Key="{x:Type alder:AlderQrCode}" TargetType="alder:AlderQrCode" BasedOn="{StaticResource AlderCodeDisplayTheme}">
+    <Style Selector="^:empty /template/ TextBlock#CodeStateText">
+      <Setter Property="Text" Value="{DynamicResource AlderText.QrCodeEmpty}" />
+    </Style>
+    <Style Selector="^:invalid /template/ TextBlock#CodeStateText">
+      <Setter Property="Text" Value="{DynamicResource AlderText.QrCodeInvalid}" />
+    </Style>
+  </ControlTheme>
+
+  <ControlTheme x:Key="{x:Type alder:AlderBarcode}" TargetType="alder:AlderBarcode" BasedOn="{StaticResource AlderCodeDisplayTheme}">
+    <Style Selector="^:empty /template/ TextBlock#CodeStateText">
+      <Setter Property="Text" Value="{DynamicResource AlderText.BarcodeEmpty}" />
+    </Style>
+    <Style Selector="^:invalid /template/ TextBlock#CodeStateText">
+      <Setter Property="Text" Value="{DynamicResource AlderText.BarcodeInvalid}" />
+    </Style>
+    <Style Selector="^:invalid:checksum-error /template/ TextBlock#CodeStateText">
+      <Setter Property="Text" Value="{DynamicResource AlderText.BarcodeChecksum}" />
+    </Style>
+  </ControlTheme>
+</ResourceDictionary>

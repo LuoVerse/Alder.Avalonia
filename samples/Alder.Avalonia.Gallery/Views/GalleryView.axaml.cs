@@ -87,6 +87,8 @@ public partial class GalleryView : UserControl
         ["HoloCard"] = () => CreatePage(CreateExamples(new HoloCardExample(), new HoloCardViewModel())),
         ["HoverCard"] = () => CreatePage(CreateExamples(new HoverCardExample(), new HoverCardViewModel())),
         ["ImageView"] = () => CreatePage(new ImageViewExample()),
+        ["QrCode"] = () => CreatePage(CreateExamples(new QrCodeExample(), new CodeSizeViewModel(104, 88))),
+        ["Barcode"] = () => CreatePage(CreateExamples(new BarcodeExample(), new CodeSizeViewModel(280, 70))),
         ["Kanban"] = () => CreatePage(CreateExamples(new KanbanExample(), new KanbanViewModel())),
         ["ItemCard"] = () => CreatePage(CreateExamples(new ItemCardExample(), new ProDataDisplayViewModel())),
         ["Kpi"] = () => CreatePage(CreateExamples(new KpiExample(), new ProDataDisplayViewModel())),

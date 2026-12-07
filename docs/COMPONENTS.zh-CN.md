@@ -307,6 +307,8 @@ var select = new AlderSelect
 | Markdown | [Markdown](../samples/Alder.Avalonia.Gallery/Views/MarkdownExample.axaml) |
 | Code Block | [CodeBlock](../samples/Alder.Avalonia.Gallery/Views/CodeBlockExample.axaml) |
 | Image View | [ImageView](../samples/Alder.Avalonia.Gallery/Views/ImageViewExample.axaml) |
+| QR Code | [QrCode](../samples/Alder.Avalonia.Gallery/Views/QrCodeExample.axaml) |
+| Barcode | [Barcode](../samples/Alder.Avalonia.Gallery/Views/BarcodeExample.axaml) |
 | Carousel | [Carousel](../samples/Alder.Avalonia.Gallery/Views/CarouselExample.axaml) |
 | Avatar | [Avatar](../samples/Alder.Avalonia.Gallery/Views/AvatarExample.axaml) · [AvatarGroup](../samples/Alder.Avalonia.Gallery/Views/AvatarGroupExample.axaml) |
 | Badge | [Badge](../samples/Alder.Avalonia.Gallery/Views/BadgeExample.axaml) |

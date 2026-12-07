@@ -4,7 +4,7 @@
 
 Give the coding agent the consumer `.csproj` path, the target page, and the expected behavior. Start at the [Alder documentation index](../llms.txt). Use the version resolved for the target framework in `obj/project.assets.json`. Before restore, read the docs for the version declared by the project and confirm the resolved version at build time. Share the repository instruction below or include it in a single task.
 
-## Component entry points in 2.1.2
+## Component entry points in 2.1.3
 
 | Consumer task | Integration |
 | --- | --- |
@@ -16,10 +16,11 @@ Give the coding agent the consumer `.csproj` path, the target page, and the expe
 | Connect model conversations | Bind the draft, send and stop commands, and request state on `AlderPromptInput`. Give `AlderChatConversation` a bounded viewport. The host owns model requests, cancellation, history, and tool calls. [Streaming and history](guides/chat-and-markdown.md) |
 | Show notifications | Bind the inbox to `AlderNotificationItem` records. Use `AlderWindowNotification.Show` with the owning window for pop-up messages. Set `WindowNotification.MaxCount` on that window to override the default of three per position. [Notification guide](guides/feedback.md#notification-center-and-window-notifications) |
 | Manage document tabs | Use the Compact variant of `AlderTabs`. The close command receives the item and the reorder command receives both indices. [Tabs guide](guides/navigation-and-actions.md#compact-workspace-tabs) |
+| Display QR codes or barcodes | Bind `Value` to text. Use `AlderQrCode.Size` for a QR preset, or set `Width` and `Height` explicitly on either control. Read `Status` after layout to handle `TooSmall`. Set `Format` and `ShowText` on `AlderBarcode`. [Codes guide](guides/data-controls.md#qr-codes-and-barcodes) |
 | Select across result pages or load a tree on demand | Submit the full `SelectedKeys`. Autocomplete multi-select keeps the selection on one horizontally scrollable row. Track tree checks with `CheckedKeys` and pass cancellation through the child loader. [Pickers](guides/forms.md) · [Trees](guides/data-controls.md) |
 | Validate an edit form | Use the form's `Submit` command or `TrySubmit()` for required checks. The host owns domain errors and persistence. [Form contract](components/alder-form.api.md) |
 
-[Full release notes](releases/2.1.2.md)
+[Full release notes](releases/2.1.3.md)
 
 ## Button layouts and semantic colors in the current source
 
@@ -46,7 +47,7 @@ Set `AlderTableColumn.Width="Auto"` in `AlderTable` and `AlderDataGrid` to fit t
 
 Set `RowHeight` when the rows have a consistent height so the scrollable table can reuse row containers in place. Use `AlderPagination.CurrentPage` as the page index for the table's data. The default active page uses accent text and fill, and the other page numbers use a neutral hover fill. [Pagination appearance](components/generated/alder-pagination.api.md#appearance-and-motion--外观与动效)
 
-## DataGrid header filters and Radial Menu feedback in the current source
+## DataGrid header filters and Radial Menu feedback in 2.1.3
 
 Set `ShowFilterRow="True"` to enable column-specific filters in `AlderDataGrid`. Use `FilterKind` for text or checkbox filters and `IsActionColumn="True"` for columns that hold row actions. [Header filters](guides/data-controls.md#header-filters)
 
@@ -65,8 +66,8 @@ For offline use, download `Alder.Avalonia.Docs-<version>.zip` from the same vers
 To run the desktop Gallery from the archive, put the `.nupkg` from the same release in a local package source and use it with your existing dependency cache. Run the commands from the extracted directory. Use the `packageVersion` recorded in `docs/source.json` and your actual source paths.
 
 ~~~sh
-dotnet restore samples/Alder.Avalonia.Gallery -p:AlderPackageVersion=2.1.2 --source /path/to/release-packages --source /path/to/cached-dependencies
-dotnet run --project samples/Alder.Avalonia.Gallery -p:AlderPackageVersion=2.1.2 --no-restore
+dotnet restore samples/Alder.Avalonia.Gallery -p:AlderPackageVersion=2.1.3 --source /path/to/release-packages --source /path/to/cached-dependencies
+dotnet run --project samples/Alder.Avalonia.Gallery -p:AlderPackageVersion=2.1.3 --no-restore
 ~~~
 
 The [example source index](components/examples.md) lists the view, sample data and supporting types. Command property rows identify the argument passed to `ICommand.Execute`. Follow the linked types for constructors and return values.
@@ -142,6 +143,6 @@ Give the agent the task, project path, and behavior that affects the choice. For
 
 > In `MyApp.csproj`, build a work-item page with status and text filters, inline details for a single selected row, and one action for multiple selected rows. Keep filters visible while the rows scroll. Verify the page at the minimum supported window width.
 
-> In `MyApp.csproj`, add an approval template page using `AlderWorkflowEditor` from `.alder-docs/2.1.2/llms.txt`. Reuse the stable IDs of the existing staff and role catalogs. Save drafts through `SaveCommand` and expose completeness checks separately. Verify single-comparison amount branches, role countersignature, a dedicated timeout route, and destination and position restoration after reopening.
+> In `MyApp.csproj`, add an approval template page using `AlderWorkflowEditor` from `.alder-docs/2.1.3/llms.txt`. Reuse the stable IDs of the existing staff and role catalogs. Save drafts through `SaveCommand` and expose completeness checks separately. Verify single-comparison amount branches, role countersignature, a dedicated timeout route, and destination and position restoration after reopening.
 
 The [scenario guide](SCENARIOS.md#filtered-management-page) leads to the table, selection and layout examples for this task. The [standalone sample](../samples/Alder.Avalonia.Scenarios/README.md) can run from source or be copied into another workspace and built with a package reference.

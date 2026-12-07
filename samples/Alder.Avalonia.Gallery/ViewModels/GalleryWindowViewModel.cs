@@ -169,6 +169,8 @@ public sealed class GalleryWindowViewModel : GalleryViewModel
             ("Markdown", "AlderIconStarOutline"),
             ("CodeBlock", "AlderIconStarOutline"),
             ("ImageView", "AlderImageViewExpandIcon"),
+            ("QrCode", "AlderIconCodeScan"),
+            ("Barcode", "AlderIconBarcode"),
             ("Carousel", "GalleryNavCardIcon"),
             ("Avatar", "AlderIconAvatarPerson"),
             ("Badge", "AlderIconBookmark"),

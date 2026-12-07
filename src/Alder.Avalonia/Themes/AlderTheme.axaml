@@ -225,6 +225,7 @@
         <ResourceInclude Source="avares://Alder.Avalonia/Themes/Typography.axaml" />
         <ResourceInclude Source="avares://Alder.Avalonia/Themes/StatusIndicators.axaml" />
         <ResourceInclude Source="avares://Alder.Avalonia/Themes/Tags.axaml" />
+        <ResourceInclude Source="avares://Alder.Avalonia/Themes/Codes.axaml" />
         <ResourceInclude Source="avares://Alder.Avalonia/Themes/Tables.axaml" />
         <ResourceInclude Source="avares://Alder.Avalonia/Themes/Charts.axaml" />
         <ResourceInclude Source="avares://Alder.Avalonia/Themes/ScrollShadow.axaml" />

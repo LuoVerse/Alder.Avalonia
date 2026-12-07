@@ -8,6 +8,8 @@ Read the scenario guide first when the request describes a page or workflow. Fol
 
 ## Component integration
 
+- Bind strings to `AlderQrCode.Value` and `AlderBarcode.Value`. Explicit Width and Height set the available space. Check Status after layout for TooSmall. Barcode supports Code 128 and EAN-13. [Codes guide](docs/guides/data-controls.md#qr-codes-and-barcodes) · [二维码与条形码](docs/guides/data-controls.zh-CN.md#二维码与条形码)
+
 - In the current source, combine `AlderTag.Color` (preset or hex) with Solid, Filled, or Outlined. Small, Medium, and Large scale the text, leading icon, and remove glyph. [Tag colors and sizes](docs/guides/data-controls.md#tags) · [标签配色与尺寸](docs/guides/data-controls.zh-CN.md#标签)
 
 - The current Bloom Menu uses a compact Ghost close button. Bind `CloseLabel` for its accessible name. [Bloom Menu](docs/COMPONENTS.md#actions--menus) · [菜单组件](docs/COMPONENTS.zh-CN.md#操作与菜单)
@@ -25,7 +27,7 @@ Read the scenario guide first when the request describes a page or workflow. Fol
 - Autocomplete multi-select centers its selection on one row and places the horizontal scrollbar at the bottom edge when the content overflows. [Picker guide](docs/guides/forms.md#paged-search-and-persistent-selection) · [选择器](docs/guides/forms.zh-CN.md#分页搜索与跨页多选)
 - [Checked trees and on-demand children](docs/guides/data-controls.md#tree-checks-and-on-demand-children)
 - The File Tree theme in the current source uses 3 DIP between adjacent visible rows at every level. [File Tree layout](docs/guides/data-controls.md#file-tree) · [文件树布局与节点交互](docs/guides/data-controls.zh-CN.md#file-tree)
-- [2.1.2 changes and distribution](docs/releases/2.1.2.md) · [简体中文发布说明](docs/releases/2.1.2.zh-CN.md)
+- [2.1.3 changes and distribution](docs/releases/2.1.3.md) · [简体中文发布说明](docs/releases/2.1.3.zh-CN.md)
 
 ## Start here
 
@@ -69,7 +71,7 @@ Read the scenario guide first when the request describes a page or workflow. Fol
 - [AlderSelect](docs/components/alder-select.api.md): Fixed dropdown, option picker, single choice.
 - [AlderForm](docs/components/alder-form.api.md): Validated submission, required fields, save flow.
 - [AlderTable](docs/components/alder-table.api.md): Tabular records, keyed selection, and content-sized columns. `Width="Auto"` fits headers and measured rows, which share pixel alignment while scrolling. The theme centers their content with 6 DIP horizontal padding and gives ordinary fixed-height cells 7 DIP vertical padding.
-- [AlderDataGrid](docs/components/alder-data-grid.api.md): Pinned columns, virtualization, external sorting and row reordering. The current source adds per-column header filters with opt-in text and checkbox editors. Both table controls reuse row containers in place when a fixed `RowHeight` is configured and the rows scroll.
+- [AlderDataGrid](docs/components/alder-data-grid.api.md): Pinned columns, virtualization, external sorting and row reordering. Version 2.1.3 adds per-column header filters with opt-in text and checkbox editors. Both table controls reuse row containers in place when a fixed `RowHeight` is configured and the rows scroll.
 - [AlderPagination](docs/components/generated/alder-pagination.api.md): Bind `CurrentPage` and `PageCount` to the host's paged data. The default current page has an accent tint, and other page numbers use a neutral hover fill.
 - [AlderActionBar](docs/components/alder-action-bar.api.md): Contextual toolbar, selected rows, bulk operations.
 

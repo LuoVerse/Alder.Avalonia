@@ -20,7 +20,7 @@ dotnet run
 
 浏览器项目和控件库的改动合并到 `main` 后，由 GitHub Actions 构建并部署到 GitHub Pages。[部署记录](https://github.com/LuoVerse/Alder.Avalonia/actions/workflows/gallery-pages.yml)
 
-NuGet 项目先读 `.alder-docs/<版本>/llms.txt`。使用 2.1.2 时也可直接打开[固定版本索引](https://luoverse.github.io/Alder.Avalonia/versions/2.1.2/llms.txt)。其他版本按[消费项目指南](docs/AI-USAGE.zh-CN.md#按项目实际引用查文档)定位。[Gallery 文本索引](https://luoverse.github.io/Alder.Avalonia/llms.txt)跟随开发版本。
+NuGet 项目先读 `.alder-docs/<版本>/llms.txt`。使用 2.1.3 时也可直接打开[固定版本索引](https://luoverse.github.io/Alder.Avalonia/versions/2.1.3/llms.txt)。其他版本按[消费项目指南](docs/AI-USAGE.zh-CN.md#按项目实际引用查文档)定位。[Gallery 文本索引](https://luoverse.github.io/Alder.Avalonia/llms.txt)跟随开发版本。
 
 ## 运行桌面 Gallery
 
@@ -36,10 +36,10 @@ Gallery 默认打开 Home。侧栏可以搜索组件，窗口支持浅色和深�
 
 ## 在 Avalonia 应用中使用
 
-当前稳定版为 2.1.2。[发布与本地包下载](https://github.com/LuoVerse/Alder.Avalonia/releases/tag/v2.1.2) · [2.1.2 发布说明](docs/releases/2.1.2.zh-CN.md)
+当前稳定版为 2.1.3。[发布与本地包下载](https://github.com/LuoVerse/Alder.Avalonia/releases/tag/v2.1.3) · [2.1.3 发布说明](docs/releases/2.1.3.zh-CN.md)
 
 ```sh
-dotnet package add Alder.Avalonia --version 2.1.2
+dotnet package add Alder.Avalonia --version 2.1.3
 ```
 
 本地包源和对应版本的离线文档用法见 [AI 接入指南](docs/AI-USAGE.zh-CN.md)。
@@ -103,6 +103,7 @@ dotnet publish tests/Alder.Avalonia.AotSmoke -c Release -r osx-arm64 -p:PublishA
 
 ## 文档
 
+- [2.1.3 发布说明](docs/releases/2.1.3.zh-CN.md)
 - [2.1.2 发布说明](docs/releases/2.1.2.zh-CN.md)
 - [2.1.0 发布说明](docs/releases/2.1.0.zh-CN.md)
 - [2.0.5 发布说明](docs/releases/2.0.5.zh-CN.md)

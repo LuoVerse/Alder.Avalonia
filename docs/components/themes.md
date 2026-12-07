@@ -1,6 +1,6 @@
 # Theme sources / 主题源码
 
-<!-- Appearance sources SHA-256: ff976d3e94ed2961da2f35687fdee60c970947d30d0e6e23f50f32ee4d1b2d63 -->
+<!-- Appearance sources SHA-256: 93065969c0b3db78dc942d66c1803b7172f76b8d060e210ffc9def54c0e22018 -->
 
 Start with [AlderTheme.axaml](../../src/Alder.Avalonia/Themes/AlderTheme.axaml). Each link opens the same AXAML included in the offline archive. / 从入口字典开始查找；下列文件随版本离线包一同提供。
 
@@ -22,6 +22,7 @@ Start with [AlderTheme.axaml](../../src/Alder.Avalonia/Themes/AlderTheme.axaml).
 | [Charts.axaml](../../src/Alder.Avalonia/Themes/Charts.axaml) | [`AlderAreaChart`](generated/alder-area-chart.api.md), [`AlderBarChart`](generated/alder-bar-chart.api.md), [`AlderChartTooltip`](generated/alder-chart-tooltip.api.md), [`AlderComposedChart`](generated/alder-composed-chart.api.md), [`AlderLineChart`](generated/alder-line-chart.api.md), [`AlderPieChart`](generated/alder-pie-chart.api.md), [`AlderRadarChart`](generated/alder-radar-chart.api.md), [`AlderRadialChart`](generated/alder-radial-chart.api.md) |
 | [CheckboxButtonGroup.axaml](../../src/Alder.Avalonia/Themes/CheckboxButtonGroup.axaml) | [`AlderCheckboxButtonGroupItem`](generated/alder-checkbox-button-group-item.api.md) |
 | [Choices.axaml](../../src/Alder.Avalonia/Themes/Choices.axaml) | [`AlderCheckBox`](generated/alder-check-box.api.md), [`AlderRadioButton`](generated/alder-radio-button.api.md), [`AlderSwitch`](generated/alder-switch.api.md), [`AlderSwitchGroup`](generated/alder-switch-group.api.md) |
+| [Codes.axaml](../../src/Alder.Avalonia/Themes/Codes.axaml) | [`AlderBarcode`](generated/alder-barcode.api.md), [`AlderQrCode`](generated/alder-qr-code.api.md) |
 | [Colors.axaml](../../src/Alder.Avalonia/Themes/Colors.axaml) | [`AlderCellColorPicker`](generated/alder-cell-color-picker.api.md), [`AlderColorArea`](generated/alder-color-area.api.md), [`AlderColorField`](generated/alder-color-field.api.md), [`AlderColorPicker`](generated/alder-color-picker.api.md), [`AlderColorSlider`](generated/alder-color-slider.api.md), [`AlderColorSwatch`](generated/alder-color-swatch.api.md), [`AlderColorSwatchPicker`](generated/alder-color-swatch-picker.api.md), [`AlderColorSwatchPickerItem`](generated/alder-color-swatch-picker-item.api.md) |
 | [Command.axaml](../../src/Alder.Avalonia/Themes/Command.axaml) | [`AlderCommand`](generated/alder-command.api.md) |
 | [ContextMenu.axaml](../../src/Alder.Avalonia/Themes/ContextMenu.axaml) | [`AlderContextMenu`](generated/alder-context-menu.api.md), [`AlderContextMenuHeading`](generated/alder-context-menu-heading.api.md), [`AlderMenuItem`](generated/alder-menu-item.api.md) |

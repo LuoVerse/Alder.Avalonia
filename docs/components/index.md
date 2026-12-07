@@ -244,6 +244,7 @@ Find a control by class or Gallery example. References include usage from the sc
 | `AlderAvatarGroup` | [Reference / 参考](generated/alder-avatar-group.api.md) | AvatarGroup |
 | `AlderBadge` | [Reference / 参考](generated/alder-badge.api.md) | Badge |
 | `AlderBadgeAnchor` | [Reference / 参考](generated/alder-badge-anchor.api.md) | Badge |
+| `AlderBarcode` | [Reference / 参考](generated/alder-barcode.api.md) | Barcode |
 | `AlderCarousel` | [Reference / 参考](generated/alder-carousel.api.md) | Carousel |
 | `AlderCarouselItem` | [Reference / 参考](generated/alder-carousel-item.api.md) | Carousel |
 | `AlderChip` | [Reference / 参考](generated/alder-chip.api.md) | Chip |
@@ -258,6 +259,7 @@ Find a control by class or Gallery example. References include usage from the sc
 | `AlderMarkdown` | [Reference / 参考](generated/alder-markdown.api.md) | Markdown |
 | `AlderParagraph` | [Reference / 参考](generated/alder-paragraph.api.md) | Typography |
 | `AlderProse` | [Reference / 参考](generated/alder-prose.api.md) | Typography |
+| `AlderQrCode` | [Reference / 参考](generated/alder-qr-code.api.md) | QrCode |
 | `AlderSelectableTextBlock` | [Reference / 参考](generated/alder-selectable-text-block.api.md) | Typography |
 | `AlderTag` | [Reference / 参考](generated/alder-tag.api.md) | Tag |
 | `AlderTagGroup` | [Reference / 参考](generated/alder-tag-group.api.md) | Tag |

@@ -1,0 +1,60 @@
+<UserControl xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:alder="using:Alder.Avalonia.Controls" xmlns:g="using:Alder.Avalonia.Gallery.Controls"
+             xmlns:vm="using:Alder.Avalonia.Gallery.ViewModels"
+             x:Class="Alder.Avalonia.Gallery.Views.BarcodeExample" x:DataType="vm:CodeSizeViewModel">
+  <StackPanel Spacing="20">
+    <g:ExampleCard x:Name="SampleBarcodeFormats" Title="{DynamicResource GalleryText.BarcodeFormats}">
+      <g:ExampleCard.Preview>
+        <WrapPanel ItemSpacing="12" LineSpacing="12">
+          <alder:AlderBarcode Value="WH-240017" />
+          <alder:AlderBarcode Format="Ean13" Value="5901234123457" />
+        </WrapPanel>
+      </g:ExampleCard.Preview>
+      <g:ExampleCard.CSharpSource><![CDATA[
+        var stock = new AlderBarcode { Value = "WH-240017" };
+        var item = new AlderBarcode { Format = AlderBarcodeFormat.Ean13, Value = "5901234123457" };
+      ]]></g:ExampleCard.CSharpSource>
+    </g:ExampleCard>
+
+    <g:ExampleCard x:Name="SampleBarcodeManualSize" Title="{DynamicResource GalleryText.CodeManualSize}">
+      <g:ExampleCard.Preview>
+        <StackPanel Spacing="12" HorizontalAlignment="Left">
+          <Grid ColumnDefinitions="*,Auto" RowDefinitions="Auto,Auto,Auto,Auto" RowSpacing="4" Width="216">
+            <alder:AlderTextBlock Text="{DynamicResource GalleryText.Width}" />
+            <alder:AlderTextBlock Grid.Column="1" Text="{CompiledBinding Width, StringFormat='{}{0:0} DIP'}" />
+            <alder:AlderSlider Grid.Row="1" Grid.ColumnSpan="2" Minimum="96" Maximum="320"
+                               Value="{CompiledBinding Width, Mode=TwoWay}" TickFrequency="1" IsSnapToTickEnabled="True"
+                               AutomationProperties.Name="{DynamicResource GalleryText.Width}" />
+            <alder:AlderTextBlock Grid.Row="2" Text="{DynamicResource GalleryText.Height}" />
+            <alder:AlderTextBlock Grid.Row="2" Grid.Column="1" Text="{CompiledBinding Height, StringFormat='{}{0:0} DIP'}" />
+            <alder:AlderSlider Grid.Row="3" Grid.ColumnSpan="2" Minimum="24" Maximum="128"
+                               Value="{CompiledBinding Height, Mode=TwoWay}" TickFrequency="1" IsSnapToTickEnabled="True"
+                               AutomationProperties.Name="{DynamicResource GalleryText.Height}" />
+          </Grid>
+          <alder:AlderBarcode Width="{CompiledBinding Width}" Height="{CompiledBinding Height}"
+                              Value="WH-240017"
+                              AutomationProperties.Name="{DynamicResource GalleryText.Barcode}" />
+        </StackPanel>
+      </g:ExampleCard.Preview>
+      <g:ExampleCard.CSharpSource><![CDATA[
+        var code = new AlderBarcode { Value = "WH-240017" };
+        code.Bind(Layoutable.WidthProperty, CompiledBinding.Create((CodeSizeViewModel model) => model.Width));
+        code.Bind(Layoutable.HeightProperty, CompiledBinding.Create((CodeSizeViewModel model) => model.Height));
+        // Read code.Status after layout.
+      ]]></g:ExampleCard.CSharpSource>
+    </g:ExampleCard>
+
+    <g:ExampleCard x:Name="SampleBarcodeStates" Title="{DynamicResource GalleryText.BarcodeStates}">
+      <g:ExampleCard.Preview>
+        <WrapPanel ItemSpacing="12" LineSpacing="12">
+          <alder:AlderBarcode Value="WH-240017" ShowText="False" />
+          <alder:AlderBarcode Format="Ean13" Value="5901234123450" Height="84" />
+        </WrapPanel>
+      </g:ExampleCard.Preview>
+      <g:ExampleCard.CSharpSource><![CDATA[
+        var barsOnly = new AlderBarcode { Value = "WH-240017", ShowText = false };
+        var invalid = new AlderBarcode { Format = AlderBarcodeFormat.Ean13, Value = "5901234123450", Height = 84 };
+      ]]></g:ExampleCard.CSharpSource>
+    </g:ExampleCard>
+  </StackPanel>
+</UserControl>

@@ -174,6 +174,23 @@ var map = new AlderMap
 
 The example supplies one marker. Load the corresponding geographic layers from the application to show roads and boundaries. Use `FlyTo(center, zoom)` to navigate from a result list. Save `Center`, `Zoom`, and `Bearing` as user preferences. Persist application IDs for places, resolve an ID to the current object in `Markers` on load, and set `SelectedMarker`. [Map layers and navigation example](../../samples/Alder.Avalonia.Gallery/Views/MapExample.axaml) · [Map ViewModel](../../samples/Alder.Avalonia.Gallery/ViewModels/MapViewModel.cs)
 
+## QR codes and barcodes
+
+Bind `AlderQrCode.Value` to the text or URL. QR codes use UTF-8 and error correction level M. `Size` defaults to Medium, with 112, 144, and 176 DIP preferred squares for Small, Medium, and Large.
+
+Bind `AlderBarcode.Value` to a string and set `Format` to `Code128` or `Ean13`. Code 128 accepts printable ASCII. EAN-13 calculates the check digit for 12 ASCII digits and validates 13 digits. It displays the complete encoded number. Barcode prefers 320 × 104 DIP. Set `ShowText="False"` to hide the number and use a preferred height of 84 DIP.
+
+```xml
+<alder:AlderQrCode Width="104" Height="88" Value="{CompiledBinding TrackingUrl}"
+                   AutomationProperties.Name="Package tracking QR code" />
+<alder:AlderBarcode Width="280" Height="70" Value="{CompiledBinding WarehouseNumber}"
+                    Format="Code128" AutomationProperties.Name="Warehouse barcode" />
+```
+
+Explicit `Width` and `Height` set the available space. The QR symbol stays square and centers within it. Both controls draw dark modules on white in Light and Dark themes and preserve the quiet zones. After layout, read or bind `Status` to distinguish `Ready`, `Empty`, `Invalid`, and `TooSmall`. The controls show a placeholder when content is missing, invalid, or cannot fit.
+
+Each module needs at least two whole device pixels. Linear barcodes also need at least 24 device pixels of bar height, plus space for padding and the optional number. The smallest usable DIP size depends on the encoded content, the render scale, and the effective layout bounds. For camera or hardware scanning and for printing, verify the result on the target device and substrate. [QR Code examples](../components/examples/qr-code.md) · [Barcode examples](../components/examples/barcode.md)
+
 ## Tags
 
 Set `AlderTag.Color` to a semantic preset (Neutral, Success, Info, Warning, or Error) or an Avalonia hex color. In C# assign a `TagColorPreset` or `Avalonia.Media.Color` directly, or use `TagColor.Parse` for strings. Bind `Color` for dynamic values.
