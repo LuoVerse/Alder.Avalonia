@@ -388,4 +388,5 @@ Find a control by class or Gallery example. References include usage from the sc
 
 | Type / 类型 | API | Gallery examples / Gallery 示例 |
 | --- | --- | --- |
+| `AlderDataGridFilterOption` | [Reference / 参考](generated/alder-data-grid-filter-option.api.md) | — |
 | `TagColor` | [Reference / 参考](generated/tag-color.api.md) | — |

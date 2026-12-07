@@ -327,6 +327,7 @@ COMMAND_ARGUMENTS = {
 }
 COMMAND_OVERRIDES = {
     ("AlderDataGrid", "ReorderCommand"): "DataGridReorderRequest",
+    ("AlderDataGrid", "FilterChangedCommand"): "IReadOnlyDictionary<string, object?>",
     ("AlderKanban", "ReorderCommand"): "KanbanMoveRequest",
     ("AlderSearchField", "SubmitCommand"): 'Text ?? "" (string)',
     ("AlderTagGroup", "RemoveCommand"): "removed item / 被移除的数据项",

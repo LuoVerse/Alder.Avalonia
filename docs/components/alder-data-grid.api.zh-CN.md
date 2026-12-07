@@ -34,6 +34,8 @@
 | `Virtualized` | `bool` | `true` | 给表格有限的滚动视口。 |
 | `HeadingHeight` / `RowHeight` | `double` | `36` / `NaN` | 仅在内容适合时设固定行高。 |
 | `SortMode` | `DataGridSortMode` | `Local` | 用 External 将排序变化交给宿主查询。 |
+| `ShowFilterRow` | `bool` | `false` | 在列标题下显示筛选输入框。 |
+| `FilterMode` | `DataGridFilterMode` | `Local` | 用 External 将筛选交给宿主查询。 |
 | `PinSelectionColumn` | `bool` | `true` | 固定生成的选择列。 |
 | `AlderTableColumn.Pin` | `TableColumnPin` | `None` | 用 Start 或 End 固定到逻辑边缘。 |
 | `CanReorderRows` / `ReorderCommand` | `bool` / `ICommand?` | `false` / `null` | 命令接收 DataGridReorderRequest，在当前业务集合中执行移动。 |
@@ -43,6 +45,16 @@
 `Width="Auto"` 按表头和已测量的行内容调整列宽，并应用 `MinWidth` 和 `MaxWidth`。总宽超出视口时可横向滚动。表头和普通单元格默认居中，左右各留 6 DIP。[列宽与对齐](../guides/data-controls.zh-CN.md#列宽与对齐)
 
 设置固定 `RowHeight` 并开启 `Virtualized="True"` 时，可滚动网格会在原位复用行容器。Auto 列仍测量每个已生成行的内容，包括横向视口外的列。
+
+## 表头筛选
+
+打开 `ShowFilterRow` 后，在需要筛选的列设置唯一的 `Key` 和 `FilterKind`。`Text` 使用 `StringComparison.OrdinalIgnoreCase` 即时匹配本列中的部分文本。`Choice` 显示复选列表，命中任一勾选值即可。每个选项用 `AlderDataGridFilterOption` 分别保存唯一的比较值和显示文本。用 `FilterPlaceholder` 设置搜索提示或未勾选时的提示。
+
+本地模式为每个筛选列绑定 `FilterValueSelector`，从数据行中提取该列对应的值。多列条件同时生效，筛选先于本地排序，源集合由调用方持有。树形行按层级筛选，父级被筛掉时其分支也会隐藏。筛选生效期间，行重排暂停。
+
+在按钮所在的列上设置 `IsActionColumn="True"`，并通过 `CellTemplate` 配置行操作。操作列在筛选行中保留空位，筛选时会忽略该列的条件。运行时标记为操作列会清除该列已有的筛选条件，网格发布的条件快照也会排除操作列。
+
+有服务端分页时用 `FilterMode="External"` 及 `FilterChangedCommand`。命令收到以列键为键的只读条件快照，文本条件为字符串，多选条件为保存勾选值的 `IReadOnlyList<object?>`。取消最后一项会移除该列条件。根据快照查询整个数据集，再替换 `ItemsSource`，并由调用方防止旧请求覆盖新结果。可双向绑定 `Filters` 来恢复筛选，用 `ClearFilters()` 清除全部条件。 [表头筛选示例](../../samples/Alder.Avalonia.Gallery/Views/DataGridExample.axaml)
 
 ## 验证
 

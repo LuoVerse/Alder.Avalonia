@@ -127,6 +127,7 @@ public sealed class DataGridViewModel : GalleryViewModel
         BulkActivate = ReactiveCommand.Create(() => UpdateEmployees("Active"));
         BulkRemove = ReactiveCommand.Create(() => UpdateEmployees(null));
         ClearSelection = ReactiveCommand.Create(() => BulkSelection = []);
+        ClearHeaderFilters = ReactiveCommand.Create(() => HeaderFilters = null);
         Employees = new(CreateEmployees());
         ResetBulk = ReactiveCommand.Create(() =>
         {
@@ -206,6 +207,16 @@ public sealed class DataGridViewModel : GalleryViewModel
 
     public Func<object, object> RowKey { get; } = row => ((DataGridDemoRow)row).Id;
     public Func<object, IEnumerable?> RowChildren { get; } = row => ((DataGridDemoRow)row).Children;
+    public Func<object, object?> FilterMemberCode { get; } = row => ((DataGridDemoRow)row).Code;
+    public Func<object, object?> FilterMemberName { get; } = row => ((DataGridDemoRow)row).Name;
+    public Func<object, object?> FilterMemberTeam { get; } = row => ((DataGridDemoRow)row).Method;
+    public Func<object, object?> FilterMemberType { get; } = row => TeamWorkerType(((DataGridDemoRow)row).Id);
+    public Func<object, object?> FilterMemberStatus { get; } = row => TeamStatus(((DataGridDemoRow)row).Id);
+    public DataGridDemoRow[] HeaderFilterRows => Enumerable.Range(0, 8).Select(TeamMember).ToArray();
+    public AlderDataGridFilterOption[] HeaderWorkerOptions => [new("Employee", L("Employee")), new("Contractor", L("Contractor"))];
+    public AlderDataGridFilterOption[] HeaderStatusOptions => [new("Active", L("Active")), new("Inactive", L("Inactive"))];
+    public IReadOnlyDictionary<string, object?>? HeaderFilters { get => field; set => this.RaiseAndSetIfChanged(ref field, value); }
+    public ICommand ClearHeaderFilters { get; }
 
     public Comparison<object> CompareName { get; } = (first, second) => Compare((DataGridDemoRow)first, (DataGridDemoRow)second, "name");
     public Comparison<object> CompareCode { get; } = (first, second) => Compare((DataGridDemoRow)first, (DataGridDemoRow)second, "code");
@@ -361,17 +372,20 @@ public sealed class DataGridViewModel : GalleryViewModel
     private DataGridDemoRow TeamMember(int index)
     {
         var name = TeamName(index);
-        string status = index % 5 == 0 ? "Inactive" : "Active";
+        string status = TeamStatus(index);
         return new(index, name)
         {
             Code = $"WRK-{7293027 + index}", Reference = $"EXT-{(0x65F00000L + index * 70113):X8}", Detail = Email(name),
             Region = L(new[] { "Canada", "SouthKorea", "UK", "US", "Brazil", "Japan", "China" }[index % 7]),
-            Role = L(index % 2 == 0 ? "Engineer" : "Designer"), Category = L(index % 3 == 0 ? "Contractor" : "Employee"),
+            Role = L(index % 2 == 0 ? "Engineer" : "Designer"), Category = L(TeamWorkerType(index)),
             Method = L(index % 2 == 0 ? "Product" : "Engineering"), Date = Date(new DateOnly(2025, 9, 16).AddDays(-index * 3)),
             Status = L(status), Color = StatusColor(status), ViewAction = Notice("View", name),
             EditAction = Notice("Edit", name), DeleteAction = Notice("Delete", name)
         };
     }
+
+    private static string TeamWorkerType(int index) => index % 3 == 0 ? "Contractor" : "Employee";
+    private static string TeamStatus(int index) => index % 5 == 0 ? "Inactive" : "Active";
 
     private static string TeamName(int index)
     {

@@ -129,6 +129,8 @@ public sealed partial class AlderDataGrid : AlderTable
         CancelRowReorderMotion();
         ResetScrollBarActivity();
         headers = null;
+        filterRow = null;
+        measuredHeadingHeight = 0;
         hasColumnLayout = false;
         base.OnApplyTemplate(e);
         UpdateRows();
@@ -157,7 +159,11 @@ public sealed partial class AlderDataGrid : AlderTable
             change.Property == AllowReorderWhenSortedProperty)
             CancelReorder();
         if (change.Property == HeadingHeightProperty)
+        {
             headers?.InvalidateMeasure();
+            UpdateFilterHeaderMargin();
+        }
+        OnFilterPropertyChanged(change.Property);
     }
 
     private void UpdateRows()
@@ -174,7 +180,12 @@ public sealed partial class AlderDataGrid : AlderTable
         hasColumnLayout = false;
     }
 
-    private protected override void OnColumnsUpdated() => InvalidateColumnLayout();
+    private protected override void OnColumnsUpdated()
+    {
+        InvalidateColumnLayout();
+        RefreshFilterState();
+        filterRow?.Refresh();
+    }
 
     internal void OnAutoColumnWidthsChanged() => hasColumnLayout = false;
 
@@ -184,6 +195,7 @@ public sealed partial class AlderDataGrid : AlderTable
             change.Property == TableViewColumn.MinWidthProperty || change.Property == TableViewColumn.MaxWidthProperty ||
             change.Property == TableViewColumn.IsVisibleProperty)
             InvalidateColumnLayout();
+        OnFilterColumnChanged(change);
     }
 
     private protected override void OnTableScrollChanged(ScrollChangedEventArgs e)
@@ -239,11 +251,14 @@ public sealed partial class AlderDataGrid : AlderTable
     {
         hasColumnLayout = false;
         headers?.InvalidateArrange();
+        filterRow?.InvalidateArrange();
         InvalidateRowsArrange();
     }
 
-    internal DataGridColumnLayout? ArrangeHeaders(double width)
+    internal DataGridColumnLayout? ArrangeHeaders(double width, double height)
     {
+        measuredHeadingHeight = height;
+        UpdateFilterHeaderMargin();
         var next = CreateColumnLayout(width);
         bool changed = !hasColumnLayout || !DataGridColumnLayout.Equals(next, columnLayout);
         hasColumnLayout = true;
@@ -251,6 +266,7 @@ public sealed partial class AlderDataGrid : AlderTable
         {
             columnLayout = next;
             InvalidateRowsArrange();
+            filterRow?.InvalidateArrange();
         }
 
         return columnLayout;

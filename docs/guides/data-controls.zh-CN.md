@@ -56,6 +56,10 @@
 
 为网格提供有限高度，例如放在 `Grid` 的星号行中，让网格内部滚动。`VisibleRowCount` 统计的是当前展开后展平视图中的总行数。验证虚拟化时，应在有限视口内检查实际生成的行容器。[Table 示例](../../samples/Alder.Avalonia.Gallery/Views/TableExample.axaml) · [Data Grid 示例](../../samples/Alder.Avalonia.Gallery/Views/DataGridExample.axaml) · [Data Grid ViewModel](../../samples/Alder.Avalonia.Gallery/ViewModels/DataGridViewModel.cs)
 
+### 表头筛选
+
+在 `AlderDataGrid` 上设置 `ShowFilterRow="True"`，为各列启用文本搜索或复选框筛选。放置行操作按钮的列设为 `IsActionColumn="True"`。本地筛选绑定 `FilterValueSelector`，由宿主查询和分页时使用外部模式并处理 `FilterChangedCommand`。[表头筛选 API](../components/alder-data-grid.api.zh-CN.md#表头筛选)
+
 ### 列宽与对齐
 
 设置 `Width="Auto"`，列宽取可见表头与已测量行内容中所需的最大宽度，并应用 `MinWidth` 和 `MaxWidth`。仍可指定固定宽度，也可用默认星号宽度。Auto 和星号列混用时，星号列分配剩余空间。列总宽超过视口时，横向滚动即可查看。Auto 表头、行以及 DataGrid 的固定列使用同一个像素对齐后的滚动偏移。

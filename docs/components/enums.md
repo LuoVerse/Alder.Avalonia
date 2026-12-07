@@ -505,6 +505,21 @@ Indicates which side of a target row receives the dragged row.
 - `Before` = `0` Inserts the row before the target.
 - `After` = `1` Inserts the row after the target.
 
+## DataGridFilterKind
+
+Determines how the filter row edits a column's filter.
+
+- `None` = `0` The column has no filter editor.
+- `Text` = `1` Matches a substring in the column value using OrdinalIgnoreCase.
+- `Choice` = `2` Matches any of the checked values for this column.
+
+## DataGridFilterMode
+
+Determines whether the control or its caller filters the rows.
+
+- `Local` = `0` Filters the supplied items before applying local sort.
+- `External` = `1` Leaves the supplied items intact for a caller that filters the data source.
+
 ## DataGridSortMode
 
 Specifies whether sorting is performed in the grid or delegated to the caller.

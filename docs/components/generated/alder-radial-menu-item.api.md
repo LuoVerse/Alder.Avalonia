@@ -85,7 +85,7 @@ The declarations below are theme inputs. Selectors identify variants, states, or
 | [RadialMenu.axaml](../../../src/Alder.Avalonia/Themes/RadialMenu.axaml) | `^:pointerover:not(:disabled) /template/ Path#PART_Hover, ^:focus-visible:not(:disabled) /template/ Path#PART_Hover` | `Opacity` | `1` | — | — |
 | [RadialMenu.axaml](../../../src/Alder.Avalonia/Themes/RadialMenu.axaml) | `^:pressed:not(:disabled) /template/ Path#PART_Confirmation` | `Opacity` | `0.38` | — | — |
 | [RadialMenu.axaml](../../../src/Alder.Avalonia/Themes/RadialMenu.axaml) | `^:confirmed /template/ Path#PART_Confirmation` | `Opacity` | `1` | — | — |
-| [RadialMenu.axaml](../../../src/Alder.Avalonia/Themes/RadialMenu.axaml) | `^:focus-visible /template/ Path#PART_Outline, ^:confirmed /template/ Path#PART_Outline` | `Opacity` | `1` | — | — |
+| [RadialMenu.axaml](../../../src/Alder.Avalonia/Themes/RadialMenu.axaml) | `^:focus-visible /template/ Path#PART_Outline` | `Opacity` | `1` | — | — |
 | [RadialMenu.axaml](../../../src/Alder.Avalonia/Themes/RadialMenu.axaml) | `^:disabled /template/ Canvas#PART_Face` | `Opacity` | `0.45` | — | — |
 
 [Render a version-matched preview / 按实际版本构建预览](../appearance.md)

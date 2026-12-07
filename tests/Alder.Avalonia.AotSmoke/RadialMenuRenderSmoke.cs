@@ -23,7 +23,13 @@ internal static class RadialMenuRenderSmoke
         Verify(ThemeVariant.Dark, 2, 300);
         VerifyCloseFace(ThemeVariant.Light, 1.5, 540, HorizontalAlignment.Center);
         VerifyCloseFace(ThemeVariant.Dark, 2, 300, HorizontalAlignment.Left);
-        Console.WriteLine("Radial Menu action, shadow, reopening, and close transition render checks passed.");
+        foreach (var theme in new[] { ThemeVariant.Light, ThemeVariant.Dark })
+        foreach (double scale in new[] { 1d, 1.25d, 2d })
+        {
+            VerifyHubAndActionFeedback(theme, scale, reducedMotion: false);
+            VerifyHubAndActionFeedback(theme, scale, reducedMotion: true);
+        }
+        Console.WriteLine("Radial Menu action, shadow, reopening, close transition, and pointer and keyboard feedback checks passed.");
     }
 
     private static void Verify(ThemeVariant theme, double scale, int width)
@@ -115,6 +121,78 @@ internal static class RadialMenuRenderSmoke
             var restoredFace = Pixel(window, face, scale);
             Check(Math.Abs(Lightness(restingFace) - Lightness(restoredFace)) < 2,
                 "The trigger surface returns to its resting fill when the popup detaches.");
+        }
+        finally { window.Close(); }
+    }
+
+    private static void VerifyHubAndActionFeedback(ThemeVariant theme, double scale, bool reducedMotion)
+    {
+        var menu = new AlderRadialMenu { OpenDuration = TimeSpan.Zero, Items = { "Select", "Brush", "Zoom" } };
+        var window = new AlderTestWindow { Width = 540, Height = 420, Content = menu, RequestedThemeVariant = theme };
+        AlderMotion.SetReduced(window, reducedMotion);
+        window.Show();
+        window.SetRenderScaling(scale);
+        try
+        {
+            Pump(window);
+            var trigger = menu.GetVisualDescendants().OfType<AlderButton>().Single(part => part.Name == "PART_Trigger");
+            Point center = trigger.TranslatePoint(new Rect(trigger.Bounds.Size).Center, window)!.Value;
+            Point face = trigger.TranslatePoint(new Point(49, 35), window)!.Value;
+            Point outside = new(4, 4);
+            window.MouseMove(outside);
+            SKColor resting = Pixel(window, face, scale);
+            window.MouseMove(center);
+            Check(trigger.IsPointerOver && Math.Abs(Lightness(resting) - Lightness(Pixel(window, face, scale))) < 2,
+                $"{theme.Key} / {scale}x: the trigger must keep its resting fill under the pointer.");
+            Click(window, center);
+            Wait(window, () => trigger.Opacity == 0 && menu.ContainerFromIndex(0) is { Opacity: 1 });
+            var close = window.GetVisualDescendants().OfType<AlderButton>().Single(part => part.Name == "PART_Close");
+            Check(close.IsPointerOver, "The stationary pointer must hover the close button.");
+            SKColor closeFill = Pixel(window, face, scale);
+            window.MouseMove(outside);
+            Check(!close.IsPointerOver && Math.Abs(Lightness(closeFill) - Lightness(Pixel(window, face, scale))) < 2,
+                $"{theme.Key} / {scale}x: the close button must keep its resting fill under the pointer.");
+
+            var action = (AlderRadialMenuItem)menu.ContainerFromIndex(0)!;
+            var part = action.GetVisualDescendants().OfType<Canvas>().Single(canvas => canvas.Name == "PART_Face");
+            var translate = ((TransformGroup)part.RenderTransform!).Children.OfType<TranslateTransform>().Single();
+            var highlight = part.GetVisualDescendants().OfType<Control>().Single(control => control.Name == "PART_Hover");
+            var outline = part.GetVisualDescendants().OfType<Control>().Single(control => control.Name == "PART_Outline");
+            var confirmation = part.GetVisualDescendants().OfType<Control>().Single(control => control.Name == "PART_Confirmation");
+            Point actionFace = action.TranslatePoint(AlderRadialMenuPanel.Polar(130, -90), window)!.Value;
+            SKColor actionFill = Pixel(window, actionFace, scale);
+            window.MouseMove(actionFace);
+            Check(action.IsPointerOver && highlight.Opacity == 1 &&
+                Math.Abs(Lightness(actionFill) - Lightness(Pixel(window, actionFace, scale))) > 3,
+                $"{theme.Key} / {scale}x: pointer hover must highlight the action.");
+            double hoverLift = translate.GetBaseValue(TranslateTransform.YProperty).GetValueOrDefault();
+            Check(reducedMotion ? hoverLift == 0 : hoverLift < 0, "The action must honor reduced motion when hovering.");
+            window.MouseMove(outside);
+            Check(!action.IsPointerOver && highlight.Opacity == 0 &&
+                translate.GetBaseValue(TranslateTransform.YProperty).GetValueOrDefault() == 0,
+                "The action must release its hover highlight and lift when the pointer leaves.");
+            Check(action.Focus(NavigationMethod.Directional), "The action must accept keyboard focus.");
+            Pump(window);
+            Check(highlight.Opacity == 1 && outline.Opacity == 1, "The action must still show its keyboard focus outline.");
+
+            Click(window, center);
+            Check(!menu.IsOpen, "The second click must start closing the menu.");
+            Wait(window, () => !close.IsAttachedToVisualTree());
+            Check(trigger.Opacity == 1 && Math.Abs(Lightness(resting) - Lightness(Pixel(window, face, scale))) < 2,
+                $"{theme.Key} / {scale}x: the trigger must return to its resting fill after closing.");
+
+            Click(window, center);
+            Wait(window, () => action.IsAttachedToVisualTree() && action.IsHitTestVisible);
+            actionFace = action.TranslatePoint(AlderRadialMenuPanel.Polar(130, -90), window)!.Value;
+            window.MouseMove(actionFace);
+            window.MouseDown(actionFace, MouseButton.Left);
+            Check(action.IsPressed && confirmation.Opacity > 0 && outline.Opacity == 0,
+                $"{theme.Key} / {scale}x: a mouse press must tint the action without an outline.");
+            window.MouseUp(actionFace, MouseButton.Left);
+            if (!reducedMotion)
+                Check(action.Classes.Contains(":confirmed") && confirmation.Opacity == 1 && outline.Opacity == 0,
+                    $"{theme.Key} / {scale}x: confirming a mouse click must keep the tint without an outline.");
+            Wait(window, () => !action.IsAttachedToVisualTree());
         }
         finally { window.Close(); }
     }

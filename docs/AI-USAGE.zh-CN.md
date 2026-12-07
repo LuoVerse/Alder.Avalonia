@@ -46,6 +46,12 @@
 
 行高一致时设置 `RowHeight`，可滚动表格会在原位复用行容器。用 `AlderPagination.CurrentPage` 确定表格显示哪一页数据。当前页默认使用强调色文字和底色，其他页码悬停时使用中性底色。[分页外观](components/generated/alder-pagination.api.md#appearance-and-motion--外观与动效)
 
+## 当前源码的 DataGrid 表头筛选和放射菜单反馈
+
+在 `AlderDataGrid` 上设置 `ShowFilterRow="True"` 可逐列筛选。用 `FilterKind` 配置文本或复选框筛选，将放置行操作按钮的列设为 `IsActionColumn="True"`。[表头筛选](guides/data-controls.zh-CN.md#表头筛选)
+
+放射菜单的中心按钮在悬停时保持默认底色。扇形菜单项悬停时高亮，点击后显示确认底色，键盘聚焦时显示描边。[放射菜单](guides/navigation-and-actions.zh-CN.md#放射菜单)
+
 ## 当前源码的通知
 
 将通知中心绑定到可观察的 `AlderNotificationItem` 集合。用 `AlderWindowNotification.Show` 在指定窗口显示可手动管理的消息，通过自定义正文提供按钮或进度。同一位置的新消息入场时，已有消息沿堆叠方向平滑让位。可用 `AlderWindow.WindowNotification.MaxCount` 或 `AlderWindowNotification.SetMaxCount` 设置每个位置的上限，满栈时最早的消息随新消息入场过渡退出。[通知接入](guides/feedback.zh-CN.md#通知中心与窗口通知)

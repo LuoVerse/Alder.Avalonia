@@ -82,10 +82,77 @@
     </Style>
   </ControlTheme>
   <x:String x:Key="AlderText.DataGridDragRow">Reorder row</x:String>
+  <x:String x:Key="AlderText.DataGridFilterAll">All</x:String>
+  <x:String x:Key="AlderText.DataGridFilterSearch">Filter…</x:String>
+  <x:String x:Key="AlderText.DataGridFilterSelectedCount">{0} selected</x:String>
   <ControlTheme x:Key="{x:Type alder:AlderDataGrid}" TargetType="alder:AlderDataGrid"
                 BasedOn="{StaticResource {x:Type alder:AlderTable}}">
     <Style Selector="^ /template/ Border#EmptyState">
       <Setter Property="Background" Value="Transparent" />
+    </Style>
+    <Style Selector="^[ShowFilterRow=True][ShowColumnHeaders=True] /template/ Border#EmptyState">
+      <Setter Property="Margin" Value="{CompiledBinding FilterHeaderMargin, RelativeSource={RelativeSource TemplatedParent}}" />
+    </Style>
+  </ControlTheme>
+  <ControlTheme x:Key="AlderDataGridTextFilterClearTheme" TargetType="alder:AlderButton"
+                BasedOn="{StaticResource {x:Type alder:AlderButton}}">
+    <Setter Property="Variant" Value="Ghost" />
+    <Setter Property="IsIconOnly" Value="True" />
+    <Setter Property="MinWidth" Value="20" />
+    <Setter Property="CornerRadius" Value="6" />
+  </ControlTheme>
+  <ControlTheme x:Key="AlderDataGridTextFilterTheme" TargetType="alder:AlderSearchField"
+                BasedOn="{StaticResource {x:Type alder:AlderSearchField}}">
+    <Setter Property="FullWidth" Value="True" />
+    <Setter Property="Height" Value="30" />
+    <Setter Property="FontSize" Value="12" />
+    <Setter Property="Padding" Value="7,0,5,0" />
+    <Setter Property="CornerRadius" Value="8" />
+    <Setter Property="PlaceholderText" Value="{DynamicResource AlderText.DataGridFilterSearch}" />
+    <Setter Property="ClearButtonTheme" Value="{StaticResource AlderDataGridTextFilterClearTheme}" />
+    <Style Selector="^ /template/ :is(ScrollViewer)#PART_ScrollViewer">
+      <Setter Property="Margin" Value="5,4,4,4" />
+    </Style>
+  </ControlTheme>
+  <ControlTheme x:Key="AlderDataGridFilterCheckTheme" TargetType="alder:AlderCheckBox"
+                BasedOn="{StaticResource {x:Type alder:AlderCheckBox}}">
+    <Style Selector="^:not(:checked) /template/ Border#Indicator">
+      <Setter Property="BorderBrush" Value="{DynamicResource AlderMuted}" />
+      <Setter Property="BorderThickness" Value="1" />
+    </Style>
+  </ControlTheme>
+  <ControlTheme x:Key="AlderDataGridChoiceFilterListTheme" TargetType="ListBox"
+                BasedOn="{StaticResource AlderSelectListTheme}">
+    <Setter Property="ItemTemplate">
+      <DataTemplate x:DataType="alder:PickerRow">
+        <alder:AlderCheckBox IsChecked="{CompiledBinding IsCommitted, Mode=OneWay}" IndicatorCornerRadius="5"
+                             IsReadOnly="True" Focusable="False" IsHitTestVisible="False"
+                             AutomationProperties.Name="{CompiledBinding Text}" Theme="{StaticResource AlderDataGridFilterCheckTheme}">
+          <alder:AlderTextBlock Text="{CompiledBinding Text}" FontSize="13" TextWrapping="Wrap" />
+        </alder:AlderCheckBox>
+      </DataTemplate>
+    </Setter>
+  </ControlTheme>
+  <ControlTheme x:Key="AlderDataGridChoiceFilterTheme" TargetType="alder:AlderSelect"
+                BasedOn="{StaticResource {x:Type alder:AlderSelect}}">
+    <Setter Property="FullWidth" Value="True" />
+    <Setter Property="FontSize" Value="12" />
+    <Setter Property="CornerRadius" Value="8" />
+    <Setter Property="PlaceholderText" Value="{DynamicResource AlderText.DataGridFilterAll}" />
+    <Setter Property="DropDownMinWidth" Value="136" />
+    <Setter Property="MaxDropDownHeight" Value="260" />
+    <Setter Property="DropDownCornerRadius" Value="12" />
+    <Style Selector="^:select /template/ :is(Button)#PART_Trigger">
+      <Setter Property="Height" Value="30" /><Setter Property="MinHeight" Value="30" />
+    </Style>
+    <Style Selector="^:select /template/ Grid#TriggerContent">
+      <Setter Property="Margin" Value="8,2" />
+    </Style>
+    <Style Selector="^:select /template/ TextBlock#SelectedText, ^:select /template/ TextBlock#Placeholder">
+      <Setter Property="TextWrapping" Value="NoWrap" /><Setter Property="TextTrimming" Value="CharacterEllipsis" />
+    </Style>
+    <Style Selector="^.active /template/ Border#FieldFill">
+      <Setter Property="Background" Value="{DynamicResource AlderSoft}" />
     </Style>
   </ControlTheme>
   <StreamGeometry x:Key="AlderDataGridRowActionsIcon">M8 1 A1.25 1.25 0 1 1 7.99 1 Z M8 6.5 A1.25 1.25 0 1 1 7.99 6.5 Z M8 12 A1.25 1.25 0 1 1 7.99 12 Z</StreamGeometry>
@@ -127,10 +194,11 @@
   </ControlTheme>
   <ControlTheme x:Key="AlderDataGridScrollThumbTheme" TargetType="Thumb">
     <Setter Property="Background" Value="{DynamicResource AlderDataGridScrollThumb}" />
+    <Setter Property="Padding" Value="2" />
     <Setter Property="Template">
       <ControlTemplate>
         <Border Background="Transparent">
-          <Border Name="ThumbFill" Margin="2" Background="{TemplateBinding Background}" CornerRadius="3"
+          <Border Name="ThumbFill" Margin="{TemplateBinding Padding}" Background="{TemplateBinding Background}" CornerRadius="3"
                   IsHitTestVisible="False" />
         </Border>
       </ControlTemplate>
@@ -172,6 +240,12 @@
   <ControlTheme x:Key="{x:Type alder:AlderScrollBar}" TargetType="alder:AlderScrollBar" BasedOn="{StaticResource AlderDataGridScrollBarTheme}">
     <Style Selector="^:horizontal"><Setter Property="Height" Value="10" /></Style>
     <Style Selector="^:vertical"><Setter Property="Width" Value="10" /></Style>
+    <Style Selector="^:horizontal[(alder|PopupScrollLayout.IsInPopup)=True] /template/ :is(Thumb)#PART_Thumb">
+      <Setter Property="Padding" Value="2,3" />
+    </Style>
+    <Style Selector="^:vertical[(alder|PopupScrollLayout.IsInPopup)=True] /template/ :is(Thumb)#PART_Thumb">
+      <Setter Property="Padding" Value="3,2" />
+    </Style>
     <Style Selector="^[Tag=scroll-focus] /template/ :is(Thumb)#PART_Thumb">
       <Setter Property="Background" Value="{DynamicResource AlderDataGridScrollThumbActive}" />
     </Style>
@@ -206,7 +280,8 @@
     <Style Selector="^:focus-visible /template/ alder|AlderScrollBar[IsVisible=True]">
       <Setter Property="Tag" Value="scroll-focus" />
     </Style>
-    <Style Selector="^[AllowAutoHide=True] /template/ ScrollContentPresenter#PART_ContentPresenter">
+    <!-- Popup scrollbars need their own grid cells even when they auto-hide. -->
+    <Style Selector="^[AllowAutoHide=True][(alder|PopupScrollLayout.IsInPopup)=False] /template/ ScrollContentPresenter#PART_ContentPresenter">
       <Setter Property="Grid.ColumnSpan" Value="2" />
       <Setter Property="Grid.RowSpan" Value="2" />
     </Style>
@@ -262,7 +337,10 @@
         <Grid RowDefinitions="Auto,*,Auto" ColumnDefinitions="*,Auto">
           <Border Name="HeaderSurface" MinHeight="36"
                   Background="{DynamicResource AlderSurfaceSecondary}" ClipToBounds="True">
-            <alder:AlderDataGridHeadersPresenter />
+            <StackPanel>
+              <alder:AlderDataGridHeadersPresenter />
+              <alder:AlderDataGridFilterRow IsVisible="False" ClipToBounds="True" />
+            </StackPanel>
           </Border>
           <Border Name="RowsSurface" Grid.Row="1" CornerRadius="{TemplateBinding CornerRadius}"
                   Background="{TemplateBinding Background}" ClipToBounds="True">

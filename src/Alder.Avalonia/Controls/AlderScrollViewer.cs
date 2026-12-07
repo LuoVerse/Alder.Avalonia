@@ -25,6 +25,14 @@ public class AlderScrollViewer : ScrollViewer
         AddHandler(PointerReleasedEvent, OnThumbPointerReleased, RoutingStrategies.Tunnel, handledEventsToo: true);
     }
 
+    /// <inheritdoc />
+    protected override void OnAttachedToVisualTree(VisualTreeAttachmentEventArgs e)
+    {
+        base.OnAttachedToVisualTree(e);
+        SetValue(PopupScrollLayout.IsInPopupProperty, e.RootVisual is PopupRoot or DialogWindow ||
+            this.GetVisualAncestors().Any(ancestor => ancestor is OverlayPopupHost or DialogLayer));
+    }
+
     private void OnThumbDragStarted(object? sender, VectorEventArgs e)
     {
         if (GetVerticalTrack(e.Source as Thumb) is not null)
@@ -51,4 +59,10 @@ public class AlderScrollViewer : ScrollViewer
     private Track? GetVerticalTrack(Thumb? thumb) =>
         thumb?.TemplatedParent is ScrollBar { Orientation: Orientation.Vertical } bar &&
         ReferenceEquals(bar.TemplatedParent, this) ? thumb.GetVisualParent() as Track : null;
+}
+
+internal sealed class PopupScrollLayout : AvaloniaObject
+{
+    public static readonly AttachedProperty<bool> IsInPopupProperty =
+        AvaloniaProperty.RegisterAttached<PopupScrollLayout, StyledElement, bool>("IsInPopup", inherits: true);
 }

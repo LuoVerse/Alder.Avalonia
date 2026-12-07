@@ -13,7 +13,9 @@ using Avalonia.Headless;
 using Avalonia.Headless.XUnit;
 using Avalonia.Input;
 using Avalonia.Layout;
+using Avalonia.Media;
 using Avalonia.Rendering.Composition;
+using Avalonia.Styling;
 using Avalonia.Threading;
 using Avalonia.VisualTree;
 using Xunit;
@@ -22,6 +24,422 @@ namespace Alder.Avalonia.Tests;
 
 public sealed class DataGridInteractions
 {
+    [AvaloniaTheory]
+    [InlineData(false)]
+    [InlineData(true)]
+    public void HeaderSearchUsesStandardInputBackgroundWhileTypingAndAfterBlur(bool dark)
+    {
+        var input = new AlderInput();
+        var grid = new AlderDataGrid
+        {
+            Height = 180, ShowFilterRow = true, RowHeight = 38,
+            ItemsSource = new[] { new FilterRow(1, "Anne", true), new FilterRow(2, "Ben", true) },
+            Columns = { TextFilterColumn() }
+        };
+        var window = new AlderTestWindow
+        {
+            Width = 490, Height = 272, RequestedThemeVariant = dark ? ThemeVariant.Dark : ThemeVariant.Light,
+            Content = new StackPanel { Children = { input, grid } }
+        };
+        AlderMotion.SetReduced(window, true);
+        window.Show();
+        try
+        {
+            Pump(window);
+            var search = grid.GetVisualDescendants().OfType<AlderSearchField>().Single();
+            var surface = FieldSurface(search);
+            var expected = ColorOf(FieldSurface(input));
+            Assert.True(search.Focus());
+            Pump(window);
+            Assert.Equal(expected, ColorOf(surface));
+
+            int backgroundChanges = 0;
+            surface.PropertyChanged += (_, change) =>
+            {
+                if (change.Property == Border.BackgroundProperty) backgroundChanges++;
+            };
+            window.KeyTextInput("A");
+            Pump(window);
+            Assert.Equal([1], DisplayedIds(grid));
+            Assert.Equal(expected, ColorOf(surface));
+            window.KeyTextInput("n");
+            Pump(window);
+            Assert.Equal("An", search.Text);
+            Assert.Equal(expected, ColorOf(surface));
+
+            Assert.True(input.Focus());
+            Pump(window);
+            Assert.Equal(expected, ColorOf(surface));
+            Assert.Equal(0, backgroundChanges);
+        }
+        finally { window.Close(); }
+
+        static Border FieldSurface(AlderInput editor) =>
+            editor.GetVisualDescendants().OfType<Border>().Single(border => border.Name == "FieldSurface");
+
+        static Color ColorOf(Border surface) =>
+            Assert.IsAssignableFrom<ISolidColorBrush>(surface.Background).Color;
+    }
+
+    [AvaloniaFact]
+    public void HeaderFilterEditorsCombineWithSortAndFollowSourceChanges()
+    {
+        var source = new ObservableCollection<FilterRow>
+        {
+            new(1, "Anne", true), new(2, "Joanne", false), new(3, "Ben 4", true), new(4, "ANNA", true),
+            new(7, "Ann Unknown", null)
+        };
+        var grid = new AlderDataGrid
+        {
+            ShowFilterRow = true, RowHeight = 38, ItemsSource = source,
+            Filters = new Dictionary<string, object?> { ["status"] = true },
+            SelectionMode = TableSelectionMode.Multiple, SelectedKeys = [2],
+            RowKeySelector = item => ((FilterRow)item).Id
+        };
+        var name = TextFilterColumn();
+        name.CanSort = true;
+        name.SortComparison = (a, b) => StringComparer.OrdinalIgnoreCase.Compare(((FilterRow)a).Name, ((FilterRow)b).Name);
+        var code = new AlderTableColumn
+        {
+            Key = "id", Header = "ID", Width = new GridLength(82), FilterKind = DataGridFilterKind.Text,
+            FilterValueSelector = row => ((FilterRow)row).Id
+        };
+        grid.Columns.AddRange([name, code, ChoiceFilterColumn()]);
+        var window = Show(grid);
+        try
+        {
+            var row = grid.GetVisualDescendants().OfType<AlderDataGridFilterRow>().Single();
+            var searches = row.GetVisualDescendants().OfType<AlderSearchField>().ToArray();
+            var search = searches.Single(editor => AutomationProperties.GetName(editor) == "Name");
+            var codeSearch = searches.Single(editor => AutomationProperties.GetName(editor) == "ID");
+            var choice = row.GetVisualDescendants().OfType<AlderSelect>().Single();
+            Assert.Equal(true, Assert.IsType<AlderDataGridFilterOption>(Assert.Single(choice.SelectedItems!)).Value);
+            Assert.Equal(3, grid.VisibleRowCount);
+            Assert.Equal([2], grid.SelectedKeys);
+
+            Assert.True(codeSearch.Focus());
+            window.KeyTextInput("4");
+            Pump(window);
+            Assert.Equal([4], DisplayedIds(grid));
+            var clear = codeSearch.GetVisualDescendants().OfType<AlderButton>()
+                .Single(button => AutomationProperties.GetName(button) == "Clear search");
+            Assert.Equal(ButtonVariant.Ghost, clear.Variant);
+            Assert.Equal(Colors.Transparent, Assert.IsAssignableFrom<ISolidColorBrush>(clear.Background).Color);
+            var clearPoint = clear.TranslatePoint(new Rect(clear.Bounds.Size).Center, window)!.Value;
+            window.MouseDown(clearPoint, MouseButton.Left);
+            window.MouseUp(clearPoint, MouseButton.Left);
+            Pump(window);
+            Assert.False(grid.Filters!.ContainsKey("id"));
+            Assert.Equal([1, 3, 4], DisplayedIds(grid));
+
+            Assert.True(search.Focus());
+            window.KeyTextInput("ann");
+            Pump(window);
+            Assert.Equal("ann", grid.Filters!["name"]);
+            Assert.Equal([1, 4], DisplayedIds(grid));
+            grid.SortDescriptor = new AlderTableSort("name", TableSortDirection.Ascending);
+            Assert.Equal([4, 1], DisplayedIds(grid));
+
+            source.Add(new FilterRow(5, "Annette", false));
+            source.Add(new FilterRow(6, "Annie", true));
+            Pump(window);
+            Assert.Equal([4, 1, 6], DisplayedIds(grid));
+
+            choice.SelectedItems!.Add(choice.ItemsView[1]);
+            Pump(window);
+            Assert.Equal([true, false], Assert.IsAssignableFrom<IReadOnlyList<object?>>(grid.Filters!["status"]));
+            Assert.Equal([4, 1, 5, 6, 2], DisplayedIds(grid));
+
+            choice.SelectedItems!.Remove(choice.ItemsView[0]);
+            Pump(window);
+            Assert.Equal(false, Assert.Single(Assert.IsAssignableFrom<IReadOnlyList<object?>>(grid.Filters!["status"])));
+            Assert.Equal([5, 2], DisplayedIds(grid));
+
+            choice.SelectedItems!.Add(choice.ItemsView[2]);
+            Pump(window);
+            Assert.Equal([7, 5, 2], DisplayedIds(grid));
+
+            grid.ClearFilters();
+            Assert.False(grid.HasActiveFilters);
+            Assert.Equal("", search.Text);
+            Assert.Empty(choice.SelectedItems!);
+            Assert.Equal(7, grid.VisibleRowCount);
+            Assert.Equal([2], grid.SelectedKeys);
+            Assert.Equal(7, source.Count);
+        }
+        finally { window.Close(); }
+    }
+
+    [AvaloniaFact]
+    public void HeaderFilterKeepsFocusAndKeyedSelectionDuringLargeRefresh()
+    {
+        var source = new ObservableCollection<FilterRow>(Enumerable.Range(1, 2048)
+            .Select(id => new FilterRow(id, id == 2 ? "Match" : $"Member {id}", true)));
+        var grid = new AlderDataGrid
+        {
+            ShowFilterRow = true, RowHeight = 38, ItemsSource = source,
+            RowKeySelector = row => ((FilterRow)row).Id,
+            SelectionMode = TableSelectionMode.Single, SelectedKeys = [2],
+            Columns = { TextFilterColumn() }
+        };
+        var window = Show(grid);
+        try
+        {
+            Assert.Contains("fixed-rows", View(grid).Classes);
+            var search = grid.GetVisualDescendants().OfType<AlderSearchField>().Single();
+            Assert.True(search.Focus());
+            window.KeyTextInput("mat");
+            Pump(window);
+            Assert.True(search.IsFocused);
+            Assert.Equal([2], DisplayedIds(grid));
+            Assert.Equal(0, View(grid).SelectedIndex);
+
+            source.Add(new FilterRow(2049, "Match 2", true));
+            Pump(window);
+            Assert.Equal([2, 2049], DisplayedIds(grid));
+
+            Press(window, PhysicalKey.Escape);
+            Assert.True(search.IsFocused);
+            Assert.Equal(source.Count, grid.VisibleRowCount);
+            Assert.Equal([2], grid.SelectedKeys);
+            Assert.Equal(1, View(grid).SelectedIndex);
+        }
+        finally { window.Close(); }
+    }
+
+    [AvaloniaFact]
+    public void ExternalHeaderFiltersNotifyOnceAndAcceptReplacementResults()
+    {
+        var source = new[] { new FilterRow(1, "Anne", true), new FilterRow(2, "Ben", false) };
+        var grid = new AlderDataGrid { ShowFilterRow = true, FilterMode = DataGridFilterMode.External, ItemsSource = source };
+        var name = TextFilterColumn();
+        name.FilterValueSelector = null;
+        var actions = ChoiceFilterColumn();
+        actions.Key = "actions";
+        actions.IsActionColumn = true;
+        grid.Columns.AddRange([name, ChoiceFilterColumn(), actions]);
+        var restoredFilters = new Dictionary<string, object?> { ["actions"] = new object?[] { false } };
+        grid.Filters = restoredFilters;
+        Assert.False(grid.HasActiveFilters);
+        var snapshots = new List<IReadOnlyDictionary<string, object?>>();
+        grid.FilterChangedCommand = new CallbackCommand(value => snapshots.Add(Assert.IsAssignableFrom<IReadOnlyDictionary<string, object?>>(value)));
+        var window = Show(grid);
+        try
+        {
+            var search = grid.GetVisualDescendants().OfType<AlderSearchField>().Single();
+            Assert.True(search.Focus());
+            window.KeyTextInput("Ben");
+            Pump(window);
+            Assert.Same(grid.Filters, Assert.Single(snapshots));
+            Assert.Equal("Ben", snapshots[0]["name"]);
+            Assert.False(snapshots[0].ContainsKey("actions"));
+            Assert.True(restoredFilters.ContainsKey("actions"));
+            Assert.Equal([1, 2], DisplayedIds(grid));
+
+            var choice = grid.GetVisualDescendants().OfType<AlderSelect>().Single();
+            choice.SelectedItems!.Add(choice.ItemsView[1]);
+            Pump(window);
+            Assert.Equal(false, Assert.Single(Assert.IsAssignableFrom<IReadOnlyList<object?>>(snapshots[1]["status"])));
+            Assert.Equal([1, 2], DisplayedIds(grid));
+            choice.SelectedItems!.Add(choice.ItemsView[0]);
+            Pump(window);
+            Assert.Equal(2, Assert.IsAssignableFrom<IReadOnlyList<object?>>(snapshots[2]["status"]).Count);
+            Assert.Single(Assert.IsAssignableFrom<IReadOnlyList<object?>>(snapshots[1]["status"]));
+
+            grid.ItemsSource = source[1..];
+            Assert.Equal([2], DisplayedIds(grid));
+            Assert.Equal("Ben", search.Text);
+            grid.ClearFilters();
+            Assert.Equal(4, snapshots.Count);
+            Assert.Empty(snapshots[3]);
+            Assert.Equal("Ben", snapshots[0]["name"]);
+            Assert.Empty(search.Text!);
+        }
+        finally { window.Close(); }
+    }
+
+    [AvaloniaTheory]
+    [InlineData(DataGridFilterKind.Text)]
+    [InlineData(DataGridFilterKind.Choice)]
+    public void ActionColumnKeepsItsPinnedCellAndButtonWithoutFilterEditor(DataGridFilterKind filterKind)
+    {
+        var source = new[] { new FilterRow(1, "Anne", true) };
+        object? executedFor = null;
+        var action = new CallbackCommand(value => executedFor = value);
+        var actions = new AlderTableColumn
+        {
+            Key = "actions", Header = "Actions", Width = new GridLength(82), IsActionColumn = true,
+            Pin = TableColumnPin.End, FilterKind = filterKind,
+            FilterValueSelector = row => ((FilterRow)row).Name,
+            FilterOptions = [new("missing", "Missing")],
+            CellTemplate = new FuncDataTemplate<FilterRow>((row, _) =>
+                new AlderButton { Content = "Edit", Command = action, CommandParameter = row })
+        };
+        var grid = new AlderDataGrid
+        {
+            ShowFilterRow = true, RowHeight = 38, ItemsSource = source,
+            Filters = new Dictionary<string, object?> { ["actions"] = "missing" },
+            Columns = { TextFilterColumn(), Column("Notes", 505), actions }
+        };
+        var window = Show(grid);
+        try
+        {
+            Assert.False(grid.HasActiveFilters);
+            Assert.Equal([1], DisplayedIds(grid));
+            var filterRow = grid.GetVisualDescendants().OfType<AlderDataGridFilterRow>().Single();
+            var actionSlot = Assert.IsType<Border>(filterRow.Children[2]);
+            Assert.Null(actionSlot.Child);
+            Assert.False(actionSlot.IsHitTestVisible);
+            grid.GridScroll!.Offset = new Vector(126, 0);
+            Pump(window);
+            var heading = Header(View(grid), actions);
+            Assert.Equal(Position(heading, grid).X, Position(actionSlot, grid).X, 1);
+            Assert.Equal(heading.Bounds.Width, actionSlot.Bounds.Width, 1);
+
+            var button = grid.GetVisualDescendants().OfType<AlderButton>().Single(item => item.Command == action);
+            var point = button.TranslatePoint(new Rect(button.Bounds.Size).Center, window)!.Value;
+            window.MouseDown(point, MouseButton.Left);
+            window.MouseUp(point, MouseButton.Left);
+            Pump(window);
+            Assert.Same(source[0], executedFor);
+        }
+        finally { window.Close(); }
+    }
+
+    [AvaloniaTheory]
+    [InlineData(DataGridFilterMode.Local)]
+    [InlineData(DataGridFilterMode.External)]
+    public void MarkingFilteredColumnAsActionDropsItsConditionOnce(DataGridFilterMode mode)
+    {
+        var status = ChoiceFilterColumn();
+        var grid = new AlderDataGrid
+        {
+            ShowFilterRow = true, RowHeight = 38, FilterMode = mode,
+            ItemsSource = new[] { new FilterRow(1, "Anne", true), new FilterRow(2, "Anne", false), new FilterRow(3, "Ben", true) },
+            Filters = new Dictionary<string, object?> { ["name"] = "Anne", ["status"] = new object?[] { false } },
+            Columns = { TextFilterColumn(), status }
+        };
+        var snapshots = new List<IReadOnlyDictionary<string, object?>>();
+        grid.FilterChangedCommand = new CallbackCommand(value => snapshots.Add(Assert.IsAssignableFrom<IReadOnlyDictionary<string, object?>>(value)));
+        var window = Show(grid);
+        try
+        {
+            Assert.Equal(mode == DataGridFilterMode.Local ? [2] : new[] { 1, 2, 3 }, DisplayedIds(grid));
+            var row = grid.GetVisualDescendants().OfType<AlderDataGridFilterRow>().Single();
+            Assert.Single(row.GetVisualDescendants().OfType<AlderSelect>());
+            status.IsActionColumn = true;
+            Pump(window);
+
+            Assert.Empty(row.GetVisualDescendants().OfType<AlderSelect>());
+            Assert.Equal(mode == DataGridFilterMode.Local ? [1, 2] : new[] { 1, 2, 3 }, DisplayedIds(grid));
+            Assert.True(grid.HasActiveFilters);
+            var snapshot = Assert.Single(snapshots);
+            Assert.Same(grid.Filters, snapshot);
+            Assert.Equal("Anne", snapshot["name"]);
+            Assert.False(snapshot.ContainsKey("status"));
+
+            status.IsActionColumn = false;
+            Pump(window);
+            Assert.Empty(row.GetVisualDescendants().OfType<AlderSelect>().Single().SelectedItems!);
+            Assert.Single(snapshots);
+        }
+        finally { window.Close(); }
+    }
+
+    [AvaloniaFact]
+    public void HeaderFilterRowTracksPinnedWidthsAndStaysInteractiveWithNoRows()
+    {
+        var name = TextFilterColumn();
+        name.Pin = TableColumnPin.Start;
+        var status = ChoiceFilterColumn();
+        status.Pin = TableColumnPin.End;
+        var center = Column("Notes", 505);
+        var grid = new AlderDataGrid
+        {
+            ShowFilterRow = true, HeadingHeight = 46, CanResizeColumns = true,
+            ItemsSource = new[] { new FilterRow(1, "Anne", true) },
+            Columns = { name, center, status }
+        };
+        var window = Show(grid);
+        try
+        {
+            var row = grid.GetVisualDescendants().OfType<AlderDataGridFilterRow>().Single();
+            var search = row.GetVisualDescendants().OfType<AlderSearchField>().Single();
+            var select = row.GetVisualDescendants().OfType<AlderSelect>().Single();
+            grid.GridScroll!.Offset = new Vector(126, 0);
+            Pump(window);
+            AssertFilterSlots();
+            name.Width = new GridLength(150);
+            Pump(window);
+            AssertFilterSlots();
+
+            Assert.True(search.Focus());
+            window.KeyTextInput("missing");
+            Pump(window);
+            Assert.Equal(0, grid.VisibleRowCount);
+            var empty = grid.GetVisualDescendants().OfType<Border>().Single(item => item.Name == "EmptyState");
+            Assert.True(Position(row, grid).Y + row.Bounds.Height <= Position(empty, grid).Y);
+            var trigger = select.GetVisualDescendants().OfType<Button>().Single(item => item.Name == "PART_Trigger");
+            var point = trigger.TranslatePoint(new Rect(trigger.Bounds.Size).Center, window)!.Value;
+            window.MouseDown(point, MouseButton.Left);
+            window.MouseUp(point, MouseButton.Left);
+            Pump(window);
+            Assert.True(select.IsDropDownOpen);
+            var picker = window.GetVisualDescendants().OfType<PickerList>().Single();
+            var checks = picker.GetVisualDescendants().OfType<AlderCheckBox>().ToArray();
+            Assert.Equal(3, checks.Length);
+            Assert.All(checks, check => Assert.False(check.IsChecked));
+            var checkboxPoint = checks[0].TranslatePoint(new Rect(checks[0].Bounds.Size).Center, window)!.Value;
+            window.MouseDown(checkboxPoint, MouseButton.Left);
+            window.MouseUp(checkboxPoint, MouseButton.Left);
+            Pump(window);
+            Assert.True(checks[0].IsChecked);
+            Press(window, PhysicalKey.End);
+            Press(window, PhysicalKey.Space);
+            Assert.True(checks[2].IsChecked);
+            Assert.True(select.IsDropDownOpen);
+            Assert.Equal("2 selected", select.SelectionText);
+            Assert.Equal(2, Assert.IsAssignableFrom<IReadOnlyList<object?>>(grid.Filters!["status"]).Count);
+            Press(window, PhysicalKey.Escape);
+            Assert.False(select.IsDropDownOpen);
+
+            grid.ShowColumnHeaders = false;
+            Pump(window);
+            Assert.False(row.IsVisible);
+
+            void AssertFilterSlots()
+            {
+                var native = View(grid);
+                foreach (var (index, column) in grid.Columns.Index())
+                {
+                    var heading = Header(native, column);
+                    var slot = row.Children[index];
+                    Assert.Equal(Position(heading, grid).X, Position(slot, grid).X, 1);
+                    Assert.Equal(heading.Bounds.Width, slot.Bounds.Width, 1);
+                }
+            }
+        }
+        finally { window.Close(); }
+    }
+
+    private sealed record FilterRow(int Id, string Name, bool? Active);
+
+    private static AlderTableColumn TextFilterColumn() => new()
+    {
+        Header = "Name", Key = "name", Width = new GridLength(132), FilterKind = DataGridFilterKind.Text,
+        FilterValueSelector = row => ((FilterRow)row).Name, Binding = CompiledBinding.Create((FilterRow row) => row.Name)
+    };
+
+    private static AlderTableColumn ChoiceFilterColumn() => new()
+    {
+        Header = "Status", Key = "status", Width = new GridLength(112), FilterKind = DataGridFilterKind.Choice,
+        FilterValueSelector = row => ((FilterRow)row).Active,
+        FilterOptions = [new(true, "Active"), new(false, "Inactive"), new(null, "Unknown")]
+    };
+
+    private static int[] DisplayedIds(AlderDataGrid grid) =>
+        View(grid).ItemsSource!.Cast<FilterRow>().Select(row => row.Id).ToArray();
+
     [AvaloniaTheory]
     [InlineData(false)]
     [InlineData(true)]

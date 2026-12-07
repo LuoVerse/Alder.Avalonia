@@ -42,7 +42,7 @@ public sealed partial class AlderDataGrid
         }, DispatcherPriority.Background);
     }
 
-    private protected override bool CanAppendRows => pendingDrop is null;
+    private protected override bool CanAppendRows => pendingDrop is null && (FilterMode == DataGridFilterMode.External || !HasActiveFilters);
 
     private protected override void OnVisibleRowsChanging(IReadOnlyList<object> nextRows)
     {

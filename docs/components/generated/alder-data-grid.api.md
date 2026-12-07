@@ -47,12 +47,16 @@ Defaults and binding modes come from Avalonia registration, before theme or styl
 | `EmptyContent` | `object?` | Read/write | `null` | `OneWay` | The placeholder content shown when no rows are available. |
 | `EmptyContentTemplate` | `IDataTemplate?` | Read/write | `null` | `OneWay` | The data template used to present the empty content. The value supplied to `EmptyContent`. / 模板的数据类型与传给 `EmptyContent` 的对象一致。 |
 | `ExpandedKeys` | `IReadOnlyCollection<object>?` | Read/write | `null` | `TwoWay` | The keys of rows whose children should be visible. |
+| `FilterChangedCommand` | `ICommand?` | Read/write | `null` | `OneWay` | Receives a filter snapshot when the grid edits or clears a filter condition. Command argument / 命令参数 `IReadOnlyDictionary<string, object?>`. |
+| `FilterMode` | [`DataGridFilterMode`](../enums.md#datagridfiltermode) | Read/write | `Local` | `OneWay` | Determines whether filters are applied locally or handled by the caller. Values / 取值 `Local`, `External`. |
+| `Filters` | `IReadOnlyDictionary<string, object?>?` | Read/write | `null` | `TwoWay` | The current filter snapshot keyed by column key. Text filters use strings and choice filters use read-only lists of values. |
 | `FontFamily` | `FontFamily` | Read/write | — | `OneWay` | — |
 | `FontSize` | `double` | Read/write | `12` | `OneWay` | — |
 | `FontWeight` | `FontWeight` | Read/write | `Normal` | `OneWay` | Values / 取值 `Thin`, `ExtraLight`, `UltraLight`, `Light`, `SemiLight`, `Normal`, `Regular`, `Medium`, `DemiBold`, `SemiBold`, `Bold`, `ExtraBold`, `UltraBold`, `Black`, `Heavy`, `Solid`, `ExtraBlack`, `UltraBlack`. |
 | `Footer` | `object?` | Read/write | `null` | `OneWay` | The optional content displayed in the footer. |
 | `FooterTemplate` | `IDataTemplate?` | Read/write | `null` | `OneWay` | The data template used to present the footer. The value supplied to `Footer`. / 模板的数据类型与传给 `Footer` 的对象一致。 |
 | `Foreground` | `IBrush?` | Read/write | — | `OneWay` | — |
+| `HasActiveFilters` | `bool` | Read-only | — | — | Whether any configured column currently has an active filter. |
 | `HasMoreItems` | `bool` | Read/write | `false` | `OneWay` | Whether another page of rows can be requested. |
 | `HeadingHeight` | `double` | Read/write | `36` | `OneWay` | The height of the grid's heading row in device-independent pixels. |
 | `IsLoading` | `bool` | Read/write | `false` | `OneWay` | Whether the table is waiting for rows to load. |
@@ -67,6 +71,7 @@ Defaults and binding modes come from Avalonia registration, before theme or styl
 | `SelectedKeys` | `IReadOnlyCollection<object>?` | Read/write | `null` | `TwoWay` | The row keys in the current selection. The property binds two-way by default. |
 | `SelectionMode` | [`TableSelectionMode`](../enums.md#tableselectionmode) | Read/write | `None` | `OneWay` | Whether the table permits no selection, one selection, or multiple selected rows. Values / 取值 `None`, `Single`, `Multiple`. |
 | `ShowColumnHeaders` | `bool` | Read/write | `true` | `OneWay` | Whether to display the column header row above the table's data. |
+| `ShowFilterRow` | `bool` | Read/write | `false` | `OneWay` | Shows filter editors in a row immediately beneath the column headings. |
 | `ShowSelectionCheckboxes` | `bool` | Read/write | `false` | `OneWay` | Whether rows display a selection checkbox. |
 | `SortChangedCommand` | `ICommand?` | Read/write | `null` | `OneWay` | The command notified when the sort descriptor changes through the table. Command argument / 命令参数 [`AlderTableSort`](alder-table-sort.api.md). |
 | `SortDescriptor` | [`AlderTableSort?`](alder-table-sort.api.md) | Read/write | `null` | `TwoWay` | The current column key and direction, or null when no sort is active. |
@@ -80,7 +85,7 @@ Defaults and binding modes come from Avalonia registration, before theme or styl
 
 Theme source / 主题源码 · [AlderTheme.axaml](../../../src/Alder.Avalonia/Themes/AlderTheme.axaml) · [Tables.axaml](../../../src/Alder.Avalonia/Themes/Tables.axaml)
 
-Implementation / 控件实现 · [AlderDataGrid.cs](../../../src/Alder.Avalonia/Controls/DataDisplay/AlderDataGrid.cs) · [AlderDataGridDragPreview.cs](../../../src/Alder.Avalonia/Controls/DataDisplay/AlderDataGridDragPreview.cs) · [AlderDataGridReorder.cs](../../../src/Alder.Avalonia/Controls/DataDisplay/AlderDataGridReorder.cs) · [AlderDataGridReorderMotion.cs](../../../src/Alder.Avalonia/Controls/DataDisplay/AlderDataGridReorderMotion.cs)
+Implementation / 控件实现 · [AlderDataGrid.cs](../../../src/Alder.Avalonia/Controls/DataDisplay/AlderDataGrid.cs) · [AlderDataGridDragPreview.cs](../../../src/Alder.Avalonia/Controls/DataDisplay/AlderDataGridDragPreview.cs) · [AlderDataGridFiltering.cs](../../../src/Alder.Avalonia/Controls/DataDisplay/AlderDataGridFiltering.cs) · [AlderDataGridReorder.cs](../../../src/Alder.Avalonia/Controls/DataDisplay/AlderDataGridReorder.cs) · [AlderDataGridReorderMotion.cs](../../../src/Alder.Avalonia/Controls/DataDisplay/AlderDataGridReorderMotion.cs)
 
 The declarations below are theme inputs. Selectors identify variants, states, or template parts. Light and Dark show resolvable resource literals. / 下表为主题声明，选择器对应变体、交互状态或模板部件，深浅主题列给出可追溯的资源值。
 
@@ -102,5 +107,12 @@ The declarations below are theme inputs. Selectors identify variants, states, or
 | [Tables.axaml](../../../src/Alder.Avalonia/Themes/Tables.axaml) | `BasedOn {x:Type alder:AlderTable}` → `^[Variant=Secondary]` | `CornerRadius` | `0` | — | — |
 | [Tables.axaml](../../../src/Alder.Avalonia/Themes/Tables.axaml) | `BasedOn {x:Type alder:AlderTable}` → `^[Variant=Secondary] /template/ Border#EmptyState` | `Background` | `Transparent` | — | — |
 | [Tables.axaml](../../../src/Alder.Avalonia/Themes/Tables.axaml) | `^ /template/ Border#EmptyState` | `Background` | `Transparent` | — | — |
+| [Tables.axaml](../../../src/Alder.Avalonia/Themes/Tables.axaml) | `^[ShowFilterRow=True][ShowColumnHeaders=True] /template/ Border#EmptyState` | `Margin` | `{CompiledBinding FilterHeaderMargin, RelativeSource={RelativeSource TemplatedParent}}` | — | — |
 
 [Render a version-matched preview / 按实际版本构建预览](../appearance.md)
+
+## Declared methods and constructors / 声明的方法与构造器
+
+| Signature / 签名 | Notes / 说明 |
+| --- | --- |
+| `void ClearFilters()` | Clears all column filters and notifies the filter change command when the snapshot changes. |

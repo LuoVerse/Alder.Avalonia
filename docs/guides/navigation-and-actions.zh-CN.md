@@ -185,6 +185,8 @@ static async Task<bool> ConfirmAsync(Control owner)
 
 `IsOpen` 默认双向绑定。方向键在可用操作间循环，Enter 或空格执行当前操作，Esc 关闭浮层。点击高亮仅用于当次反馈。当前工具等业务状态由视图模型保存。
 
+鼠标停在中心按钮上时，按钮保持默认底色。扇形菜单项悬停时会着色并抬升，点击时短暂显示确认底色。描边用于提示键盘焦点。减少动态效果时，扇形菜单项保留悬停着色并取消抬升。
+
 ```xml
 <a:AlderRadialMenu OpenDuration="0:0:0.8" OpenLabel="工具" CloseLabel="收起">
   <a:AlderRadialMenuItem Content="画笔" Command="{CompiledBinding UseBrush}" />

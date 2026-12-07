@@ -65,6 +65,7 @@ internal sealed class GalleryLocalization
         "EmojiToneDefault", "EmojiToneLight", "EmojiToneMediumLight", "EmojiToneMedium", "EmojiToneMediumDark", "EmojiToneDark",
         "EmojiSmileys", "EmojiPeople", "EmojiAnimals", "EmojiFood", "EmojiActivities", "EmojiTravel", "EmojiObjects", "EmojiSymbols", "EmojiFlags",
         "TableEmpty", "TableSelectAll", "TableSelectRow", "TableResizeColumn", "TableExpandRow", "TableCollapseRow", "DataGridDragRow",
+        "DataGridFilterAll", "DataGridFilterSearch", "DataGridFilterSelectedCount",
         "KanbanMove", "MapZoomIn", "MapZoomOut", "MapResetBearing", "MapLocate", "MapFullScreen", "MapExitFullScreen", "MapClosePopup",
         "ColorArea", "ColorHue", "ColorSaturation", "ColorLightness", "ColorBrightness", "ColorAlpha",
         "ColorRed", "ColorGreen", "ColorBlue", "ColorValue", "ColorInvalid", "ColorApply", "ColorChoose",

@@ -46,6 +46,12 @@ Set `AlderTableColumn.Width="Auto"` in `AlderTable` and `AlderDataGrid` to fit t
 
 Set `RowHeight` when the rows have a consistent height so the scrollable table can reuse row containers in place. Use `AlderPagination.CurrentPage` as the page index for the table's data. The default active page uses accent text and fill, and the other page numbers use a neutral hover fill. [Pagination appearance](components/generated/alder-pagination.api.md#appearance-and-motion--外观与动效)
 
+## DataGrid header filters and Radial Menu feedback in the current source
+
+Set `ShowFilterRow="True"` to enable column-specific filters in `AlderDataGrid`. Use `FilterKind` for text or checkbox filters and `IsActionColumn="True"` for columns that hold row actions. [Header filters](guides/data-controls.md#header-filters)
+
+The Radial Menu center button keeps its resting color under the pointer. Sectors highlight on hover, tint during click confirmation, and show an outline for keyboard focus. [Radial Menu](guides/navigation-and-actions.md#radial-menu)
+
 ## Notifications in the current source
 
 Bind the inbox to observable `AlderNotificationItem` records. Use `AlderWindowNotification.Show` for owner-scoped, manually managed messages and pass custom content for actions or progress. Each new notification slides in from its anchor as the visible stack makes room. Set the per-position capacity with `AlderWindow.WindowNotification.MaxCount` or `AlderWindowNotification.SetMaxCount`. At capacity the oldest message exits while the new one enters. [Notification integration](guides/feedback.md#notification-center-and-window-notifications)

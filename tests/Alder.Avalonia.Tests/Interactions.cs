@@ -737,10 +737,16 @@ public class Interactions
 
         editor.SetCurrentValue(TextBox.TextProperty, "xyz");
         Dispatcher.UIThread.RunJobs();
-        Assert.False(combo.IsDropDownOpen);
+        Assert.True(combo.IsDropDownOpen);
+        Assert.Contains(window.GetVisualDescendants().OfType<TextBlock>(),
+            text => text.IsEffectivelyVisible && text.Text == combo.EmptyText);
         Assert.True(editor.IsFocused);
         Assert.Equal("xyz", combo.Text);
         Assert.Equal(0, combo.SelectedIndex);
+        bool enterReachedHost = false;
+        window.KeyDown += (_, e) => enterReachedHost |= e.Key == Key.Enter;
+        Press(window, PhysicalKey.Enter);
+        Assert.True(enterReachedHost);
 
         editor.SetCurrentValue(TextBox.TextProperty, "be");
         Dispatcher.UIThread.RunJobs();
@@ -756,6 +762,155 @@ public class Interactions
         Assert.Equal(-1, combo.SelectedIndex);
         window.Close();
     }
+
+    [AvaloniaTheory]
+    [InlineData(nameof(AlderAutocomplete))]
+    [InlineData(nameof(AlderSelect))]
+    [InlineData(nameof(AlderInlineSelect))]
+    [InlineData(nameof(AlderCellSelect))]
+    [InlineData(nameof(AlderNativeSelect))]
+    [InlineData(nameof(AlderComboBox))]
+    [InlineData(nameof(AlderModelSelector))]
+    public void SearchingNearWindowEdgeKeepsThePopupAndInputAnchored(string pickerType)
+    {
+        string[] options = ["Alpha", "Alpine", .. Enumerable.Range(1, 16).Select(index => $"Item {index}")];
+        AlderPicker? picker = pickerType switch
+        {
+            nameof(AlderAutocomplete) => new AlderAutocomplete(),
+            nameof(AlderSelect) => new AlderSelect { IsSearchEnabled = true },
+            nameof(AlderInlineSelect) => new AlderInlineSelect { IsSearchEnabled = true },
+            nameof(AlderCellSelect) => new AlderCellSelect { IsSearchEnabled = true },
+            nameof(AlderNativeSelect) => new AlderNativeSelect { IsSearchEnabled = true },
+            nameof(AlderComboBox) => new AlderComboBox(),
+            _ => null
+        };
+        Control control = picker ?? (Control)new AlderModelSelector { ShowSearch = true, ItemsSource = options };
+        control.VerticalAlignment = VerticalAlignment.Top;
+        control.Width = 240;
+        var host = new Border { Margin = new Thickness(24, 260, 24, 0), Child = control };
+        var window = new AlderTestWindow { Width = 540, Height = 440, Content = host };
+        AlderMotion.SetReduced(window, true);
+        window.Show();
+        try
+        {
+            Pump();
+            picker ??= control.GetVisualDescendants().OfType<AlderSelect>().Single();
+            picker.ItemsSource = options;
+            picker.MaxDropDownHeight = 280;
+            picker.IsDropDownOpen = true;
+            Pump();
+            var popup = PopupSurface(window);
+            var input = picker is AlderComboBox
+                ? picker.GetVisualDescendants().OfType<AlderInput>().Single(editor => editor.Name == "PART_Editor")
+                : popup.GetVisualDescendants().OfType<AlderSearchField>().Single();
+            Assert.True(input.Focus());
+            Pump();
+            var list = popup.GetVisualDescendants().OfType<PickerList>().Single();
+            var popupStart = popup.TranslatePoint(default, window)!.Value.Y;
+            var inputStart = input.TranslatePoint(default, window)!.Value.Y;
+            Assert.Equal(options.Length, list.ItemCount);
+
+            SetQuery("al", 2);
+            SetQuery("alpha", 1);
+            SetQuery("missing", 0);
+            SetQuery("", options.Length);
+
+            host.Margin = new Thickness(24, 20, 24, 0);
+            picker.Width = 200;
+            Pump();
+            Assert.True(picker.IsDropDownOpen);
+            popupStart = popup.TranslatePoint(default, window)!.Value.Y;
+            inputStart = input.TranslatePoint(default, window)!.Value.Y;
+            var field = picker.GetVisualDescendants().OfType<Control>().Single(part => part.Name == "PART_Field");
+            Assert.True(popupStart >= field.TranslatePoint(new Point(0, field.Bounds.Height), window)!.Value.Y);
+            SetQuery("alpha", 1);
+
+            void SetQuery(string query, int count)
+            {
+                input.SetCurrentValue(TextBox.TextProperty, query);
+                Pump();
+                Assert.Same(popup, PopupSurface(window));
+                Assert.True(picker.IsDropDownOpen);
+                Assert.Same(input, window.FocusManager?.GetFocusedElement());
+                Assert.Equal(count, list.ItemCount);
+                Assert.InRange(Math.Abs(popupStart - popup.TranslatePoint(default, window)!.Value.Y), 0, 1);
+                Assert.InRange(Math.Abs(inputStart - input.TranslatePoint(default, window)!.Value.Y), 0, 1);
+            }
+        }
+        finally { window.Close(); }
+
+        void Pump()
+        {
+            for (int frame = 0; frame < 3; frame++)
+            {
+                Dispatcher.UIThread.RunJobs();
+                window.UpdateLayout();
+                AvaloniaHeadlessPlatform.ForceRenderTimerTick(1);
+            }
+        }
+    }
+
+    [AvaloniaTheory]
+    [InlineData(false)]
+    [InlineData(true)]
+    public void ComboBoxKeepsTheSamePopupAcrossExternalSearchUpdates(bool initiallyEmpty)
+    {
+        var combo = new AlderComboBox
+        {
+            ItemsSource = initiallyEmpty ? Array.Empty<string>() : ["Alpha", "Beta"],
+            IsExternallyFiltered = true, VerticalAlignment = VerticalAlignment.Top
+        };
+        AlderMotion.SetReduced(combo, true);
+        var window = new AlderTestWindow { Width = 420, Height = 300, Content = combo };
+        window.Show();
+        try
+        {
+            var editor = combo.GetVisualDescendants().OfType<AlderInput>().Single(input => input.Name == "PART_Editor");
+            Assert.True(editor.Focus());
+            Pump();
+            Assert.Equal(!initiallyEmpty, combo.IsDropDownOpen);
+
+            window.KeyTextInput("be");
+            Pump();
+            var popup = PopupSurface(window);
+            var list = popup.GetVisualDescendants().OfType<ListBox>().Single();
+            combo.ItemsSource = Array.Empty<string>();
+            Pump();
+            AssertSamePopup(0);
+
+            combo.IsLoading = true;
+            Pump();
+            AssertSamePopup(0);
+
+            combo.ItemsSource = new[] { "Beta" };
+            combo.IsLoading = false;
+            Pump();
+            AssertSamePopup(1);
+            Press(window, PhysicalKey.Escape);
+            Pump();
+            Assert.False(combo.IsDropDownOpen);
+
+            void AssertSamePopup(int count)
+            {
+                Assert.True(combo.IsDropDownOpen);
+                Assert.Same(popup, PopupSurface(window));
+                Assert.Same(editor, window.FocusManager?.GetFocusedElement());
+                Assert.Equal(count, list.ItemCount);
+            }
+        }
+        finally { window.Close(); }
+
+        void Pump()
+        {
+            Dispatcher.UIThread.RunJobs();
+            window.UpdateLayout();
+            AvaloniaHeadlessPlatform.ForceRenderTimerTick(1);
+            Dispatcher.UIThread.RunJobs();
+        }
+    }
+
+    private static Control PopupSurface(Window window) =>
+        window.GetVisualDescendants().OfType<Control>().Single(control => control.Name == "AlderPopoverSurface");
 
     [AvaloniaFact]
     public void ComboBoxMultipleSelectionKeepsFocusAndDisplaysSelectedValuesBelowTheInput()

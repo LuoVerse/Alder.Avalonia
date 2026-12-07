@@ -78,7 +78,7 @@
               <Border Name="SurfaceChrome" Padding="6" CornerRadius="16" Background="{DynamicResource AlderSurface}"
                       alder:DataDisplaySurface.UsesBackdropTint="False"
                       BorderBrush="{DynamicResource AlderBorder}" BorderThickness="1" BoxShadow="{DynamicResource AlderToolbarShadow}">
-                <Grid RowDefinitions="Auto,Auto">
+                <Grid RowDefinitions="Auto,*">
                   <alder:AlderTextBlock Name="ContentsHeading" Text="{TemplateBinding Header}" IsVisible="{TemplateBinding Header, Converter={x:Static conv:StringConverters.IsNotNullOrEmpty}}"
                              Margin="8,7,8,4" FontSize="11" FontWeight="SemiBold" Foreground="{DynamicResource AlderMuted}" />
                   <alder:AlderListBox Name="PART_List" Grid.Row="1" MaxHeight="330" Background="Transparent" BorderThickness="0" Padding="0"

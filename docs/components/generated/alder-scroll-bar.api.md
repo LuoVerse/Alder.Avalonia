@@ -70,6 +70,8 @@ The declarations below are theme inputs. Selectors identify variants, states, or
 | [Tables.axaml](../../../src/Alder.Avalonia/Themes/Tables.axaml) | `BasedOn AlderDataGridScrollBarTheme` → `^:vertical /template/ :is(Thumb)#PART_Thumb` | `MinHeight` | `26` | — | — |
 | [Tables.axaml](../../../src/Alder.Avalonia/Themes/Tables.axaml) | `^:horizontal` | `Height` | `10` | — | — |
 | [Tables.axaml](../../../src/Alder.Avalonia/Themes/Tables.axaml) | `^:vertical` | `Width` | `10` | — | — |
+| [Tables.axaml](../../../src/Alder.Avalonia/Themes/Tables.axaml) | `^:horizontal[(alder\|PopupScrollLayout.IsInPopup)=True] /template/ :is(Thumb)#PART_Thumb` | `Padding` | `2,3` | — | — |
+| [Tables.axaml](../../../src/Alder.Avalonia/Themes/Tables.axaml) | `^:vertical[(alder\|PopupScrollLayout.IsInPopup)=True] /template/ :is(Thumb)#PART_Thumb` | `Padding` | `3,2` | — | — |
 | [Tables.axaml](../../../src/Alder.Avalonia/Themes/Tables.axaml) | `^[Tag=scroll-focus] /template/ :is(Thumb)#PART_Thumb` | `Background` | `{DynamicResource AlderDataGridScrollThumbActive}` | `#4D18181B` | `#4DFCFCFC` |
 
 [Render a version-matched preview / 按实际版本构建预览](../appearance.md)

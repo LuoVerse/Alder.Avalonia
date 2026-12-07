@@ -1,6 +1,6 @@
 # Theme sources / 主题源码
 
-<!-- Appearance sources SHA-256: fcb0d74c9c2162aa31d8d38ac473cd73deee75cbf66800518a280406b5bbb255 -->
+<!-- Appearance sources SHA-256: ff976d3e94ed2961da2f35687fdee60c970947d30d0e6e23f50f32ee4d1b2d63 -->
 
 Start with [AlderTheme.axaml](../../src/Alder.Avalonia/Themes/AlderTheme.axaml). Each link opens the same AXAML included in the offline archive. / 从入口字典开始查找；下列文件随版本离线包一同提供。
 

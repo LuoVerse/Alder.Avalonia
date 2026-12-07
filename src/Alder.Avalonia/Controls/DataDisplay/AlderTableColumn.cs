@@ -28,7 +28,7 @@ public sealed record AlderTableSort(string ColumnKey, TableSortDirection Directi
 
 /// <summary>A typed-binding column with an optional sort key and local comparison.</summary>
 /// <remarks>Auto width fits the header and measured row content. The requested Width stays Auto while ActualWidth describes the layout.</remarks>
-public sealed class AlderTableColumn : TableViewColumn
+public sealed partial class AlderTableColumn : TableViewColumn
 {
     static AlderTableColumn() =>
         HorizontalContentAlignmentProperty.OverrideDefaultValue<AlderTableColumn>(global::Avalonia.Layout.HorizontalAlignment.Center);
@@ -87,6 +87,21 @@ public sealed class AlderTableColumn : TableViewColumn
     public Comparison<object>? SortComparison { get => GetValue(SortComparisonProperty); set => SetValue(SortComparisonProperty, value); }
     /// <summary>The active direction displayed by this column's header, or null for an unsorted column.</summary>
     public TableSortDirection? SortDirection { get => field; internal set => SetAndRaise(SortDirectionProperty, ref field, value); }
+
+    /// <summary>Marks this as a row-action column and excludes it from AlderDataGrid filtering.</summary>
+    [GeneratedStyledProperty] public partial bool IsActionColumn { get; set; }
+
+    /// <summary>The editor to display for this column in an AlderDataGrid filter row.</summary>
+    [GeneratedStyledProperty] public partial DataGridFilterKind FilterKind { get; set; }
+
+    /// <summary>Extracts this column's value from a row when the grid filters locally.</summary>
+    [GeneratedStyledProperty] public partial Func<object, object?>? FilterValueSelector { get; set; }
+
+    /// <summary>The values and labels offered by a choice filter, in display order.</summary>
+    [GeneratedStyledProperty] public partial IReadOnlyList<AlderDataGridFilterOption>? FilterOptions { get; set; }
+
+    /// <summary>The placeholder shown when this column has no search text or checked options.</summary>
+    [GeneratedStyledProperty] public partial string? FilterPlaceholder { get; set; }
 
     internal bool CanInvokeSort => CanSort && !string.IsNullOrEmpty(Key);
 }

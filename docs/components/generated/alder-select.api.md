@@ -35,7 +35,7 @@ Defaults and binding modes come from Avalonia registration, before theme or styl
 | Property / 属性 | Type / 类型 | Access / 访问 | Default / 默认值 | Binding / 绑定 | Notes / 说明 |
 | --- | --- | --- | --- | --- | --- |
 | `AllowsCustomValue` | `bool` | Read/write | `false` | `OneWay` | Whether an editable picker accepts text outside the supplied options. |
-| `AllowsEmptyCollection` | `bool` | Read/write | `false` | `OneWay` | Whether the drop-down can open with no available options. |
+| `AllowsEmptyCollection` | `bool` | Read/write | `false` | `OneWay` | Whether the drop-down may open before options are supplied. An open drop-down can display empty search results. |
 | `Background` | `IBrush?` | Read/write | `null` | `OneWay` | — |
 | `BorderBrush` | `IBrush?` | Read/write | `null` | `OneWay` | — |
 | `BorderThickness` | `Thickness` | Read/write | — | `OneWay` | — |

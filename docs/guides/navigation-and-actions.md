@@ -185,6 +185,8 @@ Add `AlderRadialMenuItem` entries for a compact group of actions. Use the standa
 
 `IsOpen` binds two-way. Arrow keys cycle through enabled actions, Enter or Space invokes the focused action, and Esc dismisses the overlay. Action confirmation is transient. Keep any active tool or other application state in the view model.
 
+The center button keeps its resting fill under the pointer. Sectors highlight and lift on hover, and clicking a sector briefly tints its fill. The outline indicates keyboard focus. Reduced motion keeps the hover tint and skips the lift.
+
 ```xml
 <a:AlderRadialMenu OpenDuration="0:0:0.8" OpenLabel="Tools" CloseLabel="Close">
   <a:AlderRadialMenuItem Content="Brush" Command="{CompiledBinding UseBrush}" />

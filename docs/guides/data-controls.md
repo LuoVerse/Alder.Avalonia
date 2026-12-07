@@ -56,6 +56,10 @@ For example, define `TaskRow` as `record TaskRow(string Id, string Title)` and `
 
 Give the grid a bounded height, for example by placing it in a star-sized `Grid` row, so it can scroll internally. `VisibleRowCount` counts all rows in the flattened view after expansion. To verify virtualization, inspect the row containers actually created within a bounded viewport. [Table example](../../samples/Alder.Avalonia.Gallery/Views/TableExample.axaml) · [Data Grid example](../../samples/Alder.Avalonia.Gallery/Views/DataGridExample.axaml) · [Data Grid ViewModel](../../samples/Alder.Avalonia.Gallery/ViewModels/DataGridViewModel.cs)
 
+### Header filters
+
+Set `ShowFilterRow="True"` on `AlderDataGrid` to enable per-column text searches and checkbox filters. Mark columns containing row action buttons with `IsActionColumn="True"`. Bind `FilterValueSelector` for local filtering, or handle `FilterChangedCommand` in external mode when the host queries and pages the results. [Header filter API](../components/alder-data-grid.api.md#header-filters)
+
 ### Column sizing
 
 Set `Width="Auto"` to use the largest natural width of the visible header and measured row content, within `MinWidth` and `MaxWidth`. Fixed widths and the default star sizing are also supported. With a mix of Auto and star widths, star columns share the remaining viewport width. If the columns exceed the viewport, scroll horizontally to reach them. Auto headers and rows use the same pixel-aligned scroll offset, including the pinned columns in DataGrid.

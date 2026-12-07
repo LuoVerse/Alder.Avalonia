@@ -52,6 +52,9 @@ internal static class ControlEdgeRenderSmoke
                 VerifyMapZoomBackdrop(theme, scale);
                 VerifyFloatingTocTrigger(theme, scale);
                 VerifyFloatingTocBackdrop(theme, scale);
+                VerifyFloatingTocScrollBar(theme, scale);
+                VerifyPickerPopupScrollBars(theme, scale);
+                VerifyFullBleedPopoverScrollBars(theme, scale);
                 VerifyCardBackdrop(theme, scale);
                 VerifyOverflowActionsBackdrop(theme, scale);
                 VerifyDatePickerPopupBackdrop(theme, scale);
@@ -79,6 +82,7 @@ internal static class ControlEdgeRenderSmoke
                 VerifyCells(theme, scale);
                 VerifyCellSliderDrag(theme, scale);
                 VerifyPickerChartAndMarkdownFocus(theme, scale);
+                VerifyPickerHighlightModes(theme, scale);
                 VerifyInlineSelectScrollBar(theme, scale);
                 VerifyAutocompleteSelectionScrollbar(theme, scale);
                 VerifyAgendaCorners(theme, scale);
@@ -2755,6 +2759,312 @@ internal static class ControlEdgeRenderSmoke
             throw new InvalidOperationException($"{target.GetType().Name} lost its visible keyboard focus feedback ({theme.Key}, {scale}×).");
     }
 
+    private static void VerifyFloatingTocScrollBar(ThemeVariant theme, double scale)
+    {
+        var entries = Enumerable.Range(1, 40).Select(i => new AlderTocEntry($"section-{i}", $"Section {i}")).ToArray();
+        var toc = new AlderFloatingToc
+        {
+            Header = "Contents", ItemsSource = entries, TriggerMode = FloatingTocTriggerMode.Press,
+            HorizontalAlignment = HorizontalAlignment.Right, VerticalAlignment = VerticalAlignment.Bottom,
+            Margin = new Thickness(0, 0, 8, 55)
+        };
+        var window = Show(new Grid { Children = { toc } }, theme, scale);
+        window.Width = 350;
+        window.Height = 286;
+        try
+        {
+            using var ready = Capture(window);
+            toc.IsOpen = true;
+            using var opened = Capture(window);
+            var frame = window.GetVisualDescendants().OfType<Border>().Single(part => part.Name == "SurfaceChrome");
+            var list = frame.GetVisualDescendants().OfType<AlderListBox>().Single();
+            var scroll = list.GetVisualDescendants().OfType<ScrollViewer>().Single();
+            var bar = scroll.GetVisualDescendants().OfType<ScrollBar>().Single(part => part.Orientation == Orientation.Vertical);
+            VerifyPopupThumbPaint(window, frame, bar, theme, scale);
+
+            var listBottom = scroll.TranslatePoint(new Point(0, scroll.Bounds.Height), frame)!.Value.Y;
+            if (listBottom > frame.Bounds.Height - frame.Padding.Bottom + .5 ||
+                list.ContainerFromIndex(entries.Length - 1) is not Control last ||
+                last.TranslatePoint(new Point(0, last.Bounds.Height), scroll) is not { } lastBottom ||
+                lastBottom.Y > scroll.Viewport.Height + .5)
+                throw new InvalidOperationException($"Floating TOC did not fit its list and last entry inside the short popup ({theme.Key}, {scale}×).");
+        }
+        finally { window.Close(); }
+    }
+
+    private static void VerifyPickerPopupScrollBars(ThemeVariant theme, double scale)
+    {
+        var labels = Enumerable.Range(1, 40).Select(i => $"Option {i} with a long description").ToArray();
+        foreach (var picker in new AlderPicker[] { new AlderComboBox(), new AlderComboBox { FlowDirection = FlowDirection.RightToLeft },
+                     new AlderSelect { IsSearchEnabled = true }, new AlderCellSelect() })
+        {
+            picker.ItemsSource = labels;
+            picker.Width = 208;
+            picker.MaxDropDownHeight = 162;
+            picker.HorizontalAlignment = HorizontalAlignment.Right;
+            picker.VerticalAlignment = VerticalAlignment.Bottom;
+            picker.Margin = new Thickness(0, 0, 8, 55);
+            Verify(picker);
+        }
+
+        var grid = new AlderDataGrid { ShowFilterRow = true, ItemsSource = labels, Width = 270, Height = 145 };
+        grid.Columns.Add(new AlderTableColumn
+        {
+            Header = "Choice", Key = "choice", FilterKind = DataGridFilterKind.Choice, FilterValueSelector = row => row,
+            FilterOptions = labels.Select(label => new AlderDataGridFilterOption(label, label)).ToArray()
+        });
+        Verify(grid);
+
+        void Verify(Control content)
+        {
+            var window = Show(new Grid { Children = { content } }, theme, scale);
+            window.Width = 350;
+            window.Height = 286;
+            try
+            {
+                using var ready = Capture(window);
+                var picker = content as AlderPicker ?? content.GetVisualDescendants().OfType<AlderSelect>().Single();
+                picker.IsDropDownOpen = true;
+                using var opened = Capture(window);
+                var surface = window.GetVisualDescendants().OfType<Panel>().Single(part => part.Name == "AlderPopoverSurface");
+                var frame = surface.Children.OfType<Border>().Single();
+                var scroll = frame.GetVisualDescendants().OfType<ScrollViewer>().Single(part => part.Name == "PART_PickerScroll");
+                var bar = scroll.GetVisualDescendants().OfType<ScrollBar>().Single(part => part.Orientation == Orientation.Vertical);
+                var trackBounds = PopupPartBoundsInWindow(bar, window);
+                var frameBounds = PopupPartBoundsInWindow(frame, window);
+                if (trackBounds.Top < frameBounds.Top + 8 || trackBounds.Bottom > frameBounds.Bottom - 8)
+                    throw new InvalidOperationException($"{content.GetType().Name} did not inset its popup scrollbar ({theme.Key}, {scale}×).");
+                VerifySlimPopupThumb(bar, theme, scale);
+                VerifyPopupThumbPaint(window, frame, bar, theme, scale);
+                if (picker is AlderComboBox)
+                {
+                    scroll.ScrollToHome();
+                    using var reset = Capture(window);
+                    var thumb = bar.GetVisualDescendants().OfType<Thumb>().Single();
+                    var start = thumb.TranslatePoint(new Point(1, thumb.Bounds.Height / 2), window)!.Value;
+                    var end = start + new Vector(0, 24);
+                    window.MouseMove(start);
+                    window.MouseDown(start, MouseButton.Left);
+                    window.MouseMove(end);
+                    using var dragged = Capture(window);
+                    window.MouseUp(end, MouseButton.Left);
+                    if (scroll.Offset.Y <= 0 || picker.SelectedIndex != -1 || !picker.IsDropDownOpen)
+                        throw new InvalidOperationException("Dragging outside the painted thumb must still scroll the ComboBox without selecting a row.");
+                }
+            }
+            finally { window.Close(); }
+        }
+    }
+
+    private static void VerifyFullBleedPopoverScrollBars(ThemeVariant theme, double scale)
+    {
+        var scroll = new AlderScrollViewer
+        {
+            Width = 208, Height = 162, Content = new Border { Width = 420, Height = 850 },
+            HorizontalScrollBarVisibility = ScrollBarVisibility.Auto, VerticalScrollBarVisibility = ScrollBarVisibility.Auto
+        };
+        var popover = new AlderPopover { Content = scroll, ContentPadding = default };
+        var trigger = new AlderButton { Content = "Open", Flyout = popover };
+        var window = Show(new StackPanel { Margin = new Thickness(36, 42), Children = { trigger } }, theme, scale);
+        try
+        {
+            using var ready = Capture(window);
+            popover.ShowAt(trigger);
+            using var opened = Capture(window);
+            var surface = window.GetVisualDescendants().OfType<Panel>().Single(part => part.Name == "AlderPopoverSurface");
+            var frame = surface.Children.OfType<Border>().Single();
+            foreach (var bar in scroll.GetVisualDescendants().OfType<ScrollBar>())
+            {
+                VerifySlimPopupThumb(bar, theme, scale);
+                VerifyPopupThumbPaint(window, frame, bar, theme, scale);
+            }
+        }
+        finally { window.Close(); }
+    }
+
+    private static void VerifyPickerHighlightModes(ThemeVariant theme, double scale)
+    {
+        var items = Enumerable.Range(1, 36).Select(i => $"Choice {i}").ToArray();
+        foreach (var picker in new AlderPicker[] { new AlderComboBox(), new AlderSelect { IsSearchEnabled = true },
+                     new AlderAutocomplete(), new AlderInlineSelect() })
+        {
+            picker.Width = 214;
+            picker.ItemsSource = items;
+            picker.MaxDropDownHeight = 152;
+            picker.HorizontalAlignment = HorizontalAlignment.Center;
+            picker.VerticalAlignment = VerticalAlignment.Bottom;
+            picker.Margin = new Thickness(0, 0, 0, 42);
+            var window = Show(new Grid { Children = { picker } }, theme, scale);
+            try
+            {
+                using var ready = Capture(window);
+                picker.IsDropDownOpen = true;
+                using var opened = Capture(window);
+                var popup = window.GetVisualDescendants().OfType<Panel>().Single(part => part.Name == "AlderPopoverSurface");
+                var list = popup.GetVisualDescendants().OfType<PickerList>().Single();
+                var scroll = list.ScrollHost!;
+                var viewport = scroll.GetVisualDescendants().OfType<ScrollContentPresenter>()
+                    .Single(part => ReferenceEquals(part.TemplatedParent, scroll));
+                var surface = ((ISolidColorBrush)popup.Children.OfType<Border>().Single().Background!).Color;
+                var restColor = new SKColor(surface.R, surface.G, surface.B);
+                var firstRow = (ListBoxItem)list.ContainerFromIndex(0)!;
+                var row = (ListBoxItem)list.ContainerFromIndex(1)!;
+                VerifyRowBoundary(firstRow, row);
+                var pointer = PopupPartBoundsInWindow(row, window).Center;
+
+                window.MouseMove(pointer);
+                VerifyHighlighted(row, "pointer hover");
+                picker.ItemsSource = items.Reverse().ToArray();
+                using var replaced = Capture(window);
+                row = (ListBoxItem)list.ContainerFromIndex(1)!;
+                VerifyHighlighted(row, "updated options under a stationary pointer");
+                MoveDown();
+                VerifyHighlighted(KeyboardRow(), "keyboard takeover");
+                pointer += new Vector(2, 0);
+                window.MouseMove(pointer);
+                VerifyHighlighted(row, "pointer takeover");
+
+                var before = scroll.Offset.Y;
+                for (int step = 0; step < 6; step++)
+                {
+                    window.MouseWheel(pointer, new Vector(0, -.14));
+                    VerifyHighlighted(null, "wheel scrolling");
+                }
+                if (scroll.Offset.Y <= before)
+                    throw new InvalidOperationException("The picker highlight test did not scroll the list.");
+
+                var viewportBounds = PopupPartBoundsInWindow(viewport, window);
+                var hoverAfterScroll = list.GetVisualDescendants().OfType<ListBoxItem>()
+                    .First(item => PopupPartBoundsInWindow(item, window).Intersect(viewportBounds).Height >= 25);
+                pointer = PopupPartBoundsInWindow(hoverAfterScroll, window).Intersect(viewportBounds).Center;
+                window.MouseMove(pointer);
+                VerifyHighlighted(null, "pointer movement during scroll");
+                PumpFrames(220);
+                VerifyHighlighted(hoverAfterScroll, "stationary pointer after scrolling");
+
+                window.MouseWheel(pointer, new Vector(0, -.5));
+                MoveDown();
+                PumpFrames(220);
+                VerifyHighlighted(KeyboardRow(), "keyboard during scrolling");
+                if (picker.SelectedIndex != -1 || !picker.IsDropDownOpen)
+                    throw new InvalidOperationException("Changing the popup highlight committed or dismissed the picker.");
+
+                void MoveDown()
+                {
+                    window.KeyPressQwerty(PhysicalKey.ArrowDown, RawInputModifiers.None);
+                    window.KeyReleaseQwerty(PhysicalKey.ArrowDown, RawInputModifiers.None);
+                    using var key = Capture(window);
+                }
+
+                Control KeyboardRow() => list.ContainerFromIndex(list.SelectedIndex) ??
+                    throw new InvalidOperationException("The picker did not bring its keyboard item into view.");
+
+                void VerifyRowBoundary(ListBoxItem first, ListBoxItem next)
+                {
+                    var firstBounds = PopupPartBoundsInWindow(first, window);
+                    var nextBounds = PopupPartBoundsInWindow(next, window);
+                    double x = firstBounds.Left + 4;
+                    double edge = firstBounds.Bottom;
+                    window.MouseMove(new Point(x, edge - 4));
+                    VerifyHighlighted(first, "entering a rounded row near its edge");
+                    foreach (double offset in new[] { -.6, .3, -.2, .5 })
+                    {
+                        window.MouseMove(new Point(x, edge + offset));
+                        VerifyHighlighted(first, "pointer jitter at the outgoing row edge");
+                    }
+                    window.MouseMove(new Point(x, edge + 1.4));
+                    VerifyHighlighted(null, "leaving the outgoing row");
+                    window.MouseMove(new Point(x, edge - .2));
+                    VerifyHighlighted(null, "preventing the outgoing row from flashing again");
+                    window.MouseMove(new Point(x, nextBounds.Top + 4));
+                    VerifyHighlighted(next, "entering the adjacent row");
+                    window.MouseMove(new Point(x, edge - 3));
+                    VerifyHighlighted(first, "deliberately returning to the previous row");
+                }
+
+                void VerifyHighlighted(Control? expected, string phase)
+                {
+                    using var frame = Capture(window);
+                    var visible = PopupPartBoundsInWindow(viewport, window);
+                    var highlighted = list.GetVisualDescendants().OfType<Border>().Where(part => part.Name == "OptionSurface")
+                        .Where(part =>
+                        {
+                            var bounds = PopupPartBoundsInWindow(part, window).Intersect(visible);
+                            if (bounds.Height < 6) return false;
+                            var point = new Point(bounds.Left + .68 * bounds.Width, bounds.Center.Y);
+                            return Difference(Pixel(frame, point, scale), restColor) > 6;
+                        }).Select(part => part.FindAncestorOfType<ListBoxItem>()).ToArray();
+                    if (expected is null ? highlighted.Length != 0 : highlighted.Length != 1 || highlighted[0] != expected)
+                        throw new InvalidOperationException($"{picker.GetType().Name} painted an incorrect highlight during {phase} ({theme.Key}, {scale}×).");
+                }
+            }
+            finally { window.Close(); }
+        }
+    }
+
+    private static void VerifyPopupThumbPaint(Window window, Border frame, ScrollBar bar, ThemeVariant theme, double scale)
+    {
+        if (!bar.IsVisible || bar.Maximum <= bar.Minimum)
+            throw new InvalidOperationException($"Expected a scrollable {bar.Orientation} bar ({theme.Key}, {scale}×).");
+
+        VerifyPopupScrollBarGutter(window, bar);
+        var thumb = bar.GetVisualDescendants().OfType<Thumb>().Single();
+        foreach (double offset in new[] { bar.Minimum, bar.Maximum })
+        {
+            bar.SetCurrentValue(RangeBase.ValueProperty, offset);
+            using var visible = Capture(window);
+            var surface = PopupPartBoundsInWindow(frame, window);
+            var outline = new RoundedRect(surface, frame.CornerRadius).Inflate(.7, .7);
+            var bounds = PopupPartBoundsInWindow(thumb, window);
+            thumb.Opacity = 0;
+            using var hidden = Capture(window);
+            thumb.Opacity = 1;
+
+            int left = Math.Max(0, (int)Math.Floor(bounds.Left * scale));
+            int top = Math.Max(0, (int)Math.Floor(bounds.Top * scale));
+            int right = Math.Min(visible.Width, (int)Math.Ceiling(bounds.Right * scale));
+            int bottom = Math.Min(visible.Height, (int)Math.Ceiling(bounds.Bottom * scale));
+            bool painted = false;
+            for (int y = top; y < bottom; y++)
+            for (int x = left; x < right; x++)
+            {
+                if (Difference(visible.GetPixel(x, y), hidden.GetPixel(x, y)) <= 7) continue;
+                painted = true;
+                if (!outline.ContainsExclusive(new Point((x + .5) / scale, (y + .5) / scale)))
+                    throw new InvalidOperationException($"A {bar.Orientation} scrollbar painted outside its popup ({theme.Key}, {scale}×, offset {offset}). Surface {surface}, thumb {bounds}, pixel {x}, {y}.");
+            }
+            if (!painted)
+                throw new InvalidOperationException($"A {bar.Orientation} scrollbar thumb was hidden ({theme.Key}, {scale}×, offset {offset}).");
+        }
+    }
+
+    private static void VerifySlimPopupThumb(ScrollBar bar, ThemeVariant theme, double scale)
+    {
+        var fill = bar.GetVisualDescendants().OfType<Border>().Single(part => part.Name == "ThumbFill");
+        bool vertical = bar.Orientation == Orientation.Vertical;
+        double hitSize = vertical ? bar.Bounds.Width : bar.Bounds.Height;
+        double fillSize = vertical ? fill.Bounds.Width : fill.Bounds.Height;
+        if (Math.Abs(hitSize - 10) > 1 || Math.Abs(fillSize - 4) > 1)
+            throw new InvalidOperationException($"The popup scrollbar should paint a slim thumb in a 10 DIP track ({theme.Key}, {scale}×).");
+    }
+
+    private static void VerifyPopupScrollBarGutter(Window window, ScrollBar bar)
+    {
+        var scroll = (ScrollViewer)bar.TemplatedParent!;
+        var viewport = scroll.GetVisualDescendants().OfType<ScrollContentPresenter>()
+            .Single(part => ReferenceEquals(part.TemplatedParent, scroll));
+        var overlap = PopupPartBoundsInWindow(viewport, window).Intersect(PopupPartBoundsInWindow(bar, window));
+        if (overlap.Width > .5 && overlap.Height > .5)
+            throw new InvalidOperationException($"A {bar.Orientation} popup scrollbar covered its content viewport.");
+    }
+
+    private static Rect PopupPartBoundsInWindow(Control control, Window window)
+    {
+        var top = control.TranslatePoint(default, window)!.Value;
+        var bottom = control.TranslatePoint(new Point(control.Bounds.Width, control.Bounds.Height), window)!.Value;
+        return new Rect(top, bottom).Normalize();
+    }
+
     private static void VerifyInlineSelectScrollBar(ThemeVariant theme, double scale)
     {
         var select = new AlderInlineSelect
@@ -2772,9 +3082,10 @@ internal static class ControlEdgeRenderSmoke
             var scroll = surface.GetVisualDescendants().OfType<ScrollViewer>().Single(x => x.Name == "PART_PickerScroll");
             var content = scroll.GetVisualDescendants().OfType<ScrollContentPresenter>().Single(x => x.Name == "PART_ContentPresenter");
             var bar = scroll.GetVisualDescendants().OfType<ScrollBar>().Single(x => x.Orientation == Orientation.Vertical);
-            if (!bar.IsVisible || Math.Abs(content.Bounds.Width - scroll.Bounds.Width) > 0.5 || bar.Bounds.Width > 8)
+            if (!bar.IsVisible || bar.Bounds.Width > 8)
                 throw new InvalidOperationException($"Inline Select scrollbar layout is incorrect ({theme.Key}, {scale}×): " +
                     $"content width {content.Bounds.Width} of {scroll.Bounds.Width}, scrollbar width {bar.Bounds.Width}, visible {bar.IsVisible}.");
+            VerifyPopupScrollBarGutter(window, bar);
 
             var viewportTop = content.TranslatePoint(default, surface)!.Value.Y;
             if (viewportTop < 8 || surface.Bounds.Height - viewportTop - content.Bounds.Height < 8)

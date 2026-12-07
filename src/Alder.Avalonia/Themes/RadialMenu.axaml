@@ -17,7 +17,6 @@
       <SolidColorBrush x:Key="AlderRadialMenuShadow" Color="#500F1729" />
       <SolidColorBrush x:Key="AlderRadialMenuIcon" Color="#454B56" />
       <SolidColorBrush x:Key="AlderRadialMenuHover" Color="#100485F7" />
-      <SolidColorBrush x:Key="AlderRadialMenuHubHover" Color="#1318181B" />
     </ResourceDictionary>
     <ResourceDictionary x:Key="Dark">
       <LinearGradientBrush x:Key="AlderRadialMenuTray" StartPoint="50%,0%" EndPoint="50%,100%">
@@ -34,7 +33,6 @@
       <SolidColorBrush x:Key="AlderRadialMenuShadow" Color="#D0000000" />
       <SolidColorBrush x:Key="AlderRadialMenuIcon" Color="#D3D5DD" />
       <SolidColorBrush x:Key="AlderRadialMenuHover" Color="#16E6EEFF" />
-      <SolidColorBrush x:Key="AlderRadialMenuHubHover" Color="#17FFFFFF" />
     </ResourceDictionary>
   </ResourceDictionary.ThemeDictionaries>
 
@@ -50,7 +48,6 @@
         <a:ButtonFeedback Name="Face" Background="{DynamicResource AlderRadialMenuFace}" BoxShadow="{DynamicResource AlderFieldShadow}"
                           CornerRadius="{TemplateBinding CornerRadius}" ClipToBounds="False">
           <Grid>
-            <Border Name="Hover" CornerRadius="{TemplateBinding CornerRadius}" IsHitTestVisible="False" />
             <ContentPresenter Name="PART_ContentPresenter" Content="{TemplateBinding Content}" ContentTemplate="{TemplateBinding ContentTemplate}"
                               HorizontalContentAlignment="Stretch" VerticalContentAlignment="Stretch" />
             <Border Name="Focus" CornerRadius="32" BorderThickness="1.5" Margin="-2" IsHitTestVisible="False" />
@@ -58,9 +55,6 @@
         </a:ButtonFeedback>
       </ControlTemplate>
     </Setter>
-    <Style Selector="^:pointerover /template/ Border#Hover">
-      <Setter Property="Background" Value="{DynamicResource AlderRadialMenuHubHover}" />
-    </Style>
     <Style Selector="^:focus-visible /template/ Border#Focus">
       <Setter Property="BorderBrush" Value="{DynamicResource AlderAccentHover}" />
     </Style>
@@ -106,7 +100,7 @@
     </Style>
     <Style Selector="^:pressed:not(:disabled) /template/ Path#PART_Confirmation"><Setter Property="Opacity" Value="0.38" /></Style>
     <Style Selector="^:confirmed /template/ Path#PART_Confirmation"><Setter Property="Opacity" Value="1" /></Style>
-    <Style Selector="^:focus-visible /template/ Path#PART_Outline, ^:confirmed /template/ Path#PART_Outline">
+    <Style Selector="^:focus-visible /template/ Path#PART_Outline">
       <Setter Property="Opacity" Value="1" />
     </Style>
     <Style Selector="^:disabled /template/ Canvas#PART_Face"><Setter Property="Opacity" Value="0.45" /></Style>

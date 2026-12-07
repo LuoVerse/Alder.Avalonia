@@ -220,7 +220,7 @@ internal sealed class AlderDataGridHeadersPresenter : TableViewColumnHeadersPres
         var arranged = auto ? finalSize : base.ArrangeOverride(finalSize);
         if (auto && hasStarColumns && !resolvedWidth.Equals(finalSize.Width))
             ResolveAutoWidths(finalSize.Width);
-        if (grid?.ArrangeHeaders(finalSize.Width) is { HasPinnedColumns: true } layout)
+        if (grid?.ArrangeHeaders(finalSize.Width, finalSize.Height) is { HasPinnedColumns: true } layout)
             layout.Arrange(Children, finalSize.Height, header: true);
         else
         {

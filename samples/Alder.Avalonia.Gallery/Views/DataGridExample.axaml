@@ -179,7 +179,7 @@
               <alder:AlderTableColumn Key="title" Header="{DynamicResource GalleryText.DataGridTitle}" Width="1.35*" MinWidth="125" x:DataType="vm:DataGridDemoRow" Binding="{CompiledBinding Role}" />
               <alder:AlderTableColumn Key="email" Header="{DynamicResource GalleryText.DataGridEmail}" Width="1.65*" MinWidth="150" x:DataType="vm:DataGridDemoRow" Binding="{CompiledBinding Detail}" />
               <alder:AlderTableColumn Key="role" Header="{DynamicResource GalleryText.DataGridRole}" Width="*" MinWidth="82" x:DataType="vm:DataGridDemoRow" Binding="{CompiledBinding Status}" />
-              <alder:AlderTableColumn Key="actions" Header="" Width="64" CellTemplate="{StaticResource GridEditAction}" />
+              <alder:AlderTableColumn Key="actions" IsActionColumn="True" Header="" Width="64" CellTemplate="{StaticResource GridEditAction}" />
             </alder:AlderDataGrid>
           </StackPanel>
         </Border>
@@ -223,6 +223,7 @@
         grid.Columns.Add(new AlderTableColumn
         {
             Key = "actions",
+            IsActionColumn = true,
             Header = "Actions",
             Width = new GridLength(64),
             CellTemplate = (IDataTemplate)this.FindResource("GridEditAction")!
@@ -257,7 +258,7 @@
               <alder:AlderTableColumn Key="region" Header="{DynamicResource GalleryText.DataGridRegion}" Width="130" MinWidth="130" x:DataType="vm:DataGridDemoRow" Binding="{CompiledBinding Region}" />
               <alder:AlderTableColumn Key="description" Header="{DynamicResource GalleryText.DataGridDescription}" Width="Auto" MinWidth="120" x:DataType="vm:DataGridDemoRow" Binding="{CompiledBinding Role}" />
               <alder:AlderTableColumn Key="date" Header="{DynamicResource GalleryText.DataGridDate}" Width="120" MinWidth="120" x:DataType="vm:DataGridDemoRow" Binding="{CompiledBinding Date}" />
-              <alder:AlderTableColumn Key="actions" Header="" Width="75" CanUserResize="False" HorizontalContentAlignment="Center" Pin="End" CellTheme="{StaticResource AlderDataGridActionsCellTheme}" CellTemplate="{StaticResource GridPaymentActions}" />
+              <alder:AlderTableColumn Key="actions" IsActionColumn="True" Header="" Width="75" CanUserResize="False" HorizontalContentAlignment="Center" Pin="End" CellTheme="{StaticResource AlderDataGridActionsCellTheme}" CellTemplate="{StaticResource GridPaymentActions}" />
             </alder:AlderDataGrid>
           </StackPanel>
         </Border>
@@ -360,6 +361,7 @@
         grid.Columns.Add(new AlderTableColumn
         {
             Key = "actions",
+            IsActionColumn = true,
             Header = "Actions",
             Width = new GridLength(75),
             CanUserResize = false,
@@ -370,6 +372,143 @@
         });
       ]]></g:ExampleCard.CSharpSource>
     </g:ExampleCard>
+    <g:ExampleCard x:Name="SampleHeaderFilters" Title="{DynamicResource GalleryText.DataGridHeaderFilters}">
+      <g:ExampleCard.Preview>
+        <Border Padding="12,20">
+          <StackPanel Spacing="10" MaxWidth="820">
+            <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12">
+              <alder:AlderTextBlock Classes="grid-preview-title" VerticalAlignment="Center"
+                                   Text="{DynamicResource GalleryText.DataGridTeamMembers}" />
+              <alder:AlderButton Grid.Column="1" Size="Small" Variant="Ghost"
+                                 Content="{DynamicResource GalleryText.EmptyStateClearFilters}"
+                                 Command="{CompiledBinding ClearHeaderFilters}"
+                                 IsEnabled="{CompiledBinding #HeaderFilterGrid.HasActiveFilters}" />
+            </Grid>
+            <alder:AlderDataGrid x:Name="HeaderFilterGrid" Height="422" RowHeight="38" ShowFilterRow="True" CanResizeColumns="True"
+                                 ItemsSource="{CompiledBinding HeaderFilterRows}" RowKeySelector="{CompiledBinding RowKey}"
+                                 Filters="{CompiledBinding HeaderFilters, Mode=TwoWay}"
+                                 EmptyContent="{DynamicResource GalleryText.DataGridNoMatchingMembers}"
+                                 AutomationProperties.Name="{DynamicResource GalleryText.DataGridTeamMembers}">
+              <alder:AlderTableColumn Key="code" Header="{DynamicResource GalleryText.DataGridWorkerId}" Width="126" FilterKind="Text"
+                                     FilterValueSelector="{CompiledBinding FilterMemberCode}" FilterPlaceholder="{DynamicResource GalleryText.DataGridFindWorkerId}">
+                <alder:AlderTableColumn.CellTemplate>
+                  <DataTemplate x:DataType="vm:DataGridDemoRow">
+                    <alder:AlderTextBlock Text="{CompiledBinding Code}" TextTrimming="CharacterEllipsis" />
+                  </DataTemplate>
+                </alder:AlderTableColumn.CellTemplate>
+              </alder:AlderTableColumn>
+              <alder:AlderTableColumn Key="name" Header="{DynamicResource GalleryText.DataGridMember}" Width="2*" MinWidth="168"
+                                     CanSort="True" SortComparison="{CompiledBinding CompareName}" FilterKind="Text"
+                                     FilterValueSelector="{CompiledBinding FilterMemberName}" FilterPlaceholder="{DynamicResource GalleryText.DataGridFindMember}">
+                <alder:AlderTableColumn.CellTemplate>
+                  <DataTemplate x:DataType="vm:DataGridDemoRow">
+                    <alder:AlderTextBlock Text="{CompiledBinding Name}" TextTrimming="CharacterEllipsis" />
+                  </DataTemplate>
+                </alder:AlderTableColumn.CellTemplate>
+              </alder:AlderTableColumn>
+              <alder:AlderTableColumn Key="team" Header="{DynamicResource GalleryText.DataGridTeams}" Width="*" MinWidth="110" FilterKind="Text"
+                                     FilterValueSelector="{CompiledBinding FilterMemberTeam}" FilterPlaceholder="{DynamicResource GalleryText.DataGridFindTeam}">
+                <alder:AlderTableColumn.CellTemplate>
+                  <DataTemplate x:DataType="vm:DataGridDemoRow">
+                    <alder:AlderTextBlock Text="{CompiledBinding Method}" TextTrimming="CharacterEllipsis" />
+                  </DataTemplate>
+                </alder:AlderTableColumn.CellTemplate>
+              </alder:AlderTableColumn>
+              <alder:AlderTableColumn Key="type" Header="{DynamicResource GalleryText.DataGridWorkerType}" Width="*" MinWidth="120"
+                                     FilterKind="Choice" FilterValueSelector="{CompiledBinding FilterMemberType}"
+                                     FilterOptions="{CompiledBinding HeaderWorkerOptions}" FilterPlaceholder="{DynamicResource GalleryText.DataGridAllWorkerTypes}">
+                <alder:AlderTableColumn.CellTemplate>
+                  <DataTemplate x:DataType="vm:DataGridDemoRow">
+                    <alder:AlderTextBlock Text="{CompiledBinding Category}" TextTrimming="CharacterEllipsis" />
+                  </DataTemplate>
+                </alder:AlderTableColumn.CellTemplate>
+              </alder:AlderTableColumn>
+              <alder:AlderTableColumn Key="status" Header="{DynamicResource GalleryText.DataGridStatus}" Width="*" MinWidth="102"
+                                     FilterKind="Choice" FilterValueSelector="{CompiledBinding FilterMemberStatus}"
+                                     FilterOptions="{CompiledBinding HeaderStatusOptions}" FilterPlaceholder="{DynamicResource GalleryText.DataGridAllStatuses}"
+                                     CellTemplate="{StaticResource GridStatus}" />
+              <alder:AlderTableColumn Key="actions" IsActionColumn="True" Header="{DynamicResource GalleryText.DataGridActions}"
+                                     Width="88" CanUserResize="False" Pin="End"
+                                     CellTheme="{StaticResource AlderDataGridActionsCellTheme}" CellTemplate="{StaticResource GridTeamActions}" />
+              <alder:AlderDataGrid.Footer>
+                <StackPanel Orientation="Horizontal" Spacing="6">
+                  <alder:AlderTextBlock Text="{DynamicResource GalleryText.DataGridRowsShown}" FontSize="12" Foreground="{DynamicResource AlderMuted}" />
+                  <alder:AlderTextBlock Text="{CompiledBinding #HeaderFilterGrid.VisibleRowCount}" FontSize="12" FontFeatures="tnum" />
+                </StackPanel>
+              </alder:AlderDataGrid.Footer>
+            </alder:AlderDataGrid>
+          </StackPanel>
+        </Border>
+      </g:ExampleCard.Preview>
+      <g:ExampleCard.CSharpSource><![CDATA[
+        var grid = new AlderDataGrid
+        {
+            Height = 422, RowHeight = 38, ShowFilterRow = true, CanResizeColumns = true,
+            EmptyContent = "No matching members"
+        };
+        grid.Bind(AlderDataGrid.ItemsSourceProperty, CompiledBinding.Create((DataGridViewModel vm) => vm.HeaderFilterRows));
+        grid.Bind(AlderDataGrid.RowKeySelectorProperty, CompiledBinding.Create((DataGridViewModel vm) => vm.RowKey));
+        grid.Bind(AlderDataGrid.FiltersProperty, CompiledBinding.Create((DataGridViewModel vm) => vm.HeaderFilters, mode: BindingMode.TwoWay));
+        var code = new AlderTableColumn
+        {
+            Key = "code", Header = "Employee ID", Width = new GridLength(126), FilterKind = DataGridFilterKind.Text, FilterPlaceholder = "Find ID",
+            Binding = CompiledBinding.Create((DataGridDemoRow row) => row.Code)
+        };
+        code.Bind(AlderTableColumn.FilterValueSelectorProperty, CompiledBinding.Create((DataGridViewModel vm) => vm.FilterMemberCode));
+        grid.Columns.Add(code);
+        var name = new AlderTableColumn
+        {
+            Key = "name", Header = "Member", Width = new GridLength(2, GridUnitType.Star), MinWidth = 168,
+            Binding = CompiledBinding.Create((DataGridDemoRow row) => row.Name),
+            CanSort = true, FilterKind = DataGridFilterKind.Text, FilterPlaceholder = "Find name"
+        };
+        name.Bind(AlderTableColumn.SortComparisonProperty, CompiledBinding.Create((DataGridViewModel vm) => vm.CompareName));
+        name.Bind(AlderTableColumn.FilterValueSelectorProperty, CompiledBinding.Create((DataGridViewModel vm) => vm.FilterMemberName));
+        grid.Columns.Add(name);
+        var team = new AlderTableColumn
+        {
+            Key = "team", Header = "Teams", Width = GridLength.Star, MinWidth = 110, FilterKind = DataGridFilterKind.Text, FilterPlaceholder = "Find team",
+            Binding = CompiledBinding.Create((DataGridDemoRow row) => row.Method)
+        };
+        team.Bind(AlderTableColumn.FilterValueSelectorProperty, CompiledBinding.Create((DataGridViewModel vm) => vm.FilterMemberTeam));
+        grid.Columns.Add(team);
+        var type = new AlderTableColumn
+        {
+            Key = "type", Header = "Worker type", Width = GridLength.Star, MinWidth = 120,
+            Binding = CompiledBinding.Create((DataGridDemoRow row) => row.Category),
+            FilterKind = DataGridFilterKind.Choice, FilterPlaceholder = "All types"
+        };
+        type.Bind(AlderTableColumn.FilterValueSelectorProperty, CompiledBinding.Create((DataGridViewModel vm) => vm.FilterMemberType));
+        type.Bind(AlderTableColumn.FilterOptionsProperty, CompiledBinding.Create((DataGridViewModel vm) => vm.HeaderWorkerOptions));
+        grid.Columns.Add(type);
+        var status = new AlderTableColumn
+        {
+            Key = "status", Header = "Status", Width = GridLength.Star, MinWidth = 102,
+            FilterKind = DataGridFilterKind.Choice, FilterPlaceholder = "All statuses",
+            CellTemplate = (IDataTemplate)this.FindResource("GridStatus")!
+        };
+        status.Bind(AlderTableColumn.FilterValueSelectorProperty, CompiledBinding.Create((DataGridViewModel vm) => vm.FilterMemberStatus));
+        status.Bind(AlderTableColumn.FilterOptionsProperty, CompiledBinding.Create((DataGridViewModel vm) => vm.HeaderStatusOptions));
+        grid.Columns.Add(status);
+        grid.Columns.Add(new AlderTableColumn
+        {
+            Key = "actions", Header = "Row actions", IsActionColumn = true, Width = new GridLength(88),
+            CanUserResize = false, Pin = TableColumnPin.End,
+            CellTheme = (ControlTheme)this.FindResource("AlderDataGridActionsCellTheme")!,
+            CellTemplate = (IDataTemplate)this.FindResource("GridTeamActions")!
+        });
+        var clear = new AlderButton { Content = "Clear filters", Size = AlderSize.Small, Variant = ButtonVariant.Ghost };
+        clear.Bind(Button.CommandProperty, CompiledBinding.Create((DataGridViewModel vm) => vm.ClearHeaderFilters));
+        clear.Bind(InputElement.IsEnabledProperty, grid.GetObservable(AlderDataGrid.HasActiveFiltersProperty));
+        var count = new AlderTextBlock { FontSize = 12 };
+        count.Bind(TextBlock.TextProperty, grid.GetObservable(AlderDataGrid.VisibleRowCountProperty).Select(value => value.ToString()));
+        grid.Footer = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 6, Children = { new AlderTextBlock { Text = "Rows shown", FontSize = 12 }, count } };
+        var toolbar = new DockPanel { Children = { clear, new AlderTextBlock { Text = "Team members", VerticalAlignment = VerticalAlignment.Center } } };
+        DockPanel.SetDock(clear, Dock.Right);
+        var preview = new StackPanel { Spacing = 10, MaxWidth = 820, Children = { toolbar, grid } };
+      ]]></g:ExampleCard.CSharpSource>
+    </g:ExampleCard>
+
     <g:ExampleCard x:Name="SampleTeam" Title="{DynamicResource GalleryText.DataGridTeamMembers}">
       <g:ExampleCard.Preview>
         <Border Padding="12,20" MinHeight="670">
@@ -429,7 +568,7 @@
               <alder:AlderTableColumn Key="status" Header="{DynamicResource GalleryText.DataGridStatus}" Width="122" MinWidth="100" CanSort="True" SortComparison="{CompiledBinding CompareStatus}" CellTemplate="{StaticResource GridStatus}" />
               <alder:AlderTableColumn Key="startDate" Header="{DynamicResource GalleryText.DataGridStartDate}" Width="160" MinWidth="150" x:DataType="vm:DataGridDemoRow" Binding="{CompiledBinding Date}" />
               <alder:AlderTableColumn Key="teams" Header="{DynamicResource GalleryText.DataGridTeams}" Width="277" MinWidth="260" x:DataType="vm:DataGridDemoRow" Binding="{CompiledBinding Method}" />
-              <alder:AlderTableColumn Key="actions" Header="" Width="53" MinWidth="50" HorizontalContentAlignment="Center" CellTheme="{StaticResource AlderDataGridActionsCellTheme}" CellTemplate="{StaticResource GridTeamActions}" />
+              <alder:AlderTableColumn Key="actions" IsActionColumn="True" Header="" Width="53" MinWidth="50" HorizontalContentAlignment="Center" CellTheme="{StaticResource AlderDataGridActionsCellTheme}" CellTemplate="{StaticResource GridTeamActions}" />
               <alder:AlderDataGrid.Footer>
                 <alder:AlderPagination Size="Small" CurrentPage="{CompiledBinding TeamPage, Mode=TwoWay}" PageCount="{CompiledBinding TeamPageCount}" Summary="{CompiledBinding TeamSummary}" />
               </alder:AlderDataGrid.Footer>
@@ -530,6 +669,7 @@
         grid.Columns.Add(new AlderTableColumn
         {
             Key = "actions",
+            IsActionColumn = true,
             Header = "Actions",
             Width = new GridLength(53),
             MinWidth = 50,
@@ -1332,7 +1472,7 @@
               <alder:AlderTableColumn Key="region" Header="{DynamicResource GalleryText.DataGridRegion}" Width="130" MinWidth="130" x:DataType="vm:DataGridDemoRow" Binding="{CompiledBinding Region}" />
               <alder:AlderTableColumn Key="description" Header="{DynamicResource GalleryText.DataGridDescription}" Width="240" MinWidth="240" x:DataType="vm:DataGridDemoRow" Binding="{CompiledBinding Role}" />
               <alder:AlderTableColumn Key="date" Header="{DynamicResource GalleryText.DataGridDate}" Width="120" MinWidth="120" x:DataType="vm:DataGridDemoRow" Binding="{CompiledBinding Date}" />
-              <alder:AlderTableColumn Key="actions" Header="" Width="75" CanUserResize="False" HorizontalContentAlignment="Center" Pin="End" CellTheme="{StaticResource AlderDataGridActionsCellTheme}" CellTemplate="{StaticResource GridPaymentActions}" />
+              <alder:AlderTableColumn Key="actions" IsActionColumn="True" Header="" Width="75" CanUserResize="False" HorizontalContentAlignment="Center" Pin="End" CellTheme="{StaticResource AlderDataGridActionsCellTheme}" CellTemplate="{StaticResource GridPaymentActions}" />
             </alder:AlderDataGrid>
           </StackPanel>
         </Border>
@@ -1435,6 +1575,7 @@
         grid.Columns.Add(new AlderTableColumn
         {
             Key = "actions",
+            IsActionColumn = true,
             Header = "Actions",
             Width = new GridLength(75),
             CanUserResize = false,

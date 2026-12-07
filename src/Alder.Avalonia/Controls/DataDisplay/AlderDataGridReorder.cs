@@ -57,7 +57,7 @@ public sealed partial class AlderDataGrid
 
     private ReorderSession? reorder;
     private DispatcherTimer? reorderScroll;
-    internal bool CanStartReorder => CanReorderRows && ReorderCommand is not null &&
+    internal bool CanStartReorder => CanReorderRows && ReorderCommand is not null && !HasActiveFilters &&
         (SortDescriptor is null || AllowReorderWhenSorted);
 
     /// <summary>Initializes a new instance of <see cref="AlderDataGrid"/>.</summary>

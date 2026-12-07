@@ -163,7 +163,7 @@ public abstract partial class AlderPicker : SelectingItemsControl
     public bool IsLoading { get => GetValue(IsLoadingProperty); set => SetValue(IsLoadingProperty, value); }
     /// <summary>Whether the picker exposes a way to clear its current value.</summary>
     public bool ShowClearButton { get => GetValue(ShowClearButtonProperty); set => SetValue(ShowClearButtonProperty, value); }
-    /// <summary>Whether the drop-down can open with no available options.</summary>
+    /// <summary>Whether the drop-down may open before options are supplied. An open drop-down can display empty search results.</summary>
     public bool AllowsEmptyCollection { get => GetValue(AllowsEmptyCollectionProperty); set => SetValue(AllowsEmptyCollectionProperty, value); }
     /// <summary>Whether an editable picker accepts text outside the supplied options.</summary>
     public bool AllowsCustomValue { get => GetValue(AllowsCustomValueProperty); set => SetValue(AllowsCustomValueProperty, value); }
@@ -192,6 +192,8 @@ public abstract partial class AlderPicker : SelectingItemsControl
     public bool IsEditable => this is AlderComboBox;
 
     internal Action<AlderPicker, AlderPopover, AlderSearchField?>? StyleDropDown { get; set; }
+    internal string? DropDownListThemeKey { get; set; }
+    internal string? SelectionCountFormatKey { get; set; }
     internal bool UseCompactSelectionTags { get; set; }
 
     private Control? anchor;
@@ -217,7 +219,9 @@ public abstract partial class AlderPicker : SelectingItemsControl
     private bool changingFocus;
     private bool closing;
     private bool showUnfilteredItems;
-    private bool keepDraftOnClose;
+    private bool? searchPopupAbove;
+    private double searchPopupRoom;
+    private double searchPopupHeight;
     private string? committedCustomText;
     private bool templateChanging;
     private long lastTypedAt;
@@ -232,6 +236,7 @@ public abstract partial class AlderPicker : SelectingItemsControl
     private bool HasSearch => this is AlderAutocomplete or AlderModelPicker { ShowSearch: true } or AlderSelect { IsSearchEnabled: true };
     private bool IsSelect => this is AlderSelect;
     private bool UsesListBoxPopup => IsSelect || IsEditable;
+    private bool UsesCustomPopupPlacement => UsesListBoxPopup || HasSearch;
 
     /// <summary>Initializes a new instance of <see cref="AlderPicker"/>.</summary>
     protected AlderPicker()
@@ -479,8 +484,12 @@ public abstract partial class AlderPicker : SelectingItemsControl
     {
         var selected = Selection.SelectedItems;
         var captions = UsesSelectionKeys ? (SelectedKeys ?? []).Select(KeyCaption).ToArray() : selected.Select(GetText).ToArray();
-        SelectionText = UsesListBoxPopup ? JoinSelectValues(captions) :
-            string.Join(CultureInfo.CurrentCulture.TextInfo.ListSeparator + " ", captions);
+        if (captions.Length > 1 && SelectionCountFormatKey is { } key &&
+            this.TryFindResource(key, out var format) && format is string pattern)
+            SelectionText = string.Format(CultureInfo.CurrentCulture, pattern, captions.Length);
+        else
+            SelectionText = UsesListBoxPopup ? JoinSelectValues(captions) :
+                string.Join(CultureInfo.CurrentCulture.TextInfo.ListSeparator + " ", captions);
         PseudoClasses.Set(":has-selection", captions.Length > 0);
         PseudoClasses.Set(":selection-template", !IsMultiple && SelectedIndex >= 0 && SelectionTemplate is not null);
         PseudoClasses.Set(":multiple", IsMultiple);
@@ -641,12 +650,12 @@ public abstract partial class AlderPicker : SelectingItemsControl
     private void CreatePopup()
     {
         list = new PickerList(CreateRow) { Focusable = !IsEditable, UsesListBoxRows = UsesListBoxPopup };
-        list[!ThemeProperty] = new DynamicResourceExtension(this switch
+        list[!ThemeProperty] = new DynamicResourceExtension(DropDownListThemeKey ?? (this switch
         {
             AlderModelPicker => "AlderModelPopupListTheme",
             AlderInlineSelect => "AlderInlineSelectListTheme",
             _ => UsesListBoxPopup ? "AlderSelectListTheme" : "AlderPickerListTheme"
-        });
+        }));
         list.AddHandler(PointerReleasedEvent, OnItemReleased, UsesListBoxPopup ? RoutingStrategies.Bubble : RoutingStrategies.Tunnel, handledEventsToo: UsesListBoxPopup);
         status = new AlderTextBlock { Padding = new Thickness(10, 8), TextWrapping = TextWrapping.Wrap, IsVisible = false };
         status[!TextBlock.ForegroundProperty] = new DynamicResourceExtension("AlderMuted");
@@ -675,7 +684,6 @@ public abstract partial class AlderPicker : SelectingItemsControl
         list.AddHandler(ScrollViewer.ScrollChangedEvent, (_, _) => TryLoadMore());
         if (UsesListBoxPopup)
         {
-            list.AddHandler(PointerPressedEvent, (_, _) => list.ShowKeyboardFocus(false), RoutingStrategies.Tunnel);
             var spinner = new AlderSpinner { Size = SpinnerSize.Small, Width = 16, Height = 16, VerticalAlignment = VerticalAlignment.Center };
             spinner.Bind(IsVisibleProperty, this.GetBindingObservable(IsLoadingProperty));
             status.Padding = new Thickness(0);
@@ -705,7 +713,7 @@ public abstract partial class AlderPicker : SelectingItemsControl
             ShowMode = UsesListBoxPopup ? FlyoutShowMode.Transient : FlyoutShowMode.Standard,
             Motion = this is AlderInlineSelect ? AnchoredSurfaceMotion.InlineSelect :
                 UsesListBoxPopup ? AnchoredSurfaceMotion.ListBox : HasSearch ? AnchoredSurfaceMotion.Autocomplete : AnchoredSurfaceMotion.Default,
-            CustomPopupPlacementCallback = UsesListBoxPopup ? PlaceListBoxPopup : null,
+            CustomPopupPlacementCallback = UsesCustomPopupPlacement ? PlacePickerPopup : null,
             OverlayDismissEventPassThrough = true,
             MaxContentWidth = double.PositiveInfinity
         };
@@ -752,22 +760,22 @@ public abstract partial class AlderPicker : SelectingItemsControl
             return;
         }
         if (flyout?.IsOpen == true) return;
-        if (IsReadOnly || !IsEffectivelyEnabled || (ItemsView.Count == 0 && !AllowsEmptyCollection && !IsLoading))
+        bool searchingExternalSource = IsEditable && IsExternallyFiltered && !string.IsNullOrWhiteSpace(Text);
+        if (IsReadOnly || !IsEffectivelyEnabled ||
+            (ItemsView.Count == 0 && !AllowsEmptyCollection && !IsLoading && !searchingExternalSource))
         {
             SetCurrentValue(IsDropDownOpenProperty, false);
             return;
         }
 
         if (flyout is null) CreatePopup();
+        searchPopupAbove = null;
+        panel!.Height = double.NaN;
         SizePopup();
-        panel!.FlowDirection = FlowDirection;
-        keepDraftOnClose = false;
+        panel.FlowDirection = FlowDirection;
         if (ItemContainerTheme is { } itemTheme) list!.ItemContainerTheme = itemTheme;
         else list!.ClearValue(ItemContainerThemeProperty);
-        if (UsesListBoxPopup)
-        {
-            list!.ShowKeyboardFocus(IsSelect && trigger?.Classes.Contains(":focus-visible") == true);
-        }
+        list!.ResetHighlight(IsSelect && trigger?.Classes.Contains(":focus-visible") == true);
         if (search is not null)
         {
             search.SetCurrentValue(TextBox.TextProperty, Text);
@@ -775,13 +783,13 @@ public abstract partial class AlderPicker : SelectingItemsControl
         }
         RefreshRows();
         if (!IsDropDownOpen) return;
-        flyout!.Placement = UsesListBoxPopup ? PlacementMode.Custom : FlowDirection == FlowDirection.RightToLeft
+        flyout!.Placement = UsesCustomPopupPlacement ? PlacementMode.Custom : FlowDirection == FlowDirection.RightToLeft
             ? PlacementMode.BottomEdgeAlignedRight : PlacementMode.BottomEdgeAlignedLeft;
         flyout.OverlayInputPassThroughElement = field;
         flyout.ShowAt(field);
     }
 
-    private void PlaceListBoxPopup(CustomPopupPlacement placement)
+    private void PlacePickerPopup(CustomPopupPlacement placement)
     {
         // Position the visible surface relative to the trigger and leave room for the popup shadow around it.
         bool rtl = FlowDirection == FlowDirection.RightToLeft;
@@ -807,8 +815,13 @@ public abstract partial class AlderPicker : SelectingItemsControl
             _ when alignRight => (PopupAnchor.Bottom | PopupAnchor.Right, PopupGravity.Bottom | PopupGravity.Left),
             _ => (PopupAnchor.Bottom | PopupAnchor.Left, PopupGravity.Bottom | PopupGravity.Right)
         };
-        // Reserve a gap on both edges of the trigger. The native positioner can then flip without overlap.
-        double gap = GetValue(AlderSelect.DropDownGapProperty);
+        double gap = UsesListBoxPopup ? GetValue(AlderSelect.DropDownGapProperty) : flyout!.Offset;
+        bool keepSearchSide = !horizontal && (HasSearch || IsEditable) &&
+            TopLevel.GetTopLevel(this) is not null;
+        if (keepSearchSide)
+            PlaceSearchPopup(placement, gap);
+
+        // Reserve a gap on both edges of the trigger.
         placement.AnchorRectangle = placement.AnchorRectangle.Inflate(horizontal ? new Thickness(gap, 0) : new Thickness(0, gap));
         if (this is AlderModelPicker && panel is { Width: var innerWidth } && anchor is { } field &&
             double.IsFinite(innerWidth) && TopLevel.GetTopLevel(this) is { } root &&
@@ -822,14 +835,65 @@ public abstract partial class AlderPicker : SelectingItemsControl
             double left = Math.Clamp(desired, gutter, Math.Max(gutter, root.ClientSize.Width - width - gutter));
             placement.AnchorRectangle = placement.AnchorRectangle.Translate(new Vector(left - desired, 0));
         }
-        placement.ConstraintAdjustment = (horizontal ? PopupPositionerConstraintAdjustment.FlipX : PopupPositionerConstraintAdjustment.FlipY) |
-            PopupPositionerConstraintAdjustment.SlideX | PopupPositionerConstraintAdjustment.SlideY |
+        var flip = horizontal ? PopupPositionerConstraintAdjustment.FlipX :
+            keepSearchSide ? PopupPositionerConstraintAdjustment.None : PopupPositionerConstraintAdjustment.FlipY;
+        placement.ConstraintAdjustment = flip | PopupPositionerConstraintAdjustment.SlideX | PopupPositionerConstraintAdjustment.SlideY |
             PopupPositionerConstraintAdjustment.ResizeX | PopupPositionerConstraintAdjustment.ResizeY;
+    }
+
+    private void PlaceSearchPopup(CustomPopupPlacement placement, double gap)
+    {
+        var root = TopLevel.GetTopLevel(this)!;
+        var viewport = new Rect(root.ClientSize).Deflate(root.InsetsManager?.SafeAreaPadding ?? default)
+            .Deflate(new Thickness(0, 8));
+        var bounds = placement.AnchorRectangle;
+        double above = Math.Max(0, bounds.Top - viewport.Top - gap);
+        double below = Math.Max(0, viewport.Bottom - bounds.Bottom - gap);
+        double height = placement.PopupSize.Deflate(placement.Deflate).Height;
+        bool prefersAbove = placement.Gravity.HasFlag(PopupGravity.Top);
+        bool openAbove = searchPopupAbove ??
+            (prefersAbove ? height <= above || above >= below : height > below && above > below);
+        double room = openAbove ? above : below;
+
+        if (searchPopupAbove is null || searchPopupRoom != room)
+        {
+            var inset = flyout!.ContentPadding + flyout.SurfaceBorderThickness;
+            double chrome = panel!.Children.Where(section => section != list && section.IsVisible)
+                .Sum(section => section.DesiredSize.Height);
+            double minimumHeight = chrome + inset.Top + inset.Bottom + Math.Min(36, MaxDropDownHeight);
+            double otherRoom = openAbove ? below : above;
+            // Viewport or anchor changes can make the current side unusable. Result changes alone keep the side.
+            if (searchPopupAbove.HasValue && room < minimumHeight && otherRoom > room)
+            {
+                openAbove = !openAbove;
+                room = otherRoom;
+            }
+
+            // Use the first measured height above the trigger so shorter results do not move the search input.
+            if (openAbove && searchPopupAbove != true)
+                searchPopupHeight = Math.Min(Math.Max(height, minimumHeight), room);
+            searchPopupAbove = openAbove;
+            searchPopupRoom = room;
+            Dispatcher.UIThread.Post(() =>
+            {
+                if (IsDropDownOpen && searchPopupAbove.HasValue) SizePopup();
+            }, DispatcherPriority.Loaded);
+        }
+
+        placement.Anchor = (placement.Anchor & ~(PopupAnchor.Top | PopupAnchor.Bottom)) |
+            (openAbove ? PopupAnchor.Top : PopupAnchor.Bottom);
+        placement.Gravity = (placement.Gravity & ~(PopupGravity.Top | PopupGravity.Bottom)) |
+            (openAbove ? PopupGravity.Top : PopupGravity.Bottom);
     }
 
     private void SizePopup()
     {
         if (panel is null || list is null || anchor is not { } field) return;
+        if (searchPopupAbove.HasValue && !IsEditable && !HasSearch)
+        {
+            searchPopupAbove = null;
+            panel.Height = double.NaN;
+        }
         var root = TopLevel.GetTopLevel(this);
         if (UsesListBoxPopup)
         {
@@ -846,32 +910,52 @@ public abstract partial class AlderPicker : SelectingItemsControl
             // A full-width search field otherwise requests all horizontal space offered by the popup.
             panel.Width = explicitWidth.HasValue || IsSelect && HasSearch ? contentWidth : double.NaN;
             panel.MaxWidth = availableWidth;
-            var height = root?.ClientSize.Height ?? double.PositiveInfinity;
-            if (root is not null && field.TranslatePoint(default, root) is { } top)
+            if (searchPopupAbove is null)
             {
-                if (!IsSidePlacement(inline?.DropDownPlacement))
-                    height = Math.Max(top.Y, height - top.Y - field.Bounds.Height);
-                height -= 14;
-            }
-            var chromeHeight = IsLoading ? 36d : 0;
-            if (this is AlderModelPicker)
-            {
-                chromeHeight = 0;
-                foreach (var section in panel.Children)
+                var height = root?.ClientSize.Height ?? double.PositiveInfinity;
+                if (root is not null && field.TranslatePoint(default, root) is { } top)
                 {
-                    if (section == list || !section.IsVisible) continue;
-                    section.Measure(new Size(contentWidth, double.PositiveInfinity));
-                    chromeHeight += section.DesiredSize.Height;
+                    if (!IsSidePlacement(inline?.DropDownPlacement))
+                        height = Math.Max(top.Y, height - top.Y - field.Bounds.Height);
+                    height -= 14;
                 }
+                var chromeHeight = this is AlderModelPicker ? MeasurePopupChrome(contentWidth) : IsLoading ? 36d : 0;
+                list.MaxHeight = Math.Min(MaxDropDownHeight, Math.Max(36, height - inset.Top - inset.Bottom - chromeHeight));
             }
-            list.MaxHeight = Math.Min(MaxDropDownHeight, Math.Max(36, height - inset.Top - inset.Bottom - chromeHeight));
         }
         else
         {
             panel.Width = Math.Max(0, field.Bounds.Width - 12);
-            var height = root?.ClientSize.Height ?? double.PositiveInfinity;
-            list.MaxHeight = Math.Min(MaxDropDownHeight, Math.Max(36, height - (HasSearch ? 68 : 16)));
+            if (searchPopupAbove is null)
+            {
+                var height = root?.ClientSize.Height ?? double.PositiveInfinity;
+                list.MaxHeight = Math.Min(MaxDropDownHeight, Math.Max(36, height - (HasSearch ? 68 : 16)));
+            }
         }
+
+        if (searchPopupAbove is { } above)
+        {
+            var inset = flyout!.ContentPadding + flyout.SurfaceBorderThickness;
+            double width = double.IsFinite(panel.Width) ? panel.Width : Math.Max(panel.MinWidth, panel.Bounds.Width);
+            double chromeHeight = MeasurePopupChrome(width);
+            double available = (above ? Math.Min(searchPopupRoom, searchPopupHeight) : searchPopupRoom) - inset.Top - inset.Bottom;
+            // Keep the input and footer usable even in a short viewport.
+            double height = Math.Max(chromeHeight, available);
+            panel.Height = above ? height : double.NaN;
+            list.MaxHeight = Math.Min(MaxDropDownHeight, Math.Max(0, height - chromeHeight));
+        }
+    }
+
+    private double MeasurePopupChrome(double width)
+    {
+        double height = 0;
+        foreach (var section in panel!.Children)
+        {
+            if (ReferenceEquals(section, list) || !section.IsVisible) continue;
+            section.Measure(new Size(width, double.PositiveInfinity));
+            height += section.DesiredSize.Height;
+        }
+        return height;
     }
 
     private static bool IsSidePlacement(PlacementMode? placement) => placement is
@@ -919,8 +1003,6 @@ public abstract partial class AlderPicker : SelectingItemsControl
     private void OnPopupClosed(object? sender, EventArgs e)
     {
         bool reopen = closing && IsDropDownOpen;
-        bool preserveDraft = keepDraftOnClose;
-        keepDraftOnClose = false;
         closing = false;
         if (reopen && !templateChanging)
         {
@@ -930,7 +1012,7 @@ public abstract partial class AlderPicker : SelectingItemsControl
         if (IsDropDownOpen) SetCurrentValue(IsDropDownOpenProperty, false);
         if (list is not null) list.SelectedIndex = -1;
         if (search is not null) WriteText(null);
-        if (IsEditable && !IsMultiple && !preserveDraft && !IsReadOnly) FinishEditing();
+        if (IsEditable && !IsMultiple && !IsReadOnly) FinishEditing();
     }
 
     private void FinishEditing()
@@ -987,12 +1069,6 @@ public abstract partial class AlderPicker : SelectingItemsControl
             group = nextGroup;
             result.Add(new PickerEntry(index, item));
         }
-        if (IsEditable && IsDropDownOpen && result.Count == 0 && (!append || rows.Count == 0) && !AllowsEmptyCollection && !IsLoading)
-        {
-            keepDraftOnClose = true;
-            SetCurrentValue(IsDropDownOpenProperty, false);
-            return;
-        }
         indexedItemCount = ItemsView.Count;
         lastGroup = group;
         rowsHaveSections = hasSection;
@@ -1005,7 +1081,6 @@ public abstract partial class AlderPicker : SelectingItemsControl
         rowsQuery = query;
         rowsCompare = compare;
         if (UsesListBoxPopup) list.Classes.Set("sections", hasSection);
-        SizePopup();
         var offset = !queryChanged && UsesListBoxPopup && query.Length == 0 ? list.ScrollHost?.Offset : null;
         if (!append)
         {
@@ -1035,6 +1110,7 @@ public abstract partial class AlderPicker : SelectingItemsControl
                 }, DispatcherPriority.Loaded);
         }
         if (search is not null) search.ShowClearButton = !IsLoading;
+        SizePopup();
         QueuePageCheck();
     }
 
@@ -1164,6 +1240,8 @@ public abstract partial class AlderPicker : SelectingItemsControl
                 MoveActive(e.Key == Key.Home ? 1 : -1, edge: true);
                 e.Handled = true;
                 break;
+            case Key.Enter when IsDropDownOpen && IsEditable && !AllowsCustomValue && rows.Count == 0:
+                return;
             case Key.Enter when IsDropDownOpen:
             case Key.Space when IsDropDownOpen && this is AlderSelect && search?.IsFocused != true:
                 if (list?.SelectedItem is PickerEntry entry && IsEnabledOption(entry)) Commit(entry.SourceIndex);
@@ -1214,7 +1292,7 @@ public abstract partial class AlderPicker : SelectingItemsControl
             {
                 var entry = rows[i];
                 if (!IsEnabledOption(entry) || !compare.IsPrefix(GetText(entry.Item), typedPrefix, options)) continue;
-                if (IsSelect) list.ShowKeyboardFocus(true);
+                list.UseKeyboardHighlight();
                 list.SelectedIndex = i;
                 list.ScrollIntoView(i);
                 e.Handled = true;
@@ -1237,7 +1315,7 @@ public abstract partial class AlderPicker : SelectingItemsControl
     private void MoveActive(int direction, bool edge = false)
     {
         if (list is null || rows.Count == 0) return;
-        if (UsesListBoxPopup) list.ShowKeyboardFocus(true);
+        list.UseKeyboardHighlight();
         int current = list.SelectedIndex;
         int index = edge || current < 0 ? (direction > 0 ? 0 : rows.Count - 1) : current + direction;
         for (; index >= 0 && index < rows.Count; index += direction)
@@ -1413,26 +1491,194 @@ internal sealed class PickerRow(int index, string text, string? description, IIm
     public bool IsInSection { get; init; }
 }
 
-internal sealed class PickerList(Func<PickerEntry, PickerRow> createRow) : ListBox
+internal enum PickerHighlightMode { Default, Pointer, Keyboard, Scrolling }
+
+internal sealed class PickerList : ListBox
 {
-    private bool focusVisible;
+    public static readonly AttachedProperty<PickerHighlightMode> HighlightModeProperty =
+        AvaloniaProperty.RegisterAttached<PickerList, StyledElement, PickerHighlightMode>("HighlightMode", inherits: true);
+
+    private const double HoverBoundaryTolerance = 1;
+    private static readonly TimeSpan ScrollIdleDelay = TimeSpan.FromMilliseconds(120);
+    private readonly Func<PickerEntry, PickerRow> createRow;
+    private DispatcherTimer? scrollIdleTimer;
+    private bool draggingScrollThumb;
+    private Point? pointerInRoot;
+    private ListBoxItem? hoveredRow;
+
     public bool UsesListBoxRows { get; init; }
     public ScrollViewer? ScrollHost { get; private set; }
+
+    public PickerList(Func<PickerEntry, PickerRow> createRow)
+    {
+        this.createRow = createRow;
+        AddHandler(PointerMovedEvent, OnPointerInteraction, RoutingStrategies.Tunnel, handledEventsToo: true);
+        AddHandler(PointerPressedEvent, OnPointerInteraction, RoutingStrategies.Tunnel, handledEventsToo: true);
+        AddHandler(PointerWheelChangedEvent, OnPointerWheel, RoutingStrategies.Tunnel, handledEventsToo: true);
+        AddHandler(Thumb.DragStartedEvent, OnScrollThumbDragStarted, handledEventsToo: true);
+        AddHandler(Thumb.DragCompletedEvent, OnScrollThumbDragCompleted, handledEventsToo: true);
+        LayoutUpdated += (_, _) =>
+        {
+            if (pointerInRoot.HasValue && GetValue(HighlightModeProperty) == PickerHighlightMode.Pointer)
+                UpdateHoveredRow(HoverBoundaryTolerance);
+        };
+    }
 
     protected override Type StyleKeyOverride => typeof(ListBox);
 
     protected override void OnApplyTemplate(TemplateAppliedEventArgs e)
     {
+        if (ScrollHost is not null) ScrollHost.PropertyChanged -= OnScrollHostPropertyChanged;
         base.OnApplyTemplate(e);
         ScrollHost = e.NameScope.Find<ScrollViewer>("PART_PickerScroll");
+        if (ScrollHost is not null) ScrollHost.PropertyChanged += OnScrollHostPropertyChanged;
     }
 
-    public void ShowKeyboardFocus(bool visible)
+    protected override void OnDetachedFromVisualTree(VisualTreeAttachmentEventArgs e)
     {
-        if (focusVisible == visible) return;
-        focusVisible = visible;
+        ResetHighlight(keyboard: false);
+        base.OnDetachedFromVisualTree(e);
+    }
+
+    protected override void OnPointerExited(PointerEventArgs e)
+    {
+        base.OnPointerExited(e);
+        pointerInRoot = null;
+        SetHoveredRow(null);
+    }
+
+    protected override void OnPointerEntered(PointerEventArgs e)
+    {
+        base.OnPointerEntered(e);
+        RememberPointer(e);
+        if (GetValue(HighlightModeProperty) == PickerHighlightMode.Pointer)
+            UpdateHoveredRow(HoverBoundaryTolerance);
+    }
+
+    public void ResetHighlight(bool keyboard)
+    {
+        draggingScrollThumb = false;
+        scrollIdleTimer?.Stop();
+        pointerInRoot = null;
+        SetHoveredRow(null);
+        SetValue(HighlightModeProperty, keyboard ? PickerHighlightMode.Keyboard : PickerHighlightMode.Pointer);
+    }
+
+    public void UseKeyboardHighlight()
+    {
+        scrollIdleTimer?.Stop();
+        SetHoveredRow(null);
+        SetValue(HighlightModeProperty, PickerHighlightMode.Keyboard);
+    }
+
+    private void OnPointerInteraction(object? sender, PointerEventArgs e)
+    {
+        RememberPointer(e);
+        if (GetValue(HighlightModeProperty) == PickerHighlightMode.Keyboard)
+            SetValue(HighlightModeProperty, PickerHighlightMode.Pointer);
+        if (GetValue(HighlightModeProperty) == PickerHighlightMode.Pointer)
+            UpdateHoveredRow(HoverBoundaryTolerance);
+    }
+
+    private void OnPointerWheel(object? sender, PointerWheelEventArgs e)
+    {
+        if (ScrollHost is { ScrollBarMaximum.Y: > 0 } scroll && e.Delta.Y != 0 &&
+            (GetValue(HighlightModeProperty) == PickerHighlightMode.Scrolling ||
+             (e.Delta.Y < 0 ? scroll.Offset.Y < scroll.ScrollBarMaximum.Y : scroll.Offset.Y > 0)))
+        {
+            RememberPointer(e);
+            SuspendPointerHighlight();
+        }
+        else
+            OnPointerInteraction(sender, e);
+    }
+
+    private void OnScrollHostPropertyChanged(object? sender, AvaloniaPropertyChangedEventArgs e)
+    {
+        if (e.Property == ScrollViewer.OffsetProperty && this.IsAttachedToVisualTree() &&
+            GetValue(HighlightModeProperty) != PickerHighlightMode.Keyboard)
+            SuspendPointerHighlight();
+    }
+
+    private void OnScrollThumbDragStarted(object? sender, VectorEventArgs e)
+    {
+        if (!IsScrollThumb(e.Source)) return;
+        draggingScrollThumb = true;
+        SuspendPointerHighlight();
+    }
+
+    private void OnScrollThumbDragCompleted(object? sender, VectorEventArgs e)
+    {
+        if (!draggingScrollThumb || !IsScrollThumb(e.Source)) return;
+        draggingScrollThumb = false;
+        if (GetValue(HighlightModeProperty) == PickerHighlightMode.Scrolling)
+            SuspendPointerHighlight();
+    }
+
+    private bool IsScrollThumb(object? source) =>
+        source is Thumb { TemplatedParent: ScrollBar bar } && ReferenceEquals(bar.TemplatedParent, ScrollHost);
+
+    private void SuspendPointerHighlight()
+    {
+        SetValue(HighlightModeProperty, PickerHighlightMode.Scrolling);
+        SetHoveredRow(null);
+        scrollIdleTimer?.Stop();
+        if (draggingScrollThumb) return;
+        if (scrollIdleTimer is null)
+        {
+            scrollIdleTimer = new DispatcherTimer(DispatcherPriority.Render) { Interval = ScrollIdleDelay };
+            scrollIdleTimer.Tick += RestorePointerHighlight;
+        }
+        scrollIdleTimer.Start();
+    }
+
+    private void RestorePointerHighlight(object? sender, EventArgs e)
+    {
+        scrollIdleTimer?.Stop();
+        SetValue(HighlightModeProperty, PickerHighlightMode.Pointer);
+        UpdateHoveredRow(0);
+    }
+
+    private void RememberPointer(PointerEventArgs e) =>
+        pointerInRoot = e.Pointer.Type != PointerType.Touch && TopLevel.GetTopLevel(this) is { } root
+            ? e.GetPosition(root)
+            : null;
+
+    private void UpdateHoveredRow(double tolerance)
+    {
+        if (pointerInRoot is not { } point || TopLevel.GetTopLevel(this) is not { } root ||
+            ScrollHost is not { } scroll || root.TranslatePoint(point, scroll) is not { } scrollPoint ||
+            !new Rect(scroll.Bounds.Size).ContainsExclusive(scrollPoint))
+        {
+            SetHoveredRow(null);
+            return;
+        }
+
+        // Layout bounds stay stable when a rounded row background changes. Different thresholds
+        // for entry and exit keep pointer jitter at a row boundary from toggling that row.
+        var inset = new Thickness(0, tolerance);
+        if (hoveredRow is { IsEffectivelyEnabled: true } current && root.TranslatePoint(point, current) is { } currentPoint &&
+            new Rect(current.Bounds.Size).Inflate(inset).ContainsExclusive(currentPoint)) return;
+
         foreach (var container in GetRealizedContainers())
-            container.Classes.Set("pointer-mode", !visible);
+        {
+            if (container is ListBoxItem { IsEffectivelyEnabled: true, Content: PickerRow { IsOption: true } } row &&
+                root.TranslatePoint(point, row) is { } rowPoint &&
+                new Rect(row.Bounds.Size).Deflate(inset).ContainsExclusive(rowPoint))
+            {
+                SetHoveredRow(row);
+                return;
+            }
+        }
+        SetHoveredRow(null);
+    }
+
+    private void SetHoveredRow(ListBoxItem? row)
+    {
+        if (hoveredRow == row) return;
+        hoveredRow?.Classes.Remove("picker-hover");
+        hoveredRow = row;
+        hoveredRow?.Classes.Add("picker-hover");
     }
 
     protected override void PrepareContainerForItemOverride(Control container, object? item, int index)
@@ -1451,7 +1697,6 @@ internal sealed class PickerList(Func<PickerEntry, PickerRow> createRow) : ListB
         if (UsesListBoxRows)
         {
             container.Focusable = false;
-            container.Classes.Set("pointer-mode", !focusVisible);
             container.Classes.Set("group-option", row.IsInSection);
         }
         AutomationProperties.SetName(container, row.Text);
@@ -1460,6 +1705,7 @@ internal sealed class PickerList(Func<PickerEntry, PickerRow> createRow) : ListB
 
     protected override void ClearContainerForItemOverride(Control container)
     {
+        if (ReferenceEquals(hoveredRow, container)) SetHoveredRow(null);
         base.ClearContainerForItemOverride(container);
         container.ClearValue(DataContextProperty);
     }

@@ -20,6 +20,7 @@ internal sealed class AnchoredSurface : Panel
     private static readonly SplineEasing AutocompleteEnterEase = new(.32, .72, 0, 1);
     private static readonly SplineEasing AutocompleteExitEase = new(.25, .46, .45, .94);
     private readonly Border frame;
+    private readonly Border contentClip;
     private Border? backdrop;
     private ArrowGlyph? arrow;
     private Point? lastAnchor;
@@ -27,10 +28,18 @@ internal sealed class AnchoredSurface : Panel
     public AnchoredSurface(bool tooltip)
     {
         Name = tooltip ? "AlderToolTipSurface" : "AlderPopoverSurface";
+        var radius = new CornerRadius(tooltip ? 12 : 24);
+        // Keep clipping on the content layer so the frame's shadow and arrow can extend outside it.
+        contentClip = new Border
+        {
+            ClipToBounds = true,
+            CornerRadius = radius,
+            Padding = new Thickness(tooltip ? 8 : 16)
+        };
         frame = new Border
         {
-            CornerRadius = new CornerRadius(tooltip ? 12 : 24),
-            Padding = new Thickness(tooltip ? 8 : 16)
+            CornerRadius = radius,
+            Child = contentClip
         };
         Children.Add(frame);
         Margin = ShadowMargin;
@@ -40,7 +49,7 @@ internal sealed class AnchoredSurface : Panel
         frame[!Border.BoxShadowProperty] = new DynamicResourceExtension("AlderToolbarShadow");
     }
 
-    public Control? Child { get => frame.Child; set => frame.Child = value; }
+    public Control? Child { get => contentClip.Child; set => contentClip.Child = value; }
 
     public bool ShowArrow
     {
@@ -63,9 +72,10 @@ internal sealed class AnchoredSurface : Panel
         IBrush? borderBrush, Thickness borderThickness, BoxShadows? shadow, double blurRadius = 0)
     {
         frame.CornerRadius = radius;
-        frame.Padding = padding;
-        frame.BorderBrush = borderBrush;
-        frame.BorderThickness = borderThickness;
+        contentClip.CornerRadius = radius;
+        contentClip.Padding = padding;
+        contentClip.BorderBrush = borderBrush;
+        contentClip.BorderThickness = borderThickness;
         if (background is null)
             frame[!Border.BackgroundProperty] = new DynamicResourceExtension(blurRadius > 0 ? "AlderPopoverBackdropTint" : "AlderSurface");
         else frame.Background = background;
@@ -85,7 +95,7 @@ internal sealed class AnchoredSurface : Panel
 
         if (backdrop is null)
         {
-            // Clip only the sampling layer. The frame still draws its shadow outside the radius.
+            // The backdrop samples only inside the same rounded outline as the content.
             backdrop = new Border { ClipToBounds = true, IsHitTestVisible = false, BackdropEffect = new BlurEffect() };
             Children.Insert(0, backdrop);
         }

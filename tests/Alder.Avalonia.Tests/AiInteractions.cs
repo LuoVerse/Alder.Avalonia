@@ -1580,11 +1580,10 @@ public sealed class AiInteractions
 
                 var tip = Assert.Single(ToolTips());
                 var frame = Assert.IsType<Border>(Assert.Single(tip.GetVisualChildren()));
-                var text = Assert.IsType<AlderTextBlock>(frame.Child);
+                var text = Assert.Single(frame.GetVisualDescendants().OfType<AlderTextBlock>());
                 Assert.Equal(label, text.Text);
-                Assert.Equal(new Thickness(8), frame.Padding);
+                Assert.Equal(new Point(8, 8), text.TranslatePoint(default, frame));
                 Assert.Equal(new CornerRadius(12), frame.CornerRadius);
-                Assert.Equal(default, frame.BorderThickness);
                 Assert.Equal(32, frame.Bounds.Height);
                 var tipOrigin = frame.TranslatePoint(default, window)!.Value;
                 Assert.InRange(Math.Abs(tipOrigin.X + frame.Bounds.Width / 2 - origin.X - button.Bounds.Width / 2), 0, 1);

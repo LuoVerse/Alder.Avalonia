@@ -44,6 +44,16 @@ For a review checklist, keep completion on each business record. In the columnâ€
 
 A fixed `RowHeight` with `Virtualized="True"` lets a scrollable grid rebind its visible row containers in place. Auto columns still measure every realized row, including content outside the horizontal viewport.
 
+## Header filters
+
+Set `ShowFilterRow` and give each filterable column a unique `Key` and a `FilterKind`. `Text` matches a substring in that column with `StringComparison.OrdinalIgnoreCase` as you type. `Choice` shows a checkbox list and matches any checked value. Use `AlderDataGridFilterOption` to provide each distinct value and its display label. `FilterPlaceholder` sets the search hint or the caption when no options are checked.
+
+For local filtering, bind each column's `FilterValueSelector` to a function that extracts that column's value from a row. Active column conditions combine with AND and run before local sorting. In a tree, excluding a parent hides its branch. Row reordering pauses while filters are active.
+
+Set `IsActionColumn="True"` on columns whose `CellTemplate` supplies row actions. The filter row leaves an empty slot for an action column and excludes that column from filtering. Marking a column as an action column at runtime clears its existing condition. Published filter snapshots exclude action columns.
+
+For server paging, set `FilterMode="External"` and handle `FilterChangedCommand`. The command receives a read-only snapshot keyed by column key. A text filter stores a string and a choice filter stores an `IReadOnlyList<object?>` of checked values. Unchecking the last option removes the column's condition. Query using the snapshot and replace `ItemsSource` with the resulting page. Discard responses from superseded queries. Bind `Filters` two-way to restore conditions and use `ClearFilters()` to clear them. [Gallery example](../../samples/Alder.Avalonia.Gallery/Views/DataGridExample.axaml)
+
 ## Verify
 
 Verify the grid scrolls internally, sort requests reach the host, and selection remains attached to original business keys after refresh. Test drag cancellation and the active-sort reorder policy.

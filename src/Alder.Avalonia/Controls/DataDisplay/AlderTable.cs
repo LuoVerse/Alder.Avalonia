@@ -184,6 +184,7 @@ public partial class AlderTable : TemplatedControl
     internal event EventHandler? RowsChanged;
     private protected TableView? NativeView => view;
     private protected virtual bool ApplyLocalSort => true;
+    private protected virtual Predicate<object>? CreateRowFilter() => null;
     private protected virtual bool CanAppendRows => true;
     private protected virtual bool CanRequestMoreRows => true;
     private protected virtual double GetVerticalExtent(ScrollViewer scroll) => scroll.Extent.Height;
@@ -331,8 +332,8 @@ public partial class AlderTable : TemplatedControl
             if (observedColumns.Add(column)) column.PropertyChanged += OnColumnChanged;
         }
         UpdateSortIndicators();
-        RebuildRows();
         OnColumnsUpdated();
+        RebuildRows();
     }
 
     private void OnColumnChanged(object? sender, AvaloniaPropertyChangedEventArgs change)
@@ -380,7 +381,7 @@ public partial class AlderTable : TemplatedControl
         var compare = !ApplyLocalSort || sort is null ? null : Columns.FirstOrDefault(column => column.Key == sort.ColumnKey)?.SortComparison;
         var comparer = compare is null ? null : Comparer<object>.Create(compare);
         if (ItemsSource is { } source)
-            AppendRows(source, 0, null, output, comparer, sort?.Direction == TableSortDirection.Descending);
+            AppendRows(source, 0, null, output, comparer, sort?.Direction == TableSortDirection.Descending, CreateRowFilter());
         UpdateItemContainerMode(output.Exists(item => item is TableViewRow));
         selectableRowCount = rows.Keys.Count(key => !disabledKeys.Contains(key));
 
@@ -430,10 +431,12 @@ public partial class AlderTable : TemplatedControl
 
     private protected virtual void OnVisibleRowsChanging(IReadOnlyList<object> nextRows) { }
 
-    private void AppendRows(IEnumerable source, int depth, object? parentKey, List<object> output, IComparer<object>? comparer, bool descending)
+    private void AppendRows(IEnumerable source, int depth, object? parentKey, List<object> output,
+        IComparer<object>? comparer, bool descending, Predicate<object>? filter)
     {
         ObserveCollection(source);
         IEnumerable<object> items = source.OfType<object>();
+        if (filter is not null) items = items.Where(item => filter(item));
         if (comparer is not null)
             items = descending ? items.OrderByDescending(item => item, comparer) : items.OrderBy(item => item, comparer);
 
@@ -460,7 +463,7 @@ public partial class AlderTable : TemplatedControl
             }
             rows.Add(key, (output.Count, depth, hasChildren, parentKey));
             output.Add(item);
-            if (children is { Length: > 0 }) AppendRows(children, depth + 1, key, output, comparer, descending);
+            if (children is { Length: > 0 }) AppendRows(children, depth + 1, key, output, comparer, descending, filter);
         }
     }
 
@@ -608,7 +611,7 @@ public partial class AlderTable : TemplatedControl
 
     private void OnViewSelectionChanged(object? sender, SelectionChangedEventArgs e)
     {
-        if (applyingSelection) return;
+        if (applyingSelection || !ReferenceEquals(e.Source, view)) return;
         if (SelectionMode == TableSelectionMode.None)
         {
             ApplySelection();

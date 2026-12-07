@@ -47,9 +47,14 @@ Defaults and binding modes come from Avalonia registration, before theme or styl
 | `CanSort` | `bool` | Read/write | `false` | `OneWay` | Whether the header can request a sort on this column. |
 | `CanUserResize` | `bool?` | Read/write | `null` | `OneWay` | — |
 | `CellTemplate` | `IDataTemplate?` | Read/write | `null` | `OneWay` | The whole row from the table’s `ItemsSource`; takes precedence over column Binding. / 表格数据源中的整行对象，优先于列的 Binding。 |
+| `FilterKind` | [`DataGridFilterKind`](../enums.md#datagridfilterkind) | Read/write | `None` | `OneWay` | The editor to display for this column in an AlderDataGrid filter row. Values / 取值 `None`, `Text`, `Choice`. |
+| `FilterOptions` | [`IReadOnlyList<AlderDataGridFilterOption>?`](alder-data-grid-filter-option.api.md) | Read/write | `null` | `OneWay` | The values and labels offered by a choice filter, in display order. |
+| `FilterPlaceholder` | `string?` | Read/write | `null` | `OneWay` | The placeholder shown when this column has no search text or checked options. |
+| `FilterValueSelector` | `Func<object, object?>?` | Read/write | `null` | `OneWay` | Extracts this column's value from a row when the grid filters locally. |
 | `Header` | `object?` | Read/write | `null` | `OneWay` | — |
 | `HeaderTemplate` | `IDataTemplate?` | Read/write | `null` | `OneWay` | The value supplied to `Header`. / 模板的数据类型与传给 `Header` 的对象一致。 |
 | `HorizontalContentAlignment` | `HorizontalAlignment` | Read/write | `Center` | `OneWay` | Values / 取值 `Stretch`, `Left`, `Center`, `Right`. |
+| `IsActionColumn` | `bool` | Read/write | `false` | `OneWay` | Marks this as a row-action column and excludes it from AlderDataGrid filtering. |
 | `IsVisible` | `bool` | Read/write | `true` | `OneWay` | — |
 | `Key` | `string?` | Read/write | `null` | `OneWay` | The stable key used to identify this column in sort and tree configuration. |
 | `MaxWidth` | `double` | Read/write | `PositiveInfinity` | `OneWay` | — |
