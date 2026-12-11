@@ -96,7 +96,7 @@ The declarations below are theme inputs. Selectors identify variants, states, or
 | [ExpandableActionBar.axaml](../../../src/Alder.Avalonia/Themes/ExpandableActionBar.axaml) | `^:disabled` | `Opacity` | `0.4` | — | — |
 | [ExpandableActionBar.axaml](../../../src/Alder.Avalonia/Themes/ExpandableActionBar.axaml) | `^[(alder\|AlderMotion.Reduced)=False] /template/ alder\|AlderExpandableActionContent` | `Transitions` | `TransformOperationsTransition Property=RenderTransform Duration=0:0:0.32` | — | — |
 | [ExpandableActionBar.axaml](../../../src/Alder.Avalonia/Themes/ExpandableActionBar.axaml) | `^[(alder\|AlderMotion.Reduced)=False] /template/ alder\|AlderExpandableActionContent` | `RenderTransform` | `scale(1)` | — | — |
-| [ExpandableActionBar.axaml](../../../src/Alder.Avalonia/Themes/ExpandableActionBar.axaml) | `^:pressed[(alder\|AlderMotion.Reduced)=False] /template/ alder\|AlderExpandableActionContent` | `RenderTransform` | `scale(0.96)` | — | — |
+| [ExpandableActionBar.axaml](../../../src/Alder.Avalonia/Themes/ExpandableActionBar.axaml) | `^:pressed[(alder\|AlderMotion.Reduced)=False] /template/ alder\|AlderExpandableActionContent,                      ^:anchor-pressed[(alder\|AlderMotion.Reduced)=False] /template/ alder\|AlderExpandableActionContent` | `RenderTransform` | `scale(0.96)` | — | — |
 
 [Render a version-matched preview / 按实际版本构建预览](../appearance.md)
 

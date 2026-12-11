@@ -220,7 +220,7 @@ public sealed class AlderContextMenuHeading : Separator
     public string? Text { get => GetValue(TextProperty); set => SetValue(TextProperty, value); }
 }
 
-internal sealed class AlderContextMenuViewport : AlderScrollViewer
+internal sealed class AlderContextMenuViewport : AlderMenuViewport
 {
     private TopLevel? host;
 

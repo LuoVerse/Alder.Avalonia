@@ -8,17 +8,24 @@ Read the scenario guide first when the request describes a page or workflow. Fol
 
 ## Component integration
 
+- In the current source, `AlderMaskedTextBox` uses native masks with Alder focus, Ghost clear and form validation. The empty mask starts at its first editable position. Read `UnmaskedText` for characters without separators. [Masked text input](docs/guides/forms.md#masked-text-input) · [掩码输入](docs/guides/forms.zh-CN.md#掩码输入)
+- `AlderRefreshContainer` fades in a status indicator as content follows the pull, shows a spinner while the refresh deferral is pending, and fades it as the viewport settles back. Handle `RefreshRequested` with a deferral, or call `RequestRefresh()` from a desktop button. [Pull to refresh](docs/guides/navigation-and-actions.md#pull-to-refresh) · [下拉刷新](docs/guides/navigation-and-actions.zh-CN.md#下拉刷新)
+- `AlderToggleSplitButton` binds its primary `IsChecked` state separately from its menu, which anchors to both button parts. Set an accessible `MenuButtonName` and assign an `AlderMenuFlyout`. [Toggle split button](docs/guides/navigation-and-actions.md#toggle-split-button) · [分裂切换按钮](docs/guides/navigation-and-actions.zh-CN.md#分裂切换按钮)
+
 - Bind strings to `AlderQrCode.Value` and `AlderBarcode.Value`. Explicit Width and Height set the available space. Check Status after layout for TooSmall. Barcode supports Code 128 and EAN-13. [Codes guide](docs/guides/data-controls.md#qr-codes-and-barcodes) · [二维码与条形码](docs/guides/data-controls.zh-CN.md#二维码与条形码)
 
 - In the current source, combine `AlderTag.Color` (preset or hex) with Solid, Filled, or Outlined. Small, Medium, and Large scale the text, leading icon, and remove glyph. [Tag colors and sizes](docs/guides/data-controls.md#tags) · [标签配色与尺寸](docs/guides/data-controls.zh-CN.md#标签)
 
 - The current Bloom Menu uses a compact Ghost close button. Bind `CloseLabel` for its accessible name. [Bloom Menu](docs/COMPONENTS.md#actions--menus) · [菜单组件](docs/COMPONENTS.zh-CN.md#操作与菜单)
 - In the current Radial Menu, pointer hover highlights sectors and the center keeps its resting fill. The sector outline indicates keyboard focus. [Radial Menu](docs/guides/navigation-and-actions.md#radial-menu) · [放射菜单](docs/guides/navigation-and-actions.zh-CN.md#放射菜单)
+- In the current source, `AlderFloatingToc` keeps wheel input inside the expanded panel, including when all entries fit or the list reaches either end. [Floating TOC guide](docs/guides/data-controls.md#other-data-displays) · [目录接入指南](docs/guides/data-controls.zh-CN.md#其他数据展示)
 
 - [Workflow editor binding and JSON](samples/Alder.Avalonia.WorkflowPrototype/README.md) · [工作流编辑器绑定与 JSON](samples/Alder.Avalonia.WorkflowPrototype/README.zh-CN.md) · [Gallery sources](docs/components/examples/workflow-editor.md)
 - [AI conversation integration and streaming](docs/guides/chat-and-markdown.md) · [AI 对话接入与流式输出](docs/guides/chat-and-markdown.zh-CN.md)
-- In the current source, titled Sidebar groups inset expanded menu content by 8 DIP and center their rows in the icon rail. `AlderSidebarMenu.GuideLines` defaults to `Hidden`, with `Always` and `Hover` available. The selected background slides across groups in the scroll area. Collapsed branches open a menu beside the icon and keep the rail collapsed after selection. [Sidebar navigation](docs/guides/navigation-and-actions.md#applayout-and-sidebar) · [侧栏导航与缩进](docs/guides/navigation-and-actions.zh-CN.md#applayout-与-sidebar)
+- In the current source, titled Sidebar groups inset expanded menu content by 8 DIP and center both their rows and navigation icons in the icon rail. `AlderSidebarMenu.GuideLines` defaults to `Hidden`, with `Always` and `Hover` available. Unselected rows fade their neutral hover fill. The selected background slides across groups in the scroll area. Collapsed branches open a menu beside the icon and keep the rail collapsed after selection. [Sidebar navigation](docs/guides/navigation-and-actions.md#applayout-and-sidebar) · [侧栏导航与缩进](docs/guides/navigation-and-actions.zh-CN.md#applayout-与-sidebar)
 - [Sidebar account menu, theme selection, and sign-out](docs/guides/navigation-and-actions.md#sidebar-account-menu) · [侧栏账号菜单、主题切换与退出](docs/guides/navigation-and-actions.zh-CN.md#侧栏账号菜单)
+- Hover-open Expandable Action Bar preserves the original action during expansion, and menu flyouts retain hover through small movements at row boundaries. Dropdown fades from the first composited frame at its final placement. Standard Select prepares the popup and lays out short text rows on hover or focus. Select and Autocomplete pass the hover highlight directly between adjacent enabled choices. Autocomplete applies the search focus outline immediately. [Navigation and actions](docs/guides/navigation-and-actions.md) · [Motion](docs/guides/motion.md)
+- The Primary Button uses `AlderAccent` at rest and `AlderAccentHover` on hover, press, and keyboard focus. Standard horizontal buttons draw a separate 2 DIP keyboard focus ring, and secondary fields use translucent theme fills. Primary Input, InputGroup, and TextArea share the Web hover tint and draw focus rings against the field edge. Standard Select and Autocomplete keep their resting fill on keyboard focus and draw the 2 DIP ring gap in the theme background color. A focused invalid ComboBox uses the accent ring. The report designer stacks status and actions at narrow widths. [Buttons](docs/guides/navigation-and-actions.md#buttons) · [报表模板](docs/guides/data-controls.zh-CN.md)
 - [Report designer and document model](docs/guides/data-controls.md#report-template-design) · [Template, record data and runnable example](docs/components/examples/report-design.md)
 - In the current source, Compact workspace tabs use neutral layers to separate the strip, content and default card surfaces. `Background` sets the strip and `IndicatorBrush` sets the selected tab and content surface. The outline slides between visible headers and appears immediately on the clicked header when the previous selection is outside the viewport. [Compact workspace tabs](docs/guides/navigation-and-actions.md#compact-workspace-tabs) · [紧凑工作区页签](docs/guides/navigation-and-actions.zh-CN.md#紧凑工作区页签)
 - [Required-field validation](docs/components/alder-form.api.md) · [Paged selection and removable tags](docs/guides/forms.md#paged-search-and-persistent-selection)
@@ -27,7 +34,7 @@ Read the scenario guide first when the request describes a page or workflow. Fol
 - Autocomplete multi-select centers its selection on one row and places the horizontal scrollbar at the bottom edge when the content overflows. [Picker guide](docs/guides/forms.md#paged-search-and-persistent-selection) · [选择器](docs/guides/forms.zh-CN.md#分页搜索与跨页多选)
 - [Checked trees and on-demand children](docs/guides/data-controls.md#tree-checks-and-on-demand-children)
 - The File Tree theme in the current source uses 3 DIP between adjacent visible rows at every level. [File Tree layout](docs/guides/data-controls.md#file-tree) · [文件树布局与节点交互](docs/guides/data-controls.zh-CN.md#file-tree)
-- [2.1.3 changes and distribution](docs/releases/2.1.3.md) · [简体中文发布说明](docs/releases/2.1.3.zh-CN.md)
+- [2.2.0 changes and distribution](docs/releases/2.2.0.md) · [简体中文发布说明](docs/releases/2.2.0.zh-CN.md)
 
 ## Start here
 
@@ -46,6 +53,8 @@ Read the scenario guide first when the request describes a page or workflow. Fol
 - [Data, media, and content display](docs/scenarios/data-and-content.md)
 - [Charts, metrics, and dashboard indicators](docs/scenarios/charts-and-metrics.md)
 - [AI conversations, tools, and documents](docs/scenarios/chat-and-documents.md)
+
+- [Button and input corner presets](docs/guides/forms.md#input-corner-presets) use `Shape` (Capsule 24 DIP, Rounded 12 DIP, SmallRadius 6 DIP). [输入控件圆角档位](docs/guides/forms.zh-CN.md#输入控件圆角档位)
 
 ## Implement a page
 
@@ -70,8 +79,11 @@ Read the scenario guide first when the request describes a page or workflow. Fol
 - [AlderAppLayout](docs/components/alder-app-layout.api.md): Application shell, sidebar, drawer navigation.
 - [AlderSelect](docs/components/alder-select.api.md): Fixed dropdown, option picker, single choice.
 - [AlderForm](docs/components/alder-form.api.md): Validated submission, required fields, save flow.
+- [AlderMaskedTextBox](docs/components/generated/alder-masked-text-box.api.md): Mask syntax, formatted and unmasked values, and form errors.
+- [AlderRefreshContainer](docs/components/generated/alder-refresh-container.api.md): Pull thresholds, viewport ownership, desktop triggers, and refresh deferrals.
+- [AlderToggleSplitButton](docs/components/generated/alder-toggle-split-button.api.md): Two-way primary state, command parameters, and menu placement.
 - [AlderTable](docs/components/alder-table.api.md): Tabular records, keyed selection, and content-sized columns. `Width="Auto"` fits headers and measured rows, which share pixel alignment while scrolling. The theme centers their content with 6 DIP horizontal padding and gives ordinary fixed-height cells 7 DIP vertical padding.
-- [AlderDataGrid](docs/components/alder-data-grid.api.md): Pinned columns, virtualization, external sorting and row reordering. Version 2.1.3 adds per-column header filters with opt-in text and checkbox editors. Both table controls reuse row containers in place when a fixed `RowHeight` is configured and the rows scroll.
+- [AlderDataGrid](docs/components/alder-data-grid.api.md): Pinned columns, virtualization, external sorting and row reordering. The current source sizes Auto columns from all rows in the loaded view before scrolling. Version 2.1.3 adds per-column header filters with opt-in text and checkbox editors. Both table controls reuse row containers in place when a fixed `RowHeight` is configured and the rows scroll.
 - [AlderPagination](docs/components/generated/alder-pagination.api.md): Bind `CurrentPage` and `PageCount` to the host's paged data. The default current page has an accent tint, and other page numbers use a neutral hover fill.
 - [AlderActionBar](docs/components/alder-action-bar.api.md): Contextual toolbar, selected rows, bulk operations.
 

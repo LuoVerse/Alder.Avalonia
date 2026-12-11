@@ -52,6 +52,7 @@ Defaults and binding modes come from Avalonia registration, before theme or styl
 | `Minimum` | `Decimal` | Read/write | `-79228162514264337593543950335` | `OneWay` | — |
 | `Padding` | `Thickness` | Read/write | — | `OneWay` | — |
 | `PlaceholderText` | `string?` | Read/write | `null` | `OneWay` | — |
+| `Shape` | [`ButtonShape`](../enums.md#buttonshape) | Read/write | `Default` | `OneWay` | The corner preset. Default uses the control theme. Values / 取值 `Default`, `Capsule`, `Rounded`, `SmallRadius`. |
 | `Size` | [`AlderSize`](../enums.md#aldersize) | Read/write | `Medium` | `OneWay` | The size of the stepper and its buttons. Values / 取值 `Small`, `Medium`, `Large`. |
 | `Text` | `string?` | Read/write | `null` | `TwoWay` | — |
 | `Value` | `Decimal?` | Read/write | `null` | `TwoWay` | — |
@@ -83,10 +84,10 @@ The declarations below are theme inputs. Selectors identify variants, states, or
 | [NumberField.axaml](../../../src/Alder.Avalonia/Themes/NumberField.axaml) | `BasedOn {x:Type alder:AlderNumberField}` → `^[FullWidth=True]` | `Width` | `NaN` | — | — |
 | [NumberField.axaml](../../../src/Alder.Avalonia/Themes/NumberField.axaml) | `BasedOn {x:Type alder:AlderNumberField}` → `^ /template/ Border#FieldSurface` | `BoxShadow` | `{DynamicResource AlderFieldShadow}` | `0 2 4 0 #0A000000, 0 1 2 0 #0F000000, 0 0 1 0 #0F000000` | `0 3 7 0 #52000000, 0 1 4 0 #80303036` |
 | [NumberField.axaml](../../../src/Alder.Avalonia/Themes/NumberField.axaml) | `BasedOn {x:Type alder:AlderNumberField}` → `^ /template/ Border#FieldSurface` | `Transitions` | `BrushTransition Property=Background Duration=0:0:0.15 Easing=0.25,0.1,0.25,1` | — | — |
-| [NumberField.axaml](../../../src/Alder.Avalonia/Themes/NumberField.axaml) | `BasedOn {x:Type alder:AlderNumberField}` → `^[Variant=Secondary]` | `Background` | `{DynamicResource AlderNeutral}` | `#EBEBEC` | `#27272A` |
+| [NumberField.axaml](../../../src/Alder.Avalonia/Themes/NumberField.axaml) | `BasedOn {x:Type alder:AlderNumberField}` → `^[Variant=Secondary]` | `Background` | `{DynamicResource AlderSecondaryFieldFill}` | `#0B18181B` | `#17FCFCFC` |
 | [NumberField.axaml](../../../src/Alder.Avalonia/Themes/NumberField.axaml) | `BasedOn {x:Type alder:AlderNumberField}` → `^[Variant=Secondary] /template/ Border#FieldSurface` | `BoxShadow` | `none` | — | — |
-| [NumberField.axaml](../../../src/Alder.Avalonia/Themes/NumberField.axaml) | `BasedOn {x:Type alder:AlderNumberField}` → `^:pointerover:not(:focus-within):not(:disabled) /template/ Border#FieldSurface` | `Background` | `{DynamicResource AlderInputHover}` | `#EBF8F8F8` | `#EB1C1C1F` |
-| [NumberField.axaml](../../../src/Alder.Avalonia/Themes/NumberField.axaml) | `BasedOn {x:Type alder:AlderNumberField}` → `^[Variant=Secondary]:pointerover:not(:focus-within):not(:disabled) /template/ Border#FieldSurface` | `Background` | `{DynamicResource AlderNeutralHover}` | `#E1E1E2` | `#2E2E31` |
+| [NumberField.axaml](../../../src/Alder.Avalonia/Themes/NumberField.axaml) | `BasedOn {x:Type alder:AlderNumberField}` → `^:pointerover:not(:focus-within):not(:disabled) /template/ Border#FieldSurface` | `Background` | `{DynamicResource AlderInputHover}` | `#EBF9F9F9` | `#EB1C1C1F` |
+| [NumberField.axaml](../../../src/Alder.Avalonia/Themes/NumberField.axaml) | `BasedOn {x:Type alder:AlderNumberField}` → `^[Variant=Secondary]:pointerover:not(:focus-within):not(:disabled) /template/ Border#FieldSurface` | `Background` | `{DynamicResource AlderSecondaryFieldHover}` | `#1218181B` | `#1FFCFCFC` |
 | [NumberField.axaml](../../../src/Alder.Avalonia/Themes/NumberField.axaml) | `BasedOn {x:Type alder:AlderNumberField}` → `^ /template/ alder\|InputFocusRing#FieldRing` | `BoxShadow` | `0 0 0 0 #000485F7` | — | — |
 | [NumberField.axaml](../../../src/Alder.Avalonia/Themes/NumberField.axaml) | `BasedOn {x:Type alder:AlderNumberField}` → `^ /template/ alder\|InputFocusRing#FieldRing` | `Transitions` | `BoxShadowsTransition Property=BoxShadow Duration=0:0:0.15 Easing=0,0,0.2,1` | — | — |
 | [NumberField.axaml](../../../src/Alder.Avalonia/Themes/NumberField.axaml) | `BasedOn {x:Type alder:AlderNumberField}` → `^ /template/ alder\|InputFocusRing#FieldRing.editing` | `BoxShadow` | `{DynamicResource AlderFocusShadow}` | `0 0 0 2 #0485F7` | `0 0 0 2 #0485F7` |

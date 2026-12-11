@@ -57,6 +57,7 @@ Defaults and binding modes come from Avalonia registration, before theme or styl
 | `Padding` | `Thickness` | Read/write | — | `OneWay` | — |
 | `ParseFormat` | `string?` | Read/write | `null` | `OneWay` | The exact format accepted for pasted or whole-text input. Null or whitespace uses culture-based parsing. |
 | `Prefix` | `object?` | Read/write | `null` | `OneWay` | Optional leading content. |
+| `Shape` | [`ButtonShape`](../enums.md#buttonshape) | Read/write | `Default` | `OneWay` | The corner preset. Default uses the control theme. Values / 取值 `Default`, `Capsule`, `Rounded`, `SmallRadius`. |
 | `ShowYearPicker` | `bool` | Read/write | `true` | `OneWay` | Whether to show the year picker. |
 | `Suffix` | `object?` | Read/write | `null` | `OneWay` | Optional trailing content. |
 | `Value` | [`AlderDateRange?`](alder-date-range.api.md) | Read/write | `null` | `TwoWay` | The committed inclusive date interval. Partial input is held in the editor until a valid interval is available. |
@@ -83,7 +84,7 @@ The declarations below are theme inputs. Selectors identify variants, states, or
 | [TemporalFields.axaml](../../../src/Alder.Avalonia/Themes/TemporalFields.axaml) | `BasedOn AlderTemporalInputTheme` → `^ /template/ Border#FieldSurface` | `BoxShadow` | `{DynamicResource AlderFieldShadow}` | `0 2 4 0 #0A000000, 0 1 2 0 #0F000000, 0 0 1 0 #0F000000` | `0 3 7 0 #52000000, 0 1 4 0 #80303036` |
 | [TemporalFields.axaml](../../../src/Alder.Avalonia/Themes/TemporalFields.axaml) | `BasedOn AlderTemporalInputTheme` → `^ /template/ Border#FieldSurface` | `Transitions` | `BrushTransition Property=Background Duration=0:0:0.15 Easing=0.25,0.1,0.25,1` | — | — |
 | [TemporalFields.axaml](../../../src/Alder.Avalonia/Themes/TemporalFields.axaml) | `BasedOn AlderTemporalInputTheme` → `^[Variant=Secondary] /template/ Border#FieldSurface` | `BoxShadow` | `none` | — | — |
-| [TemporalFields.axaml](../../../src/Alder.Avalonia/Themes/TemporalFields.axaml) | `BasedOn AlderTemporalInputTheme` → `^:pointerover:not(:focus-within):not(:disabled):not(:alder-invalid) /template/ Border#FieldSurface` | `Background` | `{DynamicResource AlderInputHover}` | `#EBF8F8F8` | `#EB1C1C1F` |
+| [TemporalFields.axaml](../../../src/Alder.Avalonia/Themes/TemporalFields.axaml) | `BasedOn AlderTemporalInputTheme` → `^:pointerover:not(:focus-within):not(:disabled):not(:alder-invalid) /template/ Border#FieldSurface` | `Background` | `{DynamicResource AlderInputHover}` | `#EBF9F9F9` | `#EB1C1C1F` |
 | [TemporalFields.axaml](../../../src/Alder.Avalonia/Themes/TemporalFields.axaml) | `BasedOn AlderTemporalInputTheme` → `^[Variant=Secondary]:pointerover:not(:focus-within):not(:disabled):not(:alder-invalid) /template/ Border#FieldSurface` | `Background` | `{DynamicResource AlderNeutralHover}` | `#E1E1E2` | `#2E2E31` |
 | [TemporalFields.axaml](../../../src/Alder.Avalonia/Themes/TemporalFields.axaml) | `BasedOn AlderTemporalInputTheme` → `^ /template/ alder\|InputFocusRing#FieldRing` | `BoxShadow` | `0 0 0 0 #000485F7` | — | — |
 | [TemporalFields.axaml](../../../src/Alder.Avalonia/Themes/TemporalFields.axaml) | `BasedOn AlderTemporalInputTheme` → `^ /template/ alder\|InputFocusRing#FieldRing` | `Transitions` | `BoxShadowsTransition Property=BoxShadow Duration=0:0:0.15 Easing=0,0,0.2,1` | — | — |

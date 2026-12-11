@@ -109,7 +109,7 @@ The declarations below are theme inputs. Selectors identify variants, states, or
 | [Tabs.axaml](../../../src/Alder.Avalonia/Themes/Tabs.axaml) | Theme / 主题 | `Padding` | `8,24,8,8` | — | — |
 | [Tabs.axaml](../../../src/Alder.Avalonia/Themes/Tabs.axaml) | Theme / 主题 | `CornerRadius` | `20` | — | — |
 | [Tabs.axaml](../../../src/Alder.Avalonia/Themes/Tabs.axaml) | Theme / 主题 | `BorderBrush` | `{DynamicResource AlderBorder}` | `#DDDEE0` | `#28282C` |
-| [Tabs.axaml](../../../src/Alder.Avalonia/Themes/Tabs.axaml) | Theme / 主题 | `IndicatorBrush` | `{DynamicResource AlderTabIndicator}` | `#FFFFFF` | `#3F3F46` |
+| [Tabs.axaml](../../../src/Alder.Avalonia/Themes/Tabs.axaml) | Theme / 主题 | `IndicatorBrush` | `{DynamicResource AlderTabIndicator}` | `#FFFFFF` | `#46464C` |
 | [Tabs.axaml](../../../src/Alder.Avalonia/Themes/Tabs.axaml) | Theme / 主题 | `Background` | `{DynamicResource AlderNeutral}` | `#EBEBEC` | `#27272A` |
 | [Tabs.axaml](../../../src/Alder.Avalonia/Themes/Tabs.axaml) | `Template #StripFrame` | `Background` | `{TemplateBinding Background}` | — | — |
 | [Tabs.axaml](../../../src/Alder.Avalonia/Themes/Tabs.axaml) | `Template #StripFrame` | `BorderBrush` | `{TemplateBinding BorderBrush}` | — | — |

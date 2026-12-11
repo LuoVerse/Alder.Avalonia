@@ -1,0 +1,97 @@
+<ResourceDictionary xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:alder="using:Alder.Avalonia.Controls">
+  <ControlTheme x:Key="{x:Type alder:AlderRefreshContainer}" TargetType="alder:AlderRefreshContainer">
+    <ControlTheme.Resources>
+      <ControlTheme x:Key="AlderRefreshIndicatorTheme" TargetType="alder:AlderRefreshIndicator">
+        <Setter Property="IsVisible" Value="False" />
+        <Setter Property="IsHitTestVisible" Value="False" />
+        <Setter Property="HorizontalAlignment" Value="Center" />
+        <Setter Property="VerticalAlignment" Value="Top" />
+        <Setter Property="Margin" Value="8,0" />
+        <Setter Property="Template">
+          <ControlTemplate>
+            <Border Background="{DynamicResource AlderSoft}" CornerRadius="12" Padding="8,3">
+              <Grid ColumnDefinitions="16,Auto" ColumnSpacing="5">
+                <alder:AlderPathIcon Name="PullIcon" Data="{StaticResource AlderIconChevronDown}"
+                                     HorizontalAlignment="Center" VerticalAlignment="Center"
+                                     Width="12" Height="12" Foreground="{DynamicResource AlderSoftInk}" />
+                <alder:ButtonSpinner Name="BusyIndicator" Width="16" Height="16" SpinDuration="0:0:0.6"
+                                     HorizontalAlignment="Center" VerticalAlignment="Center" FlowDirection="LeftToRight"
+                                     Data="{StaticResource AlderSpinnerGlyph}"
+                                     Foreground="{DynamicResource AlderSoftInk}" AutomationProperties.AccessibilityView="Raw" />
+                <alder:AlderTextBlock Name="Caption" Grid.Column="1" VerticalAlignment="Center"
+                                      FontSize="12" FontWeight="Medium" LineHeight="16"
+                                      Foreground="{DynamicResource AlderSoftInk}" AutomationProperties.LiveSetting="Polite" />
+              </Grid>
+            </Border>
+          </ControlTemplate>
+        </Setter>
+        <Style Selector="^ /template/ :is(TextBlock)#Caption">
+          <Setter Property="Text" Value="{DynamicResource AlderText.PullToRefresh}" />
+        </Style>
+        <Style Selector="^:armed /template/ :is(TextBlock)#Caption">
+          <Setter Property="Text" Value="{DynamicResource AlderText.ReleaseToRefresh}" />
+        </Style>
+        <Style Selector="^:refreshing /template/ :is(TextBlock)#Caption">
+          <Setter Property="Text" Value="{DynamicResource AlderText.Refreshing}" />
+        </Style>
+        <Style Selector="^ /template/ alder|AlderPathIcon#PullIcon">
+          <Setter Property="RenderTransform" Value="rotate(0deg)" />
+          <Setter Property="Transitions">
+            <Transitions>
+              <TransformOperationsTransition Property="RenderTransform" Duration="0:0:0.15" Easing="CubicEaseOut" />
+            </Transitions>
+          </Setter>
+        </Style>
+        <Style Selector="^:armed /template/ alder|AlderPathIcon#PullIcon">
+          <Setter Property="RenderTransform" Value="rotate(180deg)" />
+        </Style>
+        <Style Selector="^[(alder|AlderMotion.Reduced)=True] /template/ alder|AlderPathIcon#PullIcon">
+          <Setter Property="Transitions" Value="{x:Null}" />
+        </Style>
+        <Style Selector="^:refreshing /template/ alder|AlderPathIcon#PullIcon">
+          <Setter Property="IsVisible" Value="False" />
+        </Style>
+        <Style Selector="^ /template/ :is(PathIcon)#BusyIndicator">
+          <Setter Property="IsVisible" Value="False" />
+        </Style>
+        <Style Selector="^:refreshing /template/ :is(PathIcon)#BusyIndicator">
+          <Setter Property="IsVisible" Value="True" />
+        </Style>
+      </ControlTheme>
+      <ControlTemplate x:Key="AlderRefreshContentViewport">
+        <Panel ClipToBounds="True">
+          <Panel Name="PART_PullSurface">
+            <ContentPresenter Name="PART_ContentPresenter" Content="{TemplateBinding Content}"
+                              ContentTemplate="{TemplateBinding ContentTemplate}"
+                              HorizontalContentAlignment="{TemplateBinding HorizontalContentAlignment}"
+                              VerticalContentAlignment="{TemplateBinding VerticalContentAlignment}" />
+          </Panel>
+          <alder:AlderRefreshIndicator Name="PART_Indicator" Theme="{StaticResource AlderRefreshIndicatorTheme}" />
+        </Panel>
+      </ControlTemplate>
+    </ControlTheme.Resources>
+    <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+    <Setter Property="VerticalContentAlignment" Value="Stretch" />
+    <Setter Property="Template">
+      <ControlTemplate>
+        <Panel ClipToBounds="True">
+          <Panel Name="PART_PullSurface">
+            <alder:AlderScrollViewer Name="PART_ScrollViewer" Background="Transparent"
+                                     HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto">
+              <ContentPresenter Name="PART_ContentPresenter" Content="{TemplateBinding Content}"
+                                ContentTemplate="{TemplateBinding ContentTemplate}"
+                                HorizontalContentAlignment="{TemplateBinding HorizontalContentAlignment}"
+                                VerticalContentAlignment="{TemplateBinding VerticalContentAlignment}" />
+            </alder:AlderScrollViewer>
+          </Panel>
+          <alder:AlderRefreshIndicator Name="PART_Indicator" Theme="{StaticResource AlderRefreshIndicatorTheme}" />
+        </Panel>
+      </ControlTemplate>
+    </Setter>
+    <Style Selector="^:content-scroll">
+      <Setter Property="Template" Value="{StaticResource AlderRefreshContentViewport}" />
+    </Style>
+  </ControlTheme>
+</ResourceDictionary>

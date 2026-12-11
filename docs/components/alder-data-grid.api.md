@@ -40,9 +40,9 @@ Defaults are the registered values before themes, styles, or bindings override t
 
 For a review checklist, keep completion on each business record. In the column’s `CellTemplate`, bind `AlderCheckBox.IsChecked` or `AlderSwitch.IsChecked` two-way to a notifying row property and count the unfinished records. Use the table’s `SelectedKeys` for row selection and bulk commands. Verify that arrow navigation preserves the count and that toggling the checkbox with Space or a pointer updates it. [AXAML](../../samples/Alder.Avalonia.Scenarios/Views/EditableGridView.axaml) · [ViewModel](../../samples/Alder.Avalonia.Scenarios/ViewModels/EditableGridViewModel.cs)
 
-`Width="Auto"` uses the header and measured row content and respects `MinWidth` and `MaxWidth`. Scroll horizontally when the columns exceed the viewport. Headers and ordinary data cells center by default with 6 DIP padding per side. [Column sizing](../guides/data-controls.md#column-sizing)
+`Width="Auto"` uses the header and the widest cell in the current loaded view, bounded by `MinWidth` and `MaxWidth`. It measures rows outside the viewport during the initial layout and updates widths when the row collection changes. Scroll horizontally when the columns exceed the viewport. Headers and ordinary data cells center by default with 6 DIP padding per side. [Column sizing](../guides/data-controls.md#column-sizing)
 
-A fixed `RowHeight` with `Virtualized="True"` lets a scrollable grid rebind its visible row containers in place. Auto columns still measure every realized row, including content outside the horizontal viewport.
+A fixed `RowHeight` with `Virtualized="True"` lets a scrollable grid rebind its visible row containers in place. Auto sizing measures cell content using a temporary row, while the visible rows continue to use the virtualizing panel.
 
 ## Header filters
 
@@ -57,6 +57,8 @@ For server paging, set `FilterMode="External"` and handle `FilterChangedCommand`
 ## Verify
 
 Verify the grid scrolls internally, sort requests reach the host, and selection remains attached to original business keys after refresh. Test drag cancellation and the active-sort reorder policy.
+
+For an Auto column, put the widest value in a row below the viewport. Check that the initial `ActualWidth` fits it, then scroll to that row and check that the width stays the same.
 
 Use bounded widths for pinned columns and count the pinned selection column in the width budget. The grid falls back to normal scrolling when pinned columns leave too little room for a scrollable center. Verify horizontal scrolling at the minimum viewport. With selection checkboxes, also test whether Tab gets beyond the select-all header. [Keyboard entry and compact detail patterns](../guides/data-controls.md#keyboard-access-and-compact-details)
 

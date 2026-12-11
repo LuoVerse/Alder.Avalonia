@@ -6,11 +6,11 @@
 
 Use `AlderAppLayout` to host `Sidebar`, `Navbar`, `Toolbar`, `Content`, `Aside`, and `Footer`. Organize sidebar items with `AlderSidebarGroup` and `AlderSidebarMenu`. Set `IsSearchEnabled` to enable search across the sidebar. Bind `AlderSidebar.SelectedItem` to the navigation model and use the selected item's route to open content.
 
-In the current theme, a titled `AlderSidebarGroup` adds an 8 DIP leading inset to its content in the expanded sidebar. The icon rail centers its rows. Each submenu level adds 16 DIP. `AlderSidebarMenu.GuideLines` defaults to `Hidden`. Set `GuideLines="Always"` to show the vertical guides or `GuideLines="Hover"` to show them on hover. [Sidebar Group API](../components/generated/alder-sidebar-group.api.md) · [Sidebar Menu API](../components/generated/alder-sidebar-menu.api.md)
+In the current theme, a titled `AlderSidebarGroup` adds an 8 DIP leading inset to its content in the expanded sidebar. The icon rail centers both its rows and their icons, including when motion is enabled. Each submenu level adds 16 DIP. `AlderSidebarMenu.GuideLines` defaults to `Hidden`. Set `GuideLines="Always"` to show the vertical guides or `GuideLines="Hover"` to show them on hover. [Sidebar Group API](../components/generated/alder-sidebar-group.api.md) · [Sidebar Menu API](../components/generated/alder-sidebar-menu.api.md)
 
 With `SidebarCollapse="Icon"`, clicking a collapsed branch opens its children beside the icon. A left sidebar opens the menu to the right. Choosing a child updates the same selection and leaves the rail collapsed. Press `Enter` on a focused branch to open its menu and `Escape` to close it. In an expanded sidebar, children open inline and move the following rows.
 
-The selected background slides between rows in the scrolling area, including across group gaps. The reduced-motion setting moves the indicator directly to its destination.
+Gallery opens the Sidebar and AppLayout examples at the top of the page, including when its window is narrow. The selected background slides between rows in the scrolling area, including across group gaps. Unselected rows fade in and out using a fixed neutral hover color. Reduced motion applies the hover fill and selection position immediately.
 
 Save the route key and separate sidebar preferences, such as whether the desktop sidebar was left open. Load the available routes before restoring the saved item. For an invalid route, open the application's default page. Let the compact layout determine whether the sidebar is initially expanded on mobile. [AppLayout example](../../samples/Alder.Avalonia.Gallery/Views/AppLayoutExample.axaml) · [Sidebar example](../../samples/Alder.Avalonia.Gallery/Views/SidebarExample.axaml) · [Navigation binding ViewModel](../../samples/Alder.Avalonia.Gallery/ViewModels/NavigationBindingViewModel.cs)
 
@@ -90,6 +90,16 @@ Alternate `AlderResizablePanel` and `AlderResizableHandle` inside `AlderResizabl
 
 Persist the size and unit together, such as 240 DIP or 1 star. Restore a `GridLength` and initialize `IsCollapsed` from the saved state. On first open, leave `Size` unset to use `DefaultSize`. To remember the size before collapse, store the last expanded size separately in the application. [Layout example](../../samples/Alder.Avalonia.Gallery/Views/ResizableExample.axaml) · [Resize binding ViewModel](../../samples/Alder.Avalonia.Gallery/ViewModels/ResizableViewModel.cs)
 
+## Pull to refresh
+
+Use `AlderRefreshContainer` around a bounded viewport. It reuses a direct scroll viewer or the viewport of a list, tree, or Alder table. Set `UseContentScrollViewer` for custom content that already owns its scrolling. The default template uses an `AlderScrollViewer` for other content.
+
+Pull down from the top and release after reaching `PullThreshold` (64 DIP by default). At rest, content starts at the top of the viewport. The indicator fades in as the pull creates space, and its chevron turns at the threshold. Pulling beyond the threshold gradually adds resistance. During a refresh deferral, a spinner rotates beside the status text. On completion or cancellation, the indicator fades as the content settles back over 240 ms. This translation preserves scroll offset and row layout. Mouse dragging is opt-in with `IsMouseEnabled`. A desktop button can call `RequestRefresh()` regardless of scroll position.
+
+Handle `RefreshRequested` and acquire `e.GetDeferral()` before awaiting. Complete it in `finally`, use `e.CancellationToken` to stop work when the container detaches, and handle load failures in the view model. Requests made while a refresh is active return false. Bind `IsRefreshing` to disable other refresh triggers if needed. With reduced motion, content still follows the pull and moves directly to the next position on release and completion. The status icon remains static during refresh.
+
+[Gallery example](../../samples/Alder.Avalonia.Gallery/Views/RefreshContainerExample.axaml) · [Component API](../components/generated/alder-refresh-container.api.md)
+
 ## Command Palette
 
 Populate `AlderCommand.Groups` with `AlderCommandGroup` objects. Define each action with `Label`, `Keywords`, and `Command`, or use nested `Groups` for a submenu. Open the palette with `ShowAsync(owner)`.
@@ -153,11 +163,17 @@ static async Task<bool> ConfirmAsync(Control owner)
 | Emoji Picker | Bind `SelectedEmoji` and supply a writable list of recent choices through `RecentEmojis`. Persist emoji strings and populate the list on reopen. [Example](../../samples/Alder.Avalonia.Gallery/Views/EmojiPickerExample.axaml) |
 | Toast, Tooltip, Hover Card | Show a toast based on an action's result. Use the current element and its data to populate tooltips and hover cards. [Toast](../../samples/Alder.Avalonia.Gallery/Views/ToastExample.axaml) · [Tooltip](../../samples/Alder.Avalonia.Gallery/Views/ToolTipExample.axaml) · [Hover Card](../../samples/Alder.Avalonia.Gallery/Views/HoverCardExample.axaml) |
 
+### Menu pointer feedback
+
+The default `AlderDropdownFlyout`, `AlderMenuFlyout`, and `AlderContextMenu` retain the current row highlight through small pointer movements at a row boundary. The highlight transfers on entry to the next row. Keyboard navigation switches back to the focused menu item. Dropdown starts its fade with the first composited frame at its final size and position. Reduced motion shows or hides the final popup surface immediately.
+
 ## Buttons
 
 Bind `Command` and `CommandParameter` for the action and `IsPending` for in-flight work. `AlderButton` starts with the Primary variant and the Horizontal layout. The horizontal button has a minimum height of 36 DIP in Medium and 32 DIP in Small. Set `Shape="Capsule"`, `Shape="Rounded"`, or `Shape="SmallRadius"` for 24, 12, or 6 DIP. Set `CornerRadius` directly to use a custom value.
 
-`Variant="Soft"` and `Variant="Solid"` use `Color`. Choose Neutral, Success, Info, Warning, or Error. Neutral is the default semantic color. The theme provides light and dark fills for rest, hover, and press, a visible keyboard focus ring, and neutral disabled colors. Primary and Danger continue to use the existing Alder brushes.
+To give buttons and fields the same radius, set `Shape` to `Capsule` (24 DIP), `Rounded` (12 DIP), or `SmallRadius` (6 DIP). AlderButton, ToggleButton, Toggle Split Button, and ButtonGroup accept the preset. The group forwards it to its buttons, and joined buttons round their exposed edges. Set the preset on a checkbox or radio button card item to round its surface. A local `CornerRadius` on a button takes precedence. [Input corner presets](forms.md#input-corner-presets)
+
+`Variant="Soft"` and `Variant="Solid"` use `Color`. Choose Neutral, Success, Info, Warning, or Error. Neutral is the default semantic color. The theme provides light and dark fills for rest, hover, and press, a visible keyboard focus ring, and neutral disabled colors. Primary uses `AlderAccent` (#0485F7) at rest and `AlderAccentHover` (#3592F9) on hover, press, and keyboard focus. The default `AlderOnAccent` foreground (#FCFCFC) and both fills match the HeroUI Web default Primary palette. Danger uses the Alder danger brushes. Standard horizontal buttons use a 2 DIP blue keyboard focus ring with a 2 DIP gap. Joined buttons draw their focus ring inside the segment. Outline keeps its 1 DIP border in all interaction states. Standard Tertiary and Ghost use `AlderMuted`.
 
 For an icon-only Ghost button, set `IsIconOnly="True"` (or `Classes="icon"`) and choose a semantic `Color` to set the icon's foreground. Neutral and disabled buttons use the standard Ghost foreground. The surface stays transparent at rest and uses the usual neutral interaction fill. An icon control with its own explicit foreground keeps that brush.
 
@@ -176,6 +192,14 @@ Use `Layout="Vertical"` for an icon tile above a separate label. The tile measur
 ```
 
 [Button API](../components/generated/alder-button.api.md) · [Gallery examples](../components/examples/button.md)
+
+## Toggle split button
+
+`AlderToggleSplitButton` joins a toggle with a menu arrow. Bind `IsChecked` two-way, use `Command` for the primary action, and assign an `AlderMenuFlyout` to `Flyout`. The default menu aligns its leading edge with the whole split button and flips above it when needed. Explicit flyout placement uses the same full-button anchor. Opening or dismissing the menu preserves the primary state. Menu items may explicitly set that state when applying a preset.
+
+Set `MenuButtonName` for a contextual accessible name. The two parts take focus independently. Down on the arrow or Alt+Down on the control opens the menu. Escape closes it. Small, Medium, and Large draw 12, 14, and 16 DIP icons and keep the standard 32, 36, and 40 DIP arrow targets. Light and Dark share the same geometry and use the theme's selected brushes on the primary segment.
+
+[Gallery example](../../samples/Alder.Avalonia.Gallery/Views/ToggleSplitButtonExample.axaml) · [Component API](../components/generated/alder-toggle-split-button.api.md)
 
 ## Radial Menu
 
@@ -200,5 +224,5 @@ The center button keeps its resting fill under the pointer. Sectors highlight an
 ## Action Bar, Expandable Action Bar, and Overflow Actions
 
 - Use `AlderActionBar` for bulk actions on selected rows. Derive `IsOpen` and action availability from the application selection, and use `Prefix` to show the selected count. Recompute action state from the restored selection keys. [Example](../../samples/Alder.Avalonia.Gallery/Views/ActionBarExample.axaml) · [Action ViewModel](../../samples/Alder.Avalonia.Gallery/ViewModels/ActionBarViewModel.cs)
-- Use `AlderExpandableActionBar` for a persistent icon toolbar. Use `AlderExpandableActionBarItem.Command` to execute actions and `IconMotion` to set icon animations. To remember the selected tool, save its application ID and map it back to `SelectedIndex`. Hover, focus, or application settings drive expansion. [Example](../../samples/Alder.Avalonia.Gallery/Views/ExpandableActionBarExample.axaml) · [ViewModel](../../samples/Alder.Avalonia.Gallery/ViewModels/ExpandableActionBarViewModel.cs)
+- Use `AlderExpandableActionBar` for a persistent icon toolbar. Use `AlderExpandableActionBarItem.Command` to execute actions and `IconMotion` to set icon animations. To remember the selected tool, save its application ID and map it back to `SelectedIndex`. Pointer entry, a first pointer move over the toolbar, keyboard focus, or application settings can expand the toolbar. Pointer-triggered expansion keeps the original action highlighted and clickable while the pointer remains at its entry position. Moving to another action hands off the highlight and click target. [Example](../../samples/Alder.Avalonia.Gallery/Views/ExpandableActionBarExample.axaml) · [ViewModel](../../samples/Alder.Avalonia.Gallery/ViewModels/ExpandableActionBarViewModel.cs)
 - In `AlderOverflowActions`, assign the main actions to `PrimaryActions` and secondary actions to `OverflowActions`. Each item is an `AlderOverflowAction` with a bindable command. Set `CollapseOnAction` to control whether the overflow collapses after an action. The application can rebuild the action lists based on permissions and current data. [Example](../../samples/Alder.Avalonia.Gallery/Views/OverflowActionsExample.axaml) · [ViewModel](../../samples/Alder.Avalonia.Gallery/ViewModels/OverflowActionsViewModel.cs)

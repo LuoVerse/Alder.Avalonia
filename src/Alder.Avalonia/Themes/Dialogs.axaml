@@ -12,17 +12,17 @@
       <SolidColorBrush x:Key="AlderDialogBackdrop" Color="#80000000" />
       <SolidColorBrush x:Key="AlderSheetBlurTint" Color="#03FFFFFF" />
       <SolidColorBrush x:Key="AlderDialogSuccessSoft" Color="#2617C964" />
-      <SolidColorBrush x:Key="AlderDialogSuccessInk" Color="#0B6B39" />
-      <SolidColorBrush x:Key="AlderDialogWarningSoft" Color="#26FFB224" />
-      <SolidColorBrush x:Key="AlderDialogWarningInk" Color="#815000" />
+      <SolidColorBrush x:Key="AlderDialogSuccessInk" Color="#2B7745" />
+      <SolidColorBrush x:Key="AlderDialogWarningSoft" Color="#26F5A524" />
+      <SolidColorBrush x:Key="AlderDialogWarningInk" Color="#855F2E" />
     </ResourceDictionary>
     <ResourceDictionary x:Key="Dark">
       <SolidColorBrush x:Key="AlderDialogBackdrop" Color="#99000000" />
       <SolidColorBrush x:Key="AlderSheetBlurTint" Color="#03000000" />
-      <SolidColorBrush x:Key="AlderDialogSuccessSoft" Color="#2621C76A" />
-      <SolidColorBrush x:Key="AlderDialogSuccessInk" Color="#62D294" />
-      <SolidColorBrush x:Key="AlderDialogWarningSoft" Color="#26FFB224" />
-      <SolidColorBrush x:Key="AlderDialogWarningInk" Color="#FFD17A" />
+      <SolidColorBrush x:Key="AlderDialogSuccessSoft" Color="#1F17C964" />
+      <SolidColorBrush x:Key="AlderDialogSuccessInk" Color="#74D88F" />
+      <SolidColorBrush x:Key="AlderDialogWarningSoft" Color="#1FF7B750" />
+      <SolidColorBrush x:Key="AlderDialogWarningInk" Color="#F9CB86" />
     </ResourceDictionary>
   </ResourceDictionary.ThemeDictionaries>
 

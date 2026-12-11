@@ -41,6 +41,7 @@ Defaults and binding modes come from Avalonia registration, before theme or styl
 | `Mode` | [`ChoiceMode`](../enums.md#choicemode) | Read/write | `Single` | `OneWay` | The behavior mode selected for the control. Values / 取值 `Single`, `Multiple`. |
 | `Orientation` | `Orientation` | Read/write | `Vertical` | `OneWay` | Values / 取值 `Horizontal`, `Vertical`. |
 | `SelectedKeys` | `IReadOnlyList<string>` | Read/write | — | `TwoWay` | The keys representing the group's current selection. |
+| `Shape` | [`ButtonShape`](../enums.md#buttonshape) | Read/write | `Default` | `OneWay` | The default shape of the buttons in the group. Values / 取值 `Default`, `Capsule`, `Rounded`, `SmallRadius`. |
 | `ShowSeparators` | `bool` | Read/write | `true` | `OneWay` | Whether joined buttons show dividers unless an item supplies an override. |
 | `Size` | [`AlderSize?`](../enums.md#aldersize) | Read/write | `null` | `OneWay` | The size preset used for the control. Values / 取值 `Small`, `Medium`, `Large`, `null`. |
 | `Variant` | [`ButtonVariant?`](../enums.md#buttonvariant) | Read/write | `null` | `OneWay` | The visual treatment applied to the control. Values / 取值 `Primary`, `Secondary`, `Tertiary`, `Outline`, `Ghost`, `Danger`, `DangerSoft`, `Soft`, `Solid`, `null`. |

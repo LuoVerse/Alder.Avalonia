@@ -104,7 +104,7 @@
       <Setter Property="ContextFlyout" Value="{DynamicResource AlderTextEditTouchMenu}" />
     </Style>
     <Style Selector="^ /template/ Border#FieldSurface">
-      <Setter Property="BoxShadow" Value="{DynamicResource AlderFieldShadow}" />
+      <Setter Property="BoxShadow" Value="{DynamicResource AlderTextEntryShadow}" />
       <Setter Property="Transitions">
         <Transitions>
           <BrushTransition Property="Background" Duration="0:0:0.15" Easing="0.25,0.1,0.25,1" />
@@ -120,7 +120,7 @@
       </Setter>
     </Style>
     <Style Selector="^:pointerover:not(:focus-within):not(:disabled):not(:alder-invalid):not(:error) /template/ Border#FieldSurface">
-      <Setter Property="Background" Value="{DynamicResource AlderInputHover}" />
+      <Setter Property="Background" Value="{DynamicResource AlderTextEntryHover}" />
     </Style>
     <Style Selector="^:focus /template/ alder|InputFocusRing#FieldRing">
       <Setter Property="BoxShadow" Value="{DynamicResource AlderFocusShadow}" />
@@ -131,8 +131,12 @@
     <Style Selector="^:alder-invalid:focus /template/ alder|InputFocusRing#FieldRing, ^:error:focus /template/ alder|InputFocusRing#FieldRing">
       <Setter Property="BoxShadow" Value="{DynamicResource AlderFieldInvalidRing}" />
     </Style>
+    <Style Selector="^.alder-combo-editor:focus /template/ alder|InputFocusRing#FieldRing">
+      <Setter Property="BoxShadow" Value="{DynamicResource AlderFocusShadow}" />
+    </Style>
     <Style Selector="^:disabled"><Setter Property="Opacity" Value="0.5" /></Style>
-    <Style Selector="^[(alder|AlderMotion.Reduced)=True] /template/ Border#FieldSurface,
+    <Style Selector="^.alder-autocomplete-search /template/ alder|InputFocusRing#FieldRing,
+                     ^[(alder|AlderMotion.Reduced)=True] /template/ Border#FieldSurface,
                      ^[(alder|AlderMotion.Reduced)=True] /template/ alder|InputFocusRing#FieldRing">
       <Setter Property="Transitions" Value="{x:Null}" />
     </Style>
@@ -148,10 +152,10 @@
       <Setter Property="Width" Value="NaN" />
       <Setter Property="HorizontalAlignment" Value="Stretch" />
     </Style>
-    <Style Selector="^:secondary"><Setter Property="Background" Value="{DynamicResource AlderNeutral}" /></Style>
+    <Style Selector="^:secondary"><Setter Property="Background" Value="{DynamicResource AlderSecondaryFieldFill}" /></Style>
     <Style Selector="^:secondary /template/ Border#FieldSurface"><Setter Property="BoxShadow" Value="none" /></Style>
     <Style Selector="^:secondary:pointerover:not(:focus-within):not(:disabled):not(:alder-invalid):not(:error) /template/ Border#FieldSurface">
-      <Setter Property="Background" Value="{DynamicResource AlderNeutralHover}" />
+      <Setter Property="Background" Value="{DynamicResource AlderSecondaryFieldHover}" />
     </Style>
     <Style Selector="^[Type=Email]"><Setter Property="ti:TextInputOptions.ContentType" Value="Email" /></Style>
     <Style Selector="^[Type=Password]">
@@ -196,6 +200,25 @@
     </Style>
     <Style Selector="^:alder-invalid"><Setter Property="alder:AlderLabel.IsInvalid" Value="True" /></Style>
   </ControlTheme>
+  <ControlTheme x:Key="{x:Type alder:AlderMaskedTextBox}" TargetType="alder:AlderMaskedTextBox"
+                BasedOn="{StaticResource AlderInputTheme}">
+    <Setter Property="HorizontalAlignment" Value="Left" />
+    <Setter Property="VerticalAlignment" Value="Center" />
+    <Setter Property="MinWidth" Value="128" />
+    <Setter Property="RequiredErrorMessage" Value="{DynamicResource AlderText.RequiredField}" />
+    <Setter Property="IncompleteErrorMessage" Value="{DynamicResource AlderText.MaskIncomplete}" />
+    <Style Selector="^[IsRequired=True]">
+      <Setter Property="AutomationProperties.IsRequiredForForm" Value="True" />
+    </Style>
+    <Style Selector="^:clearable /template/ alder|AlderButton#PART_ClearButton">
+      <Setter Property="IsVisible" Value="True" />
+      <Setter Property="Focusable" Value="False" />
+    </Style>
+    <Style Selector="^:clearable /template/ StackPanel#FieldActions">
+      <Setter Property="IsVisible" Value="True" />
+    </Style>
+  </ControlTheme>
+
   <ControlTheme x:Key="{x:Type alder:AlderInputGroup}" TargetType="alder:AlderInputGroup" BasedOn="{StaticResource {x:Type alder:AlderInput}}">
     <Setter Property="Width" Value="280" />
     <Setter Property="Height" Value="NaN" />

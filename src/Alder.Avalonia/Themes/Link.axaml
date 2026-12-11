@@ -3,7 +3,7 @@
                     xmlns:alder="using:Alder.Avalonia.Controls"
                     xmlns:conv="using:Avalonia.Data.Converters">
   <ControlTheme x:Key="{x:Type alder:AlderLink}" TargetType="alder:AlderLink">
-    <Setter Property="Foreground" Value="{DynamicResource AlderSoftInk}" />
+    <Setter Property="Foreground" Value="{DynamicResource AlderInk}" />
     <Setter Property="UnderlineBrush" Value="{DynamicResource AlderMuted}" />
     <Setter Property="Cursor" Value="Hand" />
     <Setter Property="FontSize" Value="14" />
@@ -11,6 +11,7 @@
     <Setter Property="HorizontalAlignment" Value="Left" />
     <Setter Property="VerticalContentAlignment" Value="Center" />
     <Setter Property="FocusAdorner" Value="{x:Null}" />
+    <Setter Property="ClipToBounds" Value="False" />
     <Setter Property="Template">
       <ControlTemplate>
         <Grid Background="Transparent">
@@ -29,8 +30,8 @@
                       Background="{TemplateBinding UnderlineBrush}" IsHitTestVisible="False" Opacity="0" />
             </StackPanel>
           </DockPanel>
-          <Border Name="FocusRing" Margin="-3" CornerRadius="6" BorderThickness="2"
-                  BorderBrush="{DynamicResource AlderInk}" IsHitTestVisible="False" IsVisible="False" />
+          <Border Name="FocusRing" Margin="-4" CornerRadius="6" BorderThickness="2"
+                  BorderBrush="{DynamicResource AlderAccent}" IsHitTestVisible="False" IsVisible="False" />
         </Grid>
       </ControlTemplate>
     </Setter>
@@ -64,7 +65,7 @@
                      ^:focus-visible /template/ Viewbox#LinkIconBox">
       <Setter Property="Opacity" Value="1" />
     </Style>
-    <Style Selector="^[Underline=Always]:focus-visible /template/ Border#FocusRing, ^[Underline=None]:focus-visible /template/ Border#FocusRing">
+    <Style Selector="^:focus-visible /template/ Border#FocusRing">
       <Setter Property="IsVisible" Value="True" />
     </Style>
     <Style Selector="^:disabled"><Setter Property="Opacity" Value="0.5" /><Setter Property="Cursor" Value="Arrow" /></Style>

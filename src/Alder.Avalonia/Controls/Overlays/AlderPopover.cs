@@ -7,6 +7,7 @@ using Avalonia.Controls.Primitives.PopupPositioning;
 using Avalonia.Controls.Templates;
 using Avalonia.Input;
 using Avalonia.Interactivity;
+using Avalonia.LogicalTree;
 using Avalonia.Markup.Xaml.MarkupExtensions;
 using Avalonia.Rendering.Composition;
 using Avalonia.Metadata;
@@ -78,8 +79,10 @@ public sealed class AlderPopover : PopupFlyoutBase
     internal bool FocusContentOnOpen { get; set; } = true;
     internal Control? FocusReturnTarget { get; init; }
     internal Rect? AnchorRect { get; init; }
+    internal Control? PickerPanel { get; init; }
     internal AnchoredSurfaceMotion Motion { get; init; }
-    private bool UsesArrangedMotion => Motion is AnchoredSurfaceMotion.ListBox or AnchoredSurfaceMotion.InlineSelect;
+    private bool HasImmediateEntrance => Motion is AnchoredSurfaceMotion.ListBox or AnchoredSurfaceMotion.Autocomplete;
+    private bool UsesArrangedMotion => Motion == AnchoredSurfaceMotion.InlineSelect;
     internal void HideImmediately() => HideCore(false);
 
     /// <summary>Initializes a new instance of <see cref="AlderPopover"/>.</summary>
@@ -89,9 +92,39 @@ public sealed class AlderPopover : PopupFlyoutBase
         Popup.ShouldUseOverlayLayer = true;
     }
 
-    internal void PreparePresenter(Control owner)
+    internal void PreparePresenter(Control owner, bool realizeContent = false)
     {
         var presenter = Popup.Child ??= CreatePresenter();
+        if (realizeContent && Popup.Parent is null &&
+            OverlayLayer.GetOverlayLayer(owner) is { Bounds.Width: > 0, Bounds.Height: > 0 })
+        {
+            // Prepare the short list in the same kind of overlay host used at first open.
+            // The temporary host lays out the rows without taking focus or receiving input.
+            var staging = new Popup
+            {
+                PlacementTarget = owner,
+                ShouldUseOverlayLayer = true,
+                IsHitTestVisible = false,
+                IsLightDismissEnabled = false
+            };
+            try
+            {
+                Popup.Child = null;
+                presenter.Opacity = 0;
+                ((ISetLogicalParent)staging).SetParent(owner);
+                staging.Child = presenter;
+                staging.Open();
+            }
+            finally
+            {
+                staging.Close();
+                staging.Child = null;
+                ((ISetLogicalParent)staging).SetParent(null);
+                presenter.ClearValue(Visual.OpacityProperty);
+                Popup.Child = presenter;
+            }
+            return;
+        }
         AlderMenuFlyout.PrepareLayout(Popup, presenter, owner);
     }
 
@@ -130,20 +163,31 @@ public sealed class AlderPopover : PopupFlyoutBase
     /// <inheritdoc />
     protected override Control CreatePresenter()
     {
-        heading = new AlderTextBlock
+        Control content;
+        if (PickerPanel is { } options)
         {
-            FontSize = 14, FontWeight = FontWeight.Medium, TextWrapping = TextWrapping.Wrap,
-            Margin = new Thickness(0, 0, 0, 6), IsVisible = !string.IsNullOrWhiteSpace(Heading)
-        };
-        body = new ContentPresenter { FontSize = 14, ContentTemplate = EffectiveContentTemplate };
-        heading[!TextBlock.ForegroundProperty] = new DynamicResourceExtension("AlderInk");
-        heading.Bind(TextBlock.TextProperty, this.GetBindingObservable(HeadingProperty));
-        body.Bind(ContentPresenter.ContentProperty, this.GetBindingObservable(ContentProperty));
+            // The picker already owns the complete visual content of its popup.
+            options.SetValue(TemplatedControl.FontSizeProperty, 14d);
+            content = options;
+        }
+        else
+        {
+            heading = new AlderTextBlock
+            {
+                FontSize = 14, FontWeight = FontWeight.Medium, TextWrapping = TextWrapping.Wrap,
+                Margin = new Thickness(0, 0, 0, 6), IsVisible = !string.IsNullOrWhiteSpace(Heading)
+            };
+            body = new ContentPresenter { FontSize = 14, ContentTemplate = EffectiveContentTemplate };
+            heading[!TextBlock.ForegroundProperty] = new DynamicResourceExtension("AlderInk");
+            heading.Bind(TextBlock.TextProperty, this.GetBindingObservable(HeadingProperty));
+            body.Bind(ContentPresenter.ContentProperty, this.GetBindingObservable(ContentProperty));
+            content = new StackPanel { Children = { heading, body } };
+        }
         surface = new AnchoredSurface(tooltip: false)
         {
             Focusable = FocusContentOnOpen || ShowMode == FlyoutShowMode.Standard,
             FocusAdorner = null,
-            Child = new StackPanel { Children = { heading, body } }
+            Child = content
         };
         ApplyAppearance();
         KeyboardNavigation.SetIsTabStop(surface, false);
@@ -204,7 +248,8 @@ public sealed class AlderPopover : PopupFlyoutBase
         surface.MaxWidth = MaxContentWidth;
         surface.ModifyAppearance(SurfaceBackground, SurfaceCornerRadius, ContentPadding,
             SurfaceBorderBrush, SurfaceBorderThickness, SurfaceShadow, blurRadius);
-        body![!TemplatedControl.ForegroundProperty] = new DynamicResourceExtension(blurRadius > 0 ? "AlderInk" : "AlderMuted");
+        (body ?? PickerPanel)![!TemplatedControl.ForegroundProperty] =
+            new DynamicResourceExtension(blurRadius > 0 ? "AlderInk" : "AlderMuted");
     }
 
     /// <inheritdoc />
@@ -224,15 +269,19 @@ public sealed class AlderPopover : PopupFlyoutBase
             return;
         }
         openedFromKeyboard = (FocusReturnTarget ?? anchor).Classes.Contains(":focus-visible");
-        ApplyPlacement();
-        if (!AlderMotion.GetReduced(anchor))
+        // The flyout already applied the picker callback when opening the popup.
+        bool usesPickerPlacement = Motion == AnchoredSurfaceMotion.ListBox && Placement == PlacementMode.Custom &&
+                                   !ShowArrow && !frame.ShowArrow;
+        if (!usesPickerPlacement) ApplyPlacement();
+        if (!HasImmediateEntrance && !AlderMotion.GetReduced(anchor))
         {
             if (UsesArrangedMotion) frame.Opacity = 0;
             else if (ElementComposition.GetElementVisual(frame) is { } visual) visual.Opacity = 0;
         }
         waitingForLayout = true;
         frame.LayoutUpdated += OnPlaced;
-        frame.InvalidateArrange();
+        if (usesPickerPlacement && frame.IsArrangeValid) OnPlaced(frame, EventArgs.Empty);
+        if (waitingForLayout) frame.InvalidateArrange();
         base.OnOpened();
     }
 
@@ -325,7 +374,8 @@ public sealed class AlderPopover : PopupFlyoutBase
         if (!waitingForLayout) return;
         waitingForLayout = false;
         if (UsesArrangedMotion) frame.Opacity = 1;
-        if (AlderMotion.GetReduced(anchor)) frame.Position(anchor, Placement, AnchorRect);
+        // Picker rows stay visible and hit-testable at their final placement from the first frame.
+        if (HasImmediateEntrance || AlderMotion.GetReduced(anchor)) UpdateArrow(sender, e);
         else if (UsesArrangedMotion && ElementComposition.GetElementVisual(frame) is { } visual)
         {
             // Apply the keyframes after the renderer has synchronized the first arranged visual.

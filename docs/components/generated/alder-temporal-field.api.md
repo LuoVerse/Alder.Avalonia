@@ -56,6 +56,7 @@ Defaults and binding modes come from Avalonia registration, before theme or styl
 | `Padding` | `Thickness` | Read/write | — | `OneWay` | — |
 | `ParseFormat` | `string?` | Read/write | `null` | `OneWay` | The exact format accepted for pasted or whole-text input. Null or whitespace uses culture-based parsing. |
 | `Prefix` | `object?` | Read/write | `null` | `OneWay` | Optional leading content. |
+| `Shape` | [`ButtonShape`](../enums.md#buttonshape) | Read/write | `Default` | `OneWay` | The corner preset. Default uses the control theme. Values / 取值 `Default`, `Capsule`, `Rounded`, `SmallRadius`. |
 | `Suffix` | `object?` | Read/write | `null` | `OneWay` | Optional trailing content. |
 | `Variant` | [`InputVariant`](../enums.md#inputvariant) | Read/write | `Primary` | `OneWay` | The visual treatment applied to the control. Values / 取值 `Primary`, `Secondary`. |
 

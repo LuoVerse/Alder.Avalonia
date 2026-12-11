@@ -15,6 +15,21 @@ Bind editable fields two-way to ViewModel properties that raise change notificat
 | Slider, Cell Slider, Rating | Bind `Value` two-way, keep the application units, and restore the value within the same range. The basic Slider example uses Avalonia Slider with `AlderSliderTheme`. [Slider](../../samples/Alder.Avalonia.Gallery/Views/SliderExample.axaml) · [Cell Slider](../../samples/Alder.Avalonia.Gallery/Views/CellSliderExample.axaml) · [Rating](../../samples/Alder.Avalonia.Gallery/Views/RatingExample.axaml) |
 | Input OTP | Read the current code from `Text` and clear it according to the application's submission and timeout behavior. [Example](../../samples/Alder.Avalonia.Gallery/Views/InputOtpExample.axaml) |
 
+## Field fills and borders
+
+Secondary Input-family controls, NumberField, Select, Autocomplete, and ComboBox use a translucent foreground tint over the host surface. The Light fills are 4.5% at rest and 7% on hover. The Dark fills are 9% at rest and 12% on hover. The default field border is zero DIP. Text entry uses a 2 DIP focus ring against the field edge. Select and Autocomplete show a 2 DIP keyboard focus ring with a 2 DIP gap. The default dark Input, Select, Autocomplete, and ComboBox surfaces use a 1 DIP translucent light edge as part of their shadow. Primary Input, InputGroup, TextArea, Select, and Autocomplete use the Web hover tint. Over the default page background, it renders as `#F9F9F9` in Light and `#1A1A1D` in Dark. The standard Select and Autocomplete triggers restore their resting fill on keyboard focus. The 2 DIP space inside their focus rings uses the theme background and covers the resting shadow. InputGroup and TextArea draw their 2 DIP focus rings directly against the field edge. Validation uses a 1 DIP danger outline at rest and a 2 DIP danger ring on focus. A focused ComboBox editor uses a 2 DIP accent ring in the invalid state, matching HeroUI Web. An explicit field border keeps its layout thickness across input states.
+
+## Input corner presets
+
+Set `Shape` to `Capsule` (24 DIP), `Rounded` (12 DIP), or `SmallRadius` (6 DIP). This applies to the field and its focus or validation outline. It also reaches the edit field inside TextField, both fields inside DateTimePicker, and each slot in Input OTP. Select, Autocomplete, ComboBox, and the date and time pickers apply it to the field and keep their own popup settings. Use `Default` to restore the theme. A local `CornerRadius` overrides the preset on a field that draws its own surface.
+
+```axaml
+<alder:AlderInput Shape="SmallRadius" PlaceholderText="Project name" />
+<alder:AlderSelect Shape="SmallRadius" ItemsSource="{Binding Projects}" />
+```
+
+The corresponding Gallery component pages each provide a Corner shapes example.
+
 ## Forms in cards
 
 Place primary `AlderInput` and `AlderSelect` controls in the content of a default `AlderCard`. The card paints one surface behind its header, body, and footer. Its Light and Dark fills are `#FBFBFB` and `#1D1D20`. The resting fields inside it use `#FFFFFF` and `#232325`, with the standard field borders and shadows. Cards with backdrop blur, standalone fields, Secondary fields, and Select popups use their usual theme fills. An explicit `Background` can override the default on the card or on an individual field. [Gallery project settings](../../samples/Alder.Avalonia.Gallery/Views/CardExample.axaml)
@@ -28,6 +43,22 @@ Place primary `AlderInput` and `AlderSelect` controls in the content of a defaul
 
 `AlderInputGroup` inherits the same actions from `AlderInput`. Clear, password visibility, and copy share the 28 DIP circular `AlderInputActionButtonTheme`. The last built-in action has a 3 DIP inset when it is the trailing content. Apply the same theme to an `AlderButton` for a custom icon action in `Suffix`. The built-in password action updates `RevealPassword`, which can be bound two-way when the view model needs to observe it. Copy writes the full text to the clipboard, works with read-only fields, and is available for non-password text. [Gallery Input](../../samples/Alder.Avalonia.Gallery/Views/InputExample.axaml) · [Gallery Input Group](../../samples/Alder.Avalonia.Gallery/Views/InputGroupExample.axaml)
 
+## Masked text input
+
+Use `AlderMaskedTextBox` for a fixed format such as a phone number or a product code. Use the native Avalonia mask syntax. For example, `000 0000 0000` has eleven required digit positions. Bind the formatted `Text` for editing and read `UnmaskedText` for the entered characters without separators. Password fields return a null unmasked value.
+
+```xml
+<alder:AlderLabel Content="Phone number" Target="{CompiledBinding #Phone}" IsRequired="True" />
+<alder:AlderMaskedTextBox x:Name="Phone" Mask="000 0000 0000" Text="{CompiledBinding PhoneNumber}"
+                          PlaceholderText="Enter an 11-digit phone number"
+                          ShowClearButton="True" IsRequired="True" />
+<alder:AlderFieldError Target="{CompiledBinding #Phone}" />
+```
+
+`HidePromptOnLeave` defaults to true. The normal Alder focus outline remains stable while the editor fills its slots. An empty focused mask keeps the caret at the first editable position, including when the mask starts with a literal. Clicks and selection follow the native editor as soon as characters have been entered. A partial value shows its incomplete-mask error on focus loss or form submission. An empty required field is checked when `Validate()` or `AlderForm.TrySubmit()` is called. Use `IncompleteErrorMessage` to describe the expected format and `MaskCompleted` to check that all required positions are filled. `IsInvalid` can display application validation.
+
+[Gallery example](../../samples/Alder.Avalonia.Gallery/Views/MaskedTextBoxExample.axaml) · [Component API](../components/generated/alder-masked-text-box.api.md)
+
 ## Paged search and persistent selection
 
 `AlderAutocomplete`, `AlderComboBox` and `AlderSelect` share `Text` and `LoadMoreCommand`. Enable popup search on Select with `IsSearchEnabled="True"`. Bind the query two-way and replace or append results in the ViewModel. Set `IsExternallyFiltered="True"` for prefiltered results. Bind `IsLoading` during a request and use the command's `CanExecute` to indicate that another page exists.
@@ -36,6 +67,8 @@ For multi-select, configure `ItemKeySelector` and bind `SelectedKeys` two-way. S
 
 In `AlderAutocomplete` with `SelectionMode="Multiple"`, the selection text and removable tags stay on one line and are vertically centered. A thin scrollbar appears at the bottom edge only when the selection exceeds the available width. The Gallery multiple-selection example starts with two tags. Select more items to see the scrollbar, then drag it to reach later items. The trigger keeps its standard 36 DIP height. [Gallery example](../../samples/Alder.Avalonia.Gallery/Views/AutocompleteExample.axaml) · [Autocomplete API](../components/generated/alder-autocomplete.api.md)
 
+
+A Select without popup search, a custom header, or a custom footer prepares its popup template on mouse hover or keyboard focus. It lays out short lists of plain text choices in an overlay host before opening and reuses those rows while the source and selection are current. Longer lists use virtualized rows. Adjacent enabled choices in Select and Autocomplete keep a continuous hover highlight as the pointer crosses the spacing between rows. Headers, separators and disabled choices break the handoff. Autocomplete focuses its popup search field and shows the focus outline immediately on focus.
 
 ## Choosing and restoring settings values
 

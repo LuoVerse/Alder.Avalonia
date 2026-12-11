@@ -85,7 +85,7 @@ var select = new AlderSelect
 ## 导航与窗口布局
 
 - 用 `AlderSidebar` 绘制侧栏，`AlderSidebarGroup` 和 `AlderSidebarMenu` 提供分组及项集合。侧栏的 `SelectedItem` 是组间共享的单选状态。分组标题、可导航的子项和执行命令的行使用各自的属性与模板。
-- 用 `Header` 和 `HeaderIcon` 同时呈现名称与品牌。收缩到图标栏时保留图标。通过 `IsSearchEnabled` 启用搜索，使用 `SelectedItem` 把搜索与常规导航统一到同一套选择绑定。
+- 用 `Header` 和 `HeaderIcon` 同时呈现名称与品牌。收起时保留页头图标，导航图标在各自行内居中。通过 `IsSearchEnabled` 启用搜索，使用 `SelectedItem` 把搜索与常规导航统一到同一套选择绑定。
 - 用 `AlderAppLayout` 组合 `Sidebar`、`Navbar`、`Toolbar`、`Content`、`Aside` 和 `Footer`。`SidebarCollapse="Icon"` 使用图标栏。紧凑状态中的侧栏可使用 `MobileSidebar`。
 - 将 `AlderUserMenu` 放在 `AlderSidebar` 中时，账号入口上方有分隔线，尾部使用与 InlineSelect 一致的固定图标。弹层默认宽 188 DIP，优先从按钮右侧打开并对齐底边。可通过 `MenuWidth` 和 `MenuPlacement` 调整。独立使用时，尾部箭头随开合旋转 150 ms，启用 `AlderMotion.Reduced` 后立即切换方向。
 - 侧栏账号弹层在头像和账号信息正下方显示浅色、深色和跟随系统三个选项。`ThemeModeChanged` 通知主题变更，`ShowThemeSwitcher="False"` 可隐藏切换器。下方的自定义操作列表可单独滚动。设置 `ShowLogOut="True"` 可在弹层底部固定显示退出按钮，通过 `LogOutCommand` 或 `LogOutRequested` 处理退出。
@@ -130,6 +130,7 @@ var select = new AlderSelect
 | --- | --- |
 | Button | [Button](../samples/Alder.Avalonia.Gallery/Views/ButtonExample.axaml) · [ButtonGroup](../samples/Alder.Avalonia.Gallery/Views/ButtonGroupExample.axaml) · [按钮布局、圆角与配色](guides/navigation-and-actions.zh-CN.md#按钮) |
 | ToggleButton | [ToggleButton](../samples/Alder.Avalonia.Gallery/Views/ToggleButtonExample.axaml) |
+| 分裂切换按钮 | [ToggleSplitButton](../samples/Alder.Avalonia.Gallery/Views/ToggleSplitButtonExample.axaml) |
 | Toolbar | [Toolbar](../samples/Alder.Avalonia.Gallery/Views/ToolbarExample.axaml) |
 | Action Bar | [ActionBar](../samples/Alder.Avalonia.Gallery/Views/ActionBarExample.axaml) |
 | Expandable Action Bar | [ExpandableActionBar](../samples/Alder.Avalonia.Gallery/Views/ExpandableActionBarExample.axaml) |
@@ -169,6 +170,7 @@ var select = new AlderSelect
 | --- | --- |
 | Input | [Input](../samples/Alder.Avalonia.Gallery/Views/InputExample.axaml) · [InputGroup](../samples/Alder.Avalonia.Gallery/Views/InputGroupExample.axaml) · [InputOtp](../samples/Alder.Avalonia.Gallery/Views/InputOtpExample.axaml) · [NumberField](../samples/Alder.Avalonia.Gallery/Views/NumberFieldExample.axaml) · [SearchField](../samples/Alder.Avalonia.Gallery/Views/SearchFieldExample.axaml) · [TextArea](../samples/Alder.Avalonia.Gallery/Views/TextAreaExample.axaml) |
 | Text Field | [TextField](../samples/Alder.Avalonia.Gallery/Views/TextFieldExample.axaml) |
+| 掩码输入 | [MaskedTextBox](../samples/Alder.Avalonia.Gallery/Views/MaskedTextBoxExample.axaml) |
 | Fieldset | [Fieldset](../samples/Alder.Avalonia.Gallery/Views/FieldsetExample.axaml) |
 | Form | [Form](../samples/Alder.Avalonia.Gallery/Views/FormExample.axaml) |
 | Description / Field Error / Error Message | [Field messages](../samples/Alder.Avalonia.Gallery/Views/FieldMessagesExample.axaml) |
@@ -246,7 +248,7 @@ var select = new AlderSelect
 
 `AlderNavbar` 的 `HeaderBackdropBlurRadius` 默认值为 `0`。开启后，导航栏会在原有 `Background` 的半透明版本下模糊经过栏头的内容。紧凑菜单继续使用原有的 `Background`。
 
-`AlderFloatingToc` 的 `SurfaceBackdropBlurRadius` 默认值为 `0`，仅作用于展开的目录面板。Gallery 的图文示例可在目录打开时滚动文章并切换模糊。
+`AlderFloatingToc` 的 `SurfaceBackdropBlurRadius` 默认值为 `0`，仅作用于展开的目录面板。在 Gallery 图文示例中，目录打开时可将鼠标移到文章上滚动，观察模糊背景的变化。鼠标位于目录面板内时，滚轮事件留在面板内，包括条目全部可见或列表已到顶、到底时。
 
 ### 布局与窗口
 
@@ -263,6 +265,7 @@ var select = new AlderSelect
 | Separator | [Separator](../samples/Alder.Avalonia.Gallery/Views/SeparatorExample.axaml) |
 | Resizable | [Resizable](../samples/Alder.Avalonia.Gallery/Views/ResizableExample.axaml) |
 | ScrollShadow | [ScrollShadow](../samples/Alder.Avalonia.Gallery/Views/ScrollShadowExample.axaml) |
+| 下拉刷新 | [RefreshContainer](../samples/Alder.Avalonia.Gallery/Views/RefreshContainerExample.axaml) |
 | Transitioning Content | [接入指南](guides/navigation-and-actions.zh-CN.md#transitioning-content) · [六种过渡示例](../samples/Alder.Avalonia.Gallery/Views/TransitioningContentExample.axaml) |
 
 `AlderCard` 的 `SurfaceBackdropBlurRadius` 默认值为 `0`。启用后，背景模糊限制在卡片圆角内，并随卡片下方的内容更新。主题底色随 `Variant` 切换，自定义 `Background` 可使用带透明度的画刷。Gallery 的卡片示例可在同一组滚动照片上切换普通和模糊效果。

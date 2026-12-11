@@ -351,8 +351,8 @@ internal sealed class GalleryHomeView : UserControl
 
     private static Grid Columns(string wideWidths, params Control[] children)
     {
-        var wideColumns = new ColumnDefinitions(wideWidths);
-        int maxColumns = wideColumns.Count;
+        var wideColumns = GridLength.ParseLengths(wideWidths).ToArray();
+        int maxColumns = wideColumns.Length;
         var grid = new Grid { ColumnSpacing = 14, RowSpacing = 14 };
         grid.Children.AddRange(children);
         int activeColumns = 0;
@@ -368,7 +368,9 @@ internal sealed class GalleryHomeView : UserControl
         {
             if (count == activeColumns) return;
             activeColumns = count;
-            grid.ColumnDefinitions = count == maxColumns ? wideColumns : new(count == 1 ? "*" : "*,*");
+            grid.ColumnDefinitions.Clear();
+            for (int i = 0; i < count; i++)
+                grid.ColumnDefinitions.Add(new(count == maxColumns ? wideColumns[i] : GridLength.Star));
             grid.RowDefinitions.Clear();
             for (int i = 0; i < (children.Length + count - 1) / count; i++)
                 grid.RowDefinitions.Add(new(GridLength.Auto));

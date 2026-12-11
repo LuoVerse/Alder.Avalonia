@@ -36,7 +36,7 @@
         <StackPanel Spacing="4" Margin="{TemplateBinding Padding}">
           <alder:AlderLabel Name="FieldLabel" Content="{TemplateBinding Label}" Target="{CompiledBinding #PART_Input}"
                             IsVisible="{TemplateBinding Label, Converter={x:Static conv:StringConverters.IsNotNullOrEmpty}}" />
-          <alder:AlderInput Name="PART_Input" FullWidth="True" Text="{TemplateBinding Text, Mode=TwoWay}" IsReadOnly="{TemplateBinding IsReadOnly}"
+          <alder:AlderInput Name="PART_Input" Shape="{TemplateBinding Shape}" FullWidth="True" Text="{TemplateBinding Text, Mode=TwoWay}" IsReadOnly="{TemplateBinding IsReadOnly}"
                             PlaceholderText="{TemplateBinding PlaceholderText}" AcceptsReturn="{TemplateBinding AcceptsReturn}"
                             MaxLength="{TemplateBinding MaxLength}" IsRequired="{TemplateBinding IsRequired}"
                             IsInvalid="{TemplateBinding HasValidationError}" Variant="{TemplateBinding Variant}" Type="{TemplateBinding Type}"

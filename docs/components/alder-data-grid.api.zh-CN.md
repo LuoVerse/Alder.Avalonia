@@ -42,9 +42,9 @@
 
 复核清单中的“已完成”属于业务记录。在列的 `CellTemplate` 中把 `AlderCheckBox.IsChecked` 或 `AlderSwitch.IsChecked` 双向绑定到行模型的布尔字段，从这些字段统计剩余数。表格的 `SelectedKeys` 用于选中记录和批量操作。验收时单独按方向键移动焦点，再用空格或鼠标切换复选框，只有实际修改字段才应改变计数。 [AXAML](../../samples/Alder.Avalonia.Scenarios/Views/EditableGridView.axaml) · [ViewModel](../../samples/Alder.Avalonia.Scenarios/ViewModels/EditableGridViewModel.cs)
 
-`Width="Auto"` 按表头和已测量的行内容调整列宽，并应用 `MinWidth` 和 `MaxWidth`。总宽超出视口时可横向滚动。表头和普通单元格默认居中，左右各留 6 DIP。[列宽与对齐](../guides/data-controls.zh-CN.md#列宽与对齐)
+`Width="Auto"` 按表头和当前已加载视图中最宽的单元格确定列宽，并应用 `MinWidth` 和 `MaxWidth`。首次布局即测量视口外的行，行集合变化时更新列宽。总宽超出视口时可横向滚动。表头和普通单元格默认居中，左右各留 6 DIP。[列宽与对齐](../guides/data-controls.zh-CN.md#列宽与对齐)
 
-设置固定 `RowHeight` 并开启 `Virtualized="True"` 时，可滚动网格会在原位复用行容器。Auto 列仍测量每个已生成行的内容，包括横向视口外的列。
+设置固定 `RowHeight` 并开启 `Virtualized="True"` 时，可滚动网格会在原位复用行容器。Auto 列用临时行测量内容，可见行继续由虚拟化面板管理。
 
 ## 表头筛选
 
@@ -59,6 +59,8 @@
 ## 验证
 
 检查网格内部滚动、排序请求到达应用，以及刷新后按原业务键保持选中。检查取消拖动和排序时的重排策略。
+
+验证 Auto 列时，将最宽的数据放在首屏以下。检查初始 `ActualWidth` 能容纳该值，再滚动到该行确认列宽保持一致。
 
 给固定列设置有限宽度，并把固定的选择列计入宽度预算。固定列挤占可滚动中间区域时，网格会回退到普通滚动。应在最小视口下实际横向滚动验证。显示选择复选框时，还应检查 Tab 能否从全选表头进入数据行。[键盘入口与窄窗详情接法](../guides/data-controls.zh-CN.md#键盘进入网格与窄窗详情)
 

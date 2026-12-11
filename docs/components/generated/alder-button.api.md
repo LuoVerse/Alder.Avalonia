@@ -93,6 +93,7 @@ The declarations below are theme inputs. Selectors identify variants, states, or
 | [Buttons.axaml](../../../src/Alder.Avalonia/Themes/Buttons.axaml) | `BasedOn AlderButtonTheme` → `Template #Divider` | `Background` | `{TemplateBinding Foreground}` | — | — |
 | [Buttons.axaml](../../../src/Alder.Avalonia/Themes/Buttons.axaml) | `BasedOn AlderButtonTheme` → `Template #Divider` | `CornerRadius` | `1` | — | — |
 | [Buttons.axaml](../../../src/Alder.Avalonia/Themes/Buttons.axaml) | `BasedOn AlderButtonTheme` → `Template #Divider` | `Opacity` | `0.15` | — | — |
+| [Buttons.axaml](../../../src/Alder.Avalonia/Themes/Buttons.axaml) | `BasedOn AlderButtonTheme` → `Template #StandardFocusRing` | `CornerRadius` | `{TemplateBinding CornerRadius}` | — | — |
 | [Buttons.axaml](../../../src/Alder.Avalonia/Themes/Buttons.axaml) | `BasedOn AlderButtonTheme` → `^ /template/ alder\|ButtonTint#Tint` | `Background` | `{DynamicResource AlderOnAccent}` | `#FCFCFC` | `#FCFCFC` |
 | [Buttons.axaml](../../../src/Alder.Avalonia/Themes/Buttons.axaml) | `BasedOn AlderButtonTheme` → `^ /template/ alder\|ButtonTint#Tint` | `Opacity` | `0` | — | — |
 | [Buttons.axaml](../../../src/Alder.Avalonia/Themes/Buttons.axaml) | `BasedOn AlderButtonTheme` → `^:pointerover /template/ alder\|ButtonTint#Tint, ^:focus-visible /template/ alder\|ButtonTint#Tint, ^:pressed /template/ alder\|ButtonTint#Tint` | `Opacity` | `0.1` | — | — |
@@ -115,11 +116,11 @@ The declarations below are theme inputs. Selectors identify variants, states, or
 | [Buttons.axaml](../../../src/Alder.Avalonia/Themes/Buttons.axaml) | `^[Variant=Secondary]` | `Background` | `{DynamicResource AlderNeutral}` | `#EBEBEC` | `#27272A` |
 | [Buttons.axaml](../../../src/Alder.Avalonia/Themes/Buttons.axaml) | `^[Variant=Secondary]` | `Foreground` | `{DynamicResource AlderSoftInk}` | `#1E63AE` | `#61A8FB` |
 | [Buttons.axaml](../../../src/Alder.Avalonia/Themes/Buttons.axaml) | `^[Variant=Tertiary]` | `Background` | `{DynamicResource AlderNeutral}` | `#EBEBEC` | `#27272A` |
-| [Buttons.axaml](../../../src/Alder.Avalonia/Themes/Buttons.axaml) | `^[Variant=Tertiary]` | `Foreground` | `{DynamicResource AlderTertiaryInk}` | `#E618181B` | `#E6FCFCFC` |
+| [Buttons.axaml](../../../src/Alder.Avalonia/Themes/Buttons.axaml) | `^[Variant=Tertiary]` | `Foreground` | `{DynamicResource AlderMuted}` | `#71717A` | `#9F9FA9` |
 | [Buttons.axaml](../../../src/Alder.Avalonia/Themes/Buttons.axaml) | `^[Variant=Ghost]` | `Background` | `Transparent` | — | — |
-| [Buttons.axaml](../../../src/Alder.Avalonia/Themes/Buttons.axaml) | `^[Variant=Ghost]` | `Foreground` | `{DynamicResource AlderInk}` | `#18181B` | `#FCFCFC` |
+| [Buttons.axaml](../../../src/Alder.Avalonia/Themes/Buttons.axaml) | `^[Variant=Ghost]` | `Foreground` | `{DynamicResource AlderMuted}` | `#71717A` | `#9F9FA9` |
 | [Buttons.axaml](../../../src/Alder.Avalonia/Themes/Buttons.axaml) | `^[Variant=Ghost]` → `^[IsIconOnly=True]:not(:disabled), ^.icon:not(:disabled)` | `Foreground` | `{CompiledBinding Palette?.SoftInk, RelativeSource={RelativeSource Self}, x:DataType=alder:AlderButton}` | — | — |
-| [Buttons.axaml](../../../src/Alder.Avalonia/Themes/Buttons.axaml) | `^[Variant=Ghost]` → `^[IsIconOnly=True]:not(:disabled), ^.icon:not(:disabled)` → `^[Color=Neutral]` | `Foreground` | `{DynamicResource AlderInk}` | `#18181B` | `#FCFCFC` |
+| [Buttons.axaml](../../../src/Alder.Avalonia/Themes/Buttons.axaml) | `^[Variant=Ghost]` → `^[IsIconOnly=True]:not(:disabled), ^.icon:not(:disabled)` → `^[Color=Neutral]` | `Foreground` | `{DynamicResource AlderMuted}` | `#71717A` | `#9F9FA9` |
 | [Buttons.axaml](../../../src/Alder.Avalonia/Themes/Buttons.axaml) | `^[Variant=Outline]` | `Background` | `Transparent` | — | — |
 | [Buttons.axaml](../../../src/Alder.Avalonia/Themes/Buttons.axaml) | `^[Variant=Outline]` | `Foreground` | `{DynamicResource AlderInk}` | `#18181B` | `#FCFCFC` |
 | [Buttons.axaml](../../../src/Alder.Avalonia/Themes/Buttons.axaml) | `^[Variant=Outline]` | `BorderBrush` | `{DynamicResource AlderBorder}` | `#DDDEE0` | `#28282C` |
@@ -221,6 +222,8 @@ The declarations below are theme inputs. Selectors identify variants, states, or
 | [Buttons.axaml](../../../src/Alder.Avalonia/Themes/Buttons.axaml) | `^[Layout=Vertical]` → `^[Size=Large] /template/ alder\|AlderIconPresenter#LeadingIcon` | `Width` | `28` | — | — |
 | [Buttons.axaml](../../../src/Alder.Avalonia/Themes/Buttons.axaml) | `^[Layout=Vertical]` → `^[Size=Large] /template/ alder\|AlderIconPresenter#LeadingIcon` | `Height` | `28` | — | — |
 | [Buttons.axaml](../../../src/Alder.Avalonia/Themes/Buttons.axaml) | `^[Layout=Vertical]` → `^[Size=Small] /template/ ContentPresenter#PART_ContentPresenter` | `FontSize` | `13` | — | — |
+| [Buttons.axaml](../../../src/Alder.Avalonia/Themes/Buttons.axaml) | `^[Variant=Primary], ^[Variant=Secondary], ^[Variant=Tertiary], ^[Variant=Outline], ^[Variant=Ghost], ^[Variant=Danger], ^[Variant=DangerSoft]` → `^:focus-visible:not(.alder-grouped) /template/ alder\|InputFocusRing#StandardFocusRing` | `BoxShadow` | `{DynamicResource AlderFocusShadow}` | `0 0 0 2 #0485F7` | `0 0 0 2 #0485F7` |
+| [Buttons.axaml](../../../src/Alder.Avalonia/Themes/Buttons.axaml) | `^[Variant=Primary], ^[Variant=Secondary], ^[Variant=Tertiary], ^[Variant=Outline], ^[Variant=Ghost], ^[Variant=Danger], ^[Variant=DangerSoft]` → `^.alder-grouped:focus-visible /template/ alder\|ButtonFeedback.standard-button-face` | `BoxShadow` | `{DynamicResource AlderJoinedButtonFocusShadow}` | `inset 0 0 0 2 #0485F7` | `inset 0 0 0 2 #0485F7` |
 | [Buttons.axaml](../../../src/Alder.Avalonia/Themes/Buttons.axaml) | `^[Layout=Vertical], ^[Variant=Soft], ^[Variant=Solid]` → `^:focus-visible` → `^ /template/ alder\|ButtonFeedback#Face` | `BoxShadow` | `{DynamicResource AlderButtonFocusShadow}` | `0 0 0 2 #18181B` | `0 0 0 2 #FCFCFC` |
 | [Buttons.axaml](../../../src/Alder.Avalonia/Themes/Buttons.axaml) | `^[Layout=Vertical], ^[Variant=Soft], ^[Variant=Solid]` → `^[Layout=Horizontal].alder-grouped:focus-visible /template/ alder\|ButtonFeedback#Face` | `BoxShadow` | `{DynamicResource AlderButtonInsetFocusShadow}` | `inset 0 0 0 2 #18181B` | `inset 0 0 0 2 #FCFCFC` |
 

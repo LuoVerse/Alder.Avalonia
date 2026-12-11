@@ -20,7 +20,7 @@ internal sealed class GalleryPageScrollViewer : AlderScrollViewer
 
         double previousEnd = Extent.Height - e.ExtentDelta.Y - Viewport.Height + e.ViewportDelta.Y;
         double offset = Offset.Y;
-        if (previousEnd <= 0 || offset < previousEnd - 1 || offset >= ScrollBarMaximum.Y) return;
+        if (offset <= 1 || previousEnd <= 1 || offset < previousEnd - 1 || offset >= ScrollBarMaximum.Y) return;
 
         // Keep an existing end position if laying out newly visible previews extends the page.
         checkingEnd = true;

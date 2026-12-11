@@ -1,0 +1,79 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:alder="using:Alder.Avalonia.Controls"
+             xmlns:g="using:Alder.Avalonia.Gallery.Controls"
+             xmlns:vm="using:Alder.Avalonia.Gallery.ViewModels"
+             x:Class="Alder.Avalonia.Gallery.Views.RefreshContainerExample" x:DataType="vm:RefreshContainerViewModel">
+  <UserControl.Resources>
+    <StreamGeometry x:Key="ActivityRefreshIcon">M 12.8,4.7 A 5.4,5.4 0 1 0 13.5,10 L 12.1,9.5 A 3.9,3.9 0 1 1 11.8,5.7 L 9.4,5.7 L 9.4,7.1 L 14.2,7.1 L 14.2,2.4 L 12.8,2.4 Z</StreamGeometry>
+  </UserControl.Resources>
+  <StackPanel Spacing="20">
+    <g:ExampleCard x:Name="SampleActivity" Title="{DynamicResource GalleryText.RefreshExampleActivity}">
+      <g:ExampleCard.Preview>
+        <StackPanel MaxWidth="384" Spacing="6">
+          <alder:AlderSurface Padding="0" CornerRadius="14" Background="{DynamicResource AlderSurface}"
+                               BorderBrush="{DynamicResource AlderBorder}" BorderThickness="1" ClipToBounds="True">
+            <Grid RowDefinitions="Auto,Auto,*" Height="206">
+              <Grid ColumnDefinitions="*,Auto" Margin="12,4">
+                <alder:AlderTextBlock Text="{DynamicResource GalleryText.RefreshExampleActivity}"
+                                      FontWeight="SemiBold" VerticalAlignment="Center" />
+                <alder:AlderButton Grid.Column="1" Variant="Ghost" Size="Small" IsIconOnly="True"
+                                    Icon="{StaticResource ActivityRefreshIcon}" Click="RefreshClicked"
+                                    AutomationProperties.Name="{DynamicResource GalleryText.RefreshNow}"
+                                    alder:AlderToolTip.Tip="{DynamicResource GalleryText.RefreshNow}" />
+              </Grid>
+              <alder:AlderSeparator Grid.Row="1" />
+              <alder:AlderRefreshContainer Grid.Row="2" x:Name="ActivityRefresh" IsMouseEnabled="True"
+                                            RefreshRequested="RefreshRequested">
+                <alder:AlderItemsControl ItemsSource="{CompiledBinding Activity}" Margin="12,0">
+                  <ItemsControl.ItemTemplate>
+                    <DataTemplate x:DataType="x:String">
+                      <Border BorderBrush="{DynamicResource AlderSeparator}" BorderThickness="0,0,0,1" Padding="0,6">
+                        <alder:AlderTextBlock Text="{CompiledBinding}" />
+                      </Border>
+                    </DataTemplate>
+                  </ItemsControl.ItemTemplate>
+                </alder:AlderItemsControl>
+              </alder:AlderRefreshContainer>
+            </Grid>
+          </alder:AlderSurface>
+          <alder:AlderDescription Text="{CompiledBinding LastRefresh}" AutomationProperties.LiveSetting="Polite" />
+        </StackPanel>
+      </g:ExampleCard.Preview>
+      <g:ExampleCard.CSharpSource><![CDATA[
+        var activity = new AlderRefreshContainer
+        {
+            IsMouseEnabled = true,
+            Content = new AlderItemsControl
+            {
+                ItemsSource = viewModel.Activity,
+                Margin = new Thickness(12, 0),
+                ItemTemplate = new FuncDataTemplate<string>((text, _) => new Border
+                {
+                    BorderThickness = new Thickness(0, 0, 0, 1),
+                    Padding = new Thickness(0, 6),
+                    [!Border.BorderBrushProperty] = new DynamicResourceExtension("AlderSeparator"),
+                    Child = new AlderTextBlock { Text = text }
+                })
+            }
+        };
+        activity.RefreshRequested += async (_, e) =>
+        {
+            var completion = e.GetDeferral();
+            try { await viewModel.RefreshAsync(e.CancellationToken); }
+            catch (OperationCanceledException) when (e.CancellationToken.IsCancellationRequested) { }
+            finally { completion.Complete(); }
+        };
+        var refreshButton = new AlderButton
+        {
+            Variant = ButtonVariant.Ghost, Size = AlderSize.Small, IsIconOnly = true,
+            Icon = (Geometry)this.FindResource("ActivityRefreshIcon")!
+        };
+        AutomationProperties.SetName(refreshButton, "Refresh now");
+        refreshButton.Click += (_, _) => activity.RequestRefresh();
+        var status = new AlderDescription();
+        status.Bind(TextBlock.TextProperty, new Binding(nameof(RefreshContainerViewModel.LastRefresh)) { Source = viewModel });
+      ]]></g:ExampleCard.CSharpSource>
+    </g:ExampleCard>
+  </StackPanel>
+</UserControl>

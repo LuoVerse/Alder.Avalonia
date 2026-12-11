@@ -85,7 +85,7 @@ var select = new AlderSelect
 ## Navigation and window layout
 
 - Use `AlderSidebar` to display a sidebar. Supply groups and items through `AlderSidebarGroup` and `AlderSidebarMenu`. The sidebar's `SelectedItem` holds a single selection shared across groups. Group headings, navigable children, and command rows have their own properties and templates.
-- Use `Header` and `HeaderIcon` for the name and brand mark. The icon stays visible in the collapsed icon rail. Enable search with `IsSearchEnabled` and bind `SelectedItem` so search and normal navigation share the same selection.
+- Use `Header` and `HeaderIcon` for the name and brand mark. The header icon stays visible in the collapsed icon rail. Each navigation icon is centered in its row. Enable search with `IsSearchEnabled` and bind `SelectedItem` so search and normal navigation share the same selection.
 - Use `AlderAppLayout` to arrange `Sidebar`, `Navbar`, `Toolbar`, `Content`, `Aside`, and `Footer`. Set `SidebarCollapse="Icon"` to use an icon rail. Provide `MobileSidebar` for compact layouts.
 - Inside `AlderSidebar`, a divider separates the `AlderUserMenu` trigger from navigation. The trigger uses the fixed InlineSelect indicator. The 188-DIP popup opens to the right when space permits and aligns with the trigger's bottom edge. Set `MenuWidth` or `MenuPlacement` to override those defaults. In standalone use, the trailing chevron rotates over 150 ms or changes direction immediately with `AlderMotion.Reduced`.
 - The sidebar account popup displays its Light, Dark, and System segment directly below the avatar and account details. `ThemeModeChanged` reports theme changes. Set `ShowThemeSwitcher="False"` to hide the segment. Custom actions scroll below it. Set `ShowLogOut="True"` to pin the sign-out action at the bottom and bind `LogOutCommand` or handle `LogOutRequested`.
@@ -130,6 +130,7 @@ The Gallery home page brings together basic and advanced controls. The sidebar c
 | --- | --- |
 | Button | [Button](../samples/Alder.Avalonia.Gallery/Views/ButtonExample.axaml) · [ButtonGroup](../samples/Alder.Avalonia.Gallery/Views/ButtonGroupExample.axaml) · [Button layout, shape, and color](guides/navigation-and-actions.md#buttons) |
 | ToggleButton | [ToggleButton](../samples/Alder.Avalonia.Gallery/Views/ToggleButtonExample.axaml) |
+| Toggle Split Button | [ToggleSplitButton](../samples/Alder.Avalonia.Gallery/Views/ToggleSplitButtonExample.axaml) |
 | Toolbar | [Toolbar](../samples/Alder.Avalonia.Gallery/Views/ToolbarExample.axaml) |
 | Action Bar | [ActionBar](../samples/Alder.Avalonia.Gallery/Views/ActionBarExample.axaml) |
 | Expandable Action Bar | [ExpandableActionBar](../samples/Alder.Avalonia.Gallery/Views/ExpandableActionBarExample.axaml) |
@@ -169,6 +170,7 @@ Set `AlderOverflowActions.SurfaceBackdropBlurRadius` to blur content behind the 
 | --- | --- |
 | Input | [Input](../samples/Alder.Avalonia.Gallery/Views/InputExample.axaml) · [InputGroup](../samples/Alder.Avalonia.Gallery/Views/InputGroupExample.axaml) · [InputOtp](../samples/Alder.Avalonia.Gallery/Views/InputOtpExample.axaml) · [NumberField](../samples/Alder.Avalonia.Gallery/Views/NumberFieldExample.axaml) · [SearchField](../samples/Alder.Avalonia.Gallery/Views/SearchFieldExample.axaml) · [TextArea](../samples/Alder.Avalonia.Gallery/Views/TextAreaExample.axaml) |
 | Text Field | [TextField](../samples/Alder.Avalonia.Gallery/Views/TextFieldExample.axaml) |
+| Masked Text Box | [MaskedTextBox](../samples/Alder.Avalonia.Gallery/Views/MaskedTextBoxExample.axaml) |
 | Fieldset | [Fieldset](../samples/Alder.Avalonia.Gallery/Views/FieldsetExample.axaml) |
 | Form | [Form](../samples/Alder.Avalonia.Gallery/Views/FormExample.axaml) |
 | Description / Field Error / Error Message | [Field messages](../samples/Alder.Avalonia.Gallery/Views/FieldMessagesExample.axaml) |
@@ -246,7 +248,7 @@ The control checks each command's `CanExecute`. To accept additional batches dur
 
 `AlderNavbar.HeaderBackdropBlurRadius` defaults to `0`. When enabled, content passing behind the header is blurred under a translucent version of its `Background`. The compact menu continues to use the original `Background`.
 
-`AlderFloatingToc.SurfaceBackdropBlurRadius` defaults to `0` and applies only to the expanded table of contents. The Gallery's illustrated article can scroll while the panel is open, so you can switch blur on and off over the same content.
+`AlderFloatingToc.SurfaceBackdropBlurRadius` defaults to `0` and applies only to the expanded table of contents. In the Gallery's illustrated article, place the pointer over the article and scroll while the panel is open to see the backdrop change. Wheel input over the panel stays inside it, including when all entries fit or the list reaches either end.
 
 ### Layout & Windows
 
@@ -263,6 +265,7 @@ The control checks each command's `CanExecute`. To accept additional batches dur
 | Separator | [Separator](../samples/Alder.Avalonia.Gallery/Views/SeparatorExample.axaml) |
 | Resizable | [Resizable](../samples/Alder.Avalonia.Gallery/Views/ResizableExample.axaml) |
 | ScrollShadow | [ScrollShadow](../samples/Alder.Avalonia.Gallery/Views/ScrollShadowExample.axaml) |
+| Refresh Container | [RefreshContainer](../samples/Alder.Avalonia.Gallery/Views/RefreshContainerExample.axaml) |
 | Transitioning Content | [Integration guide](guides/navigation-and-actions.md#transitioning-content) · [Six transition examples](../samples/Alder.Avalonia.Gallery/Views/TransitioningContentExample.axaml) |
 
 `AlderCard.SurfaceBackdropBlurRadius` defaults to `0`. When enabled, the blur follows content behind the card and stays within its rounded corners. `Variant` determines the theme surface color. Use a translucent `Background` for a custom tint. The Gallery card example switches between regular and blurred surfaces over the same scrolling photos.

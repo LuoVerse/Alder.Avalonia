@@ -1,0 +1,26 @@
+<Styles xmlns="https://github.com/avaloniaui">
+  <Style Selector=":is(TemplatedControl):alder-shape-capsule">
+    <Setter Property="CornerRadius" Value="24" />
+    <Style Selector="^.alder-leading"><Setter Property="CornerRadius" Value="24,0,0,24" /></Style>
+    <Style Selector="^.alder-trailing"><Setter Property="CornerRadius" Value="0,24,24,0" /></Style>
+    <Style Selector="^.alder-top"><Setter Property="CornerRadius" Value="24,24,0,0" /></Style>
+    <Style Selector="^.alder-bottom"><Setter Property="CornerRadius" Value="0,0,24,24" /></Style>
+    <Style Selector="^.alder-middle"><Setter Property="CornerRadius" Value="0" /></Style>
+  </Style>
+  <Style Selector=":is(TemplatedControl):alder-shape-rounded">
+    <Setter Property="CornerRadius" Value="12" />
+    <Style Selector="^.alder-leading"><Setter Property="CornerRadius" Value="12,0,0,12" /></Style>
+    <Style Selector="^.alder-trailing"><Setter Property="CornerRadius" Value="0,12,12,0" /></Style>
+    <Style Selector="^.alder-top"><Setter Property="CornerRadius" Value="12,12,0,0" /></Style>
+    <Style Selector="^.alder-bottom"><Setter Property="CornerRadius" Value="0,0,12,12" /></Style>
+    <Style Selector="^.alder-middle"><Setter Property="CornerRadius" Value="0" /></Style>
+  </Style>
+  <Style Selector=":is(TemplatedControl):alder-shape-small-radius">
+    <Setter Property="CornerRadius" Value="6" />
+    <Style Selector="^.alder-leading"><Setter Property="CornerRadius" Value="6,0,0,6" /></Style>
+    <Style Selector="^.alder-trailing"><Setter Property="CornerRadius" Value="0,6,6,0" /></Style>
+    <Style Selector="^.alder-top"><Setter Property="CornerRadius" Value="6,6,0,0" /></Style>
+    <Style Selector="^.alder-bottom"><Setter Property="CornerRadius" Value="0,0,6,6" /></Style>
+    <Style Selector="^.alder-middle"><Setter Property="CornerRadius" Value="0" /></Style>
+  </Style>
+</Styles>

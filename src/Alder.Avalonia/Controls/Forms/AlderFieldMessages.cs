@@ -86,7 +86,8 @@ public sealed class AlderFieldError : AlderErrorMessage
         if (e.Property == DataValidationErrors.ErrorsProperty || e.Property == DataValidationErrors.HasErrorsProperty ||
             e.Property == AlderLabel.IsInvalidProperty || e.Property == AlderInput.IsInvalidProperty || e.Property == AlderCheckBox.IsInvalidProperty ||
             e.Property == FormValidation.RequiredCheckProperty || e.Property == AlderChoiceGroup.IsInvalidProperty ||
-            e.Property == AlderTextField.ValidationMessageProperty || e.Property == AlderTextField.HasValidationErrorProperty)
+            e.Property == AlderTextField.ValidationMessageProperty || e.Property == AlderTextField.HasValidationErrorProperty ||
+            e.Property == AlderMaskedTextBox.MaskErrorMessageProperty || e.Property == AlderMaskedTextBox.HasMaskErrorProperty)
             Refresh();
     }
 
@@ -95,6 +96,7 @@ public sealed class AlderFieldError : AlderErrorMessage
         var message = Target switch
         {
             AlderTextField field => field.ValidationMessage,
+            AlderMaskedTextBox masked => FormValidation.GetErrorText(masked) ?? masked.MaskErrorMessage,
             { } target => FormValidation.GetErrorText(target) ?? (FormValidation.HasRequiredError(target) &&
                 target.TryFindResource("AlderText.RequiredField", out var resource) ? resource as string : null),
             _ => null

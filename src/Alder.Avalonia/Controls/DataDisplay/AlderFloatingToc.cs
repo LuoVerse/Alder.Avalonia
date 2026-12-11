@@ -50,7 +50,7 @@ public sealed record AlderTocEntry
     public int Level { get; init; } = 1;
 }
 
-/// <summary>A compact section navigator. Attach AnchorKey to headings in its ScrollHost, or handle NavigateCommand in the view model.</summary>
+/// <summary>A compact section navigator. Attach AnchorKey to headings in its ScrollHost, or handle NavigateCommand in the view model. Wheel input over the expanded panel stays inside it.</summary>
 public sealed class AlderFloatingToc : TemplatedControl
 {
     /// <summary>Identifies the <see cref="GetAnchorKey"/> attached property.</summary>
@@ -191,6 +191,7 @@ public sealed class AlderFloatingToc : TemplatedControl
         {
             surface.PointerEntered += PointerArrived;
             surface.PointerExited += PointerLeft;
+            surface.PointerWheelChanged += KeepWheelInSurface;
         }
         if (list is not null)
         {
@@ -222,6 +223,7 @@ public sealed class AlderFloatingToc : TemplatedControl
         {
             surface.PointerEntered -= PointerArrived;
             surface.PointerExited -= PointerLeft;
+            surface.PointerWheelChanged -= KeepWheelInSurface;
         }
         if (list is not null)
         {
@@ -340,6 +342,9 @@ public sealed class AlderFloatingToc : TemplatedControl
     {
         if (TriggerMode == FloatingTocTriggerMode.Hover && e.Pointer.Type == PointerType.Mouse) Schedule(false, CloseDelay);
     }
+
+    // The list handles wheel input first. Consume anything it leaves, including over the header and at either end.
+    private static void KeepWheelInSurface(object? sender, PointerWheelEventArgs e) => e.Handled = true;
 
     private void Schedule(bool open, TimeSpan delay)
     {

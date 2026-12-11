@@ -52,11 +52,17 @@ Headers and ordinary data cells use centered content with 6 DIP horizontal paddi
 
 [Column sizing and alignment](../guides/data-controls.md#column-sizing) · [列宽与对齐](../guides/data-controls.zh-CN.md#列宽与对齐) · [Tables theme](../../src/Alder.Avalonia/Themes/Tables.axaml)
 
+## Action bars, menus, and the report designer
+
+The expandable action bar retains the entry action as its labels open. Popup menu highlight holds through small pointer movement at a row edge. Select and Autocomplete show the surface at the start of entrance motion. The Primary Button uses dedicated resting and hover fills. On narrow report designer surfaces, controls stack and the Sample data action uses an icon with an accessible name.
+
+可展开操作栏在标签展开时保留进入时的目标。浮层菜单在指针于行边缘轻微移动时保留背景高亮。Select 和 Autocomplete 在入场首帧显示浮层。主按钮使用独立的常态和交互底色。报表设计器在窄版中纵向排列工具，样例数据按钮使用带可访问名称的图标。
+
 ## AlderSidebar and AlderFileTree
 
-The Sidebar host chooses its presentation by available width. A titled group in the expanded sidebar insets its content by 8 DIP. Each nested menu level adds 16 DIP. The icon rail centers its 36 DIP square rows. Selecting a collapsed branch opens a menu beside the icon, and choosing a child keeps the rail collapsed. The selection indicator slides between rows across group gaps. Reduced motion snaps the indicator to the selected row. `AlderSidebarMenu.GuideLines` controls the optional vertical guides. Sidebar page swaps use a horizontal slide and crossfade over 300 ms. Reduced motion skips this page transition. FileTree rows leave 3 DIP between visible nodes. Check the selected row, animated chevron, and drop target or preview when a view supports reordering.
+The Sidebar host chooses its presentation by available width. A titled group in the expanded sidebar insets its content by 8 DIP. Each nested menu level adds 16 DIP. The icon rail centers its 36 DIP square rows and the icons within them. Selecting a collapsed branch opens a menu beside the icon, and choosing a child keeps the rail collapsed. The selection indicator slides between rows across group gaps. Reduced motion snaps the indicator to the selected row. `AlderSidebarMenu.GuideLines` controls the optional vertical guides. Sidebar page swaps use a horizontal slide and crossfade over 300 ms. Reduced motion skips this page transition. FileTree rows leave 3 DIP between visible nodes. Check the selected row, animated chevron, and drop target or preview when a view supports reordering.
 
-Sidebar 宿主按可用宽度选择布局。展开时，有标题的 Group 内容向内缩进 8 DIP，每级子菜单再缩进 16 DIP。收起为图标栏时，36 DIP 的正方形菜单行居中。点击分支会在图标旁打开子菜单，选中子项后保持折叠。选中指示器沿滚动区滑过分组间隔，减少动效时直接定位到选中行。竖向引导线由 `AlderSidebarMenu.GuideLines` 控制。Sidebar 切换页面时以 300 ms 横向滑动并交叉淡入淡出，减少动效时直接切换。FileTree 的可见节点间距为 3 DIP，支持重排的页面还要检查选中行、箭头展开与拖放预览。
+Sidebar 宿主按可用宽度选择布局。展开时，有标题的 Group 内容向内缩进 8 DIP，每级子菜单再缩进 16 DIP。收起为图标栏时，36 DIP 的正方形菜单行和行内图标都居中。点击分支会在图标旁打开子菜单，选中子项后保持折叠。选中指示器沿滚动区滑过分组间隔，减少动效时直接定位到选中行。竖向引导线由 `AlderSidebarMenu.GuideLines` 控制。Sidebar 切换页面时以 300 ms 横向滑动并交叉淡入淡出，减少动效时直接切换。FileTree 的可见节点间距为 3 DIP，支持重排的页面还要检查选中行、箭头展开与拖放预览。
 
 [Sidebar API](generated/alder-sidebar.api.md) · [Sidebar pages](generated/alder-sidebar-pages.api.md) · [File Tree API](generated/alder-file-tree.api.md) · [File Tree row styles](generated/alder-file-tree-item.api.md)
 

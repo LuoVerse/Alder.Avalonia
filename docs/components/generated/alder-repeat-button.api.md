@@ -53,6 +53,7 @@ Defaults and binding modes come from Avalonia registration, before theme or styl
 | `FontWeight` | `FontWeight` | Read/write | `Normal` | `OneWay` | Values / 取值 `Thin`, `ExtraLight`, `UltraLight`, `Light`, `SemiLight`, `Normal`, `Regular`, `Medium`, `DemiBold`, `SemiBold`, `Bold`, `ExtraBold`, `UltraBold`, `Black`, `Heavy`, `Solid`, `ExtraBlack`, `UltraBlack`. |
 | `Foreground` | `IBrush?` | Read/write | — | `OneWay` | — |
 | `Padding` | `Thickness` | Read/write | — | `OneWay` | — |
+| `Shape` | [`ButtonShape`](../enums.md#buttonshape) | Read/write | `Default` | `OneWay` | The corner preset. Default uses the control theme. Values / 取值 `Default`, `Capsule`, `Rounded`, `SmallRadius`. |
 
 ## Appearance and motion / 外观与动效
 

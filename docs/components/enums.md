@@ -397,10 +397,10 @@ Selects how the icon and content are arranged.
 
 ## ButtonShape
 
-Selects the rounded shape of the button surface or vertical icon tile.
+Selects the rounded shape of an Alder button or input surface.
 
-- `Default` = `0` Uses a capsule in horizontal layout and a 12-DIP radius in vertical layout.
-- `Capsule` = `1` Uses a 24-DIP radius horizontally and a circular icon tile vertically.
+- `Default` = `0` Uses the control theme. An AlderButton uses a capsule horizontally and 12 DIP vertically.
+- `Capsule` = `1` Uses a 24-DIP corner radius. An AlderButton in vertical layout uses a circular icon tile.
 - `Rounded` = `2` Uses a 12-DIP radius.
 - `SmallRadius` = `3` Uses a 6-DIP radius.
 

@@ -118,7 +118,7 @@ public sealed partial class AlderReportDesign : UserControl
                 else if (control.Parent is ContentControl host) host.Content = null;
             }
         }
-        var layout = new Grid { RowDefinitions = new("72,110,*,42") };
+        var layout = new Grid { RowDefinitions = new("72,Auto,*,42") };
         layout[!Panel.BackgroundProperty] = new DynamicResourceExtension("AlderSurface");
         Place(layout, BuildHeader());
         Place(layout, BuildToolbar(), 1);

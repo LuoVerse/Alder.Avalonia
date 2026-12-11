@@ -11,6 +11,12 @@ namespace Alder.Avalonia.Controls;
 /// <summary>Shared visual and validation state for date and time inputs.</summary>
 public abstract class AlderTemporalInput : TemplatedControl
 {
+    /// <summary>Identifies the <see cref="Shape"/> property.</summary>
+    public static readonly StyledProperty<ButtonShape> ShapeProperty = AlderButton.ShapeProperty.AddOwner<AlderTemporalInput>();
+
+    /// <summary>The corner preset. Default uses the control theme.</summary>
+    public ButtonShape Shape { get => GetValue(ShapeProperty); set => SetValue(ShapeProperty, value); }
+
     /// <summary>Identifies the <see cref="Variant"/> Avalonia property.</summary>
     public static readonly StyledProperty<InputVariant> VariantProperty = AlderInput.VariantProperty.AddOwner<AlderTemporalInput>();
     /// <summary>Identifies the <see cref="FullWidth"/> Avalonia property.</summary>

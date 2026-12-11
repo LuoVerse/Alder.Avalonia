@@ -9,9 +9,9 @@
     <Setter Property="Template">
       <ControlTemplate>
         <WrapPanel ItemSpacing="8" LineSpacing="8">
-          <alder:AlderDatePicker Name="PART_DatePicker" Culture="{TemplateBinding Culture}" IsReadOnly="{TemplateBinding IsReadOnly}"
+          <alder:AlderDatePicker Name="PART_DatePicker" Shape="{TemplateBinding Shape}" Culture="{TemplateBinding Culture}" IsReadOnly="{TemplateBinding IsReadOnly}"
                                  AutomationProperties.Name="{DynamicResource AlderText.DateTimePickerDate}" />
-          <alder:AlderTimePicker Name="PART_TimePicker" Culture="{TemplateBinding Culture}" IsReadOnly="{TemplateBinding IsReadOnly}"
+          <alder:AlderTimePicker Name="PART_TimePicker" Shape="{TemplateBinding Shape}" Culture="{TemplateBinding Culture}" IsReadOnly="{TemplateBinding IsReadOnly}"
                                  AutomationProperties.Name="{DynamicResource AlderText.DateTimePickerTime}" />
         </WrapPanel>
       </ControlTemplate>

@@ -2089,7 +2089,8 @@ public class Interactions
         var surface = input.GetVisualDescendants().OfType<Border>().Single(b => b.Name == "FieldSurface");
         var ring = input.GetVisualDescendants().OfType<Control>().Single(b => b.Name == "FieldRing");
         BoxShadow Shadow() => ring.GetValue(Border.BoxShadowProperty)[0];
-        Assert.Equal(Color.Parse("#EBEBEC"), Assert.IsAssignableFrom<ISolidColorBrush>(surface.Background).Color);
+        Assert.Same(input.FindResource(ThemeVariant.Light, "AlderSecondaryFieldFill"), surface.Background);
+        Assert.InRange(Assert.IsAssignableFrom<ISolidColorBrush>(surface.Background).Color.A, (byte)10, (byte)12);
         Assert.Equal(0, surface.BoxShadow.Count);
         Assert.Null(ring.Transitions);
         Assert.Equal(0, Shadow().Spread);
@@ -2314,9 +2315,9 @@ public class Interactions
             foreach (var theme in new[] { ThemeVariant.Light, ThemeVariant.Dark })
             {
                 window.RequestedThemeVariant = theme;
-                var ink = button.FindResource(theme, "AlderInk");
+                var muted = button.FindResource(theme, "AlderMuted");
                 button.Color = ButtonColor.Neutral;
-                Assert.Same(ink, vector.Foreground);
+                Assert.Same(muted, vector.Foreground);
                 foreach (var color in new[] { ButtonColor.Success, ButtonColor.Info, ButtonColor.Warning, ButtonColor.Error })
                 {
                     button.Color = color;
@@ -2326,11 +2327,11 @@ public class Interactions
 
                 var info = Assert.IsType<ButtonPalette>(classButton.FindResource(theme, "AlderButtonInfoPalette"));
                 Assert.Same(info.SoftInk, nativeIcon.Foreground);
-                Assert.Same(ink, labelButton.Foreground);
+                Assert.Same(muted, labelButton.Foreground);
                 Assert.Equal(Colors.Transparent, Assert.IsAssignableFrom<ISolidColorBrush>(button.Background).Color);
 
                 panel.IsEnabled = false;
-                Assert.Same(ink, vector.Foreground);
+                Assert.Same(muted, vector.Foreground);
                 Assert.Equal(.5, button.Opacity);
                 panel.IsEnabled = true;
             }

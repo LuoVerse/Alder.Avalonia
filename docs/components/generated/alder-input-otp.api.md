@@ -48,6 +48,7 @@ Defaults and binding modes come from Avalonia registration, before theme or styl
 | `PasteTransformer` | `Func<string, string>?` | Read/write | `null` | `OneWay` | A function that preprocesses clipboard text before the editor filters and inserts it. |
 | `Pattern` | `string?` | Read/write | `null` | `OneWay` | A regular expression matching the whole edited value, including partial codes. |
 | `PlaceholderText` | `string?` | Read/write | `null` | `OneWay` | — |
+| `Shape` | [`ButtonShape`](../enums.md#buttonshape) | Read/write | `Default` | `OneWay` | The corner preset. Default uses the control theme. Values / 取值 `Default`, `Capsule`, `Rounded`, `SmallRadius`. |
 | `Text` | `string?` | Read/write | `null` | `TwoWay` | — |
 | `Variant` | [`InputVariant`](../enums.md#inputvariant) | Read/write | `Primary` | `OneWay` | The visual treatment applied to the control. Values / 取值 `Primary`, `Secondary`. |
 

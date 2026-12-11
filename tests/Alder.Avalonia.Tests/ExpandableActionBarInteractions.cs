@@ -15,6 +15,74 @@ namespace Alder.Avalonia.Tests;
 public sealed class ExpandableActionBarInteractions
 {
     [AvaloniaFact]
+    public void FirstRoutedMouseMoveRevealsTheToolbarWithoutAnEnterEvent()
+    {
+        var send = Item("Send");
+        var bar = new AlderExpandableActionBar { Items = { send, Item("Copy") } };
+        var window = Show(bar, reduced: true);
+        try
+        {
+            PointerEventArgs? move = null;
+            window.PointerMoved += (_, args) => move = args;
+            window.MouseMove(new Point(3, 3));
+            Assert.NotNull(move);
+            Assert.False(bar.IsPointerOver);
+
+            RaiseMove(new Point(3, 3));
+            Assert.False(bar.IsExpanded);
+            RaiseMove(Center(send, window));
+            Assert.True(bar.IsExpanded);
+            Pump(window);
+            Assert.Same(send, bar.HighlightedItem);
+
+            void RaiseMove(Point point) => send.RaiseEvent(new PointerEventArgs(InputElement.PointerMovedEvent,
+                send, move.Pointer, window, point, move.Timestamp, move.GetCurrentPoint(window).Properties, KeyModifiers.None));
+        }
+        finally { window.Close(); }
+    }
+
+    [AvaloniaTheory]
+    [InlineData(false)]
+    [InlineData(true)]
+    public async Task HoverExpansionKeepsTheIntendedClickUntilThePointerMoves(bool reduced)
+    {
+        var send = Item("Send");
+        var copy = Item("Copy");
+        var export = Item("Export");
+        var bar = new AlderExpandableActionBar
+        {
+            Items = { send, copy, export, Item("Archive"), Item("Alerts"), Item("Settings") }
+        };
+        var clicked = new List<AlderExpandableActionBarItem>();
+        foreach (var item in bar.Items.OfType<AlderExpandableActionBarItem>())
+            item.Click += (_, _) => clicked.Add(item);
+        var window = Show(bar, reduced);
+        try
+        {
+            var atRest = send.TranslatePoint(new Point(send.Bounds.Width * .75, send.Bounds.Height / 2), window)!.Value;
+            window.MouseMove(atRest);
+            await WaitFor(window, () => bar.GetValue(AlderExpandableActionBar.RevealProperty) == 1);
+            Assert.Same(send, bar.HighlightedItem);
+            window.MouseDown(atRest, MouseButton.Left);
+            window.MouseUp(atRest, MouseButton.Left);
+            Pump(window);
+            Assert.Same(send, Assert.Single(clicked));
+            Assert.Same(send, bar.SelectedItem);
+
+            var destination = Center(export, window);
+            window.MouseMove(destination);
+            Pump(window);
+            Assert.Same(export, bar.HighlightedItem);
+            window.MouseDown(destination, MouseButton.Left);
+            window.MouseUp(destination, MouseButton.Left);
+            Pump(window);
+            Assert.Equal(new[] { send, export }, clicked);
+            Assert.Same(export, bar.SelectedItem);
+        }
+        finally { window.Close(); }
+    }
+
+    [AvaloniaFact]
     public async Task MouseRevealsLabelsAndAnimatesTheHoveredIcon()
     {
         var send = Item("Send", AlderActionIconMotion.Send);

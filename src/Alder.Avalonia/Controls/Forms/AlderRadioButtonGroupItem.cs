@@ -17,6 +17,12 @@ public enum RadioButtonGroupItemVariant
 /// <summary>A selectable radio card with optional icon, custom indicator, and ripple feedback.</summary>
 public sealed partial class AlderRadioButtonGroupItem : RadioButton
 {
+    /// <summary>Identifies the <see cref="Shape"/> property.</summary>
+    public static readonly StyledProperty<ButtonShape> ShapeProperty = AlderButton.ShapeProperty.AddOwner<AlderRadioButtonGroupItem>();
+
+    /// <summary>The corner preset. Default uses the control theme.</summary>
+    public ButtonShape Shape { get => GetValue(ShapeProperty); set => SetValue(ShapeProperty, value); }
+
     /// <summary>Identifies the animated feedback settings.</summary>
     public static readonly StyledProperty<AlderPressableFeedback?> FeedbackProperty =
         AlderButton.FeedbackProperty.AddOwner<AlderRadioButtonGroupItem>();

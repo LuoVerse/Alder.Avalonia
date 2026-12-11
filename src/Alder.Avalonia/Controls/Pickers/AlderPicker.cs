@@ -58,6 +58,12 @@ public class AlderPickerOption
 /// <summary>Common native selection and popup behavior for the Alder pickers.</summary>
 public abstract partial class AlderPicker : SelectingItemsControl
 {
+    /// <summary>Identifies the <see cref="Shape"/> property.</summary>
+    public static readonly StyledProperty<ButtonShape> ShapeProperty = AlderButton.ShapeProperty.AddOwner<AlderPicker>();
+
+    /// <summary>The corner preset. Default uses the control theme.</summary>
+    public ButtonShape Shape { get => GetValue(ShapeProperty); set => SetValue(ShapeProperty, value); }
+
     internal const double ListBoxPopupGap = 8;
     /// <summary>Identifies the <see cref="SelectedItems"/> Avalonia property.</summary>
     public new static readonly DirectProperty<SelectingItemsControl, IList?> SelectedItemsProperty =
@@ -208,6 +214,8 @@ public abstract partial class AlderPicker : SelectingItemsControl
     private TextBlock? status;
     private AlderPopover? flyout;
     private AvaloniaList<PickerEntry> rows = [];
+    private bool preparedTextRows;
+    private static readonly FuncTemplate<Panel?> PreparedTextPanel = new(() => new StackPanel());
     private int indexedItemCount;
     private bool rowsHaveSections;
     private bool pageCheckQueued;
@@ -243,9 +251,12 @@ public abstract partial class AlderPicker : SelectingItemsControl
     {
         PseudoClasses.Set(":autocomplete", this is AlderAutocomplete);
         PseudoClasses.Set(":select", IsSelect);
+        PseudoClasses.Set(":field-trigger", this is AlderAutocomplete ||
+            this is AlderSelect and not (AlderInlineSelect or AlderNativeSelect or AlderCellSelect));
         SelectionChanged += (_, e) =>
         {
             if (!ReferenceEquals(e.Source, this) || syncingKeys) return;
+            preparedTextRows = false;
             if (UsesSelectionKeys)
             {
                 // Native selection can change while the result collection is being reset.
@@ -261,6 +272,7 @@ public abstract partial class AlderPicker : SelectingItemsControl
         };
         ItemsView.CollectionChanged += (_, change) =>
         {
+            preparedTextRows = false;
             if (UsesSelectionKeys) QueueKeySync(change);
             if (IsDropDownOpen) RefreshRows(change);
         };
@@ -311,6 +323,50 @@ public abstract partial class AlderPicker : SelectingItemsControl
         base.OnAttachedToVisualTree(e);
         if (IsDropDownOpen) OpenPopup();
     }
+
+    /// <inheritdoc />
+    protected override void OnPointerEntered(PointerEventArgs e)
+    {
+        base.OnPointerEntered(e);
+        if (e.Pointer.Type == PointerType.Mouse) QueueSelectPopupPreparation();
+    }
+
+    /// <inheritdoc />
+    protected override void OnGotFocus(FocusChangedEventArgs e)
+    {
+        base.OnGotFocus(e);
+        if (ReferenceEquals(e.Source, trigger)) QueueSelectPopupPreparation();
+    }
+
+    private void QueueSelectPopupPreparation()
+    {
+        if (flyout is null && this is AlderSelect)
+            Dispatcher.UIThread.Post(PrepareSelectPopup, DispatcherPriority.Background);
+    }
+
+    private void PrepareSelectPopup()
+    {
+        if (flyout is not null || StyleDropDown is not null || anchor is not { } field ||
+            this is not AlderSelect { IsSearchEnabled: false, DropDownHeader: null, DropDownFooter: null } ||
+            IsReadOnly || !IsEffectivelyEnabled || !this.IsAttachedToVisualTree()) return;
+
+        // Reuse the short text list at first open if its source and selection are still current.
+        CreatePopup();
+        panel!.FlowDirection = FlowDirection;
+        if (CanPrepareTextRows() && ItemsView.All(item => item is string))
+        {
+            // A short list can realize its rows before the popup has a scroll viewport.
+            list!.ItemsPanel = PreparedTextPanel;
+            RefreshRows();
+            preparedTextRows = true;
+        }
+        else SizePopup();
+        flyout!.PreparePresenter(field, realizeContent: preparedTextRows);
+    }
+
+    private bool CanPrepareTextRows() => !HasSearch && !IsLoading && !UsesSelectionKeys &&
+        SelectionMode == SelectionMode.Single && ItemTemplate is null && ItemContainerTheme is null &&
+        TextSelector is null && ItemsView.Count is > 0 and <= 16;
 
     /// <inheritdoc />
     protected override void OnDetachedFromVisualTree(VisualTreeAttachmentEventArgs e)
@@ -624,6 +680,7 @@ public abstract partial class AlderPicker : SelectingItemsControl
             FullWidth = true, Variant = InputVariant.Secondary, Text = Text,
             Margin = new Thickness(6, 8, 6, 8)
         };
+        if (this is AlderAutocomplete) search.Classes.Add("alder-autocomplete-search");
         if (this is AlderModelPicker model)
         {
             search.Margin = new Thickness(0);
@@ -649,7 +706,13 @@ public abstract partial class AlderPicker : SelectingItemsControl
 
     private void CreatePopup()
     {
-        list = new PickerList(CreateRow) { Focusable = !IsEditable, UsesListBoxRows = UsesListBoxPopup };
+        list = new PickerList(CreateRow)
+        {
+            Focusable = !IsEditable,
+            UsesListBoxRows = UsesListBoxPopup,
+            KeepsHoverBetweenOptions = this is AlderSelect or AlderAutocomplete,
+            UsesTextSelectTemplate = this is AlderSelect && StyleDropDown is null && ItemContainerTheme is null
+        };
         list[!ThemeProperty] = new DynamicResourceExtension(DropDownListThemeKey ?? (this switch
         {
             AlderModelPicker => "AlderModelPopupListTheme",
@@ -674,7 +737,7 @@ public abstract partial class AlderPicker : SelectingItemsControl
             status.Padding = new Thickness(10);
             AddPopupSearch(panel);
         }
-        if (this is AlderSelect { DropDownHeader: not null } headed)
+        if (this is AlderSelect headed)
         {
             var header = new ContentPresenter();
             header.Bind(ContentPresenter.ContentProperty, headed.GetBindingObservable(AlderSelect.DropDownHeaderProperty));
@@ -705,6 +768,7 @@ public abstract partial class AlderPicker : SelectingItemsControl
         flyout = new AlderPopover
         {
             Content = panel,
+            PickerPanel = this is AlderSelect && StyleDropDown is null ? panel : null,
             ContentPadding = UsesListBoxPopup ? default : new Thickness(6, 4),
             SurfaceCornerRadius = new CornerRadius(22),
             Offset = UsesListBoxPopup ? 0 : 6,
@@ -771,8 +835,8 @@ public abstract partial class AlderPicker : SelectingItemsControl
         if (flyout is null) CreatePopup();
         searchPopupAbove = null;
         panel!.Height = double.NaN;
-        SizePopup();
         panel.FlowDirection = FlowDirection;
+        list!.UsesTextSelectTemplate = IsSelect && StyleDropDown is null && ItemContainerTheme is null;
         if (ItemContainerTheme is { } itemTheme) list!.ItemContainerTheme = itemTheme;
         else list!.ClearValue(ItemContainerThemeProperty);
         list!.ResetHighlight(IsSelect && trigger?.Classes.Contains(":focus-visible") == true);
@@ -781,7 +845,10 @@ public abstract partial class AlderPicker : SelectingItemsControl
             search.SetCurrentValue(TextBox.TextProperty, Text);
             AutomationProperties.SetName(search, SearchPlaceholderText);
         }
-        RefreshRows();
+        bool reusePreparedRows = preparedTextRows && CanPrepareTextRows();
+        preparedTextRows = false;
+        if (reusePreparedRows) SizePopup();
+        else RefreshRows();
         if (!IsDropDownOpen) return;
         flyout!.Placement = UsesCustomPopupPlacement ? PlacementMode.Custom : FlowDirection == FlowDirection.RightToLeft
             ? PlacementMode.BottomEdgeAlignedRight : PlacementMode.BottomEdgeAlignedLeft;
@@ -1038,6 +1105,8 @@ public abstract partial class AlderPicker : SelectingItemsControl
     private void RefreshRows(NotifyCollectionChangedEventArgs? change = null)
     {
         if (list is null || status is null) return;
+        if (ReferenceEquals(list.ItemsPanel, PreparedTextPanel) && !CanPrepareTextRows())
+            list.ClearValue(ItemsControl.ItemsPanelProperty);
         int activeItem = list.SelectedItem is PickerEntry active ? active.SourceIndex : -1;
         string query = (IsSelect && !HasSearch) || (IsEditable && showUnfilteredItems) ? string.Empty : Text?.Trim() ?? string.Empty;
         if (IsEditable && SelectedIndex >= 0 && !IsMultiple && string.Equals(query, GetText(SelectedItem), StringComparison.Ordinal))
@@ -1507,6 +1576,8 @@ internal sealed class PickerList : ListBox
     private ListBoxItem? hoveredRow;
 
     public bool UsesListBoxRows { get; init; }
+    public bool KeepsHoverBetweenOptions { get; init; }
+    public bool UsesTextSelectTemplate { get; set; }
     public ScrollViewer? ScrollHost { get; private set; }
 
     public PickerList(Func<PickerEntry, PickerRow> createRow)
@@ -1654,23 +1725,37 @@ internal sealed class PickerList : ListBox
             return;
         }
 
-        // Layout bounds stay stable when a rounded row background changes. Different thresholds
-        // for entry and exit keep pointer jitter at a row boundary from toggling that row.
-        var inset = new Thickness(0, tolerance);
-        if (hoveredRow is { IsEffectivelyEnabled: true } current && root.TranslatePoint(point, current) is { } currentPoint &&
-            new Rect(current.Bounds.Size).Inflate(inset).ContainsExclusive(currentPoint)) return;
+        var current = hoveredRow;
+        Point? currentPoint = current is { IsEffectivelyEnabled: true, IsEffectivelyVisible: true }
+            ? root.TranslatePoint(point, current) : null;
+        if (currentPoint is { } position &&
+            new Rect(current!.Bounds.Size).Inflate(new Thickness(0, tolerance)).ContainsExclusive(position)) return;
 
+        double entryInset = KeepsHoverBetweenOptions ? 0 : tolerance;
+        int currentIndex = KeepsHoverBetweenOptions && currentPoint.HasValue ? IndexFromContainer(current!) : -1;
+        bool betweenOptions = false;
         foreach (var container in GetRealizedContainers())
         {
-            if (container is ListBoxItem { IsEffectivelyEnabled: true, Content: PickerRow { IsOption: true } } row &&
-                root.TranslatePoint(point, row) is { } rowPoint &&
-                new Rect(row.Bounds.Size).Deflate(inset).ContainsExclusive(rowPoint))
+            if (container is not ListBoxItem { IsEffectivelyVisible: true } row ||
+                root.TranslatePoint(point, row) is not { } rowPoint || rowPoint.X < 0 || rowPoint.X >= row.Bounds.Width)
+                continue;
+
+            bool isOption = row.IsEffectivelyEnabled && row.Content is PickerRow { IsOption: true };
+            if (isOption && rowPoint.Y >= entryInset && rowPoint.Y < row.Bounds.Height - entryInset)
             {
                 SetHoveredRow(row);
                 return;
             }
+
+            // Keep the highlight through the layout gap between consecutive enabled options.
+            // Headers, separators and disabled rows still break the hover sequence.
+            if (!isOption || currentIndex < 0 || currentPoint is not { } from ||
+                from.X < 0 || from.X >= current!.Bounds.Width) continue;
+            int rowIndex = IndexFromContainer(row);
+            betweenOptions |= (rowIndex == currentIndex + 1 && from.Y >= current.Bounds.Height && rowPoint.Y < 0) ||
+                              (rowIndex == currentIndex - 1 && from.Y < 0 && rowPoint.Y >= row.Bounds.Height);
         }
-        SetHoveredRow(null);
+        if (!betweenOptions) SetHoveredRow(null);
     }
 
     private void SetHoveredRow(ListBoxItem? row)
@@ -1689,6 +1774,13 @@ internal sealed class PickerList : ListBox
             return;
         }
         var row = createRow(entry);
+        if (UsesTextSelectTemplate && row is { IsOption: true, Image: null, Template: null } &&
+            string.IsNullOrEmpty(row.Description) && container is ContentControl content &&
+            !content.IsSet(ContentControl.ContentTemplateProperty) &&
+            this.TryFindResource("AlderPickerRowContentTemplate", out var defaultTemplate) &&
+            ReferenceEquals(ItemTemplate, defaultTemplate) &&
+            this.TryFindResource("AlderSelectTextRowTemplate", out var textTemplate) && textTemplate is IDataTemplate template)
+            content.SetCurrentValue(ContentControl.ContentTemplateProperty, template);
         base.PrepareContainerForItemOverride(container, row, index);
         container.DataContext = row;
         container.IsEnabled = row.IsEnabled;

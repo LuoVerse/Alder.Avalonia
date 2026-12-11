@@ -114,7 +114,8 @@
       </Setter>
       <Setter Property="RenderTransform" Value="scale(1)" />
     </Style>
-    <Style Selector="^:pressed[(alder|AlderMotion.Reduced)=False] /template/ alder|AlderExpandableActionContent">
+    <Style Selector="^:pressed[(alder|AlderMotion.Reduced)=False] /template/ alder|AlderExpandableActionContent,
+                     ^:anchor-pressed[(alder|AlderMotion.Reduced)=False] /template/ alder|AlderExpandableActionContent">
       <Setter Property="RenderTransform" Value="scale(0.96)" />
     </Style>
   </ControlTheme>

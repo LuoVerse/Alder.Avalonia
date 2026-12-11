@@ -34,7 +34,7 @@ In the current source, a primary `AlderSelect` inside a default Card uses the Ca
 
 ## Verify
 
-Test pointer and keyboard selection, dismissal, focus restoration, long option labels, and the closed selection template in both themes.
+Move the pointer slowly between adjacent enabled rows and check that the hover highlight transfers directly. Test pointer and keyboard selection, dismissal, focus restoration, long option labels, and the closed selection template in both themes.
 
 [AXAML](../../samples/Alder.Avalonia.Scenarios/Views/WorkItemsView.axaml) · [ViewModel](../../samples/Alder.Avalonia.Scenarios/ViewModels/WorkItemsViewModel.cs) · [Gallery](../../samples/Alder.Avalonia.Gallery/Views/SelectExample.axaml) · [API source](../../src/Alder.Avalonia/Controls/Pickers/AlderPicker.cs)
 

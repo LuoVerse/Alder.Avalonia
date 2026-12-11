@@ -34,7 +34,7 @@
 
 ## 验证
 
-检查鼠标和键盘选中、关闭、焦点回归、长选项标签，以及浅深色下关闭后的选项模板。
+缓慢跨过相邻可用选项，检查高亮是否直接交接。检查鼠标和键盘选中、关闭、焦点回归、长选项标签，以及浅深色下关闭后的选项模板。
 
 [AXAML](../../samples/Alder.Avalonia.Scenarios/Views/WorkItemsView.axaml) · [ViewModel](../../samples/Alder.Avalonia.Scenarios/ViewModels/WorkItemsViewModel.cs) · [Gallery 示例](../../samples/Alder.Avalonia.Gallery/Views/SelectExample.axaml) · [API 源码](../../src/Alder.Avalonia/Controls/Pickers/AlderPicker.cs)
 

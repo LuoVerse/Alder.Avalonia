@@ -17,7 +17,8 @@ internal enum PopupEntranceStyle
 {
     Standard,
     Compact,
-    Fade
+    Fade,
+    FadeIn
 }
 
 internal sealed class MenuPopupMotion
@@ -63,6 +64,12 @@ internal sealed class MenuPopupMotion
         visual = ElementComposition.GetElementVisual(presenter);
         if (visual is not null && !AlderMotion.GetReduced(target))
         {
+            if (entranceStyle == PopupEntranceStyle.FadeIn)
+            {
+                // A fixed-geometry fade can start with the first synchronized visual.
+                QueueEntrance(visual, presenter, target);
+                return;
+            }
             if (TryStartEntrance()) return;
 
             // Overlay positioning can still flip the menu after Opened.
@@ -195,6 +202,12 @@ internal sealed class MenuPopupMotion
         if (content.FindAncestorOfType<OverlayPopupHost>() is { } host && double.IsNaN(Canvas.GetTop(host))) return false;
 
         CancelPendingEntrance();
+        QueueEntrance(surface, content, target);
+        return true;
+    }
+
+    private void QueueEntrance(CompositionVisual surface, Control content, Control target)
+    {
         // The first visual synchronization can overwrite opacity before the render commit.
         uint version = entranceVersion;
         waitingForCommit = true;
@@ -205,7 +218,6 @@ internal sealed class MenuPopupMotion
             if (popup is { IsOpen: true } && IsConnectedToRoot(content) && IsConnectedToRoot(target))
                 Play(surface, content, target, entering: true);
         });
-        return true;
     }
 
     // During subtree removal Avalonia can still report an attached presentation source
@@ -242,14 +254,14 @@ internal sealed class MenuPopupMotion
             _ => EnterDuration
         };
         var opacity = surface.Compositor.CreateScalarKeyFrameAnimation();
-        opacity.Duration = duration;
-        if (entering) opacity.InsertKeyFrame(0, 0);
+        opacity.Duration = entering ? TimeSpan.FromMilliseconds(85) : duration;
+        if (entering) opacity.InsertKeyFrame(0, .6f);
         opacity.InsertKeyFrame(1, entering ? 1 : 0, Ease);
 
         // With no explicit exit start keyframe, the compositor continues from the
         // current value even when dismissal interrupts the entrance.
         surface.StartAnimation(nameof(CompositionVisual.Opacity), opacity);
-        if (entranceStyle == PopupEntranceStyle.Fade) return;
+        if (entranceStyle == PopupEntranceStyle.Fade || entering && entranceStyle == PopupEntranceStyle.FadeIn) return;
 
         var (origin, offset) = GetMotionPlacement(presenter, target);
         surface.CenterPoint = origin;

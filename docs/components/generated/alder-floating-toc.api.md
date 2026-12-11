@@ -4,7 +4,7 @@
 
 **Namespace / 命名空间** `Alder.Avalonia.Controls`
 
-A compact section navigator. Attach AnchorKey to headings in its ScrollHost, or handle NavigateCommand in the view model.
+A compact section navigator. Attach AnchorKey to headings in its ScrollHost, or handle NavigateCommand in the view model. Wheel input over the expanded panel stays inside it.
 
 **Base type / 基类** `TemplatedControl`
 

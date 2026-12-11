@@ -52,12 +52,13 @@ Defaults and binding modes come from Avalonia registration, before theme or styl
 | `IsChecked` | `bool?` | Read/write | `false` | `TwoWay` | — |
 | `IsIconOnly` | `bool` | Read/write | `false` | `OneWay` | Whether the template uses its icon-only spacing and sizing. |
 | `Padding` | `Thickness` | Read/write | — | `OneWay` | — |
+| `Shape` | [`ButtonShape`](../enums.md#buttonshape) | Read/write | `Default` | `OneWay` | The corner preset. Default uses the control theme. Values / 取值 `Default`, `Capsule`, `Rounded`, `SmallRadius`. |
 | `Size` | [`AlderSize`](../enums.md#aldersize) | Read/write | `Medium` | `OneWay` | The size preset used for the control. Values / 取值 `Small`, `Medium`, `Large`. |
 | `Variant` | [`ToggleButtonVariant`](../enums.md#togglebuttonvariant) | Read/write | `Default` | `OneWay` | The visual treatment applied to the control. Values / 取值 `Default`, `Ghost`. |
 
 ## Appearance and motion / 外观与动效
 
-Theme source / 主题源码 · [AlderTheme.axaml](../../../src/Alder.Avalonia/Themes/AlderTheme.axaml) · [Buttons.axaml](../../../src/Alder.Avalonia/Themes/Buttons.axaml)
+Theme source / 主题源码 · [AlderTheme.axaml](../../../src/Alder.Avalonia/Themes/AlderTheme.axaml) · [Buttons.axaml](../../../src/Alder.Avalonia/Themes/Buttons.axaml) · [ToggleSplitButton.axaml](../../../src/Alder.Avalonia/Themes/ToggleSplitButton.axaml)
 
 Implementation / 控件实现 · [AlderToggleButton.cs](../../../src/Alder.Avalonia/Controls/AlderToggleButton.cs)
 
@@ -86,6 +87,7 @@ The declarations below are theme inputs. Selectors identify variants, states, or
 | [Buttons.axaml](../../../src/Alder.Avalonia/Themes/Buttons.axaml) | `BasedOn AlderButtonTheme` → `Template #Divider` | `Background` | `{TemplateBinding Foreground}` | — | — |
 | [Buttons.axaml](../../../src/Alder.Avalonia/Themes/Buttons.axaml) | `BasedOn AlderButtonTheme` → `Template #Divider` | `CornerRadius` | `1` | — | — |
 | [Buttons.axaml](../../../src/Alder.Avalonia/Themes/Buttons.axaml) | `BasedOn AlderButtonTheme` → `Template #Divider` | `Opacity` | `0.15` | — | — |
+| [Buttons.axaml](../../../src/Alder.Avalonia/Themes/Buttons.axaml) | `BasedOn AlderButtonTheme` → `Template #StandardFocusRing` | `CornerRadius` | `{TemplateBinding CornerRadius}` | — | — |
 | [Buttons.axaml](../../../src/Alder.Avalonia/Themes/Buttons.axaml) | `BasedOn AlderButtonTheme` → `^ /template/ alder\|ButtonTint#Tint` | `Background` | `{DynamicResource AlderOnAccent}` | `#FCFCFC` | `#FCFCFC` |
 | [Buttons.axaml](../../../src/Alder.Avalonia/Themes/Buttons.axaml) | `BasedOn AlderButtonTheme` → `^ /template/ alder\|ButtonTint#Tint` | `Opacity` | `0` | — | — |
 | [Buttons.axaml](../../../src/Alder.Avalonia/Themes/Buttons.axaml) | `BasedOn AlderButtonTheme` → `^:pointerover /template/ alder\|ButtonTint#Tint, ^:focus-visible /template/ alder\|ButtonTint#Tint, ^:pressed /template/ alder\|ButtonTint#Tint` | `Opacity` | `0.1` | — | — |
@@ -131,6 +133,10 @@ The declarations below are theme inputs. Selectors identify variants, states, or
 | [Buttons.axaml](../../../src/Alder.Avalonia/Themes/Buttons.axaml) | `^ /template/ alder\|AlderIconPresenter#LeadingIcon` | `Height` | `16` | — | — |
 | [Buttons.axaml](../../../src/Alder.Avalonia/Themes/Buttons.axaml) | `^ /template/ alder\|ButtonFeedback#Face` | `Transitions` | `BrushTransition Property=Background Duration=0:0:0.1 Easing=CubicEaseOut` | — | — |
 | [Buttons.axaml](../../../src/Alder.Avalonia/Themes/Buttons.axaml) | `^[(alder\|AlderMotion.Reduced)=True] /template/ alder\|ButtonFeedback#Face` | `Transitions` | `{x:Null}` | — | — |
+| [ToggleSplitButton.axaml](../../../src/Alder.Avalonia/Themes/ToggleSplitButton.axaml) | `alder\|AlderToggleButton[Size=Large] /template/ alder\|AlderIconPresenter#LeadingIcon,                              :is(alder\|AlderButton)[Size=Large] /template/ alder\|AlderIconPresenter#LeadingIcon` | `Width` | `16` | — | — |
+| [ToggleSplitButton.axaml](../../../src/Alder.Avalonia/Themes/ToggleSplitButton.axaml) | `alder\|AlderToggleButton[Size=Large] /template/ alder\|AlderIconPresenter#LeadingIcon,                              :is(alder\|AlderButton)[Size=Large] /template/ alder\|AlderIconPresenter#LeadingIcon` | `Height` | `16` | — | — |
+| [ToggleSplitButton.axaml](../../../src/Alder.Avalonia/Themes/ToggleSplitButton.axaml) | `alder\|AlderToggleButton[Size=Small] /template/ alder\|AlderIconPresenter#LeadingIcon,                              :is(alder\|AlderButton)[Size=Small] /template/ alder\|AlderIconPresenter#LeadingIcon` | `Width` | `12` | — | — |
+| [ToggleSplitButton.axaml](../../../src/Alder.Avalonia/Themes/ToggleSplitButton.axaml) | `alder\|AlderToggleButton[Size=Small] /template/ alder\|AlderIconPresenter#LeadingIcon,                              :is(alder\|AlderButton)[Size=Small] /template/ alder\|AlderIconPresenter#LeadingIcon` | `Height` | `12` | — | — |
 
 [Render a version-matched preview / 按实际版本构建预览](../appearance.md)
 

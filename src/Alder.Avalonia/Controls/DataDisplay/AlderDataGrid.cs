@@ -172,6 +172,7 @@ public sealed partial class AlderDataGrid : AlderTable
         table.Classes.Set("grid-unvirtualized", !Virtualized);
         table.UpdateRowPanel();
         table.RefreshRealizedRows();
+        table.ResetAutoCellWidths();
     }
 
     internal void SetHeaders(AlderDataGridHeadersPresenter? value)

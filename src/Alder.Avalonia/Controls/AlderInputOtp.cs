@@ -16,6 +16,12 @@ namespace Alder.Avalonia.Controls;
 /// <summary>A single native code editor presented as groups of character slots.</summary>
 public sealed class AlderInputOtp : TextBox
 {
+    /// <summary>Identifies the <see cref="Shape"/> property.</summary>
+    public static readonly StyledProperty<ButtonShape> ShapeProperty = AlderButton.ShapeProperty.AddOwner<AlderInputOtp>();
+
+    /// <summary>The corner preset. Default uses the control theme.</summary>
+    public ButtonShape Shape { get => GetValue(ShapeProperty); set => SetValue(ShapeProperty, value); }
+
     /// <summary>A regular expression that accepts ASCII digits in individual OTP slots.</summary>
     public const string DigitsPattern = "[0-9]*";
     /// <summary>A regular expression that accepts ASCII letters in individual OTP slots.</summary>

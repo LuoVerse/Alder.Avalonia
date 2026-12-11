@@ -91,7 +91,7 @@ The declarations below are theme inputs. Selectors identify variants, states, or
 | [Cells.axaml](../../../src/Alder.Avalonia/Themes/Cells.axaml) | `Template #Knob` | `CornerRadius` | `8` | — | — |
 | [Cells.axaml](../../../src/Alder.Avalonia/Themes/Cells.axaml) | `Template #Knob` | `Height` | `16` | — | — |
 | [Cells.axaml](../../../src/Alder.Avalonia/Themes/Cells.axaml) | `Template #Knob` | `Transitions` | `BrushTransition Property=Background Duration=0:0:0.2 Easing=0,0,0.2,1` | — | — |
-| [Cells.axaml](../../../src/Alder.Avalonia/Themes/Cells.axaml) | `^:pointerover:not(:disabled) /template/ Border#CellSurface` | `Background` | `{DynamicResource AlderFieldHover}` | `#EBF7F7F7` | `#EB1B1B1F` |
+| [Cells.axaml](../../../src/Alder.Avalonia/Themes/Cells.axaml) | `^:pointerover:not(:disabled) /template/ Border#CellSurface` | `Background` | `{DynamicResource AlderFieldHover}` | `#EBF9F9F9` | `#EB1C1C1F` |
 | [Cells.axaml](../../../src/Alder.Avalonia/Themes/Cells.axaml) | `^:focus-visible:not(:disabled) /template/ Border#CellSurface` | `Background` | `{DynamicResource AlderNeutral}` | `#EBEBEC` | `#27272A` |
 | [Cells.axaml](../../../src/Alder.Avalonia/Themes/Cells.axaml) | `^[Variant=Secondary]` | `Background` | `{DynamicResource AlderCellSecondarySurface}` | `#EBEBEC` | `#27272A` |
 | [Cells.axaml](../../../src/Alder.Avalonia/Themes/Cells.axaml) | `^[Variant=Secondary]` | `BoxShadow` | `none` | — | — |

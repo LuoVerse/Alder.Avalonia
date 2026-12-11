@@ -235,6 +235,7 @@ internal sealed class AlderDataGridHeadersPresenter : TableViewColumnHeadersPres
 
     private Size MeasureAutoHeaders(Size availableSize)
     {
+        table?.MeasureGridAutoCells();
         if (headerWidths.Length != Children.Count) headerWidths = new double[Children.Count];
         for (int i = 0; i < Children.Count; i++)
         {
@@ -389,12 +390,8 @@ internal sealed class AlderDataGridCellsPresenter : TableViewCellsPresenter
         bool fixedTableRows = grid is null && table?.OwnerTable is { } owner && double.IsFinite(owner.RowHeight);
         foreach (var cell in Children.OfType<TableViewCell>())
         {
-            var column = cell.Column as AlderTableColumn;
-            bool ordinaryCell = column is not null && !column.Classes.Contains("selection") && !column.Classes.Contains("reorder-handle");
-            cell.Classes.Set("tree-cell", table?.OwnerTable?.IsTreeColumn(column) == true);
-            cell.Classes.Set("data-grid-cell", grid is not null && ordinaryCell);
-            cell.Classes.Set("fixed-table-cell", fixedTableRows && ordinaryCell);
-            if (table is not null && column is { IsVisible: true, Width.IsAuto: true })
+            ApplyCellClasses(cell, table?.OwnerTable, grid is not null, fixedTableRows);
+            if (table is not null && cell.Column is AlderTableColumn { IsVisible: true, Width.IsAuto: true } column)
             {
                 cell.Measure(availableSize.WithWidth(double.PositiveInfinity));
                 table.ReportAutoCellWidth(column, cell.DesiredSize.Width);
@@ -403,6 +400,15 @@ internal sealed class AlderDataGridCellsPresenter : TableViewCellsPresenter
         return table is { UsesContentSizedColumns: true }
             ? table.MeasureContentSizedRow(Children, availableSize)
             : base.MeasureOverride(availableSize);
+    }
+
+    internal static void ApplyCellClasses(TableViewCell cell, AlderTable? owner, bool isGrid, bool fixedTableRows)
+    {
+        bool ordinaryCell = cell.Column is AlderTableColumn column &&
+            !column.Classes.Contains("selection") && !column.Classes.Contains("reorder-handle");
+        cell.Classes.Set("tree-cell", owner?.IsTreeColumn(cell.Column) == true);
+        cell.Classes.Set("data-grid-cell", isGrid && ordinaryCell);
+        cell.Classes.Set("fixed-table-cell", fixedTableRows && ordinaryCell);
     }
 
     protected override Size ArrangeOverride(Size finalSize)

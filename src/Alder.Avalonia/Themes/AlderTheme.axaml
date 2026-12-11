@@ -32,6 +32,11 @@
       <x:String x:Key="AlderText.WindowMaximize">Maximize</x:String>
       <x:String x:Key="AlderText.WindowRestore">Restore window</x:String>
       <x:String x:Key="AlderText.ClearInput">Clear text</x:String>
+      <x:String x:Key="AlderText.MaskIncomplete">Complete the remaining positions.</x:String>
+      <x:String x:Key="AlderText.PullToRefresh">Pull to refresh</x:String>
+      <x:String x:Key="AlderText.ReleaseToRefresh">Release to refresh</x:String>
+      <x:String x:Key="AlderText.Refreshing">Refreshing</x:String>
+      <x:String x:Key="AlderText.SplitButtonMenu">More options</x:String>
       <x:String x:Key="AlderText.InputShowPassword">Show password</x:String>
       <x:String x:Key="AlderText.InputHidePassword">Hide password</x:String>
       <x:String x:Key="AlderText.InputCopyText">Copy text</x:String>
@@ -55,6 +60,7 @@
       <x:String x:Key="AlderText.SecondPlaceholder">ss</x:String>
 
       <BoxShadows x:Key="AlderFocusShadow">0 0 0 2 #0485F7</BoxShadows>
+      <BoxShadows x:Key="AlderJoinedButtonFocusShadow">inset 0 0 0 2 #0485F7</BoxShadows>
       <ControlTheme x:Key="{x:Type alder:AlderItemsControl}" TargetType="alder:AlderItemsControl">
         <Setter Property="Template">
           <ControlTemplate>
@@ -80,14 +86,19 @@
           <BoxShadows x:Key="AlderButtonFocusShadow">0 0 0 2 #18181B</BoxShadows>
           <BoxShadows x:Key="AlderButtonInsetFocusShadow">inset 0 0 0 2 #18181B</BoxShadows>
           <SolidColorBrush x:Key="AlderSliderStep" Color="#4071717A" />
-          <SolidColorBrush x:Key="AlderFieldHover" Color="#EBF7F7F7" />
-          <SolidColorBrush x:Key="AlderInputHover" Color="#EBF8F8F8" />
+          <SolidColorBrush x:Key="AlderFieldHover" Color="#EBF9F9F9" />
+          <SolidColorBrush x:Key="AlderInputHover" Color="#EBF9F9F9" />
+          <SolidColorBrush x:Key="AlderTextEntryHover" Color="#EBFAFAFA" />
+          <SolidColorBrush x:Key="AlderNativePickerHover" Color="#EBF8F8F8" />
+          <SolidColorBrush x:Key="AlderSecondaryFieldFill" Color="#0B18181B" />
+          <SolidColorBrush x:Key="AlderSecondaryFieldHover" Color="#1218181B" />
           <SolidColorBrush x:Key="AlderNumberStepPressed" Color="#1A18181B" />
           <BoxShadows x:Key="AlderFieldInvalidOutline">0 0 0 1 #FF383C</BoxShadows>
           <BoxShadows x:Key="AlderFieldInvalidRing">0 0 0 2 #FF383C</BoxShadows>
           <SolidColorBrush x:Key="AlderSoftHoverTint" Color="#0F0485F7" />
           <SolidColorBrush x:Key="AlderSwitchHover" Color="#CCEBEBEC" />
           <BoxShadows x:Key="AlderFieldShadow">0 2 4 0 #0A000000, 0 1 2 0 #0F000000, 0 0 1 0 #0F000000</BoxShadows>
+          <BoxShadows x:Key="AlderTextEntryShadow">0 2 4 0 #0A000000, 0 1 2 0 #0F000000, 0 0 1 0 #0F000000</BoxShadows>
           <SolidColorBrush x:Key="AlderAccent" Color="#0485F7" />
           <SolidColorBrush x:Key="AlderAccentHover" Color="#3592F9" />
           <SolidColorBrush x:Key="AlderOnAccent" Color="#FCFCFC" />
@@ -119,19 +130,24 @@
           <BoxShadows x:Key="AlderButtonFocusShadow">0 0 0 2 #FCFCFC</BoxShadows>
           <BoxShadows x:Key="AlderButtonInsetFocusShadow">inset 0 0 0 2 #FCFCFC</BoxShadows>
           <SolidColorBrush x:Key="AlderSliderStep" Color="#409F9FA9" />
-          <SolidColorBrush x:Key="AlderFieldHover" Color="#EB1B1B1F" />
+          <SolidColorBrush x:Key="AlderFieldHover" Color="#EB1C1C1F" />
           <SolidColorBrush x:Key="AlderInputHover" Color="#EB1C1C1F" />
+          <SolidColorBrush x:Key="AlderTextEntryHover" Color="#EB1C1C1E" />
+          <SolidColorBrush x:Key="AlderNativePickerHover" Color="#EB1C1C1F" />
+          <SolidColorBrush x:Key="AlderSecondaryFieldFill" Color="#17FCFCFC" />
+          <SolidColorBrush x:Key="AlderSecondaryFieldHover" Color="#1FFCFCFC" />
           <SolidColorBrush x:Key="AlderNumberStepPressed" Color="#1AFCFCFC" />
           <BoxShadows x:Key="AlderFieldInvalidOutline">0 0 0 1 #DB3B3E</BoxShadows>
           <BoxShadows x:Key="AlderFieldInvalidRing">0 0 0 2 #DB3B3E</BoxShadows>
           <SolidColorBrush x:Key="AlderSoftHoverTint" Color="#0C0485F7" />
           <SolidColorBrush x:Key="AlderSwitchHover" Color="#CC27272A" />
           <BoxShadows x:Key="AlderFieldShadow">0 3 7 0 #52000000, 0 1 4 0 #80303036</BoxShadows>
+          <BoxShadows x:Key="AlderTextEntryShadow">0 1 2 0 #66000000, 0 0 0 1 #24FFFFFF</BoxShadows>
           <SolidColorBrush x:Key="AlderAccent" Color="#0485F7" />
           <SolidColorBrush x:Key="AlderAccentHover" Color="#3592F9" />
           <SolidColorBrush x:Key="AlderOnAccent" Color="#FCFCFC" />
           <SolidColorBrush x:Key="AlderInk" Color="#FCFCFC" />
-          <SolidColorBrush x:Key="AlderTabIndicator" Color="#3F3F46" />
+          <SolidColorBrush x:Key="AlderTabIndicator" Color="#46464C" />
           <Color x:Key="AlderNeutralColor">#27272A</Color>
           <SolidColorBrush x:Key="AlderNeutral" Color="{StaticResource AlderNeutralColor}" />
           <SolidColorBrush x:Key="AlderToggleGhostBackground" Color="{StaticResource AlderNeutralColor}" Opacity="0" />
@@ -157,6 +173,7 @@
       <ResourceDictionary.MergedDictionaries>
         <ResourceInclude Source="avares://Alder.Avalonia/Themes/Icons.axaml" />
         <ResourceInclude Source="avares://Alder.Avalonia/Themes/Buttons.axaml" />
+        <ResourceInclude Source="avares://Alder.Avalonia/Themes/ToggleSplitButton.axaml" />
         <ResourceInclude Source="avares://Alder.Avalonia/Themes/Choices.axaml" />
         <ResourceInclude Source="avares://Alder.Avalonia/Themes/CheckboxButtonGroup.axaml" />
         <ResourceInclude Source="avares://Alder.Avalonia/Themes/RadioButtonGroup.axaml" />
@@ -229,6 +246,7 @@
         <ResourceInclude Source="avares://Alder.Avalonia/Themes/Tables.axaml" />
         <ResourceInclude Source="avares://Alder.Avalonia/Themes/Charts.axaml" />
         <ResourceInclude Source="avares://Alder.Avalonia/Themes/ScrollShadow.axaml" />
+        <ResourceInclude Source="avares://Alder.Avalonia/Themes/RefreshContainer.axaml" />
       </ResourceDictionary.MergedDictionaries>
     </ResourceDictionary>
   </Styles.Resources>
@@ -248,6 +266,7 @@
     <Setter Property="IsVisible" Value="False" />
   </Style>
   <StyleInclude Source="avares://Alder.Avalonia/Themes/TypographyProse.axaml" />
+  <StyleInclude Source="avares://Alder.Avalonia/Themes/CornerPresets.axaml" />
   <Style Selector="alder|SliderMarks > TextBlock">
     <Setter Property="FontSize" Value="12" />
     <Setter Property="Foreground" Value="{DynamicResource AlderMuted}" />

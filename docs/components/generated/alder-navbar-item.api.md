@@ -87,6 +87,7 @@ The declarations below are theme inputs. Selectors identify variants, states, or
 | [Buttons.axaml](../../../src/Alder.Avalonia/Themes/Buttons.axaml) | `BasedOn AlderButtonTheme` → `Template #Divider` | `Background` | `{TemplateBinding Foreground}` | — | — |
 | [Buttons.axaml](../../../src/Alder.Avalonia/Themes/Buttons.axaml) | `BasedOn AlderButtonTheme` → `Template #Divider` | `CornerRadius` | `1` | — | — |
 | [Buttons.axaml](../../../src/Alder.Avalonia/Themes/Buttons.axaml) | `BasedOn AlderButtonTheme` → `Template #Divider` | `Opacity` | `0.15` | — | — |
+| [Buttons.axaml](../../../src/Alder.Avalonia/Themes/Buttons.axaml) | `BasedOn AlderButtonTheme` → `Template #StandardFocusRing` | `CornerRadius` | `{TemplateBinding CornerRadius}` | — | — |
 | [Buttons.axaml](../../../src/Alder.Avalonia/Themes/Buttons.axaml) | `BasedOn AlderButtonTheme` → `^ /template/ alder\|ButtonTint#Tint` | `Background` | `{DynamicResource AlderOnAccent}` | `#FCFCFC` | `#FCFCFC` |
 | [Buttons.axaml](../../../src/Alder.Avalonia/Themes/Buttons.axaml) | `BasedOn AlderButtonTheme` → `^ /template/ alder\|ButtonTint#Tint` | `Opacity` | `0` | — | — |
 | [Buttons.axaml](../../../src/Alder.Avalonia/Themes/Buttons.axaml) | `BasedOn AlderButtonTheme` → `^:pointerover /template/ alder\|ButtonTint#Tint, ^:focus-visible /template/ alder\|ButtonTint#Tint, ^:pressed /template/ alder\|ButtonTint#Tint` | `Opacity` | `0.1` | — | — |

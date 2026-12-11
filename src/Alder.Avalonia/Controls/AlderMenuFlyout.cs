@@ -11,6 +11,7 @@ public class AlderMenuFlyout : MenuFlyout
 {
     private readonly MenuPopupMotion motion = new();
     internal PlacementMode? MotionPlacement { get; set; }
+    internal virtual PopupEntranceStyle EntranceStyle => PopupEntranceStyle.Standard;
 
     /// <summary>Initializes a new instance of <see cref="AlderMenuFlyout"/>.</summary>
     public AlderMenuFlyout()
@@ -88,7 +89,7 @@ public class AlderMenuFlyout : MenuFlyout
     protected override void OnOpened()
     {
         if (Target is { } target && Popup.Child is { } presenter)
-            motion.Opened(Popup, presenter, target, preferredPlacement: MotionPlacement);
+            motion.Opened(Popup, presenter, target, preferredPlacement: MotionPlacement, entranceStyle: EntranceStyle);
         base.OnOpened();
     }
 

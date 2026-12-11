@@ -134,6 +134,10 @@ internal static class PublicControlFactories
         Factory<AlderLoader>(),
         Factory<AlderMap>(),
         Factory<AlderMarkdown>(),
+        (typeof(AlderMaskedTextBox), static () => new AlderMaskedTextBox
+        {
+            Mask = "000 0000 0000", Text = "138 0013 8000", ShowClearButton = true
+        }),
         Factory<AlderMentionHighlights>(),
         (typeof(AlderMenu), static () => new AlderMenu { Items = { new AlderMenuItem { Header = "File", Items = { new AlderMenuItem { Header = "Open" } } } } }),
         Factory<AlderMenuFlyout>(),
@@ -173,6 +177,7 @@ internal static class PublicControlFactories
         Factory<AlderRangeSlider>(),
         Factory<AlderRating>(),
         Factory<AlderReasoning>(),
+        (typeof(AlderRefreshContainer), static () => new AlderRefreshContainer { Content = new AlderTextBlock { Text = "Project activity" } }),
         Factory<AlderRepeatButton>(),
         Factory<AlderResizable>(),
         Factory<AlderResizableHandle>(),
@@ -227,6 +232,11 @@ internal static class PublicControlFactories
         (typeof(AlderTimePicker), static () => new AlderTimePicker { Value = new TimeOnly(9, 30) }),
         Factory<AlderToggleButton>(),
         Factory<AlderToggleButtonGroup>(),
+        (typeof(AlderToggleSplitButton), static () => new AlderToggleSplitButton
+        {
+            Content = "Bullets", IsChecked = true,
+            Flyout = new AlderMenuFlyout { Items = { new AlderMenuItem { Header = "Solid circle" } } }
+        }),
         Factory<AlderToolbar>(),
         Factory<AlderTransitioningContentControl>(),
         (typeof(AlderTreeView), static () => new AlderTreeView { Items = { new AlderTreeViewItem { Header = "Projects" } } }),

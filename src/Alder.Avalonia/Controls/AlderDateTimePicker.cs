@@ -13,6 +13,12 @@ namespace Alder.Avalonia.Controls;
 [TemplatePart("PART_TimePicker", typeof(AlderTimePicker), IsRequired = true)]
 public sealed class AlderDateTimePicker : TemplatedControl
 {
+    /// <summary>Identifies the <see cref="Shape"/> property.</summary>
+    public static readonly StyledProperty<ButtonShape> ShapeProperty = AlderButton.ShapeProperty.AddOwner<AlderDateTimePicker>();
+
+    /// <summary>The corner preset shared by the date and time fields.</summary>
+    public ButtonShape Shape { get => GetValue(ShapeProperty); set => SetValue(ShapeProperty, value); }
+
     /// <summary>Identifies the <see cref="Value"/> Avalonia property.</summary>
     public static readonly StyledProperty<DateTime?> ValueProperty =
         AvaloniaProperty.Register<AlderDateTimePicker, DateTime?>(nameof(Value),

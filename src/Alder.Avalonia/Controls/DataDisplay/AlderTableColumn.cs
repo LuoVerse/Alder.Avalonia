@@ -27,7 +27,7 @@ public enum TableSortDirection
 public sealed record AlderTableSort(string ColumnKey, TableSortDirection Direction);
 
 /// <summary>A typed-binding column with an optional sort key and local comparison.</summary>
-/// <remarks>Auto width fits the header and measured row content. The requested Width stays Auto while ActualWidth describes the layout.</remarks>
+/// <remarks>Auto width fits the header and measured row content. AlderDataGrid measures all rows in its current view, including rows outside the viewport. The requested Width stays Auto while ActualWidth describes the layout.</remarks>
 public sealed partial class AlderTableColumn : TableViewColumn
 {
     static AlderTableColumn() =>

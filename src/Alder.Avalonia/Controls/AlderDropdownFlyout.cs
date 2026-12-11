@@ -9,6 +9,9 @@ namespace Alder.Avalonia.Controls;
 /// <summary>An anchored menu that opens in the same window with Alder dropdown styling.</summary>
 public sealed class AlderDropdownFlyout : AlderMenuFlyout
 {
+    // Keep the shadow and text at their final geometry throughout the fade.
+    internal override PopupEntranceStyle EntranceStyle => PopupEntranceStyle.FadeIn;
+
     /// <summary>Identifies the <see cref="MinMenuWidth"/> Avalonia property.</summary>
     public static readonly StyledProperty<double> MinMenuWidthProperty =
         AvaloniaProperty.Register<AlderDropdownFlyout, double>(nameof(MinMenuWidth), 160,

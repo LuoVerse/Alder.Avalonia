@@ -53,6 +53,7 @@ Defaults and binding modes come from Avalonia registration, before theme or styl
 | `Padding` | `Thickness` | Read/write | — | `OneWay` | — |
 | `PlaceholderText` | `string?` | Read/write | `null` | `OneWay` | Gets or sets the hint visible inside an empty editor. |
 | `RequiredErrorMessage` | `string` | Read/write | `"This field is required."` | `OneWay` | Gets or sets the message for an empty required field. |
+| `Shape` | [`ButtonShape`](../enums.md#buttonshape) | Read/write | `Default` | `OneWay` | The corner preset of the field editor. Values / 取值 `Default`, `Capsule`, `Rounded`, `SmallRadius`. |
 | `ShowClearButton` | `bool` | Read/write | `false` | `OneWay` | Gets or sets whether the editor offers a clear button. |
 | `Text` | `string?` | Read/write | `null` | `TwoWay` | Gets or sets the current text. Bind this property to the source that supplies validation errors. |
 | `Type` | [`InputType`](../enums.md#inputtype) | Read/write | `Text` | `OneWay` | Gets or sets the editor's expected type, including password masking. Values / 取值 `Text`, `Email`, `Password`. |

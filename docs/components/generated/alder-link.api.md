@@ -65,7 +65,7 @@ The declarations below are theme inputs. Selectors identify variants, states, or
 
 | Source / 来源 | Scope / 范围 | Property / 属性 | Declaration / 声明 | Light | Dark |
 | --- | --- | --- | --- | --- | --- |
-| [Link.axaml](../../../src/Alder.Avalonia/Themes/Link.axaml) | Theme / 主题 | `Foreground` | `{DynamicResource AlderSoftInk}` | `#1E63AE` | `#61A8FB` |
+| [Link.axaml](../../../src/Alder.Avalonia/Themes/Link.axaml) | Theme / 主题 | `Foreground` | `{DynamicResource AlderInk}` | `#18181B` | `#FCFCFC` |
 | [Link.axaml](../../../src/Alder.Avalonia/Themes/Link.axaml) | Theme / 主题 | `FontSize` | `14` | — | — |
 | [Link.axaml](../../../src/Alder.Avalonia/Themes/Link.axaml) | Theme / 主题 | `FontWeight` | `Medium` | — | — |
 | [Link.axaml](../../../src/Alder.Avalonia/Themes/Link.axaml) | `Template #LinkIconBox` | `Height` | `12` | — | — |
@@ -77,10 +77,10 @@ The declarations below are theme inputs. Selectors identify variants, states, or
 | [Link.axaml](../../../src/Alder.Avalonia/Themes/Link.axaml) | `Template #UnderlineMark` | `CornerRadius` | `1` | — | — |
 | [Link.axaml](../../../src/Alder.Avalonia/Themes/Link.axaml) | `Template #UnderlineMark` | `Height` | `{TemplateBinding UnderlineThickness}` | — | — |
 | [Link.axaml](../../../src/Alder.Avalonia/Themes/Link.axaml) | `Template #UnderlineMark` | `Opacity` | `0` | — | — |
-| [Link.axaml](../../../src/Alder.Avalonia/Themes/Link.axaml) | `Template #FocusRing` | `BorderBrush` | `{DynamicResource AlderInk}` | `#18181B` | `#FCFCFC` |
+| [Link.axaml](../../../src/Alder.Avalonia/Themes/Link.axaml) | `Template #FocusRing` | `BorderBrush` | `{DynamicResource AlderAccent}` | `#0485F7` | `#0485F7` |
 | [Link.axaml](../../../src/Alder.Avalonia/Themes/Link.axaml) | `Template #FocusRing` | `BorderThickness` | `2` | — | — |
 | [Link.axaml](../../../src/Alder.Avalonia/Themes/Link.axaml) | `Template #FocusRing` | `CornerRadius` | `6` | — | — |
-| [Link.axaml](../../../src/Alder.Avalonia/Themes/Link.axaml) | `Template #FocusRing` | `Margin` | `-3` | — | — |
+| [Link.axaml](../../../src/Alder.Avalonia/Themes/Link.axaml) | `Template #FocusRing` | `Margin` | `-4` | — | — |
 | [Link.axaml](../../../src/Alder.Avalonia/Themes/Link.axaml) | `^[IconPlacement=Start] /template/ Viewbox#LinkIconBox` | `Margin` | `0,-4,4,0` | — | — |
 | [Link.axaml](../../../src/Alder.Avalonia/Themes/Link.axaml) | `^ /template/ Border#UnderlineMark, ^ /template/ Viewbox#LinkIconBox` | `Transitions` | `DoubleTransition Property=Opacity Duration=0:0:0.12 Easing=CubicEaseOut` | — | — |
 | [Link.axaml](../../../src/Alder.Avalonia/Themes/Link.axaml) | `^[(alder\|AlderMotion.Reduced)=True] /template/ Border#UnderlineMark,                      ^[(alder\|AlderMotion.Reduced)=True] /template/ Viewbox#LinkIconBox` | `Transitions` | `{x:Null}` | — | — |

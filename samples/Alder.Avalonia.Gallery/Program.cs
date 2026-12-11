@@ -2,6 +2,8 @@ using System.Runtime.CompilerServices;
 using Avalonia;
 using Avalonia.Media;
 using Avalonia.Threading;
+using Alder.Avalonia.Gallery.ViewModels;
+using Alder.Avalonia.Gallery.Localization;
 using ReactiveUI.Avalonia;
 
 namespace Alder.Avalonia.Gallery;
@@ -12,10 +14,12 @@ internal static class Program
     public static int Main(string[] args)
     {
         var builder = CreateAppBuilder(args.Contains("--system-cjk", StringComparer.Ordinal));
-        if (!args.Contains("--verify-nativeaot", StringComparer.Ordinal))
+        bool previewCorners = args.Contains("--corner-presets", StringComparer.Ordinal);
+        bool verifyNativeAot = args.Contains("--verify-nativeaot", StringComparer.Ordinal);
+        if (!previewCorners && !verifyNativeAot)
             return builder.StartWithClassicDesktopLifetime(args);
 
-        if (RuntimeFeature.IsDynamicCodeSupported)
+        if (verifyNativeAot && RuntimeFeature.IsDynamicCodeSupported)
             throw new InvalidOperationException("The Gallery was not published with Native AOT.");
 
         return builder.StartWithClassicDesktopLifetime(args, lifetime =>
@@ -24,7 +28,13 @@ internal static class Program
             {
                 if (lifetime.MainWindow is not { IsVisible: true })
                     throw new InvalidOperationException("The Gallery did not open its main window.");
-                lifetime.Shutdown();
+                if (previewCorners && lifetime.MainWindow.DataContext is GalleryWindowViewModel model)
+                {
+                    model.ApplyLanguage(GalleryLocalization.Languages.Single(language => language.Tag == "zh-CN"));
+                    model.SelectedItem = model.NavigationItems.Single(item => item.PageKey == "Input");
+                    lifetime.MainWindow.Activate();
+                }
+                if (verifyNativeAot) lifetime.Shutdown();
             }, DispatcherPriority.Background);
         });
     }

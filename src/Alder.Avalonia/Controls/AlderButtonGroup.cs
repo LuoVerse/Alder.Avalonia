@@ -10,6 +10,12 @@ namespace Alder.Avalonia.Controls;
 /// <summary>Lays out buttons and lets them share sizes, variants, and joined borders.</summary>
 public class AlderButtonGroup : StackPanel
 {
+    /// <summary>Identifies the <see cref="Shape"/> property.</summary>
+    public static readonly StyledProperty<ButtonShape> ShapeProperty = AlderButton.ShapeProperty.AddOwner<AlderButtonGroup>();
+
+    /// <summary>The default shape of the buttons in the group.</summary>
+    public ButtonShape Shape { get => GetValue(ShapeProperty); set => SetValue(ShapeProperty, value); }
+
     /// <summary>Identifies the <see cref="Joined"/> Avalonia property.</summary>
     public static readonly StyledProperty<bool> JoinedProperty =
         AvaloniaProperty.Register<AlderButtonGroup, bool>(nameof(Joined), true);
@@ -68,7 +74,8 @@ public class AlderButtonGroup : StackPanel
         if (change.Property == OrientationProperty || change.Property == JoinedProperty ||
             change.Property == ShowSeparatorsProperty || change.Property == FullWidthProperty)
             UpdateEdges();
-        if (change.Property == SizeProperty || change.Property == VariantProperty || change.Property == IsDisabledProperty)
+        if (change.Property == SizeProperty || change.Property == VariantProperty ||
+            change.Property == IsDisabledProperty || change.Property == ShapeProperty)
             foreach (var button in Children.OfType<Button>()) ApplyDefaults(button);
     }
 
@@ -100,11 +107,13 @@ public class AlderButtonGroup : StackPanel
     private void ApplyDefaults(Button button)
     {
         RemoveDefaults(button);
-        var entries = new List<IDisposable>(3);
+        var entries = new List<IDisposable>(4);
         if (Size is { } size && button is AlderButton or AlderToggleButton)
             entries.Add(button.SetValue(AlderButton.SizeProperty, size, BindingPriority.Style)!);
         if (Variant is { } variant && button is AlderButton hero)
             entries.Add(hero.SetValue(AlderButton.VariantProperty, variant, BindingPriority.Style)!);
+        if (Shape != ButtonShape.Default && button is AlderButton or AlderToggleButton or AlderRepeatButton)
+            entries.Add(button.SetValue(AlderButton.ShapeProperty, Shape, BindingPriority.Style)!);
         if (IsDisabled)
             entries.Add(button.SetValue(IsEnabledProperty, false, BindingPriority.Style)!);
         if (entries.Count > 0) defaults.Add(button, entries);

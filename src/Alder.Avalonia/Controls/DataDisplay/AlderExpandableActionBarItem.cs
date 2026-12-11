@@ -63,6 +63,8 @@ public sealed class AlderExpandableActionBarItem : Button
     private int motionGeneration;
 
     internal void SetHighlighted(bool value) => PseudoClasses.Set(":highlighted", value);
+    internal void SetAnchoredPressed(bool value) => PseudoClasses.Set(":anchor-pressed", value);
+    internal void InvokeAnchored() => OnClick();
 
     /// <inheritdoc />
     protected override void OnApplyTemplate(TemplateAppliedEventArgs e)
@@ -77,7 +79,12 @@ public sealed class AlderExpandableActionBarItem : Button
     {
         base.OnPointerEntered(e);
         if (e.Pointer.Type == PointerType.Touch || !IsEffectivelyEnabled) return;
-        (ItemsControl.ItemsControlFromItemContainer(this) as AlderExpandableActionBar)?.SetHovered(this);
+        Hover(ItemsControl.ItemsControlFromItemContainer(this) as AlderExpandableActionBar);
+    }
+
+    internal void Hover(AlderExpandableActionBar? owner)
+    {
+        if (!IsEffectivelyEnabled || owner?.SetHovered(this) == false) return;
         if (!AlderMotion.GetReduced(this) && icon is { } target && TopLevel.GetTopLevel(this) is { } top &&
             Motions.TryGetValue(IconMotion, out var motion))
             PlayIconMotion(target, top, motion);

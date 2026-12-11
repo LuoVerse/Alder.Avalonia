@@ -53,12 +53,12 @@ public enum ButtonLayout
     Vertical
 }
 
-/// <summary>Selects the rounded shape of the button surface or vertical icon tile.</summary>
+/// <summary>Selects the rounded shape of an Alder button or input surface.</summary>
 public enum ButtonShape
 {
-    /// <summary>Uses a capsule in horizontal layout and a 12-DIP radius in vertical layout.</summary>
+    /// <summary>Uses the control theme. An AlderButton uses a capsule horizontally and 12 DIP vertically.</summary>
     Default,
-    /// <summary>Uses a 24-DIP radius horizontally and a circular icon tile vertically.</summary>
+    /// <summary>Uses a 24-DIP corner radius. An AlderButton in vertical layout uses a circular icon tile.</summary>
     Capsule,
     /// <summary>Uses a 12-DIP radius.</summary>
     Rounded,
@@ -138,6 +138,17 @@ public partial class AlderButton : Button
     private Popup? menuPopup;
 
     internal void InvokeConfirmedClick() => OnClick();
+
+    static AlderButton() => ShapeProperty.Changed.AddClassHandler<TemplatedControl>((control, change) =>
+    {
+        // AlderButton owns separate shape styles for its horizontal and vertical layouts.
+        if (control is AlderButton) return;
+        var shape = change.GetNewValue<ButtonShape>();
+        var classes = (IPseudoClasses)control.Classes;
+        classes.Set(":alder-shape-capsule", shape == ButtonShape.Capsule);
+        classes.Set(":alder-shape-rounded", shape == ButtonShape.Rounded);
+        classes.Set(":alder-shape-small-radius", shape == ButtonShape.SmallRadius);
+    });
 
     /// <inheritdoc />
     protected override void OnPointerEntered(PointerEventArgs e)

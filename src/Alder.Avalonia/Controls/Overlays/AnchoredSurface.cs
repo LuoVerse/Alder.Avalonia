@@ -17,7 +17,6 @@ internal sealed class AnchoredSurface : Panel
     internal static readonly Thickness ShadowMargin = new(20, 18, 20, 30);
 
     private static readonly SplineEasing Ease = new(.25, .1, .25, 1);
-    private static readonly SplineEasing AutocompleteEnterEase = new(.32, .72, 0, 1);
     private static readonly SplineEasing AutocompleteExitEase = new(.25, .46, .45, .94);
     private readonly Border frame;
     private readonly Border contentClip;
@@ -171,9 +170,8 @@ internal sealed class AnchoredSurface : Panel
                 ? new Point(AlignedEdge(pivot.X, Bounds.Width), pivot.Y)
                 : new Point(pivot.X, AlignedEdge(pivot.Y, Bounds.Height));
         }
-        int enterMilliseconds = motion == AnchoredSurfaceMotion.Autocomplete ? 250 : 150;
-        var duration = TimeSpan.FromMilliseconds(entering ? enterMilliseconds : 100);
-        var easing = motion == AnchoredSurfaceMotion.Autocomplete ? entering ? AutocompleteEnterEase : AutocompleteExitEase : Ease;
+        var duration = TimeSpan.FromMilliseconds(entering ? 150 : 100);
+        var easing = motion == AnchoredSurfaceMotion.Autocomplete ? AutocompleteExitEase : Ease;
         double scale = entering && motion == AnchoredSurfaceMotion.Default ? .9 : .95;
         OverlayMotion.Animate(this, entering, entering ? offset : default, scale, duration, duration, pivot, easing);
     }

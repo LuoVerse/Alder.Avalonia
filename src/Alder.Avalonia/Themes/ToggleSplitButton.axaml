@@ -1,0 +1,48 @@
+<ResourceDictionary xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:conv="using:Avalonia.Data.Converters"
+                    xmlns:alder="using:Alder.Avalonia.Controls">
+  <ControlTheme x:Key="{x:Type alder:AlderToggleSplitButton}" TargetType="alder:AlderToggleSplitButton">
+    <Setter Property="HorizontalAlignment" Value="Left" />
+    <Setter Property="VerticalAlignment" Value="Center" />
+    <Setter Property="MenuButtonName" Value="{DynamicResource AlderText.SplitButtonMenu}" />
+    <Setter Property="Template">
+      <ControlTemplate>
+        <alder:AlderButtonGroup Joined="True" Shape="{TemplateBinding Shape}">
+          <alder:AlderButtonGroup.Styles>
+            <Style Selector=":is(alder|AlderButton)#PART_MenuButton">
+              <Setter Property="Icon" Value="{StaticResource AlderIconChevronDown}" />
+            </Style>
+            <Style Selector=":is(alder|AlderButton)#PART_MenuButton:flyout-open">
+              <Setter Property="Icon" Value="{StaticResource AlderIconChevronUp}" />
+              <Setter Property="Background" Value="{DynamicResource AlderSurface}" />
+            </Style>
+            <Style Selector=":is(Button) /template/ alder|AlderIconPresenter#LeadingIcon">
+              <Setter Property="Width" Value="14" />
+              <Setter Property="Height" Value="14" />
+            </Style>
+            <Style Selector="alder|AlderToggleButton[Size=Small] /template/ alder|AlderIconPresenter#LeadingIcon,
+                             :is(alder|AlderButton)[Size=Small] /template/ alder|AlderIconPresenter#LeadingIcon">
+              <Setter Property="Width" Value="12" />
+              <Setter Property="Height" Value="12" />
+            </Style>
+            <Style Selector="alder|AlderToggleButton[Size=Large] /template/ alder|AlderIconPresenter#LeadingIcon,
+                             :is(alder|AlderButton)[Size=Large] /template/ alder|AlderIconPresenter#LeadingIcon">
+              <Setter Property="Width" Value="16" />
+              <Setter Property="Height" Value="16" />
+            </Style>
+          </alder:AlderButtonGroup.Styles>
+          <alder:AlderToggleButton Name="PART_PrimaryButton" Content="{TemplateBinding Content}"
+                                   ContentTemplate="{TemplateBinding ContentTemplate}"
+                                   Icon="{TemplateBinding Icon}" Size="{TemplateBinding Size}"
+                                   IsChecked="{TemplateBinding IsChecked, Mode=OneWay}"
+                                   Command="{TemplateBinding Command}" CommandParameter="{TemplateBinding CommandParameter}" />
+          <alder:AlderSplitMenuButton Name="PART_MenuButton" Size="{TemplateBinding Size}" Variant="Tertiary"
+                                      IsIconOnly="True"
+                                      IsEnabled="{TemplateBinding Flyout, Converter={x:Static conv:ObjectConverters.IsNotNull}}"
+                                      Flyout="{TemplateBinding Flyout}" AutomationProperties.Name="{TemplateBinding MenuButtonName}" />
+        </alder:AlderButtonGroup>
+      </ControlTemplate>
+    </Setter>
+  </ControlTheme>
+</ResourceDictionary>

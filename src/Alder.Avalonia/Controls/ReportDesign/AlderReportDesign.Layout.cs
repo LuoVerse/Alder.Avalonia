@@ -88,7 +88,11 @@ public sealed partial class AlderReportDesign
 
     private Control BuildHeader()
     {
-        var header = new Grid { ColumnDefinitions = new("Auto,Auto,*,Auto"), ColumnSpacing = 16, Margin = new Thickness(20, 0) };
+        var header = new Grid
+        {
+            ColumnDefinitions = new("Auto,Auto,*,Auto"), RowDefinitions = new("*,Auto"),
+            ColumnSpacing = 16, Margin = new Thickness(20, 0)
+        };
         var mark = new Border
         {
             Width = 40,
@@ -97,10 +101,12 @@ public sealed partial class AlderReportDesign
             Background = Brush.Parse("#1D2D3C"),
             Child = new ReportIcon("file", 21, Brushes.White) { HorizontalAlignment = HorizontalAlignment.Center }
         };
-        Place(header, Row(12, mark, Text("ReportDesign", 20, true)));
-        Place(header, Separator(true), 0, 1);
+        var brand = Text("ReportDesign", 20, true);
+        var divider = Separator(true);
+        Place(header, Row(12, mark, brand));
+        Place(header, divider, 0, 1);
         name = Text("", 20, true); description = Text("", 13, muted: true);
-        var titleLine = new Grid { ColumnDefinitions = new("*,Auto"), ColumnSpacing = 4, HorizontalAlignment = HorizontalAlignment.Left };
+        var titleLine = new Grid { ColumnDefinitions = new("*,Auto"), ColumnSpacing = 4 };
         Place(titleLine, name);
         var rename = Button("EditTemplate", "edit", iconOnly: true);
         rename.Width = rename.Height = 24;
@@ -109,17 +115,32 @@ public sealed partial class AlderReportDesign
         rename.Flyout = TemplateDetailsPopover();
         global::Avalonia.Controls.Chrome.WindowDecorationProperties.SetElementRole(rename, WindowDecorationsElementRole.User);
         Place(titleLine, rename, 0, 1);
-        var titles = new StackPanel { Spacing = 2, VerticalAlignment = VerticalAlignment.Center, Children = { titleLine, description } };
+        var details = new Decorator { Child = description };
+        var titles = new StackPanel { Spacing = 2, VerticalAlignment = VerticalAlignment.Center, Children = { titleLine, details } };
         Place(header, titles, 0, 2);
         status = Text("", 12, muted: true); status.MaxWidth = 230;
         AutomationProperties.SetLiveSetting(status, AutomationLiveSetting.Polite);
         stateIndicator = new Border { Width = 7, Height = 7, CornerRadius = new(4), VerticalAlignment = VerticalAlignment.Center };
-        Place(header, Row(7, stateIndicator, status), 0, 3);
+        var statusLine = new Grid { ColumnDefinitions = new("Auto,*"), ColumnSpacing = 7, VerticalAlignment = VerticalAlignment.Center };
+        Place(statusLine, stateIndicator);
+        Place(statusLine, status, 0, 1);
+        Place(header, statusLine, 0, 3);
+        header.SizeChanged += (_, e) =>
+        {
+            bool compact = e.NewSize.Width < 560;
+            brand.IsVisible = divider.IsVisible = details.IsVisible = !compact;
+            header.ColumnSpacing = compact ? 7 : 16;
+            header.Margin = new Thickness(header.Margin.Left, compact ? 7 : 0, header.Margin.Right, compact ? 7 : 0);
+            Grid.SetRow(statusLine, compact ? 1 : 0);
+            Grid.SetColumn(statusLine, compact ? 2 : 3);
+        };
         var strip = Surface(header, new(0, 0, 0, 1));
         strip.AttachedToVisualTree += (_, _) =>
         {
             if (TopLevel.GetTopLevel(this) is not AlderWindow { ShowTitleBar: false } window || window.Content != this) return;
-            header.Margin = OperatingSystem.IsMacOS() ? new Thickness(86, 0, 20, 0) : new Thickness(20, 0, 150, 0);
+            header.Margin = OperatingSystem.IsMacOS()
+                ? new Thickness(86, header.Margin.Top, 20, header.Margin.Bottom)
+                : new Thickness(20, header.Margin.Top, 150, header.Margin.Bottom);
             strip.Background = Brushes.Transparent;
             global::Avalonia.Controls.Chrome.WindowDecorationProperties.SetElementRole(strip, global::Avalonia.Input.WindowDecorationsElementRole.TitleBar);
         };
@@ -321,11 +342,30 @@ public sealed partial class AlderReportDesign
     private Control BuildCenter()
     {
         var g = new Grid { RowDefinitions = new("48,*") };
-        var bar = new Grid { ColumnDefinitions = new("*,Auto"), Margin = new Thickness(16, 0) };
+        var bar = new Grid { ColumnDefinitions = new("*,Auto"), ColumnSpacing = 6, Margin = new Thickness(16, 0) };
         canvasTitle = Text("", 15, true);
         canvasPageLabel = Text("", 12, muted: true);
-        Place(bar, Row(8, new ReportIcon("file"), canvasTitle, Separator(true), canvasPageLabel));
-        Place(bar, Button("Data", "database", () => _ = DataAsync()), 0, 1);
+        var label = new Grid { ColumnDefinitions = new("Auto,*,Auto,Auto"), ColumnSpacing = 8 };
+        var glyph = new ReportIcon("file");
+        var divider = Separator(true);
+        Place(label, glyph);
+        Place(label, canvasTitle, 0, 1);
+        Place(label, divider, 0, 2);
+        Place(label, canvasPageLabel, 0, 3);
+        Place(bar, label);
+        var data = Button("Data", "database", () => _ = DataAsync());
+        var dataLabel = data.Content;
+        var dataIcon = new ReportIcon("database");
+        AlderToolTip.SetTip(data, T("Data"));
+        Place(bar, data, 0, 1);
+        bar.SizeChanged += (_, e) =>
+        {
+            bool compact = e.NewSize.Width < 300;
+            data.IsIconOnly = compact;
+            data.Content = compact ? dataIcon : dataLabel;
+            glyph.IsVisible = divider.IsVisible = !compact;
+            label.ColumnSpacing = compact ? 3 : 8;
+        };
         Place(g, Surface(bar, new(0, 0, 0, 1)));
         AutomationProperties.SetName(canvas, T("Canvas"));
         Place(g, canvas, 1);

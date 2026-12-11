@@ -92,6 +92,8 @@ Keep shadows, keyboard rings, and drag previews on layers that allow overflow. C
 
 Fields typically use 12 DIP corners and Gallery previews use 14 DIP. Expanded Sidebar rows use 12 DIP corners. The icon rail uses 36 DIP squares with 8 DIP corners by default. Example card shells use 20 DIP, the default Select popup uses 22 DIP, and the default AlderCard uses 24 DIP. Group items, borderless layouts, circular icons, and fine dividers have their own shapes. Variant sizing belongs in the relevant component theme.
 
+Use the opt-in `Shape` on buttons and input controls that should share 24, 12, or 6 DIP. Joined buttons square their meeting edges. A field's focus or validation outline uses its surface radius. The Gallery shows the presets on the relevant component pages. [Input corner presets](docs/guides/forms.md#input-corner-presets)
+
 ## Components
 
 - Build advanced controls from Alder primitives and themes in AXAML and C#. Parts that require templates get them from `AlderTheme`. Verify new or updated advanced controls in a host that loads only `AlderTheme`. Avalonia primitives can provide layout, drawing, and input.

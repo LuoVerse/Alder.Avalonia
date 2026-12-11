@@ -14,6 +14,8 @@ Use **Page layout** to set the four margins individually, or call `document.With
 
 Select a table to drag its row and column dividers, or use F6 to select a divider and the arrow keys to adjust it. The optional `RowWeights` entries give the relative heights of the header and successive row positions on each page. Omitted entries default to 1. The inspector displays font size in points and the template stores `FontSize` in DIPs, so 16.5 pt is 22 DIPs.
 
+At narrow widths, the report designer places document status below the title and Preview and Save below the ribbon tools. The canvas header keeps the page number and a compact Sample data button with an accessible name. The ribbon remains horizontally scrollable.
+
 ## Tree checks and on-demand children
 
 Enable `ShowCheckBoxes` and bind `CheckedKeys` two-way. Checking a node or pressing Space on a focused row operates independently of `SelectedItem`. Supply a unique stable `NodeKeySelector` and use `ChildrenSelector` to expose known children even when collapsed. Set `CascadeChecks` to false for independent checks.
@@ -64,7 +66,9 @@ Set `ShowFilterRow="True"` on `AlderDataGrid` to enable per-column text searches
 
 Set `Width="Auto"` to use the largest natural width of the visible header and measured row content, within `MinWidth` and `MaxWidth`. Fixed widths and the default star sizing are also supported. With a mix of Auto and star widths, star columns share the remaining viewport width. If the columns exceed the viewport, scroll horizontally to reach them. Auto headers and rows use the same pixel-aligned scroll offset, including the pinned columns in DataGrid.
 
-With row virtualization, Auto also measures columns beyond the horizontal viewport in each realized row. A newly realized row can widen a column as you scroll vertically. The default header and data cell alignment is Center, with 6 DIP of padding on each side. Ordinary fixed-height cells use 7 DIP of top and bottom padding, including in `AlderTable`. Set `HorizontalContentAlignment` on a column to override the alignment. `ActualWidth` reports the resolved width without changing the column's `Width` setting.
+`AlderDataGrid` measures all loaded rows in the current filtered and expanded view before laying out Auto columns. This includes rows and columns outside the viewport. Row containers remain virtualized, and scrolling through the same rows keeps the widths stable. With server paging, the grid measures the rows supplied by the host. The Gallery's Virtualized example sizes the SKU column to fit a longer SKU in the final row. [Gallery example](../../samples/Alder.Avalonia.Gallery/Views/DataGridExample.axaml)
+
+`AlderTable` measures each realized row, including Auto columns outside the horizontal viewport. The default header and data cell alignment is Center, with 6 DIP of padding on each side. Ordinary fixed-height cells use 7 DIP of top and bottom padding. Set `HorizontalContentAlignment` on a column to override the alignment. `ActualWidth` reports the resolved width while `Width` retains its configured value.
 
 With a fixed `RowHeight`, a scrollable table rebinds ordinary row containers in place as rows enter the viewport. This reduces layout work during fast vertical scrolling. A collection that supplies its own `TableViewRow` containers uses the native items panel, as does automatic row height. Use the same ViewModel page value for `AlderPagination.CurrentPage` and the table's `ItemsSource`. [Pagination](navigation-and-actions.md)
 
@@ -219,5 +223,5 @@ A group supplies inherited `Color`, `Variant`, and `Size` defaults. A tag can ov
 | --- | --- |
 | List View | Bind `ItemsSource` and an item template. Enable single or multiple selection as needed. Persist application keys and map them to the rebuilt row objects when restoring selection. [Example](../../samples/Alder.Avalonia.Gallery/Views/ListViewExample.axaml) |
 | Carousel | Bind `ItemsSource` and `ItemTemplate`. Use `SelectedIndex` or `GoTo` to restore position. If the content order can change, save the item ID and recompute its index. [Example](../../samples/Alder.Avalonia.Gallery/Views/CarouselExample.axaml) |
-| Floating TOC | Supply heading entries and content anchors. Connect scrolling with `ScrollHost`. To remember the reading position, save the application section ID. [Example](../../samples/Alder.Avalonia.Gallery/Views/FloatingTocExample.axaml) |
+| Floating TOC | Supply heading entries and content anchors. Bind `ScrollHost` to the article's scroll viewer for active heading tracking and navigation. Wheel input over the expanded panel stays inside it, including when the list fits or reaches either end. To remember the reading position, save the application section ID. [Example](../../samples/Alder.Avalonia.Gallery/Views/FloatingTocExample.axaml) |
 | Timeline, KPI, Widget | Rebuild the display from events, metrics, or widget configuration. Persist raw values and application data such as their timestamps and units. [Timeline](../../samples/Alder.Avalonia.Gallery/Views/TimelineExample.axaml) · [KPI](../../samples/Alder.Avalonia.Gallery/Views/KpiExample.axaml) · [Widget](../../samples/Alder.Avalonia.Gallery/Views/WidgetExample.axaml) |

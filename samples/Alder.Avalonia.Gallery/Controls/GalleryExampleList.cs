@@ -20,12 +20,13 @@ internal sealed class GalleryExampleList : StackPanel
         EffectiveViewportChanged += UpdateViewport;
     }
 
-    internal void AddSection(string name, Control heading, GalleryExampleSection section, double initialCardHeight)
+    internal void AddSection(string name, Control heading, GalleryExampleSection section, double initialCardHeight, ExampleCard? leadingExample = null)
     {
         // The section owns its cards' data context and resources even when their visuals are offscreen.
         LogicalChildren.Add(section);
         heading.Name = name;
         Children.Add(heading);
+        if (leadingExample is not null) Children.Add(leadingExample);
         foreach (var template in section.Examples)
         {
             if (slots.Count > 0) slots[^1].Margin = new Thickness(0, 0, 0, 8);

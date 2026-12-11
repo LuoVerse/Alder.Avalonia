@@ -22,6 +22,8 @@ internal static class FormValidation
     {
         if (field is AlderTextField text)
             text.Validate();
+        else if (field is AlderMaskedTextBox masked)
+            masked.Validate();
         else if (field is AlderCheckBox { IsRequired: true } or AlderChoiceGroup { IsRequired: true } ||
             (field is AlderInput or AlderNumberField or AlderPicker or AlderTemporalInput) && field.GetValue(AlderInput.IsRequiredProperty))
         {
@@ -39,6 +41,8 @@ internal static class FormValidation
     {
         if (field is AlderTextField text)
             text.ResetValidation();
+        else if (field is AlderMaskedTextBox masked)
+            masked.ResetValidation();
         else if (field.GetValue(RequiredCheckProperty) != RequiredCheck.Inactive)
         {
             field.PropertyChanged -= OnFieldChanged;
@@ -84,7 +88,7 @@ internal static class FormValidation
     }
 
     internal static bool IsInvalid(Control control) =>
-        control is not Label && (control is AlderTextField { HasValidationError: true } or AlderCheckBox { IsInvalid: true } or
+        control is not Label && (control is AlderTextField { HasValidationError: true } or AlderMaskedTextBox { HasMaskError: true } or AlderCheckBox { IsInvalid: true } or
             AlderChoiceGroup { IsInvalid: true } or AlderTemporalInput { HasInvalidInput: true } || HasRequiredError(control) ||
             DataValidationErrors.GetHasErrors(control) || AlderLabel.GetIsInvalid(control) ||
             (AvaloniaPropertyRegistry.Instance.IsRegistered(control, AlderInput.IsInvalidProperty) && control.GetValue(AlderInput.IsInvalidProperty)));

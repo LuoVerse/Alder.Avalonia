@@ -104,7 +104,8 @@
     <Style Selector="^:checked:toggle /template/ :is(PathIcon)#Check, ^:checked:radio /template/ :is(PathIcon)#Check">
       <Setter Property="IsVisible" Value="True" />
     </Style>
-    <Style Selector="^:selected /template/ Border#PART_LayoutRoot, ^:open /template/ Border#PART_LayoutRoot">
+    <Style Selector="^:selected[(alder|AlderMenuViewport.PointerHighlight)=False] /template/ Border#PART_LayoutRoot,
+                     ^.alder-menu-hover /template/ Border#PART_LayoutRoot, ^:open /template/ Border#PART_LayoutRoot">
       <Setter Property="Background" Value="{DynamicResource AlderNeutral}" />
     </Style>
     <!-- Submenu input also reaches its parent MenuItem. Only the row under the pointer should look pressed. -->
@@ -113,7 +114,8 @@
     </Style>
     <Style Selector="^:disabled /template/ Border#PART_LayoutRoot"><Setter Property="Opacity" Value="0.5" /></Style>
     <Style Selector="^.danger"><Setter Property="Foreground" Value="{DynamicResource AlderDangerInk}" /></Style>
-    <Style Selector="^.danger:selected /template/ Border#PART_LayoutRoot">
+    <Style Selector="^.danger:selected[(alder|AlderMenuViewport.PointerHighlight)=False] /template/ Border#PART_LayoutRoot,
+                     ^.danger.alder-menu-hover /template/ Border#PART_LayoutRoot">
       <Setter Property="Background" Value="{DynamicResource AlderDangerSoft}" />
     </Style>
     <Style Selector="^:separator">

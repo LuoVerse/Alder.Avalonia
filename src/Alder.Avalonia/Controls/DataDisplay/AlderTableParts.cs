@@ -14,6 +14,11 @@ namespace Alder.Avalonia.Controls;
 
 internal sealed class AlderTableView : TableView
 {
+    public AlderTableView() => ActualThemeVariantChanged += (_, _) =>
+    {
+        if (OwnerTable is AlderDataGrid) ResetAutoCellWidths();
+    };
+
     public static readonly StyledProperty<TableVariant> VariantProperty = AlderTable.VariantProperty.AddOwner<AlderTableView>();
     public TableVariant Variant { get => GetValue(VariantProperty); set => SetValue(VariantProperty, value); }
     public static readonly StyledProperty<bool> ShowColumnHeadersProperty = AlderTable.ShowColumnHeadersProperty.AddOwner<AlderTableView>();
@@ -60,6 +65,8 @@ internal sealed class AlderTableView : TableView
     internal bool UsesContentSizedColumns { get; private set; }
     private readonly Dictionary<TableViewColumn, double> autoCellWidths = [];
     private bool autoWidthRefreshPending;
+    private int measuredAutoRows;
+    private double autoMeasureScale;
 
     internal double GetAutoCellWidth(TableViewColumn column) => autoCellWidths.GetValueOrDefault(column);
 
@@ -78,7 +85,80 @@ internal sealed class AlderTableView : TableView
 
     internal void ResetAutoCellWidth(TableViewColumn column)
     {
-        if (autoCellWidths.Remove(column)) ColumnHeaders?.InvalidateMeasure();
+        if (OwnerTable is AlderDataGrid) ResetAutoCellWidths();
+        else if (autoCellWidths.Remove(column)) ColumnHeaders?.InvalidateMeasure();
+    }
+
+    internal void OnAutoRowsChanged(bool removed, bool appended)
+    {
+        if (removed || OwnerTable is AlderDataGrid && !appended)
+            ResetAutoCellWidths();
+        else if (OwnerTable is AlderDataGrid && Columns.Any(column => column.IsVisible && column.Width.IsAuto))
+            ColumnHeaders?.InvalidateMeasure();
+    }
+
+    internal void MeasureGridAutoCells()
+    {
+        if (OwnerTable is not AlderDataGrid grid) return;
+        double scale = LayoutHelper.GetLayoutScale(this);
+        if (autoMeasureScale != scale)
+        {
+            autoMeasureScale = scale;
+            measuredAutoRows = 0;
+            autoCellWidths.Clear();
+        }
+        int count = ItemCount;
+        if (measuredAutoRows >= count) return;
+
+        // Use the native cells and their themes for natural widths, without realizing or scrolling the items panel.
+        var row = new TableViewRow { Theme = ItemContainerTheme };
+        LogicalChildren.Add(row);
+        VisualChildren.Add(row);
+        try
+        {
+            base.PrepareContainerForItemOverride(row, null, measuredAutoRows);
+            row.ApplyTemplate();
+            if (row.FindDescendantOfType<AlderDataGridCellsPresenter>() is not { } presenter) return;
+
+            var cells = new List<(TableViewCell Cell, TableViewColumn Column, double Limit)>();
+            foreach (var cell in presenter.Children.OfType<TableViewCell>())
+            {
+                if (cell.Column is not { IsVisible: true, Width.IsAuto: true } column) continue;
+                double limit = Math.Max(column.MinWidth, column.MaxWidth);
+                if (GetAutoCellWidth(column) >= limit) continue;
+                AlderDataGridCellsPresenter.ApplyCellClasses(cell, grid, isGrid: true, fixedTableRows: false);
+                cells.Add((cell, column, limit));
+            }
+
+            for (int index = measuredAutoRows; index < count && cells.Count != 0; index++)
+            {
+                var item = ItemsView[index];
+                row.Content = item is Control ? null : item;
+                row.DataContext = item is TableViewRow ownRow ? ownRow.DataContext : item;
+                RefreshRow(row, item, index);
+                double height = double.IsFinite(row.Height)
+                    ? Math.Max(0, row.Height - row.BorderThickness.Top - row.BorderThickness.Bottom)
+                    : double.PositiveInfinity;
+                var constraint = new Size(double.PositiveInfinity, height);
+                for (int i = cells.Count - 1; i >= 0; i--)
+                {
+                    var (cell, column, limit) = cells[i];
+                    // Rebinding invalidates the content, but its parent may still have a valid measure in this pass.
+                    LayoutHelper.InvalidateSelfAndChildrenMeasure(cell);
+                    cell.Measure(constraint);
+                    double width = Math.Min(cell.DesiredSize.Width, limit);
+                    if (width > GetAutoCellWidth(column)) autoCellWidths[column] = width;
+                    if (width >= limit) cells.RemoveAt(i);
+                }
+            }
+            measuredAutoRows = count;
+        }
+        finally
+        {
+            base.ClearContainerForItemOverride(row);
+            VisualChildren.Remove(row);
+            LogicalChildren.Remove(row);
+        }
     }
 
     internal void InvalidateColumnMeasure()
@@ -125,7 +205,8 @@ internal sealed class AlderTableView : TableView
 
     internal void ResetAutoCellWidths()
     {
-        if (autoCellWidths.Count == 0) return;
+        measuredAutoRows = 0;
+        if (autoCellWidths.Count == 0 && OwnerTable is not AlderDataGrid) return;
         autoCellWidths.Clear();
         ColumnHeaders?.InvalidateMeasure();
     }
@@ -193,6 +274,11 @@ internal sealed class AlderTableView : TableView
             RefreshRealizedRows();
         if (change.Property == ShowColumnHeadersProperty && Scroll is ScrollViewer scroll)
             scroll.Classes.Set("without-column-headers", !ShowColumnHeaders);
+        if (OwnerTable is AlderDataGrid && (change.Property == VariantProperty || change.Property == ItemContainerThemeProperty ||
+            change.Property == FontFamilyProperty || change.Property == FontSizeProperty || change.Property == FontWeightProperty ||
+            change.Property == FontStyleProperty || change.Property == FontStretchProperty || change.Property == FontFeaturesProperty ||
+            change.Property == FlowDirectionProperty || change.Property == UseLayoutRoundingProperty))
+            ResetAutoCellWidths();
     }
 }
 

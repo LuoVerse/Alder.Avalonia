@@ -67,7 +67,7 @@ public sealed class GalleryWindowViewModel : GalleryViewModel
         }
     }
 
-    private void ApplyLanguage(GalleryLanguage language)
+    internal void ApplyLanguage(GalleryLanguage language)
     {
         if (Application.Current is not App app || language == Language) return;
         app.Localization.Apply(language, app.Resources);
@@ -81,6 +81,7 @@ public sealed class GalleryWindowViewModel : GalleryViewModel
         new("NavGroupActionsAndMenus",
             ("Button", "GalleryNavButtonIcon"),
             ("ToggleButton", "GalleryNavToggleIcon"),
+            ("ToggleSplitButton", "GalleryNavToggleIcon"),
             ("Toolbar", "GalleryNavNavbarIcon"),
             ("ActionBar", "GalleryNavNavbarIcon"),
             ("ExpandableActionBar", "GalleryNavNavbarIcon"),
@@ -93,6 +94,7 @@ public sealed class GalleryWindowViewModel : GalleryViewModel
             ("EmojiReactionButton", "AlderIconHeartFill")),
         new("NavGroupInputAndEditing",
             ("Input", "GalleryNavInputIcon"),
+            ("MaskedTextBox", "GalleryNavInputIcon"),
             ("TextField", "GalleryNavInputIcon"),
             ("Fieldset", "GalleryNavCardIcon"),
             ("Form", "GalleryNavInputIcon"),
@@ -143,6 +145,7 @@ public sealed class GalleryWindowViewModel : GalleryViewModel
             ("Separator", "GalleryNavSeparatorIcon"),
             ("Resizable", "GalleryNavSeparatorIcon"),
             ("ScrollShadow", "AlderIconChevronsExpandVertical"),
+            ("RefreshContainer", "AlderIconChevronsExpandVertical"),
             ("TransitioningContent", "AlderIconCopy")),
         new("NavGroupOverlaysAndDialogs",
             ("Dialog", "GalleryNavDialogIcon"),

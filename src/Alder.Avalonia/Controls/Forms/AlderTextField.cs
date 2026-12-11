@@ -9,6 +9,12 @@ namespace Alder.Avalonia.Controls;
 /// <summary>A text editor with a label, supporting description, and inline validation.</summary>
 public sealed class AlderTextField : TemplatedControl
 {
+    /// <summary>Identifies the <see cref="Shape"/> property.</summary>
+    public static readonly StyledProperty<ButtonShape> ShapeProperty = AlderButton.ShapeProperty.AddOwner<AlderTextField>();
+
+    /// <summary>The corner preset of the field editor.</summary>
+    public ButtonShape Shape { get => GetValue(ShapeProperty); set => SetValue(ShapeProperty, value); }
+
     /// <summary>Identifies the two-way, validation-enabled <see cref="Text"/> property.</summary>
     public static readonly StyledProperty<string?> TextProperty = AvaloniaProperty.Register<AlderTextField, string?>(
         nameof(Text), defaultBindingMode: BindingMode.TwoWay, enableDataValidation: true);

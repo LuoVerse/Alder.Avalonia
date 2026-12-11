@@ -78,7 +78,7 @@ public sealed class TablePagingInteractions(ITestOutputHelper output)
             var viewport = scroll.GetVisualDescendants().OfType<Border>().Single(part => part.Name == "RowsSurface");
             Assert.Equal(rowCount, table.VisibleRowCount);
             Assert.Null(view.ContainerFromIndex(rowCount - 1));
-            double initialWidth = table.Columns[autoIndexes[^1]].ActualWidth;
+            double[] initialWidths = autoIndexes.Select(index => table.Columns[index].ActualWidth).ToArray();
             var wheelPoint = viewport.TranslatePoint(new Point(270, 120), window)!.Value;
             window.MouseMove(wheelPoint);
 
@@ -126,7 +126,10 @@ public sealed class TablePagingInteractions(ITestOutputHelper output)
             }
             ExerciseThumb(Orientation.Horizontal);
             ExerciseThumb(Orientation.Vertical);
-            Assert.True(table.Columns[autoIndexes[^1]].ActualWidth > initialWidth + 50);
+            if (dataGrid)
+                Assert.Equal(initialWidths, autoIndexes.Select(index => table.Columns[index].ActualWidth));
+            else
+                Assert.True(table.Columns[autoIndexes[^1]].ActualWidth > initialWidths[^1] + 50);
             output.WriteLine($"{table.GetType().Name}, {window.RequestedThemeVariant.Key}, {scale}×: " +
                              $"{cellChecks} full Auto cell inspections, at most {maxRealized} realized rows. " +
                              $"Wheel {Timing(wheelSamples)}. Horizontal scrollbar jumps {Timing(horizontalSamples)}. " +

@@ -267,11 +267,14 @@ public partial class AlderTable : TemplatedControl
         {
             UpdateSortIndicators();
             RebuildRows();
+            if (this is AlderDataGrid && change.Property == ChildrenSelectorProperty)
+                (view as AlderTableView)?.ResetAutoCellWidths();
         }
         else if (change.Property == RowHeightProperty && view is AlderTableView tableView)
         {
             tableView.UpdateRowPanel();
             tableView.RefreshRealizedRows(clearRowHeight: this is not AlderDataGrid && double.IsNaN(RowHeight));
+            if (this is AlderDataGrid) tableView.ResetAutoCellWidths();
         }
         else if (change.Property == SelectedKeysProperty)
         {
@@ -290,6 +293,7 @@ public partial class AlderTable : TemplatedControl
         else if (change.Property == TreeColumnKeyProperty)
         {
             RowsChanged?.Invoke(this, EventArgs.Empty);
+            if (this is AlderDataGrid) (view as AlderTableView)?.ResetAutoCellWidths();
         }
         else if (change.Property == HasMoreItemsProperty || change.Property == LoadMoreCommandProperty || change.Property == IsLoadingProperty)
         {
@@ -300,8 +304,7 @@ public partial class AlderTable : TemplatedControl
 
     private protected void RebuildColumns()
     {
-        if (view is AlderTableView native)
-            foreach (var column in observedColumns) native.ResetAutoCellWidth(column);
+        (view as AlderTableView)?.ResetAutoCellWidths();
         foreach (var column in observedColumns) column.PropertyChanged -= OnColumnChanged;
         observedColumns.Clear();
         if (view is null) return;
@@ -341,7 +344,10 @@ public partial class AlderTable : TemplatedControl
         OnColumnUpdated(change);
         if (sender is AlderTableColumn column && view is AlderTableView native &&
             (change.Property == TableViewColumn.BindingProperty || change.Property == TableViewColumn.CellTemplateProperty ||
-             change.Property == TableViewColumn.CellThemeProperty || change.Property == TableViewColumn.WidthProperty))
+             change.Property == TableViewColumn.CellThemeProperty || change.Property == TableViewColumn.WidthProperty ||
+             this is AlderDataGrid && (change.Property == TableViewColumn.IsVisibleProperty ||
+                 change.Property == TableViewColumn.MinWidthProperty || change.Property == TableViewColumn.MaxWidthProperty ||
+                 change.Property == TableViewColumn.HorizontalContentAlignmentProperty)))
             native.ResetAutoCellWidth(column);
         if (change.Property == AlderTableColumn.KeyProperty || change.Property == AlderTableColumn.SortComparisonProperty)
         {
@@ -422,11 +428,9 @@ public partial class AlderTable : TemplatedControl
         if (oldEnd == start && newEnd == start) return;
         OnVisibleRowsChanging(output);
         if (oldEnd > start)
-        {
-            (view as AlderTableView)?.ResetAutoCellWidths();
             visibleItems.RemoveRange(start, oldEnd - start);
-        }
         if (newEnd > start) visibleItems.InsertRange(start, output.GetRange(start, newEnd - start));
+        (view as AlderTableView)?.OnAutoRowsChanged(removed: oldEnd > start, appended: start == oldEnd && newEnd == output.Count);
     }
 
     private protected virtual void OnVisibleRowsChanging(IReadOnlyList<object> nextRows) { }
@@ -532,6 +536,7 @@ public partial class AlderTable : TemplatedControl
         applyingSelection = true;
         try { visibleItems.AddRange(added); }
         finally { applyingSelection = false; }
+        if (added.Count > 0) (view as AlderTableView)?.OnAutoRowsChanged(removed: false, appended: true);
         VisibleRowCount = visibleItems.Count;
         (view as AlderTableView)?.UpdateRowPanel();
         PseudoClasses.Set(":empty", VisibleRowCount == 0);

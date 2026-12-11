@@ -37,6 +37,7 @@ Find a control by class or Gallery example. References include usage from the sc
 | `AlderRadialMenuItem` | [Reference / 参考](generated/alder-radial-menu-item.api.md) | Radial Menu / 放射菜单 |
 | `AlderToggleButton` | [Reference / 参考](generated/alder-toggle-button.api.md) | ToggleButton |
 | `AlderToggleButtonGroup` | [Reference / 参考](generated/alder-toggle-button-group.api.md) | ToggleButton |
+| `AlderToggleSplitButton` | [Reference / 参考](generated/alder-toggle-split-button.api.md) | ToggleSplitButton |
 | `AlderToolbar` | [Reference / 参考](generated/alder-toolbar.api.md) | Toolbar |
 | `ButtonFeedback` | [Reference / 参考](generated/button-feedback.api.md) | Button |
 | `ButtonSpinner` | [Reference / 参考](generated/button-spinner.api.md) | Button |
@@ -70,6 +71,7 @@ Find a control by class or Gallery example. References include usage from the sc
 | `AlderInputOtp` | [Reference / 参考](generated/alder-input-otp.api.md) | InputOtp |
 | `AlderInputSpinner` | [Reference / 参考](generated/alder-input-spinner.api.md) | NumberStepper |
 | `AlderLabel` | [Reference / 参考](generated/alder-label.api.md) | Field messages |
+| `AlderMaskedTextBox` | [Reference / 参考](generated/alder-masked-text-box.api.md) | MaskedTextBox |
 | `AlderNumberField` | [Reference / 参考](generated/alder-number-field.api.md) | NumberField |
 | `AlderNumberStepper` | [Reference / 参考](generated/alder-number-stepper.api.md) | NumberStepper |
 | `AlderRangeCalendar` | [Reference / 参考](generated/alder-range-calendar.api.md) | RangeCalendar |
@@ -176,6 +178,7 @@ Find a control by class or Gallery example. References include usage from the sc
 | `AlderItemCard` | [Reference / 参考](generated/alder-item-card.api.md) | ItemCard |
 | `AlderItemCardGroup` | [Reference / 参考](generated/alder-item-card-group.api.md) | ItemCard |
 | `AlderMotion` | [Reference / 参考](generated/alder-motion.api.md) | Six transition examples / 六种过渡示例 |
+| `AlderRefreshContainer` | [Reference / 参考](generated/alder-refresh-container.api.md) | RefreshContainer |
 | `AlderResizable` | [Reference / 参考](generated/alder-resizable.api.md) | Resizable |
 | `AlderResizableHandle` | [Reference / 参考](generated/alder-resizable-handle.api.md) | Resizable |
 | `AlderResizableIndicator` | [Reference / 参考](generated/alder-resizable-indicator.api.md) | Resizable |
@@ -391,4 +394,5 @@ Find a control by class or Gallery example. References include usage from the sc
 | Type / 类型 | API | Gallery examples / Gallery 示例 |
 | --- | --- | --- |
 | `AlderDataGridFilterOption` | [Reference / 参考](generated/alder-data-grid-filter-option.api.md) | — |
+| `AlderRefreshRequestedEventArgs` | [Reference / 参考](generated/alder-refresh-requested-event-args.api.md) | — |
 | `TagColor` | [Reference / 参考](generated/tag-color.api.md) | — |

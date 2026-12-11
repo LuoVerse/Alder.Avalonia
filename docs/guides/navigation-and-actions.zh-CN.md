@@ -4,13 +4,15 @@
 
 ## AppLayout 与 Sidebar
 
+Gallery 在窄窗口中也会从顶部打开 Sidebar 和 AppLayout 示例页。
+
 用 `AlderAppLayout` 放置 `Sidebar`、`Navbar`、`Toolbar`、`Content`、`Aside` 和 `Footer`。侧栏通过 `AlderSidebarGroup`、`AlderSidebarMenu` 组织项目，可以用 `IsSearchEnabled` 启用统一搜索。把 `AlderSidebar.SelectedItem` 绑定到导航模型，收到选择后根据项目的路由打开内容。
 
-当前主题中，侧栏展开时有标题的 `AlderSidebarGroup` 将内容向内缩进 8 DIP，收起为图标栏时菜单图标居中。每级子菜单再缩进 16 DIP。`AlderSidebarMenu.GuideLines` 默认为 `Hidden`。设置 `GuideLines="Always"` 可显示竖向引导线，设置 `GuideLines="Hover"` 可在悬停时显示。[Sidebar Group API](../components/generated/alder-sidebar-group.api.md) · [Sidebar Menu API](../components/generated/alder-sidebar-menu.api.md)
+当前主题中，侧栏展开时有标题的 `AlderSidebarGroup` 将内容向内缩进 8 DIP，收起为图标栏时，菜单行和行内图标都居中，开启折叠动画时也适用。每级子菜单再缩进 16 DIP。`AlderSidebarMenu.GuideLines` 默认为 `Hidden`。设置 `GuideLines="Always"` 可显示竖向引导线，设置 `GuideLines="Hover"` 可在悬停时显示。[Sidebar Group API](../components/generated/alder-sidebar-group.api.md) · [Sidebar Menu API](../components/generated/alder-sidebar-menu.api.md)
 
 使用 `SidebarCollapse="Icon"` 时，点击折叠栏中带子项的图标会在旁边打开菜单。侧栏位于左边时，菜单从图标右侧弹出。选中子项会更新同一个选中项，侧栏保持折叠。聚焦带子项的图标后可按 `Enter` 打开菜单，按 `Esc` 关闭。侧栏展开时，子项在原处展开，下方菜单随之让位。
 
-切换选中项时，底色沿滚动区滑过菜单行和分组间隔。启用减少动效后，指示器直接定位到选中行。
+切换选中项时，底色沿滚动区滑过菜单行和分组间隔。未选中行的悬停反馈使用固定的中性色，只改变透明度。启用减少动效后，悬停底色立即切换，指示器直接定位到选中行。
 
 保存路由键和独立的侧栏偏好，例如用户在桌面端选择的打开状态。恢复时先加载可用路由，再查找原路由对应的项。失效路由回到应用设定的默认页面。移动端侧栏的临时展开状态可随紧凑布局重新决定。[AppLayout 示例](../../samples/Alder.Avalonia.Gallery/Views/AppLayoutExample.axaml) · [Sidebar 示例](../../samples/Alder.Avalonia.Gallery/Views/SidebarExample.axaml) · [导航绑定 ViewModel](../../samples/Alder.Avalonia.Gallery/ViewModels/NavigationBindingViewModel.cs)
 
@@ -90,6 +92,16 @@ Gallery 为六种动效各提供独立的 Preview、AXAML 和 C#。在每个示�
 
 保存尺寸时同时记录数值与单位，如 `240` DIP 或 `1` 星号。恢复时重建 `GridLength`，用保存的开关状态初始化 `IsCollapsed`。首次打开可留空 `Size` 以使用 `DefaultSize`。需要记住折叠之前的尺寸时，业务层可单独记录上一次展开尺寸。[布局示例](../../samples/Alder.Avalonia.Gallery/Views/ResizableExample.axaml) · [拖动绑定 ViewModel](../../samples/Alder.Avalonia.Gallery/ViewModels/ResizableViewModel.cs)
 
+## 下拉刷新
+
+将 `AlderRefreshContainer` 放进高度有限的区域。它会复用直接传入的滚动容器，以及列表、树和 Alder 表格的视口。自定义内容已有滚动容器时设置 `UseContentScrollViewer`，其余内容由默认模板的 `AlderScrollViewer` 滚动。
+
+从列表顶部下拉，达到 `PullThreshold` 后松手刷新，默认阈值为 64 DIP。静止时内容贴着视口顶部。下拉让出空间时提示逐渐淡入，达到阈值时箭头转向，继续下拉会逐渐增加阻力。等待异步刷新时，状态文字旁的图标持续转动。刷新完成或取消后，提示随内容淡出，内容在 240 毫秒内回位。动画只改变视觉位置，滚动偏移和行布局保持不变。设置 `IsMouseEnabled` 可用鼠标拖拉，桌面按钮也可调用 `RequestRefresh()`，滚动到任意位置都能刷新。
+
+在 `RefreshRequested` 中先调用 `e.GetDeferral()` 再等待异步操作，在 `finally` 中完成延迟。使用 `e.CancellationToken` 在控件卸载时取消加载，并在 ViewModel 中处理加载失败。刷新期间重复发起请求会返回 false。可绑定 `IsRefreshing` 禁用其他刷新入口。减少动效时，内容仍跟随下拉，松手和刷新结束时直接到达目标位置，刷新中的图标采用静态样式。
+
+[Gallery 示例](../../samples/Alder.Avalonia.Gallery/Views/RefreshContainerExample.axaml) · [组件 API](../components/generated/alder-refresh-container.api.md)
+
 ## Command Palette
 
 给 `AlderCommand.Groups` 提供 `AlderCommandGroup`。每一项用 `Label`、`Keywords` 和 `Command` 描述执行内容，或者用嵌套的 `Groups` 建立下一级菜单。可以用 `ShowAsync(owner)` 打开浮层。
@@ -153,11 +165,17 @@ static async Task<bool> ConfirmAsync(Control owner)
 | Emoji Picker | 绑定 `SelectedEmoji`，用 `RecentEmojis` 提供最近选择的可写列表。保存 Emoji 字符串，重新打开时填充该列表。[示例](../../samples/Alder.Avalonia.Gallery/Views/EmojiPickerExample.axaml) |
 | Toast、Tooltip、Hover Card | Toast 由操作结果触发，Tooltip 与 Hover Card 从当前元素及其数据生成提示内容。[Toast](../../samples/Alder.Avalonia.Gallery/Views/ToastExample.axaml) · [Tooltip](../../samples/Alder.Avalonia.Gallery/Views/ToolTipExample.axaml) · [Hover Card](../../samples/Alder.Avalonia.Gallery/Views/HoverCardExample.axaml) |
 
+### 菜单指针反馈
+
+默认的 `AlderDropdownFlyout`、`AlderMenuFlyout` 和 `AlderContextMenu` 会在指针于菜单项边缘轻微移动时保留高亮，进入下一项后再切换。使用键盘时，高亮随菜单焦点变化。Dropdown 从首个合成帧起就在最终尺寸和位置淡入，减少动效时立即显示或隐藏。
+
 ## 按钮
 
 用 `Command` 和 `CommandParameter` 绑定操作，通过 `IsPending` 绑定进行中的请求。按钮默认使用 `Primary` 样式和横排布局。横排 Medium 最小高度为 36 DIP，Small 为 32 DIP。设置 `Shape="Capsule"`、`Shape="Rounded"` 或 `Shape="SmallRadius"`，分别使用 24、12、6 DIP 圆角。也可以直接设置 `CornerRadius` 自定义圆角。
 
-选择 `Variant="Soft"` 或 `Variant="Solid"` 后，用 `Color` 选取 Neutral、Success、Info、Warning 或 Error，默认为 Neutral。主题提供深浅配色下的默认、悬停、按下和中性禁用色，并显示键盘焦点环。Primary 和 Danger 沿用原有的 Alder 色彩资源。
+按钮和输入框需要用同一档圆角时，将 `Shape` 设为 `Capsule`（24 DIP）、`Rounded`（12 DIP）或 `SmallRadius`（6 DIP）。AlderButton、ToggleButton、Toggle Split Button 和 ButtonGroup 可直接使用。按钮组把档位传给组内按钮，拼接时只有外侧边角使用圆角。复选卡片和单选卡片可在各自的项上设置档位。直接给按钮设置 `CornerRadius` 时优先使用该值。[输入控件圆角档位](forms.zh-CN.md#输入控件圆角档位)
+
+选择 `Variant="Soft"` 或 `Variant="Solid"` 后，用 `Color` 选取 Neutral、Success、Info、Warning 或 Error，默认为 Neutral。主题提供深浅配色下的默认、悬停、按下和中性禁用色，并显示键盘焦点环。Primary 默认使用 `AlderAccent`（#0485F7），悬停、按下及键盘聚焦时使用 `AlderAccentHover`（#3592F9）。默认文字色 `AlderOnAccent`（#FCFCFC）和两种底色与 HeroUI Web 的默认 Primary 配色一致。Danger 使用 Alder 的危险操作配色。标准横向按钮使用 2 DIP 蓝色键盘焦点环，距离按钮 2 DIP。拼接按钮在分段内部绘制焦点环。Outline 在各交互状态下使用 1 DIP 边框。标准 Tertiary 和 Ghost 使用 `AlderMuted`。
 
 纯图标 Ghost 按钮可通过 `IsIconOnly="True"` 或 `Classes="icon"` 启用，并用 `Color` 设置图标颜色。Neutral 和禁用态用 Ghost 的默认前景色。按钮静止时透明，交互时使用原有的中性底色。自带显式前景色的图标控件会保留其颜色。
 
@@ -176,6 +194,14 @@ static async Task<bool> ConfirmAsync(Control owner)
 ```
 
 [按钮 API](../components/generated/alder-button.api.md) · [Gallery 示例](../components/examples/button.md)
+
+## 分裂切换按钮
+
+`AlderToggleSplitButton` 将开关按钮与菜单箭头组合在一起。双向绑定 `IsChecked`，在主按钮上使用 `Command`，并将 `AlderMenuFlyout` 赋给 `Flyout`。菜单默认与整组按钮的起始边对齐，底部空间不足时翻到上方。显式配置的弹出方向也使用整组按钮作锚点。打开或关闭菜单会保留主按钮的状态。菜单项可在应用预设时主动设置开关状态。
+
+用 `MenuButtonName` 指定有上下文的无障碍名称。两段可各自获得焦点。箭头获焦后按向下键，或在控件内按 Alt+↓，即可打开菜单。按 Esc 关闭。Small、Medium 和 Large 的图标分别为 12、14 和 16 DIP，箭头点击区仍为标准的 32、36 和 40 DIP。浅色和深色共用尺寸，主按钮使用主题内的选中颜色。
+
+[Gallery 示例](../../samples/Alder.Avalonia.Gallery/Views/ToggleSplitButtonExample.axaml) · [组件 API](../components/generated/alder-toggle-split-button.api.md)
 
 ## 放射菜单
 
@@ -199,6 +225,8 @@ static async Task<bool> ConfirmAsync(Control owner)
 
 ## Action Bar、Expandable Action Bar 与 Overflow Actions
 
+Expandable Action Bar 由鼠标悬停触发展开时，会保留最初进入的操作的高亮和点击归属。鼠标移动到另一项后，高亮和点击目标随之切换。
+
 - `AlderActionBar` 适用于选中行后的批量操作。由业务选中项决定 `IsOpen` 和操作可用性，`Prefix` 可以显示选中数量。恢复后根据加载的选择键重新计算操作状态。[示例](../../samples/Alder.Avalonia.Gallery/Views/ActionBarExample.axaml) · [操作 ViewModel](../../samples/Alder.Avalonia.Gallery/ViewModels/ActionBarViewModel.cs)
-- `AlderExpandableActionBar` 适用于常驻图标工具栏。用 `AlderExpandableActionBarItem.Command` 执行动作，`IconMotion` 设置图标效果。需要记住选中工具时，保存应用的工具 ID，再映射到 `SelectedIndex`。展开由悬停、聚焦或应用设置驱动。[示例](../../samples/Alder.Avalonia.Gallery/Views/ExpandableActionBarExample.axaml) · [ViewModel](../../samples/Alder.Avalonia.Gallery/ViewModels/ExpandableActionBarViewModel.cs)
+- `AlderExpandableActionBar` 适用于常驻图标工具栏。用 `AlderExpandableActionBarItem.Command` 执行动作，`IconMotion` 设置图标效果。需要记住选中工具时，保存应用的工具 ID，再映射到 `SelectedIndex`。指针移入、首次在工具栏内移动、键盘聚焦或应用设置可展开工具栏。[示例](../../samples/Alder.Avalonia.Gallery/Views/ExpandableActionBarExample.axaml) · [ViewModel](../../samples/Alder.Avalonia.Gallery/ViewModels/ExpandableActionBarViewModel.cs)
 - `AlderOverflowActions` 把主要操作放入 `PrimaryActions`，将次要操作放入 `OverflowActions`。每一项是可绑定命令的 `AlderOverflowAction`，`CollapseOnAction` 控制执行后是否收起。应用可按权限和数据上下文重建操作列表。[示例](../../samples/Alder.Avalonia.Gallery/Views/OverflowActionsExample.axaml) · [ViewModel](../../samples/Alder.Avalonia.Gallery/ViewModels/OverflowActionsViewModel.cs)

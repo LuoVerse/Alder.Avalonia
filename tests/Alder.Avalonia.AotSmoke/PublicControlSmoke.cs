@@ -1,13 +1,17 @@
+using System.Diagnostics;
 using Alder.Avalonia.Controls;
 using Alder.Avalonia.Themes;
 using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Controls.Primitives;
 using Avalonia.Headless;
+using Avalonia.Input;
 using Avalonia.Layout;
+using Avalonia.Media.Imaging;
 using Avalonia.Styling;
 using Avalonia.Threading;
 using Avalonia.VisualTree;
+using SkiaSharp;
 
 namespace Alder.Avalonia.AotSmoke;
 
@@ -59,6 +63,10 @@ internal static class PublicControlSmoke
                 WithWindow(host, () =>
                 {
                     VerifyFrame(host);
+                    if (child is AlderToggleSplitButton split)
+                        VerifyToggleSplitMenu(host, split);
+                    if (child is AlderRefreshContainer refresh)
+                        VerifyRefreshSpinner(host, refresh);
                     // These parts paint through Render and have no control template.
                     if (child is TemplatedControl { Template: null } and not (AlderColorSwatch or AlderMentionHighlights))
                         throw new InvalidOperationException("The control did not get an Alder template.");
@@ -79,6 +87,99 @@ internal static class PublicControlSmoke
                 break;
             default:
                 throw new InvalidOperationException($"Unexpected type: {instance.GetType().Name}.");
+        }
+    }
+
+    private static void VerifyRefreshSpinner(Window host, AlderRefreshContainer refresh)
+    {
+        RefreshCompletionDeferral? completion = null;
+        refresh.RefreshRequested += (_, e) => completion = e.GetDeferral();
+        if (!refresh.RequestRefresh() || completion is null)
+            throw new InvalidOperationException("The refresh did not wait for its deferral.");
+
+        try
+        {
+            // Keep the spinner at a fixed screen position so pixel changes reflect its rotation.
+            AlderMotion.SetReduced(host, false);
+            Pump(host);
+            var spinner = refresh.GetVisualDescendants().OfType<Alder.Avalonia.Controls.ButtonSpinner>().Single();
+            var start = spinner.TranslatePoint(default, host)!.Value;
+            var scale = host.RenderScaling;
+            var rect = PixelRect.FromRect(new Rect(start, spinner.Bounds.Size), scale);
+            var firstFrame = SpinnerPixels();
+            var timer = Stopwatch.StartNew();
+            while (firstFrame.SequenceEqual(SpinnerPixels()))
+            {
+                if (timer.Elapsed >= TimeSpan.FromSeconds(1))
+                    throw new InvalidOperationException("The refresh spinner rendered a stationary frame.");
+                Thread.Sleep(16);
+                Pump(host);
+            }
+
+            SKColor[] SpinnerPixels()
+            {
+                using var frame = host.CaptureRenderedFrame() ?? throw new InvalidOperationException("Missing refresh frame.");
+                using var png = new MemoryStream();
+                frame.Save(png, PngBitmapEncoderOptions.Default);
+                png.Position = 0;
+                using var bitmap = SKBitmap.Decode(png);
+                return Enumerable.Range(rect.Y, rect.Height).SelectMany(y =>
+                    Enumerable.Range(rect.X, rect.Width).Select(x => bitmap.GetPixel(x, y))).ToArray();
+            }
+        }
+        finally { completion.Complete(); }
+    }
+
+    private static void VerifyToggleSplitMenu(Window host, AlderToggleSplitButton split)
+    {
+        split.VerticalAlignment = VerticalAlignment.Top;
+        split.Margin = new Thickness(48, 28, 0, 8);
+        Pump(host);
+        var primary = split.GetVisualDescendants().OfType<AlderToggleButton>().Single();
+        var trigger = split.GetVisualDescendants().OfType<AlderButton>().Single(button => button.Name == "PART_MenuButton");
+        Click(primary);
+        if (split.IsChecked || split.Flyout?.IsOpen == true)
+            throw new InvalidOperationException("The primary click did not toggle independently.");
+
+        Click(trigger);
+        if (split.IsChecked || split.Flyout?.IsOpen != true)
+            throw new InvalidOperationException("The arrow did not open the menu independently.");
+
+        var menu = (AlderMenuFlyout)split.Flyout!;
+        VerifyFrame(host);
+        var surface = menu.Popup.Child!.GetVisualDescendants().OfType<Border>().Single(border => border.Name == "Surface");
+        var anchor = split.TranslatePoint(new Point(0, split.Bounds.Height), host)!.Value;
+        var menuStart = surface.TranslatePoint(default, host)!.Value;
+        if (Math.Abs(menuStart.X - anchor.X) > 1 || Math.Abs(menuStart.Y - anchor.Y - 6) > 1)
+            throw new InvalidOperationException($"Menu should align with the whole split button: {menuStart}, anchor {anchor}.");
+        Dismiss();
+
+        split.VerticalAlignment = VerticalAlignment.Bottom;
+        Pump(host);
+        Click(trigger);
+        VerifyFrame(host);
+        var popupBottom = surface.TranslatePoint(new Point(0, surface.Bounds.Height), host)!.Value;
+        var triggerTop = trigger.TranslatePoint(default, host)!.Value;
+        if (popupBottom.Y > triggerTop.Y - 5)
+            throw new InvalidOperationException($"Menu should flip above the split button: bottom {popupBottom}, trigger {triggerTop}.");
+        Dismiss();
+
+        void Dismiss()
+        {
+            host.KeyPressQwerty(PhysicalKey.Escape, RawInputModifiers.None);
+            host.KeyReleaseQwerty(PhysicalKey.Escape, RawInputModifiers.None);
+            if (menu.IsOpen || !trigger.IsFocused)
+                throw new InvalidOperationException("Dismissing the split menu did not restore focus to its trigger.");
+        }
+
+        void Click(Control control)
+        {
+            var point = control.TranslatePoint(new Point(control.Bounds.Width / 2, control.Bounds.Height / 2), host)
+                ?? throw new InvalidOperationException("The split button is not attached.");
+            host.MouseMove(point);
+            host.MouseDown(point, MouseButton.Left);
+            host.MouseUp(point, MouseButton.Left);
+            Pump(host);
         }
     }
 

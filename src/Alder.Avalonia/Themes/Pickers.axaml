@@ -19,11 +19,15 @@
     <Setter Property="FocusAdorner" Value="{x:Null}" />
     <Setter Property="Template">
       <ControlTemplate>
-        <Border Name="PickerButtonSurface" Background="{TemplateBinding Background}" CornerRadius="{TemplateBinding CornerRadius}">
-          <ContentPresenter Name="PART_ContentPresenter" Content="{TemplateBinding Content}"
-                            HorizontalContentAlignment="{TemplateBinding HorizontalContentAlignment}"
-                            VerticalContentAlignment="{TemplateBinding VerticalContentAlignment}" />
-        </Border>
+        <Panel ClipToBounds="False">
+          <Border Name="PickerButtonSurface" Background="{TemplateBinding Background}" CornerRadius="{TemplateBinding CornerRadius}">
+            <ContentPresenter Name="PART_ContentPresenter" Content="{TemplateBinding Content}"
+                              HorizontalContentAlignment="{TemplateBinding HorizontalContentAlignment}"
+                              VerticalContentAlignment="{TemplateBinding VerticalContentAlignment}" />
+          </Border>
+          <alder:InputFocusRing Name="TriggerFocusRing" CornerRadius="{TemplateBinding CornerRadius}" Outset="2"
+                               ClipToBounds="False" IsHitTestVisible="False" IsVisible="False" />
+        </Panel>
       </ControlTemplate>
     </Setter>
   </ControlTheme>
@@ -31,6 +35,23 @@
   <ControlTheme x:Key="AlderSelectTriggerTheme" TargetType="Button" BasedOn="{StaticResource AlderPickerButtonTheme}">
     <Style Selector="^:focus-visible:not(:disabled) /template/ Border#PickerButtonSurface">
       <Setter Property="Background" Value="{DynamicResource AlderNeutralHover}" />
+    </Style>
+  </ControlTheme>
+
+  <ControlTheme x:Key="AlderOffsetPickerTriggerTheme" TargetType="Button" BasedOn="{StaticResource AlderSelectTriggerTheme}">
+    <Setter Property="ClipToBounds" Value="False" />
+    <Style Selector="^:focus-visible:not(:disabled) /template/ alder|InputFocusRing#TriggerFocusRing">
+      <Setter Property="IsVisible" Value="True" />
+      <Setter Property="BoxShadow" Value="{DynamicResource AlderFocusShadow}" />
+    </Style>
+  </ControlTheme>
+
+  <ControlTheme x:Key="AlderFieldPickerTriggerTheme" TargetType="Button" BasedOn="{StaticResource AlderOffsetPickerTriggerTheme}">
+    <Style Selector="^:focus-visible:not(:disabled) /template/ Border#PickerButtonSurface">
+      <Setter Property="Background" Value="Transparent" />
+    </Style>
+    <Style Selector="^:focus-visible:not(:disabled) /template/ alder|InputFocusRing#TriggerFocusRing">
+      <Setter Property="OffsetBrush" Value="{DynamicResource AlderAppLayoutBackground}" />
     </Style>
   </ControlTheme>
 
@@ -153,6 +174,45 @@
     <Style Selector="^[(alder|AlderMotion.Reduced)=True]"><Setter Property="Transitions" Value="{x:Null}" /></Style>
   </ControlTheme>
 
+  <DataTemplate x:Key="AlderPickerRowContentTemplate" x:DataType="alder:PickerRow">
+    <Panel>
+      <alder:AlderTextBlock IsVisible="{CompiledBinding IsHeader}" Text="{CompiledBinding Text}" FontSize="12"
+                 Foreground="{DynamicResource AlderMuted}" FontWeight="Medium" LineHeight="16" />
+      <Border IsVisible="{CompiledBinding IsSeparator}" Height="1" Background="{DynamicResource AlderSeparator}" />
+      <Grid IsVisible="{CompiledBinding IsOption}" ColumnDefinitions="*,16" ColumnSpacing="8">
+        <alder:AlderContentControl IsVisible="{CompiledBinding HasTemplate}" Content="{CompiledBinding Item}"
+                        ContentTemplate="{CompiledBinding Template}"
+                        HorizontalContentAlignment="Stretch" VerticalContentAlignment="Center" />
+        <Grid IsVisible="{CompiledBinding !HasTemplate}" ColumnDefinitions="Auto,*">
+          <alder:AlderAvatar Width="24" Height="24" CornerRadius="12" Margin="0,0,8,0" Source="{CompiledBinding Image}"
+                        IsVisible="{CompiledBinding Image, Converter={x:Static c:ObjectConverters.IsNotNull}}"
+                        AutomationProperties.AccessibilityView="Raw" />
+          <StackPanel Grid.Column="1" VerticalAlignment="Center">
+            <alder:AlderTextBlock Text="{CompiledBinding Text}" TextWrapping="Wrap" LineHeight="20" />
+            <alder:AlderTextBlock Text="{CompiledBinding Description}" IsVisible="{CompiledBinding Description, Converter={x:Static c:StringConverters.IsNotNullOrEmpty}}"
+                       Foreground="{DynamicResource AlderMuted}" FontSize="12" LineHeight="16" TextWrapping="Wrap" />
+          </StackPanel>
+        </Grid>
+        <Panel Grid.Column="1" IsVisible="{CompiledBinding !UsesListBoxRows}">
+          <alder:AlderPathIcon Width="10" Height="10" Data="{DynamicResource AlderIconCheck}"
+                    Foreground="{DynamicResource AlderMuted}" IsVisible="{CompiledBinding IsCommitted}" />
+        </Panel>
+        <Path Grid.Column="1" Width="10" Height="10" VerticalAlignment="Center" HorizontalAlignment="Center"
+              Data="M1.1,5 L4.43,7.78 L8.88,2.22" Theme="{StaticResource AlderSelectCheckTheme}"
+              IsVisible="{CompiledBinding UsesListBoxRows}" Classes.checked="{CompiledBinding IsCommitted}" Classes.draw="{CompiledBinding AnimateCheck}" />
+      </Grid>
+    </Panel>
+  </DataTemplate>
+
+  <DataTemplate x:Key="AlderSelectTextRowTemplate" x:DataType="alder:PickerRow">
+    <Grid ColumnDefinitions="*,16" ColumnSpacing="8">
+      <alder:AlderTextBlock Text="{CompiledBinding Text}" TextWrapping="Wrap" LineHeight="20" VerticalAlignment="Center" />
+      <Path Grid.Column="1" Width="10" Height="10" VerticalAlignment="Center" HorizontalAlignment="Center"
+            Data="M1.1,5 L4.43,7.78 L8.88,2.22" Theme="{StaticResource AlderSelectCheckTheme}"
+            Classes.checked="{CompiledBinding IsCommitted}" Classes.draw="{CompiledBinding AnimateCheck}" />
+    </Grid>
+  </DataTemplate>
+
   <ControlTheme x:Key="AlderPickerListTheme" TargetType="ListBox">
     <Setter Property="FontSize" Value="14" />
     <Setter Property="Foreground" Value="{DynamicResource AlderInk}" />
@@ -160,37 +220,7 @@
     <Setter Property="KeyboardNavigation.IsTabStop" Value="False" />
     <Setter Property="ItemContainerTheme" Value="{StaticResource AlderPickerRowTheme}" />
     <Setter Property="ItemsPanel"><ItemsPanelTemplate><VirtualizingStackPanel /></ItemsPanelTemplate></Setter>
-    <Setter Property="ItemTemplate">
-      <DataTemplate x:DataType="alder:PickerRow">
-        <Panel>
-          <alder:AlderTextBlock IsVisible="{CompiledBinding IsHeader}" Text="{CompiledBinding Text}" FontSize="12"
-                     Foreground="{DynamicResource AlderMuted}" FontWeight="Medium" LineHeight="16" />
-          <Border IsVisible="{CompiledBinding IsSeparator}" Height="1" Background="{DynamicResource AlderSeparator}" />
-          <Grid IsVisible="{CompiledBinding IsOption}" ColumnDefinitions="*,16" ColumnSpacing="8">
-            <alder:AlderContentControl IsVisible="{CompiledBinding HasTemplate}" Content="{CompiledBinding Item}"
-                            ContentTemplate="{CompiledBinding Template}"
-                            HorizontalContentAlignment="Stretch" VerticalContentAlignment="Center" />
-            <Grid IsVisible="{CompiledBinding !HasTemplate}" ColumnDefinitions="Auto,*">
-              <alder:AlderAvatar Width="24" Height="24" CornerRadius="12" Margin="0,0,8,0" Source="{CompiledBinding Image}"
-                            IsVisible="{CompiledBinding Image, Converter={x:Static c:ObjectConverters.IsNotNull}}"
-                            AutomationProperties.AccessibilityView="Raw" />
-              <StackPanel Grid.Column="1" VerticalAlignment="Center">
-                <alder:AlderTextBlock Text="{CompiledBinding Text}" TextWrapping="Wrap" LineHeight="20" />
-                <alder:AlderTextBlock Text="{CompiledBinding Description}" IsVisible="{CompiledBinding Description, Converter={x:Static c:StringConverters.IsNotNullOrEmpty}}"
-                           Foreground="{DynamicResource AlderMuted}" FontSize="12" LineHeight="16" TextWrapping="Wrap" />
-              </StackPanel>
-            </Grid>
-            <Panel Grid.Column="1" IsVisible="{CompiledBinding !UsesListBoxRows}">
-              <alder:AlderPathIcon Width="10" Height="10" Data="{DynamicResource AlderIconCheck}"
-                        Foreground="{DynamicResource AlderMuted}" IsVisible="{CompiledBinding IsCommitted}" />
-            </Panel>
-            <Path Grid.Column="1" Width="10" Height="10" VerticalAlignment="Center" HorizontalAlignment="Center"
-                  Data="M1.1,5 L4.43,7.78 L8.88,2.22" Theme="{StaticResource AlderSelectCheckTheme}"
-                  IsVisible="{CompiledBinding UsesListBoxRows}" Classes.checked="{CompiledBinding IsCommitted}" Classes.draw="{CompiledBinding AnimateCheck}" />
-          </Grid>
-        </Panel>
-      </DataTemplate>
-    </Setter>
+    <Setter Property="ItemTemplate" Value="{StaticResource AlderPickerRowContentTemplate}" />
     <Setter Property="Template">
       <ControlTemplate>
         <alder:AlderScrollViewer Name="PART_PickerScroll" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled"
@@ -270,7 +300,8 @@
                  Content="{TemplateBinding Label}" IsVisible="{CompiledBinding #PickerLabel.Content, Converter={x:Static c:ObjectConverters.IsNotNull}}" />
           <Panel Name="PART_Field" ClipToBounds="False">
             <Panel Name="SelectField" ClipToBounds="False">
-              <Border Name="FieldFill" CornerRadius="{TemplateBinding CornerRadius}" Background="{TemplateBinding Background}" />
+              <Border Name="FieldFill" CornerRadius="{TemplateBinding CornerRadius}" Background="{TemplateBinding Background}"
+                      Classes.trigger-hover="{CompiledBinding #PART_Trigger.IsPointerOver}" />
               <alder:AlderButton Name="PART_Trigger" Theme="{StaticResource AlderPickerButtonTheme}" HorizontalAlignment="Stretch"
                       HorizontalContentAlignment="Stretch" VerticalContentAlignment="Center"
                       AutomationProperties.LabeledBy="{CompiledBinding #PickerLabel}" Height="36" CornerRadius="{TemplateBinding CornerRadius}">
@@ -294,9 +325,11 @@
                             Foreground="{DynamicResource AlderMuted}" />
                 </Grid>
               </alder:AlderButton>
+              <Border Name="FieldBorder" CornerRadius="{TemplateBinding CornerRadius}" BorderBrush="{TemplateBinding BorderBrush}"
+                      BorderThickness="{TemplateBinding BorderThickness}" IsHitTestVisible="False" />
               <alder:InputFocusRing Name="PickerFocusRing" CornerRadius="{TemplateBinding CornerRadius}" ClipToBounds="False" IsHitTestVisible="False" />
             </Panel>
-            <alder:AlderInput Name="PART_Editor" IsVisible="False" FullWidth="True" CornerRadius="{TemplateBinding CornerRadius}"
+            <alder:AlderInput Name="PART_Editor" Classes="alder-combo-editor" IsVisible="False" FullWidth="True" CornerRadius="{TemplateBinding CornerRadius}"
                          Padding="12,8,28,8" Variant="{TemplateBinding Variant}" IsInvalid="{TemplateBinding IsInvalid}"
                          Background="{TemplateBinding Background}" Foreground="{TemplateBinding Foreground}" FontSize="{TemplateBinding FontSize}"
                          BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}"
@@ -335,13 +368,13 @@
       <Setter Property="BoxShadow" Value="{DynamicResource AlderFieldShadow}" />
       <Setter Property="Transitions"><Transitions><BrushTransition Property="Background" Duration="0:0:0.15" Easing="0.25,0.1,0.25,1" /></Transitions></Setter>
     </Style>
-    <Style Selector="^[Variant=Primary][IsReadOnly=False]:pointerover:not(:open):not(alder|AlderInlineSelect):not(alder|AlderNativeSelect) /template/ Border#FieldFill">
+    <Style Selector="^[Variant=Primary][IsReadOnly=False]:pointerover:not(:open):not(:field-trigger):not(alder|AlderInlineSelect):not(alder|AlderNativeSelect) /template/ Border#FieldFill">
       <Setter Property="Background" Value="{DynamicResource AlderFieldHover}" />
     </Style>
-    <Style Selector="^[Variant=Secondary]"><Setter Property="Background" Value="{DynamicResource AlderNeutral}" /></Style>
+    <Style Selector="^[Variant=Secondary]"><Setter Property="Background" Value="{DynamicResource AlderSecondaryFieldFill}" /></Style>
     <Style Selector="^[Variant=Secondary] /template/ Border#FieldFill"><Setter Property="BoxShadow" Value="none" /></Style>
-    <Style Selector="^[Variant=Secondary][IsReadOnly=False]:pointerover:not(:open):not(alder|AlderInlineSelect):not(alder|AlderNativeSelect) /template/ Border#FieldFill">
-      <Setter Property="Background" Value="{DynamicResource AlderNeutralHover}" />
+    <Style Selector="^[Variant=Secondary][IsReadOnly=False]:pointerover:not(:open):not(:field-trigger):not(alder|AlderInlineSelect):not(alder|AlderNativeSelect) /template/ Border#FieldFill">
+      <Setter Property="Background" Value="{DynamicResource AlderSecondaryFieldHover}" />
     </Style>
     <Style Selector="^[IsEditable=True] /template/ Panel#SelectField"><Setter Property="IsVisible" Value="False" /></Style>
     <Style Selector="^[IsEditable=True] /template/ alder|AlderInput#PART_Editor, ^[IsEditable=True] /template/ :is(Button)#PART_Toggle">
@@ -393,6 +426,9 @@
     <Style Selector="^:alder-invalid /template/ alder|InputFocusRing#PickerFocusRing">
       <Setter Property="BoxShadow" Value="{DynamicResource AlderFieldInvalidOutline}" />
     </Style>
+    <Style Selector="^:alder-invalid:focus-within /template/ alder|InputFocusRing#PickerFocusRing">
+      <Setter Property="BoxShadow" Value="{DynamicResource AlderFieldInvalidRing}" />
+    </Style>
     <Style Selector="^[IsRequired=True]"><Setter Property="AutomationProperties.IsRequiredForForm" Value="True" /></Style>
     <Style Selector="^[IsEditable=False]:disabled"><Setter Property="Opacity" Value="0.5" /></Style>
     <Style Selector="^:field-error /template/ TextBlock#PickerError, ^:has-description /template/ TextBlock#PickerDescription">
@@ -406,8 +442,20 @@
       <Setter Property="Height" Value="NaN" />
       <Setter Property="MinHeight" Value="36" />
     </Style>
-    <Style Selector="^:not(:alder-invalid):select /template/ :is(Button)#PART_Trigger, ^:not(:alder-invalid):autocomplete /template/ :is(Button)#PART_Trigger">
-      <Setter Property="Theme" Value="{StaticResource AlderSelectTriggerTheme}" />
+    <Style Selector="^:select:not(:field-trigger):not(:alder-invalid) /template/ :is(Button)#PART_Trigger">
+      <Setter Property="Theme" Value="{StaticResource AlderOffsetPickerTriggerTheme}" />
+    </Style>
+    <Style Selector="^:field-trigger:not(:alder-invalid) /template/ :is(Button)#PART_Trigger">
+      <Setter Property="Theme" Value="{StaticResource AlderFieldPickerTriggerTheme}" />
+    </Style>
+    <Style Selector="^:field-trigger[Variant=Primary] /template/ Border#FieldFill">
+      <Setter Property="BoxShadow" Value="{DynamicResource AlderTextEntryShadow}" />
+    </Style>
+    <Style Selector="^:field-trigger[Variant=Primary][IsReadOnly=False]:not(:open):not(:focus-within):not(:alder-invalid):not(:disabled) /template/ Border#FieldFill.trigger-hover">
+      <Setter Property="Background" Value="{DynamicResource AlderTextEntryHover}" />
+    </Style>
+    <Style Selector="^:field-trigger[Variant=Secondary][IsReadOnly=False]:not(:open):not(:focus-within):not(:alder-invalid):not(:disabled) /template/ Border#FieldFill.trigger-hover">
+      <Setter Property="Background" Value="{DynamicResource AlderSecondaryFieldHover}" />
     </Style>
     <Style Selector="^:select /template/ TextBlock#SelectedText, ^:select /template/ TextBlock#Placeholder,
                      ^:autocomplete /template/ TextBlock#SelectedText, ^:autocomplete /template/ TextBlock#Placeholder">
@@ -505,7 +553,7 @@
       <Setter Property="Transitions" Value="{x:Null}" />
     </Style>
     <Style Selector="^[IsPointerOver=True][IsDropDownOpen=False][IsReadOnly=False]:not(:disabled)">
-      <Setter Property="Background" Value="{DynamicResource AlderInputHover}" />
+      <Setter Property="Background" Value="{DynamicResource AlderNativePickerHover}" />
       <Setter Property="Foreground" Value="{DynamicResource AlderInk}" />
     </Style>
     <Style Selector="^[(alder|AlderMotion.Reduced)=True]">
@@ -521,12 +569,16 @@
     <Setter Property="DropDownBorderBrush" Value="{DynamicResource AlderBorder}" />
     <Setter Property="DropDownBorderThickness" Value="1" />
     <Setter Property="MaxDropDownHeight" Value="280" />
+    <Style Selector="^[Variant=Secondary]"><Setter Property="Background" Value="{DynamicResource AlderNeutral}" /></Style>
+    <Style Selector="^:not(:alder-invalid):select /template/ :is(Button)#PART_Trigger">
+      <Setter Property="Theme" Value="{StaticResource AlderSelectTriggerTheme}" />
+    </Style>
     <Setter Property="Transitions">
       <Transitions><BrushTransition Property="Background" Duration="0:0:0.15" Easing="0.25,0.1,0.25,1" /></Transitions>
     </Setter>
     <Style Selector="^ /template/ Border#FieldFill"><Setter Property="Transitions" Value="{x:Null}" /></Style>
     <Style Selector="^[Variant=Primary][IsPointerOver=True][IsDropDownOpen=False][IsReadOnly=False]:not(:focus-within)">
-      <Setter Property="Background" Value="{DynamicResource AlderInputHover}" />
+      <Setter Property="Background" Value="{DynamicResource AlderNativePickerHover}" />
     </Style>
     <Style Selector="^[Variant=Secondary][IsPointerOver=True][IsDropDownOpen=False][IsReadOnly=False]:not(:focus-within)">
       <Setter Property="Background" Value="{DynamicResource AlderNeutralHover}" />

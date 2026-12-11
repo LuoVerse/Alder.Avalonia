@@ -60,6 +60,7 @@ Defaults and binding modes come from Avalonia registration, before theme or styl
 | `IsRippleEnabled` | `bool` | Read/write | `false` | `OneWay` | Whether activating the card produces a clipped ripple. |
 | `Padding` | `Thickness` | Read/write | — | `OneWay` | — |
 | `SelectionBrush` | `IBrush?` | Read/write | `null` | `OneWay` | The brush used for the inset selection ring. |
+| `Shape` | [`ButtonShape`](../enums.md#buttonshape) | Read/write | `Default` | `OneWay` | The corner preset. Default uses the control theme. Values / 取值 `Default`, `Capsule`, `Rounded`, `SmallRadius`. |
 | `ShowIndicator` | `bool` | Read/write | `true` | `OneWay` | Whether to display the default or custom selection indicator. |
 | `Variant` | [`RadioButtonGroupItemVariant`](../enums.md#radiobuttongroupitemvariant) | Read/write | `Card` | `OneWay` | The layout used to present this option. Values / 取值 `Card`, `Inline`. |
 

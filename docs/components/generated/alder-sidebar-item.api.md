@@ -78,6 +78,9 @@ The declarations below are theme inputs. Selectors identify variants, states, or
 | [Sidebar.axaml](../../../src/Alder.Avalonia/Themes/Sidebar.axaml) | Theme / 主题 | `CornerRadius` | `12` | — | — |
 | [Sidebar.axaml](../../../src/Alder.Avalonia/Themes/Sidebar.axaml) | `Template #RowSurface` | `Background` | `Transparent` | — | — |
 | [Sidebar.axaml](../../../src/Alder.Avalonia/Themes/Sidebar.axaml) | `Template #RowSurface` | `CornerRadius` | `{TemplateBinding CornerRadius}` | — | — |
+| [Sidebar.axaml](../../../src/Alder.Avalonia/Themes/Sidebar.axaml) | `Template #HoverSurface` | `Background` | `{DynamicResource AlderNeutralHover}` | `#E1E1E2` | `#2E2E31` |
+| [Sidebar.axaml](../../../src/Alder.Avalonia/Themes/Sidebar.axaml) | `Template #HoverSurface` | `CornerRadius` | `{TemplateBinding CornerRadius}` | — | — |
+| [Sidebar.axaml](../../../src/Alder.Avalonia/Themes/Sidebar.axaml) | `Template #HoverSurface` | `Opacity` | `0` | — | — |
 | [Sidebar.axaml](../../../src/Alder.Avalonia/Themes/Sidebar.axaml) | `Template #PART_Row` | `CornerRadius` | `{TemplateBinding CornerRadius}` | — | — |
 | [Sidebar.axaml](../../../src/Alder.Avalonia/Themes/Sidebar.axaml) | `Template #PART_Row` | `Theme` | `{StaticResource AlderSidebarRowButtonTheme}` | — | — |
 | [Sidebar.axaml](../../../src/Alder.Avalonia/Themes/Sidebar.axaml) | `Template #RowIcon` | `Foreground` | `{DynamicResource AlderMuted}` | `#71717A` | `#9F9FA9` |
@@ -99,11 +102,11 @@ The declarations below are theme inputs. Selectors identify variants, states, or
 | [Sidebar.axaml](../../../src/Alder.Avalonia/Themes/Sidebar.axaml) | `^:selected:not(:tracked-selection) /template/ Border#RowSurface` | `Background` | `{DynamicResource AlderSidebarSelectionFill}` | — | — |
 | [Sidebar.axaml](../../../src/Alder.Avalonia/Themes/Sidebar.axaml) | `^:selected:not(:tracked-selection) /template/ Border#RowSurface` | `BorderBrush` | `{DynamicResource AlderSidebarSelectionEdge}` | — | — |
 | [Sidebar.axaml](../../../src/Alder.Avalonia/Themes/Sidebar.axaml) | `^:selected:not(:tracked-selection) /template/ Border#RowSurface` | `BorderThickness` | `1` | — | — |
-| [Sidebar.axaml](../../../src/Alder.Avalonia/Themes/Sidebar.axaml) | `^:not(:selected):not(:current-row) /template/ Border#RowSurface:pointerover,                      ^:not(:selected):not(:current-row):focus-visible /template/ Border#RowSurface` | `Background` | `{DynamicResource AlderNeutralHover}` | `#E1E1E2` | `#2E2E31` |
+| [Sidebar.axaml](../../../src/Alder.Avalonia/Themes/Sidebar.axaml) | `^:not(:selected):not(:current-row) /template/ Border#RowSurface:pointerover Border#HoverSurface,                      ^:not(:selected):not(:current-row):focus-visible /template/ Border#HoverSurface` | `Opacity` | `1` | — | — |
 | [Sidebar.axaml](../../../src/Alder.Avalonia/Themes/Sidebar.axaml) | `^:selected, ^:current-row` | `FontWeight` | `Medium` | — | — |
 | [Sidebar.axaml](../../../src/Alder.Avalonia/Themes/Sidebar.axaml) | `^:selected, ^:current-row` | `Foreground` | `{DynamicResource AlderSidebarSelectedInk}` | `#143D69` | `#F2F7FF` |
 | [Sidebar.axaml](../../../src/Alder.Avalonia/Themes/Sidebar.axaml) | `^:selected /template/ alder\|AlderIconPresenter#RowIcon, ^:current-row /template/ alder\|AlderIconPresenter#RowIcon` | `Foreground` | `{DynamicResource AlderSidebarSelectedInk}` | `#143D69` | `#F2F7FF` |
-| [Sidebar.axaml](../../../src/Alder.Avalonia/Themes/Sidebar.axaml) | `^[(alder\|AlderMotion.Reduced)=False] /template/ Border#RowSurface` | `Transitions` | `BrushTransition Property=Background Duration=0:0:0.125` | — | — |
+| [Sidebar.axaml](../../../src/Alder.Avalonia/Themes/Sidebar.axaml) | `^[(alder\|AlderMotion.Reduced)=False] /template/ Border#HoverSurface` | `Transitions` | `DoubleTransition Property=Opacity Duration=0:0:0.125` | — | — |
 | [Sidebar.axaml](../../../src/Alder.Avalonia/Themes/Sidebar.axaml) | `^[(alder\|AlderMotion.Reduced)=False] /template/ ContentPresenter#Label` | `Transitions` | `DoubleTransition Property=Opacity Duration=0:0:0.16 Easing=0.25,0.1,0.25,1 · TransformOperationsTransition Property=RenderTransform Duration=0:0:0.18` | — | — |
 | [Sidebar.axaml](../../../src/Alder.Avalonia/Themes/Sidebar.axaml) | `^:disabled` | `Opacity` | `0.5` | — | — |
 | [Sidebar.axaml](../../../src/Alder.Avalonia/Themes/Sidebar.axaml) | `^[IsExpanded=True] /template/ :is(PathIcon)#Chevron` | `RenderTransform` | `rotate(90deg)` | — | — |

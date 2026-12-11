@@ -459,10 +459,15 @@ public sealed class DataGridInteractions
             Header = "Limited", Width = GridLength.Auto, MaxWidth = 96, CellTemplate =
                 new FuncDataTemplate<AutoRow>((row, _) => new TextBlock { Text = row?.Text })
         };
+        var templated = new AlderTableColumn
+        {
+            Header = "Template", Width = GridLength.Auto,
+            CellTemplate = new FuncDataTemplate<AutoRow>((row, _) => new Border { Width = row?.Id == 59 ? 320 : 40 })
+        };
         table.Columns.Add(shortColumn);
         for (int i = 0; i < 7; i++)
             table.Columns.Add(Column($"Field {i}", 80));
-        table.Columns.AddRange([limited, longColumn]);
+        table.Columns.AddRange([limited, templated, longColumn]);
         var items = Enumerable.Range(0, 60).Select(i => new AutoRow(i, i == 59 ? longer : details)).ToArray();
         table.ItemsSource = items;
         var window = Show(table);
@@ -472,7 +477,9 @@ public sealed class DataGridInteractions
             var scroll = Assert.IsType<AlderScrollViewer>(view.Scroll);
             Assert.Null(view.ContainerFromIndex(items.Length - 1));
             double initialWidth = longColumn.ActualWidth;
+            double initialTemplateWidth = templated.ActualWidth;
             Assert.True(initialWidth > 210);
+            if (useGrid) Assert.Equal(332, initialTemplateWidth);
             Assert.Equal(96, limited.ActualWidth);
             Assert.Equal(GridLength.Auto, longColumn.Width);
             Assert.Equal(initialWidth, longColumn.GetValue(TableViewColumn.ActualWidthProperty));
@@ -496,15 +503,62 @@ public sealed class DataGridInteractions
             scroll.Offset = new Vector(scroll.ScrollBarMaximum.X, scroll.ScrollBarMaximum.Y);
             Pump(window);
             Pump(window);
-            Assert.NotNull(view.ContainerFromIndex(items.Length - 1));
-            Assert.True(longColumn.ActualWidth > initialWidth);
+            var lastRow = Assert.IsType<TableViewRow>(view.ContainerFromIndex(items.Length - 1));
+            if (useGrid)
+            {
+                Assert.Equal(initialWidth, longColumn.ActualWidth);
+                Assert.Equal(initialTemplateWidth, templated.ActualWidth);
+                var lastText = lastRow.GetVisualDescendants().OfType<TextBlock>().Single(t => t.Text == longer && t.FindAncestorOfType<TableViewCell>()?.Column == longColumn);
+                Assert.All(lastText.TextLayout.TextLines, line => Assert.False(line.HasCollapsed || line.HasOverflowed));
+            }
+            else
+            {
+                Assert.True(longColumn.ActualWidth > initialWidth);
+            }
+            double widthAtEnd = longColumn.ActualWidth;
             scroll.Offset = default;
             Pump(window);
-            Assert.True(longColumn.ActualWidth > initialWidth);
+            Assert.Equal(widthAtEnd, longColumn.ActualWidth);
             table.ItemsSource = new[] { new AutoRow(0, "Short") };
             Pump(window);
             Pump(window);
             Assert.True(longColumn.ActualWidth < initialWidth);
+        }
+        finally { window.Close(); }
+    }
+
+    [AvaloniaFact]
+    public void AutoColumnsRecomputeForOffscreenCollectionChanges()
+    {
+        var source = new ObservableCollection<AutoRow>(Enumerable.Range(0, 60).Select(i => new AutoRow(i, "Short")));
+        var column = new AlderTableColumn
+        {
+            Header = "Details", Width = GridLength.Auto, Binding = CompiledBinding.Create((AutoRow row) => row.Text)
+        };
+        var grid = CreateGrid(0, column);
+        grid.ItemsSource = source;
+        var window = Show(grid);
+        try
+        {
+            var view = View(grid);
+            double shortWidth = column.ActualWidth;
+            var widest = new AutoRow(60, "Quarterly supplier reconciliation and audit details");
+            source.Add(widest);
+            Pump(window);
+            Assert.Null(view.ContainerFromIndex(60));
+            double wideWidth = column.ActualWidth;
+            Assert.True(wideWidth > shortWidth + 100);
+
+            column.MaxWidth = 120;
+            Pump(window);
+            Assert.Equal(120, column.ActualWidth);
+            column.MaxWidth = double.PositiveInfinity;
+            Pump(window);
+            Assert.Equal(wideWidth, column.ActualWidth);
+
+            source.Remove(widest);
+            Pump(window);
+            Assert.Equal(shortWidth, column.ActualWidth);
         }
         finally { window.Close(); }
     }

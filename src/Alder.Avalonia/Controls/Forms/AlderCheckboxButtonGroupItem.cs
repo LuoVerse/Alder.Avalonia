@@ -7,6 +7,12 @@ namespace Alder.Avalonia.Controls;
 /// <summary>A selectable checkbox card with optional icon, custom indicator, and ripple feedback.</summary>
 public sealed partial class AlderCheckboxButtonGroupItem : AlderCheckBox
 {
+    /// <summary>Identifies the <see cref="Shape"/> property.</summary>
+    public static readonly StyledProperty<ButtonShape> ShapeProperty = AlderButton.ShapeProperty.AddOwner<AlderCheckboxButtonGroupItem>();
+
+    /// <summary>The corner preset. Default uses the control theme.</summary>
+    public ButtonShape Shape { get => GetValue(ShapeProperty); set => SetValue(ShapeProperty, value); }
+
     /// <summary>The optional content displayed before the card label.</summary>
     [GeneratedStyledProperty]
     public partial object? Icon { get; set; }

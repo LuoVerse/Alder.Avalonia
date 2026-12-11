@@ -16,7 +16,7 @@
 | 应用级品牌色 | 在应用的 Light 和 Dark 字典中成组调整同一语义的资源。按受影响控件补齐前景、悬停、浅色填充及焦点资源。 | 检查受影响的状态及实际文字对比度。同一个键可能影响多个控件家族。 |
 | 控件结构确实需要调整 | 查看当前版本的主题字典。需要换控件外壳或调整模板结构时再使用 `ControlTheme`。 | 保留模板必需部件、焦点、无障碍、命令和双向绑定。 |
 
-文字用 `AlderInk` 或 `AlderMuted`，表面用 `AlderSurface`、`AlderSurfaceSecondary` 或 `AlderNeutral`，边界用 `AlderBorder` 或 `AlderSeparator`。主按钮的一组资源是 `AlderAccent`、`AlderAccentHover` 和 `AlderOnAccent`。焦点、选中、按压和阴影可能各有专用资源，覆盖前查看类型主题和对应状态选择器。固定几何图标和命名模板通常用 `StaticResource`，随主题变化的画刷和阴影用 `DynamicResource`。[公共资源](../../src/Alder.Avalonia/Themes/AlderTheme.axaml) · [按钮主题](../../src/Alder.Avalonia/Themes/Buttons.axaml) · [设计规则](../../DESIGN.zh-CN.md)
+文字用 `AlderInk` 或 `AlderMuted`，表面用 `AlderSurface`、`AlderSurfaceSecondary` 或 `AlderNeutral`，边界用 `AlderBorder` 或 `AlderSeparator`。主按钮使用共享的 `AlderAccent` 底色、`AlderAccentHover` 交互底色和 `AlderOnAccent` 文字色。次要字段使用 `AlderSecondaryFieldFill` 和 `AlderSecondaryFieldHover`，链接使用 `AlderInk`，默认标签页选中块使用 `AlderTabIndicator`。对话框状态图标使用相应主题的成功或警告柔和配色。焦点、选中、按压和阴影可能各有专用资源，覆盖前查看类型主题和对应状态选择器。固定几何图标和命名模板通常用 `StaticResource`，随主题变化的画刷和阴影用 `DynamicResource`。[公共资源](../../src/Alder.Avalonia/Themes/AlderTheme.axaml) · [按钮主题](../../src/Alder.Avalonia/Themes/Buttons.axaml) · [设计规则](../../DESIGN.zh-CN.md)
 
 ## 应用浅色、深色或跟随系统
 

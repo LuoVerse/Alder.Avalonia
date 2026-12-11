@@ -188,10 +188,18 @@ internal static class RadialMenuRenderSmoke
             window.MouseDown(actionFace, MouseButton.Left);
             Check(action.IsPressed && confirmation.Opacity > 0 && outline.Opacity == 0,
                 $"{theme.Key} / {scale}x: a mouse press must tint the action without an outline.");
+            long releaseStarted = Stopwatch.GetTimestamp();
             window.MouseUp(actionFace, MouseButton.Left);
             if (!reducedMotion)
-                Check(action.Classes.Contains(":confirmed") && confirmation.Opacity == 1 && outline.Opacity == 0,
-                    $"{theme.Key} / {scale}x: confirming a mouse click must keep the tint without an outline.");
+            {
+                bool confirmed = action.Classes.Contains(":confirmed");
+                double tintOpacity = confirmation.Opacity;
+                double outlineOpacity = outline.Opacity;
+                Check(confirmed && tintOpacity == 1 && outlineOpacity == 0,
+                    $"{theme.Key} / {scale}x: confirming a mouse click must keep the tint without an outline. " +
+                    $"Confirmed={confirmed}, tint={tintOpacity}, outline={outlineOpacity}, open={menu.IsOpen}, " +
+                    $"pointer over={action.IsPointerOver}, MouseUp={Stopwatch.GetElapsedTime(releaseStarted).TotalMilliseconds:F1}ms.");
+            }
             Wait(window, () => !action.IsAttachedToVisualTree());
         }
         finally { window.Close(); }

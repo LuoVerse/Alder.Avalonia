@@ -25,6 +25,9 @@ public partial class GalleryView : UserControl
             () => CreateExamples(new ButtonExample(), new ButtonViewModel(), "Button"),
             () => CreateExamples(new ButtonGroupExample(), new ButtonGroupViewModel(), "ButtonGroup")),
         ["ToggleButton"] = () => CreatePage(CreateExamples(new ToggleButtonExample(), new ToggleButtonViewModel())),
+        ["ToggleSplitButton"] = () => CreatePage(CreateExamples(new ToggleSplitButtonExample(), new ToggleSplitButtonViewModel())),
+        ["MaskedTextBox"] = () => CreatePage(CreateExamples(new MaskedTextBoxExample(), new MaskedTextBoxViewModel())),
+        ["RefreshContainer"] = () => CreatePage(CreateExamples(new RefreshContainerExample(), new RefreshContainerViewModel())),
         ["NumberValue"] = () => CreatePage(new NumberValueExample()),
         ["PressableFeedback"] = () => CreatePage(new PressableFeedbackExample()),
         ["Rating"] = () => CreatePage(new RatingExample()),
@@ -54,7 +57,7 @@ public partial class GalleryView : UserControl
         ["SalashWindow"] = () => CreatePage(new SalashWindowExample()),
         ["DropZone"] = () => CreatePage(CreateExamples(new DropZoneExample(), new DropZoneViewModel())),
         ["NumberStepper"] = () => CreatePage(CreateExamples(new NumberStepperExample(), new NumberStepperViewModel())),
-        ["InlineSelect"] = () => CreatePage(new InlineSelectExample()),
+        ["InlineSelect"] = () => CreatePage(WithCornerExample(new InlineSelectExample(), "InlineSelect")),
         ["NativeSelect"] = () => CreatePage(CreateExamples(new NativeSelectExample(), new FormSelectViewModel())),
         ["TextField"] = () => CreatePage(CreateExamples(new TextFieldExample(), new FormDemoViewModel())),
         ["Fieldset"] = () => CreatePage(CreateExamples(new FieldsetExample(), new FormDemoViewModel())),
@@ -113,7 +116,7 @@ public partial class GalleryView : UserControl
         ["Menu"] = () => CreatePage(CreateExamples(new MenuExample(), new MenuViewModel())),
         ["TreeView"] = () => CreatePage(CreateExamples(new TreeViewExample(), new TreeViewExampleViewModel())),
         ["TimePicker"] = () => CreatePage(CreateExamples(new TimePickerExample(), new TimePickerViewModel())),
-        ["DateTimePicker"] = () => CreatePage(new DateTimePickerExample()),
+        ["DateTimePicker"] = () => CreatePage(WithCornerExample(new DateTimePickerExample(), "DateTimePicker")),
         ["Disclosure"] = () => CreateGroupedPage(
             () => CreateExamples(new DisclosureExample(), new DisclosureViewModel(), "Disclosure"),
             () => CreateExamples(new DisclosureGroupExample(), new DisclosureGroupViewModel(), "DisclosureGroup")),
@@ -307,7 +310,7 @@ public partial class GalleryView : UserControl
         {
             section.DataContext = model;
             ExampleSource.Attach(section);
-            sections.AddSection(title, CreateSectionHeading(title), section, initialCardHeight);
+            sections.AddSection(title, CreateSectionHeading(title), section, initialCardHeight, CornerShapesView.CreateCard(title));
         }
         return CreatePage(sections);
     }
@@ -318,11 +321,19 @@ public partial class GalleryView : UserControl
         if (completeNavigationSources) ExampleSource.AttachNavigation(view);
         else ExampleSource.Attach(view);
 
+        string viewName = view.GetType().Name;
+        string component = title ?? (viewName.EndsWith("Example", StringComparison.Ordinal) ? viewName[..^7] : viewName);
+        var examples = WithCornerExample(view, component);
         if (title is null)
-            return view;
+            return examples;
 
-        return new StackPanel { Name = title, Spacing = 12, Children = { CreateSectionHeading(title), view } };
+        return new StackPanel { Name = title, Spacing = 12, Children = { CreateSectionHeading(title), examples } };
     }
+
+    private static Control WithCornerExample(Control view, string component) =>
+        CornerShapesView.CreateCard(component) is { } card
+            ? new StackPanel { Spacing = 12, Children = { card, view } }
+            : view;
 
     private static AlderTextBlock CreateSectionHeading(string title)
     {

@@ -37,6 +37,7 @@ Defaults and binding modes come from Avalonia registration, before theme or styl
 | `IsDisabled` | `bool` | Read/write | `false` | `OneWay` | Disables direct buttons by default. A button can override it with a local IsEnabled value. |
 | `Joined` | `bool` | Read/write | `true` | `OneWay` | Whether adjacent buttons share a continuous outline. |
 | `Orientation` | `Orientation` | Read/write | `Vertical` | `OneWay` | Values / 取值 `Horizontal`, `Vertical`. |
+| `Shape` | [`ButtonShape`](../enums.md#buttonshape) | Read/write | `Default` | `OneWay` | The default shape of the buttons in the group. Values / 取值 `Default`, `Capsule`, `Rounded`, `SmallRadius`. |
 | `ShowSeparator` | `bool?` | Attached | `null` | `OneWay` | Gets the per-button separator override. Null uses the group's setting. |
 | `ShowSeparators` | `bool` | Read/write | `true` | `OneWay` | Whether joined buttons show dividers unless an item supplies an override. |
 | `Size` | [`AlderSize?`](../enums.md#aldersize) | Read/write | `null` | `OneWay` | The size preset used for the control. Values / 取值 `Small`, `Medium`, `Large`, `null`. |

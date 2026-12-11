@@ -15,6 +15,21 @@
 | Slider、Cell Slider、Rating | 双向绑定 `Value`，保留业务单位并以同一范围恢复。Slider 的基本示例通过 `AlderSliderTheme` 使用 Avalonia Slider。[Slider](../../samples/Alder.Avalonia.Gallery/Views/SliderExample.axaml) · [Cell Slider](../../samples/Alder.Avalonia.Gallery/Views/CellSliderExample.axaml) · [Rating](../../samples/Alder.Avalonia.Gallery/Views/RatingExample.axaml) |
 | Input OTP | 用 `Text` 取得当前验证码，按应用的提交和超时逻辑清除。[示例](../../samples/Alder.Avalonia.Gallery/Views/InputOtpExample.axaml) |
 
+## 输入控件底色和描边
+
+次要 Input 系列、NumberField、Select、Autocomplete 和 ComboBox 在宿主表面叠加半透明的主题文字色。浅色主题默认 4.5%、悬停 7%，深色主题默认 9%、悬停 12%。字段默认边框为 0 DIP。文本输入的 2 DIP 焦点环贴着控件外缘。Select 和 Autocomplete 的键盘焦点环为 2 DIP，另留 2 DIP 间隔。深色主题的默认 Input、Select、Autocomplete 和 ComboBox 用阴影绘制 1 DIP 半透明浅色轮廓。主样式 Input、InputGroup、TextArea、Select 和 Autocomplete 使用与 Web 一致的悬停底色。在默认页面背景上，浅色显示为 `#F9F9F9`，深色显示为 `#1A1A1D`。标准 Select 和 Autocomplete 的触发器在键盘聚焦时恢复默认底色，焦点环内的 2 DIP 间隔使用主题背景色盖住常态阴影。InputGroup 和 TextArea 的 2 DIP 焦点环贴着字段外缘绘制。校验错误态默认显示 1 DIP 危险色描边，聚焦时显示 2 DIP 危险色环。ComboBox 的错误态编辑框聚焦时使用 2 DIP 强调色环，与 HeroUI Web 一致。显式边框的布局厚度不随输入状态变化。
+
+## 输入控件圆角档位
+
+将 `Shape` 设为 `Capsule`（24 DIP）、`Rounded`（12 DIP）或 `SmallRadius`（6 DIP）。输入外框、焦点环和校验轮廓同步。TextField 的内嵌输入框、DateTimePicker 的日期和时间输入框、Input OTP 的每个槽位也跟随档位。Select、Autocomplete、ComboBox 及日期时间选择器的弹层仍使用各自的圆角设置。使用 `Default` 恢复主题样式。对自己绘制外框的输入控件，直接设置 `CornerRadius` 可以覆盖预设。
+
+```axaml
+<alder:AlderInput Shape="SmallRadius" PlaceholderText="项目名称" />
+<alder:AlderSelect Shape="SmallRadius" ItemsSource="{Binding Projects}" />
+```
+
+可在 Gallery 对应的组件示例中查看三档圆角。
+
 ## 卡片内表单
 
 将主样式的 `AlderInput` 和 `AlderSelect` 放进默认 `AlderCard` 的内容区。卡片的标题、正文和底部共用一层底色，浅色为 `#FBFBFB`，深色为 `#1D1D20`。卡片内的控件在静止时分别用 `#FFFFFF` 和 `#232325`，并沿用主题的边框和阴影。启用背景模糊的卡片、独立字段、Secondary 字段及 Select 弹层各自使用原有主题底色。可通过 `Background` 单独覆盖卡片或字段的默认底色。[Gallery 项目设置示例](../../samples/Alder.Avalonia.Gallery/Views/CardExample.axaml)
@@ -28,6 +43,22 @@
 
 `AlderInputGroup` 从 `AlderInput` 继承相同操作。清除、密码显隐和复制共用直径 28 DIP 的圆形 `AlderInputActionButtonTheme`。内置按钮位于字段末尾时，最后一个按钮离输入框内侧边缘 3 DIP。自定义 `Suffix` 图标按钮也可将 `AlderButton.Theme` 设为这个资源。内置的显隐按钮会更新 `RevealPassword`，需要把状态同步给 ViewModel 时可双向绑定。复制按钮把完整文本写入剪贴板，支持只读字段，适用于非密码文本。[Gallery Input](../../samples/Alder.Avalonia.Gallery/Views/InputExample.axaml) · [Gallery Input Group](../../samples/Alder.Avalonia.Gallery/Views/InputGroupExample.axaml)
 
+## 掩码输入
+
+手机号、产品编号等固定格式可以用 `AlderMaskedTextBox`。掩码沿用 Avalonia 语法，例如 `000 0000 0000` 要求填十一位数字。编辑时绑定带分隔符的 `Text`，业务读取去掉分隔符和提示字符的 `UnmaskedText`。密码字段的 `UnmaskedText` 为 null。
+
+```xml
+<alder:AlderLabel Content="手机号" Target="{CompiledBinding #Phone}" IsRequired="True" />
+<alder:AlderMaskedTextBox x:Name="Phone" Mask="000 0000 0000" Text="{CompiledBinding PhoneNumber}"
+                          PlaceholderText="输入 11 位手机号"
+                          ShowClearButton="True" IsRequired="True" />
+<alder:AlderFieldError Target="{CompiledBinding #Phone}" />
+```
+
+`HidePromptOnLeave` 默认开启。填槽时沿用 Alder 输入框的焦点边框和背景。空值聚焦后，光标固定在第一个可编辑位，掩码开头有固定字符时会跳过它。输入内容后恢复原生的光标定位和选区。部分填写的值在失焦或提交时提示未填完。使用 `Validate()` 或 `AlderForm.TrySubmit()` 检查必填空值。通过 `IncompleteErrorMessage` 自定义提示，通过 `MaskCompleted` 判断所有必填位置是否已填。应用也可设置 `IsInvalid`。
+
+[Gallery 示例](../../samples/Alder.Avalonia.Gallery/Views/MaskedTextBoxExample.axaml) · [组件 API](../components/generated/alder-masked-text-box.api.md)
+
 ## 分页搜索与跨页多选
 
 `AlderAutocomplete`、`AlderComboBox` 和 `AlderSelect` 共用 `Text` 和 `LoadMoreCommand`。Select 可用 `IsSearchEnabled="True"` 开启弹层搜索。在 ViewModel 中双向绑定查询文本，替换当前结果或追加下一页。接口已经筛选结果时设置 `IsExternallyFiltered="True"`。用 `IsLoading` 表示正在请求，用命令的 `CanExecute` 表示还有下一页。
@@ -36,6 +67,8 @@
 
 `AlderAutocomplete` 在 `SelectionMode="Multiple"` 时，已选文本和可删除标签都在单行内垂直居中。只有内容超出可用宽度时，字段底边才会出现细滚动条。Gallery 多选示例初始选中两项，继续选择到超宽后，可拖动滑块查看后面的选项。字段保持默认 36 DIP 高度。[Gallery 示例](../../samples/Alder.Avalonia.Gallery/Views/AutocompleteExample.axaml) · [Autocomplete API](../components/generated/alder-autocomplete.api.md)
 
+
+没有浮层搜索、自定义页眉或页脚的 Select 会在鼠标悬停或键盘聚焦时预备浮层模板。较短的纯文本列表会在浮层宿主中提前布局。选项和选中状态仍有效时，打开会复用预备好的行。较长的列表使用虚拟化。鼠标跨过两条相邻可用选项之间的留白时，Select 和 Autocomplete 会保留当前高亮，直到进入下一项。分组标题、分隔线和禁用选项会中断交接。Autocomplete 会聚焦浮层内的搜索框，获得焦点时立即显示描边。
 
 ## 选择和恢复设置值
 

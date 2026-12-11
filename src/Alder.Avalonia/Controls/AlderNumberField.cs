@@ -10,6 +10,12 @@ namespace Alder.Avalonia.Controls;
 /// <summary>A native decimal editor with the Alder inline stepper layouts.</summary>
 public class AlderNumberField : NumericUpDown
 {
+    /// <summary>Identifies the <see cref="Shape"/> property.</summary>
+    public static readonly StyledProperty<ButtonShape> ShapeProperty = AlderButton.ShapeProperty.AddOwner<AlderNumberField>();
+
+    /// <summary>The corner preset. Default uses the control theme.</summary>
+    public ButtonShape Shape { get => GetValue(ShapeProperty); set => SetValue(ShapeProperty, value); }
+
     /// <summary>Identifies the <see cref="Variant"/> Avalonia property.</summary>
     public static readonly StyledProperty<InputVariant> VariantProperty = AlderInput.VariantProperty.AddOwner<AlderNumberField>();
     /// <summary>Identifies the <see cref="FullWidth"/> Avalonia property.</summary>

@@ -14,6 +14,8 @@
 
 选中表格后可拖动行列分界，或用 F6 选择分界、方向键微调。表格的 `RowWeights` 依次记录表头和每页各行的相对高度，省略项默认为 1。属性栏的字号使用磅，模板中的 `FontSize` 使用 DIP，16.5 pt 对应 22 DIP。
 
+编辑器较窄时，保存状态移到标题下方，预览和保存操作移到工具栏下方。画布标题栏保留页码，样例数据按钮以带可访问名称的图标显示。工具栏仍可横向滚动。
+
 ## 树的勾选与按需加载
 
 用 `ShowCheckBoxes` 显示复选框，双向绑定 `CheckedKeys`。勾选与 `SelectedItem` 独立，聚焦行后按空格可切换勾选。通过 `NodeKeySelector` 为每个节点提供唯一的稳定键，通过 `ChildrenSelector` 返回子集合，使折叠分支也能参与父子联动。关闭 `CascadeChecks` 可逐节点独立勾选。
@@ -64,7 +66,9 @@
 
 设置 `Width="Auto"`，列宽取可见表头与已测量行内容中所需的最大宽度，并应用 `MinWidth` 和 `MaxWidth`。仍可指定固定宽度，也可用默认星号宽度。Auto 和星号列混用时，星号列分配剩余空间。列总宽超过视口时，横向滚动即可查看。Auto 表头、行以及 DataGrid 的固定列使用同一个像素对齐后的滚动偏移。
 
-行虚拟化开启时，每次测量已生成的行都会覆盖横向视口外的 Auto 列。纵向滚动遇到更宽的行内容时会自动扩列。表头和普通单元格默认居中，两侧各留 6 DIP，可通过 `HorizontalContentAlignment` 覆盖。两种控件的固定行高普通单元格上下各留 7 DIP。`ActualWidth` 记录实际列宽，`Width` 保留配置值。
+`AlderDataGrid` 在布局 Auto 列前会测量当前筛选、展开后已加载的全部行，包括视口外的行和列。行容器继续按需生成，滚动同一批数据时列宽保持稳定。使用服务端分页时，测量范围是宿主当前提供的行。Gallery 的虚拟化示例会在首屏为末行较长的 SKU 留足宽度。[Gallery 示例](../../samples/Alder.Avalonia.Gallery/Views/DataGridExample.axaml)
+
+`AlderTable` 测量每个已生成行中的 Auto 列，包括横向视口外的列。表头和普通单元格默认居中，两侧各留 6 DIP，可通过 `HorizontalContentAlignment` 覆盖。固定行高的普通单元格上下各留 7 DIP。`ActualWidth` 记录实际列宽，`Width` 保留配置值。
 
 设置固定 `RowHeight` 时，可滚动表格会在原位复用行容器，减少快速纵向滚动时的布局开销。自动行高与直接提供 `TableViewRow` 容器的集合使用原生列表面板。分页时，用 ViewModel 中同一个页码驱动 `AlderPagination.CurrentPage` 和表格的 `ItemsSource`。[分页器](navigation-and-actions.zh-CN.md)
 
@@ -219,5 +223,5 @@ var map = new AlderMap
 | --- | --- |
 | List View | 绑定 `ItemsSource` 与项目模板，按需要启用单选或多选。对需恢复的选择保存业务键，再映射回已重建的行对象。[示例](../../samples/Alder.Avalonia.Gallery/Views/ListViewExample.axaml) |
 | Carousel | 绑定 `ItemsSource` 与 `ItemTemplate`，用 `SelectedIndex` 或 `GoTo` 恢复停靠位置。内容顺序可能改变时保存项目 ID，重新计算索引。[示例](../../samples/Alder.Avalonia.Gallery/Views/CarouselExample.axaml) |
-| Floating TOC | 准备标题条目和内容锚点，配置 `ScrollHost` 连接正文滚动。记住阅读位置时保存业务章节 ID。[示例](../../samples/Alder.Avalonia.Gallery/Views/FloatingTocExample.axaml) |
+| Floating TOC | 准备标题条目和内容锚点，将 `ScrollHost` 绑定到正文的滚动容器，用于跟踪当前章节和跳转。鼠标位于展开的目录面板内时，滚轮事件留在面板内，包括条目全部可见或列表已到顶、到底时。记住阅读位置时保存业务章节 ID。[示例](../../samples/Alder.Avalonia.Gallery/Views/FloatingTocExample.axaml) |
 | Timeline、KPI、Widget | 用事件、指标或小组件配置重建展示。持久化原始值及其时间、单位等业务信息。[Timeline](../../samples/Alder.Avalonia.Gallery/Views/TimelineExample.axaml) · [KPI](../../samples/Alder.Avalonia.Gallery/Views/KpiExample.axaml) · [Widget](../../samples/Alder.Avalonia.Gallery/Views/WidgetExample.axaml) |

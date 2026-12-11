@@ -21,7 +21,7 @@ public sealed partial class AlderReportDesign
 
     private Control BuildToolbar()
     {
-        var ribbon = new Grid { RowDefinitions = new("35,*") };
+        var ribbon = new Grid { RowDefinitions = new("35,Auto") };
         ribbonTabs = new AlderTabs
         {
             Variant = AlderTabsVariant.Secondary, FillTabStrip = false, HeaderAlignment = AlderTabAlignment.Start,
@@ -38,11 +38,27 @@ public sealed partial class AlderReportDesign
         };
         undoButton = Button("Undo", "undo", () => History(false), iconOnly: true);
         redoButton = Button("Redo", "redo", () => History(true), iconOnly: true);
-        var tabs = Row(8, ribbonTabs, Separator(true), undoButton, redoButton);
-        tabs.Margin = new Thickness(10, 0);
+        var tabs = new Grid { ColumnDefinitions = new("Auto,Auto,Auto,Auto,*"), ColumnSpacing = 8, Margin = new Thickness(10, 0) };
+        Place(tabs, ribbonTabs);
+        Place(tabs, Separator(true), 0, 1);
+        Place(tabs, undoButton, 0, 2);
+        Place(tabs, redoButton, 0, 3);
+        tabs.SizeChanged += (_, e) =>
+        {
+            bool compact = e.NewSize.Width < 480;
+            tabs.ColumnDefinitions[0].Width = compact ? GridLength.Star : GridLength.Auto;
+            tabs.ColumnDefinitions[4].Width = compact ? new GridLength(0) : GridLength.Star;
+            tabs.ColumnSpacing = compact ? 4 : 8;
+            foreach (var tab in ribbonTabs.Items.OfType<AlderTabItem>())
+                tab.Padding = new Thickness(compact ? 6 : 17, 3);
+        };
         Place(ribbon, Surface(tabs, new(0, 0, 0, 1)));
 
-        var bar = new Grid { ColumnDefinitions = new("*,Auto"), ColumnSpacing = 8, Margin = new Thickness(12, 0) };
+        var bar = new Grid
+        {
+            ColumnDefinitions = new("*,Auto"), RowDefinitions = new("75,0"),
+            ColumnSpacing = 8, Margin = new Thickness(12, 0)
+        };
         var margins = PageTool("Margins", "margins", out marginValue);
         margins.Flyout = MarginPopover();
         var direction = PageTool("Orientation", "pageOrientation", out directionValue);
@@ -73,7 +89,17 @@ public sealed partial class AlderReportDesign
             Button("ZoomIn", "plus", () => canvas.SetZoom(canvas.Zoom * 1.2)), Button("Fit", "fit", () => canvas.SetZoom(null)));
         Place(bar, Scroll(Row(12, fileTools, pageTools, arrangeTools, viewTools), true));
         preview = Button("Preview", "eye", TogglePreview, ButtonVariant.Outline);
-        Place(bar, Row(8, preview, Button("Save", "save", () => _ = SaveAsync(), ButtonVariant.Primary)), 0, 1);
+        var actions = Row(8, preview, Button("Save", "save", () => _ = SaveAsync(), ButtonVariant.Primary));
+        actions.HorizontalAlignment = HorizontalAlignment.Right;
+        Place(bar, actions, 0, 1);
+        bar.SizeChanged += (_, e) =>
+        {
+            bool stacked = e.NewSize.Width < 520;
+            bar.RowDefinitions[1].Height = stacked ? new GridLength(40) : new GridLength(0);
+            Grid.SetRow(actions, stacked ? 1 : 0);
+            Grid.SetColumn(actions, stacked ? 0 : 1);
+            Grid.SetColumnSpan(actions, stacked ? 2 : 1);
+        };
         var bottom = Surface(bar, new(0, 0, 0, 1));
         bottom[!Border.BackgroundProperty] = new DynamicResourceExtension("AlderSurface");
         Place(ribbon, bottom, 1);

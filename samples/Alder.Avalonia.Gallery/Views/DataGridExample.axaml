@@ -1624,13 +1624,7 @@
                                  SelectedKeys="{CompiledBinding ProductSelection, Mode=TwoWay}"
                                  SortDescriptor="{CompiledBinding ProductSort, Mode=TwoWay}">
               <alder:AlderTableColumn Key="name" Header="{DynamicResource GalleryText.DataGridProduct}" Width="3*" MinWidth="216" CanSort="True" SortComparison="{CompiledBinding CompareName}" CellTemplate="{StaticResource GridProductName}" />
-              <alder:AlderTableColumn Key="code" Header="{DynamicResource GalleryText.DataGridSku}" Width="1*" MinWidth="95" CanSort="True" SortComparison="{CompiledBinding CompareCode}">
-                <alder:AlderTableColumn.CellTemplate>
-                  <DataTemplate x:DataType="vm:DataGridDemoRow">
-                    <alder:AlderTextBlock Text="{CompiledBinding Code}" TextTrimming="CharacterEllipsis" />
-                  </DataTemplate>
-                </alder:AlderTableColumn.CellTemplate>
-              </alder:AlderTableColumn>
+              <alder:AlderTableColumn Key="code" Header="{DynamicResource GalleryText.DataGridSku}" Width="Auto" MinWidth="95" CanSort="True" SortComparison="{CompiledBinding CompareCode}" Binding="{CompiledBinding Code, DataType={x:Type vm:DataGridDemoRow}}" />
               <alder:AlderTableColumn Key="status" Header="{DynamicResource GalleryText.DataGridStatus}" Width="1.4*" MinWidth="108" CanSort="True" SortComparison="{CompiledBinding CompareStatus}" CellTemplate="{StaticResource GridStatus}" />
               <alder:AlderTableColumn Key="count" Header="{DynamicResource GalleryText.DataGridStock}" Width="1*" HorizontalContentAlignment="Right" MinWidth="88" CanSort="True" SortComparison="{CompiledBinding CompareCount}">
                 <alder:AlderTableColumn.CellTemplate>
@@ -1690,7 +1684,7 @@
         {
             Key = "code",
             Header = "Sku",
-            Width = new GridLength(1, GridUnitType.Star),
+            Width = GridLength.Auto,
             MinWidth = 95,
             CanSort = true,
             SortComparison = viewModel.CompareCode,

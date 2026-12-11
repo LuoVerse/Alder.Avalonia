@@ -18,6 +18,101 @@ public class TreeAndPickerSelectionInteractions
 {
     private sealed record Node(string Id, string Caption, params Node[] Children);
 
+    [AvaloniaTheory]
+    [InlineData(false)]
+    [InlineData(true)]
+    public void PickerKeepsAHighlightWhileThePointerCrossesAnOptionGap(bool autocomplete)
+    {
+        AlderPicker picker = autocomplete ? new AlderAutocomplete() : new AlderSelect();
+        picker.ItemsSource = new[] { "First", "Second" };
+        var window = Show(picker);
+        try
+        {
+            picker.IsDropDownOpen = true;
+            Pump(window);
+            var list = Assert.Single(window.GetVisualDescendants().OfType<PickerList>());
+            var first = Assert.IsType<ListBoxItem>(list.ContainerFromIndex(0));
+            var second = Assert.IsType<ListBoxItem>(list.ContainerFromIndex(1));
+            var from = first.TranslatePoint(new Rect(first.Bounds.Size).Center, window)!.Value;
+            var to = second.TranslatePoint(new Rect(second.Bounds.Size).Center, window)!.Value;
+
+            for (int step = 0; step <= 64; step++)
+            {
+                window.MouseMove(from + (to - from) * (step / 64d));
+                Assert.NotEqual(first.Classes.Contains("picker-hover"), second.Classes.Contains("picker-hover"));
+            }
+            Assert.Contains("picker-hover", second.Classes);
+
+            window.MouseMove(new Point(2, 2));
+            Assert.DoesNotContain("picker-hover", first.Classes);
+            Assert.DoesNotContain("picker-hover", second.Classes);
+        }
+        finally { window.Close(); }
+    }
+
+    [AvaloniaFact]
+    public void SelectUsesCurrentOptionsAndHeaderAfterPreparingOnHover()
+    {
+        var picker = new AlderSelect { ItemsSource = new[] { "Original" } };
+        var window = Show(picker);
+        try
+        {
+            var trigger = picker.GetVisualDescendants().OfType<Button>().Single(c => c.Name == "PART_Trigger");
+            var point = trigger.TranslatePoint(new Rect(trigger.Bounds.Size).Center, window)!.Value;
+            window.MouseMove(point);
+            Pump(window);
+            Assert.False(picker.IsDropDownOpen);
+
+            var header = new AlderTextBlock { Text = "Available now" };
+            picker.DropDownHeader = header;
+            picker.ItemsSource = new[] { "Updated" };
+            window.MouseDown(point, MouseButton.Left);
+            window.MouseUp(point, MouseButton.Left);
+            Pump(window);
+
+            Assert.True(picker.IsDropDownOpen);
+            Assert.Contains(header, window.GetVisualDescendants());
+            Press(window, PhysicalKey.ArrowDown);
+            Press(window, PhysicalKey.Enter);
+            Assert.Equal("Updated", picker.SelectedItem);
+        }
+        finally { window.Close(); }
+    }
+
+    [AvaloniaFact]
+    public void PreparedSelectReturnsToVirtualizedRowsWhenItsCollectionGrows()
+    {
+        var options = new ObservableCollection<string> { "First", "Second" };
+        var picker = new AlderSelect { ItemsSource = options, MaxDropDownHeight = 120 };
+        var window = Show(picker);
+        try
+        {
+            var trigger = picker.GetVisualDescendants().OfType<Button>().Single(c => c.Name == "PART_Trigger");
+            var point = trigger.TranslatePoint(new Rect(trigger.Bounds.Size).Center, window)!.Value;
+            window.MouseMove(point);
+            Pump(window);
+            Assert.False(picker.IsDropDownOpen);
+            Assert.Empty(window.GetVisualDescendants().OfType<ListBox>());
+
+            window.MouseDown(point, MouseButton.Left);
+            window.MouseUp(point, MouseButton.Left);
+            Pump(window);
+            var list = Assert.Single(window.GetVisualDescendants().OfType<ListBox>());
+            Assert.IsType<StackPanel>(list.ItemsPanelRoot);
+            var firstRow = Assert.IsType<ListBoxItem>(list.ContainerFromIndex(0));
+            Assert.True(picker.TryFindResource("AlderSelectTextRowTemplate", out var textTemplate));
+            Assert.Same(textTemplate, firstRow.ContentTemplate);
+
+            for (int i = 0; i < 40; i++) options.Add($"Option {i}");
+            Pump(window);
+            Assert.IsType<VirtualizingStackPanel>(list.ItemsPanelRoot);
+            Press(window, PhysicalKey.End);
+            Press(window, PhysicalKey.Enter);
+            Assert.Equal("Option 39", picker.SelectedItem);
+        }
+        finally { window.Close(); }
+    }
+
     [AvaloniaFact]
     public void CheckboxesCascadeIndependentlyOfRowSelectionAndSupportSpace()
     {

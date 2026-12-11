@@ -17,6 +17,8 @@ Keep the control's built-in motion as the starting point. Match the animation to
 
 [Find the version’s control themes and transition conditions](../components/themes.md). The camera movement in FlyTo checks reduced motion in [AlderMap.cs](../../src/Alder.Avalonia/Controls/DataDisplay/AlderMap.cs). Cluster transitions use [AlderMapClusters.cs](../../src/Alder.Avalonia/Controls/DataDisplay/AlderMapClusters.cs).
 
+Select and Autocomplete show their lists at the final placement from the first visible frame. A standard Select lays out short text lists in a temporary overlay host during hover or keyboard focus. The preparation keeps the picker closed. Autocomplete shows the popup search field’s focus outline as soon as the field gains focus. The picker popup fades out on dismissal when motion is enabled. Dropdown starts its fade with the first composited frame at its final size and position. Reduced motion shows or hides the surface immediately.
+
 ## Wire the reduced-motion preference
 
 `AlderMotion.Reduced` is an inheritable attached property. Bind it on a window or layout root to a notifying Boolean preference, or call `AlderMotion.SetReduced(root, value)` when the host supplies it. The host decides how to load any user or system preference. If an overlay has a separate host, verify the effective preference there. App-authored Avalonia animations must honor the same preference through their own styles or code.

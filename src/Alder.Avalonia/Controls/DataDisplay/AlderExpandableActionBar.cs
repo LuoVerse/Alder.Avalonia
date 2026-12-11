@@ -24,6 +24,8 @@ public enum AlderExpandableActionBarSize
 /// <summary>An inline toolbar that reveals action labels on hover, focus or an initial touch.</summary>
 public sealed class AlderExpandableActionBar : SelectingItemsControl
 {
+    private const double HoverAnchorRadius = 3;
+
     /// <summary>Identifies the bindable expanded state.</summary>
     public static readonly StyledProperty<bool> IsExpandedProperty =
         AvaloniaProperty.Register<AlderExpandableActionBar, bool>(nameof(IsExpanded), defaultBindingMode: BindingMode.TwoWay);
@@ -80,9 +82,17 @@ public sealed class AlderExpandableActionBar : SelectingItemsControl
     private bool framePending;
     private long revealStarted;
     private double revealFrom;
+    private (IPointer Pointer, Point Position, AlderExpandableActionBarItem Item)? hoverAnchor;
+    private (IPointer Pointer, AlderExpandableActionBarItem Item, bool ClickOnRelease)? anchoredPress;
 
     /// <summary>Initializes a toolbar that selects the most recently invoked action.</summary>
-    public AlderExpandableActionBar() => AddHandler(Button.ClickEvent, HandleAction);
+    public AlderExpandableActionBar()
+    {
+        AddHandler(Button.ClickEvent, HandleAction);
+        AddHandler(PointerMovedEvent, OnToolbarPointerMoved, RoutingStrategies.Tunnel, handledEventsToo: true);
+        AddHandler(PointerPressedEvent, OnToolbarPointerPressed, RoutingStrategies.Tunnel);
+        AddHandler(PointerReleasedEvent, OnToolbarPointerReleased, RoutingStrategies.Tunnel, handledEventsToo: true);
+    }
 
     internal AlderExpandableActionBarItem? HighlightedItem => highlighted;
 
@@ -119,6 +129,8 @@ public sealed class AlderExpandableActionBar : SelectingItemsControl
     {
         top?.RemoveHandler(PointerPressedEvent, OnOutsidePress);
         top = null;
+        hoverAnchor = null;
+        CancelAnchoredPress();
         CancelCollapse();
         framePending = mouseOver = keyboardWithin = touchRevealed = false;
         SetHovered(null);
@@ -150,17 +162,34 @@ public sealed class AlderExpandableActionBar : SelectingItemsControl
     protected override void OnPointerEntered(PointerEventArgs e)
     {
         base.OnPointerEntered(e);
+        BeginPointerHover(e);
+    }
+
+    private void BeginPointerHover(PointerEventArgs e)
+    {
         if (e.Pointer.Type == PointerType.Touch) return;
         mouseOver = true;
-        if (ExpandOnHover) Open();
+        if (ExpandOnHover)
+        {
+            if (!IsExpanded && e.Pointer.Type == PointerType.Mouse && top is { } root &&
+                root.InputHitTest(e.GetPosition(root)) is Visual hit &&
+                hit.FindAncestorOfType<AlderExpandableActionBarItem>(includeSelf: true) is { } item && CanInvoke(item))
+            {
+                hoverAnchor = (e.Pointer, e.GetPosition(root), item);
+                SetHovered(item);
+            }
+            Open();
+        }
     }
 
     /// <inheritdoc />
     protected override void OnPointerExited(PointerEventArgs e)
     {
         base.OnPointerExited(e);
-        if (e.Pointer.Type == PointerType.Touch) return;
+        if (e.Pointer.Type == PointerType.Touch || (e.Pointer.Captured == this && hoverAnchor?.Pointer == e.Pointer))
+            return;
         mouseOver = false;
+        hoverAnchor = null;
         SetHovered(null);
         if (ExpandOnHover && !keyboardWithin && !touchRevealed) ScheduleCollapse();
     }
@@ -206,16 +235,86 @@ public sealed class AlderExpandableActionBar : SelectingItemsControl
         return true;
     }
 
-    internal void SetHovered(AlderExpandableActionBarItem? item)
+    internal bool SetHovered(AlderExpandableActionBarItem? item)
     {
-        if (hovered == item) return;
-        hovered = item;
-        ItemsPanelRoot?.InvalidateArrange();
+        if (item is not null && hoverAnchor is { } anchor && anchor.Item != item) return false;
+        if (hovered != item)
+        {
+            hovered = item;
+            ItemsPanelRoot?.InvalidateArrange();
+        }
+        return true;
     }
 
     internal void ClearHovered(AlderExpandableActionBarItem item)
     {
+        if (hoverAnchor?.Item == item) hoverAnchor = null;
         if (hovered == item) SetHovered(null);
+    }
+
+    private void OnToolbarPointerMoved(object? sender, PointerEventArgs e)
+    {
+        // A routed mouse move can reach a newly attached toolbar before pointer-over state is established.
+        if (!mouseOver && new Rect(Bounds.Size).ContainsExclusive(e.GetPosition(this)))
+            BeginPointerHover(e);
+        if (hoverAnchor is not { } anchor || anchor.Pointer != e.Pointer || top is not { } root ||
+            ((Vector)(e.GetPosition(root) - anchor.Position)).Length <= HoverAnchorRadius) return;
+
+        // Layout can change hit testing under a stationary pointer. Only actual travel hands off the action.
+        hoverAnchor = null;
+        if (anchoredPress is { } press)
+        {
+            press.Item.SetAnchoredPressed(false);
+            anchoredPress = (press.Pointer, press.Item, false);
+        }
+        if (e.Source is Visual hit && hit.FindAncestorOfType<AlderExpandableActionBarItem>(includeSelf: true) is { } item &&
+            CanInvoke(item))
+            item.Hover(this);
+    }
+
+    private void OnToolbarPointerPressed(object? sender, PointerPressedEventArgs e)
+    {
+        if (hoverAnchor is not { } anchor || anchor.Pointer != e.Pointer || top is not { } root ||
+            e.GetCurrentPoint(this).Properties.PointerUpdateKind != PointerUpdateKind.LeftButtonPressed ||
+            ((Vector)(e.GetPosition(root) - anchor.Position)).Length > HoverAnchorRadius ||
+            !CanInvoke(anchor.Item)) return;
+
+        var item = anchor.Item;
+        item.Focus(NavigationMethod.Pointer);
+        e.Pointer.Capture(this);
+        anchoredPress = (e.Pointer, item, item.ClickMode == ClickMode.Release);
+        item.SetAnchoredPressed(true);
+        e.Handled = true;
+        if (item.ClickMode == ClickMode.Press) item.InvokeAnchored();
+    }
+
+    private void OnToolbarPointerReleased(object? sender, PointerReleasedEventArgs e)
+    {
+        if (anchoredPress is not { } press || press.Pointer != e.Pointer ||
+            e.InitialPressMouseButton != MouseButton.Left) return;
+
+        bool invoke = press.ClickOnRelease && hoverAnchor is { } anchor && top is { } root &&
+            ((Vector)(e.GetPosition(root) - anchor.Position)).Length <= HoverAnchorRadius && CanInvoke(press.Item);
+        CancelAnchoredPress();
+        e.Pointer.Capture(null);
+        e.Handled = true;
+        if (invoke) press.Item.InvokeAnchored();
+    }
+
+    /// <inheritdoc />
+    protected override void OnPointerCaptureLost(PointerCaptureLostEventArgs e)
+    {
+        if (e.Source == this) CancelAnchoredPress();
+        base.OnPointerCaptureLost(e);
+    }
+
+    private bool CanInvoke(AlderExpandableActionBarItem item) =>
+        item.IsEffectivelyEnabled && item.IsEffectivelyVisible && ItemsControlFromItemContainer(item) == this;
+
+    private void CancelAnchoredPress()
+    {
+        anchoredPress?.Item.SetAnchoredPressed(false);
+        anchoredPress = null;
     }
 
     internal void UpdateHighlight(AlderExpandableActionRail rail)
@@ -255,6 +354,7 @@ public sealed class AlderExpandableActionBar : SelectingItemsControl
     private void Close()
     {
         CancelCollapse();
+        hoverAnchor = null;
         SetHovered(null);
         SetCurrentValue(IsExpandedProperty, false);
     }

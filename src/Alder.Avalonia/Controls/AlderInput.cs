@@ -33,6 +33,12 @@ public enum InputType
 /// <summary>Extends the native text box with Alder field styling and validation states.</summary>
 public class AlderInput : TextBox
 {
+    /// <summary>Identifies the <see cref="Shape"/> property.</summary>
+    public static readonly StyledProperty<ButtonShape> ShapeProperty = AlderButton.ShapeProperty.AddOwner<AlderInput>();
+
+    /// <summary>The corner preset. Default uses the control theme.</summary>
+    public ButtonShape Shape { get => GetValue(ShapeProperty); set => SetValue(ShapeProperty, value); }
+
     /// <summary>Identifies the <see cref="Variant"/> Avalonia property.</summary>
     public static readonly StyledProperty<InputVariant> VariantProperty =
         AvaloniaProperty.Register<AlderInput, InputVariant>(nameof(Variant));

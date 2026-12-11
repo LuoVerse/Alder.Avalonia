@@ -162,16 +162,29 @@ internal sealed class AlderSidebarRowFrame : Decorator
 
     public double RailSize { get => GetValue(RailSizeProperty); set => SetValue(RailSizeProperty, value); }
 
-    static AlderSidebarRowFrame() => AffectsArrange<AlderSidebarRowFrame>(RailSizeProperty);
+    static AlderSidebarRowFrame() => AffectsMeasure<AlderSidebarRowFrame>(RailSizeProperty);
+
+    protected override Size MeasureOverride(Size availableSize)
+    {
+        if (Child is not { } child) return default;
+        // Measure the button at the inset width so the fading label cannot widen its layout.
+        double inset = GetInset(availableSize.Width);
+        child.Measure(new Size(availableSize.Width - 2 * inset, availableSize.Height));
+        return child.DesiredSize.WithWidth(child.DesiredSize.Width + 2 * inset);
+    }
 
     protected override Size ArrangeOverride(Size finalSize)
     {
-        double width = finalSize.Width;
-        double collapsedWidth = this.FindAncestorOfType<AlderAppLayout>()?.CollapsedSidebarWidth ?? 48;
-        double inset = Math.Clamp((collapsedWidth + 16 - width) / 16, 0, 1) * Math.Max(0, (collapsedWidth - RailSize) / 2);
-        if (width <= collapsedWidth) inset = Math.Max(0, (width - RailSize) / 2);
-        Child?.Arrange(new Rect(inset, 0, Math.Max(0, width - 2 * inset), finalSize.Height));
+        double inset = GetInset(finalSize.Width);
+        Child?.Arrange(new Rect(inset, 0, finalSize.Width - 2 * inset, finalSize.Height));
         return finalSize;
+    }
+
+    private double GetInset(double width)
+    {
+        double collapsedWidth = this.FindAncestorOfType<AlderAppLayout>()?.CollapsedSidebarWidth ?? 48;
+        if (width <= collapsedWidth) return Math.Max(0, (width - RailSize) / 2);
+        return Math.Clamp((collapsedWidth + 16 - width) / 16, 0, 1) * Math.Max(0, (collapsedWidth - RailSize) / 2);
     }
 }
 

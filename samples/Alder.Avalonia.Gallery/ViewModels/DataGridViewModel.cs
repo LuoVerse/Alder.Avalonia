@@ -195,7 +195,8 @@ public sealed class DataGridViewModel : GalleryViewModel
         AsyncInvoices = new ObservableCollection<DataGridDemoRow>(Enumerable.Range(0, 8).Select(index => Invoice(index, true)));
         products = Enumerable.Range(0, 1000).Select(index => new DataGridDemoRow(index, F("ProductName", L(new[] { "Monitor", "Keyboard", "Headphones", "Camera", "Notebook", "Lamp" }[index % 6]), index + 1))
         {
-            Code = $"SKU-{8400 + index}", Role = L(index % 2 == 0 ? "Electronics" : "Accessories"),
+            Code = index == 999 ? "SKU-9399-US-WEST-02" : $"SKU-{8400 + index}",
+            Role = L(index % 2 == 0 ? "Electronics" : "Accessories"),
             Category = index % 5 == 0 ? "out" : index % 7 == 0 ? "low" : "in",
             Status = L(index % 5 == 0 ? "OutOfStock" : index % 7 == 0 ? "LowStock" : "InStock"),
             Color = index % 5 == 0 ? AlderStatusColor.Danger : index % 7 == 0 ? AlderStatusColor.Warning : AlderStatusColor.Success,

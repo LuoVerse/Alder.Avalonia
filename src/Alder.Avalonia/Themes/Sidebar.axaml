@@ -285,6 +285,8 @@
           <alder:AlderSidebarRowFrame RailSize="{DynamicResource AlderSidebarRailRowSize}">
           <Border Name="RowSurface" Background="Transparent" CornerRadius="{TemplateBinding CornerRadius}">
             <Grid ColumnDefinitions="*,Auto">
+              <Border Name="HoverSurface" Grid.ColumnSpan="2" Background="{DynamicResource AlderNeutralHover}"
+                      CornerRadius="{TemplateBinding CornerRadius}" Opacity="0" IsHitTestVisible="False" />
               <alder:AlderButton Name="PART_Row" Theme="{StaticResource AlderSidebarRowButtonTheme}" CornerRadius="{TemplateBinding CornerRadius}">
                 <alder:AlderButton.Feedback>
                   <alder:AlderPressableFeedback Effects="SpringScale" ScaleTarget="{Binding #RowSurface}" />
@@ -326,9 +328,12 @@
       <Setter Property="BorderBrush" Value="{DynamicResource AlderSidebarSelectionEdge}" />
       <Setter Property="BorderThickness" Value="1" />
     </Style>
-    <Style Selector="^:not(:selected):not(:current-row) /template/ Border#RowSurface:pointerover,
-                     ^:not(:selected):not(:current-row):focus-visible /template/ Border#RowSurface">
-      <Setter Property="Background" Value="{DynamicResource AlderNeutralHover}" />
+    <Style Selector="^:not(:selected):not(:current-row) /template/ Border#RowSurface:pointerover Border#HoverSurface,
+                     ^:not(:selected):not(:current-row):focus-visible /template/ Border#HoverSurface">
+      <Setter Property="Opacity" Value="1" />
+    </Style>
+    <Style Selector="^:selected /template/ Border#HoverSurface, ^:current-row /template/ Border#HoverSurface">
+      <Setter Property="IsVisible" Value="False" />
     </Style>
     <Style Selector="^:focus-visible:not(:disabled) /template/ Border#KeyboardFocusRing">
       <Setter Property="IsVisible" Value="True" />
@@ -340,8 +345,8 @@
     <Style Selector="^:selected /template/ alder|AlderIconPresenter#RowIcon, ^:current-row /template/ alder|AlderIconPresenter#RowIcon">
       <Setter Property="Foreground" Value="{DynamicResource AlderSidebarSelectedInk}" />
     </Style>
-    <Style Selector="^[(alder|AlderMotion.Reduced)=False] /template/ Border#RowSurface">
-      <Setter Property="Transitions"><Transitions><BrushTransition Property="Background" Duration="0:0:0.125" /></Transitions></Setter>
+    <Style Selector="^[(alder|AlderMotion.Reduced)=False] /template/ Border#HoverSurface">
+      <Setter Property="Transitions"><Transitions><DoubleTransition Property="Opacity" Duration="0:0:0.125" /></Transitions></Setter>
     </Style>
     <Style Selector="^[(alder|AlderMotion.Reduced)=False] /template/ ContentPresenter#Label">
       <Setter Property="Transitions">

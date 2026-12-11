@@ -22,4 +22,4 @@
 | 显示运行摘要或用户可见的步骤 | 用户可见的摘要用 `AlderReasoning`。检索、工具调用等可观察步骤用 `AlderChainOfThought`。从宿主允许展示的记录生成界面。 | [Reasoning](../../samples/Alder.Avalonia.Gallery/Views/ReasoningExample.axaml) · [Chain Of Thought](../../samples/Alder.Avalonia.Gallery/Views/ChainOfThoughtExample.axaml) |
 | 预览文档或编辑富文本 | 只读或流式 Markdown 用 `AlderMarkdown`，独立代码段用 `AlderCodeBlock`。需要编辑格式并保存文档状态时用 `AlderRichTextEditor`。 | [Markdown](../../samples/Alder.Avalonia.Gallery/Views/MarkdownExample.axaml) · [Code Block](../../samples/Alder.Avalonia.Gallery/Views/CodeBlockExample.axaml) · [Rich Text Editor](../../samples/Alder.Avalonia.Gallery/Views/RichTextEditorExample.axaml) |
 
-[对话与 Markdown 接入指南](../guides/chat-and-markdown.zh-CN.md) · [富文本编辑指南](../guides/rich-text-editor.zh-CN.md)
+[对话与 Markdown 接入指南](../guides/chat-and-markdown.zh-CN.md) · [富文本编辑指南](../guides/rich-text-editor.zh-CN.md) · [为编码 Agent 查找匹配版本文档](../AI-USAGE.zh-CN.md#按项目实际引用查文档)

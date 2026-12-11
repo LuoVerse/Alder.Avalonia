@@ -6,7 +6,7 @@
 
 A typed-binding column with an optional sort key and local comparison.
 
-Auto width fits the header and measured row content. The requested Width stays Auto while ActualWidth describes the layout.
+Auto width fits the header and measured row content. AlderDataGrid measures all rows in its current view, including rows outside the viewport. The requested Width stays Auto while ActualWidth describes the layout.
 
 **Base type / 基类** `TableViewColumn`
 

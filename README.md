@@ -20,7 +20,7 @@ dotnet run
 
 GitHub Actions builds and deploys the browser Gallery to GitHub Pages when changes to the browser project or control library reach `main`. [Deployment runs](https://github.com/LuoVerse/Alder.Avalonia/actions/workflows/gallery-pages.yml)
 
-For a restored NuGet package, start at `.alder-docs/<version>/llms.txt` or the [2.1.3 versioned index](https://luoverse.github.io/Alder.Avalonia/versions/2.1.3/llms.txt) for 2.1.3. See the [consumer guide](docs/AI-USAGE.md#match-the-projects-reference) for other versions. The [Gallery text index](https://luoverse.github.io/Alder.Avalonia/llms.txt) follows development.
+For a restored NuGet package, start at `.alder-docs/<version>/llms.txt` or the [2.2.0 versioned index](https://luoverse.github.io/Alder.Avalonia/versions/2.2.0/llms.txt) for 2.2.0. See the [consumer guide](docs/AI-USAGE.md#match-the-projects-reference) for other versions. The [Gallery text index](https://luoverse.github.io/Alder.Avalonia/llms.txt) follows development.
 
 ## Run the desktop Gallery
 
@@ -36,10 +36,10 @@ In Data Views → Workflow Editor, choose a leave, reimbursement, travel expense
 
 ## Use in an Avalonia app
 
-The current stable version is 2.1.3. [Release and local package download](https://github.com/LuoVerse/Alder.Avalonia/releases/tag/v2.1.3) · [2.1.3 release notes](docs/releases/2.1.3.md)
+The current stable version is 2.2.0. [Release and local package download](https://github.com/LuoVerse/Alder.Avalonia/releases/tag/v2.2.0) · [2.2.0 release notes](docs/releases/2.2.0.md)
 
 ```sh
-dotnet package add Alder.Avalonia --version 2.1.3
+dotnet package add Alder.Avalonia --version 2.2.0
 ```
 
 For local package setup and the matching documentation archive, follow the [AI integration guide](docs/AI-USAGE.md).
@@ -103,7 +103,7 @@ Write builds, screenshot probes, and local benchmark results outside the checkou
 
 ## Documentation
 
-- [2.1.3 release notes](docs/releases/2.1.3.md)
+- [2.2.0 release notes](docs/releases/2.2.0.md)
 - [2.1.2 release notes](docs/releases/2.1.2.md)
 - [2.1.0 release notes](docs/releases/2.1.0.md)
 - [2.0.5 release notes](docs/releases/2.0.5.md)

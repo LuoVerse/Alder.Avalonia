@@ -44,6 +44,7 @@ Defaults and binding modes come from Avalonia registration, before theme or styl
 | `HasInvalidInput` | `bool` | Read-only | — | — | Whether either picker contains an incomplete or invalid edit. |
 | `IsReadOnly` | `bool` | Read/write | `false` | `OneWay` | Whether both pickers are protected from user edits. |
 | `Padding` | `Thickness` | Read/write | — | `OneWay` | — |
+| `Shape` | [`ButtonShape`](../enums.md#buttonshape) | Read/write | `Default` | `OneWay` | The corner preset shared by the date and time fields. Values / 取值 `Default`, `Capsule`, `Rounded`, `SmallRadius`. |
 | `Value` | `DateTime?` | Read/write | `null` | `TwoWay` | The combined committed value. Both a date and a time are needed to produce a value. |
 
 ## Appearance and motion / 外观与动效

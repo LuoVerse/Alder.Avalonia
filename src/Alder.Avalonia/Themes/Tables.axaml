@@ -203,9 +203,6 @@
         </Border>
       </ControlTemplate>
     </Setter>
-    <Style Selector="^:pointerover, ^:pressed">
-      <Setter Property="Background" Value="{DynamicResource AlderDataGridScrollThumbActive}" />
-    </Style>
     <Style Selector="^[(alder|AlderMotion.Reduced)=False] /template/ Border#ThumbFill">
       <Setter Property="Transitions">
         <Transitions><BrushTransition Property="Background" Duration="0:0:0.12" /></Transitions>

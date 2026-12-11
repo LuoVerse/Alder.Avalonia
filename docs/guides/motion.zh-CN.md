@@ -17,6 +17,10 @@
 
 [按控件查实际主题与过渡条件](../components/themes.md)。地图 FlyTo 的减少动效分支在 [AlderMap.cs](../../src/Alder.Avalonia/Controls/DataDisplay/AlderMap.cs)，标记聚类切换见 [AlderMapClusters.cs](../../src/Alder.Avalonia/Controls/DataDisplay/AlderMapClusters.cs)。
 
+Select 和 Autocomplete 的列表在首个可见帧就处于最终位置。Autocomplete 浮层内的搜索框获得焦点时立即显示焦点描边。开启动效时选择器浮层关闭会淡出。Dropdown 从首个合成帧起就在最终尺寸和位置淡入，减少动效时立即显示或隐藏。
+
+标准 Select 会在鼠标悬停或键盘聚焦时，用临时浮层宿主提前布局较短的纯文本列表。预备期间选择器仍处于关闭状态。
+
 ## 接入减少动效偏好
 
 `AlderMotion.Reduced` 是可继承的附加属性。可在窗口或布局根绑定一个可通知的布尔偏好，或由宿主调用 `AlderMotion.SetReduced(root, value)`。用户偏好或系统偏好如何读取由宿主决定。浮层由独立宿主承载时，在实际宿主检查生效状态。应用自己写的 Avalonia 动画也应通过样式或代码读取同一偏好。

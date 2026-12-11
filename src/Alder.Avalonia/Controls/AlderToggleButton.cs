@@ -16,6 +16,12 @@ public enum ToggleButtonVariant
 /// <summary>Extends the native toggle button with Alder variants, sizing, and icon presentation.</summary>
 public class AlderToggleButton : ToggleButton
 {
+    /// <summary>Identifies the <see cref="Shape"/> property.</summary>
+    public static readonly StyledProperty<ButtonShape> ShapeProperty = AlderButton.ShapeProperty.AddOwner<AlderToggleButton>();
+
+    /// <summary>The corner preset. Default uses the control theme.</summary>
+    public ButtonShape Shape { get => GetValue(ShapeProperty); set => SetValue(ShapeProperty, value); }
+
     /// <summary>Identifies the animated feedback settings.</summary>
     public static readonly StyledProperty<AlderPressableFeedback?> FeedbackProperty =
         AlderButton.FeedbackProperty.AddOwner<AlderToggleButton>();

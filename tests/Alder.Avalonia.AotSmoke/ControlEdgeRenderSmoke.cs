@@ -30,6 +30,7 @@ internal static class ControlEdgeRenderSmoke
             {
                 VerifyRoundedWindow(theme, scale);
                 VerifyWorkflowWorkspaceCorners(theme, scale);
+                VerifyCompactReportChrome(theme, scale);
                 VerifySalashWindowFrame(theme, scale);
                 VerifyColorArea(theme, scale);
                 VerifyColorSlider(theme, scale);
@@ -46,6 +47,8 @@ internal static class ControlEdgeRenderSmoke
                 VerifyPopoverBackdrop(theme, scale);
                 VerifyHoverCardBackdrop(theme, scale);
                 VerifyNavbarBackdrop(theme, scale);
+                VerifySidebarRailIcons(theme, scale);
+                VerifySidebarRowHover(theme, scale);
                 VerifyImageToolbarBackdrop(theme, scale);
                 VerifyExpandableToolbarBackdrop(theme, scale);
                 VerifyActionBarBackdrop(theme, scale);
@@ -61,6 +64,7 @@ internal static class ControlEdgeRenderSmoke
                 VerifyTimePickerPopup(theme, scale);
                 VerifyDateTimePickerFocus(theme, scale);
                 VerifyContextMenuScrollBar(theme, scale);
+                VerifyMenuHoverHandoff(theme, scale);
                 VerifyMenuEntrance(theme, scale);
             }
 
@@ -71,6 +75,7 @@ internal static class ControlEdgeRenderSmoke
                 VerifyChatSourcesChevron(theme, scale);
                 VerifyInputLoadingIndicator(theme, scale);
                 VerifyButtonFocus(theme, scale);
+                VerifyStandardEdges(theme, scale);
                 VerifyButtonStyles(theme, scale);
                 VerifyPopoverFocusReturn(theme, scale);
                 VerifySegmentFocus(theme, scale);
@@ -102,6 +107,168 @@ internal static class ControlEdgeRenderSmoke
             VerifyDataGridActionMenu(TableColumnPin.End, scale);
             VerifyDataGridActionMenu(TableColumnPin.None, scale);
         }
+    }
+
+    private static void VerifySidebarRailIcons(ThemeVariant theme, double scale)
+    {
+        var square = Geometry.Parse("M0,0 H16 V16 H0 Z");
+        var selected = new AlderSidebarItem { Header = "Dashboard overview", Icon = square };
+        var grouped = new AlderSidebarItem { Header = "Workspace settings", Icon = square };
+        var sidebar = new AlderSidebar
+        {
+            CompactRows = true, IsSearchEnabled = true, SelectedItem = selected,
+            Content = new StackPanel
+            {
+                Children =
+                {
+                    new AlderSidebarMenu { Items = { selected } },
+                    new AlderSidebarGroup { Header = "Workspace", Content = new AlderSidebarMenu { Items = { grouped } } }
+                }
+            }
+        };
+        var host = new AlderSidebarHost
+        {
+            Sidebar = sidebar, SidebarBreakpoint = 0, SidebarCollapse = AppLayoutSidebarCollapse.Icon, IsSidebarOpen = false
+        };
+        var window = Show(host, theme, scale);
+        try
+        {
+            AlderMotion.SetReduced(window, false);
+            using var frame = Capture(window);
+            if (!sidebar.IsRail) throw new InvalidOperationException("Expected the Sidebar icon rail.");
+            var rail = new Rect(sidebar.TranslatePoint(default, window)!.Value, sidebar.Bounds.Size);
+            foreach (var item in new[] { selected, grouped })
+            {
+                var row = item.GetVisualDescendants().OfType<Border>().Single(part => part.Name == "RowSurface");
+                var icon = item.GetVisualDescendants().OfType<AlderIconPresenter>().Single(part => part.Name == "RowIcon");
+                var ink = ((ISolidColorBrush)icon.Foreground!).Color;
+                var expected = new SKColor(ink.R, ink.G, ink.B);
+                var center = row.TranslatePoint(new Rect(row.Bounds.Size).Center, window)!.Value;
+                int y = (int)(center.Y * scale);
+                int first = frame.Width, last = -1;
+                for (int x = (int)Math.Ceiling(rail.Left * scale); x < (int)(rail.Right * scale); x++)
+                {
+                    if (Difference(frame.GetPixel(x, y), expected) > 16) continue;
+                    first = Math.Min(first, x);
+                    last = x;
+                }
+
+                double inkCenter = (first + last + 1) / 2d;
+                if (last - first + 1 < 14 * scale ||
+                    Math.Abs(inkCenter - center.X * scale) > 1 ||
+                    Math.Abs(inkCenter - rail.Center.X * scale) > 1)
+                    throw new InvalidOperationException(
+                        $"Sidebar rail icon '{item.Header}' at {inkCenter}px was not centered on its row at {center.X * scale}px ({theme.Key}, {scale}×).");
+            }
+        }
+        finally { window.Close(); }
+    }
+
+    private static void VerifySidebarRowHover(ThemeVariant theme, double scale)
+    {
+        var selected = new AlderSidebarItem { Header = "Selected page" };
+        var first = new AlderSidebarItem { Header = "First page" };
+        var second = new AlderSidebarItem { Header = "Second page" };
+        var sidebar = new AlderSidebar
+        {
+            Width = 220, HorizontalAlignment = HorizontalAlignment.Left, SelectedItem = selected,
+            Content = new AlderSidebarMenu { Items = { selected, first, second } }
+        };
+        var window = Show(sidebar, theme, scale);
+        try
+        {
+            using var initial = Capture(window);
+            var selectedPoint = RowPoint(selected);
+            var firstPoint = RowPoint(first);
+            var secondPoint = RowPoint(second);
+            var outside = new Point(300, firstPoint.Y);
+            var selectedFill = Pixel(initial, selectedPoint, scale);
+            var firstIdle = Pixel(initial, firstPoint, scale);
+            var secondIdle = Pixel(initial, secondPoint, scale);
+            window.MouseMove(firstPoint);
+            using var firstHovered = Capture(window);
+            var firstHover = Pixel(firstHovered, firstPoint, scale);
+            window.MouseMove(secondPoint);
+            using var secondHovered = Capture(window);
+            var secondHover = Pixel(secondHovered, secondPoint, scale);
+            if (Difference(firstIdle, firstHover) < 6 || Difference(secondIdle, secondHover) < 6)
+                throw new InvalidOperationException($"Sidebar rows did not show hover feedback in {theme} at {scale}×.");
+            window.MouseMove(outside);
+            using var idle = Capture(window);
+            AlderMotion.SetReduced(window, false);
+
+            VerifyTransition(firstPoint, firstIdle, firstHover, secondIdle, secondIdle);
+            VerifyTransition(secondPoint, firstHover, firstIdle, secondIdle, secondHover);
+            VerifyTransition(outside, firstIdle, firstIdle, secondHover, secondIdle);
+
+            Point RowPoint(AlderSidebarItem item)
+            {
+                var row = item.GetVisualDescendants().OfType<Border>().Single(part => part.Name == "RowSurface");
+                return row.TranslatePoint(new Point(row.Bounds.Width - 25, row.Bounds.Height / 2), window)!.Value;
+            }
+
+            void VerifyTransition(Point pointer, SKColor firstFrom, SKColor firstTo, SKColor secondFrom, SKColor secondTo)
+            {
+                window.MouseMove(pointer);
+                var elapsed = Stopwatch.StartNew();
+                do
+                {
+                    using var frame = Capture(window);
+                    var firstFill = Pixel(frame, firstPoint, scale);
+                    var secondFill = Pixel(frame, secondPoint, scale);
+                    if (!IsColorBetween(firstFill, firstFrom, firstTo) || !IsColorBetween(secondFill, secondFrom, secondTo) ||
+                        Difference(Pixel(frame, selectedPoint, scale), selectedFill) > 2)
+                        throw new InvalidOperationException(
+                            $"Sidebar row fill flashed in {theme} at {scale}× ({firstFrom} → {firstFill} → {firstTo}, {secondFrom} → {secondFill} → {secondTo}).");
+                    using var nextFrame = new CancellationTokenSource(TimeSpan.FromMilliseconds(10));
+                    Dispatcher.UIThread.MainLoop(nextFrame.Token);
+                } while (elapsed.ElapsedMilliseconds < 160);
+
+                using var settled = Capture(window);
+                if (Difference(Pixel(settled, firstPoint, scale), firstTo) > 2 ||
+                    Difference(Pixel(settled, secondPoint, scale), secondTo) > 2)
+                    throw new InvalidOperationException($"Sidebar row fill did not settle in {theme} at {scale}×.");
+            }
+        }
+        finally { window.Close(); }
+    }
+
+    private static void VerifyCompactReportChrome(ThemeVariant theme, double scale)
+    {
+        var editor = new AlderReportDesign { EditorLanguage = "en" };
+        var window = Show(editor, theme, scale);
+        window.Width = 348;
+        window.Height = 760;
+        try
+        {
+            using var frame = Capture(window);
+            var marginTool = Button("Page margins");
+            var preview = Button("Preview");
+            var data = Button("Sample data");
+            var bounds = new Rect(editor.Bounds.Size);
+            var previewBounds = InEditor(preview);
+            var dataBounds = InEditor(data);
+            if (previewBounds.Top <= InEditor(marginTool).Bottom ||
+                !bounds.Contains(previewBounds) || !bounds.Contains(dataBounds) || !data.IsIconOnly)
+                throw new InvalidOperationException($"Compact Report Designer tools overlap or overflow ({theme.Key}, {scale}×).");
+
+            var center = data.TranslatePoint(new Rect(data.Bounds.Size).Center, window)!.Value;
+            var dataColor = ((ISolidColorBrush)data.Foreground!).Color;
+            var glyphColor = new SKColor(dataColor.R, dataColor.G, dataColor.B);
+            int ink = 0;
+            for (int y = -8; y <= 8; y++)
+            for (int x = -8; x <= 8; x++)
+                if (Difference(Pixel(frame, center + new Vector(x, y), scale), glyphColor) <= 16) ink++;
+            if (ink < 5)
+                throw new InvalidOperationException($"The compact Sample data icon did not paint ({theme.Key}, {scale}×).");
+        }
+        finally { window.Close(); }
+
+        AlderButton Button(string name) => editor.GetVisualDescendants().OfType<AlderButton>()
+            .Single(button => AutomationProperties.GetName(button) == name);
+
+        Rect InEditor(Control control) =>
+            new(control.TranslatePoint(default, editor)!.Value, control.Bounds.Size);
     }
 
     private static void VerifyCollapsedReportBands(bool preview, double scale)
@@ -546,8 +713,7 @@ internal static class ControlEdgeRenderSmoke
                 do
                 {
                     pixel = ReadPixel();
-                    if (!Between(pixel.Red, from.Red, to.Red) || !Between(pixel.Green, from.Green, to.Green) ||
-                        !Between(pixel.Blue, from.Blue, to.Blue))
+                    if (!IsColorBetween(pixel, from, to))
                         throw new InvalidOperationException(
                             $"Ghost ToggleButton flashed on pointer {direction} in {theme} at {scale}× ({from} → {pixel} → {to}).");
                     using var nextFrame = new CancellationTokenSource(TimeSpan.FromMilliseconds(10));
@@ -557,12 +723,16 @@ internal static class ControlEdgeRenderSmoke
                 if (Difference(ReadPixel(), to) > 2)
                     throw new InvalidOperationException($"Ghost ToggleButton did not settle after pointer {direction} in {theme} at {scale}×.");
             }
-
-            static bool Between(byte value, byte start, byte end) =>
-                value >= Math.Min(start, end) - 2 && value <= Math.Max(start, end) + 2;
         }
         finally { window.Close(); }
     }
+
+    private static bool IsColorBetween(SKColor value, SKColor start, SKColor end) =>
+        Between(value.Red, start.Red, end.Red) && Between(value.Green, start.Green, end.Green) &&
+        Between(value.Blue, start.Blue, end.Blue);
+
+    private static bool Between(byte value, byte start, byte end) =>
+        value >= Math.Min(start, end) - 2 && value <= Math.Max(start, end) + 2;
 
     private static void VerifyBloomMenuHandoff(Window window, AlderBloomMenu menu, double scale)
     {
@@ -1754,6 +1924,23 @@ internal static class ControlEdgeRenderSmoke
         {
             start.Focus();
             using var rest = Capture(window);
+            var face = enter.TranslatePoint(new Point(24, enter.Bounds.Height / 2), window)!.Value;
+            var normal = new SKColor(0x04, 0x85, 0xF7);
+            var active = new SKColor(0x35, 0x92, 0xF9);
+            if (Difference(Pixel(rest, face, scale), normal) > 2)
+                throw new InvalidOperationException($"Primary button did not render the Web default fill ({theme.Key}, {scale}×).");
+
+            window.MouseMove(face);
+            using var hover = Capture(window);
+            window.MouseDown(face, MouseButton.Left);
+            using var pressed = Capture(window);
+            window.MouseUp(face, MouseButton.Left);
+            window.MouseMove(new Point(2, 2));
+            if (Difference(Pixel(hover, face, scale), active) > 2 ||
+                Difference(Pixel(pressed, face, scale), active) > 2)
+                throw new InvalidOperationException($"Primary button did not render the Web hover and pressed fills ({theme.Key}, {scale}×).");
+
+            start.Focus();
             Tab(window);
             using var focused = Capture(window);
             CheckFocusFill(enter, rest, focused, "AlderAccentHover");
@@ -1778,6 +1965,155 @@ internal static class ControlEdgeRenderSmoke
                 Pixel(after, outside, scale) != Pixel(before, outside, scale))
                 throw new InvalidOperationException($"{button.Name ?? button.Content} did not show its focus fill inside the button ({theme.Key}, {scale}×).");
         }
+    }
+
+    private static void VerifyStandardEdges(ThemeVariant theme, double scale)
+    {
+        var button = new AlderButton { Content = "Outline", Variant = ButtonVariant.Outline, Width = 160 };
+        var input = new AlderInput { PlaceholderText = "Secondary input", Variant = InputVariant.Secondary };
+        var select = new AlderSelect { ItemsSource = new[] { "Option" } };
+        var textEntry = new AlderInput { PlaceholderText = "Name" };
+        var combo = new AlderComboBox { ItemsSource = new[] { "Option" }, MenuTrigger = PickerMenuTrigger.Manual };
+        var autocomplete = new AlderAutocomplete { ItemsSource = new[] { "Option" } };
+        var link = new AlderLink { Content = "Details" };
+        var panel = new StackPanel
+        {
+            Spacing = 18, Margin = new Thickness(24),
+            Children = { button, input, select, link, textEntry, combo, autocomplete }
+        };
+        var window = Show(panel, theme, scale);
+        try
+        {
+            var accent = new SKColor(0x04, 0x85, 0xF7);
+            var danger = theme == ThemeVariant.Dark ? new SKColor(0xDB, 0x3B, 0x3E) : new SKColor(0xFF, 0x38, 0x3C);
+            var border = theme == ThemeVariant.Dark ? new SKColor(0x28, 0x28, 0x2C) : new SKColor(0xDD, 0xDE, 0xE0);
+            var target = PointAt(button, 16);
+
+            using var rest = Capture(window);
+            VerifyOutline(rest, "rest");
+            var editor = combo.GetVisualDescendants().OfType<AlderInput>().Single(x => x.Name == "PART_Editor");
+            if (theme == ThemeVariant.Dark)
+            {
+                foreach (var field in new Control[] { textEntry, select, editor, autocomplete })
+                {
+                    var edge = Pixel(rest, PointAt(field, -.5), scale);
+                    var outside = Pixel(rest, PointAt(field, -2.5), scale);
+                    if (edge.Red < 30 || edge.Red > 49 || outside.Red >= 20)
+                        throw new InvalidOperationException($"{field.GetType().Name} lost its subtle dark edge ({scale}×).");
+                }
+            }
+            window.MouseMove(target);
+            using var hover = Capture(window);
+            VerifyOutline(hover, "hover");
+            window.MouseDown(target, MouseButton.Left);
+            using var pressed = Capture(window);
+            VerifyOutline(pressed, "pressed");
+            window.MouseUp(target, MouseButton.Left);
+            window.MouseMove(new Point(2, 2));
+
+            link.Focus();
+            button.Focus(NavigationMethod.Tab);
+            using var focused = Capture(window);
+            VerifyOutline(focused, "keyboard focus");
+            VerifyRing(button, focused, accent, 2, 2);
+            VerifyPickerField(select);
+            var pickerBorder = select.GetVisualDescendants().OfType<Border>().Single(x => x.Name == "FieldBorder");
+            if (pickerBorder.BorderThickness != default)
+                throw new InvalidOperationException("The default Select unexpectedly reserves a border.");
+            select.BorderBrush = Brushes.Magenta;
+            select.BorderThickness = new Thickness(1);
+            using var selectWithBorder = Capture(window);
+            if (Difference(Pixel(selectWithBorder, PointAt(select, .5), scale), new SKColor(255, 0, 255)) > 3)
+                throw new InvalidOperationException($"Select obscured its explicit border in keyboard focus ({theme.Key}, {scale}×).");
+            VerifyPickerField(autocomplete);
+            autocomplete.Variant = InputVariant.Secondary;
+            VerifyPickerField(autocomplete);
+            link.Focus(NavigationMethod.Tab);
+            using var linkFocus = Capture(window);
+            VerifyRing(link, linkFocus, accent, 2, 2);
+
+            window.MouseMove(PointAt(textEntry, 16));
+            using var textEntryHover = Capture(window);
+            // Headless Skia can round the translucent dark fill down by one step per channel.
+            var expectedHover = theme == ThemeVariant.Dark ? new SKColor(26, 26, 29) : new SKColor(249, 249, 249);
+            var actualHover = Pixel(textEntryHover, PointAt(textEntry, 8), scale);
+            if (actualHover != expectedHover &&
+                (theme != ThemeVariant.Dark || actualHover != new SKColor(25, 25, 28)))
+                throw new InvalidOperationException($"Input rendered {actualHover} on hover instead of {expectedHover} ({theme.Key}, {scale}×).");
+
+            var inputBounds = input.Bounds;
+            var surface = input.GetVisualDescendants().OfType<Border>().Single(x => x.Name == "FieldSurface");
+            if (surface.BorderThickness != default || ((ISolidColorBrush)surface.Background!).Color.A !=
+                (theme == ThemeVariant.Dark ? 0x17 : 0x0B))
+                throw new InvalidOperationException($"Secondary input lost its borderless translucent fill ({theme.Key}, {scale}×).");
+            window.MouseMove(PointAt(input, 16));
+            using var inputHover = Capture(window);
+            if (surface.BorderThickness != default || ((ISolidColorBrush)surface.Background!).Color.A !=
+                (theme == ThemeVariant.Dark ? 0x1F : 0x12))
+                throw new InvalidOperationException($"Secondary input changed its border or lost its hover fill ({theme.Key}, {scale}×).");
+            input.Focus(NavigationMethod.Tab);
+            using var inputFocus = Capture(window);
+            VerifyRing(input, inputFocus, accent, 0, 2);
+            input.IsInvalid = true;
+            using var invalidFocus = Capture(window);
+            VerifyRing(input, invalidFocus, danger, 0, 2);
+            combo.IsInvalid = true;
+            using var comboInvalid = Capture(window);
+            VerifyRing(editor, comboInvalid, danger, 0, 1);
+            editor.Focus(NavigationMethod.Tab);
+            using var comboInvalidFocus = Capture(window);
+            VerifyRing(editor, comboInvalidFocus, accent, 0, 2);
+            button.Focus();
+            using var invalid = Capture(window);
+            VerifyRing(input, invalid, danger, 0, 1);
+            if (input.Bounds != inputBounds)
+                throw new InvalidOperationException("An input interaction changed its layout bounds.");
+
+            void VerifyPickerField(AlderPicker picker)
+            {
+                button.Focus();
+                window.MouseMove(new Point(2, 2));
+                var fieldPoint = PointAt(picker, 8);
+                using var resting = Capture(window);
+                var restFill = Pixel(resting, fieldPoint, scale);
+                window.MouseMove(PointAt(picker, 16));
+                using var hovering = Capture(window);
+                var name = $"{picker.GetType().Name} {picker.Variant}";
+                if (Pixel(hovering, fieldPoint, scale) == restFill)
+                    throw new InvalidOperationException($"{name} did not apply its field hover tint ({theme.Key}, {scale}×).");
+                picker.GetVisualDescendants().OfType<Button>().Single(x => x.Name == "PART_Trigger").Focus(NavigationMethod.Tab);
+                using var inFocus = Capture(window);
+                VerifyRing(picker, inFocus, accent, 2, 2);
+                if (Pixel(inFocus, fieldPoint, scale) != restFill)
+                    throw new InvalidOperationException($"Keyboard focus changed the {name} field fill ({theme.Key}, {scale}×).");
+                var backdrop = Pixel(inFocus, PointAt(picker, -8), scale);
+                if (Pixel(inFocus, PointAt(picker, -.5), scale) != backdrop ||
+                    Pixel(inFocus, PointAt(picker, -1.5), scale) != backdrop)
+                    throw new InvalidOperationException($"The {name} field shadow showed through its focus ring gap ({theme.Key}, {scale}×).");
+            }
+
+            void VerifyOutline(SKBitmap frame, string state)
+            {
+                if (button.BorderThickness != new Thickness(1) ||
+                    Difference(Pixel(frame, PointAt(button, .5), scale), border) > 3 ||
+                    Difference(Pixel(frame, PointAt(button, 1.5), scale), border) <= 3)
+                    throw new InvalidOperationException($"Outline was not one DIP during {state} ({theme.Key}, {scale}×).");
+            }
+
+            void VerifyRing(Control control, SKBitmap frame, SKColor expected, int gap, int thickness)
+            {
+                for (int offset = 0; offset <= gap + thickness; offset++)
+                {
+                    bool colored = Difference(Pixel(frame, PointAt(control, -offset - .5), scale), expected) < 8;
+                    if (colored != (offset >= gap && offset < gap + thickness))
+                        throw new InvalidOperationException($"{control.GetType().Name} has the wrong {thickness} DIP ring at {offset + .5} DIP outside its face ({theme.Key}, {scale}×).");
+                }
+            }
+
+            Point PointAt(Control control, double y) =>
+                control.TranslatePoint(new Point(control.Bounds.Width / 2, y), window)!.Value;
+        }
+        finally { window.Close(); }
     }
 
     private static void VerifyButtonStyles(ThemeVariant theme, double scale)
@@ -2678,6 +3014,62 @@ internal static class ControlEdgeRenderSmoke
         Rect BoundsInWindow(Control element) => new(element.TranslatePoint(default, window)!.Value, element.Bounds.Size);
     }
 
+    private static void VerifyMenuHoverHandoff(ThemeVariant theme, double scale)
+    {
+        foreach (bool isContextMenu in new[] { false, true })
+        {
+            var first = new AlderMenuItem { Header = "Archive" };
+            var second = new AlderMenuItem { Header = "Rename" };
+            var anchor = new AlderButton { Content = "Actions", HorizontalAlignment = HorizontalAlignment.Left };
+            var flyout = new AlderDropdownFlyout();
+            var context = new AlderContextMenu();
+            if (isContextMenu)
+            {
+                context.Items.Add(first);
+                context.Items.Add(second);
+                anchor.ContextMenu = context;
+            }
+            else
+            {
+                flyout.Items.Add(first);
+                flyout.Items.Add(second);
+                anchor.Flyout = flyout;
+            }
+            var window = Show(new StackPanel { Margin = new Thickness(36), Children = { anchor } }, theme, scale);
+            try
+            {
+                using var initial = Capture(window);
+                if (isContextMenu) context.Open(anchor);
+                else flyout.ShowAt(anchor);
+                using var open = Capture(window);
+                double inset = first.Bounds.Width * .75;
+                var sample1 = first.TranslatePoint(new Point(inset, first.Bounds.Height / 2), window)!.Value;
+                var sample2 = second.TranslatePoint(new Point(inset, second.Bounds.Height / 2), window)!.Value;
+                var edge = first.TranslatePoint(new Point(inset, first.Bounds.Height), window)!.Value;
+                window.MouseMove(sample1);
+                using var overFirst = Capture(window);
+                var firstInk = Pixel(overFirst, sample1, scale);
+                var secondRest = Pixel(overFirst, sample2, scale);
+                if (Difference(firstInk, secondRest) < 5)
+                    throw new InvalidOperationException("The menu must distinguish the hovered row.");
+                for (int step = 0; step < 10; step++)
+                {
+                    window.MouseMove(edge + new Vector(0, step % 2 == 0 ? -.4 : .4));
+                    using var boundary = Capture(window);
+                    if (Difference(firstInk, Pixel(boundary, sample1, scale)) > 2 ||
+                        Difference(secondRest, Pixel(boundary, sample2, scale)) > 2)
+                        throw new InvalidOperationException($"The menu lost its hover at a row edge ({theme.Key}, {scale}×).");
+                }
+                window.MouseMove(sample2);
+                using var overSecond = Capture(window);
+                if (Difference(secondRest, Pixel(overSecond, sample1, scale)) > 2 ||
+                    Difference(firstInk, Pixel(overSecond, sample2, scale)) > 2)
+                    throw new InvalidOperationException("Menu hover must transfer once the pointer enters the next row.");
+            }
+            finally { window.Close(); }
+        }
+    }
+
     private static void VerifyMenuEntrance(ThemeVariant theme, double scale)
     {
         var header = new AlderMenuItem { Header = "File", Items = { new AlderMenuItem { Header = "Open" } } };
@@ -2972,10 +3364,11 @@ internal static class ControlEdgeRenderSmoke
                         window.MouseMove(new Point(x, edge + offset));
                         VerifyHighlighted(first, "pointer jitter at the outgoing row edge");
                     }
+                    bool keepsHover = picker is AlderSelect or AlderAutocomplete;
                     window.MouseMove(new Point(x, edge + 1.4));
-                    VerifyHighlighted(null, "leaving the outgoing row");
+                    VerifyHighlighted(keepsHover ? first : null, "crossing the gap after the outgoing row");
                     window.MouseMove(new Point(x, edge - .2));
-                    VerifyHighlighted(null, "preventing the outgoing row from flashing again");
+                    VerifyHighlighted(keepsHover ? first : null, "small movement back to the outgoing edge");
                     window.MouseMove(new Point(x, nextBounds.Top + 4));
                     VerifyHighlighted(next, "entering the adjacent row");
                     window.MouseMove(new Point(x, edge - 3));

@@ -7,6 +7,12 @@ namespace Alder.Avalonia.Controls;
 /// <summary>Provides the native RepeatButton interaction contract for Alder templates.</summary>
 public class AlderRepeatButton : RepeatButton
 {
+    /// <summary>Identifies the <see cref="Shape"/> property.</summary>
+    public static readonly StyledProperty<ButtonShape> ShapeProperty = AlderButton.ShapeProperty.AddOwner<AlderRepeatButton>();
+
+    /// <summary>The corner preset. Default uses the control theme.</summary>
+    public ButtonShape Shape { get => GetValue(ShapeProperty); set => SetValue(ShapeProperty, value); }
+
     /// <inheritdoc />
     protected override Type StyleKeyOverride => typeof(RepeatButton);
 }
