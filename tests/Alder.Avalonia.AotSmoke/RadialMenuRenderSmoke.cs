@@ -6,6 +6,7 @@ using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Headless;
 using Avalonia.Input;
+using Avalonia.Interactivity;
 using Avalonia.Layout;
 using Avalonia.Media;
 using Avalonia.Media.Imaging;
@@ -189,19 +190,24 @@ internal static class RadialMenuRenderSmoke
             window.MouseDown(actionFace, MouseButton.Left);
             Check(action.IsPressed && confirmation.Opacity > 0 && outline.Opacity == 0,
                 $"{theme.Key} / {scale}x: a mouse press must tint the action without an outline.");
+            var popupSurface = action.GetVisualAncestors().OfType<Grid>().Single(grid => grid.Name == "PART_Surface");
+            (bool Confirmed, double Tint, double Outline)? releasedFeedback = null;
+            // Sample after the menu's click handler, before the headless MouseUp pumps the closing timer.
+            popupSurface.AddHandler(Button.ClickEvent, CaptureConfirmation);
             long releaseStarted = Stopwatch.GetTimestamp();
-            window.MouseUp(actionFace, MouseButton.Left);
+            try { window.MouseUp(actionFace, MouseButton.Left); }
+            finally { popupSurface.RemoveHandler(Button.ClickEvent, CaptureConfirmation); }
             if (!reducedMotion)
-            {
-                bool confirmed = action.Classes.Contains(":confirmed");
-                double tintOpacity = confirmation.Opacity;
-                double outlineOpacity = outline.Opacity;
-                Check(confirmed && tintOpacity == 1 && outlineOpacity == 0,
+                Check(releasedFeedback is (true, 1, 0),
                     $"{theme.Key} / {scale}x: confirming a mouse click must keep the tint without an outline. " +
-                    $"Confirmed={confirmed}, tint={tintOpacity}, outline={outlineOpacity}, open={menu.IsOpen}, " +
-                    $"pointer over={action.IsPointerOver}, MouseUp={Stopwatch.GetElapsedTime(releaseStarted).TotalMilliseconds:F1}ms.");
-            }
+                    $"Feedback={releasedFeedback}, MouseUp={Stopwatch.GetElapsedTime(releaseStarted).TotalMilliseconds:F1}ms.");
             Wait(window, () => !action.IsAttachedToVisualTree());
+
+            void CaptureConfirmation(object? sender, RoutedEventArgs args)
+            {
+                if (ReferenceEquals(args.Source, action))
+                    releasedFeedback = (action.Classes.Contains(":confirmed"), confirmation.Opacity, outline.Opacity);
+            }
         }
         finally { window.Close(); }
     }
