@@ -1,5 +1,6 @@
 using Avalonia;
 using Avalonia.Controls;
+using Avalonia.Controls.Templates;
 
 namespace Alder.Avalonia.Controls;
 
@@ -101,6 +102,11 @@ public sealed partial class AlderTableColumn : TableViewColumn
     /// <remarks>Equal non-null keys must give the same natural cell width, including formatting and icons.
     /// Return null for rows that need individual measurement. Keys are scoped to one column and measurement pass.</remarks>
     [GeneratedStyledProperty] public partial Func<object, object?>? AutoWidthKeySelector { get; set; }
+
+    /// <summary>Optional template used only to measure Auto width for templated AlderDataGrid cells.</summary>
+    /// <remarks>Use a recyclable template with the same natural width as CellTemplate for every row.
+    /// Visible cells always use CellTemplate. The default is null, which measures CellTemplate itself.</remarks>
+    [GeneratedStyledProperty] public partial IDataTemplate? AutoWidthTemplate { get; set; }
 
     /// <summary>The values and labels offered by a choice filter, in display order.</summary>
     [GeneratedStyledProperty] public partial IReadOnlyList<AlderDataGridFilterOption>? FilterOptions { get; set; }

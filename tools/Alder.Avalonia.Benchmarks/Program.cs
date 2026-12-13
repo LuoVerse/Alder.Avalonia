@@ -34,14 +34,16 @@ AppBuilder.Configure<BenchmarkApp>().UseSkia()
 
 int trials = args.Length > 0 ? int.Parse(args[0]) : 5;
 if (trials < 1) throw new ArgumentOutOfRangeException(nameof(trials));
-Console.WriteLine("trial,stage,template,rows,auto,ms,bytes,builds,width,realized,widths");
+bool worker = args.Contains("--worker");
+Console.WriteLine("trial,stage,template,rows,auto,ms,bytes,builds,width,realized,widths,probes,factory_ms");
 (string Kind, int Auto)[] cases =
 [
     ("binding", 0), ("binding", 1), ("binding", 5),
     ("recycling", 0), ("recycling", 1), ("recycling", 5),
     ("template", 0), ("template", 1), ("template", 5),
     ("distinct", 5), ("unique", 5), ("capped", 5),
-    ("complex", 1), ("complex-recycling", 1), ("complex-keyed", 1)
+    ("complex", 1), ("complex-recycling", 1), ("complex-keyed", 1),
+    ("complex-header", 1), ("complex-probe", 1), ("complex-unique", 1)
 ];
 foreach (var (kind, auto) in cases) Measure(kind, auto, 500, 0);
 for (int trial = 1; trial <= trials; trial++)
@@ -49,6 +51,16 @@ for (int trial = 1; trial <= trials; trial++)
         for (int i = 0; i < cases.Length; i++)
         {
             var (kind, auto) = cases[(i + trial) % cases.Length];
+            if (worker)
+            {
+                // Both processes wait at the same boundary. IPC is outside the measured region.
+                Console.WriteLine($"@{trial},{count},{kind},{auto}");
+                if (Console.ReadLine() != "go") throw new InvalidOperationException("Lost benchmark controller.");
+            }
+            // Keep deferred cleanup from the previous window outside the next case. Collections
+            // triggered by building this grid still count towards its own layout time.
+            GC.Collect();
+            GC.WaitForPendingFinalizers();
             Measure(kind, auto, count, trial);
         }
 
@@ -58,7 +70,8 @@ static void Measure(string kind, int auto, int count, int trial)
         new Row(i, i == count - 1 ? "The widest entry is last in the list" : $"entry {i}")));
     var grid = new AlderDataGrid { RowHeight = 36, ItemsSource = rows };
     bool complex = kind.StartsWith("complex", StringComparison.Ordinal);
-    int builds = 0;
+    int builds = 0, probes = 0;
+    long factoryTicks = 0;
     for (int c = 0; c < 5; c++)
     {
         var column = new AlderTableColumn { Key = $"c{c}", Header = $"Header {c}",
@@ -82,15 +95,28 @@ static void Measure(string kind, int auto, int count, int trial)
         {
             bool recycle = kind == "complex-recycling";
             if (kind == "complex-keyed") column.AutoWidthKeySelector = item => ((Row)item).Status;
-            column.CellTemplate = new FuncDataTemplate<Row>((row, _) =>
+            if (kind == "complex-header")
             {
-                builds++;
+                column.Header = "Inventory and fulfillment status";
+                column.MaxWidth = 144;
+            }
+            column.CellTemplate = Template(recycle, false);
+            // Compile the identical harness against the parent, which may predate this optional property.
+            if (kind is "complex-probe" or "complex-unique")
+                typeof(AlderTableColumn).GetProperty("AutoWidthTemplate")?.SetValue(column, Template(true, true));
+
+            FuncDataTemplate<Row> Template(bool reusable, bool probe) => new((row, _) =>
+            {
+                long start = Stopwatch.GetTimestamp();
+                if (probe) probes++; else builds++;
                 var label = new TextBlock();
-                if (recycle)
-                    label.Bind(TextBlock.TextProperty, CompiledBinding.Create((Row item) => item.Status));
+                if (reusable)
+                    label.Bind(TextBlock.TextProperty, kind == "complex-unique"
+                        ? CompiledBinding.Create((Row item) => item.Text)
+                        : CompiledBinding.Create((Row item) => item.Status));
                 else
-                    label.Text = row!.Status;
-                return new Border
+                    label.Text = kind == "complex-unique" ? row!.Text : row!.Status;
+                var result = new Border
                 {
                     Padding = new Thickness(6, 1), Child = new StackPanel
                     {
@@ -98,7 +124,9 @@ static void Measure(string kind, int auto, int count, int trial)
                         Children = { new Border { Width = 8, Height = 8, Background = Brushes.Green }, label }
                     }
                 };
-            }, supportsRecycling: recycle);
+                factoryTicks += Stopwatch.GetTimestamp() - start;
+                return result;
+            }, supportsRecycling: reusable);
         }
         else if (kind == "distinct")
             column.Binding = c % 2 == 0 ? CompiledBinding.Create((Row row) => row.Text)
@@ -139,7 +167,8 @@ static void Measure(string kind, int auto, int count, int trial)
 
     void Time(string stage, Action action)
     {
-        builds = 0;
+        builds = probes = 0;
+        factoryTicks = 0;
         long before = GC.GetAllocatedBytesForCurrentThread();
         long start = Stopwatch.GetTimestamp();
         action();
@@ -152,7 +181,8 @@ static void Measure(string kind, int auto, int count, int trial)
         if (trial == 0) return;
         var widths = string.Join('|', grid.Columns.Select(c => c.ActualWidth.ToString("F2")));
         Console.WriteLine($"{trial},{stage},{kind},{grid.VisibleRowCount},{auto},{ms:F3},{bytes},{builds}," +
-                          $"{grid.Columns[0].ActualWidth:F2},{view.GetRealizedContainers().Count()},{widths}");
+                          $"{grid.Columns[0].ActualWidth:F2},{view.GetRealizedContainers().Count()},{widths}," +
+                          $"{probes},{factoryTicks * 1000d / Stopwatch.Frequency:F4}");
     }
 }
 

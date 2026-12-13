@@ -35,6 +35,8 @@ jobs:
       RUNNER_LABEL: ${{ matrix.runner }}
       PAIRED: ${{ startsWith(github.ref, 'refs/heads/codex/datagrid-perf-') }}
       DOTNET_CLI_TELEMETRY_OPTOUT: '1'
+      PYTHONDONTWRITEBYTECODE: '1'
+      DOTNET_TieredCompilation: '0'
     steps:
       - uses: actions/checkout@v6
         with:
@@ -76,13 +78,14 @@ jobs:
           git archive HEAD^ Directory.Build.props src/Alder.Avalonia | tar -xf - -C .preview/parent
           cp -R tools/Alder.Avalonia.Benchmarks .preview/parent/tools/
           dotnet build .preview/parent/tools/Alder.Avalonia.Benchmarks -c Release --artifacts-path .preview/parent-build
-      - name: Measure three independent Release processes per build
+      - name: Measure warmed Release processes with balanced order for paired runs
         run: |
           dotnet build tools/Alder.Avalonia.Benchmarks -c Release --artifacts-path .preview/grid-build
           args=()
           if [[ "$PAIRED" == true ]]; then
             args+=(--base-dll .preview/parent-build/bin/Alder.Avalonia.Benchmarks/release/Alder.Avalonia.Benchmarks.dll)
             args+=(--base-commit "$(git rev-parse --short=12 HEAD^)")
+            args+=(--runs 3 --trials 4)
           elif [[ -f .preview/grid-previous/history.json ]]; then
             args+=(--previous .preview/grid-previous/history.json)
           fi
