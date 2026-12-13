@@ -7,6 +7,7 @@ using Avalonia.Input;
 using Avalonia.Layout;
 using Avalonia.Markup.Xaml.MarkupExtensions;
 using Avalonia.Media;
+using Avalonia.Media.TextFormatting;
 using Avalonia.Threading;
 using Avalonia.VisualTree;
 
@@ -120,35 +121,59 @@ internal sealed class AlderTableView : TableView
             row.ApplyTemplate();
             if (row.FindDescendantOfType<AlderDataGridCellsPresenter>() is not { } presenter) return;
 
-            var cells = new List<(TableViewCell Cell, TableViewColumn Column, double Limit)>();
+            var cells = new List<AutoCell>();
             foreach (var cell in presenter.Children.OfType<TableViewCell>())
             {
-                if (cell.Column is not { IsVisible: true, Width.IsAuto: true } column) continue;
-                double limit = Math.Max(column.MinWidth, column.MaxWidth);
-                if (GetAutoCellWidth(column) >= limit) continue;
-                AlderDataGridCellsPresenter.ApplyCellClasses(cell, grid, isGrid: true, fixedTableRows: false);
-                cells.Add((cell, column, limit));
+                if (cell.Column is { IsVisible: true, Width.IsAuto: true } column)
+                {
+                    double limit = Math.Max(column.MinWidth, column.MaxWidth);
+                    if (GetAutoCellWidth(column) < limit)
+                    {
+                        AlderDataGridCellsPresenter.ApplyCellClasses(cell, grid, isGrid: true, fixedTableRows: false);
+                        cells.Add(new AutoCell(cell, column, limit));
+                        continue;
+                    }
+                }
+                // The temporary row alone rebinds on every iteration. Keep inactive cells out of that inheritance path.
+                cell.DataContext = null;
             }
 
+            // A bounded scratch array avoids allocating or hashing strings on every row of a wide grid.
+            var texts = new MeasuredText[Math.Min(cells.Count, 8)];
+            bool initialized = false;
             for (int index = measuredAutoRows; index < count && cells.Count != 0; index++)
             {
                 var item = ItemsView[index];
                 row.Content = item is Control ? null : item;
                 row.DataContext = item is TableViewRow ownRow ? ownRow.DataContext : item;
-                RefreshRow(row, item, index);
+                // Height, variant and template classes are stable for this temporary row. Refresh only
+                // the item-specific state after the first binding.
+                if (!initialized && item is not null)
+                {
+                    RefreshRow(row, item, index);
+                    initialized = true;
+                }
+                else if (item is not null)
+                    RefreshRowState(row, grid, item, index);
                 double height = double.IsFinite(row.Height)
                     ? Math.Max(0, row.Height - row.BorderThickness.Top - row.BorderThickness.Bottom)
                     : double.PositiveInfinity;
                 var constraint = new Size(double.PositiveInfinity, height);
+                int textCount = 0;
                 for (int i = cells.Count - 1; i >= 0; i--)
                 {
-                    var (cell, column, limit) = cells[i];
-                    // Rebinding invalidates the content, but its parent may still have a valid measure in this pass.
-                    LayoutHelper.InvalidateSelfAndChildrenMeasure(cell);
-                    cell.Measure(constraint);
-                    double width = Math.Min(cell.DesiredSize.Width, limit);
+                    var probe = cells[i];
+                    if (!probe.Bind(row.DataContext)) continue;
+                    var cell = probe.Cell;
+                    var column = probe.Column;
+                    double width = Math.Min(MeasureNaturalWidth(cell, constraint, scale, texts, ref textCount), probe.Limit);
                     if (width > GetAutoCellWidth(column)) autoCellWidths[column] = width;
-                    if (width >= limit) cells.RemoveAt(i);
+                    if (width >= probe.Limit)
+                    {
+                        // Pin the last valid item. Assigning null would invoke a live template with a synthetic row.
+                        cell.DataContext = row.DataContext;
+                        cells.RemoveAt(i);
+                    }
                 }
             }
             measuredAutoRows = count;
@@ -159,6 +184,120 @@ internal sealed class AlderTableView : TableView
             VisualChildren.Remove(row);
             LogicalChildren.Remove(row);
         }
+    }
+
+    private sealed class AutoCell
+    {
+        public readonly TableViewCell Cell;
+        public readonly TableViewColumn Column;
+        public readonly double Limit;
+        private readonly Func<object, object?>? keySelector;
+        private readonly HashSet<object>? measured;
+
+        public AutoCell(TableViewCell cell, TableViewColumn column, double limit)
+        {
+            (Cell, Column, Limit) = (cell, column, limit);
+            if (column is AlderTableColumn { CellTemplate: not null, AutoWidthKeySelector: { } selector })
+            {
+                // Opt out of inheritance before the first row update. Otherwise the factory would
+                // already have run by the time we discover an equivalent cell.
+                Cell.DataContext = null;
+                keySelector = selector;
+                measured = new();
+            }
+        }
+
+        public bool Bind(object? item)
+        {
+            if (keySelector is null) return true;
+            if (item is not null && keySelector(item) is { } key)
+            {
+                // An unbounded key domain must not retain the entire source during layout.
+                if (measured!.Contains(key)) return false;
+                if (measured.Count < 256) measured.Add(key);
+            }
+            Cell.DataContext = item;
+            return true;
+        }
+    }
+
+    private struct MeasuredText
+    {
+        public string Value;
+        public TextMeasure Metrics;
+        public double Width;
+    }
+
+    private static double MeasureNaturalWidth(TableViewCell cell, Size constraint, double scale,
+        MeasuredText[] texts, ref int count)
+    {
+        if (cell.Presenter?.Child is TextBlock { Text: { Length: > 0 } value } &&
+            PlainText(cell) is { } metrics)
+        {
+            for (int i = 0; i < count; i++)
+            {
+                ref var previous = ref texts[i];
+                if (value == previous.Value && previous.Metrics == metrics) return previous.Width;
+            }
+            double width = SingleRunWidth(value, metrics, constraint.Height, scale) ?? MeasureCell(cell, constraint);
+            if (count < texts.Length)
+                texts[count++] = new MeasuredText { Value = value, Metrics = metrics, Width = width };
+            return width;
+        }
+        return MeasureCell(cell, constraint);
+    }
+
+    private static double MeasureCell(TableViewCell cell, Size constraint)
+    {
+        LayoutHelper.InvalidateSelfAndChildrenMeasure(cell);
+        cell.Measure(constraint);
+        return cell.DesiredSize.Width;
+    }
+
+    private static double? SingleRunWidth(string value, TextMeasure metrics, double height, double scale)
+    {
+        // The same single-run boundary as RichTextPresenter. Bidi, fallback fonts, tabs and line
+        // breaks require the native paragraph formatter. Shape the whole run to preserve kerning.
+        if (metrics.Direction != FlowDirection.LeftToRight) return null;
+        var padding = LayoutHelper.RoundLayoutThickness(metrics.Padding, scale);
+        if (height <= padding.Top + padding.Bottom) return null;
+        if (!FontManager.Current.TryGetGlyphTypeface(metrics.Face, out var face)) return null;
+        foreach (char ch in value)
+            if (ch is < ' ' or > '~' || !face.CharacterToGlyphMap.ContainsGlyph(ch)) return null;
+        using var glyphs = TextShaper.Current.ShapeText(value.AsMemory(),
+            new TextShaperOptions(face, metrics.Size, letterSpacing: metrics.Spacing));
+        double width = 0;
+        for (int i = 0; i < glyphs.Length; i++) width += glyphs[i].GlyphAdvance;
+        // TextBlock rounds before the presenter adds its own rounded padding.
+        return LayoutHelper.RoundLayoutValueUp(LayoutHelper.RoundLayoutValueUp(width, scale) +
+            padding.Left + padding.Right, scale);
+    }
+
+    private static bool IsStandardPresenter(TableViewCell cell, ContentPresenter presenter) =>
+        ReferenceEquals(presenter.GetVisualParent(), cell) && presenter.GetType() == typeof(ContentPresenter) &&
+        cell.GetType() == typeof(TableViewCell) && Standard(presenter) && Standard(cell);
+
+    private static bool Standard(Control control) => control.IsVisible && control.UseLayoutRounding &&
+        control.Margin == default && double.IsNaN(control.Width) && double.IsNaN(control.Height) &&
+        control.MinWidth == 0 && double.IsPositiveInfinity(control.MaxWidth) &&
+        control.MinHeight == 0 && double.IsPositiveInfinity(control.MaxHeight);
+
+    private readonly record struct TextMeasure(Typeface Face, double Size,
+        double LineHeight, double Spacing, FlowDirection Direction, TextTrimming Trimming, Thickness Padding);
+
+    private static TextMeasure? PlainText(TableViewCell cell)
+    {
+        // The standard cell template is a single presenter. Tree cells, custom wrappers, rich runs and
+        // explicit layout constraints must all use the full visual subtree.
+        if (cell.Presenter is not { Child: TextBlock text } presenter ||
+            !IsStandardPresenter(cell, presenter) || text.GetType() != typeof(TextBlock) ||
+            text.Inlines is { Count: > 0 } || text.FontFeatures is not null || text.FontVariations is not null ||
+            text.TextDecorations is { Count: > 0 } ||
+            text.MaxLines != 0 || text.LineSpacing != 0 || text.TextWrapping != TextWrapping.NoWrap ||
+            text.Padding != default || presenter.BorderThickness != default ||
+            !Standard(text)) return null;
+        return new(new Typeface(text.FontFamily, text.FontStyle, text.FontWeight, text.FontStretch),
+            text.FontSize, text.LineHeight, text.LetterSpacing, text.FlowDirection, text.TextTrimming, presenter.Padding);
     }
 
     internal void InvalidateColumnMeasure()
@@ -244,17 +383,19 @@ internal sealed class AlderTableView : TableView
     private void RefreshRow(Control container, object? item, int index)
     {
         if (OwnerTable is not { } table || item is null) return;
-        container.IsEnabled = !table.IsRowDisabled(item);
-        if (table is AlderDataGrid grid)
-        {
-            grid.UpdateReorderRow(container, item);
-            container.Classes.Set("data-grid-row", true);
-        }
+        RefreshRowState(container, table, item, index);
+        if (table is AlderDataGrid) container.Classes.Set("data-grid-row", true);
         double height = table is AlderDataGrid { Virtualized: false } ? double.NaN : table.RowHeight;
         if (table is AlderDataGrid || double.IsFinite(height)) container.Height = height;
         container.MinHeight = double.IsNaN(height) ? table.MinRowHeight : Math.Min(table.MinRowHeight, height);
-        container.Classes.Set("last-row", Variant == TableVariant.Primary && index == ItemCount - 1);
         container.Classes.Set("secondary", Variant == TableVariant.Secondary);
+    }
+
+    private void RefreshRowState(Control container, AlderTable table, object item, int index)
+    {
+        container.IsEnabled = !table.IsRowDisabled(item);
+        if (table is AlderDataGrid grid) grid.UpdateReorderRow(container, item);
+        container.Classes.Set("last-row", Variant == TableVariant.Primary && index == ItemCount - 1);
     }
 
     internal void RefreshRealizedRows(bool clearRowHeight = false)

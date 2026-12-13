@@ -97,6 +97,11 @@ public sealed partial class AlderTableColumn : TableViewColumn
     /// <summary>Extracts this column's value from a row when the grid filters locally.</summary>
     [GeneratedStyledProperty] public partial Func<object, object?>? FilterValueSelector { get; set; }
 
+    /// <summary>Optional width-equivalence key for an Auto column with a CellTemplate in AlderDataGrid.</summary>
+    /// <remarks>Equal non-null keys must give the same natural cell width, including formatting and icons.
+    /// Return null for rows that need individual measurement. Keys are scoped to one column and measurement pass.</remarks>
+    [GeneratedStyledProperty] public partial Func<object, object?>? AutoWidthKeySelector { get; set; }
+
     /// <summary>The values and labels offered by a choice filter, in display order.</summary>
     [GeneratedStyledProperty] public partial IReadOnlyList<AlderDataGridFilterOption>? FilterOptions { get; set; }
 

@@ -345,7 +345,8 @@ public partial class AlderTable : TemplatedControl
         if (sender is AlderTableColumn column && view is AlderTableView native &&
             (change.Property == TableViewColumn.BindingProperty || change.Property == TableViewColumn.CellTemplateProperty ||
              change.Property == TableViewColumn.CellThemeProperty || change.Property == TableViewColumn.WidthProperty ||
-             this is AlderDataGrid && (change.Property == TableViewColumn.IsVisibleProperty ||
+             this is AlderDataGrid && (change.Property == AlderTableColumn.AutoWidthKeySelectorProperty ||
+                 change.Property == TableViewColumn.IsVisibleProperty ||
                  change.Property == TableViewColumn.MinWidthProperty || change.Property == TableViewColumn.MaxWidthProperty ||
                  change.Property == TableViewColumn.HorizontalContentAlignmentProperty)))
             native.ResetAutoCellWidth(column);
@@ -554,7 +555,7 @@ public partial class AlderTable : TemplatedControl
     internal object? GetRowParentKey(object key) => rows.TryGetValue(key, out var row) ? row.ParentKey : null;
     private protected int GetDisplayedRowIndex(object key) => rows.TryGetValue(key, out var row) ? row.Index : -1;
     internal object GetRowKey(object item) => RowKeySelector?.Invoke(item) ?? item;
-    internal bool IsRowDisabled(object item) => disabledKeys.Contains(GetRowKey(item));
+    internal bool IsRowDisabled(object item) => disabledKeys.Count != 0 && disabledKeys.Contains(GetRowKey(item));
     internal bool IsRowSelected(object item) => selectedKeys.Contains(GetRowKey(item));
 
     internal bool IsTreeColumn(TableViewColumn? column) => ChildrenSelector is not null && column is AlderTableColumn definition &&

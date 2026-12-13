@@ -307,7 +307,7 @@ public sealed partial class AlderDataGrid
 
     internal void UpdateReorderRow(Control row, object item)
     {
-        var key = GetRowKey(item);
+        var key = reorder is null ? null : GetRowKey(item);
         var candidate = reorder?.Candidate;
         row.Classes.Set("grid-drag-source", reorder is { IsMoving: true } session && Equals(session.Source, key));
         row.Classes.Set("grid-drop-before", candidate is { Position: DataGridDropPosition.Before } && Equals(candidate.TargetKey, key));
