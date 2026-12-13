@@ -495,8 +495,12 @@ internal sealed class AlderTableView : TableView
         base.OnPropertyChanged(change);
         if (change.Property == VariantProperty)
             RefreshRealizedRows();
-        if (change.Property == ShowColumnHeadersProperty && Scroll is ScrollViewer scroll)
-            scroll.Classes.Set("without-column-headers", !ShowColumnHeaders);
+        if (change.Property == ShowColumnHeadersProperty)
+        {
+            if (Scroll is ScrollViewer scroll)
+                scroll.Classes.Set("without-column-headers", !ShowColumnHeaders);
+            if (UsesContentSizedColumns) ColumnHeaders?.InvalidateMeasure();
+        }
         if (OwnerTable is AlderDataGrid && (change.Property == VariantProperty || change.Property == ItemContainerThemeProperty ||
             change.Property == FontFamilyProperty || change.Property == FontSizeProperty || change.Property == FontWeightProperty ||
             change.Property == FontStyleProperty || change.Property == FontStretchProperty || change.Property == FontFeaturesProperty ||
