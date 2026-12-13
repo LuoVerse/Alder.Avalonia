@@ -35,7 +35,7 @@ AppBuilder.Configure<BenchmarkApp>().UseSkia()
 int trials = args.Length > 0 ? int.Parse(args[0]) : 5;
 if (trials < 1) throw new ArgumentOutOfRangeException(nameof(trials));
 bool worker = args.Contains("--worker");
-Console.WriteLine("trial,stage,template,rows,auto,ms,bytes,builds,width,realized,widths,probes,factory_ms");
+Console.WriteLine("trial,stage,template,rows,auto,ms,bytes,builds,width,realized,widths,probes,factory_ms,gen2");
 (string Kind, int Auto)[] cases =
 [
     ("binding", 0), ("binding", 1), ("binding", 5),
@@ -62,9 +62,11 @@ for (int trial = 1; trial <= trials; trial++)
             GC.Collect();
             GC.WaitForPendingFinalizers();
             Measure(kind, auto, count, trial);
+            if (count == 1_000 && kind == "complex-header")
+                Measure(kind, auto, count, trial, settleBeforeScale: true);
         }
 
-static void Measure(string kind, int auto, int count, int trial)
+static void Measure(string kind, int auto, int count, int trial, bool settleBeforeScale = false)
 {
     var rows = new ObservableCollection<Row>(Enumerable.Range(0, count).Select(i =>
         new Row(i, i == count - 1 ? "The widest entry is last in the list" : $"entry {i}")));
@@ -156,7 +158,18 @@ static void Measure(string kind, int auto, int count, int trial)
             Time("append", () => rows.Add(new Row(count, "Added row with even wider content at the end")));
             Time("filter", () => grid.Filters = new Dictionary<string, object?> { ["c0"] = "entry" });
             Time("replace", () => rows[2] = new Row(2, "Replacement entry with a new longest description"));
-            Time("scale", () => window.SetRenderScaling(1.25));
+            // Replay in a fresh window to distinguish the continuous interaction from a
+            // scale change after prior work has settled. Always retain the original sample.
+            if (settleBeforeScale)
+            {
+                Dispatcher.UIThread.RunJobs();
+                GC.Collect();
+                GC.WaitForPendingFinalizers();
+                GC.Collect();
+                Dispatcher.UIThread.RunJobs();
+                window.UpdateLayout();
+            }
+            Time(settleBeforeScale ? "scale-settled" : "scale", () => window.SetRenderScaling(1.25));
         }
     }
     finally
@@ -169,6 +182,7 @@ static void Measure(string kind, int auto, int count, int trial)
     {
         builds = probes = 0;
         factoryTicks = 0;
+        int collections = GC.CollectionCount(2);
         long before = GC.GetAllocatedBytesForCurrentThread();
         long start = Stopwatch.GetTimestamp();
         action();
@@ -177,12 +191,13 @@ static void Measure(string kind, int auto, int count, int trial)
         window.UpdateLayout();
         double ms = Stopwatch.GetElapsedTime(start).TotalMilliseconds;
         long bytes = GC.GetAllocatedBytesForCurrentThread() - before;
+        int gen2 = GC.CollectionCount(2) - collections;
         var view = grid.GetVisualDescendants().OfType<TableView>().Single();
-        if (trial == 0) return;
+        if (trial == 0 || settleBeforeScale && stage != "scale-settled") return;
         var widths = string.Join('|', grid.Columns.Select(c => c.ActualWidth.ToString("F2")));
         Console.WriteLine($"{trial},{stage},{kind},{grid.VisibleRowCount},{auto},{ms:F3},{bytes},{builds}," +
                           $"{grid.Columns[0].ActualWidth:F2},{view.GetRealizedContainers().Count()},{widths}," +
-                          $"{probes},{factoryTicks * 1000d / Stopwatch.Frequency:F4}");
+                          $"{probes},{factoryTicks * 1000d / Stopwatch.Frequency:F4},{gen2}");
     }
 }
 

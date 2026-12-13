@@ -23,9 +23,15 @@ REVIEW = 0.10
 
 def capture(files, trials):
     layout, metrics = summarize(files)
-    # One trial contains 18 initial layouts at each size, then four updates for twelve cases.
-    if len(layout) != trials * (18 * 3 + 4 * 12) or len(metrics) != 102:
+    # Initial layouts, four updates for twelve cases, and one settled scaling control.
+    per_trial = 18 * 3 + 4 * 12 + 1
+    if len(layout) != trials * per_trial or len(metrics) != per_trial:
         raise ValueError("Incomplete DataGrid benchmark matrix")
+    for trial in range(1, trials + 1):
+        key = (trial, ("scale", "complex-header", 1000, 1))
+        control = (trial, ("scale-settled", "complex-header", 1000, 1))
+        if key not in layout or layout[key] != layout.get(control):
+            raise ValueError("Missing or inconsistent settled scaling control")
     for (trial, case), (widths, count) in layout.items():
         stage, kind, rows, auto = case
         if len(widths) != 5 or count >= rows:
@@ -34,14 +40,17 @@ def capture(files, trials):
             if layout[trial, (stage, "complex", rows, auto)] != (widths, count):
                 raise ValueError(f"Inconsistent template widths for {case}")
     extra = defaultdict(list)
+    gen2_samples = defaultdict(int)
     for path in files:
         per_process = defaultdict(list)
         with path.open(encoding="utf-8", newline="") as stream:
             for row in csv.DictReader(stream):
                 case = row["stage"], row["template"], int(row["rows"]), int(row["auto"])
                 probes, factory = int(row["probes"]), float(row["factory_ms"])
-                if probes < 0 or factory < 0 or not math.isfinite(factory):
-                    raise ValueError(f"Invalid template counters for {case}")
+                gen2 = int(row["gen2"])
+                if gen2 < 0 or probes < 0 or factory < 0 or not math.isfinite(factory):
+                    raise ValueError(f"Invalid benchmark counters for {case}")
+                gen2_samples[case] += gen2 > 0
                 per_process[case].append((probes, factory))
         for case, samples in per_process.items():
             extra[case].append(tuple(map(median, zip(*samples))))
@@ -50,7 +59,7 @@ def capture(files, trials):
         widths, count = layout[1, case]
         probes, factory = map(median, zip(*extra[case]))
         cases[" ".join(map(str, case))] = dict(ms=ms, mib=round(mib, 5), builds=builds, probes=probes, factory_ms=factory,
-                                              widths=list(widths), realized=count)
+                                              gen2_samples=gen2_samples[case], widths=list(widths), realized=count)
     return cases
 
 
@@ -105,6 +114,17 @@ def report(history, reason, *, paired=False):
                 lines.append(f"| {kind} | {rows} | {auto} | {stats['delta']:+.1%} | "
                              f"{stats['q1']:+.1%} to {stats['q3']:+.1%} | {stats['faster']}/{stats['pairs']} | "
                              f"{signal(stats)} |")
+        lines.extend(["", "### Capped header · 1,000 rows · scale to 125%", "",
+                      "Both runs replay the same updates. Only the settled control drains pending work and collects "
+                      "before timing. Counts show samples overlapping a generation 2 collection.", "",
+                      "| Stage | Median | Q1 to Q3 | Gen 2 before → after | Signal |",
+                      "| --- | ---: | ---: | ---: | --- |"])
+        for stage in ("scale", "scale-settled"):
+            key = f"{stage} complex-header 1000 1"
+            stats = history["paired"][key]
+            old, new = [run["cases"][key]["gen2_samples"] for run in (base[0], latest)]
+            lines.append(f"| {stage} | {stats['delta']:+.1%} | {stats['q1']:+.1%} to {stats['q3']:+.1%} | "
+                         f"{old}/{stats['pairs']} → {new}/{stats['pairs']} | {signal(stats)} |")
         lines.extend(["", "### Template construction · 10,000 rows", "",
                       "| Template | Display builds | Probe builds | Combined factory ms |",
                       "| --- | ---: | ---: | ---: |"])
