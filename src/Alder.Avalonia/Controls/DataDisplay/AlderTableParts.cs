@@ -68,6 +68,7 @@ internal sealed class AlderTableView : TableView
     private readonly Dictionary<TableViewColumn, double> autoCellWidths = [];
     private bool autoWidthRefreshPending;
     private int measuredAutoRows;
+    private readonly HashSet<TableViewColumn> headerLimitedColumns = [];
     private double autoMeasureScale;
 
     internal double GetAutoCellWidth(TableViewColumn column) => autoCellWidths.GetValueOrDefault(column);
@@ -99,9 +100,17 @@ internal sealed class AlderTableView : TableView
             ColumnHeaders?.InvalidateMeasure();
     }
 
-    internal void MeasureGridAutoCells()
+    internal void MeasureGridAutoCells(double[] headerWidths)
     {
         if (OwnerTable is not AlderDataGrid grid) return;
+        bool AtLimit(TableViewColumn column)
+        {
+            if (column.MinWidth >= column.MaxWidth) return true;
+            if (!double.IsFinite(column.MaxWidth)) return false;
+            int index = Columns.IndexOf(column);
+            return (uint)index < (uint)headerWidths.Length && headerWidths[index] >= column.MaxWidth;
+        }
+
         double scale = LayoutHelper.GetLayoutScale(this);
         if (autoMeasureScale != scale)
         {
@@ -109,8 +118,16 @@ internal sealed class AlderTableView : TableView
             measuredAutoRows = 0;
             autoCellWidths.Clear();
         }
+        // A shorter or hidden header can expose an offscreen maximum that has never been measured.
+        foreach (var column in headerLimitedColumns)
+        {
+            if (AtLimit(column)) continue;
+            measuredAutoRows = 0;
+            break;
+        }
         int count = ItemCount;
         if (measuredAutoRows >= count) return;
+        headerLimitedColumns.Clear();
 
         // Use the native cells and their themes for natural widths, without realizing or scrolling the items panel.
         var row = new TableViewRow { Theme = ItemContainerTheme };
@@ -128,7 +145,9 @@ internal sealed class AlderTableView : TableView
                 if (cell.Column is { IsVisible: true, Width.IsAuto: true } column)
                 {
                     double limit = Math.Max(column.MinWidth, column.MaxWidth);
-                    if (GetAutoCellWidth(column) < limit)
+                    if (AtLimit(column))
+                        headerLimitedColumns.Add(column);
+                    else if (GetAutoCellWidth(column) < limit)
                     {
                         AlderDataGridCellsPresenter.ApplyCellClasses(cell, grid, isGrid: true, fixedTableRows: false);
                         cells.Add(new AutoCell(cell, column, limit));
@@ -199,6 +218,10 @@ internal sealed class AlderTableView : TableView
         public AutoCell(TableViewCell cell, TableViewColumn column, double limit)
         {
             (Cell, Column, Limit) = (cell, column, limit);
+            // The temporary cell already has the native row binding for a templated column.
+            // Override only its presenter input, never the column or a realized cell.
+            if (column is AlderTableColumn { CellTemplate: not null, AutoWidthTemplate: { } template })
+                Cell.ContentTemplate = template;
             if (column is AlderTableColumn { CellTemplate: not null, AutoWidthKeySelector: { } selector })
             {
                 // Opt out of inheritance before the first row update. Otherwise the factory would
@@ -399,6 +422,7 @@ internal sealed class AlderTableView : TableView
     internal void ResetAutoCellWidths()
     {
         measuredAutoRows = 0;
+        headerLimitedColumns.Clear();
         if (autoCellWidths.Count == 0 && OwnerTable is not AlderDataGrid) return;
         autoCellWidths.Clear();
         ColumnHeaders?.InvalidateMeasure();
@@ -471,8 +495,12 @@ internal sealed class AlderTableView : TableView
         base.OnPropertyChanged(change);
         if (change.Property == VariantProperty)
             RefreshRealizedRows();
-        if (change.Property == ShowColumnHeadersProperty && Scroll is ScrollViewer scroll)
-            scroll.Classes.Set("without-column-headers", !ShowColumnHeaders);
+        if (change.Property == ShowColumnHeadersProperty)
+        {
+            if (Scroll is ScrollViewer scroll)
+                scroll.Classes.Set("without-column-headers", !ShowColumnHeaders);
+            if (UsesContentSizedColumns) ColumnHeaders?.InvalidateMeasure();
+        }
         if (OwnerTable is AlderDataGrid && (change.Property == VariantProperty || change.Property == ItemContainerThemeProperty ||
             change.Property == FontFamilyProperty || change.Property == FontSizeProperty || change.Property == FontWeightProperty ||
             change.Property == FontStyleProperty || change.Property == FontStretchProperty || change.Property == FontFeaturesProperty ||

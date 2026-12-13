@@ -346,6 +346,7 @@ public partial class AlderTable : TemplatedControl
             (change.Property == TableViewColumn.BindingProperty || change.Property == TableViewColumn.CellTemplateProperty ||
              change.Property == TableViewColumn.CellThemeProperty || change.Property == TableViewColumn.WidthProperty ||
              this is AlderDataGrid && (change.Property == AlderTableColumn.AutoWidthKeySelectorProperty ||
+                 change.Property == AlderTableColumn.AutoWidthTemplateProperty ||
                  change.Property == TableViewColumn.IsVisibleProperty ||
                  change.Property == TableViewColumn.MinWidthProperty || change.Property == TableViewColumn.MaxWidthProperty ||
                  change.Property == TableViewColumn.HorizontalContentAlignmentProperty)))
