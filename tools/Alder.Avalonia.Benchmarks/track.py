@@ -1,14 +1,18 @@
 """Run the Release DataGrid benchmark and retain a rolling series for one runner."""
 import argparse
+import csv
 import hashlib
 import json
+import math
 import os
 import subprocess
+from collections import defaultdict
 from datetime import datetime, timezone
 from pathlib import Path
 from statistics import median
 
 from compare import summarize
+from pairing import analyze, interleave
 
 
 HERE = Path(__file__).resolve().parent
@@ -19,21 +23,43 @@ REVIEW = 0.10
 
 def capture(files, trials):
     layout, metrics = summarize(files)
-    # One trial contains 15 initial layouts at each size, then four updates for nine cases.
-    if len(layout) != trials * (15 * 3 + 4 * 9) or len(metrics) != 81:
+    # Initial layouts, four updates for twelve cases, and one settled scaling control.
+    per_trial = 18 * 3 + 4 * 12 + 1
+    if len(layout) != trials * per_trial or len(metrics) != per_trial:
         raise ValueError("Incomplete DataGrid benchmark matrix")
+    for trial in range(1, trials + 1):
+        key = (trial, ("scale", "complex-header", 1000, 1))
+        control = (trial, ("scale-settled", "complex-header", 1000, 1))
+        if key not in layout or layout[key] != layout.get(control):
+            raise ValueError("Missing or inconsistent settled scaling control")
     for (trial, case), (widths, count) in layout.items():
         stage, kind, rows, auto = case
         if len(widths) != 5 or count >= rows:
             raise ValueError(f"Missing column widths or virtualization for {case}")
-        if kind in ("complex-keyed", "complex-recycling"):
+        if kind in ("complex-keyed", "complex-recycling", "complex-probe"):
             if layout[trial, (stage, "complex", rows, auto)] != (widths, count):
                 raise ValueError(f"Inconsistent template widths for {case}")
+    extra = defaultdict(list)
+    gen2_samples = defaultdict(int)
+    for path in files:
+        per_process = defaultdict(list)
+        with path.open(encoding="utf-8", newline="") as stream:
+            for row in csv.DictReader(stream):
+                case = row["stage"], row["template"], int(row["rows"]), int(row["auto"])
+                probes, factory = int(row["probes"]), float(row["factory_ms"])
+                gen2 = int(row["gen2"])
+                if gen2 < 0 or probes < 0 or factory < 0 or not math.isfinite(factory):
+                    raise ValueError(f"Invalid benchmark counters for {case}")
+                gen2_samples[case] += gen2 > 0
+                per_process[case].append((probes, factory))
+        for case, samples in per_process.items():
+            extra[case].append(tuple(map(median, zip(*samples))))
     cases = {}
     for case, (ms, mib, builds) in sorted(metrics.items()):
         widths, count = layout[1, case]
-        cases[" ".join(map(str, case))] = dict(ms=ms, mib=round(mib, 5), builds=builds,
-                                              widths=list(widths), realized=count)
+        probes, factory = map(median, zip(*extra[case]))
+        cases[" ".join(map(str, case))] = dict(ms=ms, mib=round(mib, 5), builds=builds, probes=probes, factory_ms=factory,
+                                              gen2_samples=gen2_samples[case], widths=list(widths), realized=count)
     return cases
 
 
@@ -76,7 +102,41 @@ def report(history, reason, *, paired=False):
     if reason:
         lines.extend([f"**New series.** {reason}", ""])
     if paired:
-        lines.extend(["### First layout comparison", "",
+        lines.extend(["### Matched wall-time changes", "",
+                      "Each comparison uses adjacent measurements of the same case in separate warm processes. "
+                      "Q1 to Q3 covers the middle 50% of changes. A directional signal requires this range to lie "
+                      "outside the ±5% margin.",
+                      "", "| Template | Rows | Auto | Median | Q1 to Q3 | Faster pairs | Signal |",
+                      "| --- | ---: | ---: | ---: | ---: | ---: | --- |"])
+        for key, stats in sorted(history["paired"].items()):
+            stage, kind, rows, auto = key.split()
+            if stage == "show" and rows != "100":
+                lines.append(f"| {kind} | {rows} | {auto} | {stats['delta']:+.1%} | "
+                             f"{stats['q1']:+.1%} to {stats['q3']:+.1%} | {stats['faster']}/{stats['pairs']} | "
+                             f"{signal(stats)} |")
+        lines.extend(["", "### Capped header · 1,000 rows · scale to 125%", "",
+                      "Both runs replay the same updates. Only the settled control drains pending work and collects "
+                      "before timing. Counts show samples overlapping a generation 2 collection.", "",
+                      "| Stage | Median | Q1 to Q3 | Gen 2 before → after | Signal |",
+                      "| --- | ---: | ---: | ---: | --- |"])
+        for stage in ("scale", "scale-settled"):
+            key = f"{stage} complex-header 1000 1"
+            stats = history["paired"][key]
+            old, new = [run["cases"][key]["gen2_samples"] for run in (base[0], latest)]
+            lines.append(f"| {stage} | {stats['delta']:+.1%} | {stats['q1']:+.1%} to {stats['q3']:+.1%} | "
+                         f"{old}/{stats['pairs']} → {new}/{stats['pairs']} | {signal(stats)} |")
+        lines.extend(["", "### Template construction · 10,000 rows", "",
+                      "| Template | Display builds | Probe builds | Combined factory ms |",
+                      "| --- | ---: | ---: | ---: |"])
+        for key, case in latest["cases"].items():
+            stage, kind, rows, auto = key.split()
+            if stage == "show" and rows == "10000" and kind.startswith("complex"):
+                old = base[0]["cases"][key]
+                lines.append(f"| {kind} | {old['builds']:g} → {case['builds']:g} | "
+                             f"{old['probes']:g} → {case['probes']:g} | "
+                             f"{old['factory_ms']:.2f} → {case['factory_ms']:.2f} |")
+        lines.append("")
+        lines.extend(["### First layout · separate process medians", "",
                       "| Template | Rows | Auto | Before ms | After ms | Δ time | Before MiB | After MiB | Builds |",
                       "| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |"])
         for key, sample in latest["cases"].items():
@@ -90,6 +150,7 @@ def report(history, reason, *, paired=False):
         lines.extend(["", f"All five widths and realized row counts match in "
                       f"{len(latest['cases']) * env['trials'] * env['runs']} samples.", ""])
     lines.extend(["### Initial layout · 10,000 rows", "",
+                  "Time changes use matched samples." if paired else "Time changes use prior runs.", "",
                   "| Template | Auto | ms | Δ time | MiB | Δ allocated | Builds | Realized |",
                   "| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |"])
     reviews = []
@@ -101,9 +162,10 @@ def report(history, reason, *, paired=False):
                 changes.append("—")
                 continue
             reference = median(r["cases"][key][field] for r in base)
-            delta = sample[field] / reference - 1
+            stats = history["paired"][key] if paired and field == "ms" else None
+            delta = stats["delta"] if stats else sample[field] / reference - 1
             changes.append(f"{delta:+.1%}")
-            if delta >= REVIEW and sample[field] - reference >= 1:
+            if (stats["q1"] if stats else delta) >= REVIEW and sample[field] - reference >= 1:
                 reviews.append(f"- {key} · {field} {delta:+.1%}")
         if stage == "show" and rows == "10000":
             lines.append(f"| {kind} | {auto} | {sample['ms']:.1f} | {changes[0]} | {sample['mib']:.1f} "
@@ -120,13 +182,17 @@ def report(history, reason, *, paired=False):
     return "\n".join(lines) + "\n"
 
 
+def signal(stats):
+    if stats["q3"] <= -0.05:
+        return "faster"
+    if stats["q1"] >= 0.05:
+        return "slower"
+    return "inconclusive"
+
+
 def measure_pair(output, before, after, runs, trials):
-    """Alternate which build starts first so both see early and late runs."""
-    for i in range(runs):
-        order = [("before", before), ("after", after)]
-        for name, dll in (reversed(order) if i % 2 else order):
-            with (output / f"{name}-{i + 1}.csv").open("wb") as stream:
-                subprocess.run(["dotnet", str(dll), str(trials)], stdout=stream, check=True)
+    for run in range(1, runs + 1):
+        interleave(output, before, after, run, trials)
     results = [capture([output / f"{name}-{i + 1}.csv" for i in range(runs)], trials)
                for name in ("before", "after")]
     left, right = results
@@ -136,6 +202,10 @@ def measure_pair(output, before, after, runs, trials):
         for field in ("widths", "realized"):
             if left[key][field] != right[key][field]:
                 raise ValueError(f"{key}: {field} changed from {left[key][field]} to {right[key][field]}")
+    for kind in ("complex-probe", "complex-unique", "complex-header"):
+        case = right[f"show {kind} 10000 1"]
+        if case["builds"] > 2 * case["realized"] or case["probes"] != (0 if kind == "complex-header" else 1):
+            raise ValueError(f"Unexpected template construction count for {kind}: {case}")
     return left, right
 
 
@@ -149,10 +219,14 @@ def main():
     parser.add_argument("--base-commit", default="baseline")
     parser.add_argument("--runner", default="local")
     parser.add_argument("--runs", type=int, default=3)
-    parser.add_argument("--trials", type=int, default=3)
+    parser.add_argument("--trials", type=int)
     args = parser.parse_args()
+    if args.trials is None:
+        args.trials = 4 if args.base_dll else 3
     if min(args.trials, args.runs) < 1:
         parser.error("Trials and runs must be positive")
+    if args.base_dll and args.trials % 2:
+        parser.error("Paired runs require an even trial count to balance execution order")
     previous = json.loads(args.previous.read_text(encoding="utf-8")) if args.previous else None
     args.output.mkdir(exist_ok=True, parents=True)
     command = ["dotnet", str(args.dll)]
@@ -162,6 +236,7 @@ def main():
     system = env.pop("os")
     source = (HERE / "Program.cs").read_text(encoding="utf-8")
     env.update(runner=args.runner, trials=args.trials, runs=args.runs,
+               tiered=os.environ.get("DOTNET_TieredCompilation", "default"),
                benchmark=hashlib.sha256(source.encode()).hexdigest(),
                sdk=subprocess.check_output(["dotnet", "--version"], text=True).strip())
     commit = subprocess.check_output(["git", "rev-parse", "--short=12", "HEAD"], text=True).strip()
@@ -171,8 +246,9 @@ def main():
                  run=os.getenv("GITHUB_RUN_ID"))
     if args.base_dll:
         before, after = measure_pair(args.output, args.base_dll, args.dll, args.runs, args.trials)
-        history = dict(environment=env, runs=[dict(entry, commit=args.base_commit, cases=before),
-                                               dict(entry, cases=after)])
+        history = dict(environment=env, paired=analyze(args.output, args.runs),
+                       runs=[dict(entry, commit=args.base_commit, cases=before),
+                             dict(entry, cases=after)])
         reason = None
         filename = "comparison.json"
     else:

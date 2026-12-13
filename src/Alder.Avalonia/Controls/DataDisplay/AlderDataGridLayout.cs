@@ -235,7 +235,6 @@ internal sealed class AlderDataGridHeadersPresenter : TableViewColumnHeadersPres
 
     private Size MeasureAutoHeaders(Size availableSize)
     {
-        table?.MeasureGridAutoCells();
         if (headerWidths.Length != Children.Count) headerWidths = new double[Children.Count];
         for (int i = 0; i < Children.Count; i++)
         {
@@ -246,6 +245,7 @@ internal sealed class AlderDataGridHeadersPresenter : TableViewColumnHeadersPres
             header.Measure(availableSize.WithWidth(double.PositiveInfinity));
             headerWidths[i] = header.DesiredSize.Width;
         }
+        table?.MeasureGridAutoCells(headerWidths);
         ResolveAutoWidths(availableSize.Width);
 
         return table!.MeasureContentSizedRow(Children, availableSize);
