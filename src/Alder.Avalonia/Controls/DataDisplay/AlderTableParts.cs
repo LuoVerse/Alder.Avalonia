@@ -8,6 +8,7 @@ using Avalonia.Layout;
 using Avalonia.Markup.Xaml.MarkupExtensions;
 using Avalonia.Media;
 using Avalonia.Media.TextFormatting;
+using Avalonia.Styling;
 using Avalonia.Threading;
 using Avalonia.VisualTree;
 
@@ -35,14 +36,14 @@ internal sealed class AlderTableView : TableView
         }
     }
 
-    internal void UpdateRowPanel()
+    internal void UpdateRowPanel(double availableHeight = double.PositiveInfinity)
     {
         const string fixedRows = "fixed-rows";
         bool canUseFixedRows = OwnerTable is { HasItemContainers: false } table &&
             double.IsFinite(table.RowHeight) && table is not AlderDataGrid { Virtualized: false };
         // Keep one panel while the content fits. Once it needs virtualization, keep the pool across subsequent pages.
-        bool overflows = Scroll is { Viewport.Height: > 0 and var height } && OwnerTable is { } owner &&
-            ItemCount * owner.RowHeight > height;
+        double height = Scroll is { Viewport.Height: > 0 and var viewport } ? viewport : availableHeight;
+        bool overflows = height > 0 && OwnerTable is { } owner && ItemCount * owner.RowHeight > height;
         Classes.Set(fixedRows, canUseFixedRows && (overflows || Classes.Contains(fixedRows)));
     }
 
@@ -166,7 +167,7 @@ internal sealed class AlderTableView : TableView
                     if (!probe.Bind(row.DataContext)) continue;
                     var cell = probe.Cell;
                     var column = probe.Column;
-                    double width = Math.Min(MeasureNaturalWidth(cell, constraint, scale, texts, ref textCount), probe.Limit);
+                    double width = Math.Min(MeasureNaturalWidth(probe, constraint, scale, texts, ref textCount), probe.Limit);
                     if (width > GetAutoCellWidth(column)) autoCellWidths[column] = width;
                     if (width >= probe.Limit)
                     {
@@ -193,6 +194,7 @@ internal sealed class AlderTableView : TableView
         public readonly double Limit;
         private readonly Func<object, object?>? keySelector;
         private readonly HashSet<object>? measured;
+        private HashSet<LabelLayout>? labels;
 
         public AutoCell(TableViewCell cell, TableViewColumn column, double limit)
         {
@@ -219,6 +221,13 @@ internal sealed class AlderTableView : TableView
             Cell.DataContext = item;
             return true;
         }
+
+        public bool AlreadyMeasured(LabelLayout layout)
+        {
+            // A hit has already contributed to this column's maximum. Do not retain controls or rows.
+            labels ??= new();
+            return labels.Count < 64 ? !labels.Add(layout) : labels.Contains(layout);
+        }
     }
 
     private struct MeasuredText
@@ -228,9 +237,10 @@ internal sealed class AlderTableView : TableView
         public double Width;
     }
 
-    private static double MeasureNaturalWidth(TableViewCell cell, Size constraint, double scale,
+    private static double MeasureNaturalWidth(AutoCell probe, Size constraint, double scale,
         MeasuredText[] texts, ref int count)
     {
+        var cell = probe.Cell;
         if (cell.Presenter?.Child is TextBlock { Text: { Length: > 0 } value } &&
             PlainText(cell) is { } metrics)
         {
@@ -244,7 +254,45 @@ internal sealed class AlderTableView : TableView
                 texts[count++] = new MeasuredText { Value = value, Metrics = metrics, Width = width };
             return width;
         }
+        // Always run the template and bind the actual row. Only skip layout once the resolved
+        // primitive subtree is known to have the same size as a previous native measurement.
+        if (probe.Column.CellTemplate is not null && DecoratedLabel(cell, constraint.Height) is { } label &&
+            probe.AlreadyMeasured(label)) return 0;
         return MeasureCell(cell, constraint);
+    }
+
+    private readonly record struct LabelLayout(string Text, TextMeasure Metrics, double Height,
+        Thickness Padding, Thickness Border, double Spacing, double MarkerWidth);
+
+    private static LabelLayout? DecoratedLabel(TableViewCell cell, double height)
+    {
+        if (cell.Presenter is not { Child: { } child } presenter || !IsStandardPresenter(cell, presenter) ||
+            presenter.BorderThickness != default) return null;
+        Thickness padding = default, border = default;
+        if (child is Border { Child: { } content } frame && frame.GetType() == typeof(Border) &&
+            Standard(frame) && Container.GetSizing(frame) == ContainerSizing.Normal)
+        {
+            padding = frame.Padding;
+            border = frame.BorderThickness;
+            child = content;
+        }
+        double spacing = 0, markerWidth = 0;
+        if (child is StackPanel { Orientation: Orientation.Horizontal, Children.Count: 2 } panel &&
+            panel.GetType() == typeof(StackPanel) && Standard(panel) &&
+            Container.GetSizing(panel) == ContainerSizing.Normal)
+        {
+            int index = panel.Children[0] is TextBlock ? 1 : 0;
+            if (panel.Children[index] is not Border { Child: null } marker || marker.GetType() != typeof(Border) ||
+                !marker.IsVisible || !marker.UseLayoutRounding || marker.Margin != default ||
+                !double.IsFinite(marker.Width) || marker.MinWidth != 0 || !double.IsPositiveInfinity(marker.MaxWidth) ||
+                Container.GetSizing(marker) != ContainerSizing.Normal) return null;
+            markerWidth = marker.Width;
+            spacing = panel.Spacing;
+            child = panel.Children[1 - index];
+        }
+        if (child is not TextBlock { Text: { } value } text || Container.GetSizing(text) != ContainerSizing.Normal ||
+            PlainText(text, presenter.Padding) is not { } metrics) return null;
+        return new(value, metrics, height, padding, border, spacing, markerWidth);
     }
 
     private static double MeasureCell(TableViewCell cell, Size constraint)
@@ -290,14 +338,20 @@ internal sealed class AlderTableView : TableView
         // The standard cell template is a single presenter. Tree cells, custom wrappers, rich runs and
         // explicit layout constraints must all use the full visual subtree.
         if (cell.Presenter is not { Child: TextBlock text } presenter ||
-            !IsStandardPresenter(cell, presenter) || text.GetType() != typeof(TextBlock) ||
+            !IsStandardPresenter(cell, presenter) || presenter.BorderThickness != default) return null;
+        return PlainText(text, presenter.Padding);
+    }
+
+    private static TextMeasure? PlainText(TextBlock text, Thickness padding)
+    {
+        if (text.GetType() != typeof(TextBlock) ||
             text.Inlines is { Count: > 0 } || text.FontFeatures is not null || text.FontVariations is not null ||
             text.TextDecorations is { Count: > 0 } ||
             text.MaxLines != 0 || text.LineSpacing != 0 || text.TextWrapping != TextWrapping.NoWrap ||
-            text.Padding != default || presenter.BorderThickness != default ||
+            text.Padding != default ||
             !Standard(text)) return null;
         return new(new Typeface(text.FontFamily, text.FontStyle, text.FontWeight, text.FontStretch),
-            text.FontSize, text.LineHeight, text.LetterSpacing, text.FlowDirection, text.TextTrimming, presenter.Padding);
+            text.FontSize, text.LineHeight, text.LetterSpacing, text.FlowDirection, text.TextTrimming, padding);
     }
 
     internal void InvalidateColumnMeasure()
@@ -353,6 +407,10 @@ internal sealed class AlderTableView : TableView
     protected override Size MeasureOverride(Size availableSize)
     {
         MeasuredWidth = availableSize.Width;
+        // Before the scroll viewport exists, the whole table is an upper bound on its height.
+        // Select the pool now when overflow is certain, avoiding a second set of initial row containers.
+        if (OwnerTable is AlderDataGrid && !Classes.Contains("fixed-rows") && double.IsFinite(availableSize.Height))
+            UpdateRowPanel(availableSize.Height);
         return base.MeasureOverride(availableSize);
     }
 

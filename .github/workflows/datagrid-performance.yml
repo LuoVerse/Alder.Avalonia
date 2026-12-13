@@ -1,0 +1,101 @@
+name: DataGrid performance
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main, 'codex/datagrid-perf-*']
+    paths:
+      - '.github/workflows/datagrid-performance.yml'
+      - 'tools/Alder.Avalonia.Benchmarks/**'
+      - 'src/Alder.Avalonia/**'
+      - 'Directory.Build.*'
+      - 'Directory.Packages.props'
+      - 'global.json'
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: datagrid-performance-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  measure:
+    strategy:
+      fail-fast: false
+      matrix:
+        runner: [ubuntu-24.04, windows-2025, macos-15]
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 25
+    defaults:
+      run:
+        shell: bash
+    env:
+      RUNNER_LABEL: ${{ matrix.runner }}
+      PAIRED: ${{ startsWith(github.ref, 'refs/heads/codex/datagrid-perf-') }}
+      DOTNET_CLI_TELEMETRY_OPTOUT: '1'
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 2
+          persist-credentials: false
+      - uses: actions/setup-dotnet@v5
+        with:
+          dotnet-version: '11.0.100'
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.13'
+      - name: Install headless font dependencies
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libfontconfig1 fonts-dejavu-core
+      - name: Read the previous successful main push for this runner
+        if: env.PAIRED != 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          previous=$(gh run list --workflow datagrid-performance.yml --branch main --event push \
+            --status success --limit 1 --json databaseId --jq '.[0].databaseId // empty')
+          if [[ -n "$previous" ]]; then
+            name="datagrid-$RUNNER_LABEL"
+            available=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$previous/artifacts" \
+              --jq ".artifacts[] | select(.name == \"$name\" and .expired == false) | .id")
+            if [[ -n "$available" ]]; then
+              gh run download "$previous" --name "$name" --dir .preview/grid-previous
+              test -s .preview/grid-previous/history.json
+            else
+              echo "::warning::Previous DataGrid artifact unavailable. Starting a new series."
+            fi
+          fi
+      - name: Build the parent library with the candidate benchmark
+        if: env.PAIRED == 'true'
+        run: |
+          mkdir -p .preview/parent/tools
+          git archive HEAD^ Directory.Build.props src/Alder.Avalonia | tar -xf - -C .preview/parent
+          cp -R tools/Alder.Avalonia.Benchmarks .preview/parent/tools/
+          dotnet build .preview/parent/tools/Alder.Avalonia.Benchmarks -c Release --artifacts-path .preview/parent-build
+      - name: Measure three independent Release processes per build
+        run: |
+          dotnet build tools/Alder.Avalonia.Benchmarks -c Release --artifacts-path .preview/grid-build
+          args=()
+          if [[ "$PAIRED" == true ]]; then
+            args+=(--base-dll .preview/parent-build/bin/Alder.Avalonia.Benchmarks/release/Alder.Avalonia.Benchmarks.dll)
+            args+=(--base-commit "$(git rev-parse --short=12 HEAD^)")
+          elif [[ -f .preview/grid-previous/history.json ]]; then
+            args+=(--previous .preview/grid-previous/history.json)
+          fi
+          python tools/Alder.Avalonia.Benchmarks/track.py \
+            --dll .preview/grid-build/bin/Alder.Avalonia.Benchmarks/release/Alder.Avalonia.Benchmarks.dll \
+            --runner "$RUNNER_LABEL" --output .preview/grid-results "${args[@]}"
+          tee -a "$GITHUB_STEP_SUMMARY" < .preview/grid-results/summary.md
+      - name: Save raw measurements and rolling history
+        if: always()
+        uses: actions/upload-artifact@v6
+        with:
+          name: datagrid-${{ matrix.runner }}
+          path: .preview/grid-results/
+          include-hidden-files: true
+          if-no-files-found: warn
+          retention-days: 90

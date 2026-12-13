@@ -388,9 +388,18 @@ public partial class AlderTable : TemplatedControl
         var compare = !ApplyLocalSort || sort is null ? null : Columns.FirstOrDefault(column => column.Key == sort.ColumnKey)?.SortComparison;
         var comparer = compare is null ? null : Comparer<object>.Create(compare);
         if (ItemsSource is { } source)
-            AppendRows(source, 0, null, output, comparer, sort?.Direction == TableSortDirection.Descending, CreateRowFilter());
+        {
+            var filter = CreateRowFilter();
+            if (source is ICollection collection && filter is null)
+            {
+                int capacity = Math.Min(collection.Count, 16_384);
+                output.EnsureCapacity(capacity);
+                rows.EnsureCapacity(capacity);
+            }
+            AppendRows(source, 0, null, output, comparer, sort?.Direction == TableSortDirection.Descending, filter);
+        }
         UpdateItemContainerMode(output.Exists(item => item is TableViewRow));
-        selectableRowCount = rows.Keys.Count(key => !disabledKeys.Contains(key));
+        selectableRowCount = disabledKeys.Count == 0 ? rows.Count : rows.Keys.Count(key => !disabledKeys.Contains(key));
 
         applyingSelection = true;
         try
@@ -430,7 +439,8 @@ public partial class AlderTable : TemplatedControl
         OnVisibleRowsChanging(output);
         if (oldEnd > start)
             visibleItems.RemoveRange(start, oldEnd - start);
-        if (newEnd > start) visibleItems.InsertRange(start, output.GetRange(start, newEnd - start));
+        if (newEnd > start)
+            visibleItems.InsertRange(start, start == 0 && newEnd == output.Count ? output : output.GetRange(start, newEnd - start));
         (view as AlderTableView)?.OnAutoRowsChanged(removed: oldEnd > start, appended: start == oldEnd && newEnd == output.Count);
     }
 
@@ -444,6 +454,17 @@ public partial class AlderTable : TemplatedControl
         if (filter is not null) items = items.Where(item => filter(item));
         if (comparer is not null)
             items = descending ? items.OrderByDescending(item => item, comparer) : items.OrderBy(item => item, comparer);
+
+        if (ChildrenSelector is null)
+        {
+            var selector = RowKeySelector;
+            foreach (var item in items)
+            {
+                if (rows.TryAdd(selector?.Invoke(item) ?? item, (output.Count, depth, false, parentKey)))
+                    output.Add(item);
+            }
+            return;
+        }
 
         foreach (var item in items)
         {
