@@ -104,6 +104,7 @@ internal sealed class AlderTableView : TableView
     {
         if (OwnerTable is not AlderDataGrid grid) return;
         double scale = LayoutHelper.GetLayoutScale(this);
+        bool scaling = autoMeasureScale > 0 && autoMeasureScale != scale;
         if (autoMeasureScale != scale)
         {
             autoMeasureScale = scale;
@@ -128,13 +129,20 @@ internal sealed class AlderTableView : TableView
             // A shorter or hidden header can expose an offscreen maximum that was skipped.
             if (headerLimitedColumns.Remove(column)) measuredAutoRows = 0;
             if (GetAutoCellWidth(column) >= limit) continue;
-            needsRow = true;
             if (column.CellTemplate is not null && column is AlderTableColumn
                 { AutoWidthTemplate: null, AutoWidthKeySelector: null })
             {
+                if (scaling && double.IsFinite(limit) && AlderTableColumn.LayoutWidth(column) >= limit &&
+                    grid.Virtualized && !grid.HasItemContainers && double.IsFinite(grid.RowHeight) &&
+                    RealizedCellReachesLimit(column, i, limit))
+                {
+                    autoCellWidths[column] = limit;
+                    continue;
+                }
                 hasTemplate = true;
                 checkEnds |= double.IsFinite(limit);
             }
+            needsRow = true;
         }
         if (!needsRow)
         {
@@ -223,6 +231,28 @@ internal sealed class AlderTableView : TableView
             VisualChildren.Remove(row);
             LogicalChildren.Remove(row);
         }
+    }
+
+    private bool RealizedCellReachesLimit(TableViewColumn column, int columnIndex, double limit)
+    {
+        // The previous width is only a hint. Check the current binding and measure again
+        // at the new DPI before skipping the offscreen pass.
+        foreach (var row in GetRealizedContainers())
+        {
+            int index = IndexFromContainer(row);
+            if (index < 0 || index >= ItemCount || row is not TableViewRow item ||
+                !ReferenceEquals(row.DataContext, ItemsView[index]) ||
+                row.FindDescendantOfType<AlderDataGridCellsPresenter>() is not { } presenter ||
+                columnIndex >= presenter.Children.Count ||
+                presenter.Children[columnIndex] is not TableViewCell { IsVisible: true } cell ||
+                cell.Column != column || cell.ContentTemplate != column.CellTemplate ||
+                !ReferenceEquals(cell.Content, row.DataContext)) continue;
+            double height = item.Height - item.BorderThickness.Top - item.BorderThickness.Bottom;
+            if (!(height > 0) || !double.IsFinite(height)) continue;
+            cell.Measure(new Size(double.PositiveInfinity, height));
+            if (cell.DesiredSize.Width >= limit) return true;
+        }
+        return false;
     }
 
     private sealed class ProbeThemeMisses : ResourceProvider
