@@ -103,14 +103,6 @@ internal sealed class AlderTableView : TableView
     internal void MeasureGridAutoCells(double[] headerWidths)
     {
         if (OwnerTable is not AlderDataGrid grid) return;
-        bool AtLimit(TableViewColumn column)
-        {
-            if (column.MinWidth >= column.MaxWidth) return true;
-            if (!double.IsFinite(column.MaxWidth)) return false;
-            int index = Columns.IndexOf(column);
-            return (uint)index < (uint)headerWidths.Length && headerWidths[index] >= column.MaxWidth;
-        }
-
         double scale = LayoutHelper.GetLayoutScale(this);
         if (autoMeasureScale != scale)
         {
@@ -118,16 +110,38 @@ internal sealed class AlderTableView : TableView
             measuredAutoRows = 0;
             autoCellWidths.Clear();
         }
-        // A shorter or hidden header can expose an offscreen maximum that has never been measured.
-        foreach (var column in headerLimitedColumns)
-        {
-            if (AtLimit(column)) continue;
-            measuredAutoRows = 0;
-            break;
-        }
         int count = ItemCount;
+        if (measuredAutoRows >= count && headerLimitedColumns.Count == 0) return;
+
+        // Resolve bounded columns before creating a temporary row or applying any cell themes.
+        bool needsRow = false, hasTemplate = false, checkEnds = false;
+        for (int i = 0; i < Columns.Count; i++)
+        {
+            var column = Columns[i];
+            if (!column.IsVisible || !column.Width.IsAuto) continue;
+            double limit = column.MaxWidth;
+            if (column.MinWidth >= limit || i < headerWidths.Length && headerWidths[i] >= limit)
+            {
+                headerLimitedColumns.Add(column);
+                continue;
+            }
+            // A shorter or hidden header can expose an offscreen maximum that was skipped.
+            if (headerLimitedColumns.Remove(column)) measuredAutoRows = 0;
+            if (GetAutoCellWidth(column) >= limit) continue;
+            needsRow = true;
+            if (column.CellTemplate is not null && column is AlderTableColumn
+                { AutoWidthTemplate: null, AutoWidthKeySelector: null })
+            {
+                hasTemplate = true;
+                checkEnds |= double.IsFinite(limit);
+            }
+        }
+        if (!needsRow)
+        {
+            measuredAutoRows = count;
+            return;
+        }
         if (measuredAutoRows >= count) return;
-        headerLimitedColumns.Clear();
 
         // Use the native cells and their themes for natural widths, without realizing or scrolling the items panel.
         var row = new TableViewRow { Theme = ItemContainerTheme };
@@ -137,6 +151,7 @@ internal sealed class AlderTableView : TableView
         {
             base.PrepareContainerForItemOverride(row, null, measuredAutoRows);
             row.ApplyTemplate();
+            if (hasTemplate && count - measuredAutoRows > 64) ProbeThemeMisses.Install(row);
             if (row.FindDescendantOfType<AlderDataGridCellsPresenter>() is not { } presenter) return;
 
             var cells = new List<AutoCell>();
@@ -144,10 +159,8 @@ internal sealed class AlderTableView : TableView
             {
                 if (cell.Column is { IsVisible: true, Width.IsAuto: true } column)
                 {
-                    double limit = Math.Max(column.MinWidth, column.MaxWidth);
-                    if (AtLimit(column))
-                        headerLimitedColumns.Add(column);
-                    else if (GetAutoCellWidth(column) < limit)
+                    double limit = column.MaxWidth;
+                    if (!headerLimitedColumns.Contains(column) && GetAutoCellWidth(column) < limit)
                     {
                         AlderDataGridCellsPresenter.ApplyCellClasses(cell, grid, isGrid: true, fixedTableRows: false);
                         cells.Add(new AutoCell(cell, column, limit));
@@ -161,8 +174,14 @@ internal sealed class AlderTableView : TableView
             // A bounded scratch array avoids allocating or hashing strings on every row of a wide grid.
             var texts = new MeasuredText[Math.Min(cells.Count, 8)];
             bool initialized = false;
-            for (int index = measuredAutoRows; index < count && cells.Count != 0; index++)
+            int first = measuredAutoRows, last = count - 1;
+            bool fromEnd = false;
+            while (first <= last && cells.Count != 0)
             {
+                // Extremes often occur at either end of sorted data. Stop only at a proven
+                // width limit. Columns without a limit still see every item exactly once.
+                int index = fromEnd ? last-- : first++;
+                fromEnd = checkEnds && !fromEnd;
                 var item = ItemsView[index];
                 row.Content = item is Control ? null : item;
                 row.DataContext = item is TableViewRow ownRow ? ownRow.DataContext : item;
@@ -203,6 +222,30 @@ internal sealed class AlderTableView : TableView
             base.ClearContainerForItemOverride(row);
             VisualChildren.Remove(row);
             LogicalChildren.Remove(row);
+        }
+    }
+
+    private sealed class ProbeThemeMisses : ResourceProvider
+    {
+        private readonly HashSet<Type> missing = [];
+        public override bool HasResources => missing.Count != 0;
+
+        public static void Install(TableViewRow row)
+        {
+            // Avalonia resolves implicit themes by type without a variant. Avoid repeating a
+            // full application resource walk for every new primitive in a large template scan.
+            var cache = new ProbeThemeMisses();
+            foreach (var type in new[] { typeof(Border), typeof(StackPanel), typeof(TextBlock) })
+                if (!row.TryFindResource(type, out _)) cache.missing.Add(type);
+            if (!cache.HasResources) return;
+            row.Resources.MergedDictionaries.Insert(0, cache);
+            row.ResourcesChanged += (_, _) => cache.missing.Clear();
+        }
+
+        public override bool TryGetResource(object key, ThemeVariant? theme, out object? value)
+        {
+            value = null;
+            return theme is null && key is Type type && missing.Contains(type);
         }
     }
 

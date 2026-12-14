@@ -19,19 +19,26 @@ HERE = Path(__file__).resolve().parent
 HISTORY_LIMIT = 20
 WINDOW = 5
 REVIEW = 0.10
+SCALE_STAGES = ("scale", "scale-150", "scale-200", "return-125", "return-100")
 
 
 def capture(files, trials):
     layout, metrics = summarize(files)
-    # Initial layouts, four updates for twelve cases, and one settled scaling control.
-    per_trial = 18 * 3 + 4 * 12 + 1
+    # The first scale is one of four updates. Add the rest of the cycle and a settled control.
+    per_trial = 19 * 3 + 4 * 13 + len(SCALE_STAGES)
     if len(layout) != trials * per_trial or len(metrics) != per_trial:
         raise ValueError("Incomplete DataGrid benchmark matrix")
     for trial in range(1, trials + 1):
-        key = (trial, ("scale", "complex-header", 1000, 1))
-        control = (trial, ("scale-settled", "complex-header", 1000, 1))
-        if key not in layout or layout[key] != layout.get(control):
+        def header_layout(stage):
+            return layout.get((trial, (stage, "complex-header", 1000, 1)))
+
+        if any(header_layout(stage) is None for stage in SCALE_STAGES):
+            raise ValueError("Incomplete continuous scaling cycle")
+        if header_layout("scale") != header_layout("scale-settled"):
             raise ValueError("Missing or inconsistent settled scaling control")
+        if (header_layout("scale") != header_layout("return-125") or
+                header_layout("replace") != header_layout("return-100")):
+            raise ValueError("Layout drift after returning to the same scale")
     for (trial, case), (widths, count) in layout.items():
         stage, kind, rows, auto = case
         if len(widths) != 5 or count >= rows:
@@ -114,12 +121,12 @@ def report(history, reason, *, paired=False):
                 lines.append(f"| {kind} | {rows} | {auto} | {stats['delta']:+.1%} | "
                              f"{stats['q1']:+.1%} to {stats['q3']:+.1%} | {stats['faster']}/{stats['pairs']} | "
                              f"{signal(stats)} |")
-        lines.extend(["", "### Capped header · 1,000 rows · scale to 125%", "",
-                      "Both runs replay the same updates. Only the settled control drains pending work and collects "
+        lines.extend(["", "### Capped header · 1,000 rows · 100 → 125 → 150 → 200 → 125 → 100%", "",
+                      "Only the separate 125% control replays the updates, drains pending work and collects "
                       "before timing. Counts show samples overlapping a generation 2 collection.", "",
                       "| Stage | Median | Q1 to Q3 | Gen 2 before → after | Signal |",
                       "| --- | ---: | ---: | ---: | --- |"])
-        for stage in ("scale", "scale-settled"):
+        for stage in (*SCALE_STAGES, "scale-settled"):
             key = f"{stage} complex-header 1000 1"
             stats = history["paired"][key]
             old, new = [run["cases"][key]["gen2_samples"] for run in (base[0], latest)]
@@ -202,9 +209,10 @@ def measure_pair(output, before, after, runs, trials):
         for field in ("widths", "realized"):
             if left[key][field] != right[key][field]:
                 raise ValueError(f"{key}: {field} changed from {left[key][field]} to {right[key][field]}")
-    for kind in ("complex-probe", "complex-unique", "complex-header"):
+    for kind in ("complex-probe", "complex-unique", "complex-header", "complex-bounded"):
         case = right[f"show {kind} 10000 1"]
-        if case["builds"] > 2 * case["realized"] or case["probes"] != (0 if kind == "complex-header" else 1):
+        expected_probes = int(kind in ("complex-probe", "complex-unique"))
+        if case["builds"] > 2 * case["realized"] or case["probes"] != expected_probes:
             raise ValueError(f"Unexpected template construction count for {kind}: {case}")
     return left, right
 
