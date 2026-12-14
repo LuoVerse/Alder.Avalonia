@@ -103,31 +103,53 @@ internal sealed class AlderTableView : TableView
     internal void MeasureGridAutoCells(double[] headerWidths)
     {
         if (OwnerTable is not AlderDataGrid grid) return;
-        bool AtLimit(TableViewColumn column)
-        {
-            if (column.MinWidth >= column.MaxWidth) return true;
-            if (!double.IsFinite(column.MaxWidth)) return false;
-            int index = Columns.IndexOf(column);
-            return (uint)index < (uint)headerWidths.Length && headerWidths[index] >= column.MaxWidth;
-        }
-
         double scale = LayoutHelper.GetLayoutScale(this);
+        bool scaling = autoMeasureScale > 0 && autoMeasureScale != scale;
         if (autoMeasureScale != scale)
         {
             autoMeasureScale = scale;
             measuredAutoRows = 0;
             autoCellWidths.Clear();
         }
-        // A shorter or hidden header can expose an offscreen maximum that has never been measured.
-        foreach (var column in headerLimitedColumns)
-        {
-            if (AtLimit(column)) continue;
-            measuredAutoRows = 0;
-            break;
-        }
         int count = ItemCount;
+        if (measuredAutoRows >= count && headerLimitedColumns.Count == 0) return;
+
+        // Resolve bounded columns before creating a temporary row or applying any cell themes.
+        bool needsRow = false, hasTemplate = false, checkEnds = false;
+        for (int i = 0; i < Columns.Count; i++)
+        {
+            var column = Columns[i];
+            if (!column.IsVisible || !column.Width.IsAuto) continue;
+            double limit = column.MaxWidth;
+            if (column.MinWidth >= limit || i < headerWidths.Length && headerWidths[i] >= limit)
+            {
+                headerLimitedColumns.Add(column);
+                continue;
+            }
+            // A shorter or hidden header can expose an offscreen maximum that was skipped.
+            if (headerLimitedColumns.Remove(column)) measuredAutoRows = 0;
+            if (GetAutoCellWidth(column) >= limit) continue;
+            if (column.CellTemplate is not null && column is AlderTableColumn
+                { AutoWidthTemplate: null, AutoWidthKeySelector: null })
+            {
+                if (scaling && double.IsFinite(limit) && AlderTableColumn.LayoutWidth(column) >= limit &&
+                    grid.Virtualized && !grid.HasItemContainers && double.IsFinite(grid.RowHeight) &&
+                    RealizedCellReachesLimit(column, i, limit))
+                {
+                    autoCellWidths[column] = limit;
+                    continue;
+                }
+                hasTemplate = true;
+                checkEnds |= double.IsFinite(limit);
+            }
+            needsRow = true;
+        }
+        if (!needsRow)
+        {
+            measuredAutoRows = count;
+            return;
+        }
         if (measuredAutoRows >= count) return;
-        headerLimitedColumns.Clear();
 
         // Use the native cells and their themes for natural widths, without realizing or scrolling the items panel.
         var row = new TableViewRow { Theme = ItemContainerTheme };
@@ -137,6 +159,7 @@ internal sealed class AlderTableView : TableView
         {
             base.PrepareContainerForItemOverride(row, null, measuredAutoRows);
             row.ApplyTemplate();
+            if (hasTemplate && count - measuredAutoRows > 64) ProbeThemeMisses.Install(row);
             if (row.FindDescendantOfType<AlderDataGridCellsPresenter>() is not { } presenter) return;
 
             var cells = new List<AutoCell>();
@@ -144,10 +167,8 @@ internal sealed class AlderTableView : TableView
             {
                 if (cell.Column is { IsVisible: true, Width.IsAuto: true } column)
                 {
-                    double limit = Math.Max(column.MinWidth, column.MaxWidth);
-                    if (AtLimit(column))
-                        headerLimitedColumns.Add(column);
-                    else if (GetAutoCellWidth(column) < limit)
+                    double limit = column.MaxWidth;
+                    if (!headerLimitedColumns.Contains(column) && GetAutoCellWidth(column) < limit)
                     {
                         AlderDataGridCellsPresenter.ApplyCellClasses(cell, grid, isGrid: true, fixedTableRows: false);
                         cells.Add(new AutoCell(cell, column, limit));
@@ -161,8 +182,14 @@ internal sealed class AlderTableView : TableView
             // A bounded scratch array avoids allocating or hashing strings on every row of a wide grid.
             var texts = new MeasuredText[Math.Min(cells.Count, 8)];
             bool initialized = false;
-            for (int index = measuredAutoRows; index < count && cells.Count != 0; index++)
+            int first = measuredAutoRows, last = count - 1;
+            bool fromEnd = false;
+            while (first <= last && cells.Count != 0)
             {
+                // Extremes often occur at either end of sorted data. Stop only at a proven
+                // width limit. Columns without a limit still see every item exactly once.
+                int index = fromEnd ? last-- : first++;
+                fromEnd = checkEnds && !fromEnd;
                 var item = ItemsView[index];
                 row.Content = item is Control ? null : item;
                 row.DataContext = item is TableViewRow ownRow ? ownRow.DataContext : item;
@@ -203,6 +230,52 @@ internal sealed class AlderTableView : TableView
             base.ClearContainerForItemOverride(row);
             VisualChildren.Remove(row);
             LogicalChildren.Remove(row);
+        }
+    }
+
+    private bool RealizedCellReachesLimit(TableViewColumn column, int columnIndex, double limit)
+    {
+        // The previous width is only a hint. Check the current binding and measure again
+        // at the new DPI before skipping the offscreen pass.
+        foreach (var row in GetRealizedContainers())
+        {
+            int index = IndexFromContainer(row);
+            if (index < 0 || index >= ItemCount || row is not TableViewRow item ||
+                !ReferenceEquals(row.DataContext, ItemsView[index]) ||
+                row.FindDescendantOfType<AlderDataGridCellsPresenter>() is not { } presenter ||
+                columnIndex >= presenter.Children.Count ||
+                presenter.Children[columnIndex] is not TableViewCell { IsVisible: true } cell ||
+                cell.Column != column || cell.ContentTemplate != column.CellTemplate ||
+                !ReferenceEquals(cell.Content, row.DataContext)) continue;
+            double height = item.Height - item.BorderThickness.Top - item.BorderThickness.Bottom;
+            if (!(height > 0) || !double.IsFinite(height)) continue;
+            cell.Measure(new Size(double.PositiveInfinity, height));
+            if (cell.DesiredSize.Width >= limit) return true;
+        }
+        return false;
+    }
+
+    private sealed class ProbeThemeMisses : ResourceProvider
+    {
+        private readonly HashSet<Type> missing = [];
+        public override bool HasResources => missing.Count != 0;
+
+        public static void Install(TableViewRow row)
+        {
+            // Avalonia resolves implicit themes by type without a variant. Avoid repeating a
+            // full application resource walk for every new primitive in a large template scan.
+            var cache = new ProbeThemeMisses();
+            foreach (var type in new[] { typeof(Border), typeof(StackPanel), typeof(TextBlock) })
+                if (!row.TryFindResource(type, out _)) cache.missing.Add(type);
+            if (!cache.HasResources) return;
+            row.Resources.MergedDictionaries.Insert(0, cache);
+            row.ResourcesChanged += (_, _) => cache.missing.Clear();
+        }
+
+        public override bool TryGetResource(object key, ThemeVariant? theme, out object? value)
+        {
+            value = null;
+            return theme is null && key is Type type && missing.Contains(type);
         }
     }
 

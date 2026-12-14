@@ -391,7 +391,8 @@ internal sealed class AlderDataGridCellsPresenter : TableViewCellsPresenter
         foreach (var cell in Children.OfType<TableViewCell>())
         {
             ApplyCellClasses(cell, table?.OwnerTable, grid is not null, fixedTableRows);
-            if (table is not null && cell.Column is AlderTableColumn { IsVisible: true, Width.IsAuto: true } column)
+            if (table is not null && cell.Column is AlderTableColumn { IsVisible: true, Width.IsAuto: true } column &&
+                (grid is null || column.ActualWidth < column.MaxWidth))
             {
                 cell.Measure(availableSize.WithWidth(double.PositiveInfinity));
                 table.ReportAutoCellWidth(column, cell.DesiredSize.Width);

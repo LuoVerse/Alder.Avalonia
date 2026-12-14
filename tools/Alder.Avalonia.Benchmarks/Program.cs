@@ -43,7 +43,7 @@ Console.WriteLine("trial,stage,template,rows,auto,ms,bytes,builds,width,realized
     ("template", 0), ("template", 1), ("template", 5),
     ("distinct", 5), ("unique", 5), ("capped", 5),
     ("complex", 1), ("complex-recycling", 1), ("complex-keyed", 1),
-    ("complex-header", 1), ("complex-probe", 1), ("complex-unique", 1)
+    ("complex-header", 1), ("complex-probe", 1), ("complex-unique", 1), ("complex-bounded", 1)
 ];
 foreach (var (kind, auto) in cases) Measure(kind, auto, 500, 0);
 for (int trial = 1; trial <= trials; trial++)
@@ -97,11 +97,8 @@ static void Measure(string kind, int auto, int count, int trial, bool settleBefo
         {
             bool recycle = kind == "complex-recycling";
             if (kind == "complex-keyed") column.AutoWidthKeySelector = item => ((Row)item).Status;
-            if (kind == "complex-header")
-            {
-                column.Header = "Inventory and fulfillment status";
-                column.MaxWidth = 144;
-            }
+            if (kind == "complex-header") column.Header = "Inventory and fulfillment status";
+            if (kind is "complex-header" or "complex-bounded") column.MaxWidth = 144;
             column.CellTemplate = Template(recycle, false);
             // Compile the identical harness against the parent, which may predate this optional property.
             if (kind is "complex-probe" or "complex-unique")
@@ -170,6 +167,14 @@ static void Measure(string kind, int auto, int count, int trial, bool settleBefo
                 window.UpdateLayout();
             }
             Time(settleBeforeScale ? "scale-settled" : "scale", () => window.SetRenderScaling(1.25));
+            if (kind == "complex-header" && !settleBeforeScale)
+            {
+                // Keep every transition in the same live window, with no forced collections.
+                Time("scale-150", () => window.SetRenderScaling(1.5));
+                Time("scale-200", () => window.SetRenderScaling(2));
+                Time("return-125", () => window.SetRenderScaling(1.25));
+                Time("return-100", () => window.SetRenderScaling(1));
+            }
         }
     }
     finally
